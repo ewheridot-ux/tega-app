@@ -752,6 +752,10 @@ const leak = await page.evaluate(async () => { const bad = [], w = ms => new Pro
   for (const t of ['overview', 'skills', 'look', 'collection']) { chTab = t; go('evolve'); render(); await w(150); const x = [...document.getElementById('app').children].filter(e => !['topbar', 'pills', 'nav', 'sw-ghost'].some(c => e.classList.contains(c)) && e.id !== 'view'); if (x.length) bad.push('evolve/' + t + ':' + x[0].className); }
   go('today'); return bad; });
 ok('every page stays inside #view', leak.length === 0, JSON.stringify(leak));
+// b331: explanations fold into ⓘ (tap to read); short notes and data stay
+const hx = await page.evaluate(() => { gSheet('<div class="help">one two three four five six seven eight nine ten words here</div><div class="help">short note</div>'); const h = document.querySelectorAll('#g-sheet .help'), b = document.querySelector('#g-sheet .hx-b');
+  const r = { folded: h[0].classList.contains('hx') && getComputedStyle(h[0]).display === 'none', short: !h[1].classList.contains('hx') }; b?.click(); r.opens = getComputedStyle(h[0]).display !== 'none'; gSheetClose(); return r; });
+ok('long explanations fold into ⓘ and open on tap; short notes stay', Object.values(hx).every(Boolean), JSON.stringify(hx));
 ok('no errors anywhere', errors.length === 0, errors[0]);
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');
