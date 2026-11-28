@@ -124,13 +124,13 @@ const cy = await page.evaluate(async () => {
   r.char = view === 'evolve' && chTab === 'overview' && document.querySelectorAll('.ch-tabs button').length === 4 && document.querySelectorAll('.ch-row').length === 7;
   chTab = 'world'; render(); await w(700);
   r.view = view === 'evolve' && chTab === 'world' ? 'world' : view; r.markers = document.querySelectorAll('#cy-mk .cy-m').length; r.quest = !!document.querySelector('#cy-mk .cy-qm');
-  r.places = document.querySelectorAll('#view .wp-p').length === 5; r.bossSheet = (() => { document.querySelector('#view .cy-b')?.click(); const ok = !!document.querySelector('#g-sheet .bp-card'); gSheetClose(); return ok; })();
+  r.places = document.querySelectorAll('#view .cy-pl').length === 4; r.bossSheet = (() => { document.querySelector('#view .cy-b')?.click(); const ok = !!document.querySelector('#g-sheet .bp-card'); gSheetClose(); return ok; })();
   document.querySelector('#cy-mk .cy-qm')?.click(); await w(200); r.qlog = !!document.querySelector('#g-sheet .ql-s'); gSheetClose();
   charGo('overview'); await w(300); r.noDup = !document.querySelector('#view .hq-iso') && !/BOSSES/i.test(document.querySelector('#view')?.innerText.slice(0, 4000) || '');
   go('city'); await w(300); r.cityRoute = view === 'evolve' && chTab === 'world'; go('bosses'); await w(200); r.bossRoute = view === 'evolve' && chTab === 'world'; return r;
 });
 ok('your picture opens the Character screen; City + Bosses + Collection are its World tab (old links land there)', cy.char && cy.view === 'world' && cy.cityRoute && cy.bossRoute, JSON.stringify({ char: cy.char, view: cy.view, city: cy.cityRoute, bosses: cy.bossRoute })); ok('bosses float on their buildings', cy.markers >= 3, String(cy.markers));
-ok('quest board marker on the fountain opens the quest log', cy.quest && cy.qlog); ok('World: five places (quest board, shop, vault, titles, season gate); a boss opens as a card', cy.places && cy.bossSheet);
+ok('quest board marker on the fountain opens the quest log', cy.quest && cy.qlog); ok('World: places are buildings on the map (shop, vault, titles, season gate + the quest board); a boss opens as a card', cy.places && cy.bossSheet);
 ok('town and bosses not repeated on the Character page', cy.noDup);
 // changes made while away pop on the next open
 await page.evaluate(() => { const x0=computeXP(); for (let i=0;i<200 && computeXP()<=x0;i++) S.wins.push({id:'popT'+i, d:TODAY, text:'test win'}); saveLocal(); });   // something new (XP never drops, so re-ticking an old habit adds nothing)
@@ -683,7 +683,7 @@ const chs = await page.evaluate(async () => { const w = ms => new Promise(r => s
   const ems = [...document.querySelectorAll('.ch-row em')].map(e => e.textContent.trim()); r.stats = ['STR', 'CHA', 'DEX', 'INT', 'WIS', 'LUCK'].every(k => ems.some(t => new RegExp('^' + k + ' \\d+$').test(t))); r.statList = ems.length === 7;
   r.head = /XP to Lv|Max level/.test(document.querySelector('.ch-hd')?.textContent || '') && !document.querySelector('.ch-chips');   // streak/shields/gold/season stay in the pills only
   chTab = 'look'; render(); await w(300); r.look = document.querySelectorAll('#view .lk-s').length === 9 && !document.querySelector('#view .evo-row');   // b331: Build + Style are one screen
-  chTab = 'collection'; render(); await w(300); r.coll = chTab === 'world' && document.querySelectorAll('#view .wp-p').length === 5;
+  chTab = 'collection'; render(); await w(300); r.coll = chTab === 'world' && !!document.querySelector('#view .cy-wrap');
   stMode = 'settings'; setTab = 'trophies'; render(); await w(300); r.oldCards = chTab === 'world' && stMode === 'progress';
   stMode = 'settings'; setTab = 'app'; render(); await w(300); r.settings = /Character/.test(document.querySelector('#view .linkbtn')?.textContent || '');
   stMode = 'progress'; document.querySelector('.pills .pill:nth-child(2), .pills .pill + .pill')?.click(); await w(300);
@@ -738,14 +738,13 @@ const sk = await page.evaluate(async () => { const r = {}, w = ms => new Promise
   go('gym'); await w(100); const before = { xp: computeXP() - 15, lvl: levelFor(computeXP()), badges: Object.keys(S.badges).length }; celebrateDiff(before); const el = document.getElementById('toast'); r.chip = /\+15 XP · Body/.test(el.textContent);
   toast('Workout logged · +15 XP'); r.once = (el.textContent.match(/XP/g) || []).length === 1 && /Workout logged/.test(el.textContent); go('today'); return r; });
 ok('every page: area chip → tabs → page; XP shows once, as "+N XP · Area"', Object.values(sk).every(Boolean), JSON.stringify(sk));
-// b330: one app — doorways between pages (each opens its page + tab), a timeline from every page, the coach knows the page, the brief nudges Learning
+// b331: no "Connected to" rows; a timeline from every page; the coach knows the page
 const one = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
-  go('money'); await w(150); const xl = [...document.querySelectorAll('#view .xl button')]; r.money = xl.length >= 3; xl[0].click(); await w(200); r.toModel = view === 'model' && mTab === 'book';
-  r.back = !![...document.querySelectorAll('#view .xl button')].find(b => /Checks in Money/.test(b.textContent));
+  go('money'); await w(150); r.noXl = !document.querySelector('#view .xl');
   S.wins.push({ id: 'tlw', d: TODAY, text: 'timeline test win' }); charGo('overview'); await w(200); r.timeline = !!document.querySelector('#view .act') && actItems(TODAY).some(x => /timeline test win/.test(x.t)); S.wins = S.wins.filter(x => x.id !== 'tlw');
-  go('money'); await w(120); coachOpen(); await w(120); r.coach = /Money/.test(document.querySelector('#g-sheet')?.textContent || '') && /taxes|spend/i.test(document.querySelector('#g-sheet')?.textContent || '') && /Money page/.test(coachWhere()); gSheetClose();
-  const B = tegaBrief(TODAY); r.brief = Array.isArray(B) || typeof B === 'object' || typeof B === 'string'; go('today'); return r; });
-ok('one app: doorways between pages both ways, a timeline from every page, a page-aware coach', Object.values(one).every(Boolean), JSON.stringify(one));
+  go('money'); await w(120); coachOpen(); await w(120); r.coach = /Money page/.test(coachWhere()); gSheetClose();
+  go('today'); await w(150); r.quiet = !!document.querySelector('#view .qr.wc') && !document.querySelector('#view .wc-t'); return r; });
+ok('no "Connected to" rows; timeline from every page; page-aware coach; World/Learning/stretch are quiet one-line rows on Today', Object.values(one).every(Boolean), JSON.stringify(one));
 // b330: nothing a page draws ends up outside #view (an extra </div> once pushed Character's cards out of the page)
 const leak = await page.evaluate(async () => { const bad = [], w = ms => new Promise(z => setTimeout(z, ms));
   for (const v of ['today', 'week', 'quarter', 'year', 'vision', 'social', 'learn', 'model', 'content', 'datum', 'gym', 'money', 'city', 'bosses']) { go(v); await w(120); const x = [...document.getElementById('app').children].filter(e => !['topbar', 'pills', 'nav', 'sw-ghost'].some(c => e.classList.contains(c)) && e.id !== 'view'); if (x.length) bad.push(v + ':' + x[0].className); }
@@ -753,9 +752,9 @@ const leak = await page.evaluate(async () => { const bad = [], w = ms => new Pro
   go('today'); return bad; });
 ok('every page stays inside #view', leak.length === 0, JSON.stringify(leak));
 // b331: explanations fold into ⓘ (tap to read); short notes and data stay
-const hx = await page.evaluate(() => { gSheet('<div class="help">one two three four five six seven eight nine ten words here</div><div class="help">short note</div>'); const h = document.querySelectorAll('#g-sheet .help'), b = document.querySelector('#g-sheet .hx-b');
+const hxr = await page.evaluate(() => { gSheet('<div class="help keep">one two three four five six seven eight nine ten words here</div><div class="help keep">short note</div>'); const h = document.querySelectorAll('#g-sheet .help'), b = document.querySelector('#g-sheet .hx-b');
   const r = { folded: h[0].classList.contains('hx') && getComputedStyle(h[0]).display === 'none', short: !h[1].classList.contains('hx') }; b?.click(); r.opens = getComputedStyle(h[0]).display !== 'none'; gSheetClose(); return r; });
-ok('long explanations fold into ⓘ and open on tap; short notes stay', Object.values(hx).every(Boolean), JSON.stringify(hx));
+ok('long explanations fold into ⓘ and open on tap; short notes stay', Object.values(hxr).every(Boolean), JSON.stringify(hxr));
 ok('no errors anywhere', errors.length === 0, errors[0]);
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');

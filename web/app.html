@@ -769,6 +769,12 @@ html body .app .lt.lp button.lt-n{position:relative;transform:none;width:100%;he
 .wc{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:0;border-radius:var(--r,16px);background:var(--card);color:var(--fg);font:inherit;text-align:left;cursor:pointer;box-shadow:var(--shadow,0 0 0 1px var(--line))}
 .wc-i{font-size:22px}.wc-t{flex:1;min-width:0;display:grid}.wc-t b{font-size:15px}.wc-t small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wc>i{flex:none;font-style:normal;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--card2)}.wc>em{font-style:normal;color:var(--muted)}
 .hx:not(.open){display:none!important}.hx-b{display:block;margin:6px 0 0 auto;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);font:inherit;font-size:15px;line-height:22px;text-align:center;cursor:pointer;opacity:.75}html body .app button.hx-b{display:block;min-height:0}.hx-b.on{color:var(--accent);opacity:1}.hx.open{animation:hxIn .18s ease}@keyframes hxIn{from{opacity:0;transform:translateY(-3px)}}
+/* b331: quiet rows — World, Learning and the night stretch sit on Today as one thin line each, not cards */
+html body .app .qr{display:flex;align-items:center;gap:8px;width:100%;margin:6px 0 0;padding:7px 4px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--muted);font:inherit;font-size:13px;text-align:left;cursor:pointer;min-height:0}
+.qr>i{flex:none;font-style:normal;font-size:14px;opacity:.85}.qr>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg);opacity:.8}.qr>em{flex:none;font-style:normal;font-size:12px}.qr>u{flex:none;text-decoration:none;opacity:.6}
+.qr.on>span{opacity:.6}.qr+.qr{margin-top:0;border-top:1px solid var(--line)}
+.cy-pl{position:absolute;transform:translate(-50%,2px);display:inline-flex;align-items:center;gap:3px;padding:2px 7px 2px 4px;border:0;border-radius:99px;background:rgba(14,14,24,.82);color:#fff;font:inherit;font-size:10.5px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.4);z-index:3}
+.cy-pl span{font-size:12px}.cy-pl i{font-style:normal;min-width:14px;height:14px;padding:0 3px;border-radius:99px;background:#e0564a;font-size:9.5px;display:grid;place-items:center}html body .app button.cy-pl{display:inline-flex;min-height:0}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -3649,7 +3655,7 @@ function render(){
     <div class="nav" data-hl="${LIFE.some(([k])=>k===view)?'study':({model:'holo',content:'vf',datum:'chrome',gym:'arise',money:'lab'})[view]||'crt'}">${nav.map(([v,l])=>v==='add'?`<button class="add" onclick="openQuick()" aria-label="${l}">${ICONS.add}<span>${l}</span></button>`:`<button class="${view===v||(v==='today'&&GOALS.some(([k])=>k===view))||(v==='life'&&LIFE.some(([k])=>k===view))?'on':''}" data-tab="${v}" onclick="if(!navHeld())go('${v}')" aria-label="${l}">${ICONS[v]||''}<span>${l}</span></button>`).join('')}</div>
     <div id="view">${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs()+goalRings(view):LIFE.some(([k])=>k===view)?lifeHero()+lifeTabs():''}${AREA_VIEW[view]?areaChip(AREA_VIEW[view]):''}${({today:vToday,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
   if (window.__avPaint==null) try { const p=document.querySelector('.pfp-sm img, .pfp-sm svg'); if (p){ const first=(window.__r1||0)===1, t=()=>{ if (window.__avPaint==null){ window.__avPaint=performance.now(); window.__avFirst=first; } }; if (p.tagName!=='IMG'||p.complete) t(); else p.addEventListener('load',t,{once:true}); } } catch(e){}
-  try { pageSkeleton(); tidyHelp(document.getElementById('view')); const v=document.getElementById('view'); if (v && XLINKS[view] && !v.querySelector(':scope > .xl')) v.insertAdjacentHTML('beforeend', xlinks()); } catch(e){}
+  try { pageSkeleton(); tidyHelp(document.getElementById('view')); } catch(e){}
   dlSheetRefresh(); try { if (_swAnim) swAnimApply(); else if (_pgLast!==view){ const v=document.getElementById('view'); if (v&&_pgLast&&!pgDissolve(_oldR&&_oldV, _oldR)){ v.classList.remove('pg-in'); void v.offsetWidth; v.classList.add('pg-in'); } } _pgLast=view; } catch(e){}
   try { swRememberSoon(); } catch(e){}
   checkEvo();
@@ -4795,7 +4801,7 @@ function lrRecap(){ const dow=parseD(TODAY).getDay(); if (dow!==0&&dow!==1) retu
 function lrTopStrip(){ const due=lrDue().length, on=lrActDays().has(TODAY), st=lrStreak();
   return `<div class="lt-top"><div class="lt-chips"><span class="lt-d10 ${on?'on':''}">${on?'✓':'○'} Daily 10${st?` · 🔥 ${st}`:''}</span>${due?`<button class="lt-chip" onclick="lrReview()">🃏 ${due} card${due===1?'':'s'} due</button>`:''}</div></div>`; }
 function learnToday(){ try { if (!lrSubs().some(x=>!x.archived)) return ''; const due=lrDue().length, on=lrActDays().has(TODAY), st=lrStreak(), c=lrContinue();
-  return `<div class="lt-home sec"><button class="lt-hd ${on?'on':''}" onclick="${c?'lrContinueGo()':"go('learn')"}"><i>${on?'✓':'📚'}</i><span><b>Daily 10${on?' · done':''}</b><small>${c?`▶ ${esc(c.s.t)}`:'one small thing from Learning'}${st?` · 🔥 ${st}`:''}</small></span></button>${due?`<button class="lt-hc" onclick="lrReview()"><b class="num">${due}</b><small>card${due===1?'':'s'} due</small></button>`:''}</div>`; } catch(e){ return ''; } }
+  return `<button class="qr sec lt-home ${on?'on':''}" onclick="${due?'lrReview()':c?'lrContinueGo()':"go('learn')"}"><i>${on?'✓':'📚'}</i><span>${on?'Daily 10 done':c?esc(c.s.t):'Learning'}</span>${due?`<em>${due} card${due===1?'':'s'}</em>`:st?`<em>🔥 ${st}</em>`:''}<u>›</u></button>`; } catch(e){ return ''; } }
 /* b317: Grow — one place for anything you're getting better at. Pick a type when you add it; each gets its own plan,
    and all of it pays the same XP, moves the Learning track and your goals, and hits the Fog. */
 const LR_TYPES={skill:['✦','Skill','What do you want to learn? (e.g. Photoshop)'], book:['📖','Book','Book title (e.g. Atomic Habits)'], language:['🗣️','Language','Which language? (e.g. Spanish)'], hobby:['🎨','Hobby','Which hobby? (e.g. guitar, painting)'], project:['🛠️','Project','What are you building? (e.g. Etsy shop)']};
@@ -5197,7 +5203,6 @@ function vToday(){
       : `<div class="home3"><div><b class="num">${t3done}<span>/3</span></b><small>Top 3</small></div><div><b class="num">${hdone}<span>/${S.habits.length}</span></b><small>habits</small></div><div><b class="num">+${dayXpFor(curDay)}</b><small>XP ${isToday?'today':'that day'}</small></div></div>`}
   </div>
   ${isToday?syncWarn():''}
-  ${isToday?worldCard():''}
   <div class="card sec">
     <div class="hdr"><h2>${isToday?'Today':niceLong(curDay)}</h2>
       <div class="daynav"><button class="btn ghost sm" onclick="shiftDay(-1)">‹</button>${isToday?'':`<button class="btn ghost sm" onclick="curDay=TODAY;render()">today</button>`}<button class="btn ghost sm" onclick="shiftDay(1)" ${curDay>=TODAY?'disabled':''}>›</button></div></div>
@@ -5211,7 +5216,7 @@ function vToday(){
     
     ${habitsBlock}${homeWins(isToday)}${isToday && hr>=17 ? `<button class="btn ${d.close?.at?'ghost':''}" style="width:100%;justify-content:center;margin-top:14px" onclick="closeDayOpen()">${d.close?.at?'🌙 Day closed · edit':'🌙 Close the day'}</button>` : ''}
   </div>
-  ${isToday?yogaToday()+learnToday()+rpgStrip()+homeStrips()+homeAgenda():''}
+  ${isToday?yogaToday()+learnToday()+worldCard()+rpgStrip()+homeStrips()+homeAgenda():''}
   ${isToday?homeQuests():''}${S.datum&&S.datum.session?benchCard():''}`;
 }
 /* b313: home shows quests again — side quests, this week (initiatives + money quest) and one season line; the old “More” fold is gone */
@@ -7426,7 +7431,7 @@ function cityMore(){ const W=(()=>{ try { return world(); } catch(e){ return nul
 /* b331: World = City + Bosses + Collection in one tab. The map is the screen; bosses sit on their buildings (tap → its card);
    the places of the city are where the collection lives — quest board, shop, vault (loot & trophies), titles, season gate. */
 function worldCard(){ try { const L=bossList(), up=L.filter(b=>!b.dead), ch=chestsWaiting().length, Q=questLogData(), lead=up.slice().sort((a,b)=>a.pct-b.pct)[0];
-  return `<button class="wc sec" onclick="charGo('world')"><span class="wc-i">🏙️</span><span class="wc-t"><b>World</b><small>${up.length} boss${up.length===1?'':'es'} awake${lead?` · ${esc(lead.name.replace(/^The /,''))} at ${Math.round(lead.pct*100)}%`:''}</small></span>${ch?`<i>🎁 ${ch}</i>`:''}${Q.daily&&Q.weekly?'':'<i>📜 !</i>'}<em>›</em></button>`; } catch(e){ return ''; } }
+  return `<button class="qr sec wc" onclick="charGo('world')"><i>🏙️</i><span>World</span><em>${up.length} awake${ch?` · 🎁 ${ch}`:''}</em><u>›</u></button>`; } catch(e){ return ''; } }
 function worldPlaces(){ const Q=(()=>{ try { return questLogData(); } catch(e){ return {}; } })(), ch=(()=>{ try { return chestsWaiting().length; } catch(e){ return 0; } })(), g=(()=>{ try { return goldNow(); } catch(e){ return 0; } })(), tier=(()=>{ try { return seasonTrack().tier; } catch(e){ return 0; } })();
   const P=[['📜','Quest board',`${Q.t3d||0}/3 today`,'questLogOpen()',Q.daily&&Q.weekly?'':'!'],['💰','Shop',`${g} gold`,'shopOpen()',''],['🎁','Vault',ch?`${ch} chest${ch===1?'':'s'}`:'loot & trophies','worldVault()',ch||''],
     ['🏆','Titles',`${titlesAll().filter(t=>t[2]).length} earned`,'gSheetLive(trophiesBody)',''],[season().ic,'Season gate',`tier ${tier}/13`,'seasonOpen()','']];
@@ -7434,12 +7439,13 @@ function worldPlaces(){ const Q=(()=>{ try { return questLogData(); } catch(e){ 
 function worldVault(){ chMode='trophies'; ME_MERGED=true; let h=''; try { h=vCards(); } finally { ME_MERGED=false; } gSheet(`<div class="hdr"><h2>🎁 Vault</h2></div>${h}`); }
 function vCity(){ const D=hqData(), CY=hqCity(D), B=cityBosses(), Q=questLogData(), lvl=levelFor(computeXP()), ch=chestsWaiting().length, pf=ptsFree();
   window.__cityMarks=1; setTimeout(()=>{ const box=document.getElementById('cy-mk'); if (!box||!HQI.boxes) return; const fq=ISO.P(HQ_FTN[0],HQ_FTN[1],38), qd=Q.daily&&Q.weekly;
-    box.innerHTML=`<button class="cy-qm ${qd?'done':''}" style="left:${fq[0]/ISO.W*100}%;top:${fq[1]/ISO.H*100}%" onclick="questLogOpen()" aria-label="Quest board">📜<b>${qd?'✓':'!'}</b></button>`+(HQI._mk=[[fq[0]/ISO.W*100,fq[1]/ISO.H*100]],HQI.boxes).map(bx=>{ let b=D[bx.i], bo=B[b.a], L=HQ_LOT[b.k], rp=ISO.P(L[0]+L[2]/2, L[1]+L[3]/2, (b.lvl?hqH(b):4)+12), cx=rp[0]/ISO.W*100, ty=rp[1]/ISO.H*100; if (bo){ const hit=(x,y)=>HQI._mk.some(q=>Math.abs(q[0]-x)<9 && Math.abs(q[1]-y)<7); const o=[[0,0],[-9,0],[9,0],[0,-8],[-9,-6],[9,-6],[-9,6]].find(([dx,dy])=>!hit(cx+dx,ty+dy)&&cx+dx>5&&cx+dx<95)||[0,0]; cx+=o[0]; ty+=o[1]; HQI._mk.push([cx,ty]); }
+    box.innerHTML=`<button class="cy-qm ${qd?'done':''}" style="left:${fq[0]/ISO.W*100}%;top:${fq[1]/ISO.H*100}%" onclick="questLogOpen()" aria-label="Quest board">📜<b>${qd?'✓':'!'}</b></button>`+(()=>{ const put=[]; return Object.entries(HQ_PLACE).map(([k,pl])=>{ const L=pl.L, p=ISO.P(L[0]+L[2]/2,L[1]+L[3]+.2,0), ic=k==='season'?season().ic:pl.ic, ch=k==='vault'?chestsWaiting().length:0;
+      let x=p[0]/ISO.W*100, y=p[1]/ISO.H*100; const o=[[0,0],[0,5.5],[0,-5.5],[-12,2.5],[12,2.5],[0,11]].find(([dx,dy])=>!put.some(q=>Math.abs(q[0]-(x+dx))<17&&Math.abs(q[1]-(y+dy))<5))||[0,0]; x=Math.min(86,Math.max(14,x+o[0])); y+=o[1]; put.push([x,y]);
+      return `<button class="cy-pl" style="left:${x}%;top:${y}%" onclick="${pl.go}" aria-label="${pl.n}"><span>${ic}</span>${pl.n}${ch?`<i>${ch}</i>`:''}</button>`; }).join(''); })()+(HQI._mk=[[fq[0]/ISO.W*100,fq[1]/ISO.H*100],...Object.values(HQ_PLACE).map(pl=>{ const L=pl.L, p=ISO.P(L[0]+L[2]/2,L[1]+L[3]+.2,0); return [p[0]/ISO.W*100,p[1]/ISO.H*100]; })],HQI.boxes).map(bx=>{ let b=D[bx.i], bo=B[b.a], L=HQ_LOT[b.k], rp=ISO.P(L[0]+L[2]/2, L[1]+L[3]/2, (b.lvl?hqH(b):4)+12), cx=rp[0]/ISO.W*100, ty=rp[1]/ISO.H*100; if (bo){ const hit=(x,y)=>HQI._mk.some(q=>Math.abs(q[0]-x)<9 && Math.abs(q[1]-y)<7); const o=[[0,0],[-9,0],[9,0],[0,-8],[-9,-6],[9,-6],[-9,6]].find(([dx,dy])=>!hit(cx+dx,ty+dy)&&cx+dx>5&&cx+dx<95)||[0,0]; cx+=o[0]; ty+=o[1]; HQI._mk.push([cx,ty]); }
     return bo?`<button class="cy-m ${bo.dead?'dead':''}" style="left:${cx}%;top:${ty}%;--c:${b.c};--p:${Math.round(bo.pct*100)}" onclick="hqTap(${bx.i})" aria-label="${b.n} · ${esc(bo.n)}"><span>${bossMini(bo.id,bo.dead)||(bo.dead?'💀':((TRACKS.find(t=>t.key===b.k)||{}).icon||bo.ic))}</span></button>`:''; }).join(''); },60);
   return `<div class="card sec cy-card"><div class="row between" style="padding:0 2px 6px"><span class="tag">🏙️ Your city · Year ${CY.year} of 5</span><span class="sub" style="font-size:11.5px">${CY.eraName}</span></div>
     <div class="cy-wrap">${hqLive()}<div id="cy-mk" class="cy-mk"></div></div>
     </div>
-  ${worldPlaces()}
   <div class="card sec cy-awake"><div class="row between"><span class="tag">⚔️ Bosses awake</span><span class="sub">${Object.values(B).filter(b=>!b.dead).length} of ${Object.keys(B).length}</span></div>
     <div class="cy-bl">${Object.entries(B).map(([a,b])=>`<button class="cy-b ${b.dead?'dead':''}" onclick="bossPeek('${b.id}')"><span>${bossMini(b.id,b.dead)||(b.dead?'💀':b.ic)}</span><b>${esc(b.n)}</b><i><u style="width:${Math.round(b.pct*100)}%"></u></i></button>`).join('')}</div></div>${cityMore()}`; }
 
@@ -8944,10 +8950,9 @@ function gWzDone(){ const g=G_(); g.setup.done=true; g.plan=null; gTab='workout'
 
 /* ---------- sheets ---------- */
 function gSheet(html){ gSheetClose(); _sheetFn=null; const m=document.createElement('div'); m.className='modal g-modal'; m.id='g-sheet'; m.addEventListener('click',e=>{ if(e.target===m) gSheetClose(); }); m.innerHTML=`<div class="card ci-card g-sheet"><button class="x g-sh-x" onclick="gSheetClose()" aria-label="Close">✕</button>${html}</div>`; document.body.appendChild(m); try { tidyHelp(m); } catch(e){} }
-/* b331: fewer words on screen — an explanation (8+ words; 14+ for .keep notes) folds into a small ⓘ; tap it to read. Data lines
-   and empty states stay visible. Runs after every render and every sheet, so new text follows the same rule. */
-const HELP_SEL='.help:not(.hx), .tt-sea-f, .tt-foot, .lt-key';
-function tidyHelp(root){ if (!root) return; for (const el of root.querySelectorAll(HELP_SEL)){ if (el.dataset.hx) continue; const t=(el.innerText||el.textContent||'').trim(); if (t.split(/\s+/).length<(el.classList.contains('keep')?14:8) || el.querySelector('input,button,select,textarea,a') || el.closest('.lt-empty')) continue;
+/* b331: fewer words on screen — a visible note of 10+ words folds into a small ⓘ; tap it to read. Data lines and empty states stay. Runs after every render and every sheet, so new text follows the same rule. */
+const HELP_SEL='.help.keep:not(.hx), .tt-sea-f, .tt-foot, .lt-key';   // plain .help is hidden app-wide since b183
+function tidyHelp(root){ if (!root) return; for (const el of root.querySelectorAll(HELP_SEL)){ if (el.dataset.hx) continue; const t=(el.innerText||el.textContent||'').trim(); if (t.split(/\s+/).length<10 || el.querySelector('input,button,select,textarea,a') || el.closest('.lt-empty')) continue;
     el.dataset.hx='1'; el.classList.add('hx'); const b=document.createElement('button'); b.className='hx-b'; b.type='button'; b.setAttribute('aria-label','More info'); b.textContent='ⓘ'; b.onclick=e=>{ e.stopPropagation(); el.classList.toggle('open'); b.classList.toggle('on'); }; el.before(b); } }
 function gSheetClose(){ document.getElementById('g-sheet')?.remove(); _sheetFn=null; }
 // a sheet that redraws itself after any change made inside it (shop, season, stats, quest log)
@@ -10178,6 +10183,7 @@ function hqDraw(D, opts){ const {Buf,P,mix}=ISO, B=new Buf(), t=opts.t||0, night
   for(const lx of (era>=2?[1,2.5,4.5,6.5,8.5,10.5,12.5]:[2.5,6.5,10.5])) objs.push({d:lx+7.6, f:()=>hqLamp(B,lx,7.6,C,night,t)});
   for(const [bx,by] of [[4.2,4.1],[8.9,4.1],[6.5,6.4]].slice(0,era>=1?3:2)) objs.push({d:bx+by, f:()=>hqBench(B,bx,by,night)});
   objs.push({d:HQ_FTN[0]+HQ_FTN[1]+1.2, f:()=>hqFountainBig(B,HQ_FTN[0],HQ_FTN[1],night)});
+  for (const pl of Object.values(HQ_PLACE)){ const L=pl.L; objs.push({d:L[0]+L[2]+L[1]+L[3], f:()=>pl.draw(B,L,C,night,O)}); }
   if (era>=3) objs.push({d:12.9+6.6, f:()=>hqBillboard(B,12.6,6.7,night,CY)});
   const MON=[[3.6,3.2],[9.6,3.2],[3.6,5.6],[9.6,5.6],[6.5,7.6]]; for(let i=0;i<Math.min(5,CY.years);i++){ const [mx,my]=MON[i]; objs.push({d:mx+my, f:()=>hqMonument(B,mx,my,night,i)}); }
   { const FG=new Buf(); B.fg=FG; const front=[];
@@ -10185,6 +10191,32 @@ function hqDraw(D, opts){ const {Buf,P,mix}=ISO, B=new Buf(), t=opts.t||0, night
     front.sort((a,b)=>a.d-b.d).forEach(o=>o.f(FG)); }
   objs.sort((a,b)=>a.d-b.d); for(const o of objs) o.f();
   return B; }
+/* b331: the World places are buildings in the city, drawn like the rest: a market stall (Shop), a stone vault (loot & trophies) and a
+   domed trophy hall (Titles) on the open side of the square, and the Season gate arching over the front of the square
+   in this season's colour. The quest board stays on the fountain. Each gets a labelled pin on the map. */
+const HQ_SEA_C=['#9fd3ff','#f78fb3','#ffd25e','#e07b39'];   // winter · spring · summer · fall
+const HQ_PLACE={
+  shop:{L:[10,4.6,1,1], h:9, ic:'💰', n:'Shop', go:'shopOpen()', draw(B,L,C,night,O){ const {mix}=ISO, [x,y,w,d]=L;
+    B.box(x,y,w,d,0,7,{top:night?'#5a4632':'#c89a64',left:night?'#4a3626':'#a8743e',right:night?'#3a2a1e':'#86582c'},O);
+    const aw=B.box(x-.1,y-.1,w+.2,d+.2,7,2,{top:night?'#8a2a3a':'#e0475a',left:night?'#7a2232':'#c23246',right:night?'#661a28':'#a1283a'},O);
+    for (let u=0;u<(w+.2)*8;u+=2) B.faceRect('L',x-.1,y-.1,w+.2,d+.2,7,u,0,1,2,night?'#d9d0c0':'#fff4e6'); for (let u=0;u<(d+.2)*8;u+=2) B.faceRect('R',x-.1,y-.1,w+.2,d+.2,7,-u,0,1,2,night?'#c9c0b0':'#f4e6d4');
+    B.faceRect('L',x,y,w,d,0,2,2,4,2,'#ffd25e'); B.faceRect('R',x,y,w,d,0,-5,2,3,2,'#7ee2ff'); B.faceRect('R',x,y,w,d,0,-11,2,3,2,'#9ff0bf'); } },
+  vault:{L:[3.6,7.6,1.1,.9], h:13, ic:'🎁', n:'Vault', go:'worldVault()', draw(B,L,C,night,O){ const [x,y,w,d]=L;
+    B.box(x,y,w,d,0,11,{top:night?'#7d8296':'#d6d9e2',left:night?'#5c6072':'#a9adbb',right:night?'#4a4e5e':'#868a99'},O);
+    B.box(x,y,w,d,11,2,{top:night?'#8a7a3a':'#ffd25e',left:night?'#6a5a2a':'#d9a92e',right:night?'#5a4a22':'#b5861f'},O);
+    B.faceRect('L',x,y,w,d,0,5,1,6,7,'#3a3a46'); B.faceRect('L',x,y,w,d,0,6,2,4,5,night?'#b08a2e':'#e9b93a'); B.faceRect('L',x,y,w,d,0,7,4,2,1,'#3a3a46');
+    for (let u=2;u<d*8;u+=3) B.faceRect('R',x,y,w,d,0,-u,4,1,3,night?'#3e4250':'#6f7384'); } },
+  titles:{L:[8.1,5.6,1.4,1.4], h:24, ic:'🏆', n:'Titles', go:'gSheetLive(trophiesBody)', draw(B,L,C,night,O){ const {P,mix}=ISO, [x,y,w,d]=L;
+    B.box(x,y,w,d,0,12,{top:night?'#9c8a66':'#f3e6c4',left:night?'#7e6c4a':'#d8c08a',right:night?'#685838':'#b39a62'},O);
+    for (let u=2;u<w*8;u+=4) B.faceRect('L',x,y,w,d,0,u,1,1,10,night?'#b8a67e':'#fff6dc'); for (let u=2;u<d*8;u+=4) B.faceRect('R',x,y,w,d,0,-u,1,1,10,night?'#a8966e':'#f0e2bc');
+    B.faceRect('L',x,y,w,d,0,6,0,4,6,O); B.faceRect('L',x,y,w,d,0,7,0,2,5,night?'#b08a2e':'#ffd25e');
+    const c=P(x+w/2,y+d/2,12), g=night?'#b08a2e':'#ffd25e', g2=night?'#d8b048':'#fff0a8';
+    for (let j=0;j<=6;j++){ const r=Math.round(Math.sqrt(36-j*j)*1.15); B.rect(c[0]-r,c[1]-j,r*2+1,1,j<2?mix(g,'#000000',.15):g); } B.rect(c[0]-2,c[1]-5,2,2,g2); B.line([c[0]-7,c[1]],[c[0]+7,c[1]],O);
+    B.rect(c[0],c[1]-10,1,4,O); B.px(c[0],c[1]-11,g2); B.px(c[0]-1,c[1]-10,g2); B.px(c[0]+1,c[1]-10,g2); } },
+  season:{L:[5,7,3,.35], h:26, ic:'🍂', n:'Season', go:'seasonOpen()', draw(B,L,C,night,O){ const {mix}=ISO, [x,y,w,d]=L, sc=HQ_SEA_C[Math.max(0,(+String(THIS_Q).slice(-1)||1)-1)], st={top:night?'#8a8a9a':'#e4e0d6',left:night?'#6a6a7a':'#c2bdb0',right:night?'#565664':'#a29d90'};
+    B.box(x,y,.4,d,0,20,st,O); B.box(x+w-.4,y,.4,d,0,20,st,O);
+    B.box(x-.1,y-.05,w+.2,d+.1,20,4,{top:night?mix(sc,'#000000',.35):mix(sc,'#ffffff',.25),left:night?mix(sc,'#000000',.45):sc,right:night?mix(sc,'#000000',.55):mix(sc,'#000000',.2)},O);
+    for (let u=5;u<w*8-4;u+=6) B.faceRect('L',x-.1,y-.05,w+.2,d+.1,20,u,-6,3,6,night?mix(sc,'#000000',.3):sc); } } };
 function hqTree(B,tx,ty,C,night,sn){ const {P}=ISO, p=P(tx,ty); const tr=night?'#3b2a1f':'#6b4a2e'; let l1=night?'#1f5a3a':'#3f9a4f', l2=night?'#2a7048':'#5cc163', l3=night?'#174a2e':'#2f7a3c';
   if (sn===1){ l1=night?'#6a7d8a':'#b9d3e0'; l2=night?'#a9b8c4':'#f2f8ff'; l3=night?'#3c4f5c':'#7fa3b8'; }
   else if (sn===2){ l1=night?'#8a3f62':'#f78fb3'; l2=night?'#b0567f':'#ffc2da'; l3=night?'#5a2a44':'#d0628f'; }
@@ -11833,8 +11865,8 @@ function dungeonXP(){ const g=S.gym; if (!g||!g.dun) return 0; let x=0; for (con
 
 // Today: the night stretch shows up from 6pm until it's done (and stays as a quiet ✓ after)
 function yogaToday(){ try { const h=new Date().getHours(), done=yogaDoneOn(TODAY); if (h<18 && !done) return ''; const f=yogaPick(), F=YFLOWS[f], st=yogaStreak();
-  return done ? `<div class="yg-strip sec done">🌙 Night stretch done${st>1?` · ${st}-night streak`:''}</div>`
-    : `<button class="yg-strip sec" onclick="yogaStart('${f}')"><span class="yg-strip-ic">🌙</span><span><b>${F[0].replace(/^\S+\s/,'')} · ${Math.round(yogaSecs(f)/60)} min</b><small>${st?`keep your ${st}-night streak · `:''}tap to start the guided flow</small></span><em>›</em></button>`; } catch(e){ return ''; } }
+  return done ? `<div class="qr sec yg-strip on"><i>🌙</i><span>Stretch done</span>${st>1?`<em>🔥 ${st}</em>`:''}</div>`
+    : `<button class="qr sec yg-strip" onclick="yogaStart('${f}')"><i>🌙</i><span>${F[0].replace(/^\S+\s/,'')}</span><em>${Math.round(yogaSecs(f)/60)} min</em><u>›</u></button>`; } catch(e){ return ''; } }
 // Fitbod-style consistency calendar: 12 weeks, gym days by volume, night yoga as a dot
 function gCalCard(){ const g=G_(), wk=[...Array(12)].map((_,i)=>weekShift(isoWeek(TODAY),i-11)), vol={}; for (const s of g.sessions) vol[s.d]=(vol[s.d]||0)+Math.max(1,gVol(s));
   const gd=gymDays(), mx=Math.max(1,...Object.values(vol)), lvl=k=>!gd.has(k)?0:vol[k]?1+Math.min(3,Math.floor(vol[k]/mx*4)):1, Y=new Set((S.yoga?.log||[]).map(x=>x.d));
