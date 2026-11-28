@@ -975,5 +975,12 @@
 "size": 96,
 "iso": true,
 "desc": "isometric pixel art small round stone water well with a tiny wooden roof on two posts, a rope and a wooden bucket, no house, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_lot",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art empty building lot under construction: bare dirt on a small square base, a low orange and white safety fence around it, a small yellow crane, a pile of bricks and a wooden sign, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
 }
 ]
