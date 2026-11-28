@@ -122,15 +122,15 @@ const cy = await page.evaluate(async () => {
   document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove());
   document.querySelector('.pfp-sm')?.click(); await w(700);
   r.char = view === 'evolve' && chTab === 'overview' && document.querySelectorAll('.ch-tabs button').length === 4 && document.querySelectorAll('.ch-row').length === 7;
-  chTab = 'collection'; render(); await w(300); [...document.querySelectorAll('.ch-tile')].find(b => /City/.test(b.textContent))?.click(); await w(700);
-  r.view = view; r.markers = document.querySelectorAll('#cy-mk .cy-m').length; r.quest = !!document.querySelector('#cy-mk .cy-qm');
-  r.house = !!document.querySelector('.cy-house'); r.board = !!document.querySelector('.cy-board');
+  chTab = 'world'; render(); await w(700);
+  r.view = view === 'evolve' && chTab === 'world' ? 'world' : view; r.markers = document.querySelectorAll('#cy-mk .cy-m').length; r.quest = !!document.querySelector('#cy-mk .cy-qm');
+  r.places = document.querySelectorAll('#view .wp-p').length === 5; r.bossSheet = (() => { document.querySelector('#view .cy-b')?.click(); const ok = !!document.querySelector('#g-sheet .bp-card'); gSheetClose(); return ok; })();
   document.querySelector('#cy-mk .cy-qm')?.click(); await w(200); r.qlog = !!document.querySelector('#g-sheet .ql-s'); gSheetClose();
-  chTab = 'overview'; go('evolve'); await w(300); r.noDup = !document.querySelector('#view .hq-iso') && !/BOSSES/i.test(document.querySelector('#view')?.innerText.slice(0, 4000) || '');
-  go('city'); await w(300); return r;
+  charGo('overview'); await w(300); r.noDup = !document.querySelector('#view .hq-iso') && !/BOSSES/i.test(document.querySelector('#view')?.innerText.slice(0, 4000) || '');
+  go('city'); await w(300); r.cityRoute = view === 'evolve' && chTab === 'world'; go('bosses'); await w(200); r.bossRoute = view === 'evolve' && chTab === 'world'; return r;
 });
-ok('your picture opens the Character screen; the city opens from Collection', cy.char && cy.view === 'city', JSON.stringify({ char: cy.char, view: cy.view })); ok('bosses float on their buildings', cy.markers >= 3, String(cy.markers));
-ok('quest board marker on the fountain opens the quest log', cy.quest && cy.qlog); ok('quest board + house cards', cy.board && cy.house);
+ok('your picture opens the Character screen; City + Bosses + Collection are its World tab (old links land there)', cy.char && cy.view === 'world' && cy.cityRoute && cy.bossRoute, JSON.stringify({ char: cy.char, view: cy.view, city: cy.cityRoute, bosses: cy.bossRoute })); ok('bosses float on their buildings', cy.markers >= 3, String(cy.markers));
+ok('quest board marker on the fountain opens the quest log', cy.quest && cy.qlog); ok('World: five places (quest board, shop, vault, titles, season gate); a boss opens as a card', cy.places && cy.bossSheet);
 ok('town and bosses not repeated on the Character page', cy.noDup);
 // changes made while away pop on the next open
 await page.evaluate(() => { const x0=computeXP(); for (let i=0;i<200 && computeXP()<=x0;i++) S.wins.push({id:'popT'+i, d:TODAY, text:'test win'}); saveLocal(); });   // something new (XP never drops, so re-ticking an old habit adds nothing)
@@ -675,16 +675,16 @@ const chs = await page.evaluate(async () => { const w = ms => new Promise(r => s
   r.chipToTree = view === 'evolve' && chTab === 'skills' && skArea === 'BODY' && !!document.querySelector('#view .tt-map') && !document.getElementById('g-sheet');
   r.areaTabs = document.querySelectorAll('.ch-ats button').length === 7;
   document.querySelectorAll('.ch-ats button')[4].click(); await w(300); r.switch = skArea === AREAS[4].k && !!document.querySelector('#view .tt-map');
-  tAreaTab = 'feats'; render(); await w(200); r.feats = !document.querySelector('#view .tt-map') && document.getElementById('view').innerHTML.length > 2000; tAreaTab = 'tree';
+  r.feats = !!document.querySelector('#view .fb') && !document.querySelector('#view .tt-seg') && (() => { document.querySelector('#view .fb').click(); const ok = document.querySelectorAll('#g-sheet .fs-r').length > 0; gSheetClose(); return ok; })();   // b331: one tree; feats = the next-point bar + a list
   document.querySelector('#view .tt-n')?.click(); await w(300); const back = [...document.querySelectorAll('#g-sheet .linkbtn')].find(b => /tree/.test(b.textContent)); back?.click(); await w(400);
   r.nodeBack = !document.getElementById('g-sheet') && chTab === 'skills';
   charGo('overview'); await w(300); const rows = [...document.querySelectorAll('.ch-row')];
   r.rows = rows.length === 7 && rows.every(x => /LV \d/.test(x.textContent) && x.querySelector('.ch-bar u'));
   const ems = [...document.querySelectorAll('.ch-row em')].map(e => e.textContent.trim()); r.stats = ['STR', 'CHA', 'DEX', 'INT', 'WIS', 'LUCK'].every(k => ems.some(t => new RegExp('^' + k + ' \\d+$').test(t))); r.statList = ems.length === 7;
   r.head = /XP to Lv|Max level/.test(document.querySelector('.ch-hd')?.textContent || '') && !document.querySelector('.ch-chips');   // streak/shields/gold/season stay in the pills only
-  chTab = 'look'; render(); await w(300); r.look = !!document.querySelector('#view .seg') && document.getElementById('view').innerHTML.length > 3000;
-  chTab = 'collection'; render(); await w(300); r.coll = document.querySelectorAll('.ch-tile').length === 6;
-  stMode = 'settings'; setTab = 'trophies'; render(); await w(300); r.oldCards = chTab === 'collection' && stMode === 'progress';
+  chTab = 'look'; render(); await w(300); r.look = document.querySelectorAll('#view .lk-s').length === 9 && !document.querySelector('#view .evo-row');   // b331: Build + Style are one screen
+  chTab = 'collection'; render(); await w(300); r.coll = chTab === 'world' && document.querySelectorAll('#view .wp-p').length === 5;
+  stMode = 'settings'; setTab = 'trophies'; render(); await w(300); r.oldCards = chTab === 'world' && stMode === 'progress';
   stMode = 'settings'; setTab = 'app'; render(); await w(300); r.settings = /Character/.test(document.querySelector('#view .linkbtn')?.textContent || '');
   stMode = 'progress'; document.querySelector('.pills .pill:nth-child(2), .pills .pill + .pill')?.click(); await w(300);
   r.lvPill = view === 'evolve';

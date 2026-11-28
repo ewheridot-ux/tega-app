@@ -4,6 +4,7 @@ import Capacitor
 import PhotosUI
 import AVFoundation
 import UniformTypeIdentifiers
+import ImageIO
 
 // Tape vault (Modeling): move casting tapes, selfies and digitals out of Photos into Tega's own folder on this phone.
 // vaultPick copies what you choose (originals untouched), vaultDelete asks iOS to remove the originals
@@ -31,57 +32,79 @@ extension TegaNativePlugin: PHPickerViewControllerDelegate {
         }
     }
 
+    // b331: fast import. A full-size HEIC used to be decoded twice and re-encoded at full quality, with every pick processed at once
+    // (memory thrash → minutes for a handful of photos). Now ImageIO downsamples straight from the file (no full decode), two items run
+    // at a time, and the app gets a "vaultProgress" event per item so it can show "Moving 3 of 12…".
+    static func downsample(_ url: URL, _ maxPx: CGFloat) -> CGImage? {
+        guard let src = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary) else { return nil }
+        let o = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true,
+                 kCGImageSourceShouldCacheImmediately: true, kCGImageSourceThumbnailMaxPixelSize: maxPx] as CFDictionary
+        return CGImageSourceCreateThumbnailAtIndex(src, 0, o)
+    }
+    static func writeJPEG(_ cg: CGImage, _ to: URL, _ q: CGFloat) -> Bool {
+        guard let d = CGImageDestinationCreateWithURL(to as CFURL, UTType.jpeg.identifier as CFString, 1, nil) else { return false }
+        CGImageDestinationAddImage(d, cg, [kCGImageDestinationLossyCompressionQuality: q] as CFDictionary)
+        return CGImageDestinationFinalize(d)
+    }
+
     public func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
         picker.dismiss(animated: true)
         guard let call = TegaVaultState.call else { return }
         TegaVaultState.call = nil
         if results.isEmpty { call.resolve(["items": []]); return }
-        let dir = TegaNativePlugin.vaultDir()
-        let g = DispatchGroup(), lock = NSLock()
-        var items: [[String: Any]] = []
-        for r in results {
-            let prov = r.itemProvider
-            let isVid = prov.hasItemConformingToTypeIdentifier(UTType.movie.identifier)
-            let type = isVid ? UTType.movie.identifier : UTType.image.identifier
-            g.enter()
-            prov.loadFileRepresentation(forTypeIdentifier: type) { url, _ in
-                defer { g.leave() }
-                guard let url = url else { return }
-                let id = UUID().uuidString
-                var ext = url.pathExtension.lowercased()
-                if ext.isEmpty { ext = isVid ? "mov" : "jpg" }
-                var dest = dir.appendingPathComponent("\(id).\(ext)")
-                var img: UIImage? = nil
-                if !isVid, ["heic", "heif"].contains(ext), let im = UIImage(contentsOfFile: url.path), let jpg = im.jpegData(compressionQuality: 0.92) {
-                    dest = dir.appendingPathComponent("\(id).jpg")   // the app's web view shows JPEG everywhere
-                    do { try jpg.write(to: dest) } catch { return }
-                    img = im
-                } else {
-                    do { try FileManager.default.copyItem(at: url, to: dest) } catch { return }
+        let dir = TegaNativePlugin.vaultDir(), total = results.count
+        let g = DispatchGroup(), lock = NSLock(), gate = DispatchSemaphore(value: 2)
+        var items: [[String: Any]] = [], done = 0
+        DispatchQueue.main.async { self.notifyListeners("vaultProgress", data: ["done": 0, "total": total]) }
+        DispatchQueue.global(qos: .userInitiated).async {
+            for r in results {
+                gate.wait(); g.enter()
+                let prov = r.itemProvider
+                let isVid = prov.hasItemConformingToTypeIdentifier(UTType.movie.identifier)
+                let type = isVid ? UTType.movie.identifier : UTType.image.identifier
+                prov.loadFileRepresentation(forTypeIdentifier: type) { url, _ in
+                    defer {
+                        lock.lock(); done += 1; let n = done; lock.unlock()
+                        DispatchQueue.main.async { self.notifyListeners("vaultProgress", data: ["done": n, "total": total]) }
+                        gate.signal(); g.leave()
+                    }
+                    guard let url = url else { return }
+                    autoreleasepool {
+                        let id = UUID().uuidString
+                        var ext = url.pathExtension.lowercased()
+                        if ext.isEmpty { ext = isVid ? "mov" : "jpg" }
+                        var dest = dir.appendingPathComponent("\(id).\(ext)")
+                        if !isVid, ["heic", "heif"].contains(ext) {
+                            // the web view shows JPEG everywhere: 4032px keeps a 12MP photo at full size, without decoding it twice
+                            dest = dir.appendingPathComponent("\(id).jpg")
+                            guard let cg = TegaNativePlugin.downsample(url, 4032), TegaNativePlugin.writeJPEG(cg, dest, 0.86) else { return }
+                        } else {
+                            do { try FileManager.default.copyItem(at: url, to: dest) } catch { return }
+                        }
+                        var item: [String: Any] = ["id": id, "file": dest.absoluteString, "kind": isVid ? "video" : "photo", "asset": r.assetIdentifier ?? ""]
+                        var thumb: CGImage? = nil
+                        if isVid {
+                            let a = AVURLAsset(url: dest)
+                            let gen = AVAssetImageGenerator(asset: a)
+                            gen.appliesPreferredTrackTransform = true
+                            gen.maximumSize = CGSize(width: 480, height: 480)
+                            thumb = try? gen.copyCGImage(at: CMTime(seconds: 0.5, preferredTimescale: 600), actualTime: nil)
+                            let dur = CMTimeGetSeconds(a.duration)
+                            if dur.isFinite { item["dur"] = dur }
+                        } else {
+                            thumb = TegaNativePlugin.downsample(dest, 480)
+                        }
+                        if let t = thumb {
+                            let tu = dir.appendingPathComponent("\(id)_t.jpg")
+                            if TegaNativePlugin.writeJPEG(t, tu, 0.75) { item["thumb"] = tu.absoluteString }
+                        }
+                        if let sz = (try? FileManager.default.attributesOfItem(atPath: dest.path))?[.size] as? NSNumber { item["size"] = sz.intValue }
+                        lock.lock(); items.append(item); lock.unlock()
+                    }
                 }
-                var item: [String: Any] = ["id": id, "file": dest.absoluteString, "kind": isVid ? "video" : "photo", "asset": r.assetIdentifier ?? ""]
-                if isVid {
-                    let a = AVURLAsset(url: dest)
-                    let gen = AVAssetImageGenerator(asset: a)
-                    gen.appliesPreferredTrackTransform = true
-                    gen.maximumSize = CGSize(width: 480, height: 480)
-                    if let cg = try? gen.copyCGImage(at: CMTime(seconds: 0.5, preferredTimescale: 600), actualTime: nil) { img = UIImage(cgImage: cg) }
-                    let dur = CMTimeGetSeconds(a.duration)
-                    if dur.isFinite { item["dur"] = dur }
-                } else if img == nil {
-                    img = UIImage(contentsOfFile: dest.path)
-                }
-                if let im = img {
-                    let w: CGFloat = 480, h = w * im.size.height / max(1, im.size.width)
-                    let small = im.preparingThumbnail(of: CGSize(width: w, height: h)) ?? im
-                    let t = dir.appendingPathComponent("\(id)_t.jpg")
-                    if let d = small.jpegData(compressionQuality: 0.75), (try? d.write(to: t)) != nil { item["thumb"] = t.absoluteString }
-                }
-                if let sz = (try? FileManager.default.attributesOfItem(atPath: dest.path))?[.size] as? NSNumber { item["size"] = sz.intValue }
-                lock.lock(); items.append(item); lock.unlock()
             }
+            g.notify(queue: .main) { call.resolve(["items": items]) }
         }
-        g.notify(queue: .main) { call.resolve(["items": items]) }
     }
 
     @objc func vaultDelete(_ call: CAPPluginCall) {

@@ -662,7 +662,7 @@ html body .app .tt .tt-map button.tt-n.k-rl{--sz:26px;font-size:13px}
 .tt .tt-n.k-root small{color:var(--acc)}.tt .tt-n.k-st small{color:var(--acc);font-size:var(--lsz)}
 .tt-map path.x{stroke-width:calc(var(--lw) * .5);stroke-dasharray:3 6}
 .tt-tier{position:absolute;left:4px;font-family:var(--hf);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mut,rgba(255,255,255,.45));pointer-events:none}
-.tt-sea{position:relative;z-index:1;font-family:'Inter',system-ui,sans-serif;margin:6px 0 8px;padding:12px;border-radius:14px;background:var(--plq);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.tt-sea{position:relative;z-index:1;margin:6px 0 8px;padding:12px;border-radius:14px;background:var(--plq);box-shadow:inset 0 0 0 1.5px var(--acc)}
 .tt-sea-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tt-sea-h b{font-family:var(--hf);font-size:15px;white-space:nowrap;color:var(--acc)}.tt-sea-h small{font-size:12px;color:var(--mut,rgba(255,255,255,.5))}
 .tt-sea-row{display:flex;gap:7px;margin:10px 0 8px}.tt-sea-row::-webkit-scrollbar{display:none}
 .tt-sn{flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:5px;border:0;background:none;color:var(--lc);padding:0;cursor:pointer;font:inherit;min-height:0!important}
@@ -673,7 +673,6 @@ html body .app .tt .tt-sn.rl i{font-size:17px;box-shadow:0 0 0 2px var(--acc),0 
 .tt[data-th=ink] .tt .tt-n small,.tt[data-th=ink] .tt-n small{text-transform:none;letter-spacing:0;font-size:var(--lsz);max-width:112px;line-height:1}
 .tt-sea-f{font-size:12.5px;line-height:1.35;color:var(--lc);opacity:.9}
 /* b329b: presentable pass — one line-icon style, grooved glowing links, sockets with depth, no muddy fade on locked nodes, clean labels */
-.tt{font-family:'Inter',system-ui,sans-serif}
 .tt .tt-map .tt-art{position:absolute;inset:0 -12px;pointer-events:none;z-index:0;background:repeating-radial-gradient(circle at 50% 722px,transparent 0 69px,color-mix(in srgb,var(--acc) 9%,transparent) 69px 70px),radial-gradient(ellipse 70% 45% at 50% 60%,color-mix(in srgb,var(--acc) 10%,transparent),transparent 70%);-webkit-mask:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
 .tt .tt-map svg{z-index:1}.tt .tt-map .tt-n{z-index:2}
 .tt-map path.gv{stroke:rgba(0,0,0,.55);stroke-width:calc(var(--tlw) + 6px);filter:none}
@@ -694,7 +693,6 @@ html body .app .tt .tt-map button.tt-n.tt-n.tt-n.max{color:var(--ownc)}html body
 .tt .tt-sea{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 10%,transparent),transparent 80%);box-shadow:none;border-top:2px solid var(--acc);border-radius:4px 4px 14px 14px}
 .tt .tt-sea-row{position:relative}.tt .tt-sea-row::before{content:'';position:absolute;left:8%;right:8%;top:18px;border-top:2px dashed var(--half);z-index:0}.tt .tt-sn{position:relative;z-index:1}
 .tt .tt-foot{opacity:.8}
-html body .app .tt .tt-sn,html body .app .tt .tt-sn *{font-family:'Inter',system-ui,sans-serif}
 .tt .tt-map .tt-yr{position:absolute;left:-12px;right:-12px;height:0;border-top:1px dashed color-mix(in srgb,var(--acc) 22%,transparent);z-index:auto;pointer-events:none}
 .tt .tt-map .tt-yr b{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:2px 8px;border-radius:99px;background:var(--plq);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent);font-family:'Inter',system-ui,sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mut,rgba(255,255,255,.55));white-space:nowrap;z-index:3}
 /* b330: nothing spills — long words wrap inside their box, one-line rows shrink their text instead of pushing past the edge */
@@ -753,6 +751,23 @@ html body .app .lt.lp button.lt-n{position:relative;transform:none;width:100%;he
 .act-i>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.act-i>em{flex:none;font-style:normal;font-size:11px;font-weight:700;color:var(--c)}
 .xl{margin-top:18px}.xl>small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 2px 6px}.xl>div{display:flex;flex-wrap:wrap;gap:6px}
 .xl button{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:0;border-radius:99px;background:var(--card2);color:var(--fg);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.xl button i{font-style:normal}.xl button em{font-style:normal;color:var(--muted)}
+.ch-hd .ch-hd-r{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"av rad" "t t";align-items:center;gap:10px 12px}.ch-hd .ch-av{grid-area:av}.ch-hd .ch-hd-t{grid-area:t}
+.ch-rad{grid-area:rad;justify-self:center;width:100%;max-width:190px;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;text-align:center}.ch-rad svg{width:100%;height:auto;display:block}.ch-rad small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ch-hd .ch-gear{top:8px;right:8px}
+.fb,html body .app button.fb{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:10px 12px;border:0;border-radius:12px;background:var(--card2);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.fb-t{flex:1;min-width:0;display:grid}.fb-t small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.fb-t b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-bar{flex:none;width:64px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.fb-bar u{display:block;height:100%;background:var(--good)}.fb em{flex:none;font-style:normal;font-size:12px;font-weight:700}.fb i{flex:none;font-style:normal;font-size:12px;color:var(--muted)}
+.fs-r{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.fs-r i{flex:none;width:40px;font-style:normal;font-size:12px;font-weight:800;text-align:center;color:var(--muted)}.fs-r.on i{color:var(--good)}.fs-r.nx i{color:var(--accent)}
+.fs-r span{display:grid;min-width:0}.fs-r b{font-size:14px}.fs-r small{font-size:12px;color:var(--muted)}.fs-r.lk{opacity:.55}
+.lk-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}html body .app button.lk-s{display:grid}.lk-s{display:grid;justify-items:center;gap:3px;padding:4px 0;border:0;border-radius:10px;background:var(--card2);color:var(--fg);font:inherit;cursor:pointer;min-width:0}
+.lk-s .mini{width:44px;height:44px;display:grid;place-items:center;overflow:hidden;border-radius:8px}.lk-s .mini svg{width:44px;height:44px}.lk-s .mini b{font-size:15px;color:var(--muted)}.lk-s small{font-size:11px;color:var(--muted);white-space:nowrap}
+.lk-s.on{box-shadow:inset 0 0 0 1.5px var(--good)}.lk-s.cur{box-shadow:inset 0 0 0 2px var(--accent)}.lk-s.cur small{color:var(--accent);font-weight:700}
+.lk-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lk-o{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:12px;background:var(--card2);text-align:center}.lk-o .mini svg{width:72px;height:72px}.lk-o b{font-size:12.5px;line-height:1.2}.lk-o small{font-size:11px;color:var(--muted)}.lk-o.on{box-shadow:inset 0 0 0 2px var(--good)}.lk-o.off{opacity:.45}
+.wp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}html body .app button.wp-p{display:grid}.wp-p{position:relative;display:grid;justify-items:center;gap:2px;padding:10px 2px;border:0;border-radius:12px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer;box-shadow:var(--shadow,0 0 0 1px var(--line));min-width:0}
+.wp-p span{font-size:20px}.wp-p b{font-size:11.5px;line-height:1.15;text-align:center}.wp-p small{font-size:10px;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.wp-p i{position:absolute;top:4px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--bad,#e0564a);color:#fff;font-style:normal;font-size:10px;font-weight:800;display:grid;place-items:center}
+.bp-card.bp-in{padding:0;box-shadow:none;background:none}
+.wc{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:0;border-radius:var(--r,16px);background:var(--card);color:var(--fg);font:inherit;text-align:left;cursor:pointer;box-shadow:var(--shadow,0 0 0 1px var(--line))}
+.wc-i{font-size:22px}.wc-t{flex:1;min-width:0;display:grid}.wc-t b{font-size:15px}.wc-t small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wc>i{flex:none;font-style:normal;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--card2)}.wc>em{font-style:normal;color:var(--muted)}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -2338,7 +2353,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b330';
+const BUILD='b331';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -3586,7 +3601,8 @@ function lifeHero(){ try { const [qs]=qRange(THIS_Q), wk=weekMonday(THIS_WEEK), 
     ${nx&&view!=='learn'?`<button class="lf-r lf-nx" onclick="${nx.go}"><span>Next up<small>${esc(nx.t)}</small></span><b>→</b></button>`:''}</div>`; } catch(e){ return ''; } }
 const lifeTabs = () => `<div class="seg sec" style="display:flex;width:100%;overflow:hidden">${LIFE.map(([k,l])=>`<button class="${view===k?'on':''}" style="flex:1;min-width:0;padding:9px 2px;font-size:13px" onclick="go('${k}')">${l}</button>`).join('')}</div>`;
 const goalsTabs = () => `<div class="seg sec" style="display:flex;width:100%;overflow:hidden">${[['today','Today'],...GOALS].map(([k,l])=>`<button class="${view===k?'on':''}" style="flex:1;min-width:0;padding:9px 2px;font-size:13px" onclick="go('${k}')">${l}</button>`).join('')}</div>`;
-const go = v => { if (v === view && location.hash.slice(1) === v) { window.scrollTo({top:0, behavior:'smooth'}); return; } location.hash = v; };
+const go = v => { if (v==='city'||v==='bosses'){ chTab='world'; stMode='progress'; v='evolve'; if (view==='evolve'){ render(); window.scrollTo(0,0); return; } }   // b331: City + Bosses live in Character → World
+  if (v === view && location.hash.slice(1) === v) { window.scrollTo({top:0, behavior:'smooth'}); return; } location.hash = v; };
 
 function ring(pct, color, size=64){ const r=26, c=2*Math.PI*r; return `<div class="ring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" stroke="rgba(127,127,127,.2)"/><circle cx="32" cy="32" r="${r}" stroke="${color}" stroke-dasharray="${c}" stroke-dashoffset="${c - pct*c}"/></svg><div class="v">${Math.round(pct*100)}%</div></div>`; }
 const bar = (pct,color='var(--accent)') => `<div class="bar"><b style="width:${Math.round(clamp(pct,0,1)*100)}%;background:${color}"></b></div>`;
@@ -4315,6 +4331,17 @@ function renderSkill(){ const T=skBuild(skTree), n=T.by[skSel]; if(!n){ closeSki
     ${reqs.length?`<div class="tag" style="margin:14px 0 6px">Requires</div><div class="row" style="gap:6px">${reqs.map(r=>`<button class="chip" style="border:0;cursor:pointer;${r.on?`background:${T.c};color:#111`:''}" onclick="openSkill('${r.id}')">${r.on?'✓ ':''}${esc(r.name)}</button>`).join('')}</div>`:''}
     ${leads.length?`<div class="tag" style="margin:14px 0 6px">Leads to</div><div class="row" style="gap:6px">${leads.map(r=>`<button class="chip" style="border:0;cursor:pointer" onclick="openSkill('${r.id}')">${esc(r.name)}</button>`).join('')}</div>`:''}
     ${!n.avail?`<div class="help" style="margin-top:12px">Progress still counts while it’s locked. It lights up the moment everything before it is unlocked.</div>`:''}</div>`; }
+/* b331: one tree per area. Feats (real milestones) no longer have their own tree — they show as the "next point" bar above the talent
+   tree, and the full list is one tap away. Same feats, same points, same XP. */
+function featAll(a){ const A=areaInfo(a); return (A?A.trees:[]).flatMap(k=>{ const T=skBuild(k); return T.nodes.map(n=>({...n, c:T.c})); }); }
+function featBar(a){ const L=featAll(a), on=L.filter(n=>n.on).length, nx=L.filter(n=>n.avail&&!n.on).sort((p,q)=>q.pct-p.pct)[0];
+  return `<button class="fb" onclick="featsSheet('${a}')"><span class="fb-t"><small>Next point</small><b>${nx?esc(nx.name):'All feats done'}</b></span>${nx?`<span class="fb-bar"><u style="width:${Math.round(nx.pct*100)}%"></u></span><em>${Math.round(nx.pct*100)}%</em>`:''}<i>${on}/${L.length} ›</i></button>`; }
+function featsSheet(a){ const L=featAll(a), A=AREAS.find(x=>x.k===a), nx=L.filter(n=>n.avail&&!n.on).sort((p,q)=>q.pct-p.pct), dn=L.filter(n=>n.on), later=L.filter(n=>!n.avail&&!n.on);
+  const row=(n,st)=>`<div class="fs-r ${st}"><i>${st==='on'?'✓':st==='nx'?Math.round(n.pct*100)+'%':'·'}</i><span><b>${esc(n.name)}</b>${st==='nx'?`<small>${(+n.v||0).toLocaleString('en-US')} / ${(+n.t||0).toLocaleString('en-US')} ${esc(n.u||'')}</small>`:''}</span></div>`;
+  gSheet(`<div class="hdr"><h2>${esc(A.n)} feats</h2><span class="sub">${dn.length}/${L.length}</span></div><div class="sub" style="margin:-4px 0 10px">Each feat = 1 talent point.</div>
+    ${nx.length?`<div class="tag" style="margin:6px 0">Next</div>${nx.slice(0,6).map(n=>row(n,'nx')).join('')}`:''}
+    ${dn.length?`<div class="tag" style="margin:12px 0 6px">Done</div>${dn.map(n=>row(n,'on')).join('')}`:''}
+    ${later.length?`<div class="tag" style="margin:12px 0 6px">Later · ${later.length}</div>${later.slice(0,8).map(n=>row(n,'lk')).join('')}`:''}`); }
 function vSkills(){
   const AA=skArea?areaInfo(skArea):null, keys=AA?AA.trees:Object.keys(SK_TREES), all=keys.map(skBuild), T=all.find(t=>t.key===skTree)||all[0], rows=Math.max(...T.nodes.map(n=>n.row))+1, RH=100, H=rows*RH+24, X=[50,150,250], Y=r=>52+r*RH;
   const lines=T.nodes.flatMap(n=>n.req.map(r=>{ const a=T.by[r], lit=a.on&&n.on, half=a.on&&!n.on, x1=X[a.col], y1=Y(a.row), x2=X[n.col], y2=Y(n.row), my=(y1+y2)/2; return `<path d="M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}" fill="none" stroke="${lit?T.c:half?T.c:'currentColor'}" stroke-width="${lit?3:2}" ${lit?'':`stroke-dasharray="${half?'5 5':'2 6'}"`} opacity="${lit?1:half?.7:.25}" vector-effect="non-scaling-stroke"/>`; })).join('');
@@ -5169,6 +5196,7 @@ function vToday(){
       : `<div class="home3"><div><b class="num">${t3done}<span>/3</span></b><small>Top 3</small></div><div><b class="num">${hdone}<span>/${S.habits.length}</span></b><small>habits</small></div><div><b class="num">+${dayXpFor(curDay)}</b><small>XP ${isToday?'today':'that day'}</small></div></div>`}
   </div>
   ${isToday?syncWarn():''}
+  ${isToday?worldCard():''}
   <div class="card sec">
     <div class="hdr"><h2>${isToday?'Today':niceLong(curDay)}</h2>
       <div class="daynav"><button class="btn ghost sm" onclick="shiftDay(-1)">‹</button>${isToday?'':`<button class="btn ghost sm" onclick="curDay=TODAY;render()">today</button>`}<button class="btn ghost sm" onclick="shiftDay(1)" ${curDay>=TODAY?'disabled':''}>›</button></div></div>
@@ -5863,6 +5891,7 @@ const V_ = () => (S.vault ||= []);
 const vHas = () => !!(window.native && window.native.vault);
 function vSrc(f){ return vHas()?window.native.vault.src(f):f; }
 try { window.addEventListener('tega-vault', ()=>{ if (view==='model'&&mTab==='vault') render(); }); } catch(e){}
+try { window.addEventListener('tega-vault-progress', e=>{ const d=e.detail||{}; if (!d.total) return; const el=document.getElementById('toast'); if (!el) return; el.textContent=d.done>=d.total?`✓ ${d.total} moved in`:`Moving ${d.done+1} of ${d.total} into Tega…`; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'), d.done>=d.total?1500:60000); }); } catch(e){}
 async function vaultAdd(){ if (!vHas()){ toast('Open Tega.exe on your iPhone to move tapes in'); return; }
   const items=await window.native.vault.pick(); if (items===null){ toast('Update the app to use the tape vault'); return; } if (!items.length) return;
   const L=items.map(x=>({id:x.id, kind:x.kind, file:x.file, thumb:x.thumb||'', dur:x.dur||0, size:x.size||0, asset:x.asset||'', d:TODAY, cat:x.kind==='video'?'tape':'selfie'}));
@@ -7393,20 +7422,25 @@ function cityMore(){ const W=(()=>{ try { return world(); } catch(e){ return nul
   return `<div class="card sec hq-more" style="padding-top:6px;padding-bottom:6px">${W?lazyFold('hq_world','✈️ World',`${ws.cities} cities · ${ws.countries} countries`,()=>wmCard(W)+wmPassport(W)):''}
     ${lazyFold('hq_dates','📅 Dates he’s keeping',an?`${an} today`:'next up',()=>annCard())}
     ${lazyFold('hq_map','🗺️ Landmarks',`${lm.done.length} of ${lm.done.length+lm.todo.length}`,()=>{ const h=vJourney(); const t=document.createElement('template'); t.innerHTML=h; const c=[...t.content.children].find(e=>/The map/.test(e.querySelector('h2')?.textContent||'')); return c?c.outerHTML:''; })}</div>`; }
+/* b331: World = City + Bosses + Collection in one tab. The map is the screen; bosses sit on their buildings (tap → its card);
+   the places of the city are where the collection lives — quest board, shop, vault (loot & trophies), titles, season gate. */
+function worldCard(){ try { const L=bossList(), up=L.filter(b=>!b.dead), ch=chestsWaiting().length, Q=questLogData(), lead=up.slice().sort((a,b)=>a.pct-b.pct)[0];
+  return `<button class="wc sec" onclick="charGo('world')"><span class="wc-i">🏙️</span><span class="wc-t"><b>World</b><small>${up.length} boss${up.length===1?'':'es'} awake${lead?` · ${esc(lead.name.replace(/^The /,''))} at ${Math.round(lead.pct*100)}%`:''}</small></span>${ch?`<i>🎁 ${ch}</i>`:''}${Q.daily&&Q.weekly?'':'<i>📜 !</i>'}<em>›</em></button>`; } catch(e){ return ''; } }
+function worldPlaces(){ const Q=(()=>{ try { return questLogData(); } catch(e){ return {}; } })(), ch=(()=>{ try { return chestsWaiting().length; } catch(e){ return 0; } })(), g=(()=>{ try { return goldNow(); } catch(e){ return 0; } })(), tier=(()=>{ try { return seasonTrack().tier; } catch(e){ return 0; } })();
+  const P=[['📜','Quest board',`${Q.t3d||0}/3 today`,'questLogOpen()',Q.daily&&Q.weekly?'':'!'],['💰','Shop',`${g} gold`,'shopOpen()',''],['🎁','Vault',ch?`${ch} chest${ch===1?'':'s'}`:'loot & trophies','worldVault()',ch||''],
+    ['🏆','Titles',`${titlesAll().filter(t=>t[2]).length} earned`,'gSheetLive(trophiesBody)',''],[season().ic,'Season gate',`tier ${tier}/13`,'seasonOpen()','']];
+  return `<div class="wp sec">${P.map(([ic,t,sub,on,b])=>`<button class="wp-p" onclick="${on}"><span>${ic}</span><b>${t}</b><small>${sub}</small>${b?`<i>${b}</i>`:''}</button>`).join('')}</div>`; }
+function worldVault(){ chMode='trophies'; ME_MERGED=true; let h=''; try { h=vCards(); } finally { ME_MERGED=false; } gSheet(`<div class="hdr"><h2>🎁 Vault</h2></div>${h}`); }
 function vCity(){ const D=hqData(), CY=hqCity(D), B=cityBosses(), Q=questLogData(), lvl=levelFor(computeXP()), ch=chestsWaiting().length, pf=ptsFree();
   window.__cityMarks=1; setTimeout(()=>{ const box=document.getElementById('cy-mk'); if (!box||!HQI.boxes) return; const fq=ISO.P(HQ_FTN[0],HQ_FTN[1],38), qd=Q.daily&&Q.weekly;
     box.innerHTML=`<button class="cy-qm ${qd?'done':''}" style="left:${fq[0]/ISO.W*100}%;top:${fq[1]/ISO.H*100}%" onclick="questLogOpen()" aria-label="Quest board">📜<b>${qd?'✓':'!'}</b></button>`+(HQI._mk=[[fq[0]/ISO.W*100,fq[1]/ISO.H*100]],HQI.boxes).map(bx=>{ let b=D[bx.i], bo=B[b.a], L=HQ_LOT[b.k], rp=ISO.P(L[0]+L[2]/2, L[1]+L[3]/2, (b.lvl?hqH(b):4)+12), cx=rp[0]/ISO.W*100, ty=rp[1]/ISO.H*100; if (bo){ const hit=(x,y)=>HQI._mk.some(q=>Math.abs(q[0]-x)<9 && Math.abs(q[1]-y)<7); const o=[[0,0],[-9,0],[9,0],[0,-8],[-9,-6],[9,-6],[-9,6]].find(([dx,dy])=>!hit(cx+dx,ty+dy)&&cx+dx>5&&cx+dx<95)||[0,0]; cx+=o[0]; ty+=o[1]; HQI._mk.push([cx,ty]); }
     return bo?`<button class="cy-m ${bo.dead?'dead':''}" style="left:${cx}%;top:${ty}%;--c:${b.c};--p:${Math.round(bo.pct*100)}" onclick="hqTap(${bx.i})" aria-label="${b.n} · ${esc(bo.n)}"><span>${bossMini(bo.id,bo.dead)||(bo.dead?'💀':((TRACKS.find(t=>t.key===b.k)||{}).icon||bo.ic))}</span></button>`:''; }).join(''); },60);
   return `<div class="card sec cy-card"><div class="row between" style="padding:0 2px 6px"><span class="tag">🏙️ Your city · Year ${CY.year} of 5</span><span class="sub" style="font-size:11.5px">${CY.eraName}</span></div>
     <div class="cy-wrap">${hqLive()}<div id="cy-mk" class="cy-mk"></div></div>
-    <div class="sub" style="font-size:11.5px;text-align:center;margin-top:4px">The quest board stands on the fountain · bosses sit on their building</div></div>
-  <div class="cy-grid sec">
-    <button class="card cy-board" onclick="questLogOpen()"><div class="cy-pin">📜 QUEST BOARD ${Q.daily&&Q.weekly?'':'<span class="cy-bang">!</span>'}</div>
-      <div class="cy-q"><span>Daily</span><b class="${Q.daily?'ok':''}">${Q.t3d}/3</b></div><div class="cy-q"><span>Weekly</span><b class="${Q.weekly?'ok':''}">${Q.wDone}/${Q.wTot}</b></div><div class="cy-q"><span>Season</span><b>${Q.tier}/13</b></div></button>
-    <div class="card cy-house ${ch||pf?'glow':''}"><div class="cy-pin">🏠 YOUR HOUSE</div><div class="cy-hh"><button class="cy-av" onclick="charGo('overview')" aria-label="Character">${pfpMini(stageOf(lvl))}</button><div><b>Lv ${lvl}</b><small>💰 ${goldNow()} · 🛡️ ${shieldsLeft()}/3</small></div></div>
-      <div class="cy-hb"><button onclick="charGo('skills')">🌳 Skills${pf?`<i>${pf}</i>`:''}</button><button onclick="charGo('look')">✨ Evolve</button><button onclick="charGo('collection')">🏆 Loot${ch?`<i>${ch}</i>`:''}</button><button onclick="shopOpen()">💰 Shop</button><button onclick="stMode='settings';go('evolve')">⚙️ Settings</button><button onclick="gSheetLive(trophiesBody)">🏆 Titles</button></div></div></div>
+    </div>
+  ${worldPlaces()}
   <div class="card sec cy-awake"><div class="row between"><span class="tag">⚔️ Bosses awake</span><span class="sub">${Object.values(B).filter(b=>!b.dead).length} of ${Object.keys(B).length}</span></div>
-    <div class="cy-bl">${Object.entries(B).map(([a,b])=>`<button class="cy-b ${b.dead?'dead':''}" onclick="go('bosses')"><span>${bossMini(b.id,b.dead)||(b.dead?'💀':b.ic)}</span><b>${esc(b.n)}</b><i><u style="width:${Math.round(b.pct*100)}%"></u></i></button>`).join('')}</div></div>${cityMore()}`; }
+    <div class="cy-bl">${Object.entries(B).map(([a,b])=>`<button class="cy-b ${b.dead?'dead':''}" onclick="bossPeek('${b.id}')"><span>${bossMini(b.id,b.dead)||(b.dead?'💀':b.ic)}</span><b>${esc(b.n)}</b><i><u style="width:${Math.round(b.pct*100)}%"></u></i></button>`).join('')}</div></div>${cityMore()}`; }
 
 /* ---------- UI: Stats tab ---------- */
 function vRpgStats(){ const R=R_(), free=ptsFree(), P=perks(), F=rpgFx(TODAY), cls=classFor(THIS_Q), cq=classQuest(THIS_Q), T=titlesAll(), open=R.respec===THIS_Q+':open';
@@ -10392,8 +10426,7 @@ function areaSheet(){ const A=areaInfo(skArea); if(!A) return; const st=(()=>{ t
     <div class="ar-row"><span>Feats</span><b class="num">${A.on}/${A.tot}</b></div>${A.toNext>0?`<small class="sub">${A.toNext} more to LV ${A.lvl+1}${A.next?` · closest: ${esc(A.next.name)} (${Math.round(A.next.pct*100)}%)`:''}</small>`:'<small class="sub">Max level</small>'}
     ${st?`<div class="ar-row"><span>Last 30 days</span><b class="num">${st.v}%</b></div><small class="sub">${esc(st.sub)}</small>`:''}
     ${(AREA_VIEW[view]===A.k)?'':`<button class="btn ghost sm" style="margin:10px 0 4px" onclick="gSheetClose();${A.go}">Go to ${esc(A.n==='Social'?'Circle':A.n==='Mind'?'Today':A.n==='Body'?'Gym':A.n)} ›</button>`}
-    ${areaExtra(A.k)}<div class="seg tt-seg" role="tablist" style="margin:14px 0 10px"><button role="tab" aria-selected="${tAreaTab==='tree'}" class="${tAreaTab==='tree'?'on':''}" onclick="tAreaTab='tree';areaSheet()">🌳 Talents${tFree(A.k)?` · ${tFree(A.k)}`:''}</button><button role="tab" aria-selected="${tAreaTab!=='tree'}" class="${tAreaTab!=='tree'?'on':''}" onclick="tAreaTab='feats';areaSheet()">🏅 Feats</button></div>
-    ${tAreaTab==='tree'?tTree(A.k)+'<div class="help" style="margin-top:8px">Feats pay the points; each talent also needs a real deed. Tap a node.</div>':vSkills()}`); document.querySelector('#g-sheet .g-sheet')?.classList.add('ar-sheet'); }
+    ${areaExtra(A.k)}<div style="margin-top:14px">${featBar(A.k)}${tTree(A.k)}</div>`); document.querySelector('#g-sheet .g-sheet')?.classList.add('ar-sheet'); }
 
 /* ===================== automations (b185): things the app now just does ===================== */
 const AUTO_LOG = (S0=>S0)(null);
@@ -10824,8 +10857,8 @@ const PLACES=[['Today','home day habits top 3 check in',"go('today')",1],['Week 
   ['Gym','workout lift exercises body',"go('gym')",1],['Night stretch','yoga stretch mobility',"gTab='recovery';go('gym')"],
   ['Money','now checks landed split',"moneyTab='now';go('money')",1],['Money · accounts','bank balances net worth',"moneyTab='accounts';go('money')"],['Money · spending','budget transactions',"moneyTab='spending';go('money')"],['Money · taxes','tax buffer deductions',"moneyTab='taxes';go('money')"],
   ['Circle','friends people hangouts social',"go('social')",1],['Learning','learn lessons courses daily 10 review',"go('learn')",1],
-  ['Character','avatar level stats',"charGo('overview')",1],['Skill trees','talents skills points tree',"charGo('skills')",1],['Look','avatar outfit evolve style',"charGo('look')"],['Collection','loot chests trophies titles',"charGo('collection')"],
-  ['City','town map buildings',"go('city')"],['Bosses','boss fight',"go('bosses')"],['Shop','gold spend',"shopOpen()"],['Season','season pass tiers',"seasonOpen()"],
+  ['Character','avatar level stats',"charGo('overview')",1],['Skill trees','talents skills points tree',"charGo('skills')",1],['Look','avatar outfit evolve style',"charGo('look')"],['World','city map bosses loot chests trophies titles vault',"charGo('world')",1],
+  ['Shop','gold spend',"shopOpen()"],['Season','season pass tiers',"seasonOpen()"],
   ['Settings','preferences app sync backup theme appearance text size',"stMode='settings';setTab='app';go('evolve')",1],['Coach','ask tega claude chat help',"coachOpen()"]];
 function searchOpen(){ srQ=''; gSheet(`<div class="sr-top"><input class="inp" id="sr-in" placeholder="Search anything…" autocomplete="off" oninput="srQ=this.value;searchRender()"></div><div id="sr-out" class="sr-out"></div>`); const m=document.getElementById('g-sheet'); if (m) m.dataset.k='search'; setTimeout(()=>document.getElementById('sr-in')?.focus(),50); searchRender(); }
 function searchRender(){ const out=document.getElementById('sr-out'); if (!out) return; const q=srQ.trim().toLowerCase(); const pl=L=>L.map(([t,,act])=>`<button class="sr-r sr-pl" onclick="gSheetClose();${act.replace(/"/g,'&quot;')}"><b>${esc(t)}</b><small>›</small></button>`).join('');
@@ -11571,7 +11604,8 @@ function bossGo(id){ bossFocus=id; go('bosses'); setTimeout(()=>document.getElem
 function vBosses(){ const L=bossList(), up=L.filter(b=>!b.dead).length, mo=MON3[+TODAY.slice(5,7)-1], left=monthDays(TODAY.slice(0,7))-(+TODAY.slice(8,10));
   return `<div class="bp-head sec"><button class="btn ghost sm" onclick="stMode='progress';go('evolve')">‹ Profile</button><div><h1>⚔️ Bosses</h1><div class="sub">${up} awake · ${L.length-up} down · ${mo} gates close in ${left} day${left===1?'':'s'}</div></div></div>
     <div class="bp-jump sec">${L.map(b=>`<button style="--c:${b.c}" class="${b.dead?'dead':''}" onclick="document.getElementById('boss-${b.id}')?.scrollIntoView({behavior:'smooth',block:'start'})"><i>${b.dead?'💀':''}</i>${esc(b.name.replace(/^The /,''))}</button>`).join('')}</div>
-    ${L.map(b=>{ const pi=b.dead?b.phases.length-1:Math.max(0,b.phases.indexOf(b.phase));
+    ${L.map(bossCardHtml).join('')}`; }
+function bossCardHtml(b){ const pi=b.dead?b.phases.length-1:Math.max(0,b.phases.indexOf(b.phase));
       return `<div class="card sec bp-card ${b.dead?'dead':''} ${bossFocus===b.id?'focus':''}" id="boss-${b.id}" style="--c:${b.c}">
       <div class="row between"><span class="bp-area">${b.area}</span><span class="chip">${b.dead?'💀 Defeated':esc(b.phase)}</span></div>
       <h2 class="bp-name">${esc(b.name)}</h2><div class="bp-title">${esc(b.title)}</div>
@@ -11582,7 +11616,8 @@ function vBosses(){ const L=bossList(), up=L.filter(b=>!b.dead).length, mo=MON3[
       <div class="ab-grid"><div><div class="tag">⚔️ How to hit it</div>${b.how.map(([x,y])=>`<div class="row between ab-li"><span>${x}</span><b>${y}</b></div>`).join('')}</div>
         <div><div class="tag">🩸 Its attack</div><div class="ab-li"><b>${b.attack[0]}</b><div class="sub">${b.attack[1]}</div></div><div class="tag" style="margin-top:10px">🎁 Loot</div><div class="ab-li">${b.loot}</div></div></div>
       <details class="pc-edit"><summary>Battle log · ${b.hits.length}</summary>${b.hits.length?`<div class="hits">${b.hits.slice(0,12).map(h=>`<div><span class="sub num">${h.d?nice(h.d):'—'}</span><b class="num" style="color:${h.heal?'var(--bad)':'var(--good)'}">${h.v}</b><small class="sub">${esc(h.l||'')}</small></div>`).join('')}</div>`:'<div class="help keep">No hits yet.</div>'}</details>
-      <button class="btn sm" style="margin-top:12px;width:100%;justify-content:center" onclick="${b.go}">⚔️ Go hit it ›</button></div>`; }).join('')}`; }
+      <button class="btn sm" style="margin-top:12px;width:100%;justify-content:center" onclick="${b.go}">⚔️ Go hit it ›</button></div>`; }
+function bossPeek(id){ const b=bossList().find(x=>x.id===id); if (!b) return; bossFocus=id; gSheet(bossCardHtml(b).replace('card sec bp-card','bp-card bp-in')); }
 
 /* b228: new places you've eaten — every restaurant charge in the bank + Resy/OpenTable bookings; a place counts once, the first time it shows up */
 function spotKey(desc){ let s=String(desc||'').toUpperCase(); if (/VENDING|HUDSON ?NEWS|DOORDASH|UBER\s*\*?\s*EATS|GRUBHUB|SEAMLESS|POSTMATES|INSTACART/.test(s)) return null;
@@ -12703,7 +12738,10 @@ function charGo(t,a){ try { gSheetClose(); } catch(e){} chTab=t||'overview'; if 
   if (view==='evolve'){ render(); window.scrollTo(0,0); } else go('evolve'); }
 function charHead(){ const xp=computeXP(), lv=levelFor(xp), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1));   // streak, shields, gold and season live in the pills up top — not repeated here
   const pct=lv>=MAXLVL?100:Math.round((xp-lo)/Math.max(1,hi-lo)*100);
+  // b331: the 30-day shape sits beside you — the overview reads at a glance
+  const R=(()=>{ try { return csRadar(statAttrs()); } catch(e){ return ''; } })();
   return `<div class="card sec ch-hd"><div class="ch-hd-r"><button class="avatar ringed ch-av" style="--ringc:${ringCss(lv)}" onclick="levelScene(${lv})" aria-label="Replay your level-up">${avatarSVG(stageOf(lv),'smile',84,S.evo||{})}<span class="lvlpip num">${lv}</span></button>
+    ${R?`<div class="ch-rad cs" aria-label="Last 30 days by area">${R}<small>last 30 days</small></div>`:''}
     <button class="iconbtn ch-gear" onclick="stMode='settings';setTab='app';render();window.scrollTo(0,0)" aria-label="Settings">⚙️</button>
     <div class="ch-hd-t"><b>Lv ${lv} · ${esc(titleOf(lv))}</b>${titleNow()?`<div class="ttl-now">« ${esc(titleNow())} »</div>`:''}<div class="ch-xp"><u style="width:${pct}%"></u></div><small class="sub">${lv>=MAXLVL?'Max level':`${(hi-xp).toLocaleString()} XP to Lv ${lv+1} · ${weekXp(THIS_WEEK).toLocaleString()} this week`}</small></div></div>
     </div>`; }
@@ -12732,21 +12770,27 @@ function charAreas(){ const L=statAttrs(), A30=Object.fromEntries(L.map(a=>[a.n,
   const rows=AREAS.map(x=>{ const I=areaInfo(x.k), a=A30[x.k]||{v:0,sub:''}, stk=Object.keys(T_STAT).find(k=>T_STAT[k].includes(x.k)), f=tFree(x.k);
     const rank=x.k==='MONEY'?(()=>{ try { return moneyRank().r[1]; } catch(e){ return I.rank||''; } })():(I.rank||'');
     return `<button class="ch-row" style="--c:${x.c}" onclick="charGo('skills','${x.k}')" aria-label="${esc(x.n)}, level ${I.lvl}, open its talent tree"><span class="ch-r1"><b>${esc(x.n)}</b><span class="num">LV ${I.lvl}</span><small>${esc(rank)}</small>${stk?`<em>${stk} ${Math.max(0,statVal(stk))}</em>`:''}${f?`<i class="ch-pt">${f} pt${f===1?'':'s'}</i>`:'<i class="ch-go">›</i>'}</span>
-      <span class="ch-bar"><u style="width:${a.v}%"></u></span><small class="ch-sub">${a.v}% of a healthy month · ${esc(a.sub)}</small></button>`; }).join('');
-  return `<div class="card sec"><div class="hdr"><h2>Areas</h2><span class="sub">level · stat · last 30 days</span></div><div class="ch-ar">${rows}</div>
-    ${top.v>low.v?`<div class="cs-note" style="margin-top:10px">Strongest: <b style="color:${top.c}">${top.n}</b> · Weakest: <b style="color:${low.c}">${low.n}</b> — ${esc(low.sub)}</div>`:''}
-    ${infold('chradar','30-day shape','the same numbers as a radar',`<div class="cs" style="background:none;box-shadow:none;padding:0">${csRadar(L)}</div>`)}</div>`; }
+      <span class="ch-bar"><u style="width:${a.v}%"></u></span></button>`; }).join('');
+  return `<div class="card sec"><div class="hdr"><h2>Areas</h2></div><div class="ch-ar">${rows}</div>
+</div>`; }
 function charSkillsTab(){ const a=AREAS.some(x=>x.k===skArea)?skArea:AREAS[0].k; skArea=a; const A=areaInfo(a); if (A&&!A.trees.includes(skTree)) skTree=A.trees[0];
   const go=(AREA_VIEW&&Object.entries(AREA_VIEW).find(([v,k])=>k===a)||[])[0], cls=classFor(THIS_Q), cq=classQuest(THIS_Q);
   return `<div class="ch-ats sec" role="tablist">${AREAS.map(x=>`<button role="tab" aria-selected="${x.k===a}" class="${x.k===a?'on':''}" style="--c:${x.c}" onclick="skArea='${x.k}';render()">${esc(x.n.split(' ')[0])}${tFree(x.k)?`<i>${tFree(x.k)}</i>`:''}</button>`).join('')}</div>
     <div class="card sec ch-sk"><div class="row between" style="align-items:baseline;margin-bottom:10px"><div><b style="font-size:17px">${esc(A.n)}</b> <span class="sub">LV ${A.lvl} · ${esc(A.rank||'')}</span></div>${go?`<button class="linkbtn" onclick="go('${go}')">Go to ${esc(A.n==='Social'?'Circle':A.n.split(' ')[0])} ›</button>`:''}</div>
-      <div class="seg tt-seg" role="tablist" style="margin:0 0 10px"><button role="tab" aria-selected="${tAreaTab==='tree'}" class="${tAreaTab==='tree'?'on':''}" onclick="tAreaTab='tree';render()">🌳 Talents</button><button role="tab" aria-selected="${tAreaTab!=='tree'}" class="${tAreaTab!=='tree'?'on':''}" onclick="tAreaTab='feats';render()">🏅 Feats · ${A.on}/${A.tot}</button></div>
-      ${tAreaTab==='tree'?tTree(a)+`<div class="help" style="margin-top:8px">Feats pay the points (${A.toNext>0?`${A.toNext} more feat${A.toNext===1?'':'s'} to LV ${A.lvl+1}`:'max level'}); each talent also needs a real deed. Tap a node.</div>`:vSkills()}</div>
+      ${featBar(a)}${tTree(a)}</div>
     ${areaExtra(a)}
     ${cls?`<div class="card sec"><div class="hdr"><h2>Class · ${THIS_Q}</h2><span class="chip">${cls.ic} ${cls.name}</span></div><div class="sub">${esc(cls.sig)}</div>${cq?`<div class="row between" style="font-size:13px;margin-top:8px"><span>🗡️ Class quest · ${esc(cq.label)}</span><b class="num">${cq.n}/${cq.target}</b></div>`:''}<div class="help" style="margin-top:6px">From next quarter your specializations above do this job.</div></div>`:''}`; }
-function charLookTab(){ if (!['build','custom'].includes(chMode)) chMode='build';
-  const seg=`<div class="seg sec" style="display:flex;width:100%;overflow:hidden">${[['build','Build'],['custom','Style']].map(([k,l])=>`<button class="${chMode===k?'on':''}" style="flex:1;min-width:0;padding:8px 2px;font-size:12px" onclick="chMode='${k}';render()">${l}</button>`).join('')}</div>`;
-  ME_MERGED=true; try { return seg+vCharacter(); } finally { ME_MERGED=false; } }
+/* b331: Look is one screen — your evolutions as a row of nine (picked ones show, the next one glows; tap any to see its three looks),
+   then rings and backgrounds. The old Build/Style split and the route builder are gone. */
+function charLookTab(){ chMode='custom'; ME_MERGED=true; try { return lookEvo()+vCharacter(); } finally { ME_MERGED=false; } }
+function lookEvo(){ const real=levelFor(computeXP()), E=S.evo||{}, L=[2,3,4,5,6,7,8,9,10], nxt=L.find(l=>!E[l]);
+  const slot=l=>{ const pk=E[l], cur=l===nxt; return `<button class="lk-s ${pk?'on':''} ${cur?'cur':''}" onclick="lookPick(${l})" aria-label="Evolution at level ${evoLevel(l)}${pk?', '+esc(EVO[l][pk].name):''}"><span class="mini">${pk?avatarSVG(l,'smile',44,E):'<b>?</b>'}</span><small>Lv ${evoLevel(l)}</small></button>`; };
+  return `<div class="card sec lk"><div class="hdr"><h2>Evolutions</h2><span class="sub">${L.filter(l=>E[l]).length}/9</span></div><div class="lk-strip">${L.map(slot).join('')}</div>
+    ${nxt?`<div class="sub" style="font-size:12.5px;margin-top:8px">${real>=evoLevel(nxt)?`Lv ${evoLevel(nxt)} evolution ready`:`Next at Lv ${evoLevel(nxt)} · ${Math.max(0,xpForLevel(evoLevel(nxt))-computeXP()).toLocaleString()} XP away`}</div>`:''}</div>`; }
+function lookPick(l){ const E=S.evo||{}, pk=E[l], real=levelFor(computeXP());
+  gSheet(`<div class="hdr"><h2>Lv ${evoLevel(l)} · ${esc(LEVELS[l-1]||'')}</h2><span class="sub">${pk?'picked':real>=evoLevel(l)?'ready':'preview'}</span></div>
+    <div class="lk-opts">${Object.entries(PATHS).map(([k,p])=>`<div class="lk-o ${pk===k?'on':''} ${pk&&pk!==k?'off':''}"><span class="mini">${avatarSVG(l,'smile',96,{...E,[l]:k})}</span><b>${p.icon} ${esc(EVO[l][k].name)}</b><small>${esc(p.name)}</small></div>`).join('')}</div>
+    <div class="sub" style="margin-top:10px">${pk?'Locked in.':`You pick when you reach Lv ${evoLevel(l)}.`}</div>`); }
 function charCollTab(){ const ch=(()=>{ try { return chestsWaiting().length; } catch(e){ return 0; } })(), Q=(()=>{ try { return questLogData(); } catch(e){ return {}; } })();
   const b=(ic,t,sub,on,badge)=>`<button class="ch-tile" onclick="${on}"><span>${ic}</span><b>${t}</b><small>${sub}</small>${badge?`<i>${badge}</i>`:''}</button>`;
   const grid=`<div class="ch-tiles sec">${b('🏆','Trophies & titles',`${titlesAll().filter(t=>t[2]).length} titles`,'gSheetLive(trophiesBody)')}${b('📜','Quest log',`${Q.t3d||0}/3 today`,'questLogOpen()')}${b('💰','Shop',`${(()=>{ try { return goldNow(); } catch(e){ return 0; } })()} gold`,'shopOpen()')}${b(season().ic,'Season',`tier ${(()=>{ try { return seasonTrack().tier; } catch(e){ return 0; } })()}/13`,'seasonOpen()')}${b('⚔️','Bosses','who’s awake',"go('bosses')")}${b('🏙️','Your City','year by year',"go('city')")}</div>`;
@@ -12759,10 +12803,10 @@ function vEvolve(){
   if (stMode==='settings' && setTab==='trophies'){ chTab='collection'; stMode='progress'; setTab='app'; }
   if (!['progress','settings'].includes(stMode)) stMode='progress';
   if (stMode==='settings') return `<div class="row between sec" style="margin-bottom:6px"><button class="linkbtn" onclick="stMode='progress';render();window.scrollTo(0,0)">‹ Character</button><span class="tag">Settings</span></div>`+vSettings();
-  if (!['overview','skills','look','collection'].includes(chTab)) chTab='overview';
-  const pts=ptsFree(), T=[['overview','Overview'],['skills',`Skills${pts?` <i class="ch-tp">${pts}</i>`:''}`],['look','Look'],['collection','Collection']];
+  if (chTab==='collection') chTab='world'; if (!['overview','skills','look','world'].includes(chTab)) chTab='overview';
+  const pts=ptsFree(), T=[['overview','Overview'],['skills',`Skills${pts?` <i class="ch-tp">${pts}</i>`:''}`],['look','Look'],['world','World']]; if (chTab==='collection') chTab='world';
   const seg=`<div class="seg sec ch-tabs" role="tablist" style="display:flex;width:100%;overflow:hidden">${T.map(([k,l])=>`<button role="tab" aria-selected="${chTab===k}" class="${chTab===k?'on':''}" style="flex:1 1 auto;min-width:0;padding:9px 4px;font-size:12px" onclick="chTab='${k}';render();window.scrollTo(0,0)">${l}</button>`).join('')}</div>`;
-  const body = chTab==='skills'?charSkillsTab():chTab==='look'?charLookTab():chTab==='collection'?charCollTab():
+  const body = chTab==='skills'?charSkillsTab():chTab==='look'?charLookTab():chTab==='world'?vCity():
     charHead()+charAreas()+actFeed()+foldCards(statDrop(vStats(),['Furthest behind','Money','Bench time'])+tellsCard()+rivalCard(), ['Consistency','XP per week','Shadow','Your tells','Records'], '', {Consistency:`${[...Array(30)].filter((_,i)=>dayActive(addDays(TODAY,-i))).length} of the last 30 days`, Records:`best streak ${bestDailyStreak()}`})
     +`<button class="btn ghost sm sec" style="width:100%;justify-content:center;margin-top:4px" onclick="stMode='settings';setTab='app';render();window.scrollTo(0,0)">⚙️ Settings</button>`;
   return seg+body;

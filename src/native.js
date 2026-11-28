@@ -380,6 +380,8 @@ LocalNotifications.addListener('localNotificationActionPerformed', safe('notific
   appCall('tegaNotifAction', actionId === 'tap' ? 'open' : actionId, ex);
 }));
 try { Promise.resolve(TegaNative.addListener('shortcut', ({ id }) => appCall('tegaShortcut', id))).catch(() => {}); } catch (e) {}
+// b331: tape vault import progress → the app shows "Moving 3 of 12…"
+try { Promise.resolve(TegaNative.addListener('vaultProgress', d => { try { window.dispatchEvent(new CustomEvent('tega-vault-progress', { detail: d })); } catch (e) {} })).catch(() => {}); } catch (e) {}
 async function takePending() { const r = await tn('takePending'); for (const id of (r && r.ids) || []) appCall('tegaShortcut', id);
   const ib = await tn('getShared', { key: 'inbox' }); try { const L = ib && ib.value ? JSON.parse(ib.value) : []; if (L.length) { await tn('setShared', { key: 'inbox', value: '[]' }); appCall('tegaInbox', L); } } catch (e) {} }
 tn('setShortcuts', { items: [
