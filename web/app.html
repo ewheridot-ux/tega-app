@@ -773,8 +773,8 @@ html body .app .lt.lp button.lt-n{position:relative;transform:none;width:100%;he
 html body .app .qr{display:flex;align-items:center;gap:8px;width:100%;margin:6px 0 0;padding:7px 4px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--muted);font:inherit;font-size:13px;text-align:left;cursor:pointer;min-height:0}
 .qr>i{flex:none;font-style:normal;font-size:14px;opacity:.85}.qr>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg);opacity:.8}.qr>em{flex:none;font-style:normal;font-size:12px}.qr>u{flex:none;text-decoration:none;opacity:.6}
 .qr.on>span{opacity:.6}.qr+.qr{margin-top:0;border-top:1px solid var(--line)}
-.cy-pl{position:absolute;transform:translate(-50%,2px);display:inline-flex;align-items:center;gap:3px;padding:2px 7px 2px 4px;border:0;border-radius:99px;background:rgba(14,14,24,.82);color:#fff;font:inherit;font-size:10.5px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.4);z-index:3}
-.cy-pl span{font-size:12px}.cy-pl i{font-style:normal;min-width:14px;height:14px;padding:0 3px;border-radius:99px;background:#e0564a;font-size:9.5px;display:grid;place-items:center}html body .app button.cy-pl{display:inline-flex;min-height:0}
+.cy-pi i{position:absolute;right:-5px;top:-5px;font-style:normal;min-width:15px;height:15px;padding:0 3px;border-radius:99px;background:#e0564a;color:#fff;font-size:9.5px;font-weight:800;display:grid;place-items:center}
+.cy-pls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:8px}.cy-pi{position:relative;border:0;border-radius:10px;padding:7px 2px 6px;background:var(--card2,rgba(127,127,127,.1));color:inherit;font:inherit;font-size:11.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}.cy-pi span{font-size:17px;line-height:1}html body .app button.cy-pi{display:flex;min-height:0}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -7437,14 +7437,21 @@ function worldPlaces(){ const Q=(()=>{ try { return questLogData(); } catch(e){ 
     ['🏆','Titles',`${titlesAll().filter(t=>t[2]).length} earned`,'gSheetLive(trophiesBody)',''],[season().ic,'Season gate',`tier ${tier}/13`,'seasonOpen()','']];
   return `<div class="wp sec">${P.map(([ic,t,sub,on,b])=>`<button class="wp-p" onclick="${on}"><span>${ic}</span><b>${t}</b><small>${sub}</small>${b?`<i>${b}</i>`:''}</button>`).join('')}</div>`; }
 function worldVault(){ chMode='trophies'; ME_MERGED=true; let h=''; try { h=vCards(); } finally { ME_MERGED=false; } gSheet(`<div class="hdr"><h2>🎁 Vault</h2></div>${h}`); }
+// b331: every map marker (quest board, bosses) — the places are tapped on the building itself, named in the row under the map — laid out in one pass, in screen px, so no two touch
+function cityMarks(D,B,Q){ const box=document.getElementById('cy-mk'), W=box.offsetWidth||330, H=box.offsetHeight||W*ISO.H/ISO.W, k=W/ISO.W, R=17, GAP=2*R+4, put=[], out=[];
+  const place=(ax,ay,html)=>{ const C=[[0,0]]; for (let r=1;r<=6;r++) for (const a of [-90,-135,-45,180,0,-160,-20,135,45,90]) C.push([Math.cos(a*Math.PI/180)*r*14, Math.sin(a*Math.PI/180)*r*14]);
+    for (const [dx,dy] of C){ const x=ax+dx, y=ay+dy; if (x<R+3||x>W-R-3||y<R+3||y>H-R-3) continue; if (put.some(q=>Math.max(Math.abs(q[0]-x),Math.abs(q[1]-y))<GAP)) continue; /* markers are squares: compare edges, not centres */ put.push([x,y]); out.push(html(x/W*100,y/H*100)); return; } };
+  const fq=ISO.P(HQ_FTN[0],HQ_FTN[1],38), qd=Q.daily&&Q.weekly;
+  place(fq[0]*k, fq[1]*k, (x,y)=>`<button class="cy-qm ${qd?'done':''}" style="left:${x}%;top:${y}%" onclick="questLogOpen()" aria-label="Quest board">📜<b>${qd?'✓':'!'}</b></button>`);
+  for (const bx of (HQI.boxes||[])){ const b=D[bx.i], bo=B[b.a], L=HQ_LOT[b.k]; if (!bo||!L) continue; const rp=ISO.P(L[0]+L[2]/2, L[1]+L[3]/2, (b.lvl?hqH(b):4)+12);
+    place(rp[0]*k, rp[1]*k, (x,y)=>`<button class="cy-m ${bo.dead?'dead':''}" style="left:${x}%;top:${y}%;--c:${b.c};--p:${Math.round(bo.pct*100)}" onclick="hqTap(${bx.i})" aria-label="${b.n} · ${esc(bo.n)}"><span>${bossMini(bo.id,bo.dead)||(bo.dead?'💀':((TRACKS.find(t=>t.key===b.k)||{}).icon||bo.ic))}</span></button>`); }
+  return out.join(''); }
 function vCity(){ const D=hqData(), CY=hqCity(D), B=cityBosses(), Q=questLogData(), lvl=levelFor(computeXP()), ch=chestsWaiting().length, pf=ptsFree();
   window.__cityMarks=1; setTimeout(()=>{ const box=document.getElementById('cy-mk'); if (!box||!HQI.boxes) return; const fq=ISO.P(HQ_FTN[0],HQ_FTN[1],38), qd=Q.daily&&Q.weekly;
-    box.innerHTML=`<button class="cy-qm ${qd?'done':''}" style="left:${fq[0]/ISO.W*100}%;top:${fq[1]/ISO.H*100}%" onclick="questLogOpen()" aria-label="Quest board">📜<b>${qd?'✓':'!'}</b></button>`+(()=>{ const put=[]; return Object.entries(HQ_PLACE).map(([k,pl])=>{ const L=pl.L, p=ISO.P(L[0]+L[2]/2,L[1]+L[3]+.2,0), ic=k==='season'?season().ic:pl.ic, ch=k==='vault'?chestsWaiting().length:0;
-      let x=p[0]/ISO.W*100, y=p[1]/ISO.H*100; const o=[[0,0],[0,5.5],[0,-5.5],[-12,2.5],[12,2.5],[0,11]].find(([dx,dy])=>!put.some(q=>Math.abs(q[0]-(x+dx))<17&&Math.abs(q[1]-(y+dy))<5))||[0,0]; x=Math.min(86,Math.max(14,x+o[0])); y+=o[1]; put.push([x,y]);
-      return `<button class="cy-pl" style="left:${x}%;top:${y}%" onclick="${pl.go}" aria-label="${pl.n}"><span>${ic}</span>${pl.n}${ch?`<i>${ch}</i>`:''}</button>`; }).join(''); })()+(HQI._mk=[[fq[0]/ISO.W*100,fq[1]/ISO.H*100],...Object.values(HQ_PLACE).map(pl=>{ const L=pl.L, p=ISO.P(L[0]+L[2]/2,L[1]+L[3]+.2,0); return [p[0]/ISO.W*100,p[1]/ISO.H*100]; })],HQI.boxes).map(bx=>{ let b=D[bx.i], bo=B[b.a], L=HQ_LOT[b.k], rp=ISO.P(L[0]+L[2]/2, L[1]+L[3]/2, (b.lvl?hqH(b):4)+12), cx=rp[0]/ISO.W*100, ty=rp[1]/ISO.H*100; if (bo){ const hit=(x,y)=>HQI._mk.some(q=>Math.abs(q[0]-x)<9 && Math.abs(q[1]-y)<7); const o=[[0,0],[-9,0],[9,0],[0,-8],[-9,-6],[9,-6],[-9,6]].find(([dx,dy])=>!hit(cx+dx,ty+dy)&&cx+dx>5&&cx+dx<95)||[0,0]; cx+=o[0]; ty+=o[1]; HQI._mk.push([cx,ty]); }
-    return bo?`<button class="cy-m ${bo.dead?'dead':''}" style="left:${cx}%;top:${ty}%;--c:${b.c};--p:${Math.round(bo.pct*100)}" onclick="hqTap(${bx.i})" aria-label="${b.n} · ${esc(bo.n)}"><span>${bossMini(bo.id,bo.dead)||(bo.dead?'💀':((TRACKS.find(t=>t.key===b.k)||{}).icon||bo.ic))}</span></button>`:''; }).join(''); },60);
+    box.innerHTML=cityMarks(D,B,Q); },60);
   return `<div class="card sec cy-card"><div class="row between" style="padding:0 2px 6px"><span class="tag">🏙️ Your city · Year ${CY.year} of 5</span><span class="sub" style="font-size:11.5px">${CY.eraName}</span></div>
     <div class="cy-wrap">${hqLive()}<div id="cy-mk" class="cy-mk"></div></div>
+    <div class="cy-pls">${Object.entries(HQ_PLACE).map(([k,pl])=>{ const n=k==='vault'?chestsWaiting().length:0; return `<button class="cy-pi" onclick="hqPlaceFlash('${k}');${pl.go}"><span>${k==='season'?season().ic:pl.ic}</span>${pl.n}${n?`<i>${n}</i>`:''}</button>`; }).join('')}</div>
     </div>
   <div class="card sec cy-awake"><div class="row between"><span class="tag">⚔️ Bosses awake</span><span class="sub">${Object.values(B).filter(b=>!b.dead).length} of ${Object.keys(B).length}</span></div>
     <div class="cy-bl">${Object.entries(B).map(([a,b])=>`<button class="cy-b ${b.dead?'dead':''}" onclick="bossPeek('${b.id}')"><span>${bossMini(b.id,b.dead)||(b.dead?'💀':b.ic)}</span><b>${esc(b.n)}</b><i><u style="width:${Math.round(b.pct*100)}%"></u></i></button>`).join('')}</div></div>${cityMore()}`; }
@@ -10276,8 +10283,12 @@ function hqSprMeta(b){ const t=hqTier(b), m=t&&PXT[b.k+'_'+t]; if (!m) return nu
   return {key:b.k+'_'+t, m, x:cx-sw/2, y:bot-sh, w:sw, h:sh, top:Math.round(sh-(w+d)*2)}; }
 // b331: the World places as PixelLab sprites (shop stall, round-door vault, domed trophy hall, autumn gate), sized to their lot
 function hqPlaceSpr(){ return Object.entries(HQ_PLACE).map(([k,pl])=>{ const m=window.PXT&&PXT['place_'+k]; if (!m) return null; const [x,y,w,d]=pl.L, lw=(w+d)*8*(pl.sc||1), sc=lw/m.w;
-  const cx=(ISO.P(x,y+d)[0]+ISO.P(x+w,y)[0])/2, bot=ISO.P(x+w,y+d)[1]+1; return {key:'place_'+k, x:cx-m.w*sc/2, y:bot-m.h*sc, w:m.w*sc, h:m.h*sc, dep:x+y+w+d}; }).filter(Boolean); }
-function hqSprImg(key, night){ let e=HQS[key]; if (!e){ e=HQS[key]={ok:false}; const im=new Image(); im.onload=()=>{ e.img=im; try { const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const x=c.getContext('2d'); x.drawImage(im,0,0); const D=x.getImageData(0,0,c.width,c.height), a=D.data;
+  const cx=(ISO.P(x,y+d)[0]+ISO.P(x+w,y)[0])/2, bot=ISO.P(x+w,y+d)[1]+1; return {key:'place_'+k, k, x:cx-m.w*sc/2, y:bot-m.h*sc, w:m.w*sc, h:m.h*sc, dep:x+y+w+d, px:[Math.round(m.w*sc/HQ_DENS), Math.round(m.h*sc/HQ_DENS)]}; }).filter(Boolean); }
+// area buildings draw at ~0.95 city px per art px; a sprite drawn finer than that reads as "higher res" than its neighbours, so it is resampled down to match
+const HQ_DENS=.95;
+function hqPxDown(im, tw, th){ const c=document.createElement('canvas'); c.width=tw; c.height=th; const x=c.getContext('2d'); x.imageSmoothingEnabled=true; try { x.imageSmoothingQuality='high'; } catch(e){} x.drawImage(im,0,0,tw,th);
+  try { const D=x.getImageData(0,0,tw,th), a=D.data; for (let i=3;i<a.length;i+=4) a[i]=a[i]>=120?255:0; x.putImageData(D,0,0); } catch(e){} return c; }
+function hqSprImg(key, night, px){ let e=HQS[key]; if (!e){ e=HQS[key]={ok:false}; const im=new Image(); im.onload=()=>{ const base=px&&px[0]<im.width?hqPxDown(im,px[0],px[1]):im; e.img=base; try { const c=document.createElement('canvas'); c.width=base.width; c.height=base.height; const x=c.getContext('2d'); x.drawImage(base,0,0); const D=x.getImageData(0,0,c.width,c.height), a=D.data;
       for (let i=0;i<a.length;i+=4){ const r=a[i],g=a[i+1],bb=a[i+2]; const lit=r>190&&g>140&&bb<150&&r>bb+60; if (!lit){ a[i]=r*.42+8; a[i+1]=g*.42+6; a[i+2]=bb*.5+26; } else { a[i]=255; a[i+1]=Math.min(255,g+30); a[i+2]=120; } }
       x.putImageData(D,0,0); e.night=c; } catch(err){} e.ok=true; HQI.key=null; }; im.src=PXT[key].src; } return e.ok?(night&&e.night?e.night:e.img):null; }
 function hqH(b){ const sm=hqSprMeta(b); if (sm) return sm.top; return hqH0(b); }
@@ -10319,7 +10330,11 @@ function hqBoxes(D){ const {P}=ISO; return D.map(b=>{ const L=HQ_LOT[b.k]; if(!L
   const pts=[P(x,y,h+10),P(x+w,y,h),P(x+w,y+d,0),P(x,y+d,0),P(x,y+d,h)]; const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]); return {i:b.i, k:b.k, x0:Math.min(...xs)-1, x1:Math.max(...xs)+1, y0:Math.min(...ys)-6, y1:Math.max(...ys)+1, depth:x+w+y+d, door:x+w/2}; }).filter(Boolean); }
 function hqHit(ev, c){ const r=c.getBoundingClientRect(), ax=(ev.clientX-r.left)*ISO.W/r.width, ay=(ev.clientY-r.top)*ISO.H/r.height;
   { const f=ISO.P(HQ_FTN[0],HQ_FTN[1],8); if (Math.abs(ax-f[0])<14 && Math.abs(ay-f[1])<14){ questLogOpen(); return; } }
-  const hit=(HQI.boxes||[]).filter(b=>ax>=b.x0&&ax<=b.x1&&ay>=b.y0&&ay<=b.y1).sort((a,b)=>b.depth-a.depth)[0]; if (hit) hqTap(hit.i); }
+  const pl=hqPlaceSpr().filter(m=>ax>=m.x+2&&ax<=m.x+m.w-2&&ay>=m.y+3&&ay<=m.y+m.h).map(m=>({place:m.k, depth:m.dep}));
+  const hit=(HQI.boxes||[]).filter(b=>ax>=b.x0&&ax<=b.x1&&ay>=b.y0&&ay<=b.y1).concat(pl).sort((a,b)=>b.depth-a.depth)[0]; if (!hit) return;
+  if (hit.place){ hqPlaceFlash(hit.place); return new Function(HQ_PLACE[hit.place].go)(); } hqTap(hit.i); }
+// tapping a place's name under the map lifts that building for a moment, so the row and the map read as one thing
+function hqPlaceFlash(k){ HQI.flash={k, t:performance.now()}; }
 function hqCarSprite(){ if (HQI.carC) return HQI.carC; const B=new ISO.Buf(); const {P}=ISO; // tiny iso car, drawn once off-screen near grid origin
   B.box(0,0,1.1,.6,1,3,{top:'#ff5a7a',left:'#d63a5e',right:'#a82848'},'#1c1a28'); B.box(.25,.1,.6,.45,4,2,{top:'#bfeaff',left:'#7fc6e8',right:'#5aa0c4'},'#1c1a28');
   const c=document.createElement('canvas'); c.width=ISO.W; c.height=ISO.H; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(B.d.buffer), ISO.W, ISO.H),0,0); HQI.carC=c; HQI.carO=P(0,0,0); return c; }
@@ -10346,7 +10361,8 @@ function hqFrame(c, now){ const D=HQI.D; if (!D) return; const art=HQI.art ||= (
   // to screen, crisp
   devFit(c, c.offsetWidth||360, (c.offsetWidth||360)*ISO.H/ISO.W); const x=c.getContext('2d'); x.imageSmoothingEnabled=false; x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,c.width,c.height); x.drawImage(art,0,0,c.width,c.height);
   { const k=c.width/ISO.W, L2=D.map(b=>{ const m=hqSprMeta(b), A=HQ_LOT[b.k]; return m&&A?{...m, dep:A[0]+A[1]+A[2]+A[3]}:null; }).filter(Boolean).concat(hqPlaceSpr()).sort((a,b)=>a.dep-b.dep);
-    for (const m of L2){ const im=hqSprImg(m.key, night); if (im) x.drawImage(im, Math.round(m.x*k), Math.round(m.y*k), Math.round(m.w*k), Math.round(m.h*k)); } }
+    const fl=HQI.flash&&now-HQI.flash.t<700?HQI.flash.k:null, lift=fl?Math.round(Math.sin((now-HQI.flash.t)/700*Math.PI)*3*k):0;
+    for (const m of L2){ const im=hqSprImg(m.key, night, m.px); if (!im) continue; const up=m.k&&m.k===fl?lift:0; if (up) x.filter='brightness(1.25)'; x.drawImage(im, Math.round(m.x*k), Math.round(m.y*k)-up, Math.round(m.w*k), Math.round(m.h*k)); if (up) x.filter='none'; } }
   x.drawImage(pl,0,0,c.width,c.height);
   }
 function hqWalker(x, c, now){ const k=c.width/ISO.W, W=HQI.hw, D=HQI.D; if (!PXW.me_walk || !pxwReady('me_walk')) return;

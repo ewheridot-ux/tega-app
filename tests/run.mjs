@@ -123,14 +123,16 @@ const cy = await page.evaluate(async () => {
   document.querySelector('.pfp-sm')?.click(); await w(700);
   r.char = view === 'evolve' && chTab === 'overview' && document.querySelectorAll('.ch-tabs button').length === 4 && document.querySelectorAll('.ch-row').length === 7;
   chTab = 'world'; render(); await w(700);
-  r.view = view === 'evolve' && chTab === 'world' ? 'world' : view; r.markers = document.querySelectorAll('#cy-mk .cy-m').length; r.quest = !!document.querySelector('#cy-mk .cy-qm');
-  r.places = document.querySelectorAll('#view .cy-pl').length === 4; r.bossSheet = (() => { document.querySelector('#view .cy-b')?.click(); const ok = !!document.querySelector('#g-sheet .bp-card'); gSheetClose(); return ok; })();
+  r.view = view === 'evolve' && chTab === 'world' ? 'world' : view; r.markers = document.querySelectorAll('#cy-mk .cy-m:not(.cy-mp)').length; r.quest = !!document.querySelector('#cy-mk .cy-qm');
+  r.places = hqPlaceSpr().length === 4 && document.querySelectorAll('#view .cy-pi').length === 4 && !document.querySelector('#view .cy-mp');
+  r.noOverlap = (() => { const m = [...document.querySelectorAll('#view .cy-mk > button')].map(e => e.getBoundingClientRect()); r.nMk = m.length; return m.length >= 2 && m.every((a, i) => m.every((b, j) => j <= i || a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)); })(); r.bossSheet = (() => { document.querySelector('#view .cy-b')?.click(); const ok = !!document.querySelector('#g-sheet .bp-card'); gSheetClose(); return ok; })();
   document.querySelector('#cy-mk .cy-qm')?.click(); await w(200); r.qlog = !!document.querySelector('#g-sheet .ql-s'); gSheetClose();
   charGo('overview'); await w(300); r.noDup = !document.querySelector('#view .hq-iso') && !/BOSSES/i.test(document.querySelector('#view')?.innerText.slice(0, 4000) || '');
   go('city'); await w(300); r.cityRoute = view === 'evolve' && chTab === 'world'; go('bosses'); await w(200); r.bossRoute = view === 'evolve' && chTab === 'world'; return r;
 });
 ok('your picture opens the Character screen; City + Bosses + Collection are its World tab (old links land there)', cy.char && cy.view === 'world' && cy.cityRoute && cy.bossRoute, JSON.stringify({ char: cy.char, view: cy.view, city: cy.cityRoute, bosses: cy.bossRoute })); ok('bosses float on their buildings', cy.markers >= 3, String(cy.markers));
-ok('quest board marker on the fountain opens the quest log', cy.quest && cy.qlog); ok('World: places are buildings on the map (shop, vault, titles, season gate + the quest board); a boss opens as a card', cy.places && cy.bossSheet);
+ok('quest board marker on the fountain opens the quest log', cy.quest && cy.qlog); ok('World: places are buildings on the map (shop, vault, titles, season gate + the quest board); a boss opens as a card', cy.places && cy.bossSheet, JSON.stringify({ places: cy.places, sheet: cy.bossSheet }));
+ok('World map: no two markers overlap (quest board, bosses)', cy.noOverlap, String(cy.nMk));
 ok('town and bosses not repeated on the Character page', cy.noDup);
 // changes made while away pop on the next open
 await page.evaluate(() => { const x0=computeXP(); for (let i=0;i<200 && computeXP()<=x0;i++) S.wins.push({id:'popT'+i, d:TODAY, text:'test win'}); saveLocal(); });   // something new (XP never drops, so re-ticking an old habit adds nothing)
