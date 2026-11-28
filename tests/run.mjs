@@ -743,8 +743,8 @@ const one = await page.evaluate(async () => { const r = {}, w = ms => new Promis
   go('money'); await w(150); r.noXl = !document.querySelector('#view .xl');
   S.wins.push({ id: 'tlw', d: TODAY, text: 'timeline test win' }); charGo('overview'); await w(200); r.timeline = !!document.querySelector('#view .act') && actItems(TODAY).some(x => /timeline test win/.test(x.t)); S.wins = S.wins.filter(x => x.id !== 'tlw');
   go('money'); await w(120); coachOpen(); await w(120); r.coach = /Money page/.test(coachWhere()); gSheetClose();
-  go('today'); await w(150); r.quiet = !!document.querySelector('#view .qr.wc') && !document.querySelector('#view .wc-t'); return r; });
-ok('no "Connected to" rows; timeline from every page; page-aware coach; World/Learning/stretch are quiet one-line rows on Today', Object.values(one).every(Boolean), JSON.stringify(one));
+  go('today'); await w(150); r.todayOnly = !document.querySelector('#view .wc'); return r; });   // b331: Today is for today — World lives in Character
+ok('no "Connected to" rows; timeline from every page; page-aware coach; no World row on Today', Object.values(one).every(Boolean), JSON.stringify(one));
 // b330: nothing a page draws ends up outside #view (an extra </div> once pushed Character's cards out of the page)
 const leak = await page.evaluate(async () => { const bad = [], w = ms => new Promise(z => setTimeout(z, ms));
   for (const v of ['today', 'week', 'quarter', 'year', 'vision', 'social', 'learn', 'model', 'content', 'datum', 'gym', 'money', 'city', 'bosses']) { go(v); await w(120); const x = [...document.getElementById('app').children].filter(e => !['topbar', 'pills', 'nav', 'sw-ghost'].some(c => e.classList.contains(c)) && e.id !== 'view'); if (x.length) bad.push(v + ':' + x[0].className); }
