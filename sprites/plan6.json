@@ -954,5 +954,26 @@
 "size": 96,
 "iso": true,
 "desc": "isometric pixel art glowing cyan digital billboard on two black posts, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_financial_3b",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art grand fully upgraded landmark bank headquarters, tall marble building with many white columns, a big gold coin emblem and banners, mint green and white colour scheme, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_hustle_3b",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art grand fully upgraded landmark maker factory workshop, three storeys with big garage doors, rooftop crane and glowing neon sign, lime green colour scheme, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_well_b",
+"kind": "image",
+"size": 96,
+"iso": true,
+"desc": "isometric pixel art small round stone water well with a tiny wooden roof on two posts, a rope and a wooden bucket, no house, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
 }
 ]
