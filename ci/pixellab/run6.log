@@ -1,5 +1,3 @@
-balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":740.7,"total":2000.0}}
-image hd_financial_3b {'type': 'generations', 'generations': 1.0}
-image hd_hustle_3b {'type': 'generations', 'generations': 1.0}
-image hd_well_b {'type': 'generations', 'generations': 1.0}
-balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":737.7,"total":2000.0}}
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":737.7,"total":2000.0}}
+image hd_lot {'type': 'generations', 'generations': 1.0}
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":736.7,"total":2000.0}}
