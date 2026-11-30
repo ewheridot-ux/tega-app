@@ -1,3 +1,19 @@
-balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":737.7,"total":2000.0}}
-image hd_lot {'type': 'generations', 'generations': 1.0}
-balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":736.7,"total":2000.0}}
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":736.7,"total":2000.0}}
+image hd_towna_se {'type': 'generations', 'generations': 1.0}
+anim hd_towna_se_walk 7 frames 48 48
+image hd_towna_nw {'type': 'generations', 'generations': 1.0}
+anim hd_towna_nw_walk 7 frames 48 48
+image hd_townb_se {'type': 'generations', 'generations': 1.0}
+anim hd_townb_se_walk 7 frames 48 48
+image hd_townb_nw {'type': 'generations', 'generations': 1.0}
+anim hd_townb_nw_walk 7 frames 48 48
+image hd_cloud_1 {'type': 'generations', 'generations': 1.0}
+image hd_cloud_2 {'type': 'generations', 'generations': 1.0}
+image hd_sun {'type': 'generations', 'generations': 1.0}
+image hd_moon {'type': 'generations', 'generations': 1.0}
+image hd_place_season_b {'type': 'generations', 'generations': 1.0}
+image hd_tree_fall_b {'type': 'generations', 'generations': 1.0}
+image hd_tree_winter_b {'type': 'generations', 'generations': 1.0}
+image hd_tree_spring_b {'type': 'generations', 'generations': 1.0}
+image hd_tree_summer_b {'type': 'generations', 'generations': 1.0}
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":719.5,"total":2000.0}}
