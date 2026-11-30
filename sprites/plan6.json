@@ -982,5 +982,126 @@
 "size": 128,
 "iso": true,
 "desc": "isometric pixel art empty building lot under construction: bare dirt on a small square base, a low orange and white safety fence around it, a small yellow crane, a pile of bricks and a wooden sign, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_towna_se",
+"kind": "image",
+"size": 48,
+"view": "low top-down",
+"direction": "south-east",
+"desc": "pixel art small townsperson, young man with short dark brown hair, wearing a plain white t-shirt and blue jeans and brown shoes, simple friendly proportions, full body standing, same style as an isometric cozy city-builder game, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_towna_se_walk",
+"kind": "anim",
+"from": "hd_towna_se",
+"action": "walking forward, smooth walk cycle, arms swinging, same direction",
+"frames": 6
+},
+{
+"id": "hd_towna_nw",
+"kind": "image",
+"size": 48,
+"view": "low top-down",
+"direction": "north-west",
+"desc": "pixel art small townsperson, young man with short dark brown hair, wearing a plain white t-shirt and blue jeans and brown shoes, simple friendly proportions, full body standing, same style as an isometric cozy city-builder game, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_towna_nw_walk",
+"kind": "anim",
+"from": "hd_towna_nw",
+"action": "walking forward, smooth walk cycle, arms swinging, same direction",
+"frames": 6
+},
+{
+"id": "hd_townb_se",
+"kind": "image",
+"size": 48,
+"view": "low top-down",
+"direction": "south-east",
+"desc": "pixel art small townsperson, young woman with a long brown ponytail, wearing a plain white t-shirt and blue jeans and brown shoes, simple friendly proportions, full body standing, same style as an isometric cozy city-builder game, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_townb_se_walk",
+"kind": "anim",
+"from": "hd_townb_se",
+"action": "walking forward, smooth walk cycle, arms swinging, same direction",
+"frames": 6
+},
+{
+"id": "hd_townb_nw",
+"kind": "image",
+"size": 48,
+"view": "low top-down",
+"direction": "north-west",
+"desc": "pixel art small townsperson, young woman with a long brown ponytail, wearing a plain white t-shirt and blue jeans and brown shoes, simple friendly proportions, full body standing, same style as an isometric cozy city-builder game, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_townb_nw_walk",
+"kind": "anim",
+"from": "hd_townb_nw",
+"action": "walking forward, smooth walk cycle, arms swinging, same direction",
+"frames": 6
+},
+{
+"id": "hd_cloud_1",
+"kind": "image",
+"size": 96,
+"h": 48,
+"desc": "pixel art single fluffy white cumulus cloud, soft light blue shading underneath, sky decoration for a cozy city-builder game, detailed high-resolution pixel art, clean shapes, transparent background"
+},
+{
+"id": "hd_cloud_2",
+"kind": "image",
+"size": 96,
+"h": 48,
+"desc": "pixel art small long flat white cloud, soft light blue shading underneath, sky decoration for a cozy city-builder game, detailed high-resolution pixel art, clean shapes, transparent background"
+},
+{
+"id": "hd_sun",
+"kind": "image",
+"size": 48,
+"desc": "pixel art bright warm yellow sun with short soft rays, sky decoration for a cozy city-builder game, detailed high-resolution pixel art, transparent background"
+},
+{
+"id": "hd_moon",
+"kind": "image",
+"size": 48,
+"desc": "pixel art pale cream crescent moon with a soft glow, sky decoration for a cozy city-builder game, detailed high-resolution pixel art, transparent background"
+},
+{
+"id": "hd_place_season_b",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art ornate town square entrance archway: two clean carved stone pillars with a curved wooden sign beam across the top, decorated with a seasonal orange leaf garland and two small hanging lanterns, open walkway underneath, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_tree_fall_b",
+"kind": "image",
+"size": 96,
+"iso": true,
+"desc": "isometric pixel art single tall slender conifer-shaped deciduous tree with orange and red autumn leaves, brown trunk, small grass patch at its base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_tree_winter_b",
+"kind": "image",
+"size": 96,
+"iso": true,
+"desc": "isometric pixel art single tall slender conifer-shaped deciduous tree with bare branches covered in snow, brown trunk, small grass patch at its base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_tree_spring_b",
+"kind": "image",
+"size": 96,
+"iso": true,
+"desc": "isometric pixel art single tall slender conifer-shaped deciduous tree with pink cherry blossoms, brown trunk, small grass patch at its base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_tree_summer_b",
+"kind": "image",
+"size": 96,
+"iso": true,
+"desc": "isometric pixel art single tall slender conifer-shaped deciduous tree with lush green leaves, brown trunk, small grass patch at its base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
 }
 ]
