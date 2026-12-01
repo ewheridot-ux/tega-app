@@ -7483,10 +7483,11 @@ function worldVault(){ chMode='trophies'; ME_MERGED=true; let h=''; try { h=vCar
 function cityMarks(D,B,Q){ const box=document.getElementById('cy-mk'), W=box.offsetWidth||330, H=box.offsetHeight||W*ISO.H/ISO.W, k=W/ISO.W, R=13, GAP=2*R+2, put=[], out=[];
   const place=(ax,ay,html)=>{ const C=[[0,0]]; for (let r=1;r<=6;r++) for (const a of [-90,-135,-45,180,0,-160,-20,135,45,90]) C.push([Math.cos(a*Math.PI/180)*r*14, Math.sin(a*Math.PI/180)*r*14]);
     for (const [dx,dy] of C){ const x=ax+dx, y=ay+dy; if (x<R+3||x>W-R-3||y<R+3||y>H-R-3) continue; if (put.some(q=>Math.max(Math.abs(q[0]-x),Math.abs(q[1]-y))<GAP)) continue; /* markers are squares: compare edges, not centres */ put.push([x,y]); out.push(html(x/W*100,y/H*100)); return; } };
+  for (const m of hqPlaceSpr()) if (m.k!=='season') put.push([(m.x+m.w/2)*k, (m.y+m.h*.55)*k]);   /* keep boss icons off the Shop, Vault and Titles so tapping those buildings opens them */
   const fm=(HQI.spr||[]).find(m=>/fountain/.test(m.key)), fq=fm?[fm.x+fm.w*.2, fm.y+fm.h*.42]:ISO.P(HQ_FTN[0],HQ_FTN[1],30*ISO.Z), qd=Q.daily&&Q.weekly;
   place(fq[0]*k, fq[1]*k, (x,y)=>`<button class="cy-qm ${qd?'done':''}" style="left:${x}%;top:${y}%" onclick="questLogOpen()" aria-label="Quest board">📜<b>${qd?'✓':'!'}</b></button>`);
   for (const bx of (HQI.boxes||[])){ const b=D[bx.i], bo=B[b.a], L=HQ_LOT[b.k]; if (!bo||!L) continue; const rp=ISO.P(L[0]+L[2]/2, L[1]+L[3]/2, (b.lvl?hqH(b):4*ISO.Z)+15*ISO.Z);
-    place(rp[0]*k, rp[1]*k, (x,y)=>`<button class="cy-m ${bo.dead?'dead':''}" style="left:${x}%;top:${y}%;--c:${b.c};--p:${Math.round(bo.pct*100)}" onclick="hqTap(${bx.i})" aria-label="${b.n} · ${esc(bo.n)}"><span>${bossMini(bo.id,bo.dead)||(bo.dead?'💀':((TRACKS.find(t=>t.key===b.k)||{}).icon||bo.ic))}</span></button>`); }
+    place(rp[0]*k, rp[1]*k, (x,y)=>`<button class="cy-m ${bo.dead?'dead':''}" style="left:${x}%;top:${y}%;--c:${b.c};--p:${Math.round(bo.pct*100)}" onclick="bossPeek('${bo.id}')" aria-label="${esc(bo.n)} — ${b.n} boss"><span>${bossMini(bo.id,bo.dead)||(bo.dead?'💀':((TRACKS.find(t=>t.key===b.k)||{}).icon||bo.ic))}</span></button>`); }
   return out.join(''); }
 function vCity(){ const D=hqData(), CY=hqCity(D), B=cityBosses(), Q=questLogData(), lvl=levelFor(computeXP()), ch=chestsWaiting().length, pf=ptsFree();
   window.__cityMarks=1; setTimeout(()=>{ const box=document.getElementById('cy-mk'); if (!box||!HQI.boxes) return; const fq=ISO.P(HQ_FTN[0],HQ_FTN[1],38), qd=Q.daily&&Q.weekly;
@@ -7495,7 +7496,7 @@ function vCity(){ const D=hqData(), CY=hqCity(D), B=cityBosses(), Q=questLogData
     <div class="cy-wrap">${hqLive()}<div id="cy-mk" class="cy-mk"></div></div>
     <div class="cy-pls">${Object.entries(HQ_PLACE).map(([k,pl])=>{ const n=k==='vault'?chestsWaiting().length:0; return `<button class="cy-pi" onclick="hqPlaceFlash('${k}');${pl.go}"><span>${k==='season'?season().ic:pl.ic}</span>${pl.n}${n?`<i>${n}</i>`:''}</button>`; }).join('')}</div>
     </div>
-  <div class="card sec cy-awake"><div class="row between"><span class="tag">⚔️ Bosses awake</span><span class="sub">${Object.values(B).filter(b=>!b.dead).length} of ${Object.keys(B).length}</span></div>
+  <div class="card sec cy-awake"><div class="row between"><span class="tag">⚔️ Bosses awake</span><button class="linkbtn" onclick="bossAll()">${Object.values(B).filter(b=>!b.dead).length} of ${Object.keys(B).length} · All ›</button></div>
     <div class="cy-bl">${Object.entries(B).map(([a,b])=>`<button class="cy-b ${b.dead?'dead':''}" onclick="bossPeek('${b.id}')"><span>${bossMini(b.id,b.dead)||(b.dead?'💀':b.ic)}</span><b>${esc(b.n)}</b><i><u style="width:${Math.round(b.pct*100)}%"></u></i></button>`).join('')}</div></div>${cityMore()}`; }
 
 /* ---------- UI: Stats tab ---------- */
@@ -11856,7 +11857,9 @@ function bossCardHtml(b){ const pi=b.dead?b.phases.length-1:Math.max(0,b.phases.
         <div><div class="tag">🩸 Its attack</div><div class="ab-li"><b>${b.attack[0]}</b><div class="sub">${b.attack[1]}</div></div><div class="tag" style="margin-top:10px">🎁 Loot</div><div class="ab-li">${b.loot}</div></div></div>
       <details class="pc-edit"><summary>Battle log · ${b.hits.length}</summary>${b.hits.length?`<div class="hits">${b.hits.slice(0,12).map(h=>`<div><span class="sub num">${h.d?nice(h.d):'—'}</span><b class="num" style="color:${h.heal?'var(--bad)':'var(--good)'}">${h.v}</b><small class="sub">${esc(h.l||'')}</small></div>`).join('')}</div>`:'<div class="help keep">No hits yet.</div>'}</details>
       <button class="btn sm" style="margin-top:12px;width:100%;justify-content:center" onclick="${b.go}">⚔️ Go hit it ›</button></div>`; }
-function bossPeek(id){ const b=bossList().find(x=>x.id===id); if (!b) return; bossFocus=id; gSheet(bossCardHtml(b).replace('card sec bp-card','bp-card bp-in')); }
+// b332: every boss, one sheet — awake ones first
+function bossAll(){ const L=bossList().slice().sort((a,b)=>(a.dead?1:0)-(b.dead?1:0)); gSheet(`<span class="tag">⚔️ Bosses</span><h2 class="g-sh-t">${L.filter(b=>!b.dead).length} awake · ${L.filter(b=>b.dead).length} beaten</h2>`+L.map(b=>bossCardHtml(b).replace('card sec bp-card','bp-card bp-in')).join('')); }
+function bossPeek(id){ const L=bossList(), b=L.find(x=>x.id===id)||L.find(x=>x.id===String(id).replace(/^ab_/,'')); if (!b) return; /* the city calls area bosses ab_<area> */ bossFocus=b.id; gSheet(bossCardHtml(b).replace('card sec bp-card','bp-card bp-in')); }
 
 /* b228: new places you've eaten — every restaurant charge in the bank + Resy/OpenTable bookings; a place counts once, the first time it shows up */
 function spotKey(desc){ let s=String(desc||'').toUpperCase(); if (/VENDING|HUDSON ?NEWS|DOORDASH|UBER\s*\*?\s*EATS|GRUBHUB|SEAMLESS|POSTMATES|INSTACART/.test(s)) return null;

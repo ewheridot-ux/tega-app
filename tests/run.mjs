@@ -785,6 +785,15 @@ const shx = await page.evaluate(async () => { const r = {}, t0 = TODAY, M = mSta
   const e = mAll().find(x => x.id === 'Atest'); r.editSticks = e && e.c === 'Emailco Paris' && e.s === 'confirmed' && e.tm === '9 AM';
   mSheetClose(); return r; });
 ok('shorthand: client initials + your corrections are read; any booking can be edited and the edit survives the next sync', Object.values(shx).every(Boolean), JSON.stringify(shx));
+// b332: every tappable thing on the World tab opens something — each boss (map icon + list row), each place, the quest board
+const wt = await page.evaluate(async () => { go('city'); await new Promise(z => setTimeout(z, 1500)); const r = { boss: [], place: [] };
+  const opened = sel => { const g = document.getElementById('g-sheet') || document.querySelector('.modal:not(#lvs):not(.evo-m)'); const ok = !!(sel ? document.querySelector('#g-sheet ' + sel) : g); try { gSheetClose(); } catch (e) {} document.querySelectorAll('.modal').forEach(e => e.remove()); return ok; };
+  const nB = document.querySelectorAll('.cy-b, #cy-mk .cy-m').length, nP = document.querySelectorAll('.cy-pi').length;   // re-find after each tap: the page re-renders
+  for (let i = 0; i < nB; i++) { const b = document.querySelectorAll('.cy-b, #cy-mk .cy-m')[i]; b && b.click(); r.boss.push(opened('.bp-card')); go('city'); await new Promise(z => setTimeout(z, 150)); }
+  for (let i = 0; i < nP; i++) { const b = document.querySelectorAll('.cy-pi')[i]; b && b.click(); r.place.push(opened()); go('city'); await new Promise(z => setTimeout(z, 150)); }
+  const q = document.querySelector('.cy-qm'); q && q.click(); r.quest = opened(); bossAll(); r.all = document.querySelectorAll('#g-sheet .bp-card').length === bossList().length; gSheetClose();
+  return r; });
+ok('World tab: every boss icon and row opens its boss, every place opens, quest board opens, All bosses lists them all', wt.boss.length > 0 && wt.boss.every(Boolean) && wt.place.length === 4 && wt.place.every(Boolean) && wt.quest && wt.all, JSON.stringify(wt));
 ok('no errors anywhere', errors.length === 0, errors[0]);
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');
