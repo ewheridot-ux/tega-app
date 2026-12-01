@@ -3587,7 +3587,7 @@ const _secY={}, secOf=v=>LIFE.some(([k])=>k===v)||v==='life'?'life':GOALS.some((
 window.addEventListener('hashchange', () => { const v=location.hash.slice(1); if(VIEWS.includes(v)){ const from=secOf(view), to=secOf(v); if (from!==to) _secY[from]={y:scrollY, t:Date.now()};
   view=v; _navR=true; render(); const ky=_swY!=null&&Date.now()-_swYt<1500, m=_secY[to];
   if (ky) scrollTo(0,_swY); else if (from!==to && m && Date.now()-m.t<6e5) scrollTo(0,m.y); else window.scrollTo(0,0); _swY=null; } });   // b300: a tab change keeps your scroll; a new section starts at the top
-const GOALS = [['week','Week'],['quarter','Quarterly'],['year','Yearly'],['vision','5-Year']];
+const GOALS = [['week','Week'],['quarter','Quarter'],['year','Year'],['vision','5-Year']];
 // b290: Life = the real categories that aren't work: your people, the side hustle, and what you're learning
 const LIFE = [['social','Circle'],['learn','Learning']];   // b317: Hustle moved into Learning
 let lLast = 'social';
@@ -11187,7 +11187,7 @@ function inboxFile(kind){ const x=_inbox.shift(); if (!x) return; const u=x.url|
 /* ===================== b198: press-and-hold a bottom tab for its quick actions ===================== */
 const TAB_GO=(v,set)=>()=>{ try { set&&set(); } catch(e){} go(v); render(); };
 const NAV_QA={
-  today:[['✓','Check in',()=>{ go('today'); setTimeout(openCheckin,250); }],['!','Add deadline',()=>{ go('today'); setTimeout(dlAddOpen,250); }],['★','New quest',()=>openQuick()],['◎','Quarterly',TAB_GO('quarter')],['↻','Sunday review',()=>openReview()]],
+  today:[['✓','Check in',()=>{ go('today'); setTimeout(openCheckin,250); }],['!','Add deadline',()=>{ go('today'); setTimeout(dlAddOpen,250); }],['★','New quest',()=>openQuick()],['◎','Quarter',TAB_GO('quarter')],['↻','Sunday review',()=>openReview()]],
   life:[['◍','Circle',TAB_GO('social')],['✎','Learning',TAB_GO('learn')]],
   model:[['◉','Now',TAB_GO('model',()=>mTab='now')],['▤','Bookings',TAB_GO('model',()=>mTab='book')]],
   content:[['▶','Log a post',()=>{ go('content'); setTimeout(()=>openLog('post'),250); }],['◇','Ideas',TAB_GO('content',()=>ctTab='ideas')],['▦','Plan',TAB_GO('content',()=>ctTab='plan')]],

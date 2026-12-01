@@ -202,7 +202,7 @@ const hz = await page.evaluate(() => { const r = {}, H = ensureHustle(), keep = 
   const f = document.createElement('form'); f.innerHTML = '<input name="mins" value="60"><input name="note" value="x">'; projLog({ preventDefault() { }, target: f }, 'pNew'); r.newXp = computeXP() > x1; r.src = !!ksrc('proj:pNew');
   H.log = H.log.filter(l => l.id !== 'hzT'); H.ships = H.ships.filter(l => l.id !== 'hzS'); _mVer++; commit({ skipXp: true }); r.xpKept = computeXP() >= xBefore;
   const k = JSON.parse(keep); S.hustle = k.h; S.learn = k.l; S.quarters = k.q; S.weeklyTemplate = k.w; _mVer++; commit({ skipXp: true }); go('city'); return r; }).catch(e => ({ err: String(e) }));
-await page.waitForFunction(() => document.querySelectorAll('.cy-m').length > 3, null, { timeout: 4000 }).catch(() => {});
+await page.waitForFunction(() => document.querySelectorAll('.cy-m').length > 3, null, { timeout: 12000 }).catch(() => {});   // markers wait for the city's sprites; slow CI needs longer
 const hzCity = await page.evaluate(() => [...document.querySelectorAll('.cy-m')].map(e=>e.getAttribute('aria-label')).join('|'));
 ok('Hustle is gone as a category (Life, tracks, areas, bosses)', hz.noNav, JSON.stringify(hz));
 ok('old side-hustle items move to the Learning track', hz.retracked, JSON.stringify(hz));
