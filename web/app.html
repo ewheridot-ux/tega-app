@@ -786,9 +786,12 @@ html body .app .qr{display:flex;align-items:center;gap:8px;width:100%;margin:6px
 html body .row.between>.sub{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* a card header's side note gives way before the page does */
 html body .tx-card{grid-template-columns:minmax(0,1fr)}   /* the tax card's column can't be pushed wider than the screen */
 html body .card.sec>button.btn.sm{white-space:normal;height:auto;line-height:1.3;padding-top:8px;padding-bottom:8px}   /* long button labels wrap inside the button */
-.rd-l{display:grid;gap:8px}.rd-i{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:start;padding:11px 12px;border-radius:14px;background:var(--card2);opacity:.55;cursor:pointer}.rd-i.on{opacity:1;box-shadow:inset 0 0 0 1.5px var(--good)}
+.rd-l{display:grid;gap:8px}.rd-i{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 12px;border-radius:14px;background:var(--card2);opacity:.55;cursor:pointer}.rd-i.on{opacity:1;box-shadow:inset 0 0 0 1.5px var(--good)}
 .rd-i>input{margin-top:3px;width:18px;height:18px;accent-color:var(--good)}.rd-ic{font-size:20px;line-height:1.1}.rd-b{display:grid;gap:2px;min-width:0}.rd-b small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.rd-b b{font-size:15px;overflow-wrap:anywhere}.rd-b em{font-style:normal;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}.rd-b .inp{margin-top:6px;padding:8px 10px}
 html body button.tx-cta{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;width:100%;margin:0 0 12px;padding:11px 14px;border:0;border-radius:14px;background:var(--card2);color:inherit;text-align:left;cursor:pointer;min-height:0}.tx-cta span{grid-row:1/3;font-size:22px}.tx-cta b{font-size:15px}.tx-cta small{color:var(--muted);font-size:12px}
+.mm-ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}.mm-ed label{display:grid;gap:3px;font-size:11.5px;color:var(--muted);min-width:0}.mm-ed .w{grid-column:1/-1}.mm-ed .inp{width:100%;min-width:0}
+html body .app button.rd-e,html body button.rd-e{border:0;background:none;color:var(--muted);font-size:15px;padding:2px 4px;cursor:pointer;min-height:0;display:block}
+.rd-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:8px}.rd-f label{display:grid;gap:2px;font-size:11px;color:var(--muted);min-width:0}.rd-f .inp{padding:7px 9px;font-size:14px;width:100%;min-width:0}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -5735,9 +5738,9 @@ function mAll0(){
   const dup=e=>known.some(k=>{ const kc=(k.c+' '+(k.p||'')).toLowerCase(); if(!w1(e.c)||!kc.includes(w1(e.c))) return false; return (k.d||[]).some(x=>e.d.some(y=>Math.abs(daysBetween(x,y))<=1)); });
   const auto=Object.values(M.auto||{}).filter(e=>!seedTh.has(e.th) && e.d && e.d.length && !dup(e));
   const SI=stmtIndex();
-  return [...MODEL_SEED.map(e=>MODEL_FIX[e.id]?{...e,...MODEL_FIX[e.id]}:e), ...MODEL_STMT_ADD, ...TRAVEL_ADD, ...auto, ...(M.add||[])].map(e0=>{ let e=e0; if (e.t==='job'){ const key=stmtClient(e.c)+'|'+(e.d||[])[0], iv=SI.inv[key], pd=SI.paid[key]; if (iv||pd){ e={...e, inv:(iv&&iv.inv)||(pd&&pd.inv), stNet:iv?iv.net:undefined, paidOn:pd?pd.on:undefined, payId:pd?pd.pay:undefined}; if (!e.rn && iv) e.rn=Math.round(iv.net/0.8/100)*100; if (e.s==='unknown') e.s='completed'; } } const s=M.st[e.id]||e.s; const d=(e.d||[]).slice().sort(); const end=d[d.length-1]||'';
+  return [...MODEL_SEED.map(e=>MODEL_FIX[e.id]?{...e,...MODEL_FIX[e.id]}:e), ...MODEL_STMT_ADD, ...TRAVEL_ADD, ...auto, ...(M.add||[])].map(e0=>{ let e=M.ed&&M.ed[e0.id]?{...e0,...M.ed[e0.id]}:e0; if (e.t==='job'){ const key=stmtClient(e.c)+'|'+(e.d||[])[0], iv=SI.inv[key], pd=SI.paid[key]; if (iv||pd){ e={...e, inv:(iv&&iv.inv)||(pd&&pd.inv), stNet:iv?iv.net:undefined, paidOn:pd?pd.on:undefined, payId:pd?pd.pay:undefined}; if (!e.rn && iv) e.rn=Math.round(iv.net/0.8/100)*100; if (e.s==='unknown') e.s='completed'; } } const s=M.st[e.id]||e.s; const d=(e.d||[]).slice().sort(); const end=d[d.length-1]||'';
     let s2=s; if ((s==='confirmed'||s==='scheduled') && end && end<TODAY) s2 = e.t==='job'?'completed':'attended';
-    const al=MALIAS.find(([re])=>re.test(e.c||'')); return {...e, c: al?al[1]:e.c, d, s:s2, start:d[0]||'', end, days:e.n||d.length||1}; });
+    const al=!(M.ed&&M.ed[e.id]&&M.ed[e.id].c)&&MALIAS.find(([re])=>re.test(e.c||'')); return {...e, c: al?al[1]:e.c, d, s:s2, start:d[0]||'', end, days:e.n||d.length||1}; });
 }
 const mShortRate = r => { const m=String(r).match(/(£|€|\$)?\s?\d[\d,.]*\s?(k|K)?(\s?(euros|eur))?/); return m ? (m[1]||(/£|€|euro/i.test(r)?'':'$'))+m[0].replace(/^(£|€|\$)?\s?/,'').replace(/\s?euros?/i,'€').trim() : r.slice(0,10); };
 /* MALIAS: in the private seed block (b330) */
@@ -5815,9 +5818,30 @@ function mSheet(id){
     ${pipe}${outcome}
     <div class="mm-kvs">${det.map(([k,v])=>`<div class="mm-kv"><span>${k}</span><span>${esc(v)}</span></div>`).join('')}</div>
     ${noteBox}
-    <div class="row" style="gap:6px;flex-wrap:wrap">${e.url?`<a class="btn" href="${e.url}" target="_blank" rel="noopener">📎 Open the email</a>`:''}${e.t==='job'&&e.end<TODAY?`<button class="btn ghost sm" onclick="mSet('${id}','cancelled');mSheetClose()">${e.s==='cancelled'?'Undo':'Didn\'t happen'}</button>`:''}${id.startsWith('U')?`<button class="btn ghost sm" onclick="mDel('${id}');mSheetClose()">Delete</button>`:''}</div>
+    <div class="row" style="gap:6px;flex-wrap:wrap">${e.url?`<a class="btn" href="${e.url}" target="_blank" rel="noopener">📎 Open the email</a>`:''}${e.t==='job'&&e.end<TODAY?`<button class="btn ghost sm" onclick="mSet('${id}','cancelled');mSheetClose()">${e.s==='cancelled'?'Undo':'Didn\'t happen'}</button>`:''}<button class="btn ghost sm" onclick="mEdit('${id}')">✏️ Edit</button>${/^[UX]/.test(id)?`<button class="btn ghost sm" onclick="mDel('${id}');mSheetClose()">Delete</button>`:''}</div>
   </div>`;
 }
+// b332: edit any booking. Added ones change in place; ones from email/history keep your changes in M.ed (the next sync can't undo them).
+const M_STAT=[['confirmed','Confirmed'],['option','Option / hold'],['unknown','Pending'],['cancelled','Cancelled']];
+function mEdit(id){ const e=mAll().find(x=>x.id===id); if (!e) return; const m=document.getElementById('mms'); if (!m) return; const d=e.d||[], st=M_STAT.some(([k])=>k===e.s)?e.s:(e.s==='completed'||e.s==='attended'?'confirmed':'unknown');
+  m.innerHTML=`<div class="card mm-sheet"><div class="row between"><span class="tag">Edit booking</span><button class="x" onclick="mSheet('${id}')" aria-label="Back">✕</button></div>
+    <form class="mm-ed" onsubmit="return mEditSave(event,'${id}')">
+      <label>Client<input class="inp" name="c" value="${esc(e.c||'')}" required></label>
+      <label>Type<select class="inp" name="t">${Object.entries(MT).map(([k,[l]])=>`<option value="${k}" ${e.t===k?'selected':''}>${l}</option>`).join('')}</select></label>
+      <label>Status<select class="inp" name="s">${M_STAT.map(([k,l])=>`<option value="${k}" ${st===k?'selected':''}>${l}</option>`).join('')}</select></label>
+      <label>What<input class="inp" name="p" value="${esc(e.p||'')}" placeholder="e-com, campaign…"></label>
+      <label>First day<input class="inp" type="date" name="d1" value="${d[0]||''}"></label>
+      <label>Last day<input class="inp" type="date" name="d2" value="${d[d.length-1]||''}"></label>
+      <label>Time<input class="inp" name="tm" value="${esc(e.tm||'')}" placeholder="8:00 AM – 5:00 PM"></label>
+      <label>Rate<input class="inp" name="r" value="${esc(e.r||'')}" placeholder="$3,000"></label>
+      <label class="w">Where<input class="inp" name="loc" value="${esc(e.loc||'')}"></label>
+      <button class="btn w" style="justify-content:center">Save</button></form></div>`; }
+function mEditSave(ev,id){ ev.preventDefault(); const f=ev.target, g=n=>f.querySelector(`[name=${n}]`).value.trim(), M=mState(), e0=mAll().find(x=>x.id===id); if (!e0) return false;
+  const d1=g('d1'), d2=g('d2')||d1, keep=e0.d||[], d=[]; if (d1){ if (keep.length>2 && keep[0]===d1 && keep[keep.length-1]===d2) d.push(...keep); else { let x=d1; while (x<=d2 && d.length<31){ d.push(x); x=addDays(x,1); } } }
+  const r=g('r'), rn=+(r.replace(/[^\d.k]/gi,'').replace(/(\d)k$/i,'$1000'))||0, ch={c:g('c'), t:g('t'), p:g('p'), d:d.length?d:keep, tm:g('tm'), r, rn:rn>=100?rn:undefined, loc:g('loc')};
+  if (e0.c && ch.c && e0.c!==ch.c) rdLearn(e0.c, ch.c);
+  const mine=(M.add||[]).find(a=>a.id===id); if (mine) Object.assign(mine, ch, {s:g('s')}); else { (M.ed ||= {})[id]={...(M.ed[id]||{}), ...ch}; M.st[id]=g('s'); }
+  _mVer++; commit({skipXp:true}); toast('Saved'); mSheet(id); return false; }
 function mNote(id,k,v){ const M=mState(); M.notes ||= {}; const n=(M.notes[id] ||= {}); n[k]=v; n.at=TODAY; commit({skipXp:true}); if(k==='v') mSheet(id); }
 
 /* ---- page ---- */
@@ -11047,15 +11071,15 @@ function rdSheet(){ const busy=rdBusy, it=rdItems;
 // a screenshot of a text or email: the same reader, from the picture
 async function rdShot(input){ const f=input.files&&input.files[0]; input.value=''; if (!f||rdBusy) return; rdBusy=true; rdSheet(); let L=null;
   try { const sh=await rcShrink(f); const r=await sampleLib.vision(rdPrompt('(the message is in the attached screenshot — read it from the image)'), {media_type:'image/jpeg', data:sh.data}), o=r&&(r.items?r:r.value||r.data||r.result)||{}; L=rdClean(o.items); } catch(e){ L=null; }
-  rdBusy=false; if (!L){ toast('Couldn’t read that screenshot — paste the text instead'); rdSheet(); return; } rdItems=L.map(x=>({...x,on:true})); rdSheet(); }
+  rdBusy=false; if (!L){ toast('Couldn’t read that screenshot — paste the text instead'); rdSheet(); return; } rdItems=L.map(x=>({...x,on:true,c0:x.client})); rdSheet(); }
 async function rdPaste(){ try { const t=await navigator.clipboard.readText(); if (t){ rdSrc=t; rdSheet(); return; } } catch(e){} toast('Long-press the box and tap Paste'); document.getElementById('rdIn')?.focus(); }
 async function rdRead(){ const el=document.getElementById('rdIn'); if (el) rdSrc=el.value; const t=rdSrc.trim(); if (!t){ toast('Paste a message first'); return; } if (rdBusy) return;
   rdBusy=true; rdSheet(); let L=null;
   if (typeof sampleLib!=='undefined' && sampleLib && sampleLib.json){ try { L=await rdAI(t); } catch(e){ L=null; } }
   if (!L) L=rdRules(t);
-  rdBusy=false; rdItems=L.map(x=>({...x, on:true})); rdSheet(); }
+  rdBusy=false; rdItems=L.map(x=>({...x, on:true, c0:x.client})); rdSheet(); }
 function rdPrompt(t){ const wd=new Date(TODAY+'T12:00').toLocaleDateString('en-US',{weekday:'long'});
-  return `Today is ${TODAY} (${wd}). The user is a fashion model (agency: ${ME.ag}) who also has a social life and bills. They pasted this message (a text, iMessage, email or invite). Pull out everything worth adding to their planner:
+  return `Today is ${TODAY} (${wd}). The user is a fashion model (agency: ${ME.ag}) who also has a social life and bills. Their clients (write the full name; they use shorthand like initials): ${rdKnown().slice(0,40).map(c=>{ const i=rdInit(c); return i&&i.length>=2?`${c} (${i.toUpperCase()})`:c; }).join(', ')||'none yet'}.${Object.keys(mState().alias||{}).length?` Their own shorthand: ${Object.entries(mState().alias).slice(0,40).map(([k,v])=>`${k} = ${v}`).join('; ')}.`:''} They pasted this message (a text, iMessage, email or invite). Pull out everything worth adding to their planner:
 - booking: modeling work — type one of job, option, casting, selftape, fitting, test, digitals, travel; client (brand/company); what (short: campaign, e-com, show…); dates (list of YYYY-MM-DD); time ("8:00 AM" or "9:00 AM – 5:00 PM" or ""); location; rate (as written, or ""); status: confirmed (booked/confirmed/you got it), option (on hold/first option/pencil), cancelled (cancelled/released), or pending.
 - plan: a social plan with friends — name, date, time, where, who (names, comma separated).
 - event: any other appointment (doctor, haircut, meeting, class) — name, date, time, where.
@@ -11067,7 +11091,20 @@ Resolve words like "tomorrow", "Thursday", "next week" against today. Use the ne
 Return JSON only: {"items":[{"kind":"booking|plan|event|due|todo|idea", ...fields}]}`; }
 async function rdAI(t){ const r=await sampleLib.json(rdPrompt(t)), o=r&&(r.items?r:r.value||r.data||r.result)||{}; return rdClean(o.items); }
 function rdClean(L){ if (!Array.isArray(L)) return null;
-  return L.filter(x=>x&&RD_K[x.kind]).map(x=>({...x, dates:Array.isArray(x.dates)?x.dates.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)):undefined, date:/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')?x.date:''})); }
+  return L.filter(x=>x&&RD_K[x.kind]).map(x=>({...x, client:x.kind==='booking'?rdClient(x.client):x.client, dates:Array.isArray(x.dates)?x.dates.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)):undefined, date:/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')?x.date:''})); }
+// b332: your shorthand. "CK" → Calvin Klein: from your past clients' initials, the private alias list, and every correction you make (learned).
+function rdLearn(short, full){ const a=String(short||'').trim(), b=String(full||'').trim(); if (!a||!b||a.toLowerCase()===b.toLowerCase()||a.length>24) return; (mState().alias ||= {})[a.toLowerCase()]=b; }
+function rdInit(n){ const w=String(n).replace(/&/g,' & ').split(/\s+/).map(x=>x==='&'?x:x.replace(/[^a-z0-9]/gi,'')).filter(x=>x&&!/^(the|of|and|inc|llc|co)$/i.test(x)); return w.length>1?w.map(x=>x==='&'?'&':x[0]).join('').toLowerCase():''; }   // letters only — a bracket in a name can't break the matcher
+function rdKnown(){ let L=[]; try { const seen={}; for (const e of mAll().slice().sort((a,b)=>(b.start||'').localeCompare(a.start||''))){ const c=String(e.c||'').trim(); if (c.length>1 && !seen[c.toLowerCase()]){ seen[c.toLowerCase()]=1; L.push(c); } } } catch(err){} return L.slice(0,60); }
+function rdClient(raw){ const r=String(raw||'').trim(); if (!r) return ''; const lo=r.toLowerCase(), A=mState().alias||{}; if (A[lo]) return A[lo];
+  const K=rdKnown(); const ex=K.find(c=>c.toLowerCase()===lo); if (ex) return ex;
+  const ini=K.filter(c=>{ const i=rdInit(c); return i && (i===lo || i.replace(/&/g,'')===lo.replace(/&/g,'')); }); if (ini.length===1) return ini[0];
+  if (lo.length>=3){ const pre=K.filter(c=>c.toLowerCase().startsWith(lo)); if (pre.length===1) return pre[0]; }
+  const al=MALIAS.find(([re])=>re.test(r)); return al?al[1]:r; }
+function rdFindClient(t){ const A=mState().alias||{}, K=rdKnown();
+  for (const [k,v] of Object.entries(A)) if (new RegExp('(^|[^a-z0-9])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z0-9]|$)','i').test(t)) return v;
+  for (const c of K){ if (c.length>=4 && new RegExp('\\b'+c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(t)) return c; const i=rdInit(c); if (i && i.length>=2 && new RegExp('\\b'+i.toUpperCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/&/g,'&?')+'\\b').test(t)) return c; }
+  return ''; }
 // the reader that works with no AI: dates, times and money by pattern, the kind by its words
 function rdDates(t){ const out=[], push=k=>{ if (k && !out.includes(k)) out.push(k); }, y=+TODAY.slice(0,4), fix=(m,d)=>{ let k=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`; if (k<addDays(TODAY,-60)) k=`${y+1}`+k.slice(4); return k; };
   const WD=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'], MO=Object.keys(MMON);
@@ -11076,13 +11113,13 @@ function rdDates(t){ const out=[], push=k=>{ if (k && !out.includes(k)) out.push
   if (/\btoday\b|\btonight\b/i.test(t)) push(TODAY); if (/\btomorrow\b|\btmrw\b|\btmr\b/i.test(t)) push(addDays(TODAY,1));
   if (!out.length) for (const x of t.matchAll(/\b(next\s+)?(sun|mon|tue|tues|wed|thu|thur|thurs|fri|sat)(?:day|nesday|rsday|urday)?\b/gi)){ const w=WD.findIndex(k=>k.startsWith(x[2].toLowerCase().slice(0,3))), now=new Date(TODAY+'T12:00').getDay(); let n=(w-now+7)%7; if (n===0) n=7; if (x[1]) n+=7*(n<7?1:0); push(addDays(TODAY,n)); }
   return out.sort(); }
-function rdRules(t){ const dates=rdDates(t), time=(t.match(/\b(\d{1,2}(?::\d{2})?\s*(?:am|pm))(?:\s*(?:-|–|to)\s*(\d{1,2}(?::\d{2})?\s*(?:am|pm)))?/i)||[]), tm=time[1]?time[1].toUpperCase()+(time[2]?' – '+time[2].toUpperCase():''):'';
+function rdRules(t){ const dates=rdDates(t), time=(t.match(/\b(\d{1,2}(?::\d{2})?\s*(?:am|pm|a|p))\b(?:\s*(?:-|–|to)\s*(\d{1,2}(?::\d{2})?\s*(?:am|pm|a|p))\b)?/i)||[]), T12=x=>x.toUpperCase().replace(/\s*([AP])M?$/,' $1M'), tm=time[1]?T12(time[1])+(time[2]?' – '+T12(time[2]):''):'';
   const money=(t.match(/\$\s?[\d,]+(?:\.\d{2})?\s*k?/i)||[''])[0], first=t.split(/\n/).map(x=>x.trim()).find(Boolean)||t.slice(0,60);
   const where=(t.match(/\b(?:at|@)\s+([A-Z0-9][^\n,.;!?]{2,40})/)||[])[1]||'';
-  if (/\b(booked|booking|confirmed|option|on hold|first option|second option|casting|go[\s-]?see|self[\s-]?tape|fitting|call ?time|day rate|rate|usage|client|shoot|campaign|e-?com|lookbook|released)\b/i.test(t)){
-    const typ=/self[\s-]?tape|video|e-?cast/i.test(t)?'selftape':/fitting/i.test(t)?'fitting':/casting|go[\s-]?see/i.test(t)?'casting':/\boption|on hold|pencil/i.test(t)&&!/confirm|booked/i.test(t)?'option':/flight|itinerary/i.test(t)?'travel':'job';
-    const client=(t.match(/\b(?:for|with|client[:\s]+)\s+([A-Z][\w&.'-]*(?:\s+[A-Z][\w&.'-]*){0,3})/)||[])[1]||'';
-    return [{kind:'booking', type:typ, client, what:'', dates, time:tm, location:where, rate:money, status:/cancel|released/i.test(t)?'cancelled':/confirm|booked|you got it|locked/i.test(t)?'confirmed':typ==='option'?'option':'pending'}]; }
+  if (/\b(booked|booking|confirmed|conf|option|opt|on hold|first option|second option|1st opt|2nd opt|casting|go[\s-]?see|self[\s-]?tape|fitting|call ?time|day rate|rate|usage|client|shoot|campaign|e-?com|lookbook|released)\b/i.test(t) || rdFindClient(t)){
+    const typ=/self[\s-]?tape|video|e-?cast/i.test(t)?'selftape':/fitting/i.test(t)?'fitting':/casting|go[\s-]?see/i.test(t)?'casting':/\boption|\bopt\b|on hold|pencil/i.test(t)&&!/confirm|\bconf\b|booked/i.test(t)?'option':/flight|itinerary/i.test(t)?'travel':'job';
+    const client=rdFindClient(t)||rdClient((t.match(/\b(?:for|with|client[:\s]+)\s+([A-Z][\w&.'-]*(?:\s+[A-Z][\w&.'-]*){0,3})/)||[])[1]||'');
+    return [{kind:'booking', type:typ, client, what:'', dates, time:tm, location:where, rate:money, status:/cancel|released/i.test(t)?'cancelled':/confirm|\bconf\b|booked|you got it|locked/i.test(t)?'confirmed':typ==='option'?'option':'pending'}]; }
   if (/\b(due|bill|payment|autopay|invoice|pay by|balance)\b/i.test(t) && (money||dates.length)) return [{kind:'due', text:first.slice(0,90), date:dates[0]||'', amount:+money.replace(/[^\d.]/g,'')||null}];
   if (SOC_RE.test(t)) return [{kind:'plan', name:first.slice(0,60), date:dates[0]||'', time:tm, where, who:''}];
   if (dates.length||tm) return [{kind:'event', name:first.slice(0,60), date:dates[0]||'', time:tm, where}];
@@ -11097,16 +11134,24 @@ function rdLine(x){ const d=x.kind==='booking'?(x.dates||[]):[x.date].filter(Boo
   return {t:x.text||'', s:x.url||''}; }
 function rdReview(L){ if (!L.length) return `<p class="sub">Tega couldn’t find a booking, plan, date or to-do in that.</p><div class="row" style="gap:8px;margin-top:12px"><button class="btn ghost" onclick="rdItems=null;rdSheet()">‹ Edit the text</button></div>`;
   return `<div class="rd-l">${L.map((x,i)=>{ const l=rdLine(x), [ic,k]=RD_K[x.kind]; const needD=(x.kind==='booking'?!(x.dates||[]).length:['plan','event','due'].includes(x.kind)&&!x.date);
-    return `<label class="rd-i ${x.on?'on':''}"><input type="checkbox" ${x.on?'checked':''} onchange="rdItems[${i}].on=this.checked;this.closest('.rd-i').classList.toggle('on',this.checked);rdCount()"><span class="rd-ic">${ic}</span><span class="rd-b"><small>${k}</small><b>${esc(l.t)}</b><em>${esc(l.s)}</em>${needD?`<input class="inp" type="date" onchange="rdSetDate(${i},this.value)" aria-label="Date">`:''}</span></label>`; }).join('')}</div>
+    return `<div class="rd-i ${x.on?'on':''}"><input type="checkbox" ${x.on?'checked':''} aria-label="Add this" onchange="rdItems[${i}].on=this.checked;this.closest('.rd-i').classList.toggle('on',this.checked);rdCount()"><span class="rd-ic">${ic}</span><span class="rd-b"><small>${k}</small><b>${esc(l.t)}</b><em>${esc(l.s)}</em>${x.ed?rdFields(x,i):needD?`<input class="inp" type="date" onchange="rdSetDate(${i},this.value)" aria-label="Date">`:''}</span><button class="rd-e" onclick="rdItems[${i}].ed=!rdItems[${i}].ed;rdSheet()" aria-label="Edit">${x.ed?'✓':'✏️'}</button></div>`; }).join('')}</div>
     <div class="row" style="gap:8px;margin-top:12px;flex-wrap:nowrap"><button class="btn ghost" style="flex:none" onclick="rdItems=null;rdSheet()">‹ Text</button><button id="rdGo" class="btn" style="flex:1;justify-content:center" onclick="rdApply()">Add ${L.filter(x=>x.on).length}</button></div>`; }
+// edit what was read before adding it — the client name you type is remembered as your shorthand
+function rdFields(x,i){ const f=(k,ph,v,ty)=>`<label><span>${ph}</span><input class="inp" ${ty?`type="${ty}"`:''} value="${esc(v==null?'':v)}" onchange="rdSet(${i},'${k}',this.value)"></label>`;
+  const d=x.kind==='booking'?((x.dates||[])[0]||''):(x.date||'');
+  if (x.kind==='booking') return `<div class="rd-f">${f('client','Client',x.client)}<label><span>Type</span><select class="inp" onchange="rdSet(${i},'type',this.value)">${Object.entries(MT).map(([k,[l]])=>`<option value="${k}" ${x.type===k?'selected':''}>${l}</option>`).join('')}</select></label><label><span>Status</span><select class="inp" onchange="rdSet(${i},'status',this.value)">${[['confirmed','Confirmed'],['option','Option'],['pending','Pending'],['cancelled','Cancelled']].map(([k,l])=>`<option value="${k}" ${x.status===k?'selected':''}>${l}</option>`).join('')}</select></label>${f('date','Date',d,'date')}${f('time','Time',x.time)}${f('rate','Rate',x.rate)}${f('location','Where',x.location)}</div>`;
+  if (x.kind==='due') return `<div class="rd-f">${f('text','What',x.text)}${f('date','Due',d,'date')}${f('amount','Amount',x.amount)}</div>`;
+  if (x.kind==='todo'||x.kind==='idea') return `<div class="rd-f">${f('text','Text',x.text)}</div>`;
+  return `<div class="rd-f">${f('name','What',x.name)}${f('date','Date',d,'date')}${f('time','Time',x.time)}${f('where','Where',x.where)}</div>`; }
+function rdSet(i,k,v){ const x=rdItems&&rdItems[i]; if (!x) return; if (k==='date'){ rdSetDate(i,v); } else if (k==='amount') x.amount=+String(v).replace(/[^\d.]/g,'')||null; else x[k]=v; const b=document.querySelectorAll('#g-sheet .rd-i')[i]; if (b){ const l=rdLine(x); b.querySelector('.rd-b b').textContent=l.t; b.querySelector('.rd-b em').textContent=l.s; } }
 function rdCount(){ const b=document.getElementById('rdGo'); if (b) b.textContent='Add '+(rdItems||[]).filter(x=>x.on).length; }
-function rdSetDate(i,v){ const x=rdItems[i]; if (!x||!v) return; if (x.kind==='booking') x.dates=[v]; else x.date=v; }
+function rdSetDate(i,v){ const x=rdItems[i]; if (!x||!v) return; if (x.kind==='booking'){ const D=x.dates||[]; x.dates=D.length>1&&D[0]!==v?[v,...D.slice(1).filter(k=>k>v)]:[v]; } else x.date=v; }
 // a booking you already have: same client, a date within a day
 function rdMatch(x){ const w=(String(x.client||'').toLowerCase().match(/[a-z0-9&]{3,}/)||[''])[0]; if (!w) return null;
   return mAll().find(e=>(e.c+' '+(e.p||'')).toLowerCase().includes(w) && (!(x.dates||[]).length || (e.d||[]).some(a=>(x.dates||[]).some(b=>Math.abs(daysBetween(a,b))<=1)))) || null; }
 function rdApply(){ const L=(rdItems||[]).filter(x=>x.on); if (!L.length){ gSheetClose(); return; } const done=[];
   for (const x of L){
-    if (x.kind==='booking'){ const M=mState(), ex=rdMatch(x), rn=+(String(x.rate||'').replace(/[^\d.k]/gi,'').replace(/(\d)k$/i,'$1000'))||0, typ=MT[x.type]?x.type:'job';
+    if (x.kind==='booking'){ if (x.c0 && x.client && x.c0!==x.client) rdLearn(x.c0, x.client); x.client=rdClient(x.client); const M=mState(), ex=rdMatch(x), rn=+(String(x.rate||'').replace(/[^\d.k]/gi,'').replace(/(\d)k$/i,'$1000'))||0, typ=MT[x.type]?x.type:'job';
       const st=x.status==='confirmed'?'confirmed':x.status==='cancelled'?'cancelled':x.status==='option'?'option':'unknown', t2=st==='confirmed'&&typ==='option'?'job':typ;
       const mine=ex&&(M.add||[]).find(a=>a.id===ex.id);
       if (mine){ Object.assign(mine, {t:t2, s:st==='unknown'?mine.s:st, d:(x.dates||[]).length?x.dates:mine.d, tm:x.time||mine.tm, r:x.rate||mine.r, rn:rn||mine.rn, loc:x.location||mine.loc}); done.push('updated '+mine.c); }

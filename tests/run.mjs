@@ -772,6 +772,19 @@ const rd = await page.evaluate(async () => { const r = {}, t0 = TODAY, saveLib =
   r.empty = mThreads({}) !== null && mThreads({}).length === 0;
   return r; });
 ok('read a text: sorts bookings, plans, bills, appointments; a confirmation upgrades the option; AI items filed; empty email search is not a failure', Object.values(rd).flat().every(Boolean), JSON.stringify(rd));
+// b332: shorthand — your clients' initials and your own corrections; any booking can be edited and the edit sticks
+const shx = await page.evaluate(async () => { const r = {}, t0 = TODAY, M = mState();
+  M.add.push({ id: 'Xshort1', t: 'job', s: 'confirmed', c: 'Testbrand Global', d: [addDays(t0, -40)], ag: 'text' }); _mVer++;
+  const a = rdRules('TG conf tmrw 8a, rate 2k')[0]; r.initials = a.client === 'Testbrand Global' && a.status === 'confirmed' && a.time === '8 AM' && a.dates[0] === addDays(t0, 1);
+  rdItems = [{ kind: 'booking', type: 'option', client: 'zz', c0: 'zz', dates: [addDays(t0, 12)], status: 'option', on: true }]; rdItems[0].client = 'Zeta Studio'; rdApply();
+  r.learned = rdRules('zz opt on ' + addDays(t0, 20).slice(5).replace('-', '/'))[0].client === 'Zeta Studio';
+  M.auto['Atest'] = { id: 'Atest', th: 'test', t: 'option', s: 'unknown', c: 'Emailco', d: [addDays(t0, 30)], ag: 'Agency', auto: 1 }; _mVer++;
+  mSheet('Atest'); r.editBtn = [...document.querySelectorAll('#mms button')].some(b => /Edit/.test(b.textContent)); mEdit('Atest');
+  const f = document.querySelector('#mms form.mm-ed'); f.querySelector('[name=c]').value = 'Emailco Paris'; f.querySelector('[name=s]').value = 'confirmed'; f.querySelector('[name=tm]').value = '9 AM'; mEditSave({ preventDefault() {}, target: f }, 'Atest');
+  M.auto['Atest'] = { ...M.auto['Atest'], c: 'Emailco', tm: '' }; _mVer++;   // the next email sync rewrites it…
+  const e = mAll().find(x => x.id === 'Atest'); r.editSticks = e && e.c === 'Emailco Paris' && e.s === 'confirmed' && e.tm === '9 AM';
+  mSheetClose(); return r; });
+ok('shorthand: client initials + your corrections are read; any booking can be edited and the edit survives the next sync', Object.values(shx).every(Boolean), JSON.stringify(shx));
 ok('no errors anywhere', errors.length === 0, errors[0]);
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');
