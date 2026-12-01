@@ -786,6 +786,9 @@ html body .app .qr{display:flex;align-items:center;gap:8px;width:100%;margin:6px
 html body .row.between>.sub{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* a card header's side note gives way before the page does */
 html body .tx-card{grid-template-columns:minmax(0,1fr)}   /* the tax card's column can't be pushed wider than the screen */
 html body .card.sec>button.btn.sm{white-space:normal;height:auto;line-height:1.3;padding-top:8px;padding-bottom:8px}   /* long button labels wrap inside the button */
+.rd-l{display:grid;gap:8px}.rd-i{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:start;padding:11px 12px;border-radius:14px;background:var(--card2);opacity:.55;cursor:pointer}.rd-i.on{opacity:1;box-shadow:inset 0 0 0 1.5px var(--good)}
+.rd-i>input{margin-top:3px;width:18px;height:18px;accent-color:var(--good)}.rd-ic{font-size:20px;line-height:1.1}.rd-b{display:grid;gap:2px;min-width:0}.rd-b small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.rd-b b{font-size:15px;overflow-wrap:anywhere}.rd-b em{font-style:normal;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}.rd-b .inp{margin-top:6px;padding:8px 10px}
+html body button.tx-cta{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;width:100%;margin:0 0 12px;padding:11px 14px;border:0;border-radius:14px;background:var(--card2);color:inherit;text-align:left;cursor:pointer;min-height:0}.tx-cta span{grid-row:1/3;font-size:22px}.tx-cta b{font-size:15px}.tx-cta small{color:var(--muted);font-size:12px}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -2371,7 +2374,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b331';
+const BUILD='b332';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -5963,15 +5966,16 @@ function vModel(){
   const first=jobs.map(j=>j.start).filter(Boolean).sort()[0]||'';
   const tabs=MT5;
   return `<div class="mm-hero sec">
-      <div class="row between"><span class="tag">Modeling · since ${first.slice(0,4)}</span><span class="row" style="gap:6px"><button class="btn ghost sm" onclick="mAddOpen()">+ Add</button>${mcpLib?`<button class="btn ghost sm" ${mBusy?'disabled':''} onclick="mSync(true)">${mBusy?'…':'↻'}</button>`:''}</span></div>
+      <div class="row between"><span class="tag">Modeling · since ${first.slice(0,4)}</span><span class="row" style="gap:6px"><button class="btn ghost sm" onclick="rdOpen()">📋 From text</button><button class="btn ghost sm" onclick="mAddOpen()">+ Add</button>${mcpLib?`<button class="btn ghost sm" ${mBusy?'disabled':''} onclick="mSync(true)">${mBusy?'…':'↻'}</button>`:''}</span></div>
       <div class="mm-big"><b class="num">${days}</b><span>days on set<br><em>${ck} for ${ME.client}</em></span></div>
-      ${mcpLib||mState().syncAt?`<div class="sub" style="font-size:11.5px;margin-top:-4px">✉️ ${mState().syncAt?`Email checked ${new Date(mState().syncAt).toLocaleDateString('en-US',{month:'short',day:'numeric'})} ${new Date(mState().syncAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}${mState().syncN?` · ${mState().syncN} new`:''}`:'Email not checked yet'}</div>`:''}
+      ${mcpLib||mState().syncAt?`<div class="sub" style="font-size:11.5px;margin-top:-4px">✉️ ${mState().syncAt?`Email checked ${new Date(mState().syncAt).toLocaleDateString('en-US',{month:'short',day:'numeric'})} ${new Date(mState().syncAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}${mState().syncN?` · ${mState().syncN} new`:''}`:'Email not checked yet'}${mState().agLast?` · newest ${nice(mState().agLast)}`:''}</div>${mAgQuiet()?`<div class="sub" style="font-size:11.5px;color:var(--warn)">Nothing from ${esc(ME.ag)} in ${daysBetween(mState().agLast,TODAY)} days — if they email another address, it isn’t reaching Gmail. Paste texts with 📋 From text.</div>`:''}`:''}
       ${(()=>{ const o=mOwed(P), un=E.filter(e=>P[e.id]&&P[e.id].stage==='invoiced').sort((a,b)=>a.start.localeCompare(b.start))[0]; return o>0?`<button class="mm-owe" onclick="mTab='book';render()"><span>${ME.ag} owes you <b class="num">${money0(o)}</b></span><small>${un?'oldest '+parseD(un.start).toLocaleDateString('en-US',{month:'short',year:'numeric'}):''} ›</small></button>`:''; })()}
       <form id="mmadd" hidden class="mm-add" onsubmit="return mAddSave(event)"><select class="inp" name="t">${Object.entries(MT).filter(([k])=>k!=='selftape'&&k!=='travel').map(([k,[l]])=>`<option value="${k}">${l}</option>`).join('')}</select><input class="inp" name="c" placeholder="Client" required><input class="inp" name="p" placeholder="What (e-com, campaign…)"><input class="inp" type="date" name="d1" value="${TODAY}"><input class="inp" type="date" name="d2" title="Last day (optional)"><input class="inp" name="r" placeholder="Rate e.g. 5k"><input class="inp" name="loc" placeholder="Where"><button class="btn">Save</button></form>
     </div>
     <div class="seg sec" style="display:flex;width:100%;overflow:hidden">${tabs.map(([k,l])=>`<button class="${mTab===k?'on':''}" style="flex:1;min-width:0;padding:9px 2px;font-size:13px" onclick="mTab='${k}';render()">${l}</button>`).join('')}</div>
     ${mTab==='now'?prepCard()+mNow(E,P)+mHistory(E,P):mTab==='clients'?mClients(E):mBook(E,P)}`;
 }
+function mAgQuiet(){ const a=mState().agLast; return !!a && daysBetween(a,TODAY)>21; }
 function mMeas(k,v){ mState().meas[k]=v.trim(); commit({skipXp:true}); }
 function mDel(id){ const M=mState(); M.add=M.add.filter(x=>x.id!==id); commit({skipXp:true}); }
 function mAddOpen(){ const el=document.getElementById('mmadd'); if(el) el.hidden=!el.hidden; }
@@ -6003,7 +6007,7 @@ function mParse(th, body){
   const tmOut = typ==='selftape' ? (/\bEOD\b|end of (?:the )?day/i.test(text)?'due end of day':(time.match(/to\s*(\d{1,2}:\d{2}\s*[ap]m)/i)?'due by '+time.match(/to\s*(\d{1,2}:\d{2}\s*[ap]m)/i)[1]:'due')) : time;
   return {id:'A'+th.id, th:th.id, t:typ, s:/cancel/i.test(subj)?'cancelled':typ==='job'?'confirmed':'unknown', c, d, tm:tmOut, r:rate, rn:rn>=100?rn:undefined, ag:(ME.ag), url:th.viewUrl||m.viewUrl||'', auto:1};
 }
-function mThreads(r){ let hit=null; const walk=(o,dep)=>{ if(hit||!o||dep>6) return; if (typeof o==='string'){ if(o.includes('"threads"')){ try{ walk(JSON.parse(o),dep+1);}catch(e){} } return; } if (typeof o!=='object') return; if (Array.isArray(o.threads)){ hit=o.threads; return; } for (const v of Object.values(o)) walk(v,dep+1); }; walk(r,0); return hit; }
+function mThreads(r){ let hit=null; const walk=(o,dep)=>{ if(hit||!o||dep>6) return; if (typeof o==='string'){ if(o.includes('"threads"')){ try{ walk(JSON.parse(o),dep+1);}catch(e){} } return; } if (typeof o!=='object') return; if (Array.isArray(o.threads)){ hit=o.threads; return; } for (const v of Object.values(o)) walk(v,dep+1); }; walk(r,0); return hit || (r && typeof r==='object' && !r.error && !r.code ? [] : null); }   // an empty search is 'nothing new', not a failure
 async function mSync(manual){
   if (mBusy) return; if (!mcpLib){ if(manual) toast('Email check isn’t available in this view'); return; }
   mBusy=true; mTried=true; if (view==='model') render();
@@ -6013,7 +6017,9 @@ async function mSync(manual){
     try { payNoticeScan(ths); } catch(e){}
     const bodies={}; let nb=0; for (const th of ths){ const sj=String(((th.messages||[])[0]||{}).subject||''); if (nb>=10 || !/^(\[?cancelled\]?\s*)?(job|option|fitting|casting|self[\s-]?tape|video|e-?casting)\b/i.test(sj.replace(/^((re|fw|fwd):\s*)+/i,''))) continue; nb++;
       try { const g=await mcpLib.callTool('Gmail','get_thread',{threadId:th.id, messageFormat:'PLAIN_TEXT'}), G=g&&g.payload!==undefined?g.payload:g, ms=(G&&G.messages)||[]; const b=ms.map(m=>m.plaintextBody||'').join('\n'); if (b) bodies[th.id]=b.slice(0,4000); } catch(e){} }
-    const M=mState(), before=mAll().filter(e=>e.auto).length; for (const th of ths){ const e=mParse(th, bodies[th.id]); if(!e) continue; M.auto[e.id]={...(M.auto[e.id]||{}), ...e}; } const n=Math.max(0,mAll().filter(e=>e.auto).length-before);
+    const M=mState(), before=mAll().filter(e=>e.auto).length;
+    { const ts=ths.flatMap(th=>(th.messages||[]).map(m=>Date.parse(m.date||'')||(/^[0-9a-f]{11}/.test(m.id||th.id||'')?parseInt((m.id||th.id).slice(0,11),16):0))).filter(x=>x>0); if (ts.length){ const k=new Date(Math.max(...ts)).toISOString().slice(0,10); if (!M.agLast||k>M.agLast) M.agLast=k; } }   // when the newest agency email arrived
+    for (const th of ths){ const e=mParse(th, bodies[th.id]); if(!e) continue; M.auto[e.id]={...(M.auto[e.id]||{}), ...e}; } const n=Math.max(0,mAll().filter(e=>e.auto).length-before);
     M.syncDay=TODAY; M.syncAt=Date.now(); M.syncN=n; mBusy=false; commit({skipXp:true}); if (manual) toast(n?`${n} new from your agents`:'Up to date');
   } catch(e){ mBusy=false; mState().syncDay=TODAY; if (view==='model') render(); if (manual) toast('Couldn’t reach Gmail just now'); }
 }
@@ -6026,8 +6032,9 @@ function agendaFor(from, to){
   try { for (const e of mAll()) { if (['cancelled','released','declined','nobook'].includes(e.s)) continue; for (const k of e.d) if (k>=from && k<=to) out.push({d:k, c:(MT[e.t]||['','#94a3b8'])[1], tag:(MT[e.t]||[e.t])[0], text:e.c+(e.t==='selftape'&&e.s==='sent'?' · sent ✓':e.tm&&e.d.length===1?' · '+e.tm:''), go:`mSheet('${e.id}')`}); } } catch(err){}
   try { for (const x of dlAll()) if (!x.done && x.d>=from && x.d<=to) out.push({d:x.d, c:x.src==='check'?'#22c55e':'#f97316', tag:x.src==='check'?'Pay':'Due', text:x.text, own:x.src==='own'?x.id:'', go:x.src==='own'?`dlSheetOpen('${x.id}')`:(x.go||"dlSheetOpen()")}); } catch(err){}
   try { for (const b of BILLS){ let k=billNext(b.day, from); while (k<=to){ const paid = k.slice(0,7)===TODAY.slice(0,7) && billPaidThisCycle(b); if (!out.some(y=>y.d===k&&y.tag==='Due'&&y.text.toLowerCase().includes(b.who.split(' ')[0].toLowerCase()))) out.push({d:k, c:'#ef4444', tag:'Bill', text:`${b.name} $${(+S.money.s[b.key]||0).toLocaleString('en-US',{maximumFractionDigits:0})}${b.auto?' · autopay':''}${paid?' · ✓ paid':''}`, go:"moneyTab='bills';go('money')"}); k=billNext(b.day, addDays(k,1)); } } } catch(err){}
+  try { for (const e of (S.events||[])) if (e.d>=from && e.d<=to) out.push({d:e.d, c:'#c084fc', tag:'Appt', text:e.t+(e.tm?' · '+e.tm:'')+(e.where?' · '+e.where:''), own:'', go:`rdEvent('${e.id}')`}); } catch(err){}
   try { const seen=new Set(out.map(o=>o.d+'|'+o.text.toLowerCase().slice(0,12))); for (const e of (S.ical||[])) if (e.d>=from && e.d<=to && !out.some(o=>o.d===e.d && (o.text.toLowerCase().includes(e.t.toLowerCase().slice(0,10))||e.t.toLowerCase().includes(o.text.toLowerCase().slice(0,10))))) out.push({d:e.d, c:'#8fb8ff', tag:'Cal', text:e.t+(e.tm?' · '+e.tm:''), go:''}); } catch(err){}
-  const rank={Job:0,Fitting:0,Option:1,Casting:2,'Self-tape':2,Test:3,Digitals:3,Due:4,Pay:5,Bill:6,Cal:7};
+  const rank={Job:0,Fitting:0,Option:1,Casting:2,'Self-tape':2,Test:3,Digitals:3,Appt:4,Due:4,Pay:5,Bill:6,Cal:7};
   return out.sort((a,b)=>a.d.localeCompare(b.d)||(rank[a.tag]??9)-(rank[b.tag]??9));
 }
 function homeAgenda(){
@@ -9295,7 +9302,7 @@ function capWin(t){ t=String(t||'').trim(); if(!t) return; S.wins.push({id:uid()
 function capIdea(t){ t=String(t||'').trim(); if(!t) return; (S.ideas ||= []).push({id:uid(), text:t.slice(0,140), d:TODAY, done:''}); gSheetClose(); commit({skipXp:true}); toast('💡 Idea saved'); }
 window.tegaDeepLink = function(url){ try { const u=new URL(url), what=(u.host||u.pathname.replace(/^\/+/,'')).toLowerCase(), q=u.searchParams.get('text')||'';
   if (what==='win') return q?capWin(q):capOpen(); if (what==='idea') return q?capIdea(q):capOpen();
-  if (what==='coach') return coachOpen(); if (what==='receipt') return receiptOpen(); if (what==='gym'){ go('gym'); return; }
+  if (what==='add'||what==='text') return rdOpen(q, !!q); if (what==='coach') return coachOpen(); if (what==='receipt') return receiptOpen(); if (what==='gym'){ go('gym'); return; }
   if (what==='start'){ go('today'); setTimeout(()=>{ try { const d=S.days[TODAY]; if (!d||!d.checkin) openCheckin(); } catch(e){} },300); return; }
   if (what==='post'){ go('content'); setTimeout(()=>openLog('post'),300); return; }
   if (what==='workout'){ gTab='workout'; go('gym'); const resume=u.searchParams.get('resume'); setTimeout(()=>{ try { const live=!!G_().live; if (live||!resume) gStart(); else gLA('end'); } catch(e){} },400); return; }
@@ -11025,13 +11032,103 @@ function gLAsweep(){ try { if (IS_APP() && !G_().live) gLA('end'); } catch(e){} 
 setTimeout(gLAsweep, 2500); document.addEventListener('visibilitychange', ()=>{ if (!document.hidden) setTimeout(gLAsweep, 1500); });
 function hwSet(on){ try { localStorage.setItem('tega-hw', on?'on':'off'); } catch(e){} render(); }
 const hwOn=()=>{ try { return localStorage.getItem('tega-hw')!=='off'; } catch(e){ return true; } };
+/* ===================== b332: Read a text — paste or share any message and Tega files it =====================
+   A booking or confirmation from your agent, a plan from a friend, an appointment, a bill, a to-do, an idea:
+   Tega reads it (AI when reachable, a rule-based reader when not), shows what it found, and adds it in one tap.
+   A "you're confirmed" text upgrades the option you already have instead of adding a second one. */
+let rdItems=null, rdBusy=false, rdSrc='';
+const RD_K={booking:['📸','Modeling'],plan:['🤝','Plan'],event:['📅','Appointment'],due:['⏰','Due'],todo:['✅','To-do'],idea:['💡','Idea']};
+function rdOpen(text, auto){ rdSrc=String(text||''); rdItems=null; rdSheet(); if (auto && rdSrc.trim().length>3) rdRead(); }
+function rdSheet(){ const busy=rdBusy, it=rdItems;
+  gSheet(`<span class="tag">Read a text</span><h2 class="g-sh-t">${it?(it.length?`Found ${it.length===1?'one thing':it.length+' things'}`:'Nothing to add'):'Paste a message'}</h2>
+    ${it?rdReview(it):`<p class="help keep" style="margin:2px 0 10px">Bookings, plans, appointments, bills — Tega files them.</p>
+    <textarea id="rdIn" class="inp grow" rows="6" style="width:100%;font-size:15px" placeholder="Paste the text here">${esc(rdSrc)}</textarea>
+    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap"><button class="btn ghost" style="flex:none" onclick="rdPaste()">📋 Paste</button>${typeof sampleLib!=='undefined'&&sampleLib&&sampleLib.vision?`<label class="btn ghost" style="flex:none" aria-label="Read a screenshot">🖼️<input type="file" accept="image/*" hidden onchange="rdShot(this)"></label>`:''}<button class="btn" style="flex:1;justify-content:center" ${busy?'disabled':''} onclick="rdRead()">${busy?'Reading…':'Read it'}</button></div>`}`); }
+// a screenshot of a text or email: the same reader, from the picture
+async function rdShot(input){ const f=input.files&&input.files[0]; input.value=''; if (!f||rdBusy) return; rdBusy=true; rdSheet(); let L=null;
+  try { const sh=await rcShrink(f); const r=await sampleLib.vision(rdPrompt('(the message is in the attached screenshot — read it from the image)'), {media_type:'image/jpeg', data:sh.data}), o=r&&(r.items?r:r.value||r.data||r.result)||{}; L=rdClean(o.items); } catch(e){ L=null; }
+  rdBusy=false; if (!L){ toast('Couldn’t read that screenshot — paste the text instead'); rdSheet(); return; } rdItems=L.map(x=>({...x,on:true})); rdSheet(); }
+async function rdPaste(){ try { const t=await navigator.clipboard.readText(); if (t){ rdSrc=t; rdSheet(); return; } } catch(e){} toast('Long-press the box and tap Paste'); document.getElementById('rdIn')?.focus(); }
+async function rdRead(){ const el=document.getElementById('rdIn'); if (el) rdSrc=el.value; const t=rdSrc.trim(); if (!t){ toast('Paste a message first'); return; } if (rdBusy) return;
+  rdBusy=true; rdSheet(); let L=null;
+  if (typeof sampleLib!=='undefined' && sampleLib && sampleLib.json){ try { L=await rdAI(t); } catch(e){ L=null; } }
+  if (!L) L=rdRules(t);
+  rdBusy=false; rdItems=L.map(x=>({...x, on:true})); rdSheet(); }
+function rdPrompt(t){ const wd=new Date(TODAY+'T12:00').toLocaleDateString('en-US',{weekday:'long'});
+  return `Today is ${TODAY} (${wd}). The user is a fashion model (agency: ${ME.ag}) who also has a social life and bills. They pasted this message (a text, iMessage, email or invite). Pull out everything worth adding to their planner:
+- booking: modeling work — type one of job, option, casting, selftape, fitting, test, digitals, travel; client (brand/company); what (short: campaign, e-com, show…); dates (list of YYYY-MM-DD); time ("8:00 AM" or "9:00 AM – 5:00 PM" or ""); location; rate (as written, or ""); status: confirmed (booked/confirmed/you got it), option (on hold/first option/pencil), cancelled (cancelled/released), or pending.
+- plan: a social plan with friends — name, date, time, where, who (names, comma separated).
+- event: any other appointment (doctor, haircut, meeting, class) — name, date, time, where.
+- due: a bill or deadline — text, date, amount (number or null).
+- todo: something they're asked to do with no date — text.
+- idea: a link or idea to save — text, url.
+Resolve words like "tomorrow", "Thursday", "next week" against today. Use the next upcoming date when only a weekday is given. If there's no date for a plan, booking or event, use "". Skip greetings and small talk. Message:
+"""${t.slice(0,4000)}"""
+Return JSON only: {"items":[{"kind":"booking|plan|event|due|todo|idea", ...fields}]}`; }
+async function rdAI(t){ const r=await sampleLib.json(rdPrompt(t)), o=r&&(r.items?r:r.value||r.data||r.result)||{}; return rdClean(o.items); }
+function rdClean(L){ if (!Array.isArray(L)) return null;
+  return L.filter(x=>x&&RD_K[x.kind]).map(x=>({...x, dates:Array.isArray(x.dates)?x.dates.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)):undefined, date:/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')?x.date:''})); }
+// the reader that works with no AI: dates, times and money by pattern, the kind by its words
+function rdDates(t){ const out=[], push=k=>{ if (k && !out.includes(k)) out.push(k); }, y=+TODAY.slice(0,4), fix=(m,d)=>{ let k=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`; if (k<addDays(TODAY,-60)) k=`${y+1}`+k.slice(4); return k; };
+  const WD=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'], MO=Object.keys(MMON);
+  for (const x of t.matchAll(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/g)){ const m=+x[1], d=+x[2]; if (m>=1&&m<=12&&d>=1&&d<=31) push(x[3]?`${x[3].length===2?'20'+x[3]:x[3]}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`:fix(m,d)); }
+  for (const x of t.matchAll(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/gi)){ const m=MMON[MO.find(k=>k.startsWith(x[1].toLowerCase().slice(0,3)))]; if (m) push(fix(m,+x[2])); }
+  if (/\btoday\b|\btonight\b/i.test(t)) push(TODAY); if (/\btomorrow\b|\btmrw\b|\btmr\b/i.test(t)) push(addDays(TODAY,1));
+  if (!out.length) for (const x of t.matchAll(/\b(next\s+)?(sun|mon|tue|tues|wed|thu|thur|thurs|fri|sat)(?:day|nesday|rsday|urday)?\b/gi)){ const w=WD.findIndex(k=>k.startsWith(x[2].toLowerCase().slice(0,3))), now=new Date(TODAY+'T12:00').getDay(); let n=(w-now+7)%7; if (n===0) n=7; if (x[1]) n+=7*(n<7?1:0); push(addDays(TODAY,n)); }
+  return out.sort(); }
+function rdRules(t){ const dates=rdDates(t), time=(t.match(/\b(\d{1,2}(?::\d{2})?\s*(?:am|pm))(?:\s*(?:-|–|to)\s*(\d{1,2}(?::\d{2})?\s*(?:am|pm)))?/i)||[]), tm=time[1]?time[1].toUpperCase()+(time[2]?' – '+time[2].toUpperCase():''):'';
+  const money=(t.match(/\$\s?[\d,]+(?:\.\d{2})?\s*k?/i)||[''])[0], first=t.split(/\n/).map(x=>x.trim()).find(Boolean)||t.slice(0,60);
+  const where=(t.match(/\b(?:at|@)\s+([A-Z0-9][^\n,.;!?]{2,40})/)||[])[1]||'';
+  if (/\b(booked|booking|confirmed|option|on hold|first option|second option|casting|go[\s-]?see|self[\s-]?tape|fitting|call ?time|day rate|rate|usage|client|shoot|campaign|e-?com|lookbook|released)\b/i.test(t)){
+    const typ=/self[\s-]?tape|video|e-?cast/i.test(t)?'selftape':/fitting/i.test(t)?'fitting':/casting|go[\s-]?see/i.test(t)?'casting':/\boption|on hold|pencil/i.test(t)&&!/confirm|booked/i.test(t)?'option':/flight|itinerary/i.test(t)?'travel':'job';
+    const client=(t.match(/\b(?:for|with|client[:\s]+)\s+([A-Z][\w&.'-]*(?:\s+[A-Z][\w&.'-]*){0,3})/)||[])[1]||'';
+    return [{kind:'booking', type:typ, client, what:'', dates, time:tm, location:where, rate:money, status:/cancel|released/i.test(t)?'cancelled':/confirm|booked|you got it|locked/i.test(t)?'confirmed':typ==='option'?'option':'pending'}]; }
+  if (/\b(due|bill|payment|autopay|invoice|pay by|balance)\b/i.test(t) && (money||dates.length)) return [{kind:'due', text:first.slice(0,90), date:dates[0]||'', amount:+money.replace(/[^\d.]/g,'')||null}];
+  if (SOC_RE.test(t)) return [{kind:'plan', name:first.slice(0,60), date:dates[0]||'', time:tm, where, who:''}];
+  if (dates.length||tm) return [{kind:'event', name:first.slice(0,60), date:dates[0]||'', time:tm, where}];
+  if (/https?:\/\//.test(t)) return [{kind:'idea', text:first.slice(0,120), url:(t.match(/https?:\/\/\S+/)||[''])[0]}];
+  return [{kind:'todo', text:first.slice(0,120)}]; }
+// what each found item would become — so the review reads like the result
+function rdLine(x){ const d=x.kind==='booking'?(x.dates||[]):[x.date].filter(Boolean), when=[d.length?d.map(nice).join(' · '):'', x.time].filter(Boolean).join(' · ');
+  if (x.kind==='booking'){ const ex=rdMatch(x); return {t:`${(MT[x.type]||['Booking'])[0]}${x.client?' · '+x.client:''}`, s:[when||'date ?', x.location, x.rate, x.status!=='pending'?x.status:'', ex?'updates the one you have':''].filter(Boolean).join(' · ')}; }
+  if (x.kind==='plan') return {t:x.name||'Plan', s:[when||'today', x.where, x.who].filter(Boolean).join(' · ')};
+  if (x.kind==='event') return {t:x.name||'Appointment', s:[when||'date ?', x.where].filter(Boolean).join(' · ')};
+  if (x.kind==='due') return {t:x.text||'Due', s:[when||'in a week', x.amount?money0(x.amount):''].filter(Boolean).join(' · ')};
+  return {t:x.text||'', s:x.url||''}; }
+function rdReview(L){ if (!L.length) return `<p class="sub">Tega couldn’t find a booking, plan, date or to-do in that.</p><div class="row" style="gap:8px;margin-top:12px"><button class="btn ghost" onclick="rdItems=null;rdSheet()">‹ Edit the text</button></div>`;
+  return `<div class="rd-l">${L.map((x,i)=>{ const l=rdLine(x), [ic,k]=RD_K[x.kind]; const needD=(x.kind==='booking'?!(x.dates||[]).length:['plan','event','due'].includes(x.kind)&&!x.date);
+    return `<label class="rd-i ${x.on?'on':''}"><input type="checkbox" ${x.on?'checked':''} onchange="rdItems[${i}].on=this.checked;this.closest('.rd-i').classList.toggle('on',this.checked);rdCount()"><span class="rd-ic">${ic}</span><span class="rd-b"><small>${k}</small><b>${esc(l.t)}</b><em>${esc(l.s)}</em>${needD?`<input class="inp" type="date" onchange="rdSetDate(${i},this.value)" aria-label="Date">`:''}</span></label>`; }).join('')}</div>
+    <div class="row" style="gap:8px;margin-top:12px;flex-wrap:nowrap"><button class="btn ghost" style="flex:none" onclick="rdItems=null;rdSheet()">‹ Text</button><button id="rdGo" class="btn" style="flex:1;justify-content:center" onclick="rdApply()">Add ${L.filter(x=>x.on).length}</button></div>`; }
+function rdCount(){ const b=document.getElementById('rdGo'); if (b) b.textContent='Add '+(rdItems||[]).filter(x=>x.on).length; }
+function rdSetDate(i,v){ const x=rdItems[i]; if (!x||!v) return; if (x.kind==='booking') x.dates=[v]; else x.date=v; }
+// a booking you already have: same client, a date within a day
+function rdMatch(x){ const w=(String(x.client||'').toLowerCase().match(/[a-z0-9&]{3,}/)||[''])[0]; if (!w) return null;
+  return mAll().find(e=>(e.c+' '+(e.p||'')).toLowerCase().includes(w) && (!(x.dates||[]).length || (e.d||[]).some(a=>(x.dates||[]).some(b=>Math.abs(daysBetween(a,b))<=1)))) || null; }
+function rdApply(){ const L=(rdItems||[]).filter(x=>x.on); if (!L.length){ gSheetClose(); return; } const done=[];
+  for (const x of L){
+    if (x.kind==='booking'){ const M=mState(), ex=rdMatch(x), rn=+(String(x.rate||'').replace(/[^\d.k]/gi,'').replace(/(\d)k$/i,'$1000'))||0, typ=MT[x.type]?x.type:'job';
+      const st=x.status==='confirmed'?'confirmed':x.status==='cancelled'?'cancelled':x.status==='option'?'option':'unknown', t2=st==='confirmed'&&typ==='option'?'job':typ;
+      const mine=ex&&(M.add||[]).find(a=>a.id===ex.id);
+      if (mine){ Object.assign(mine, {t:t2, s:st==='unknown'?mine.s:st, d:(x.dates||[]).length?x.dates:mine.d, tm:x.time||mine.tm, r:x.rate||mine.r, rn:rn||mine.rn, loc:x.location||mine.loc}); done.push('updated '+mine.c); }
+      else if (ex && st!=='unknown' && !(x.dates||[]).length){ M.st[ex.id]=st; done.push(ex.c+' '+st); }
+      else { M.add.push({id:'X'+uid(), t:t2, s:st==='unknown'?(t2==='job'?'confirmed':'unknown'):st, c:x.client||'Booking', d:(x.dates||[]).length?x.dates:[TODAY], tm:x.time||'', r:x.rate||'', rn:rn>=100?rn:undefined, p:x.what||'', loc:x.location||'', ag:'text'}); done.push((ex?'updated ':'')+(x.client||'booking')); } }
+    else if (x.kind==='plan'){ const C=(S.circle ||= {ev:[],people:[]}), d=x.date||TODAY; if (!C.ev.some(e=>e.d===d&&e.name.toLowerCase()===String(x.name).toLowerCase())){ C.ev.push({id:'P'+uid(), d, name:String(x.name||'Plan').slice(0,80), where:[x.time,x.where,x.who].filter(Boolean).join(' · ').slice(0,100), src:'text'}); for (const p of String(x.who||'').split(',').map(z=>z.trim()).filter(Boolean)) socSeen(p,d); } done.push('plan'); }
+    else if (x.kind==='event'){ (S.events ||= []).push({id:'E'+uid(), d:x.date||TODAY, t:String(x.name||'Appointment').slice(0,80), tm:x.time||'', where:x.where||''}); done.push('appointment'); }
+    else if (x.kind==='due'){ (S.dl ||= []).push({id:uid(), d:x.date||addDays(TODAY,7), text:String(x.text||'Due').slice(0,120)+(x.amount?` · ${money0(x.amount)}`:''), type:x.amount?'bill':'other', done:'', src:'text'}); done.push('due date'); }
+    else if (x.kind==='todo'){ S.quests.push({id:uid(), text:String(x.text).slice(0,140), size:'S', track:'', defn:'', created:TODAY, done:''}); done.push('to-do'); }
+    else if (x.kind==='idea'){ (S.ideas ||= []).push({id:uid(), text:String(x.text||x.url).slice(0,140), url:x.url||undefined, d:TODAY, done:'', stage:'idea', pillar:pillarOf(String(x.text||''))}); done.push('idea'); }
+  }
+  _mVer++; commit({skipXp:true}); gSheetClose(); rdItems=null; rdSrc=''; toast('✓ Added '+(done.length>2?done.length+' things':done.join(' + '))); }
+function rdEvent(id){ const e=(S.events||[]).find(x=>x.id===id); if (!e) return; gSheet(`<span class="tag">Appointment</span><h2 class="g-sh-t">${esc(e.t)}</h2><div class="sub">${esc([niceLong(e.d),e.tm,e.where].filter(Boolean).join(' · '))}</div><div class="g-opts" style="margin-top:12px"><button onclick="rdEventDel('${id}')">Remove</button><button onclick="gSheetClose()">Close</button></div>`); }
+function rdEventDel(id){ S.events=(S.events||[]).filter(x=>x.id!==id); commit({skipXp:true}); gSheetClose(); toast('Removed'); }
 // Share → Tega.exe from any app: links and text wait in an inbox until you file them
 let _inbox=[];
 window.tegaInbox = L => { _inbox=_inbox.concat(L||[]).slice(-20); if (_inbox.length) inboxOpen(); };
 function inboxOpen(){ if (!_inbox.length) return gSheetClose&&gSheetClose(); const x=_inbox[0], u=x.url||'', t=(x.text||'').trim(), host=(()=>{ try { return new URL(u).hostname.replace(/^www\./,''); } catch(e){ return ''; } })();
   const label=(t&&t!==u?t:host||u).slice(0,120);
   gSheet(`<span class="tag">Shared into Tega${_inbox.length>1?` · 1 of ${_inbox.length}`:''}</span><h2 class="g-sh-t">${esc(label||'Shared item')}</h2>${u?`<div class="sub" style="word-break:break-all">${esc(u.slice(0,140))}</div>`:''}
-    <div class="g-opts" style="margin-top:12px"><button onclick="inboxFile('hang')" style="${/partiful|opentable|resy|posh|eventbrite|dice\.fm|axs|tock/i.test(u)||SOC_RE.test(t)?'order:-1;outline:2px solid var(--good)':''}">🤝 Hangout</button><button onclick="inboxInspo()">✦ Inspo</button><button onclick="inboxFile('idea')">Content idea</button><button onclick="inboxFile('dl')">Deadline</button><button onclick="inboxFile('note')">Note for today</button><button onclick="inboxFile('skip')">Skip</button></div>`); }
+    <div class="g-opts" style="margin-top:12px">${t.length>8?`<button onclick="inboxRead()" style="order:-2;outline:2px solid var(--good)">✨ Read it for me</button>`:''}<button onclick="inboxFile('hang')" style="${/partiful|opentable|resy|posh|eventbrite|dice\.fm|axs|tock/i.test(u)||SOC_RE.test(t)?'order:-1;outline:2px solid var(--good)':''}">🤝 Hangout</button><button onclick="inboxInspo()">✦ Inspo</button><button onclick="inboxFile('idea')">Content idea</button><button onclick="inboxFile('dl')">Deadline</button><button onclick="inboxFile('note')">Note for today</button><button onclick="inboxFile('skip')">Skip</button></div>`); }
+function inboxRead(){ const x=_inbox.shift(); if (!x) return; rdOpen([x.text,x.url&&x.url!==x.text?x.url:''].filter(Boolean).join('\n'), true); }
 function inboxInspo(){ const x=_inbox[0]; if (!x) return; const live=lrSubs().filter(z=>!z.archived); gSheet(`<span class="tag">Save as inspo for…</span><h2 class="g-sh-t">Which subject?</h2><div class="g-opts" style="margin-top:12px">${live.map(z=>`<button onclick="inboxInspoTo('${z.id}')">${esc(z.icon||'✦')} ${esc(z.name)}</button>`).join('')}<button onclick="inboxOpen()">‹ Back</button></div>`); }
 function inboxInspoTo(sid){ const x=_inbox.shift(); if (!x) return; const u=x.url||((x.text||'').match(/https?:\/\/\S+/)||[''])[0]; const t=(x.text||'').replace(u,'').trim().slice(0,120); (lrSub(sid).inspo ||= []).push(inspoItem(u||x.text,t)); commit(); toast(`Saved to ${lrSub(sid).name} inspo`); if (_inbox.length) inboxOpen(); else gSheetClose(); }
 function inboxFile(kind){ const x=_inbox.shift(); if (!x) return; const u=x.url||'', t=((x.text||'').trim()||u).slice(0,140);
@@ -12591,6 +12688,7 @@ function renderQuick(text, defn, fresh, added){
   let m=document.getElementById('qs'); if(!m){ m=document.createElement('div'); m.id='qs'; m.addEventListener('click', e=>{ if(e.target===m) closeQuick(); }); document.body.appendChild(m); }
   const blocked=!!activeBoss(), n=openQuests().length;
   m.className='modal'; m.innerHTML=`<div class="card" style="${fresh?'':'animation:none'}"><div class="row between" style="margin-bottom:12px"><h2 style="font-size:20px">New quest</h2><button class="x" onclick="closeQuick()" aria-label="Close">✕</button></div>
+    <button type="button" class="tx-cta" onclick="closeQuick();rdOpen()"><span>📋</span><b>Add from a text</b><small>booking, plan, bill…</small></button>
     <form onsubmit="return quickAdd(event)" class="stack" style="gap:10px">
       <input id="qsText" class="inp" style="font-size:17px;padding:14px 16px" placeholder="${qsSize==='B'?'Name the boss…':'What needs doing?'}" autocomplete="off" enterkeyhint="done" value="${esc(text||'')}">
       <div class="row" style="gap:6px">${Object.entries(QSIZE).map(([k,z])=>`<button type="button" class="btn ghost sm ${qsSize===k?'on':''}" style="flex:1;${k==='B'&&blocked?'opacity:.45':''}" onclick="qsSetSize('${k}')" ${k==='B'&&blocked?'disabled':''}>${z.icon} ${z.name} <span class="num">+${z.xp}</span></button>`).join('')}</div>
@@ -12777,6 +12875,7 @@ async function syncStLoad(force){ if (!IS_APP()||!window.native?.syncStatus) ret
 function syncRows(){ if (!syncSt) return null; const st=syncSt.stamps||{}, ago=t=>t?(Date.now()-new Date(t).getTime())/36e5:null;
   const fmt=h=>h==null?'never':h<1?'just now':h<24?`${Math.round(h)}h ago`:`${Math.round(h/24)}d ago`;
   const rows=[['📧','Agency email',ago(st.gmail_agency),24],['🏦','Bank',ago(st.era_tx),12],['📸','Instagram',ago(st.ig),48]].map(([i,n,h,lim])=>({i,n,txt:fmt(h),bad:h==null||h>lim}));
+  try { const a=mState().agLast; if (a) rows.splice(1,0,{i:'✉️',n:'Newest agency email',txt:nice(a),bad:mAgQuiet()}); } catch(e){}
   const u=syncSt.upload; rows.push({i:'🖼️',n:'Photo uploads',txt:!u?'none yet':u.ok?`working · ${fmt((Date.now()-u.ok)/36e5)}`:`failed ${fmt((Date.now()-u.fail)/36e5)}`,bad:!!(u&&u.fail)});
   if (!syncSt.signedIn) rows.unshift({i:'🔑',n:'Cloud sign-in',txt:'signed out',bad:true});
   return rows; }

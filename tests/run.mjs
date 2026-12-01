@@ -757,6 +757,21 @@ ok('every page stays inside #view', leak.length === 0, JSON.stringify(leak));
 const hxr = await page.evaluate(() => { gSheet('<div class="help keep">one two three four five six seven eight nine ten words here</div><div class="help keep">short note</div>'); const h = document.querySelectorAll('#g-sheet .help'), b = document.querySelector('#g-sheet .hx-b');
   const r = { folded: h[0].classList.contains('hx') && getComputedStyle(h[0]).display === 'none', short: !h[1].classList.contains('hx') }; b?.click(); r.opens = getComputedStyle(h[0]).display !== 'none'; gSheetClose(); return r; });
 ok('long explanations fold into ⓘ and open on tap; short notes stay', Object.values(hxr).every(Boolean), JSON.stringify(hxr));
+// b332: read a text — the rule reader sorts a booking / option / plan / bill / appointment / to-do; a confirmation upgrades the option (no duplicate); AI results are filtered and filed
+const rd = await page.evaluate(async () => { const r = {}, t0 = TODAY, saveLib = sampleLib;
+  const k = t => rdRules(t).map(x => x.kind + (x.type ? '/' + x.type : '') + (x.status ? '/' + x.status : '')).join(',');
+  r.kinds = [k("You're confirmed for Calvin Klein e-com Thursday 12/4, call time 8am at Pier 59. Rate $3,000") === 'booking/job/confirmed', k('Option for Zara on Dec 9, 1st option') === 'booking/option/option',
+    k('dinner at Kasama tomorrow 7:30pm with Sam') === 'plan', k('Your ComEd bill of $84.20 is due Dec 12') === 'due', k('Dentist appointment Tuesday 3pm') === 'event', k('send me your updated digitals please') !== ''];
+  r.dates = rdDates('see you tomorrow')[0] === addDays(t0, 1) && rdDates('12/24')[0].slice(5) === '12-24';
+  rdItems = [{ kind: 'booking', type: 'option', client: 'Testbrand', dates: [addDays(t0, 9)], status: 'option', on: true }]; rdApply();
+  rdItems = [{ kind: 'booking', type: 'job', client: 'Testbrand', dates: [addDays(t0, 9)], status: 'confirmed', on: true }]; rdApply();
+  const tb = mAll().filter(e => /testbrand/i.test(e.c)); r.upgrade = tb.length === 1 && tb[0].t === 'job' && tb[0].s === 'confirmed';
+  sampleLib = { json: async () => ({ items: [{ kind: 'event', name: 'Testappt', date: addDays(t0, 2), time: '3:00 PM' }, { kind: 'nonsense' }] }) };
+  rdOpen('anything', true); await new Promise(z => setTimeout(z, 200)); r.review = document.querySelectorAll('#g-sheet .rd-i').length === 1; rdApply();
+  r.agenda = agendaFor(t0, addDays(t0, 4)).some(x => x.tag === 'Appt' && /Testappt/.test(x.text)); sampleLib = saveLib;
+  r.empty = mThreads({}) !== null && mThreads({}).length === 0;
+  return r; });
+ok('read a text: sorts bookings, plans, bills, appointments; a confirmation upgrades the option; AI items filed; empty email search is not a failure', Object.values(rd).flat().every(Boolean), JSON.stringify(rd));
 ok('no errors anywhere', errors.length === 0, errors[0]);
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');
