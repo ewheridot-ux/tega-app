@@ -836,6 +836,29 @@ const hv = await page.evaluate(() => { const ids = Object.keys(GX).filter(x => G
   gExInfo(ids[0]); const a = [...document.querySelectorAll('a')].find(z => /Watch how/.test(z.textContent)); r.link = !!a && /twister/.test(decodeURIComponent(a.href)); r.old = /proper%20form|proper\+form/.test(gVidUrl('db_bench'));
   document.querySelectorAll('.sheet,.modal').forEach(e => e.remove()); return r; });
 ok('hydraulic exercises link to their own how-to videos', Object.values(hv).every(Boolean), JSON.stringify(hv));
+// b336: Tega can edit/delete quests and see/add/edit/delete wishlist items; deletes wait for a Confirm tap (a real click on the button); done quests and claimed loot can't be deleted (XP never drops)
+const ag2 = await page.evaluate(async () => { const keep = sampleLib, C = C_(), n0 = C.msgs.length, x0 = computeXP(), r = {};
+  S.quests.push({ id: 'QA1', text: 'Skincare rebuild', size: 'S', track: '', created: TODAY, done: '' }, { id: 'QA2', text: 'Old quest', size: 'M', track: '', created: TODAY, done: '' }, { id: 'QD1', text: 'Done quest', size: 'M', created: TODAY, done: TODAY });
+  wishL().push({ id: 'WA1', name: 'Old headphones', price: 120, d: TODAY, saved: [] }, { id: 'WC1', name: 'Claimed ring', price: 80, d: TODAY, saved: [], claimed: TODAY }); commit({ skipXp: true });
+  let seen = ''; sampleLib = { json: async p => { seen = p; return { reply: 'On it.', actions: [
+    { tool: 'delete_quest', args: { id: 'QA1' } }, { tool: 'delete_quest', args: { id: 'QD1' } }, { tool: 'edit_quest', args: { id: 'QA2', text: 'Renamed quest', size: 'S' } },
+    { tool: 'add_wish', args: { name: 'Rick Owens Geobaskets', price: '$1,150', need: false } }, { tool: 'add_wish', args: { name: 'No price thing' } },
+    { tool: 'edit_wish', args: { id: 'WA1', price: 95 } }, { tool: 'delete_wish', args: { id: 'WA1' } }, { tool: 'delete_wish', args: { id: 'WC1' } } ] }; } };
+  await coachSend('remove skincare rebuild, rename the old quest, add geobaskets to my wishlist'); const m = C.msgs[C.msgs.length - 1];
+  r.ctx = /WISHLIST \(Money\):.*\[w WA1\] Old headphones/.test(seen) && /\[q QA1\] Skincare rebuild/.test(seen) && /add_wish \{name, price/.test(seen) && /delete_quest \{id\}/.test(seen);
+  r.pendTwo = (m.pend || []).length === 2 && m.pend.every(p => /^Confirm: remove/.test(p.label));
+  r.notYet = S.quests.some(q => q.id === 'QA1') && wishL().some(w => w.id === 'WA1');
+  r.edited = S.quests.find(q => q.id === 'QA2').text === 'Renamed quest' && S.quests.find(q => q.id === 'QA2').size === 'S';
+  const gb = wishL().find(w => w.name === 'Rick Owens Geobaskets'); r.added = !!gb && gb.price === 1150 && !wishL().some(w => w.name === 'No price thing');
+  r.wishEdit = wishL().find(w => w.id === 'WA1').price === 95;
+  r.doneSafe = S.quests.some(q => q.id === 'QD1') && wishL().some(w => w.id === 'WC1');
+  coachOpen(); await new Promise(z => setTimeout(z, 200));
+  for (let k = 0; k < 2; k++) { const b = [...document.querySelectorAll('#g-sheet button')].find(b => /^Confirm: remove/.test(b.textContent.trim())); if (b) { b.click(); await new Promise(z => setTimeout(z, 150)); } }
+  r.removed = !S.quests.some(q => q.id === 'QA1') && !wishL().some(w => w.id === 'WA1');
+  r.xp = computeXP() >= x0;
+  S.quests = S.quests.filter(q => !['QA1', 'QA2', 'QD1'].includes(q.id)); S.money.wish = wishL().filter(w => !['WA1', 'WC1'].includes(w.id) && w !== gb);
+  C.msgs.splice(n0); sampleLib = keep; gSheetClose(); commit({ skipXp: true }); return r; }).catch(e => ({ err: String(e) }));
+ok('Tega edits/deletes quests and manages the wishlist; deletes wait for Confirm; done quests and claimed loot stay', Object.values(ag2).every(v => v === true), JSON.stringify(ag2));
 ok('no errors anywhere', errors.length === 0, errors[0]);
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');

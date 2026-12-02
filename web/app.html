@@ -2377,7 +2377,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b335';
+const BUILD='b336';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -9203,12 +9203,12 @@ function agMoney(){ const L=[]; const T=t=>{ try { const v=t(); if (v) L.push(v)
   T(()=>{ const O=oneComing(); return O?`${ME.agency} owes ${money0(O.owed)}; ${money0(O.booked)} more booked; hold ${money0(O.tax)} of that for tax.`:''; });
   return L.join('\n'); }
 function agSchedule(){ try { return agendaFor(TODAY, addDays(TODAY,30)).map(x=>`${x.d} ${x.tag}: ${x.text}`).slice(0,45).join('\n')||'nothing scheduled'; } catch(e){ return ''; } }
-function agCtx(){ return `TODAY ${TODAY} (${niceLong(TODAY)}). Week ${THIS_WEEK}. Quarter ${THIS_Q}.\n\n${coachData()}\n\nMONEY\n${agMoney()}\n\nSCHEDULE (next 30 days)\n${agSchedule()}\n\nGOALS (ids in brackets)\n${agGoals()}\n\nOPEN QUESTS: ${(S.quests||[]).filter(q=>!q.done).map(q=>`[q ${q.id}] ${q.text} (${q.size})`).slice(0,15).join('; ')||'none'}
+function agCtx(){ return `TODAY ${TODAY} (${niceLong(TODAY)}). Week ${THIS_WEEK}. Quarter ${THIS_Q}.\n\n${coachData()}\n\nMONEY\n${agMoney()}\n\nSCHEDULE (next 30 days)\n${agSchedule()}\n\nGOALS (ids in brackets)\n${agGoals()}\n\nOPEN QUESTS: ${(S.quests||[]).filter(q=>!q.done).map(q=>`[q ${q.id}] ${q.text} (${q.size}${q.track?' · '+q.track:''})`).slice(0,25).join('; ')||'none'}\nWISHLIST (Money): ${(()=>{ try { return wishL().map(w=>`[w ${w.id}] ${w.name} ${money0(+w.price||0)}${w.need?' need':' want'}${w.target?' · target':''}${w.claimed?' · claimed':` · saved ${money0(wishSaved(w))}`}`).slice(0,30).join('; ')||'empty'; } catch(e){ return 'empty'; } })()}
 TODAY'S TOP 3: ${ensureDay(TODAY).top3.map((t,i)=>`#${i} ${t.text||'(empty)'}${t.done?' (done)':''}`).join('; ')}\nTRACKS (categories): ${TRACKS.map(t=>`${t.key}=${t.name}`).join(', ')}\nPAGES: ${VIEWS.join(', ')}`; }
-const AG_DESTRUCT=new Set(['delete_objective','delete_kr','delete_weekly_goal']);
+const AG_DESTRUCT=new Set(['delete_objective','delete_kr','delete_weekly_goal','delete_quest','delete_wish']);
 let agUndo=null;
-function agSnap(){ return JSON.stringify({quarters:S.quarters, years:S.years, weeks:S.weeks, weeklyTemplate:S.weeklyTemplate, quests:S.quests, dl:S.dl||[], vision:S.vision, days:Object.fromEntries([TODAY,addDays(TODAY,1)].filter(k=>S.days[k]).map(k=>[k,S.days[k]]))}); }
-function agUndoRun(){ if (!agUndo) return; const o=JSON.parse(agUndo.snap); Object.assign(S,{quarters:o.quarters, years:o.years, weeks:o.weeks, weeklyTemplate:o.weeklyTemplate, quests:o.quests, dl:o.dl, vision:o.vision}); for (const [k,v] of Object.entries(o.days)) S.days[k]=v; const m=C_().msgs[agUndo.i]; if (m){ m.undone=1; } agUndo=null; commit({skipXp:true}); toast('↩︎ Undone'); coachOpen(); }
+function agSnap(){ return JSON.stringify({quarters:S.quarters, years:S.years, weeks:S.weeks, weeklyTemplate:S.weeklyTemplate, quests:S.quests, wish:S.money.wish||[], dl:S.dl||[], vision:S.vision, days:Object.fromEntries([TODAY,addDays(TODAY,1)].filter(k=>S.days[k]).map(k=>[k,S.days[k]]))}); }
+function agUndoRun(){ if (!agUndo) return; const o=JSON.parse(agUndo.snap); Object.assign(S,{quarters:o.quarters, years:o.years, weeks:o.weeks, weeklyTemplate:o.weeklyTemplate, quests:o.quests, dl:o.dl, vision:o.vision}); if (o.wish) S.money.wish=o.wish; for (const [k,v] of Object.entries(o.days)) S.days[k]=v; const m=C_().msgs[agUndo.i]; if (m){ m.undone=1; } agUndo=null; commit({skipXp:true}); toast('↩︎ Undone'); coachOpen(); }
 // one action from Tega → a real change in the app; returns a short line for the chat
 function agDo(a){ const A=a.args||a, t=a.tool||a.type;
   const findObj=()=>{ const st=agStore(A.level||'quarter',A.period); const o=st?.objectives.find(o=>o.id===A.objective_id||o.id===A.id); return [st,o]; };
@@ -9225,6 +9225,13 @@ function agDo(a){ const A=a.args||a, t=a.tool||a.type;
     case 'delete_weekly_goal': { const W=ensureWeek(A.week||THIS_WEEK), n=W.extra.length; W.extra=W.extra.filter(i=>i.id!==A.id); return W.extra.length<n?'Removed that weekly goal':null; }
     case 'set_top3': { const d=ensureDay(/^\d{4}-\d{2}-\d{2}$/.test(A.date||'')?A.date:TODAY), items=(A.items||[]).map(x=>String(x).slice(0,80)).filter(Boolean); let put=0; for (const x of items){ const slot=A.replace?d.top3[put]:d.top3.find(t=>!t.text.trim()); if (!slot) break; slot.text=x; slot.done=false; put++; } return put?`Top 3: ${items.slice(0,put).join(' · ')}`:'Top 3 is already full — say “replace” to swap them'; }
     case 'add_quest': { let sz=['S','M','B'].includes(A.size)?A.size:'S'; if (sz==='B' && (activeBoss()||!A.defn)) sz='M'; S.quests.push({id:uid(), text:String(A.text||'').slice(0,90), size:sz, track:TRACKS.some(x=>x.key===A.track)?A.track:'', defn:sz==='B'?String(A.defn).slice(0,160):'', created:TODAY, done:''}); return `${QSIZE[sz].icon} Quest added: ${A.text}`; }
+    /* b336: edit / delete quests (done quests keep their size and can't be deleted, so XP never drops) */
+    case 'edit_quest': { const q=(S.quests||[]).find(q=>q.id===A.id); if (!q) return null; if (A.text) q.text=String(A.text).slice(0,90); if (A.track!=null && (A.track===''||TRACKS.some(x=>x.key===A.track))) q.track=A.track; if (!q.done && ['S','M'].includes(A.size)) q.size=A.size; if (!q.done && A.size==='B' && !activeBoss() && (A.defn||q.defn)){ q.size='B'; q.defn=String(A.defn||q.defn).slice(0,160); } else if (A.defn!=null && q.size==='B') q.defn=String(A.defn).slice(0,160); return `✏️ Quest updated: ${q.text}`; }
+    case 'delete_quest': { const q=(S.quests||[]).find(q=>q.id===A.id&&!q.done); if (!q) return null; S.quests=S.quests.filter(x=>x!==q); return `🗑️ Quest removed: ${q.text}`; }
+    /* b336: the Money wishlist */
+    case 'add_wish': { const n=String(A.name||A.text||'').trim().slice(0,80), p=Math.round((parseFloat(String(A.price||'').replace(/[^0-9.]/g,''))||0)*100)/100; if (!n || !(p>0)) return null; const L=wishL(); L.push({id:uid(), name:n, price:p, need:!!A.need, d:TODAY, saved:[]}); if (!L.some(w=>w.target&&!w.claimed)) L[L.length-1].target=true; const [rn,,ri]=wishRar(p); return `${ri} Wishlist: ${n} · ${money0(p)} (${rn})`; }
+    case 'edit_wish': { const w=wishL().find(w=>w.id===A.id); if (!w || w.claimed) return null; if (A.name) w.name=String(A.name).slice(0,80); const p=parseFloat(String(A.price??'').replace(/[^0-9.]/g,'')); if (p>0) w.price=Math.round(p*100)/100; if (A.need!=null) w.need=!!A.need; if (A.target) for (const z of wishL()) z.target = z===w; return `✏️ Wishlist: ${w.name} · ${money0(w.price)}`; }
+    case 'delete_wish': { const w=wishL().find(w=>w.id===A.id&&!w.claimed); if (!w) return null; S.money.wish=wishL().filter(x=>x!==w); if (w.target){ const nx=wishL().find(z=>!z.claimed); if (nx) nx.target=true; } return `🗑️ Removed from wishlist: ${w.name}`; }
     case 'complete_quest': { const q=(S.quests||[]).find(q=>q.id===A.id&&!q.done); if (!q) return null; questDone(q.id); return `${QSIZE[q.size]?.icon||'✓'} Quest done: ${q.text}`; }
     case 'complete_top3': { const d=ensureDay(TODAY), i=Number.isInteger(+A.index)?+A.index:d.top3.findIndex(t=>t.text&&A.text&&t.text.toLowerCase().includes(String(A.text).toLowerCase())); const t=d.top3[i]; if (!t||!t.text||t.done) return null; t.done=true; return `✓ Top 3 done: ${t.text}`; }
     case 'complete_weekly_goal': { const w=A.week||THIS_WEEK, W=ensureWeek(w), it=weekInits(w).find(i=>i.id===A.id); if (!it) return null; (W.inits ||= {})[it.id]=true; return `✓ Weekly goal done: ${it.text}`; }
@@ -9250,6 +9257,11 @@ WHAT YOU CAN DO (actions):
 - set_top3 {date?, items:[...], replace?:true}   — ONLY when he explicitly asks you to fill/set his Top 3. If he asks what his priorities are, answer in your reply (2–3 short picks with why, from his deadlines, schedule and goals) and let him write them himself.
 - add_quest {text, size:"S"|"M"|"B", track, defn? (B = boss quest, needs a definition of done)}
 - complete_quest {id}
+- edit_quest {id, text?, size?, track?, defn?}
+- delete_quest {id}   (destructive; open quests only)
+- add_wish {name, price, need?:true|false}   — the Money wishlist ("add X to my wishlist"); if he gave no price, ask for it instead of guessing
+- edit_wish {id, name?, price?, need?, target?:true}
+- delete_wish {id}   (destructive; unclaimed items only)
 - complete_top3 {index (0-2) or text}
 - complete_weekly_goal {id, week?}
 - add_deadline {text, date, kind?}
@@ -9271,7 +9283,7 @@ Return JSON only: {"reply": string, "actions": [{"tool": string, "args": {...}}]
     rep=String(o.reply||r?.text||'…');
     const list=(Array.isArray(o.actions)?o.actions:[]).slice(0,25), snap=agSnap();
     for (const a of list){ const tool=a.tool||a.type; if (tool==='go'){ const v=(a.args||a).view; if (VIEWS.includes(v)) pend.push({go:v, label:`Open ${v}`}); continue; }
-      if (AG_DESTRUCT.has(tool)){ const A=a.args||a, all=[...Object.values(S.quarters),...Object.values(S.years)].flatMap(st=>st.objectives||[]), nm=tool==='delete_objective'?(all.find(o=>o.id===A.id)||{}).title:tool==='delete_kr'?(all.flatMap(o=>o.krs||[]).find(k=>k.id===A.id)||{}).text:(weekInits(A.week||THIS_WEEK).find(i=>i.id===A.id)||{}).text; if (!nm) continue; pend.push({a, label:`Confirm: remove “${String(nm).slice(0,40)}”`}); continue; }
+      if (AG_DESTRUCT.has(tool)){ const A=a.args||a, all=[...Object.values(S.quarters),...Object.values(S.years)].flatMap(st=>st.objectives||[]), nm=tool==='delete_objective'?(all.find(o=>o.id===A.id)||{}).title:tool==='delete_kr'?(all.flatMap(o=>o.krs||[]).find(k=>k.id===A.id)||{}).text:tool==='delete_quest'?((S.quests||[]).find(q=>q.id===A.id&&!q.done)||{}).text:tool==='delete_wish'?(wishL().find(w=>w.id===A.id&&!w.claimed)||{}).name:(weekInits(A.week||THIS_WEEK).find(i=>i.id===A.id)||{}).text; if (!nm) continue; pend.push({a, label:`Confirm: remove “${String(nm).slice(0,40)}”`}); continue; }
       try { const line=agDo(a); if (line) acts.push(line); } catch(e){} }
     if (acts.length){ agUndo={snap, i:C.msgs.length}; }
   } catch(e){ rep='Couldn’t reach my brain just now — try again in a sec.'; }
