@@ -1,46 +1,46 @@
-# iPhone build #190 — success
+# iPhone build #193 — success
 
-Wed Dec  2 16:35:35 UTC 2026
+Wed Dec  2 22:04:06 UTC 2026
 
 ```
-✓ avatar painted within 300 ms of the app's first frame — 124 ms (best of 3: 300, 456, 124)
-page-change render ms today:19 week:9 quests:8 model:28 content:16 datum:12 gym:6 money:24 social:8 learn:12 city:14 evolve:46
-after-data-change render ms today:26 week:14 quests:15 model:41 content:16 datum:20 gym:12 money:47 social:20 learn:21 city:27 evolve:64
-✓ render today < 100 ms — 19 ms
-✓ render week < 100 ms — 9 ms
-✓ render quests < 100 ms — 8 ms
-✓ render model < 100 ms — 28 ms
-✓ render content < 100 ms — 16 ms
-✓ render datum < 100 ms — 12 ms
-✓ render gym < 100 ms — 6 ms
-✓ render money < 100 ms — 24 ms
+✓ avatar painted within 300 ms of the app's first frame — 189 ms (best of 3: 437, 337, 189)
+page-change render ms today:44 week:16 quests:16 model:35 content:24 datum:14 gym:14 money:39 social:8 learn:17 city:27 evolve:48
+after-data-change render ms today:44 week:34 quests:32 model:55 content:30 datum:33 gym:22 money:52 social:28 learn:24 city:44 evolve:67
+✓ render today < 100 ms — 44 ms
+✓ render week < 100 ms — 16 ms
+✓ render quests < 100 ms — 16 ms
+✓ render model < 100 ms — 35 ms
+✓ render content < 100 ms — 24 ms
+✓ render datum < 100 ms — 14 ms
+✓ render gym < 100 ms — 14 ms
+✓ render money < 100 ms — 39 ms
 ✓ render social < 100 ms — 8 ms
-✓ render learn < 100 ms — 12 ms
-✓ render city < 100 ms — 14 ms
-✓ render evolve < 100 ms — 46 ms
-✓ a tap that saves data (commit) on Today < 200 ms — 63 ms
+✓ render learn < 100 ms — 17 ms
+✓ render city < 100 ms — 27 ms
+✓ render evolve < 100 ms — 48 ms
+✓ a tap that saves data (commit) on Today < 200 ms — 75 ms
 ✓ Life look via #life — study/street
 ✓ Life look via #social — study/street
 ✓ Life look via #learn — study/street
-✓ swipe social: page never blank — min opacity 1.00 over 53 frames
+✓ swipe social: page never blank — min opacity 1.00 over 51 frames
 ✓ swipe social: one #view — 1
 ✓ swipe social: no transform left on #view
 ✓ swipe social: moved to next tab
 ✓ swipe social: header and tab bar hold still — 0 px
 ✓ swipe social: the tab's content slides — 390 px
-✓ swipe week: page never blank — min opacity 1.00 over 49 frames
+✓ swipe week: page never blank — min opacity 1.00 over 47 frames
 ✓ swipe week: one #view — 1
 ✓ swipe week: no transform left on #view
 ✓ swipe week: moved to next tab
 ✓ swipe week: header and tab bar hold still — 0 px
 ✓ swipe week: the tab's content slides — 390 px
-✓ swipe today: page never blank — min opacity 1.00 over 49 frames
+✓ swipe today: page never blank — min opacity 1.00 over 42 frames
 ✓ swipe today: one #view — 1
 ✓ swipe today: no transform left on #view
 ✓ swipe today: moved to next tab
 ✓ swipe today: header and tab bar hold still — 0 px
 ✓ swipe today: the tab's content slides — 390 px
-✓ swipe money: page never blank — min opacity 1.00 over 48 frames
+✓ swipe money: page never blank — min opacity 1.00 over 42 frames
 ✓ swipe money: one #view — 1
 ✓ swipe money: no transform left on #view
 ✓ swipe money: moved to next tab
@@ -62,13 +62,13 @@ all perf checks passed
 > node scripts/build-www.mjs
 
 www built with Supabase config
-✔ Adding native Xcode project in ios in 15.06ms
-✔ add in 15.32ms
-✔ Copying web assets from www to ios/App/App/public in 40.51ms
-✔ Creating capacitor.config.json in ios/App/App in 339.42μs
-✔ copy ios in 81.01ms
-✔ Updating iOS plugins in 1.24ms
-✔ Updating iOS native dependencies with pod install in 13.85s
+✔ Adding native Xcode project in ios in 19.73ms
+✔ add in 20.03ms
+✔ Copying web assets from www to ios/App/App/public in 84.45ms
+✔ Creating capacitor.config.json in ios/App/App in 684.79μs
+✔ copy ios in 141.54ms
+✔ Updating iOS plugins in 3.35ms
+✔ Updating iOS native dependencies with pod install in 19.29s
 [info] Found 10 Capacitor plugins for ios:
        @capacitor/app@7.1.2
        @capacitor/filesystem@7.1.9
@@ -80,15 +80,15 @@ www built with Supabase config
        @capacitor/status-bar@7.0.6
        @capgo/capacitor-health@7.2.15
        @ebarooni/capacitor-calendar@7.5.0
-✔ update ios in 13.96s
+✔ update ios in 19.35s
 [success] ios platform added!
 Follow the Developer Workflow guide to get building:
 https://capacitorjs.com/docs/basics/workflow
-✔ Copying web assets from www to ios/App/App/public in 131.91ms
-✔ Creating capacitor.config.json in ios/App/App in 718.50μs
-✔ copy ios in 150.39ms
-✔ Updating iOS plugins in 799.25μs
-✔ Updating iOS native dependencies with pod install in 7.75s
+✔ Copying web assets from www to ios/App/App/public in 267.05ms
+✔ Creating capacitor.config.json in ios/App/App in 2.02ms
+✔ copy ios in 336.57ms
+✔ Updating iOS plugins in 2.27ms
+✔ Updating iOS native dependencies with pod install in 11.52s
 [info] Found 10 Capacitor plugins for ios:
        @capacitor/app@7.1.2
        @capacitor/filesystem@7.1.9
@@ -100,8 +100,8 @@ https://capacitorjs.com/docs/basics/workflow
        @capacitor/status-bar@7.0.6
        @capgo/capacitor-health@7.2.15
        @ebarooni/capacitor-calendar@7.5.0
-✔ update ios in 7.98s
-[info] Sync finished in 8.186s
+✔ update ios in 11.63s
+[info] Sync finished in 12.039s
 app capabilities: ['IN_APP_PURCHASE', 'HEALTHKIT', 'IN_APP_PURCHASE', 'IN_APP_PURCHASE']
 com.ewheridot.tegaexe.widgets ok
 com.ewheridot.tegaexe.share ok
@@ -112,13 +112,13 @@ entitlements: healthkit keychain-access-groups
 TIER=full
 Running altool at path '/Applications/Xcode_26.3.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
 
-2026-12-02 16:35:35.135  INFO: [ContentDelivery.Uploader.600001C444C0] 
+2026-12-02 22:04:06.478  INFO: [ContentDelivery.Uploader.6000024904C0] 
 ==========================================
 UPLOAD SUCCEEDED with no errors, 1 warning
-Delivery UUID: 263c8b25-6b85-4883-a34c-388bd90dccc9
-Transferred 8399753 bytes in 0.673 seconds (12.5MB/s, 99.782Mbps)
+Delivery UUID: 720b49c7-244f-4ff7-9b5f-0a79806e3321
+Transferred 8402228 bytes in 0.398 seconds (21.1MB/s, 168.911Mbps)
 ==========================================
-2026-12-02 16:35:35.136  WARN: [altool.600001C444C0] SDK version issue. This app was built with the iOS 26.2 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution. (90725)
+2026-12-02 22:04:06.480  WARN: [altool.6000024904C0] SDK version issue. This app was built with the iOS 26.2 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution. (90725)
    server_warning : 
       code : 90725
       description : SDK version issue. This app was built with the iOS 26.2 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.
