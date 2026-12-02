@@ -824,6 +824,13 @@ const ry = await page.evaluate(() => { const r = {}, s = S.money.s, keep = { y: 
   r.noName = !/Model Management/.test(document.documentElement.innerHTML.slice(0, 0) + [syncChecksFromStmt, landCheck].map(String).join(''));
   return r; });
 ok('estimated-tax dates generated; Roth/SEP restart each Jan 1 with last year kept; no agency name in code', Object.values(ry).every(Boolean), JSON.stringify(ry));
+// b333: portable gear (hydraulic arm trainer) is in every gym profile, travel included, and its exercises can be planned
+const hy = await page.evaluate(() => { const g = G_(), keep = { prof: g.prof, n: g.profiles.length }; const r = {};
+  r.owned = g.profiles.some(p => p.have.includes('hyd')); gProfAdd(); r.travel = gHaveSet().has('hyd') && gHas('hyd_press') && gHas('hyd_fly');
+  r.exs = Object.values(GX).filter(x => x.eq.includes('hyd')).length >= 4 && Object.values(GX).filter(x => x.eq.includes('hyd')).every(x => GMUS[x.p[0]]);
+  r.chip = gOwns(gProf(), 'hyd'); const id = g.prof; gEq(id, 'hyd'); r.off = !g.profiles.some(p => p.have.includes('hyd')); gEq(id, 'hyd'); r.back = g.profiles.every(p => p.have.includes('hyd'));
+  gProfDel(id); g.prof = keep.prof; return r; });
+ok('hydraulic arm trainer: owned, goes in travel profiles, exercises available', Object.values(hy).every(Boolean), JSON.stringify(hy));
 ok('no errors anywhere', errors.length === 0, errors[0]);
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');

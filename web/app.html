@@ -8425,8 +8425,9 @@ document.addEventListener('playing', e=>{ const v=e.target; if (v instanceof HTM
 /* ===================== GYM · Fitbod copy · b157 ===================== */
 const GMUS = {chest:'Chest', shoulders:'Shoulders', back:'Back', biceps:'Biceps', triceps:'Triceps', abs:'Abs', quads:'Quads', hamstrings:'Hamstrings', glutes:'Glutes', calves:'Calves'};
 const GMC = {chest:'#ff6b6b', shoulders:'#ffa94d', back:'#4dabf7', biceps:'#9775fa', triceps:'#f783ac', abs:'#ffd43b', quads:'#38d9a9', hamstrings:'#20c997', glutes:'#e599f7', calves:'#74c0fc'};
-const GEQ = {bb:'Barbell', db:'Dumbbells', bench:'Bench', rack:'Squat rack', cable:'Cable machine', machine:'Machines', pullup:'Pull-up bar', kb:'Kettlebells', band:'Bands', cardio:'Cardio machines', bw:'Bodyweight'};
-const GEQI = {bb:'🏋️', db:'🔩', cable:'🪢', machine:'⚙️', pullup:'🧗', kb:'🔔', band:'➰', bw:'🤸', cardio:'🚴', bench:'🛋️', rack:'🏗️'};
+const GEQ = {bb:'Barbell', db:'Dumbbells', bench:'Bench', rack:'Squat rack', cable:'Cable machine', machine:'Machines', pullup:'Pull-up bar', kb:'Kettlebells', band:'Bands', cardio:'Cardio machines', bw:'Bodyweight', hyd:'Hydraulic arm trainer'};
+const GPORT = new Set(['hyd']); /* b333: portable gear you own goes in every gym profile (travel included) */
+const GEQI = {bb:'🏋️', db:'🔩', cable:'🪢', machine:'⚙️', pullup:'🧗', kb:'🔔', band:'➰', bw:'🤸', cardio:'🚴', bench:'🛋️', rack:'🏗️', hyd:'🦾'};
 const GPROF = {full:['bb','db','bench','rack','cable','machine','pullup','kb','band','cardio','bw'], db:['db','bench','bw','band'], home:['bw','band','pullup'], hotel:['db','bench','bw','cardio']};
 // id, name, equipment, primary, secondary, kind (c compound · i isolation · t timed hold · cardio · stretch), base lb, increment, per-side, cue
 const GX_RAW = [
@@ -8466,6 +8467,11 @@ const GX_RAW = [
  ['incl_curl','Incline Dumbbell Curl','db bench','biceps','','i',20,5,0,'Lie back on a 45° bench, arms hanging, curl without moving elbows.'],
  ['cable_curl','Cable Curl','cable','biceps','','i',40,5,0,'Constant tension, elbows still, squeeze at the top.'],
  ['band_curl','Band Curl','band','biceps','','i',0,0,0,'Stand on the band, curl up, slow down.'],
+ ['hyd_press','Hydraulic Chest Press','hyd','chest','triceps','c',0,0,0,'Handles at chest height, press straight out, 2 s out and 2 s back. Set the dial, log reps.'],
+ ['hyd_fly','Hydraulic Chest Squeeze','hyd','chest','shoulders','i',0,0,0,'Arms wide, elbows soft, squeeze the handles together in front of you and hold 1 s.'],
+ ['hyd_ohp','Hydraulic Overhead Squeeze','hyd','shoulders','triceps','c',0,0,0,'Trainer overhead, squeeze the handles together, ribs down, no arching.'],
+ ['hyd_curl','Hydraulic Curl','hyd','biceps','','i',0,0,0,'One handle braced on your thigh, curl the other up, elbow still.'],
+ ['hyd_twist','Hydraulic Bend','hyd','chest','biceps','i',0,0,0,'Hold it like a bow at chest height and bend it closed — slow both ways.'],
  ['pushdown','Rope Pushdown','cable','triceps','','i',50,5,0,'Elbows glued to your sides, push down and spread the rope at the bottom.'],
  ['oh_ext','Overhead Dumbbell Extension','db','triceps','','i',40,5,0,'One dumbbell in both hands overhead, lower behind your head, extend.'],
  ['skull','Skull Crusher','bb bench','triceps','','i',55,5,0,'Lower the bar to your forehead, elbows pointing up, extend.'],
@@ -8550,9 +8556,10 @@ const GVAR = {low:.25, med:.9, high:1.8};
 function G_(){ const g=(S.gym ||= {}); if (g.setup && !g.setup.wuMig){ g.setup.wuMig=1; g.setup.warmup=true; g.setup.cool=true; if (g.plan) g.plan.prof=-1; } g.sessions ||= []; g.trash ||= []; g.excl ||= {}; g.pref ||= {}; g.saved ||= []; g.notes ||= {}; g.recOv ||= {}; g.rest ||= {};
   const su=(g.setup ||= {done:false}); for (const [k,v] of Object.entries({goal:'lean', days:3, mins:45, exp:'mid', equip:'full', focus:['shoulders','arms','abs'], unit:'lb', lifts:{}, split:'full', warm:true, warmup:true, cool:true, cardio:false, ss:false, vary:'med', inj:[], bw:''})) if (su[k]===undefined) su[k]=v;
   g.profiles ||= [{id:'main', name:'My gym', have:GPROF.full.slice()}]; for (const p of g.profiles){ if (p.have.includes('bb')&&!p.have.includes('rack')) p.have.push('rack'); }
+  if (!g.eqHyd){ g.eqHyd=1; const p0=g.profiles.find(p=>p.id==='main')||g.profiles[0]; if (p0 && !p0.have.includes('hyd')) p0.have.push('hyd'); }   /* b333: the portable hydraulic trainer you bought (untick it in Profiles to remove) */
   g.prof ||= 'main'; g.splitIdx ||= 0; return g; }
 function gProf(){ const g=G_(); return g.profiles.find(p=>p.id===g.prof)||g.profiles[0]; }
-function gHaveSet(){ const g=G_(), m=g.plan&&g.plan.d===TODAY&&g.plan.mods; return new Set(m&&m.have?m.have:gProf().have); }
+function gHaveSet(){ const g=G_(), m=g.plan&&g.plan.d===TODAY&&g.plan.mods; if (m&&m.have) return new Set(m.have); const h=new Set(gProf().have); for (const p of g.profiles) for (const k of p.have) if (GPORT.has(k)) h.add(k); return h; }
 function gHas(x){ const h=gHaveSet(); return GX[x].eq.every(e=>h.has(e)); }
 function gInjured(x){ return (G_().setup.inj||[]).some(k=>GINJ[k]&&GINJ[k][1].includes(x)); }
 const gU = () => G_().setup.unit==='kg' ? 'kg' : 'lb';
@@ -8974,7 +8981,7 @@ function gSetupView(){ const g=G_(), su=g.setup, ex=Object.keys(g.excl).filter(x
     <div class="g-q"><span>Your numbers <small class="sub">(working weight for ~8 reps)</small></span>${gLiftInputs()}</div></div>
   <div class="card sec"><div class="hdr"><h2>Gym profiles</h2></div>
     ${g.profiles.map(p=>`<div class="g-pf ${p.id===g.prof?'on':''}"><div class="row between"><button class="g-pf-n" onclick="G_().prof='${p.id}';G_().plan=null;commit({skipXp:true})">${p.id===g.prof?'● ':'○ '}${esc(p.name)}</button>${p.id!=='main'?`<button class="x" onclick="gProfDel('${p.id}')" aria-label="Remove">✕</button>`:''}</div>
-      <div class="g-eq">${Object.entries(GEQ).map(([k,l])=>`<button class="${p.have.includes(k)?'on':''}" onclick="gEq('${p.id}','${k}')">${l}</button>`).join('')}</div></div>`).join('')}
+      <div class="g-eq">${Object.entries(GEQ).map(([k,l])=>`<button class="${gOwns(p,k)?'on':''}" onclick="gEq('${p.id}','${k}')">${l}${GPORT.has(k)?' ✈︎':''}</button>`).join('')}</div></div>`).join('')}
     <button class="btn ghost sm" onclick="gProfAdd()">+ Add a profile (hotel, home…)</button></div>
   <div class="card sec">${infold('glib','Exercise library',`${Object.keys(GX).length}`,gLibrary())}</div>
   ${ex.length||prefd.length?`<div class="card sec"><div class="hdr"><h2>Your exercise preferences</h2></div>${ex.map(x=>`<div class="row between g-tr"><span>🚫 ${esc(GX[x]?.n||x)}</span><button class="btn ghost sm" onclick="delete G_().excl['${x}'];commit({skipXp:true})">Bring back</button></div>`).join('')}${prefd.map(x=>`<div class="row between g-tr"><span>${g.pref[x]>0?'👍':'👎'} ${esc(GX[x]?.n||x)}</span><button class="btn ghost sm" onclick="G_().pref['${x}']=0;commit({skipXp:true})">Reset</button></div>`).join('')}</div>`:''}
@@ -8985,7 +8992,8 @@ function gLiftInputs(){ const L=G_().setup.lifts||{}, u=gU(); return `<div class
 function gSet(k,v){ const su=G_().setup; su[k]=v; if (k==='split') G_().splitIdx=0; G_().plan=null; commit({skipXp:true}); }
 function gFocus(f){ const su=G_().setup, F=su.focus||[]; su.focus = F.includes(f)?F.filter(x=>x!==f):F.concat(f).slice(-3); G_().plan=null; commit({skipXp:true}); }
 function gInj(k){ const su=G_().setup, I=su.inj||[]; su.inj = I.includes(k)?I.filter(x=>x!==k):I.concat(k); G_().plan=null; commit({skipXp:true}); }
-function gEq(pid,k){ const p=G_().profiles.find(x=>x.id===pid); if(!p) return; p.have = p.have.includes(k)?p.have.filter(x=>x!==k):p.have.concat(k); G_().plan=null; commit({skipXp:true}); }
+function gOwns(p,k){ return p.have.includes(k) || (GPORT.has(k) && G_().profiles.some(q=>q.have.includes(k))); }
+function gEq(pid,k){ const p=G_().profiles.find(x=>x.id===pid); if(!p) return; if (GPORT.has(k)){ const on=!gOwns(p,k); for (const q of G_().profiles) q.have=q.have.filter(x=>x!==k).concat(on?[k]:[]); G_().plan=null; commit({skipXp:true}); return; } p.have = p.have.includes(k)?p.have.filter(x=>x!==k):p.have.concat(k); G_().plan=null; commit({skipXp:true}); }
 function gProfAdd(){ const g=G_(), id='p'+uid(); g.profiles.push({id, name:g.profiles.length===1?'Hotel / travel':'Profile '+g.profiles.length, have:GPROF.hotel.slice()}); g.prof=id; g.plan=null; commit({skipXp:true}); toast('Added — tick what this place has'); }
 function gProfDel(id){ const g=G_(); g.profiles=g.profiles.filter(p=>p.id!==id); if (g.prof===id) g.prof='main'; g.plan=null; commit({skipXp:true}); }
 function gProfSheet(){ const g=G_(); gSheet(`<h2 class="g-sh-t">Where are you training?</h2><div class="stack" style="gap:8px">${g.profiles.map(p=>`<button class="pp-row ${p.id===g.prof?'on':''}" onclick="G_().prof='${p.id}';G_().plan=null;gSheetClose();commit({skipXp:true})"><b>${esc(p.name)}</b><small>${p.have.map(k=>GEQ[k]).join(', ')}</small></button>`).join('')}<button class="btn ghost sm" onclick="gSheetClose();gTab='plan';gProfAdd()">+ New profile</button></div>`); }
