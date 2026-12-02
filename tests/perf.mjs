@@ -272,7 +272,11 @@ if (ENGINE === 'chromium') { // b335: finger pass — every page (and its tabs) 
   for (const f of openers) { await calm();
     const targets = await page.evaluate(async f => { gSheetClose?.(); await new Promise(r => setTimeout(r, 150)); try { window[f](); } catch (e) { return null; } await new Promise(r => setTimeout(r, 450)); const sh = document.querySelector('#g-sheet .g-sheet'); if (!sh) return null;
       const all = [sh, ...sh.querySelectorAll('*')].filter(e => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return /auto|scroll/.test(c.overflowY) && e.scrollHeight > e.clientHeight + 60 && r.height > 120 && r.top < innerHeight - 80 && r.bottom > 80; });
-      return all.map((e, i) => { e.dataset.fp = i; e.scrollTop = Math.round((e.scrollHeight - e.clientHeight) / 2); const r = e.getBoundingClientRect(); const top = Math.max(r.top, 60) + 30, bot = Math.min(r.bottom, innerHeight - 20) - 30; return { i, x: Math.round(r.left + r.width / 2), top: Math.round(top), bot: Math.round(bot), st: e.scrollTop }; }); }, f);
+      return all.map((e, i) => { e.dataset.fp = i; e.scrollTop = Math.round((e.scrollHeight - e.clientHeight) / 2); const r = e.getBoundingClientRect(); const x = Math.round(r.left + r.width / 2), lo = Math.max(r.top, 60) + 20, hi = Math.min(r.bottom, innerHeight - 20) - 20;
+        /* only points where this scroller is the nearest one under the finger (not a nested list or a sticky bar on top) */
+        const mine = y => { let el = document.elementFromPoint(x, y); for (; el && el !== e; el = el.parentElement) { const c = getComputedStyle(el); if (/auto|scroll/.test(c.overflowY) && el.scrollHeight > el.clientHeight + 4) return false; if (/sticky|fixed/.test(c.position)) return false; } return el === e; };
+        const ys = []; for (let y = lo; y <= hi; y += 10) if (mine(y)) ys.push(Math.round(y));
+        return { i, x, top: ys[0], bot: ys[ys.length - 1], st: e.scrollTop }; }).filter(t => t.top != null && t.bot - t.top >= 140); }, f);
     if (!targets) continue; sheetsSeen++;
     for (const T of targets) { const get = () => page.evaluate(i => { const e = document.querySelector(`#g-sheet [data-fp="${i}"], #g-sheet .g-sheet[data-fp="${i}"]`); return e ? e.scrollTop : -1; }, T.i);
       const d = Math.min(170, T.bot - T.top); await finger(T.x, T.bot, -d); const s1 = await get(); await finger(T.x, T.top, d); const s2 = await get();
