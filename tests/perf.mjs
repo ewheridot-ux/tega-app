@@ -248,10 +248,38 @@ if (ENGINE === 'chromium') { // b335: a real finger drag inside Ask Tega scrolls
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); for (let i = 1; i <= 12; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + 200 * i / 12 }] }); await page.waitForTimeout(16); } await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(500);
   const co = await page.evaluate(() => { const l = document.getElementById('co-list'); return { open: !!l, st: l ? l.scrollTop : -1 }; });
   ok('Ask Tega: finger drag scrolls the chat up, sheet stays open', co.open && co.st < st0 - 50, JSON.stringify({ st0, ...co }));
-  await page.evaluate(() => { document.getElementById('co-list').scrollTop = 0; }); await page.waitForTimeout(100);
+  await page.evaluate(() => { if (!document.getElementById('co-list')) coachOpen(); document.getElementById('co-list').scrollTop = 0; }); await page.waitForTimeout(300);
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); for (let i = 1; i <= 12; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + 220 * i / 12 }] }); await page.waitForTimeout(16); } await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(500);
   ok('Ask Tega: at the top of the chat, pulling down still closes the sheet', await page.evaluate(() => !document.getElementById('co-list')));
   await page.evaluate(() => { C_().msgs = window.__coKeep || []; }); }
+if (ENGINE === 'chromium') { // b335: finger pass — every page (and its tabs) and every sheet: a real finger drag scrolls whatever is under it, both ways, and never drags a sheet closed
+  const cdp2 = await page.context().newCDPSession(page);
+  const finger = async (x, y, dy) => { await cdp2.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); for (let i = 1; i <= 10; i++) { await cdp2.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + dy * i / 10 }] }); await page.waitForTimeout(16); } await cdp2.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(350); };
+  const calm = () => page.evaluate(() => { try { evoSnooze = true; closeEvo(); } catch (e) { } document.querySelectorAll('.modal,#lvs').forEach(e => e.remove()); });
+  const bad = [];
+  // pages
+  const pages = await page.evaluate(() => NAV_ORDER.slice());
+  for (const v of pages) { await calm(); await page.evaluate(async v => { gSheetClose?.(); location.hash = v; await new Promise(r => setTimeout(r, 500)); }, v);
+    const nTabs = await page.evaluate(() => { const I = swInfo(); return I ? I.B.length : 1; });
+    for (let k = 0; k < nTabs; k++) { await calm(); const info = await page.evaluate(async k => { const I = swInfo(); if (I && I.B[k]) { I.B[k].click(); await new Promise(r => setTimeout(r, 450)); } const max = document.documentElement.scrollHeight - innerHeight; scrollTo(0, Math.round(max / 2)); await new Promise(r => setTimeout(r, 120)); return { max, y: scrollY, tab: I && I.B[k] ? I.B[k].textContent.trim() : '' }; }, k);
+      if (info.max < 200) continue;
+      await finger(195, 520, -160); const y1 = await page.evaluate(() => scrollY); await finger(195, 360, 160); const y2 = await page.evaluate(() => scrollY);
+      if (!(y1 > info.y + 40 && y2 < y1 - 40)) bad.push(`page ${v}${info.tab ? '/' + info.tab : ''}: ${info.y}→${y1}→${y2}`); } }
+  // sheets: every no-argument opener named …Open / …Sheet / …Library / …More (found at run time, so new sheets are covered automatically)
+  await page.evaluate(async () => { location.hash = 'today'; await new Promise(r => setTimeout(r, 400)); scrollTo(0, 0); });
+  const openers = await page.evaluate(() => Object.keys(window).filter(k => /^[a-z]\w*(Open|Sheet|Library|More)$/.test(k) && typeof window[k] === 'function' && window[k].length === 0 && !/Close|Refresh/.test(k)));
+  let sheetsSeen = 0;
+  for (const f of openers) { await calm();
+    const targets = await page.evaluate(async f => { gSheetClose?.(); await new Promise(r => setTimeout(r, 150)); try { window[f](); } catch (e) { return null; } await new Promise(r => setTimeout(r, 450)); const sh = document.querySelector('#g-sheet .g-sheet'); if (!sh) return null;
+      const all = [sh, ...sh.querySelectorAll('*')].filter(e => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return /auto|scroll/.test(c.overflowY) && e.scrollHeight > e.clientHeight + 60 && r.height > 120 && r.top < innerHeight - 80 && r.bottom > 80; });
+      return all.map((e, i) => { e.dataset.fp = i; e.scrollTop = Math.round((e.scrollHeight - e.clientHeight) / 2); const r = e.getBoundingClientRect(); const top = Math.max(r.top, 60) + 30, bot = Math.min(r.bottom, innerHeight - 20) - 30; return { i, x: Math.round(r.left + r.width / 2), top: Math.round(top), bot: Math.round(bot), st: e.scrollTop }; }); }, f);
+    if (!targets) continue; sheetsSeen++;
+    for (const T of targets) { const get = () => page.evaluate(i => { const e = document.querySelector(`#g-sheet [data-fp="${i}"], #g-sheet .g-sheet[data-fp="${i}"]`); return e ? e.scrollTop : -1; }, T.i);
+      const d = Math.min(170, T.bot - T.top); await finger(T.x, T.bot, -d); const s1 = await get(); await finger(T.x, T.top, d); const s2 = await get();
+      if (s1 < 0 || s2 < 0 || !(s1 > T.st + 20 && s2 < s1 - 20)) bad.push(`sheet ${f}() scroller ${T.i}: ${T.st}→${s1}→${s2}${s1 < 0 || s2 < 0 ? ' (sheet closed)' : ''}`); } }
+  await page.evaluate(() => gSheetClose?.());
+  ok(`finger pass: every page/tab and ${sheetsSeen} sheets scroll both ways under a finger, no sheet drags closed`, bad.length === 0 && sheetsSeen >= 5, bad.slice(0, 6).join(' | '));
+}
 if (SHOTS) { // one frame in the middle of a swipe: old page leaving, new page arriving, nothing blank
   await page.evaluate(async () => { try { evoSnooze = true; closeEvo(); } catch (e) { } location.hash = 'social'; await new Promise(r => setTimeout(r, 400)); scrollTo(0, 0); swipeTab(1); await new Promise(r => setTimeout(r, 110)); });
   await page.screenshot({ path: path.join(SHOTS, `${ENGINE}-swipe-mid.png`) }); await page.waitForTimeout(600); }

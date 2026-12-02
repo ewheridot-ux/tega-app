@@ -16,6 +16,8 @@ window.tegaFixture = function (n = { days: 60, txns: 1400, gym: 24, yoga: 20, wi
     ex: ks.map(x => ({ x, sets: [1, 2, 3].map(r => ({ w: 40 + r * 5, r: 8, t: 'n', ok: true })) })), prs: [] });
   try { S.yoga = S.yoga || {}; S.yoga.log = S.yoga.log || []; for (let i = 0; i < n.yoga; i++) S.yoga.log.push({ d: addDays(TODAY, -i * 3), id: 'quick', min: 12 }); } catch (e) { }
   try { S.wins = S.wins || []; for (let i = 0; i < n.wins; i++) S.wins.push({ d: addDays(TODAY, -i), text: 'win ' + i }); } catch (e) { }
+  try { const C = C_(); C.msgs = C.msgs || []; for (let i = 0; i < 30; i++) C.msgs.push({ r: i % 2 ? 'a' : 'u', t: 'Chat line ' + i + ' — long enough to wrap onto a second line on a phone screen.' }); } catch (e) { }
+  try { const P = TP_(); P.msgs = P.msgs || []; for (let i = 0; i < 30; i++) P.msgs.push({ r: i % 2 ? 'a' : 'u', t: 'Plan line ' + i + ' — long enough to wrap onto a second line on a phone screen.' }); } catch (e) { }
   commit({ skipXp: true });
   return { days: Object.keys(S.days).length, txns: S.money.budget.txns.length, gym: g.sessions.length };
 };

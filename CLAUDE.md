@@ -24,3 +24,4 @@ The repo is public. Everything personal (modeling history, agents, ONE statement
 - Gmail/Instagram: scheduled task "Tega.exe daily sync" (6:46am, 1:46pm, 7:46pm CT) seals a feed → ci/feed/feed.bin → feed.yml → Supabase `feed/latest`.
   Booking email bodies arrive as `gmail_bodies`. Each source's arrival time is in `feed/latest.stamps` (Settings → Sync status).
 - Bank: bank.yml every 3h. Morning brief = the phone's own 9am notification (`window.tegaBrief`). The old Claude morning brief task is disabled because it read the web copy's database, not the phone's.
+- **Finger pass (perf.mjs, Chromium):** every NAV_ORDER page and tab, and every no-argument `…Open/…Sheet/…Library/…More` sheet (found at run time), gets real finger drags both ways; each scroller must scroll and no sheet may drag closed. The fixture fills Ask Tega / Tega Plan chats so their lists scroll. New sheets: give them a no-argument opener with one of those names and they're covered.
