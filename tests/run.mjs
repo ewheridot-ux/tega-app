@@ -859,6 +859,19 @@ const ag2 = await page.evaluate(async () => { const keep = sampleLib, C = C_(), 
   S.quests = S.quests.filter(q => !['QA1', 'QA2', 'QD1'].includes(q.id)); S.money.wish = wishL().filter(w => !['WA1', 'WC1'].includes(w.id) && w !== gb);
   C.msgs.splice(n0); sampleLib = keep; gSheetClose(); commit({ skipXp: true }); return r; }).catch(e => ({ err: String(e) }));
 ok('Tega edits/deletes quests and manages the wishlist; deletes wait for Confirm; done quests and claimed loot stay', Object.values(ag2).every(v => v === true), JSON.stringify(ag2));
+// b336: long problem reports are kept whole; on the phone Tega asks for web search and can save a price + where to buy on the wishlist
+const ag3 = await page.evaluate(async () => { const keep = sampleLib, C = C_(), n0 = C.msgs.length, f0 = (S.fixes || []).length, r = {}, long = 'x'.repeat(1500) + ' END';
+  let opts = 'unset', seen = ''; const fake = { json: async (p, o) => { opts = o; seen = p; return { reply: 'Found them — $1,150 at SSENSE.', actions: [ { tool: 'report_problem', args: { text: long } }, { tool: 'add_wish', args: { name: 'Geobaskets', price: 1150, where: 'SSENSE', link: 'https://www.ssense.com/x' } }, { tool: 'add_wish', args: { name: 'Bad link', price: 5, link: 'javascript:alert(1)' } } ] }; } };
+  sampleLib = fake; await coachSend('how much are geobaskets? add them');
+  r.webOff = opts === undefined && /not reachable from this copy/.test(seen); r.selfReport = /log it with report_problem as a feature request/.test(seen);
+  window.claude = Object.assign(window.claude || {}, {}); const hadNative = window.claude.native; try { Object.defineProperty(window.claude, 'native', { value: true, configurable: true }); } catch (e) { window.claude = { native: true, use: window.claude.use }; }
+  await coachSend('price check'); r.webOn = opts && opts.web === true && /you can search the web/.test(seen);
+  r.full = (S.fixes || []).slice(f0).some(f => f.text.endsWith('END') && f.text.length > 1500);
+  const g = wishL().find(w => w.name === 'Geobaskets'); r.where = !!g && g.where === 'SSENSE' && g.link.startsWith('https://'); r.noBadLink = !wishL().find(w => w.name === 'Bad link').link;
+  wishCard; go('money'); await new Promise(z => setTimeout(z, 300)); r.shown = [...document.querySelectorAll('.wl-r a')].some(a => a.textContent === 'SSENSE' && a.href.startsWith('https://'));
+  try { Object.defineProperty(window.claude, 'native', { value: hadNative, configurable: true }); } catch (e) { }
+  S.fixes = (S.fixes || []).slice(0, f0); S.money.wish = wishL().filter(w => !['Geobaskets', 'Bad link'].includes(w.name)); C.msgs.splice(n0); sampleLib = keep; gSheetClose(); commit({ skipXp: true }); go('today'); return r; }).catch(e => ({ err: String(e) }));
+ok('Tega: long reports kept whole; web search on the phone (not the web copy); wishlist keeps price + where (https links only)', Object.values(ag3).every(v => v === true), JSON.stringify(ag3));
 ok('no errors anywhere', errors.length === 0, errors[0]);
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');

@@ -9203,7 +9203,7 @@ function agMoney(){ const L=[]; const T=t=>{ try { const v=t(); if (v) L.push(v)
   T(()=>{ const O=oneComing(); return O?`${ME.agency} owes ${money0(O.owed)}; ${money0(O.booked)} more booked; hold ${money0(O.tax)} of that for tax.`:''; });
   return L.join('\n'); }
 function agSchedule(){ try { return agendaFor(TODAY, addDays(TODAY,30)).map(x=>`${x.d} ${x.tag}: ${x.text}`).slice(0,45).join('\n')||'nothing scheduled'; } catch(e){ return ''; } }
-function agCtx(){ return `TODAY ${TODAY} (${niceLong(TODAY)}). Week ${THIS_WEEK}. Quarter ${THIS_Q}.\n\n${coachData()}\n\nMONEY\n${agMoney()}\n\nSCHEDULE (next 30 days)\n${agSchedule()}\n\nGOALS (ids in brackets)\n${agGoals()}\n\nOPEN QUESTS: ${(S.quests||[]).filter(q=>!q.done).map(q=>`[q ${q.id}] ${q.text} (${q.size}${q.track?' · '+q.track:''})`).slice(0,25).join('; ')||'none'}\nWISHLIST (Money): ${(()=>{ try { return wishL().map(w=>`[w ${w.id}] ${w.name} ${money0(+w.price||0)}${w.need?' need':' want'}${w.target?' · target':''}${w.claimed?' · claimed':` · saved ${money0(wishSaved(w))}`}`).slice(0,30).join('; ')||'empty'; } catch(e){ return 'empty'; } })()}
+function agCtx(){ return `TODAY ${TODAY} (${niceLong(TODAY)}). Week ${THIS_WEEK}. Quarter ${THIS_Q}.\n\n${coachData()}\n\nMONEY\n${agMoney()}\n\nSCHEDULE (next 30 days)\n${agSchedule()}\n\nGOALS (ids in brackets)\n${agGoals()}\n\nOPEN QUESTS: ${(S.quests||[]).filter(q=>!q.done).map(q=>`[q ${q.id}] ${q.text} (${q.size}${q.track?' · '+q.track:''})`).slice(0,25).join('; ')||'none'}\nWISHLIST (Money): ${(()=>{ try { return wishL().map(w=>`[w ${w.id}] ${w.name} ${money0(+w.price||0)}${w.need?' need':' want'}${w.where?' · at '+w.where:''}${w.target?' · target':''}${w.claimed?' · claimed':` · saved ${money0(wishSaved(w))}`}`).slice(0,30).join('; ')||'empty'; } catch(e){ return 'empty'; } })()}
 TODAY'S TOP 3: ${ensureDay(TODAY).top3.map((t,i)=>`#${i} ${t.text||'(empty)'}${t.done?' (done)':''}`).join('; ')}\nTRACKS (categories): ${TRACKS.map(t=>`${t.key}=${t.name}`).join(', ')}\nPAGES: ${VIEWS.join(', ')}`; }
 const AG_DESTRUCT=new Set(['delete_objective','delete_kr','delete_weekly_goal','delete_quest','delete_wish']);
 let agUndo=null;
@@ -9229,8 +9229,8 @@ function agDo(a){ const A=a.args||a, t=a.tool||a.type;
     case 'edit_quest': { const q=(S.quests||[]).find(q=>q.id===A.id); if (!q) return null; if (A.text) q.text=String(A.text).slice(0,90); if (A.track!=null && (A.track===''||TRACKS.some(x=>x.key===A.track))) q.track=A.track; if (!q.done && ['S','M'].includes(A.size)) q.size=A.size; if (!q.done && A.size==='B' && !activeBoss() && (A.defn||q.defn)){ q.size='B'; q.defn=String(A.defn||q.defn).slice(0,160); } else if (A.defn!=null && q.size==='B') q.defn=String(A.defn).slice(0,160); return `✏️ Quest updated: ${q.text}`; }
     case 'delete_quest': { const q=(S.quests||[]).find(q=>q.id===A.id&&!q.done); if (!q) return null; S.quests=S.quests.filter(x=>x!==q); return `🗑️ Quest removed: ${q.text}`; }
     /* b336: the Money wishlist */
-    case 'add_wish': { const n=String(A.name||A.text||'').trim().slice(0,80), p=Math.round((parseFloat(String(A.price||'').replace(/[^0-9.]/g,''))||0)*100)/100; if (!n || !(p>0)) return null; const L=wishL(); L.push({id:uid(), name:n, price:p, need:!!A.need, d:TODAY, saved:[]}); if (!L.some(w=>w.target&&!w.claimed)) L[L.length-1].target=true; const [rn,,ri]=wishRar(p); return `${ri} Wishlist: ${n} · ${money0(p)} (${rn})`; }
-    case 'edit_wish': { const w=wishL().find(w=>w.id===A.id); if (!w || w.claimed) return null; if (A.name) w.name=String(A.name).slice(0,80); const p=parseFloat(String(A.price??'').replace(/[^0-9.]/g,'')); if (p>0) w.price=Math.round(p*100)/100; if (A.need!=null) w.need=!!A.need; if (A.target) for (const z of wishL()) z.target = z===w; return `✏️ Wishlist: ${w.name} · ${money0(w.price)}`; }
+    case 'add_wish': { const n=String(A.name||A.text||'').trim().slice(0,80), p=Math.round((parseFloat(String(A.price||'').replace(/[^0-9.]/g,''))||0)*100)/100; if (!n || !(p>0)) return null; const L=wishL(); L.push({id:uid(), name:n, price:p, need:!!A.need, d:TODAY, saved:[], where:String(A.where||'').slice(0,60), link:/^https:\/\//.test(A.link||'')?String(A.link).slice(0,300):''}); if (!L.some(w=>w.target&&!w.claimed)) L[L.length-1].target=true; const [rn,,ri]=wishRar(p); return `${ri} Wishlist: ${n} · ${money0(p)} (${rn})`; }
+    case 'edit_wish': { const w=wishL().find(w=>w.id===A.id); if (!w || w.claimed) return null; if (A.name) w.name=String(A.name).slice(0,80); const p=parseFloat(String(A.price??'').replace(/[^0-9.]/g,'')); if (p>0) w.price=Math.round(p*100)/100; if (A.need!=null) w.need=!!A.need; if (A.where!=null) w.where=String(A.where).slice(0,60); if (/^https:\/\//.test(A.link||'')) w.link=String(A.link).slice(0,300); if (A.target) for (const z of wishL()) z.target = z===w; return `✏️ Wishlist: ${w.name} · ${money0(w.price)}`; }
     case 'delete_wish': { const w=wishL().find(w=>w.id===A.id&&!w.claimed); if (!w) return null; S.money.wish=wishL().filter(x=>x!==w); if (w.target){ const nx=wishL().find(z=>!z.claimed); if (nx) nx.target=true; } return `🗑️ Removed from wishlist: ${w.name}`; }
     case 'complete_quest': { const q=(S.quests||[]).find(q=>q.id===A.id&&!q.done); if (!q) return null; questDone(q.id); return `${QSIZE[q.size]?.icon||'✓'} Quest done: ${q.text}`; }
     case 'complete_top3': { const d=ensureDay(TODAY), i=Number.isInteger(+A.index)?+A.index:d.top3.findIndex(t=>t.text&&A.text&&t.text.toLowerCase().includes(String(A.text).toLowerCase())); const t=d.top3[i]; if (!t||!t.text||t.done) return null; t.done=true; return `✓ Top 3 done: ${t.text}`; }
@@ -9238,8 +9238,10 @@ function agDo(a){ const A=a.args||a, t=a.tool||a.type;
     case 'add_hangout': { if (!/^\d{4}-\d{2}-\d{2}$/.test(A.date||'')||!A.name) return null; const C=(S.circle ||= {ev:[],people:[]}); C.ev.push({id:'A'+uid(), d:A.date, name:String(A.name).slice(0,80), where:[A.where,A.who].filter(Boolean).join(' · ').slice(0,100), src:'via Tega'}); for (const p of String(A.who||'').split(',').map(x=>x.trim()).filter(Boolean)) socSeen(p, A.date); return `Hangout ${nice(A.date)}: ${A.name}`; }
     case 'add_deadline': { if (!/^\d{4}-\d{2}-\d{2}$/.test(A.date||'')) return null; (S.dl ||= []).push({id:uid(), d:A.date, text:String(A.text||'').slice(0,90), type:A.kind||'other', done:''}); return `Deadline ${nice(A.date)}: ${A.text}`; }
     case 'add_milestone': { (S.vision.milestones ||= []).push({id:uid(), year:String(A.year||+THIS_Y+1), track:A.track||'personal', text:String(A.text||'').slice(0,140), done:false}); return `5-year milestone added: ${A.year} ${A.text}`; }
-    case 'report_problem': { (S.fixes ||= []).push({id:uid(), at:new Date().toISOString(), text:String(A.text||'').slice(0,600), build:BUILD, view}); return `Logged for Claude: “${String(A.text||'').slice(0,60)}”`; }
+    case 'report_problem': { (S.fixes ||= []).push({id:uid(), at:new Date().toISOString(), text:String(A.text||'').slice(0,6000), build:BUILD, view}); return `Logged for Claude: “${String(A.text||'').slice(0,60)}”`; }
   } return null; }
+/* b336: Tega can search the web on the phone app (the cloud function runs Claude with web search); the web copy can't */
+const agWeb = () => !!(window.claude && window.claude.native);
 async function coachSend(t){ t=String(t||'').trim(); if(!t||coachBusy) return; const C=C_(); C.msgs.push({r:'u',t,at:Date.now()}); coachBusy=true; coachOpen();
   if (!sampleLib){ C.msgs.push({r:'a',t:'I can’t think right now — no connection. Try again in a bit.'}); coachBusy=false; commit({skipXp:true}); coachOpen(); return; }
   const hist=C.msgs.slice(-14).map(m=>(m.r==='u'?'Tega: ':'You: ')+m.t+(m.acts?.length?` [you did: ${m.acts.join('; ')}${m.undone?' — he undid it':''}]`:'')).join('\n');
@@ -9259,8 +9261,8 @@ WHAT YOU CAN DO (actions):
 - complete_quest {id}
 - edit_quest {id, text?, size?, track?, defn?}
 - delete_quest {id}   (destructive; open quests only)
-- add_wish {name, price, need?:true|false}   — the Money wishlist ("add X to my wishlist"); if he gave no price, ask for it instead of guessing
-- edit_wish {id, name?, price?, need?, target?:true}
+- add_wish {name, price, need?:true|false, where?, link?}   — the Money wishlist ("add X to my wishlist"); if he gave no price, ask for it instead of guessing
+- edit_wish {id, name?, price?, need?, target?:true, where?, link?}
 - delete_wish {id}   (destructive; unclaimed items only)
 - complete_top3 {index (0-2) or text}
 - complete_weekly_goal {id, week?}
@@ -9269,7 +9271,9 @@ WHAT YOU CAN DO (actions):
 - add_milestone {year, track, text}   (5-year plan)
 - report_problem {text}   — when he says something in the app is broken/wrong; write it clearly for the developer (what he did, what happened, what he expected). Then tell him it's on his Fix list (Settings → Fix list for Claude → Copy for Claude) so he can paste it to Claude.
 - go {view}   — a button that opens a page (${VIEWS.join(', ')})
-Rules: When he asks for a change, DO it with actions in this same reply (don't just say "updated"). Call them quarterly/yearly goals, never OKRs. For new goals write specific, measurable key results; prefer auto-counted names when they fit (Days on set, Booked ($), Castings attended, Weeks under spending budget, Datum posts, Check-ins, Datum session days, Gym sessions, Journal days, Weekly reviews done, Paid orders, Revenue, Combined followers, Posts published, Weeks with 2 posts). Use the exact ids from the data. Destructive actions are shown to him as a Confirm button, so include them when he asks to replace or remove something. Your reply must describe what you actually did.
+Rules: When he asks for a change, DO it with actions in this same reply (don't just say "updated"). Call them quarterly/yearly goals, never OKRs. For new goals write specific, measurable key results; prefer auto-counted names when they fit (Days on set, Booked ($), Castings attended, Weeks under spending budget, Datum posts, Check-ins, Datum session days, Gym sessions, Journal days, Weekly reviews done, Paid orders, Revenue, Combined followers, Posts published, Weeks with 2 posts). Use the exact ids from the data. Destructive actions are shown to him as a Confirm button, so include them when he asks to replace or remove something. Your reply must describe what you actually did. If he asks for something none of these actions can do, say so in one line, do the closest thing you can, and log it with report_problem as a feature request (what he wanted, what's missing) so it gets built — never pretend it's done.
+
+${agWeb()?`THE INTERNET: you can search the web. Use it whenever an answer depends on the outside world — product picks (skin care, gear, clothes), what something costs right now, where to buy it, reviews, news, places, how-tos. Search, then answer with specifics (names, prices, store) and say prices move. If he wants it, put it in the app in the same reply (add_wish / edit_wish with the price and where, a quest, a deadline). Don't search for things already in his app below.`:`THE INTERNET: not reachable from this copy of the app — answer from what you know and say prices may be out of date; the phone app can search.`}
 
 HIS APP RIGHT NOW:
 ${agCtx()}
@@ -9279,7 +9283,7 @@ ${hist}
 
 Return JSON only: {"reply": string, "actions": [{"tool": string, "args": {...}}]}`;
   let rep='…', acts=[], pend=[];
-  try { const r=await sampleLib.json(prompt); const o=r&&(r.reply!==undefined?r:r.value||r.data||r.result)||{};
+  try { const r=await sampleLib.json(prompt, agWeb()?{web:true}:undefined); const o=r&&(r.reply!==undefined?r:r.value||r.data||r.result)||{};
     rep=String(o.reply||r?.text||'…');
     const list=(Array.isArray(o.actions)?o.actions:[]).slice(0,25), snap=agSnap();
     for (const a of list){ const tool=a.tool||a.type; if (tool==='go'){ const v=(a.args||a).view; if (VIEWS.includes(v)) pend.push({go:v, label:`Open ${v}`}); continue; }
@@ -12181,7 +12185,7 @@ function wishCard(){ const L=wishL(), open=L.filter(w=>!w.claimed), got=L.filter
   const tgt=open.find(w=>w.target), total=open.reduce((a,w)=>a+(+w.price||0),0);
   const row=w=>{ const [rn,rc,ri]=wishRar(w.price), sv=wishSaved(w), p=Math.min(1,sv/(+w.price||1)), lock=wishLock(w), ready=sv>=w.price-0.005;
     return `<div class="wl-r ${w.target?'tgt':''} ${lock?'locked':''}" data-hold="wish:${w.id}" style="--rc:${rc}">
-      <span class="wl-ic">${ri}</span><span class="wl-m"><b>${esc(w.name)}</b><small><i style="color:${rc}">${rn}</i>${w.need?' · need':''}${lock?` · ${lock}`:''}</small>
+      <span class="wl-ic">${ri}</span><span class="wl-m"><b>${esc(w.name)}</b><small><i style="color:${rc}">${rn}</i>${w.need?' · need':''}${lock?` · ${lock}`:''}${w.where?` · ${w.link?`<a href="${esc(w.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(w.where)}</a>`:esc(w.where)}`:''}</small>
       ${sv>0||w.target?`<span class="wl-bar"><i style="width:${Math.round(p*100)}%"></i></span><small class="num">${money0(sv)} of ${money0(w.price)}</small>`:''}</span>
       <span class="wl-act"><b class="num">${money0(w.price)}</b>${ready?`<button class="btn sm" onclick="event.stopPropagation();wishClaim('${w.id}')">Claim</button>`
         :(!lock?`<button class="btn ghost sm" onclick="event.stopPropagation();${w.target?`wishStash('${w.id}')`:`wishTarget('${w.id}')`}">${w.target?'＋ Stash':'★ Target'}</button>`:'')}</span></div>`; };

@@ -193,7 +193,7 @@ const downloads = {
 
 /* ---------------- Claude (via Edge Function, key stays on the server) ---------------- */
 const sample = {
-  async json(prompt, opts) { const r = await api('POST', '/functions/v1/claude', { prompt, tier: (opts && opts.modelTier) || 'default', json: true }); return r && r.json !== undefined ? r.json : r; },
+  async json(prompt, opts) { const r = await api('POST', '/functions/v1/claude', { prompt, tier: (opts && opts.modelTier) || 'default', json: true, web: !!(opts && opts.web) }); const o = r && r.json !== undefined ? r.json : r; if (o && typeof o === 'object' && r && r.sources) { try { Object.defineProperty(o, '_sources', { value: r.sources, enumerable: false }); } catch (e) {} } return o; },
   async vision(prompt, image, opts) { const r = await api('POST', '/functions/v1/claude', { prompt, image, tier: (opts && opts.modelTier) || 'default', json: true }); return r && r.json !== undefined ? r.json : r; },
   async text(prompt, opts) { const r = await api('POST', '/functions/v1/claude', { prompt, tier: (opts && opts.modelTier) || 'default', json: false }); return r && r.text; },
 };

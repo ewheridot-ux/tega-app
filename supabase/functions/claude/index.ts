@@ -7,19 +7,32 @@ const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   try {
-    const { prompt, tier, json, image } = await req.json();
+    const { prompt, tier, json, image, web } = await req.json();
     const content = image && image.data ? [{ type: 'image', source: { type: 'base64', media_type: image.media_type || 'image/jpeg', data: image.data } }, { type: 'text', text: prompt }] : prompt;
     if (!prompt || typeof prompt !== 'string') return new Response(JSON.stringify({ error: 'no prompt' }), { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } });
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'x-api-key': KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: tier === 'quick' ? QUICK : MODEL, max_tokens: json ? 8192 : 4096, system: json ? 'Reply with only valid JSON. No prose, no code fences.' : undefined, messages: [{ role: 'user', content }] }),
-    });
-    const j = await r.json();
-    if (!r.ok) return new Response(JSON.stringify({ error: j?.error?.message || 'claude error' }), { status: 502, headers: { ...cors, 'Content-Type': 'application/json' } });
-    const text = (j.content || []).filter((c: any) => c.type === 'text').map((c: any) => c.text).join('');
-    let out: unknown = { text };
+    // web: true lets Claude search the internet (prices, product picks, current info) — Anthropic's own web search tool
+    const tools = web ? [{ type: 'web_search_20250305', name: 'web_search', max_uses: 4 }] : undefined;
+    const messages: any[] = [{ role: 'user', content }];
+    let j: any = null, blocks: any[] = [];
+    for (let turn = 0; turn < 4; turn++) {
+      const r = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'x-api-key': KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+        body: JSON.stringify({ model: tier === 'quick' ? QUICK : MODEL, max_tokens: json ? 8192 : 4096, system: json ? 'Reply with only valid JSON. No prose, no code fences.' : undefined, tools, messages }),
+      });
+      j = await r.json();
+      if (!r.ok) return new Response(JSON.stringify({ error: j?.error?.message || 'claude error' }), { status: 502, headers: { ...cors, 'Content-Type': 'application/json' } });
+      blocks = blocks.concat(j.content || []);
+      if (j.stop_reason !== 'pause_turn') break;
+      messages.push({ role: 'assistant', content: j.content });   // a long search paused — let it finish
+    }
+    // the answer is the text after the last search result (earlier text is "let me look that up")
+    let last = -1; blocks.forEach((c: any, i: number) => { if (c.type === 'web_search_tool_result') last = i; });
+    const text = blocks.slice(last + 1).filter((c: any) => c.type === 'text').map((c: any) => c.text).join('');
+    const sources = blocks.filter((c: any) => c.type === 'web_search_tool_result' && Array.isArray(c.content)).flatMap((c: any) => c.content.map((x: any) => ({ title: x.title, url: x.url }))).slice(0, 8);
+    let out: any = { text };
     if (json) { const m = text.match(/[\[{][\s\S]*[\]}]/); try { out = { json: JSON.parse(m ? m[0] : text) }; } catch { out = { json: null, text }; } }
+    if (web) out.sources = sources;
     return new Response(JSON.stringify(out), { headers: { ...cors, 'Content-Type': 'application/json' } });
   } catch (e) {
     return new Response(JSON.stringify({ error: String(e) }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
