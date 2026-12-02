@@ -2377,7 +2377,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b333';
+const BUILD='b334';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -8467,11 +8467,11 @@ const GX_RAW = [
  ['incl_curl','Incline Dumbbell Curl','db bench','biceps','','i',20,5,0,'Lie back on a 45° bench, arms hanging, curl without moving elbows.'],
  ['cable_curl','Cable Curl','cable','biceps','','i',40,5,0,'Constant tension, elbows still, squeeze at the top.'],
  ['band_curl','Band Curl','band','biceps','','i',0,0,0,'Stand on the band, curl up, slow down.'],
- ['hyd_press','Hydraulic Chest Press','hyd','chest','triceps','c',0,0,0,'Handles at chest height, press straight out, 2 s out and 2 s back. Set the dial, log reps.'],
- ['hyd_fly','Hydraulic Chest Squeeze','hyd','chest','shoulders','i',0,0,0,'Arms wide, elbows soft, squeeze the handles together in front of you and hold 1 s.'],
- ['hyd_ohp','Hydraulic Overhead Squeeze','hyd','shoulders','triceps','c',0,0,0,'Trainer overhead, squeeze the handles together, ribs down, no arching.'],
- ['hyd_curl','Hydraulic Curl','hyd','biceps','','i',0,0,0,'One handle braced on your thigh, curl the other up, elbow still.'],
- ['hyd_twist','Hydraulic Bend','hyd','chest','biceps','i',0,0,0,'Hold it like a bow at chest height and bend it closed — slow both ways.'],
+ ['hyd_press','Hydraulic Chest Press','hyd','chest','triceps','c',0,0,0,'Handles at chest height, press straight out, 2 s out and 2 s back. Set the dial, log reps.','twister arm exerciser chest press'],
+ ['hyd_fly','Hydraulic Chest Squeeze','hyd','chest','shoulders','i',0,0,0,'Arms wide, elbows soft, squeeze the handles together in front of you and hold 1 s.','twister arm exerciser chest squeeze'],
+ ['hyd_ohp','Hydraulic Overhead Squeeze','hyd','shoulders','triceps','c',0,0,0,'Trainer overhead, squeeze the handles together, ribs down, no arching.','twister arm exerciser overhead press shoulders'],
+ ['hyd_curl','Hydraulic Curl','hyd','biceps','','i',0,0,0,'One handle braced on your thigh, curl the other up, elbow still.','twister arm exerciser bicep curl'],
+ ['hyd_twist','Hydraulic Bend','hyd','chest','biceps','i',0,0,0,'Hold it like a bow at chest height and bend it closed — slow both ways.','power twister bar bend chest exercise'],
  ['pushdown','Rope Pushdown','cable','triceps','','i',50,5,0,'Elbows glued to your sides, push down and spread the rope at the bottom.'],
  ['oh_ext','Overhead Dumbbell Extension','db','triceps','','i',40,5,0,'One dumbbell in both hands overhead, lower behind your head, extend.'],
  ['skull','Skull Crusher','bb bench','triceps','','i',55,5,0,'Lower the bar to your forehead, elbows pointing up, extend.'],
@@ -8538,7 +8538,9 @@ const GX_RAW = [
  ['wu_inchworm','Inchworm','bw','hamstrings','abs shoulders','stretch',0,0,0,'Fold down, walk your hands out to a plank, walk back.'],
  ['wu_wristcirc','Wrist & Elbow Circles','bw','biceps','triceps','stretch',0,0,0,'Loosen wrists and elbows both directions.'],
 ];
-const GX = Object.fromEntries(GX_RAW.map(([id,n,eq,p,s,k,base,inc,side,cue])=>[id,{id,n,eq:eq.split(' '),p:p?p.split(' '):[],s:s?s.split(' '):[],k,base,inc,side,cue}]));
+const GX = Object.fromEntries(GX_RAW.map(([id,n,eq,p,s,k,base,inc,side,cue,vq])=>[id,{id,n,eq:eq.split(' '),p:p?p.split(' '):[],s:s?s.split(' '):[],k,base,inc,side,cue,vq}]));
+/* b334: how-to video for an exercise — its own search words if it has them, else name + form */
+const gVidUrl = x => 'https://www.youtube.com/results?search_query='+encodeURIComponent(GX[x].vq||GX[x].n+' proper form');
 const gLift = x => ['c','i'].includes(GX[x]?.k);
 // goals: rep targets rotate through the cycle (Fitbod's mStrength-style undulation), rest seconds
 const GGOAL = {lean:{n:'Lean & toned', cyc:[10,12,8], iso:[12,15,12], sets:3, rc:75, ri:60},
@@ -9038,7 +9040,7 @@ function gExInfo(x){ const X=GX[x]; if(!X) return; const H=gHist(x), b=gBest(x),
   gSheet(`<div class="row" style="gap:10px;flex-wrap:nowrap;align-items:center">${gThumb(x)}<div><span class="tag">${X.p.map(m=>GMUS[m]).join(' · ')||(X.k==='cardio'?'Cardio':'')}${X.s.length?` <span class="sub">+ ${X.s.map(m=>GMUS[m]).join(', ')}</span>`:''}</span><h2 class="g-sh-t" style="margin:0">${esc(X.n)}</h2></div></div>
     <div class="sub" style="font-size:12.5px">${X.eq.map(e=>GEQ[e]).join(' + ')} · ${({c:'compound',i:'isolation',t:'timed hold',cardio:'cardio',stretch:'stretch'})[X.k]}${X.side?' · per side':''} · rest ${gRestFor(x)}s</div>
     ${GXIMG.has(x)?`<div class="g-demo"><img src="${gImg(x,0)}" alt="${esc(X.n)}, start" onerror="this.parentNode.remove()"><img src="${gImg(x,1)}" alt="${esc(X.n)}, finish" onerror="this.remove()"></div>`:''}<div class="g-cue">${esc(X.cue)}</div>
-    <a class="btn ghost sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent(X.n+' proper form')}" target="_blank" rel="noopener">▶ Watch how to do it</a>
+    <a class="btn ghost sm" href="${gVidUrl(x)}" target="_blank" rel="noopener">▶ Watch how to do it</a>
     ${gLift(x)?`<div class="g-sh-sec">Recommended next time</div><div class="g-best" style="background:var(--card2)">${sug.length} × ${sug[0].r}${X.base?` @ ${gShowW(sug[0].w)} ${gU()}`:''}${gEst(x)?` · est. max ${gShowW(gEst(x))} ${gU()}`:''}</div>`:''}
     ${pts.length>1?`<div class="g-sh-sec">Progress</div>`+gChart(pts, v=>X.base?gShowW(v)+' '+gU()+' est. max':Math.round(v)+' reps'):''}
     ${b.e||b.r?`<div class="g-sh-sec">Records</div><div class="g-recs"><div><span>Est. max</span><b>${b.e?gShowW(b.e)+' '+gU():'—'}</b></div><div><span>Heaviest</span><b>${b.bw?gShowW(b.bw)+' '+gU():'—'}</b></div><div><span>Best set</span><b>${b.w?gShowW(b.w)+'×'+b.r:b.r}</b></div><div><span>Best volume</span><b>${b.vol?Math.round(gShowW(b.vol)).toLocaleString():'—'}</b></div></div>`:''}

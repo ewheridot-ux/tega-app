@@ -831,6 +831,11 @@ const hy = await page.evaluate(() => { const g = G_(), keep = { prof: g.prof, n:
   r.chip = gOwns(gProf(), 'hyd'); const id = g.prof; gEq(id, 'hyd'); r.off = !g.profiles.some(p => p.have.includes('hyd')); gEq(id, 'hyd'); r.back = g.profiles.every(p => p.have.includes('hyd'));
   gProfDel(id); g.prof = keep.prof; return r; });
 ok('hydraulic arm trainer: owned, goes in travel profiles, exercises available', Object.values(hy).every(Boolean), JSON.stringify(hy));
+// b334: every hydraulic exercise has its own how-to video search, shown in its sheet
+const hv = await page.evaluate(() => { const ids = Object.keys(GX).filter(x => GX[x].eq.includes('hyd')); const r = { all: ids.every(x => /twister/.test(GX[x].vq || '')) };
+  gExInfo(ids[0]); const a = [...document.querySelectorAll('a')].find(z => /Watch how/.test(z.textContent)); r.link = !!a && /twister/.test(decodeURIComponent(a.href)); r.old = /proper%20form|proper\+form/.test(gVidUrl('db_bench'));
+  document.querySelectorAll('.sheet,.modal').forEach(e => e.remove()); return r; });
+ok('hydraulic exercises link to their own how-to videos', Object.values(hv).every(Boolean), JSON.stringify(hv));
 ok('no errors anywhere', errors.length === 0, errors[0]);
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');
