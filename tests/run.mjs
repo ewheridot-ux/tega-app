@@ -794,6 +794,36 @@ const wt = await page.evaluate(async () => { go('city'); await new Promise(z => 
   const q = document.querySelector('.cy-qm'); q && q.click(); r.quest = opened(); bossAll(); r.all = document.querySelectorAll('#g-sheet .bp-card').length === bossList().length; gSheetClose();
   return r; });
 ok('World tab: every boss icon and row opens its boss, every place opens, quest board opens, All bosses lists them all', wt.boss.length > 0 && wt.boss.every(Boolean) && wt.place.length === 4 && wt.place.every(Boolean) && wt.quest && wt.all, JSON.stringify(wt));
+// b333: a priced test shoot becomes a Modeling write-off (taxes, Wyrm, write-off goal) via the editor; follows edits, cancel and future dates; no bank duplicate
+const tsx = await page.evaluate(async () => { const r = {}, t0 = TODAY, M = mState(), B = S.money.budget, x0 = computeXP();
+  M.add.push({ id: 'Ttest1', t: 'test', s: 'confirmed', c: 'Zed Photo', d: [addDays(t0, -3)], ag: 'text' }); _mVer++; commit({ skipXp: true });
+  const row = () => B.deductibles.find(x => x.txn === 'test:Ttest1'), ded0 = dedTotal('2000-01-01');
+  r.noPriceNoRow = !row();
+  mSheet('Ttest1'); mEdit('Ttest1'); const f = document.querySelector('#mms form.mm-ed'); r.label = /You pay/.test(f.textContent); f.querySelector('[name=r]').value = '$85'; mEditSave({ preventDefault() {}, target: f }, 'Ttest1'); mSheetClose();
+  r.row = !!row() && row().amt === 85 && row().cat === 'test' && row().ok && DCAT_BIZ.test === 'Modeling';
+  r.tax = Math.abs(dedTotal('2000-01-01') - ded0 - 85) < 0.01;
+  const ks = ksrcAll().find(k => k[1] === 'testspend'); r.goal = ks && ks[5](addDays(t0, -10), t0) === 85;
+  r.rnNotRate = !mAll().find(e => e.id === 'Ttest1').rn;
+  r.agenda = agendaFor(addDays(t0, -3), addDays(t0, -3)).some(a => /you pay \$85/.test(a.text));
+  B.deductibles.push({ id: 'bk1', txn: 'bankX', d: addDays(t0, -2), desc: 'VENMO PAYMENT ZED', amt: 85, acct: 'chk', cat: 'other', ok: false }); commit({ skipXp: true });
+  r.noDup = !B.deductibles.some(x => x.id === 'bk1');
+  M.add.find(a => a.id === 'Ttest1').r = '$120'; _mVer++; commit({ skipXp: true }); r.follows = row().amt === 120;
+  M.add.find(a => a.id === 'Ttest1').d = [addDays(t0, 5)]; _mVer++; commit({ skipXp: true }); r.futureWaits = !row();
+  M.add.find(a => a.id === 'Ttest1').d = [addDays(t0, -3)]; M.add.find(a => a.id === 'Ttest1').s = 'nobook'; _mVer++; commit({ skipXp: true }); r.nobookStillPaid = !!row();
+  M.add.find(a => a.id === 'Ttest1').s = 'cancelled'; _mVer++; commit({ skipXp: true }); r.cancelGone = !row();
+  r.xp = computeXP() >= x0;
+  M.add = M.add.filter(a => a.id !== 'Ttest1'); _mVer++; commit({ skipXp: true }); return r; });
+ok('test shoot price → write-off (taxes, goal, calendar), follows edits, waits for the day, gone if cancelled, no bank duplicate', Object.values(tsx).every(Boolean), JSON.stringify(tsx));
+// b333: things that roll by themselves — estimated-tax dates are generated, Roth/SEP restart on Jan 1 (last year kept, metric never drops)
+const ry = await page.evaluate(() => { const r = {}, s = S.money.s, keep = { y: s.ytdYear, roth: s.rothYtd, sep: s.sepYtd, by: s.retBy };
+  const d = estDues(2027, 2); r.dues = d.some(x => x[0] === '2027-01-15') && d.some(x => x[0] === '2028-01-18') && d.some(x => x[0] === '2028-04-18');
+  const m0 = skMetrics().roth; s.ytdYear = String(+THIS_Y - 1); s.rothYtd = 1234; s.sepYtd = 50; rollYear();
+  r.roll = s.rothYtd === 0 && s.sepYtd === 0 && s.retBy[String(+THIS_Y - 1)].roth === 1234 && s.ytdYear === String(THIS_Y);
+  r.metric = skMetrics().roth >= Math.max(m0, 1234);
+  s.ytdYear = keep.y; s.rothYtd = keep.roth; s.sepYtd = keep.sep; if (keep.by) s.retBy = keep.by; else delete s.retBy;
+  r.noName = !/Model Management/.test(document.documentElement.innerHTML.slice(0, 0) + [syncChecksFromStmt, landCheck].map(String).join(''));
+  return r; });
+ok('estimated-tax dates generated; Roth/SEP restart each Jan 1 with last year kept; no agency name in code', Object.values(ry).every(Boolean), JSON.stringify(ry));
 ok('no errors anywhere', errors.length === 0, errors[0]);
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');

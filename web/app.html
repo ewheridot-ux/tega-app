@@ -2377,7 +2377,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b332';
+const BUILD='b333';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -2447,7 +2447,12 @@ const LEVELS = ['Rookie','Grinder','Builder','Operator','Closer','Boss','Mogul',
 const XP = { checkin:15, top3:10, habit:5, dayBonus:15, win:10, init:15, review:50, kr:100, badge:150, milestone:200, questCombo:10 };
 const QSIZE = { S:{name:'Small',xp:5,icon:'🗡️',hint:'under 30 min'}, M:{name:'Medium',xp:15,icon:'⚔️',hint:'an hour or two'}, B:{name:'Boss',xp:40,icon:'👹',hint:'a real fight · one at a time'} };
 
-const DUES = [['2027-01-15','Q4 2026 est. (size via A − B)'],['2027-04-15','2026 return + Q1 2027'],['2027-06-15','Q2 2027'],['2027-09-15','Q3 2027'],['2028-01-18','Q4 2027']];
+const DUES = estDues(THIS_Y, 3); /* b333: federal estimated-tax dates, generated (weekends + DC/MLK holidays roll forward) */
+function estDues(y0, n){ const out=[], p=x=>String(x).padStart(2,'0'), iso=dt=>`${dt.getFullYear()}-${p(dt.getMonth()+1)}-${p(dt.getDate())}`;
+  const hol=dt=>{ const y=dt.getFullYear(), m=dt.getMonth(), d=dt.getDate(), w=dt.getDay(); if (m===0 && w===1 && d>=15 && d<=21) return true; if (m===3){ const ew=new Date(y,3,16).getDay(), obs=ew===6?15:ew===0?17:16; if (d===obs) return true; } return false; };
+  const due=(y,m,d)=>{ const dt=new Date(y,m,d); while (dt.getDay()===0||dt.getDay()===6||hol(dt)) dt.setDate(dt.getDate()+1); return iso(dt); };
+  for (let y=+y0; y<+y0+n; y++) out.push([due(y,0,15),`Q4 ${y-1} est.`],[due(y,3,15),`${y-1} return + Q1 ${y}`],[due(y,5,15),`Q2 ${y}`],[due(y,8,15),`Q3 ${y}`]);
+  return out; }
 const DEADLINES = DEADLINES_SEED;   // b330: your own dates live in the private seed
 
 /* ===================== seed state ===================== */
@@ -2590,6 +2595,8 @@ function deriveAll(){
   try { if (S.money?.s && S.money.s.sepFrom===undefined) S.money.s.sepFrom='2026-11-03'; } catch(e){}
   try { syncDatumDeductibles(S); } catch(e){}
   try { syncAgencyDeductibles(S); } catch(e){}
+  try { syncTestDeductibles(S); } catch(e){}
+  try { rollYear(); } catch(e){}
   try { wk7Migrate(); } catch(e){ console.warn('wk7',e); }
   try { runAutos(); } catch(e){ console.warn('autos',e); }
   try { twinSync(); } catch(e){ console.warn('twins',e); }
@@ -2919,10 +2926,10 @@ function projection0(){
   const rows=[], payouts=[]; let duePtr=0;
   while (duePtr<DUES.length && DUES[duePtr][0] < TODAY) duePtr++; // dues already passed are ignored
   for (const c of future) {
-    while (duePtr<DUES.length && DUES[duePtr][0] <= c.d) { let pay=ctx.buf; ctx.buf=0; if(DUES[duePtr][0].startsWith('2027-04')){pay+=ctx.cush;ctx.cush=0;} payouts.push({d:DUES[duePtr][0],label:DUES[duePtr][1],pay}); duePtr++; }
+    while (duePtr<DUES.length && DUES[duePtr][0] <= c.d) { let pay=ctx.buf; ctx.buf=0; if(DUES[duePtr][0].slice(5,7)==='04'){pay+=ctx.cush;ctx.cush=0;} payouts.push({d:DUES[duePtr][0],label:DUES[duePtr][1],pay}); duePtr++; }
     { const i=future.indexOf(c); ctx.nextD = future[i+1] ? future[i+1].d : null; } rows.push({...c, ...waterfall(c.amt, ctx, c.d), bufBal:ctx.buf, houseBal:ctx.house});
   }
-  if (duePtr<DUES.length && ctx.buf>0) { payouts.push({d:DUES[duePtr][0],label:DUES[duePtr][1],pay:ctx.buf+ (DUES[duePtr][0].startsWith('2027-04')?ctx.cush:0)}); }
+  if (duePtr<DUES.length && ctx.buf>0) { payouts.push({d:DUES[duePtr][0],label:DUES[duePtr][1],pay:ctx.buf+ (DUES[duePtr][0].slice(5,7)==='04'?ctx.cush:0)}); }
   return {rows, payouts, ctx, future};
 }
 
@@ -4268,7 +4275,7 @@ function skMetrics(){
     resets:Object.values(S.weeks||{}).filter(w=>w.review&&w.review.done).length, pWeeks:perfectWeeks(), quests:(S.quests||[]).filter(q=>q.done).length, dls:(S.dl||[]).filter(x=>x.done).length,
     split:S.money.checks.filter(c=>c.got&&c.split&&!openMoves(c).length).length, tax:bal('tax'), ef:bal('ef'),
     benchSess:sess.length, wins:S.wins.length, landed:fact('checks'), income:Math.round(fact('income')),
-    roth:+S.money.s.rothYtd||0, house:bal('house'), net:Math.round(netWorth()),
+    roth:Math.max(+S.money.s.rothYtd||0, ...Object.values(S.money.s.retBy||{}).map(x=>+x.roth||0)), house:bal('house'), net:Math.round(netWorth()),
     ...(()=>{ let E=[]; try{ E=liveBookings(); }catch(e){} const jobs=E.filter(e=>e.t==='job'), past=k=>k<=TODAY;
       const gw={}; for (const k of gymDays()) gw[isoWeek(k)]=(gw[isoWeek(k)]||0)+1;
       let soc=[]; try { soc=socAll(); } catch(e){}
@@ -5503,8 +5510,8 @@ function spendingBreakdown(month){
   return {tx, rows, total, arcs, colorOf, segs};
 }
 const BCATS = {income:'Income', flex:'Spending money', fixed:'Fixed / bills', transfer:'Transfer / card pmt', deduct:'Deductible', ignore:'Ignore'};
-const DCATS = {agency:'🧾 Agency fees · taken from checks', airport:'🛫 Ride home → ORD', nyride:'🚕 NYC ride → LGA / hotel', eats:'🍜 Uber Eats (NY)', transit:'🚇 NY transit fare', lodging:'🏨 NY hotel / motel', ride:'🚗 Uber / Lyft (other)', datum:'◆ Datum — tools & supplies', other:'📎 Other'};
-const DCAT_BIZ = {agency:'Modeling', airport:'Modeling', nyride:'Modeling', eats:'Modeling', transit:'Modeling', lodging:'Modeling', ride:'Modeling', datum:'Datum', other:'Other'};
+const DCATS = {agency:'🧾 Agency fees · taken from checks', airport:'🛫 Ride home → ORD', nyride:'🚕 NYC ride → LGA / hotel', eats:'🍜 Uber Eats (NY)', transit:'🚇 NY transit fare', lodging:'🏨 NY hotel / motel', ride:'🚗 Uber / Lyft (other)', datum:'◆ Datum — tools & supplies', test:'📸 Test shoots · photographer', other:'📎 Other'};
+const DCAT_BIZ = {agency:'Modeling', airport:'Modeling', nyride:'Modeling', eats:'Modeling', transit:'Modeling', lodging:'Modeling', ride:'Modeling', datum:'Datum', test:'Modeling', other:'Other'};
 function classifyTxn(t){
   const d = t.desc.toUpperCase(), a = t.amt;
   if (a > 0) return /REFUND|REBATE|TRANSFER|VENMO|ZELLE FROM|PAYMENT|THANK YOU|AUTOPAY|OVERDRAFT PROTECTION|STATEMENT CREDIT|CASHBACK|CASH BACK/.test(d) ? 'transfer' : 'income';
@@ -5560,6 +5567,16 @@ function syncAgencyDeductibles(st=S){ const B=st.money?.budget; if (!B) return; 
   for (const x of all) for (const c of x.chg||[]){ const amt=Math.abs(+c.amt||0); if (!c.d||amt<0.5) continue; const key='one:'+c.d+'|'+Math.round(amt*100)+'|'+String(c.desc||'').slice(0,24).toUpperCase(); if (live.has(key)) continue; live.add(key);
     let row=B.deductibles.find(r=>r.txn===key); if (!row) B.deductibles.push({id:uid(), txn:key, d:c.d, desc:String(c.desc||'Agency fee').slice(0,80), amt, acct:(ME.ag+" · out of a check"), cat:'agency', ok:true, netted:true, note:''}); else { row.amt=amt; row.netted=true; } }
   B.deductibles=B.deductibles.filter(r=>!(typeof r.txn==='string'&&r.txn.startsWith('one:'))||live.has(r.txn)); }
+/* b333: a test shoot's price is what you pay the photographer → a Modeling write-off, kept in sync with the booking (edit, cancel, delete) */
+function mMoney(v){ const t=String(v||'').replace(/,/g,''), m=t.match(/(\d+(?:\.\d+)?)\s*(k)?/i); if (!m) return 0; return Math.round((+m[1])*(m[2]?1000:1)*100)/100; }
+function mTestCost(e){ if (!e || e.t!=='test') return 0; const n=mMoney(e.cost!=null&&e.cost!==''?e.cost:e.r); return n>0&&n<50000?n:0; }
+const TEST_DEAD=['cancelled','declined','released'];
+function syncTestDeductibles(st=S){ const B=st.money?.budget; if (!B) return; let E=[]; try { E=mAll(); } catch(e){ return; } const live=new Set();
+  for (const e of E){ const amt=mTestCost(e); if (!amt || TEST_DEAD.includes(e.s) || !e.start || e.start>TODAY) continue; const key='test:'+e.id, desc='Test shoot · '+(e.c||'photographer'); live.add(key);
+    const row=B.deductibles.find(r=>r.txn===key); if (!row) B.deductibles.push({id:uid(), txn:key, d:e.start, desc, amt, acct:'Paid to photographer', cat:'test', ok:true, note:e.p||''}); else Object.assign(row,{d:e.start, desc, amt, cat:'test'}); }
+  B.deductibles=B.deductibles.filter(r=>!(typeof r.txn==='string'&&r.txn.startsWith('test:'))||live.has(r.txn));
+  const T=B.deductibles.filter(r=>r.cat==='test'&&String(r.txn).startsWith('test:'));
+  B.deductibles=B.deductibles.filter(r=>{ if (String(r.txn||'').startsWith('test:')||r.cat==='datum'||r.cat==='agency') return true; return !T.some(t=>Math.abs(t.amt-(+r.amt||0))<1 && Math.abs(daysBetween(t.d,r.d||t.d))<=10 && /VENMO|ZELLE|PAYPAL|CASH ?APP|SQUARE|PHOTO/i.test(r.desc||'')); }); }
 function addDeductible(t, st=S){
   const B = st.money.budget; if (B.deductibles.some(x=>x.txn===t.id)) return;
   const kind = deductKind(t) || 'other';
@@ -5783,7 +5800,7 @@ const STC = {option:'#f5a524',confirmed:'#38bdf8',shot:'#f97316',invoiced:'#a78b
 
 /* ---- rows, tiles, sheet ---- */
 function mRow(e){
-  const st=MS[e.s]||'', right = e.t==='job' ? (mGross(e)?`<b class="num">${money0(mGross(e))}</b>`:`<b class="mm-q">rate ?</b>`) : (e.r?`<b class="num mm-rt">${esc(mShortRate(e.r))}</b>`:'');
+  const st=MS[e.s]||'', right = e.t==='test'&&mTestCost(e) ? `<b class="num mm-rt">−${money0(mTestCost(e))}</b>` : e.t==='job' ? (mGross(e)?`<b class="num">${money0(mGross(e))}</b>`:`<b class="mm-q">rate ?</b>`) : (e.r?`<b class="num mm-rt">${esc(mShortRate(e.r))}</b>`:'');
   return `<button class="mm-h" onclick="mSheet('${e.id}')">
       <span class="mm-d num">${e.start?parseD(e.start).toLocaleDateString('en-US',{month:'short'}).toUpperCase():''}<b>${e.start?+e.start.slice(8):'?'}</b></span>
       <span class="mm-t"><span class="row" style="gap:6px;flex-wrap:nowrap;min-width:0">${mBadge(e)}<b class="mm-c">${esc(e.c)}</b></span><small>${esc([e.d.length>1?mDates(e):'', e.p, st].filter(Boolean).join(' · '))}</small></span>
@@ -5802,7 +5819,7 @@ function mSheet(id){
   const e=mAll().find(x=>x.id===id); if(!e) return mSheetClose();
   let m=document.getElementById('mms'); if(!m){ m=document.createElement('div'); m.id='mms'; m.addEventListener('click',ev=>{ if(ev.target===m) mSheetClose(); }); document.body.appendChild(m); }
   const M=mState(), N=(M.notes||{})[id]||{}, P=e.t==='job'?mPipe()[id]:null;
-  const det=[['What',e.p],['Rate',e.r],['When',e.tm],['Where',e.loc],['Usage',e.u],['Travel',e.tr],['Booker',e.bk],['Paid',e.pd],['Notes',e.nt],['Agency',e.ag]].filter(([,v])=>v).map(([k,v])=>[k,String(v).replace(/\s*\((?:thread|threads?)\s[^)]*\)/gi,'')]);
+  const det=[['What',e.p],e.t==='test'&&mTestCost(e)?['You pay',money0(mTestCost(e))+(e.start<=TODAY&&!TEST_DEAD.includes(e.s)?' · write-off ✓':' · write-off on the day')]:['Rate',e.r],['When',e.tm],['Where',e.loc],['Usage',e.u],['Travel',e.tr],['Booker',e.bk],['Paid',e.pd],['Notes',e.nt],['Agency',e.ag]].filter(([,v])=>v).map(([k,v])=>[k,String(v).replace(/\s*\((?:thread|threads?)\s[^)]*\)/gi,'')]);
   const curStage = P ? P.stage : (e.t==='option' ? (e.s==='booked'?'confirmed':'option') : '');
   const pipe = e.t==='job'||e.t==='option' ? `<div class="mm-pipe">${PIPE.map(([k,l],i)=>{ const idx=PIPE.findIndex(([x])=>x===curStage); return `<button class="${i<=idx?'on':''}" style="--c:${STC[k]}" ${e.t==='job'&&k!=='option'?`onclick="mPipeSet('${id}','${k}')"`:''}><i></i><span>${l}</span></button>`; }).join('')}</div>
     ${P?`<div class="sub" style="font-size:12px;margin-top:-4px">${P.stage==='paid'?(P.on?`Paid ${nice(P.on)}, ${P.on.slice(0,4)} · ${esc(e.payId||'')} · ${money0(P.net)} to you`:'Before the statement period — assumed paid.'):P.stage==='invoiced'?`<b style="color:var(--warn)">Unpaid</b> · ${e.inv?esc(e.inv)+' · ':''}${money0(P.net)} owed to you · ${Math.round(daysBetween(e.start,TODAY)/30)} months waiting`:P.stage==='shot'&&P.notOnStmt?`Not on ${ME.ag}'s ${nice(stmtNow().asOf)} statement — ask ${ME.ag} (or the agency that booked it) whether it was invoiced.`:P.stage==='shot'&&P.net?`≈ ${money0(P.net)} coming to you once ${ME.ag} invoices it.`:''}</div>`:''}`:'';
@@ -5833,12 +5850,12 @@ function mEdit(id){ const e=mAll().find(x=>x.id===id); if (!e) return; const m=d
       <label>First day<input class="inp" type="date" name="d1" value="${d[0]||''}"></label>
       <label>Last day<input class="inp" type="date" name="d2" value="${d[d.length-1]||''}"></label>
       <label>Time<input class="inp" name="tm" value="${esc(e.tm||'')}" placeholder="8:00 AM – 5:00 PM"></label>
-      <label>Rate<input class="inp" name="r" value="${esc(e.r||'')}" placeholder="$3,000"></label>
+      <label>${e.t==='test'?'You pay':'Rate'}<input class="inp" name="r" value="${esc(e.r||'')}" placeholder="${e.t==='test'?'$150':'$3,000'}"></label>
       <label class="w">Where<input class="inp" name="loc" value="${esc(e.loc||'')}"></label>
       <button class="btn w" style="justify-content:center">Save</button></form></div>`; }
 function mEditSave(ev,id){ ev.preventDefault(); const f=ev.target, g=n=>f.querySelector(`[name=${n}]`).value.trim(), M=mState(), e0=mAll().find(x=>x.id===id); if (!e0) return false;
   const d1=g('d1'), d2=g('d2')||d1, keep=e0.d||[], d=[]; if (d1){ if (keep.length>2 && keep[0]===d1 && keep[keep.length-1]===d2) d.push(...keep); else { let x=d1; while (x<=d2 && d.length<31){ d.push(x); x=addDays(x,1); } } }
-  const r=g('r'), rn=+(r.replace(/[^\d.k]/gi,'').replace(/(\d)k$/i,'$1000'))||0, ch={c:g('c'), t:g('t'), p:g('p'), d:d.length?d:keep, tm:g('tm'), r, rn:rn>=100?rn:undefined, loc:g('loc')};
+  const r=g('r'), rn=+(r.replace(/[^\d.k]/gi,'').replace(/(\d)k$/i,'$1000'))||0, ch={c:g('c'), t:g('t'), p:g('p'), d:d.length?d:keep, tm:g('tm'), r, rn:rn>=100&&g('t')!=='test'?rn:undefined, loc:g('loc')};
   if (e0.c && ch.c && e0.c!==ch.c) rdLearn(e0.c, ch.c);
   const mine=(M.add||[]).find(a=>a.id===id); if (mine) Object.assign(mine, ch, {s:g('s')}); else { (M.ed ||= {})[id]={...(M.ed[id]||{}), ...ch}; M.st[id]=g('s'); }
   _mVer++; commit({skipXp:true}); toast('Saved'); mSheet(id); return false; }
@@ -6053,7 +6070,7 @@ async function mSync(manual){
 let hDay=null;
 function agendaFor(from, to){
   const out=[];
-  try { for (const e of mAll()) { if (['cancelled','released','declined','nobook'].includes(e.s)) continue; for (const k of e.d) if (k>=from && k<=to) out.push({d:k, c:(MT[e.t]||['','#94a3b8'])[1], tag:(MT[e.t]||[e.t])[0], text:e.c+(e.t==='selftape'&&e.s==='sent'?' · sent ✓':e.tm&&e.d.length===1?' · '+e.tm:''), go:`mSheet('${e.id}')`}); } } catch(err){}
+  try { for (const e of mAll()) { if (['cancelled','released','declined','nobook'].includes(e.s)) continue; for (const k of e.d) if (k>=from && k<=to) out.push({d:k, c:(MT[e.t]||['','#94a3b8'])[1], tag:(MT[e.t]||[e.t])[0], text:e.c+(e.t==='selftape'&&e.s==='sent'?' · sent ✓':e.tm&&e.d.length===1?' · '+e.tm:'')+(mTestCost(e)?' · you pay '+money0(mTestCost(e)):''), go:`mSheet('${e.id}')`}); } } catch(err){}
   try { for (const x of dlAll()) if (!x.done && x.d>=from && x.d<=to) out.push({d:x.d, c:x.src==='check'?'#22c55e':'#f97316', tag:x.src==='check'?'Pay':'Due', text:x.text, own:x.src==='own'?x.id:'', go:x.src==='own'?`dlSheetOpen('${x.id}')`:(x.go||"dlSheetOpen()")}); } catch(err){}
   try { for (const b of BILLS){ let k=billNext(b.day, from); while (k<=to){ const paid = k.slice(0,7)===TODAY.slice(0,7) && billPaidThisCycle(b); if (!out.some(y=>y.d===k&&y.tag==='Due'&&y.text.toLowerCase().includes(b.who.split(' ')[0].toLowerCase()))) out.push({d:k, c:'#ef4444', tag:'Bill', text:`${b.name} $${(+S.money.s[b.key]||0).toLocaleString('en-US',{maximumFractionDigits:0})}${b.auto?' · autopay':''}${paid?' · ✓ paid':''}`, go:"moneyTab='bills';go('money')"}); k=billNext(b.day, addDays(k,1)); } } } catch(err){}
   try { for (const e of (S.events||[])) if (e.d>=from && e.d<=to) out.push({d:e.d, c:'#c084fc', tag:'Appt', text:e.t+(e.tm?' · '+e.tm:'')+(e.where?' · '+e.where:''), own:'', go:`rdEvent('${e.id}')`}); } catch(err){}
@@ -6540,7 +6557,7 @@ function syncChecksFromStmt(){
     if (fresh.length && plan){ let owed=fresh.reduce((a,x)=>a+x.net+(x.exp||0),0), last=C.filter(c=>!c.got).map(c=>c.d).sort().pop()||addDays(TODAY,0); const per=+S.money.s.payAmt||4000; let open=C.filter(c=>!c.got).sort((a,b)=>b.d.localeCompare(a.d))[0];
       S.money.s.planInvs=[...new Set([...(S.money.s.planInvs||[]), ...fresh.map(x=>x.inv)])];
       if (open && open.amt<per){ const top=Math.min(per-open.amt, owed); open.amt=Math.round((open.amt+top)*100)/100; owed-=top; }
-      while (owed>0.5){ last=addDays(last,14); const amt=Math.min(per, Math.round(owed*100)/100); C.push({id:uid(), d:last, amt, note:'1 Model Management · every 2 weeks', got:false}); owed-=amt; }
+      while (owed>0.5){ last=addDays(last,14); const amt=Math.min(per, Math.round(owed*100)/100); C.push({id:uid(), d:last, amt, note:ME.ag+' · every 2 weeks', got:false}); owed-=amt; }
       return true; }
     if (fresh.length){ let last=C.filter(c=>!c.got).map(c=>c.d).sort().pop()||TODAY; const slot=d=>{ const [y,m,dd]=d.split('-').map(Number); if (dd<15) return `${y}-${String(m).padStart(2,'0')}-15`; const e=new Date(y,m,0).getDate(); return dd<e?`${y}-${String(m).padStart(2,'0')}-${e}`:(m===12?`${y+1}-01-15`:`${y}-${String(m+1).padStart(2,'0')}-15`); };
       const grp={}; for (const x of fresh) (grp[x.inv] ||= []).push(x);
@@ -7193,7 +7210,7 @@ function facName(c){ return String(c||'').replace(/\s*\(.*?\)\s*/g,' ').replace(
 function factions(){ return rpgC('fac',()=>{ const by={}, E=liveE().filter(e=>e.t!=='travel').slice().sort((a,b)=>a.start.localeCompare(b.start));
   for (const e of E){ if (ME.agRe.test(e.c)) continue; const n=facName(e.c), ph=/photographer/i.test(e.c); const F=(by[n] ||= {n, ph, rep:0, jobs:0, days:0, cast:0, opts:0, best:0, first:e.start, last:e.start});
     if (e.t==='job'){ F.jobs++; const dn=(e.d||[]).length||1; F.days+=dn; F.rep+=250+(F.jobs>1?150:0)+100*dn; } else if (e.t==='option'){ F.opts++; F.rep+=75; } else { F.cast++; F.rep+=50; }
-    F.best=Math.max(F.best,+e.rn||0); if (e.start>F.last) F.last=e.start; }
+    if (e.t==='job') F.best=Math.max(F.best,+e.rn||0); if (e.start>F.last) F.last=e.start; }
   const one={n:(ME.agency), agency:1, rep:E.filter(e=>ME.agRe.test(e.ag||'')).length*25+S.money.checks.filter(c=>c.got).length*200};
   const D=ensureDatum(), dc={n:'Datum clientele', datum:1, rep:D.orders.length*300+D.orders.filter(o=>['delivered','closed'].includes(o.status)).length*500};
   return {list:Object.values(by).sort((a,b)=>b.rep-a.rep), one, dc}; }); }
@@ -9500,6 +9517,7 @@ const KSRC = [
   ['Modeling','jobs','Jobs','📸','',(a,b)=>liveBookings().filter(e=>e.t==='job'&&(e.d||[]).some(k=>k>=a&&k<=b&&k<=TODAY)).length],
   ['Modeling','booked','Booked ($)','💼','$',(a,b)=>liveBookings().filter(e=>e.t==='job').reduce((s,e)=>s+(e.rn||0)*e.d.filter(k=>k>=a&&k<=b).length,0)],
   ['Modeling','castings','Castings / fittings / tests','🎭','',(a,b)=>liveBookings().filter(e=>['casting','selftape','test','fitting'].includes(e.t)&&e.d.some(k=>k>=a&&k<=b&&k<=TODAY)).length],
+  ['Modeling','testspend','Test shoots paid ($)','📸','$',(a,b)=>Math.round(mAll().filter(e=>!TEST_DEAD.includes(e.s)&&e.t==='test'&&e.start>=a&&e.start<=b&&e.start<=TODAY).reduce((s,e)=>s+mTestCost(e),0))],
   ['Modeling','checks','Checks received','💵','',(a,b)=>((S.money||{}).checks||[]).filter(c=>c.got&&(c.gotOn||c.d)>=a&&(c.gotOn||c.d)<=b).length],
   ['Modeling','income','Modeling income ($)','💰','$',(a,b)=>{ let t=0; const y0=Math.max(2020,+a.slice(0,4)||2020), y1=Math.min(+TODAY.slice(0,4)+1,+b.slice(0,4)||2100); for (let y=y0; y<=y1; y++) try { t+=stmtReceived(String(y)).filter(r=>r.d>=a&&r.d<=b).reduce((s,r)=>s+r.amt,0); } catch(e){} return Math.round(t*100)/100; }],
   ['Datum','benchhrs','Bench hours','⏱','h',(a,b)=>{ let m=0; for (const p of ensureDatum().prototypes) for (const l of (p.log||[])) if (l.kind==='session'&&l.d>=a&&l.d<=b) m+=+l.mins||0; return Math.round(m/6)/10; }],
@@ -10559,6 +10577,9 @@ function areaSheet(){ const A=areaInfo(skArea); if(!A) return; const st=(()=>{ t
 
 /* ===================== automations (b185): things the app now just does ===================== */
 const AUTO_LOG = (S0=>S0)(null);
+/* b333: Roth / SEP "this year" counters start fresh each Jan 1; last year's totals stay in S.money.s.retBy */
+function rollYear(){ const s=S.money?.s; if (!s) return; const y=String(THIS_Y); if (!s.ytdYear){ s.ytdYear=y; return; } if (String(s.ytdYear)===y) return;
+  const was=s.ytdYear; (s.retBy ||= {})[was]={roth:+s.rothYtd||0, sep:+s.sepYtd||0}; s.rothYtd=0; s.sepYtd=0; s.ytdYear=y; try { autoNote('year',`New year: Roth & SEP restart (${was} kept)`); } catch(e){} }
 function autoNote(k,msg){ const A=(S.autoLog ||= []); A.unshift({d:TODAY,k,msg}); S.autoLog=A.slice(0,40); }
 // 1) Top 3: empty slots get pre-filled each morning from what's due, booked and behind (marked so you can see it)
 // today's slots stay empty until you write them: anything the app filled in by itself (and you haven't done) is cleared once
@@ -11389,7 +11410,7 @@ function replanBiweekly(c, d, per){ per=+per||+S.money.s.payAmt||4000; const a=c
   const rest=S.money.checks.filter(x=>!x.got).sort((x,y)=>x.d.localeCompare(y.d)); let owed=rest.reduce((t,x)=>t+x.amt,0) - Math.max(0,a-(c.expAmt||a));
   S.money.s.planInvs=[...new Set([...(S.money.s.planInvs||[]), ...[c,...rest].flatMap(x=>(x.note||'').match(/INV-\d+/g)||[])])]; S.money.s.payAmt=per;
   S.money.checks=S.money.checks.filter(x=>x.got); let k=1;
-  while (owed>0.5 && k<200){ const amt=Math.min(per, Math.round(owed*100)/100); S.money.checks.push({id:uid(), d:addDays(d,14*k), amt, note:'1 Model Management · every 2 weeks'}); owed-=amt; k++; }
+  while (owed>0.5 && k<200){ const amt=Math.min(per, Math.round(owed*100)/100); S.money.checks.push({id:uid(), d:addDays(d,14*k), amt, note:ME.ag+' · every 2 weeks'}); owed-=amt; k++; }
   S.money.checks.sort((x,y)=>x.d.localeCompare(y.d)); S.money.s.payEvery=14; S.money.s.payFrom=d; }
 function checkArrived(id){ const c=S.money.checks.find(c=>c.id===id); if(!c) return; const d=document.getElementById('arrD')?.value||TODAY, a=+document.getElementById('arrA')?.value||c.amt, per=+document.getElementById('arrP')?.value||a;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d>TODAY) return toast('Pick the day it arrived');
@@ -11571,7 +11592,7 @@ function payNoticeScan(ths){ for (const th of ths||[]) for (const m of (th.messa
     if (/onemanagement\.com/i.test(from) && /^\s*payment\s*$/i.test(subj) && /transferred to your bank/i.test(sn)){ const d=String(m.date||'').slice(0,10); if (/^\d{4}-\d{2}-\d{2}$/.test(d) && (!S.money.payNotice || d>S.money.payNotice.d)) S.money.payNotice={d, url:m.viewUrl||th.viewUrl||''}; } } }
 function landCheck(amt, d){ amt=Math.round((+amt||0)*100)/100; d=d||TODAY; if (!(amt>0)) return toast('Type the amount you see in the bank');
   const M=S.money; let c=M.checks.filter(x=>!x.got).sort((a,b)=>a.d.localeCompare(b.d))[0];
-  if (!c){ c={id:uid(), d, amt, note:'1 Model Management'}; M.checks.push(c); }
+  if (!c){ c={id:uid(), d, amt, note:ME.ag}; M.checks.push(c); }
   if (Math.abs(c.amt-amt)>1) c.expAmt=c.amt; c.amt=amt; c.got=true; c.gotOn=d; c.d=d; c.landedAt=TODAY; c.verified=false; c.byHand=true; c.note=(c.note||'').replace(/ · (marked|entered) by (hand|you)/g,'')+' · entered by you';
   try { replanBiweekly(c, d, M.s.payAmt||amt); } catch(e){}
   try { const kr=S.quarters[quarterOf(d)]?.objectives.find(o=>o.track==='modeling')?.krs.find(k=>/checks received/i.test(k.text)&&!k.src); if(kr && !c.krCounted){ kr.current++; c.krCounted=1; } } catch(e){}
@@ -12643,6 +12664,7 @@ function dlAll0(){
   for (const x of out){ const m=dlKr(x); if(m){ linked.add(m.k.id); x.kr=m; } }
   const P=projection(); for (const x of out) if (x.type==='tax'){ const pay=P.payouts.find(p=>p.d===x.d); if (pay) x.amt=pay.pay; }
   for (const [q,Q] of Object.entries(S.quarters||{})) for (const o of Q.objectives) for (const k of o.krs){ const d=krDue(k,q); if (d && !linked.has(k.id) && !krHit(k)) out.push({id:'kr-'+k.id, d, text:k.text.replace(/\s*\([^)]*\)\s*$/,''), type:({grillz:'datum',content:'content',cad:'cad',financial:'money',modeling:'money'})[o.track]||'other', done:'', src:'kr', from:'key result', go:`curQ='${q}';qOpen='${o.id}';go('quarter')`}); }
+  try { for (const [d,label] of DUES){ if (d<TODAY || daysBetween(TODAY,d)>120) continue; if (out.some(x=>x.src==='own' && Math.abs(daysBetween(x.d,d))<=3 && (x.type==='tax'||/tax|estimat|1040/i.test(x.text||'')))) continue; const pay=P.payouts.find(p=>p.d===d); out.push({id:'est-'+d, d, text:`Estimated tax · ${label}`, type:'tax', amt:pay?pay.pay:undefined, done:'', src:'tax', from:'tax calendar', go:"moneyTab='taxes';go('money')"}); } } catch(e){}
   for (const c of S.money.checks) if (!c.got && daysBetween(TODAY,c.d)<=45) out.push({id:'ck-'+c.id, d:c.d, text:`Modeling check expected`, type:'money', done:'', src:'check', from:'expected check', go:"moneyTab='waterfall';go('money')"});
   // b304: an old tax bill puts "file it" and each payment-plan date on the calendar until it's settled
   try { for (const t of tdOpen()){ const go="moneyTab='taxes';go('money')";
