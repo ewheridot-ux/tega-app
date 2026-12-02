@@ -9241,7 +9241,17 @@ function agDo(a){ const A=a.args||a, t=a.tool||a.type;
     case 'report_problem': { (S.fixes ||= []).push({id:uid(), at:new Date().toISOString(), text:String(A.text||'').slice(0,6000), build:BUILD, view}); return `Logged for Claude: “${String(A.text||'').slice(0,60)}”`; }
   } return null; }
 /* b336: Tega can search the web on the phone app (the cloud function runs Claude with web search); the web copy can't */
-const agWeb = () => !!(window.claude && window.claude.native);
+/* b336: what Ask Tega costs this month (tokens + web searches, estimated from the usage the cloud function returns); search turns itself off at your cap */
+const AI_RATE = { in: 3/1e6, out: 15/1e6, search: 0.01 };
+function aiUse(){ const m=TODAY.slice(0,7), u=(S.aiUse ||= {cap:5}); if (u.m!==m){ if (u.m) (u.hist ||= {})[u.m]={searches:u.searches||0, cost:u.cost||0}; Object.assign(u,{m, searches:0, cost:0, msgs:0}); } return u; }
+function aiTrack(us){ if (!us) return; const u=aiUse(); u.msgs=(u.msgs||0)+1; u.searches+=+us.searches||0; u.cost=Math.round((u.cost+(+us.searches||0)*AI_RATE.search+(+us.in||0)*AI_RATE.in+(+us.out||0)*AI_RATE.out)*10000)/10000; }
+const agWebOn = () => !!(window.claude && window.claude.native);
+const agWeb = () => agWebOn() && aiUse().cost < (+aiUse().cap||0);
+function aiCapSet(v){ const n=Math.max(0, Math.round((parseFloat(String(v).replace(/[^0-9.]/g,''))||0)*100)/100); aiUse().cap=n; commit({skipXp:true}); toast(n?`Search stops at ${money0(n)} a month`:'Web search off'); }
+function aiCard(){ if (!agWebOn()) return ''; const u=aiUse(), cap=+u.cap||0, on=u.cost<cap;
+  return `<div class="card sec"><div class="hdr"><h2>🔎 Ask Tega · this month</h2><span class="sub" style="color:${on?'#2fbf71':'#ff6b6b'}">${on?'web search on':'search paused till next month'}</span></div>
+  <div class="row between"><span class="sub">${u.msgs||0} messages · ${u.searches||0} searches</span><b class="num">≈$${(+u.cost||0).toFixed(2)}</b></div>
+  <form class="row" style="gap:8px;margin-top:8px" onsubmit="event.preventDefault();aiCapSet(this.c.value)"><span class="sub" style="flex:1">Stop searching at</span><input class="inp" name="c" inputmode="decimal" style="width:90px" value="${cap}"><button class="btn sm">Save</button></form></div>`; }
 async function coachSend(t){ t=String(t||'').trim(); if(!t||coachBusy) return; const C=C_(); C.msgs.push({r:'u',t,at:Date.now()}); coachBusy=true; coachOpen();
   if (!sampleLib){ C.msgs.push({r:'a',t:'I can’t think right now — no connection. Try again in a bit.'}); coachBusy=false; commit({skipXp:true}); coachOpen(); return; }
   const hist=C.msgs.slice(-14).map(m=>(m.r==='u'?'Tega: ':'You: ')+m.t+(m.acts?.length?` [you did: ${m.acts.join('; ')}${m.undone?' — he undid it':''}]`:'')).join('\n');
@@ -9273,7 +9283,7 @@ WHAT YOU CAN DO (actions):
 - go {view}   — a button that opens a page (${VIEWS.join(', ')})
 Rules: When he asks for a change, DO it with actions in this same reply (don't just say "updated"). Call them quarterly/yearly goals, never OKRs. For new goals write specific, measurable key results; prefer auto-counted names when they fit (Days on set, Booked ($), Castings attended, Weeks under spending budget, Datum posts, Check-ins, Datum session days, Gym sessions, Journal days, Weekly reviews done, Paid orders, Revenue, Combined followers, Posts published, Weeks with 2 posts). Use the exact ids from the data. Destructive actions are shown to him as a Confirm button, so include them when he asks to replace or remove something. Your reply must describe what you actually did. If he asks for something none of these actions can do, say so in one line, do the closest thing you can, and log it with report_problem as a feature request (what he wanted, what's missing) so it gets built — never pretend it's done.
 
-${agWeb()?`THE INTERNET: you can search the web. Use it whenever an answer depends on the outside world — product picks (skin care, gear, clothes), what something costs right now, where to buy it, reviews, news, places, how-tos. Search, then answer with specifics (names, prices, store) and say prices move. If he wants it, put it in the app in the same reply (add_wish / edit_wish with the price and where, a quest, a deadline). Don't search for things already in his app below.`:`THE INTERNET: not reachable from this copy of the app — answer from what you know and say prices may be out of date; the phone app can search.`}
+${agWeb()?`THE INTERNET: you can search the web. Use it whenever an answer depends on the outside world — product picks (skin care, gear, clothes), what something costs right now, where to buy it, reviews, news, places, how-tos. Search, then answer with specifics (names, prices, store) and say prices move. If he wants it, put it in the app in the same reply (add_wish / edit_wish with the price and where, a quest, a deadline). Don't search for things already in his app below.`:(agWebOn()?`THE INTERNET: search is paused — this month's Ask Tega budget (${money0(+aiUse().cap||0)}, set in Settings) is used up. Answer from what you know, say prices may be out of date, and tell him he can raise the cap in Settings.`:`THE INTERNET: not reachable from this copy of the app — answer from what you know and say prices may be out of date; the phone app can search.`)}
 
 HIS APP RIGHT NOW:
 ${agCtx()}
@@ -9283,7 +9293,7 @@ ${hist}
 
 Return JSON only: {"reply": string, "actions": [{"tool": string, "args": {...}}]}`;
   let rep='…', acts=[], pend=[];
-  try { const r=await sampleLib.json(prompt, agWeb()?{web:true}:undefined); const o=r&&(r.reply!==undefined?r:r.value||r.data||r.result)||{};
+  try { const r=await sampleLib.json(prompt, agWeb()?{web:true}:undefined); try { aiTrack(r&&r._usage); } catch(e){} const o=r&&(r.reply!==undefined?r:r.value||r.data||r.result)||{};
     rep=String(o.reply||r?.text||'…');
     const list=(Array.isArray(o.actions)?o.actions:[]).slice(0,25), snap=agSnap();
     for (const a of list){ const tool=a.tool||a.type; if (tool==='go'){ const v=(a.args||a).view; if (VIEWS.includes(v)) pend.push({go:v, label:`Open ${v}`}); continue; }
@@ -12984,7 +12994,7 @@ function syncCard(){ if (!IS_APP()) return ''; syncStLoad(); const R=syncRows();
     <button class="btn ghost sm" style="margin-top:10px" onclick="window.native?.pull?.();syncStLoad(true);toast('Checking…')">Check now</button></div>`; }
 // on Today: one slim warning line only when something is broken
 function syncWarn(){ if (!IS_APP()) return ''; syncStLoad(); const R=syncRows(); if (!R) return ''; const b=R.filter(r=>r.bad&&r.txt!=='none yet'); if (!b.length) return '';
-  return `<button class="sync-warn sec" onclick="go('settings')">⚠️ ${b.map(r=>`${r.n} · ${r.txt}`).join(' · ')}<em>›</em></button>`; }
+  return `<button class="sync-warn sec" onclick="stMode='settings';setTab='app';go('evolve')">⚠️ ${b.map(r=>`${r.n} · ${r.txt}`).join(' · ')}<em>›</em></button>`; }
 // problems you told Tega about — one tap copies them for Claude (kept private: the code repo is public, so they never go there)
 function fixCard(){ const F=(S.fixes||[]).filter(f=>!f.done); if (!F.length) return '';
   return `<div class="card sec"><div class="hdr"><h2>🛠️ Fix list for Claude</h2><span class="sub">${F.length} open</span></div>${F.slice(-6).reverse().map(f=>`<div class="sub" style="font-size:13px;padding:6px 0;border-top:1px solid var(--line)">${esc(f.text)}<br><small>${new Date(f.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})} · ${esc(f.build||'')}</small></div>`).join('')}
@@ -13000,7 +13010,7 @@ function vSettings(){ const sk=document.documentElement.getAttribute('data-skin'
     <button class="check ${lockOn()?'on':''}" style="width:100%" onclick="lockSet(${!lockOn()})"><div class="box">${lockOn()?'✓':''}</div><div class="txt">Face ID to open the app</div></button>
     <button class="check ${hwOn()?'on':''}" style="width:100%;margin-top:8px" onclick="hwSet(${!hwOn()})"><div class="box">${hwOn()?'✓':''}</div><div class="txt">Save workouts to Apple Health</div></button>
     <button class="check ${(()=>{ try { return localStorage.getItem('tega-cal')!=='off'; } catch(e){ return true; } })()?'on':''}" style="width:100%;margin-top:8px" onclick="calSet(${(()=>{ try { return localStorage.getItem('tega-cal')==='off'; } catch(e){ return false; } })()})"><div class="box">${(()=>{ try { return localStorage.getItem('tega-cal')!=='off'; } catch(e){ return true; } })()?'✓':''}</div><div class="txt">Put bookings and deadlines in my iPhone calendar</div></button></div>` : '';
-  return `${syncCard()}${fixCard()}${holdTrashCard()}${sageCard()}<div class="card sec"><div class="hdr"><h2>Appearance</h2></div><div class="seg" style="display:flex">${[['crt','Night CRT'],['classic','Classic'],['auto','Match iPhone']].map(([k,l])=>`<button class="${ap===k?'on':''}" style="flex:1" onclick="apprSet('${k}')">${l}</button>`).join('')}</div>
+  return `${syncCard()}${aiCard()}${fixCard()}${holdTrashCard()}${sageCard()}<div class="card sec"><div class="hdr"><h2>Appearance</h2></div><div class="seg" style="display:flex">${[['crt','Night CRT'],['classic','Classic'],['auto','Match iPhone']].map(([k,l])=>`<button class="${ap===k?'on':''}" style="flex:1" onclick="apprSet('${k}')">${l}</button>`).join('')}</div>
     <div class="tag" style="margin:12px 0 6px">Text size</div><div class="seg" style="display:flex">${[[.9,'S'],[1,'M'],[1.1,'L'],[1.2,'XL']].map(([z,l])=>`<button class="${Math.abs(zm-z)<.01?'on':''}" style="flex:1" onclick="zoomSet(${z})">${l}</button>`).join('')}</div>${sk==='crt'?`<div class="tag" style="margin:12px 0 6px">Character</div>`:''}${sk==='crt'?`<button class="check ${S.pxChar!==false?'on':''}" style="margin-top:10px;width:100%" onclick="pxToggle()"><div class="box">${S.pxChar!==false?'✓':''}</div><div class="txt">Pixel character</div></button>${S.pxChar!==false?`<button class="check ${S.sprite!==false?'on':''}" style="margin-top:8px;width:100%" onclick="sprToggle()"><div class="box">${S.sprite!==false?'✓':''}</div><div class="txt">Animated character</div></button>`:''}`:''}</div>${phone}<div class="card sec"><div class="hdr"><h2>Habits on Today</h2><span class="sub">${S.habits.length} shown</span></div>
     <div class="stack" style="gap:6px">${[...S.habits.map(h=>[h,1]),...(S.habitsOff||[]).map(h=>[h,0])].map(([h,on])=>`<div class="check ${on?'on':''}" onclick="habitRestore('${h.id}',${on?0:1})"><div class="box">${on?'✓':''}</div><div class="txt" style="text-decoration:none;color:var(--fg)">${h.icon} ${esc(h.name)}</div></div>`).join('')}</div>
     <div class="help" style="margin-top:8px">Hidden habits keep all their history.</div></div>${vBackup()}<div class="help sec keep" style="text-align:center">Tega.exe · build ${BUILD}</div>`; }

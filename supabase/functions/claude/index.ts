@@ -13,7 +13,7 @@ Deno.serve(async (req) => {
     // web: true lets Claude search the internet (prices, product picks, current info) — Anthropic's own web search tool
     const tools = web ? [{ type: 'web_search_20250305', name: 'web_search', max_uses: 4 }] : undefined;
     const messages: any[] = [{ role: 'user', content }];
-    let j: any = null, blocks: any[] = [];
+    let j: any = null, blocks: any[] = []; const usage = { searches: 0, in: 0, out: 0 };
     for (let turn = 0; turn < 4; turn++) {
       const r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
@@ -23,6 +23,7 @@ Deno.serve(async (req) => {
       j = await r.json();
       if (!r.ok) return new Response(JSON.stringify({ error: j?.error?.message || 'claude error' }), { status: 502, headers: { ...cors, 'Content-Type': 'application/json' } });
       blocks = blocks.concat(j.content || []);
+      const u = j.usage || {}; usage.in += (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0); usage.out += u.output_tokens || 0; usage.searches += (u.server_tool_use && u.server_tool_use.web_search_requests) || 0;
       if (j.stop_reason !== 'pause_turn') break;
       messages.push({ role: 'assistant', content: j.content });   // a long search paused — let it finish
     }
@@ -33,6 +34,7 @@ Deno.serve(async (req) => {
     let out: any = { text };
     if (json) { const m = text.match(/[\[{][\s\S]*[\]}]/); try { out = { json: JSON.parse(m ? m[0] : text) }; } catch { out = { json: null, text }; } }
     if (web) out.sources = sources;
+    out.usage = usage;   // the app keeps a running monthly cost so search can stop at your cap
     return new Response(JSON.stringify(out), { headers: { ...cors, 'Content-Type': 'application/json' } });
   } catch (e) {
     return new Response(JSON.stringify({ error: String(e) }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
