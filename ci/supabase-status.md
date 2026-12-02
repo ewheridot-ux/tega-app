@@ -1,6 +1,6 @@
-# Cloud database setup #9 — success
+# Cloud database setup #10 — success
 
-Thu Nov 19 02:08:02 UTC 2026
+Wed Dec  2 21:04:04 UTC 2026
 
 ```
 Warning: --project-ref is deprecated and will be removed in v4. Use --remote=<ref> instead
@@ -13,31 +13,31 @@ Warning: --project-ref is deprecated and will be removed in v4. Use --remote=<re
 Target: project tega (rlgoetbrlrsdijtlwnsb) · production
 Confirmed by --yes: Deploy 1 Function on project tega (rlgoetbrlrsdijtlwnsb) · production
 Bundling Function: claude
-v1.79.1: Pulling from supabase/edge-runtime
-c0d154ce40b5: Pulling fs layer
-b7a1c5dd95db: Pulling fs layer
-dd051e1b8c92: Pulling fs layer
-48632da4d0bc: Pulling fs layer
-ed37dcc8b73c: Pulling fs layer
-ba520eef448f: Pulling fs layer
-b7a1c5dd95db: Download complete
-c0d154ce40b5: Download complete
+v1.80.0: Pulling from supabase/edge-runtime
+65f3edd260aa: Pulling fs layer
+b32a6a2ae6c8: Pulling fs layer
+972115e5284a: Pulling fs layer
+b1dd3d113aab: Pulling fs layer
+850926842447: Pulling fs layer
+3168c878309a: Pulling fs layer
+3168c878309a: Download complete
+4930c538efae: Download complete
 44136fa355b3: Already exists
-feff48bcab89: Download complete
-dd051e1b8c92: Download complete
-ed37dcc8b73c: Download complete
-48632da4d0bc: Download complete
-dd051e1b8c92: Pull complete
-ba520eef448f: Download complete
-b7a1c5dd95db: Pull complete
-48632da4d0bc: Pull complete
-ed37dcc8b73c: Pull complete
-ba520eef448f: Pull complete
-c0d154ce40b5: Pull complete
-Digest: sha256:185b4039d8e8ffe0a3a41b425bd299a51100a590d04e05aa4c2be1d66d09cb5d
-Status: Downloaded newer image for public.ecr.aws/supabase/edge-runtime:v1.79.1
-public.ecr.aws/supabase/edge-runtime:v1.79.1
-No change found in Function: claude
+65f3edd260aa: Download complete
+b32a6a2ae6c8: Download complete
+972115e5284a: Download complete
+b1dd3d113aab: Download complete
+b1dd3d113aab: Pull complete
+850926842447: Download complete
+3168c878309a: Pull complete
+b32a6a2ae6c8: Pull complete
+972115e5284a: Pull complete
+850926842447: Pull complete
+65f3edd260aa: Pull complete
+Digest: sha256:67d7012508f07b252223480ab6b32586a320b29fa92cf8f814b0a85e247f504e
+Status: Downloaded newer image for public.ecr.aws/supabase/edge-runtime:v1.80.0
+public.ecr.aws/supabase/edge-runtime:v1.80.0
+Deploying Function: claude (script size: 3.1 kB)
 Deployed Functions on project rlgoetbrlrsdijtlwnsb: claude
 You can inspect your deployment in the Dashboard: https://supabase.com/dashboard/project/rlgoetbrlrsdijtlwnsb/functions
 Target: project tega (rlgoetbrlrsdijtlwnsb) · production
