@@ -877,6 +877,13 @@ const ag3 = await page.evaluate(async () => { const keep = sampleLib, C = C_(), 
   try { Object.defineProperty(window.claude, 'native', { value: hadNative, configurable: true }); } catch (e) { }
   S.fixes = (S.fixes || []).slice(0, f0); S.money.wish = wishL().filter(w => !['Geobaskets', 'Bad link'].includes(w.name)); C.msgs.splice(n0); sampleLib = keep; gSheetClose(); commit({ skipXp: true }); go('today'); return r; }).catch(e => ({ err: String(e) }));
 ok('Tega: long reports kept whole; web search on the phone (not the web copy); wishlist keeps price + where (https links only)', Object.values(ag3).every(v => v === true), JSON.stringify(ag3));
+// b337: iPhone can leave the page frame shifted after the keyboard closes (bottom bar floated mid-screen) — fixed bottom things follow the visible screen
+const vvr = await page.evaluate(async () => { const r = {}, nav = document.querySelector('.nav'), H = innerHeight, gap = () => Math.round(H - nav.getBoundingClientRect().bottom);
+  const g0 = gap(); vvFit({ offsetTop: 0, height: H - 300 }); await new Promise(z => setTimeout(z, 50)); r.kbNoShift = document.documentElement.classList.contains('kb-open') && gap() === g0;
+  vvFit({ offsetTop: 372, height: H }); await new Promise(z => setTimeout(z, 50)); r.follows = gap() === g0 - 372;   /* in page coords the bar moves down by the shift, i.e. back onto the visible screen */
+  vvFit({ offsetTop: 0, height: H }); await new Promise(z => setTimeout(z, 50)); r.back = gap() === g0 && getComputedStyle(document.documentElement).getPropertyValue('--vvdy').trim() === '0px';
+  return r; });
+ok('bottom bar stays on the visible screen after the keyboard closes (iOS frame shift)', Object.values(vvr).every(Boolean), JSON.stringify(vvr));
 ok('no errors anywhere', errors.length === 0, errors[0]);
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');
