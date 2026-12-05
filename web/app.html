@@ -822,6 +822,27 @@ html body .app button.rd-e,html body button.rd-e{border:0;background:none;color:
 /* b338: the quote is flavor, not the headline — smaller, so the level bar and the boss sit on the first screen */
 .hero .quip{font-size:13px!important;line-height:1.35;padding:10px 12px}.hero .quip .sage-by{font-size:11px;display:block;margin-top:4px}
 .hero{gap:12px!important;padding:16px}
+/* b339: the zone HUD — same shape on every area page, tinted by the page's color (--c) */
+#app .zhud{display:grid;gap:8px;margin:0 0 14px;padding:12px;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,#0d0d12),#0d0d12 70%);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);box-shadow:0 0 24px -12px var(--c);font-family:system-ui,-apple-system,sans-serif;color:#fff}
+#app .zhud button{all:unset;display:block;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#app .zhud .zh-top{display:grid;gap:6px;width:100%}
+#app .zhud .zh-r1{display:flex;align-items:baseline;gap:8px;min-width:0}#app .zhud .zh-r1 b{font-weight:900;letter-spacing:.12em;font-size:13px;color:var(--c)}#app .zhud .zh-r1 span{flex:1;min-width:0;color:#cfcfd8;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .zhud .zh-r1 em{font-style:normal;font-weight:900;font-size:13px;background:var(--c);color:#000;padding:3px 7px;border-radius:7px}
+#app .zhud .zh-pt{font-style:normal;font-size:11px;font-weight:800;color:#000;background:#ffd166;padding:2px 6px;border-radius:6px;animation:hxpGlow 1.6s ease-in-out infinite}
+#app .zhud .zh-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}#app .zhud .zh-bar u{display:block;height:100%;border-radius:inherit;background:var(--c);box-shadow:0 0 10px var(--c);transition:width .8s cubic-bezier(.2,1.2,.3,1)}
+#app .zhud .zh-top small{font-size:12px;color:#9a9aa8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .zhud .zh-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#app .zhud .zh-boss{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,59,92,.10);border:1px solid rgba(255,59,92,.35)}
+#app .zhud .zh-boss.dead{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+#app .zhud .zh-bi{font-size:26px;line-height:1;animation:hbBob 2.4s ease-in-out infinite}
+#app .zhud .zh-bm{display:grid;gap:3px;min-width:0}#app .zhud .zh-bm b{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#app .zhud .zh-bm small{font-size:11px;color:#b9b9c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .zhud .zh-hp{display:block;height:7px;border-radius:999px;background:rgba(0,0,0,.4);overflow:hidden}#app .zhud .zh-hp u{display:block;height:100%;background:linear-gradient(90deg,#ff3b5c,#ff8a3d);border-radius:inherit}
+#app .zhud .zh-q{display:grid;place-items:center;align-content:center;min-width:84px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);text-align:center}
+#app .zhud .zh-q b{font-size:20px;font-weight:900;color:var(--c);line-height:1}#app .zhud .zh-q small{font-size:11px;color:#cfcfd8;margin-top:2px}
+#app .zhud .zh-row:not(:has(.zh-boss)){grid-template-columns:1fr}
+/* b339: the same tabs on every page — one shape, one size, one case; each page still colors them */
+#app .seg{border-radius:14px!important;padding:4px!important;gap:4px!important}
+#app .seg button{border-radius:10px!important;min-height:38px!important;font-size:13px!important;font-weight:700!important;text-transform:none!important;letter-spacing:.01em!important;padding:0 10px!important}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -2407,7 +2428,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b338';
+const BUILD='b339';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -3687,7 +3708,7 @@ const XLINKS={
 function xlinks(){ const L=XLINKS[view]; if (!L) return ''; return `<div class="xl sec"><small>Connected to</small><div>${L.map(([ic,t,go])=>`<button onclick="${go.replace(/"/g,'&quot;')}"><i>${ic}</i>${esc(t)}<em>›</em></button>`).join('')}</div></div>`; }
 /* b330: every page has the same skeleton — (Life's header) → the area chip → the page's tabs → the page. A page's own hero sits under
    its tabs, so the tabs are always in the same place when you move between pages. Done once after each render, for every page. */
-function pageSkeleton(){ const v=document.getElementById('view'); if (!v) return; const K=[...v.children], chip=K.find(e=>e.classList.contains('ar-chip')), tabs=K.find(e=>e.matches('.seg.sec')&&e.querySelector('button.on'));
+function pageSkeleton(){ const v=document.getElementById('view'); if (!v) return; const K=[...v.children], chip=K.find(e=>e.classList.contains('zhud')||e.classList.contains('ar-chip')), tabs=K.find(e=>e.matches('.seg.sec')&&e.querySelector('button.on'));
   if (!tabs) return; if (chip && (tabs.compareDocumentPosition(chip)&Node.DOCUMENT_POSITION_FOLLOWING)) { tabs.before(chip); return; }
   const at=chip||K.find(e=>e.classList.contains('lf-hero')); if (at && at.nextElementSibling!==tabs) at.after(tabs); }
 function lifeHero(){ try { const [qs]=qRange(THIS_Q), wk=weekMonday(THIS_WEEK), mo=TODAY.slice(0,7)+'-01', pad=n=>String(Math.round(+n||0)).padStart(2,'0');
@@ -3742,7 +3763,7 @@ function render(){
       ${(()=>{ const se=season(); let t=0, sd=false; try { t=seasonTrack().tier; sd=seasonBoss().showdown&&!seasonBoss().dead; } catch(e){} return `<span class="pill" style="cursor:pointer;box-shadow:inset 0 0 0 1.5px ${se.c}" onclick="seasonOpen()" title="Season ${se.no} · ${se.name}">${sd?'⚔️':se.ic} ${t}/13</span>`; })()}
     </div>
     <div class="nav" data-hl="${LIFE.some(([k])=>k===view)?'study':({model:'holo',content:'vf',datum:'chrome',gym:'arise',money:'lab'})[view]||'crt'}">${nav.map(([v,l])=>v==='add'?`<button class="add" onclick="openQuick()" aria-label="${l}">${ICONS.add}<span>${l}</span></button>`:`<button class="${view===v||(v==='today'&&GOALS.some(([k])=>k===view))||(v==='life'&&LIFE.some(([k])=>k===view))?'on':''}" data-tab="${v}" onclick="if(!navHeld())go('${v}')" aria-label="${l}">${ICONS[v]||''}<span>${l}</span></button>`).join('')}</div>
-    <div id="view">${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs()+goalRings(view):LIFE.some(([k])=>k===view)?lifeHero()+lifeTabs():''}${AREA_VIEW[view]?areaChip(AREA_VIEW[view]):''}${({today:vToday,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
+    <div id="view">${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs()+goalRings(view):LIFE.some(([k])=>k===view)?lifeHero()+lifeTabs():''}${AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):''}${({today:vToday,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
   if (window.__avPaint==null) try { const p=document.querySelector('.pfp-sm img, .pfp-sm svg'); if (p){ const first=(window.__r1||0)===1, t=()=>{ if (window.__avPaint==null){ window.__avPaint=performance.now(); window.__avFirst=first; } }; if (p.tagName!=='IMG'||p.complete) t(); else p.addEventListener('load',t,{once:true}); } } catch(e){}
   try { pageSkeleton(); tidyHelp(document.getElementById('view')); } catch(e){}
   dlSheetRefresh(); try { if (_swAnim) swAnimApply(); else if (_pgLast!==view){ const v=document.getElementById('view'); if (v&&_pgLast&&!pgDissolve(_oldR&&_oldV, _oldR)){ v.classList.remove('pg-in'); void v.offsetWidth; v.classList.add('pg-in'); } } _pgLast=view; } catch(e){}
@@ -10794,8 +10815,32 @@ window.tegaNativeSync = ()=>liveRefresh('resume');
 /* ===================== b186: one place for everything ===================== */
 // every section belongs to one of the 7 areas; its chip opens that area's level + skill trees
 const AREA_VIEW={learn:'MIND',model:'MODEL',datum:'DATUM',content:'CONTENT',gym:'BODY',money:'MONEY',social:'SOCIAL'};
-function areaChip(k){ try { const A=areaInfo(k); if(!A) return ''; const span=A.toNext>0?(AREA_STEPS[A.lvl]-(AREA_STEPS[A.lvl-1]||0)):1, got=A.toNext>0?span-A.toNext:1;
+function areaChipOld(k){ try { const A=areaInfo(k); if(!A) return ''; const span=A.toNext>0?(AREA_STEPS[A.lvl]-(AREA_STEPS[A.lvl-1]||0)):1, got=A.toNext>0?span-A.toNext:1;
   return `<button class="ar-chip sec" style="--c:${A.c}" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its talent tree"><b>${A.k}</b><span class="num">LV ${A.lvl}</span><small>${esc(k==='money'?(()=>{ try { const R=moneyRank(); return R.r[1]; } catch(e){ return A.rank||''; } })():(A.rank||''))}${tFree(k)?` · <b class="tt-dot">${tFree(k)} pt${tFree(k)===1?'':'s'}</b>`:''}</small><i><u style="width:${Math.round(got/span*100)}%"></u></i><em>›</em></button>`; } catch(e){ return ''; } }
+/* b339: one HUD on every area page, in that page's color — the area's level (feats to the next LV), its boss, and the quests waiting here.
+   Every page keeps its own world; this part never moves, so your eye always knows where the game is. */
+function zoneBoss(k){ try {
+  const ab=x=>{ const B=aBossState(x); return {ic:B.dead?'💀':B.ic, n:B.name.replace(/^The /,''), hp:B.hp, max:B.max, dead:B.dead, txt:B.dead?'defeated':`${Math.round(B.hp)} / ${B.max} HP`, go:`bossSheet('${x}')`}; };
+  if (k==='MIND') return ab('mind'); if (k==='SOCIAL') return ab('social'); if (k==='CONTENT') return ab('content'); if (k==='DATUM') return ab('datum');
+  if (k==='BODY'){ const B=aBoss(); if (!B.max) return null; return {ic:B.dead?'💀':'🗿', n:'Iron Warden', hp:B.hp, max:B.max, dead:B.dead, txt:B.dead?'defeated':`${Math.round(gShowW(B.hp)).toLocaleString()} ${gU()} left`, go:"bossSheet('warden')"}; }
+  if (k==='MODEL'){ const V=vault(); if (!V.max) return null; return {ic:'🏦', n:'The Vault', hp:V.hp, max:V.max, dead:V.hp<=0.5, txt:V.hp<=0.5?'cleared':`${money0(V.hp)} still owed`, go:"bossSheet('vault')"}; }
+  if (k==='MONEY'){ const L=[]; try { const W=wyrm(); if (W.need>1) L.push({ic:'🐉', n:'Tax Wyrm', hp:W.hp, max:W.max, dead:W.hp<=0.5, txt:W.hp<=0.5?'slain':`${money0(W.hp)} to set aside`, go:"bossSheet('wyrm')"}); } catch(e){}
+    try { for (const c of cardBosses()) if (!c.dead) L.push({ic:c.ic, n:c.name, hp:c.hp, max:c.max, dead:false, txt:`${money0(c.hp)} left`, go:"bossSheet('cards')"}); } catch(e){}
+    const alive=L.filter(b=>!b.dead).sort((a,b)=>a.hp/a.max-b.hp/b.max); return alive[0]||L[0]||null; }
+  } catch(e){} return null; }
+function zoneHud(k){ try { const A=areaInfo(k); if (!A) return ''; const span=A.toNext>0?(AREA_STEPS[A.lvl]-(AREA_STEPS[A.lvl-1]||0)):1, got=A.toNext>0?span-A.toNext:span, pts=tFree(k);
+  const rank=k==='MONEY'?(()=>{ try { return moneyRank().r[1]; } catch(e){ return A.rank||''; } })():(A.rank||'');
+  const tr=new Set([A.track].concat(k==='MIND'?['learning']:[])), Q=(S.quests||[]).filter(q=>!q.done && tr.has(q.track)), qxp=Q.reduce((s,q)=>s+(QSIZE[q.size]?.xp||0),0);
+  const B=zoneBoss(k), bp=B?Math.max(B.dead?0:2,Math.round(B.hp/Math.max(1,B.max)*100)):0;
+  return `<div class="zhud sec" style="--c:${A.c}" data-zone="${k}">
+    <button class="zh-top" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its talent tree">
+      <div class="zh-r1"><b>${esc(A.k)}</b><span>${esc(rank)}</span>${pts?`<i class="zh-pt">${pts} pt${pts===1?'':'s'}</i>`:''}<em class="num">LV ${A.lvl}</em></div>
+      <div class="zh-bar"><u style="width:${Math.round(got/span*100)}%"></u></div>
+      <small>${A.toNext>0?`${A.toNext} feat${A.toNext===1?'':'s'} to LV ${A.lvl+1}${A.next?` · closest: ${esc(A.next.name||'')}`:''}`:'max level'}</small></button>
+    <div class="zh-row">
+      ${B?`<button class="zh-boss ${B.dead?'dead':''}" onclick="${B.go}" aria-label="Boss ${esc(B.n)}: ${esc(B.txt)}"><span class="zh-bi">${B.ic}</span><span class="zh-bm"><b>${esc(B.n)}</b><span class="zh-hp"><u style="width:${bp}%"></u></span><small>${esc(B.txt)}</small></span></button>`:''}
+      <button class="zh-q" onclick="${Q.length?'questLogOpen()':'openQuick()'}" aria-label="${Q.length} quests here"><b class="num">${Q.length}</b><small>${Q.length?`quest${Q.length===1?'':'s'} · +${qxp} XP`:'quests · ＋ add'}</small></button>
+    </div></div>`; } catch(e){ return areaChipOld(k); } }
 function statPick(html, titles){ const t=document.createElement('template'); t.innerHTML=html; return [...t.content.children].filter(e=>titles.includes((e.querySelector('h2')?.textContent||'').trim())).map(e=>e.outerHTML).join(''); }
 function statDrop(html, titles){ const t=document.createElement('template'); t.innerHTML=html; return [...t.content.children].filter(e=>!titles.includes((e.querySelector('h2')?.textContent||'').trim())).map(e=>e.outerHTML).join(''); }
 // stats that belong to one area live in that area's sheet, not on Character

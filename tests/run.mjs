@@ -673,7 +673,7 @@ const tt = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ rpg
 ok('talent trees: points only from feats, gated by points + tier + node above + a real deed; counts from the day taken; abilities recharge; reset refunds without taking XP back; old perks kept', Object.values(tt).every(Boolean), JSON.stringify(tt));
 const chs = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {};
   document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove());
-  go('gym'); await w(300); document.querySelector('.ar-chip')?.click(); await w(500);
+  go('gym'); await w(300); document.querySelector('.zhud .zh-top')?.click(); await w(500);
   r.chipToTree = view === 'evolve' && chTab === 'skills' && skArea === 'BODY' && !!document.querySelector('#view .tt-map') && !document.getElementById('g-sheet');
   r.areaTabs = document.querySelectorAll('.ch-ats button').length === 7;
   document.querySelectorAll('.ch-ats button')[4].click(); await w(300); r.switch = skArea === AREAS[4].k && !!document.querySelector('#view .tt-map');
@@ -736,7 +736,7 @@ const b330 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
 ok('5-year trees paced from your history (year 1 → 5, locked); search jumps to any place; Learning coach + chapter path, no duplicate Up next; settings one tap from Character', Object.values(b330).every(Boolean), JSON.stringify(b330));
 // b330: one page skeleton (area chip → tabs → page) and one XP toast (+N XP · Area)
 const sk = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
-  for (const v of ['model', 'content', 'datum', 'money', 'learn']) { go(v); await w(150); const K = [...document.getElementById('view').children], c = K.findIndex(e => e.classList.contains('ar-chip')), t = K.findIndex(e => e.matches('.seg.sec') && e.querySelector('button.on')); r[v] = c >= 0 && t === c + 1; }
+  for (const v of ['model', 'content', 'datum', 'money', 'learn']) { go(v); await w(150); const K = [...document.getElementById('view').children], c = K.findIndex(e => e.classList.contains('zhud')), t = K.findIndex(e => e.matches('.seg.sec') && e.querySelector('button.on')); r[v] = c >= 0 && t === c + 1; }
   go('gym'); await w(100); const before = { xp: computeXP() - 15, lvl: levelFor(computeXP()), badges: Object.keys(S.badges).length }; celebrateDiff(before); const el = document.getElementById('toast'); r.chip = /\+15 XP · Body/.test(el.textContent);
   toast('Workout logged · +15 XP'); r.once = (el.textContent.match(/XP/g) || []).length === 1 && /Workout logged/.test(el.textContent); go('today'); return r; });
 ok('every page: area chip → tabs → page; XP shows once, as "+N XP · Area"', Object.values(sk).every(Boolean), JSON.stringify(sk));
@@ -897,6 +897,13 @@ const gm338 = await page.evaluate(async () => { const r = {}, d = ensureDay(TODA
   SFX.set(false); r.mute = !SFX.on(); SFX.set(true);
   d.top3 = JSON.parse(keep); commit({ skipXp: true }); render(); return r; });
 ok('home plays like a game: XP bar, boss fight, rewards up front; a tap flies +XP, plays a sound, pops the row; sounds can be muted', Object.values(gm338).every(Boolean), JSON.stringify(gm338));
+// b339: every area page carries the same HUD (area level + feats bar, its boss, quests waiting here) in its own color; tabs share one shape everywhere
+const zh = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
+  for (const [v, k] of [['model', 'MODEL'], ['content', 'CONTENT'], ['datum', 'DATUM'], ['gym', 'BODY'], ['money', 'MONEY'], ['learn', 'MIND'], ['social', 'SOCIAL']]) { go(v); await w(120); const h = document.querySelector('#view .zhud'); r[v] = !!h && h.dataset.zone === k && !!h.querySelector('.zh-bar u') && !!h.querySelector('.zh-q'); }
+  const radii = new Set(); for (const v of ['today', 'model', 'content', 'datum', 'money', 'learn']) { go(v); await w(100); const b = document.querySelector('#view .seg button'); if (b) radii.add(getComputedStyle(b).borderRadius + '|' + getComputedStyle(b).textTransform + '|' + getComputedStyle(b).fontSize); }
+  r.sameTabs = radii.size === 1; r.bossSomewhere = ['datum', 'content', 'learn', 'social'].some(v => { go(v); return !!document.querySelector('#view .zh-boss'); });
+  go('today'); return r; });
+ok('every area page: one HUD (level, boss, quests here) in its color; tabs share one shape', Object.values(zh).every(Boolean), JSON.stringify(zh));
 ok('no errors anywhere', errors.length === 0, errors[0]);
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');
