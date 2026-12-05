@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
     let out: any = { text };
     if (json) { const m = text.match(/[\[{][\s\S]*[\]}]/); try { out = { json: JSON.parse(m ? m[0] : text) }; } catch { out = { json: null, text }; } }
     if (web) out.sources = sources;
-    out.usage = usage;   // the app keeps a running monthly cost so search can stop at your cap
+    out.usage = { ...usage, model: tier === 'quick' ? QUICK : MODEL };   // the app keeps a running monthly cost so search can stop at your cap
     return new Response(JSON.stringify(out), { headers: { ...cors, 'Content-Type': 'application/json' } });
   } catch (e) {
     return new Response(JSON.stringify({ error: String(e) }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });

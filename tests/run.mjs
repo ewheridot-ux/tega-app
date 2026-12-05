@@ -866,8 +866,8 @@ const ag3 = await page.evaluate(async () => { const keep = sampleLib, C = C_(), 
   r.webOff = opts === undefined && /not reachable from this copy/.test(seen); r.selfReport = /log it with report_problem as a feature request/.test(seen);
   window.claude = Object.assign(window.claude || {}, {}); const hadNative = window.claude.native; try { Object.defineProperty(window.claude, 'native', { value: true, configurable: true }); } catch (e) { window.claude = { native: true, use: window.claude.use }; }
   await coachSend('price check'); r.webOn = opts && opts.web === true && /you can search the web/.test(seen);
-  const u = aiUse(), keepU = JSON.stringify(u); fake.json = async (p, o) => { opts = o; seen = p; const out = { reply: 'ok', actions: [] }; Object.defineProperty(out, '_usage', { value: { searches: 3, in: 20000, out: 800 }, enumerable: false }); return out; };
-  u.cost = 0; u.searches = 0; u.cap = 0.2; await coachSend('find me a moisturizer'); r.tracked = u.searches === 3 && u.cost > 0.08 && u.cost < 0.11;
+  const u = aiUse(), keepU = JSON.stringify(u); fake.json = async (p, o) => { opts = o; seen = p; const out = { reply: 'ok', actions: [] }; Object.defineProperty(out, '_usage', { value: { searches: 3, in: 20000, out: 800, model: 'claude-sonnet-5-5' }, enumerable: false }); return out; };
+  u.cost = 0; u.searches = 0; u.cap = 0.15; await coachSend('find me a moisturizer'); r.tracked = u.searches === 3 && Math.abs(u.cost - (0.03 + 0.04 + 0.008)) < 0.001;
   await coachSend('and a cleanser'); await coachSend('one more'); r.capped = opts === undefined && /search is paused/.test(seen);
   settingsTab = 'app'; r.card = /Ask Tega · this month/.test(aiCard()) && /search paused/.test(aiCard()) && /≈\$0\.\d\d/.test(aiCard()); const code = [...document.scripts].map(x => x.textContent).join('\n'); r.noDeadGo = [...code.matchAll(/go\('(\w+)'\)/g)].every(m => VIEWS.includes(m[1]));
   Object.assign(u, JSON.parse(keepU));

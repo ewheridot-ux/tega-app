@@ -2437,7 +2437,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b340';
+const BUILD='b341';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -9356,9 +9356,11 @@ function agDo(a){ const A=a.args||a, t=a.tool||a.type;
   } return null; }
 /* b336: Tega can search the web on the phone app (the cloud function runs Claude with web search); the web copy can't */
 /* b336: what Ask Tega costs this month (tokens + web searches, estimated from the usage the cloud function returns); search turns itself off at your cap */
-const AI_RATE = { in: 3/1e6, out: 15/1e6, search: 0.01 };
+/* b341: price by the model that answered (the cloud function says which); unknown models fall back to the dearest Sonnet rate so the meter never under-counts */
+const AI_RATES = [[/sonnet-5/,2,10],[/haiku-5/,.10,.50],[/haiku-4/,1,5],[/opus-5-5/,4,20],[/opus/,5,25],[/sonnet/,3,15]];
+const aiRate = m => { const r=AI_RATES.find(([re])=>re.test(String(m||''))) || [0,3,15]; return { in:r[1]/1e6, out:r[2]/1e6, search:0.01 }; };
 function aiUse(){ const m=TODAY.slice(0,7), u=(S.aiUse ||= {cap:5}); if (u.m!==m){ if (u.m) (u.hist ||= {})[u.m]={searches:u.searches||0, cost:u.cost||0}; Object.assign(u,{m, searches:0, cost:0, msgs:0}); } return u; }
-function aiTrack(us){ if (!us) return; const u=aiUse(); u.msgs=(u.msgs||0)+1; u.searches+=+us.searches||0; u.cost=Math.round((u.cost+(+us.searches||0)*AI_RATE.search+(+us.in||0)*AI_RATE.in+(+us.out||0)*AI_RATE.out)*10000)/10000; }
+function aiTrack(us){ if (!us) return; const u=aiUse(); u.msgs=(u.msgs||0)+1; u.searches+=+us.searches||0; const R=aiRate(us.model); u.cost=Math.round((u.cost+(+us.searches||0)*R.search+(+us.in||0)*R.in+(+us.out||0)*R.out)*10000)/10000; }
 const agWebOn = () => !!(window.claude && window.claude.native);
 const agWeb = () => agWebOn() && aiUse().cost < (+aiUse().cap||0);
 function aiCapSet(v){ const n=Math.max(0, Math.round((parseFloat(String(v).replace(/[^0-9.]/g,''))||0)*100)/100); aiUse().cap=n; commit({skipXp:true}); toast(n?`Search stops at ${money0(n)} a month`:'Web search off'); }
