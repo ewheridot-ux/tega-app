@@ -448,8 +448,8 @@ ok('YouTube on the phone plays through the https video page; web keeps the direc
 // Home: quests are back on the page (side quests + this week + season), the old “More” fold is gone, log lives in Content
 const hq = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ q: S.quests, w: S.wins }); curDay = TODAY; view = 'today';
   (S.quests ||= []).push({ id: 'HQ1', text: 'home quest', size: 'S' }); commit({ skipXp: true }); render(); const v = document.getElementById('view').innerHTML;
-  r.quests = /⚔️ Quests/.test(v) && v.includes('home quest') && /Defeat|defeated/.test(v); r.noMore = !/more-fold/.test(v) && !/📝 Log/.test(v);
-  r.oneQuests = (v.match(/⚔️ Quests/g) || []).length === 1; r.win = v.includes('homeOpen.win') || /winInput/.test(v);
+  r.quests = /🗡️ Side quests/.test(v) && v.includes('home quest') && /Defeat|defeated/.test(v); r.noMore = !/more-fold/.test(v) && !/📝 Log/.test(v);
+  r.oneQuests = (v.match(/🗡️ Side quests/g) || []).length === 1; r.win = v.includes('homeOpen.win') || /winInput/.test(v);
   ctTab = 'plan'; view = 'content'; render(); r.log = /📝 Log/.test(document.getElementById('view').innerHTML);
   const k = JSON.parse(keep); S.quests = k.q; S.wins = k.w; view = 'today'; commit({ skipXp: true }); return r; });
 ok('home shows Quests again (side quests, this week, season), once', hq.quests && hq.oneQuests, JSON.stringify(hq));
@@ -884,6 +884,19 @@ const vvr = await page.evaluate(async () => { const r = {}, nav = document.query
   vvFit({ offsetTop: 0, height: H }); await new Promise(z => setTimeout(z, 50)); r.back = gap() === g0 && getComputedStyle(document.documentElement).getPropertyValue('--vvdy').trim() === '0px';
   return r; });
 ok('bottom bar stays on the visible screen after the keyboard closes (iOS frame shift)', Object.values(vvr).every(Boolean), JSON.stringify(vvr));
+// b338: home plays like a game — XP bar to the next level, the boss closest to falling, rewards shown before you act, game words; a real tap on a main quest flies "+XP" from your finger, plays a sound and pops the row
+const gm338 = await page.evaluate(async () => { const r = {}, d = ensureDay(TODAY), keep = JSON.stringify(d.top3); curDay = TODAY; view = 'today'; d.checkin = d.checkin || { at: 'x' }; render();
+  const v = document.getElementById('view').innerHTML;
+  r.xpbar = /class="hxp"/.test(v) && /XP to go|every level cleared/.test(v); r.boss = /class="hboss/.test(v) && (/ HP/.test(v) || /Every boss is down/.test(v));
+  r.words = /Main quests/.test(v) && /Dailies/.test(v) && /class="rw/.test(v); r.noTiles = !/class="home3"/.test(v);
+  r.order = v.indexOf('Side quests') < v.indexOf('class="mm-day"') || !/class="mm-day"/.test(v);
+  d.top3[0].text = 'Send invoice'; d.top3[0].done = false; commit({ skipXp: true }); render();
+  const n = document.querySelector('.t3 .n'), b = n.getBoundingClientRect(); n.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: b.x + 5, clientY: b.y + 5 })); n.click();
+  await new Promise(z => setTimeout(z, 120)); r.fly = [...document.querySelectorAll('.fly')].some(e => /\+\d+ XP/.test(e.textContent)); r.sound = ['xp', 'coin', 'hit', 'crit', 'kill', 'loot'].includes(SFX.last);
+  await new Promise(z => setTimeout(z, 60)); r.pop = !!document.querySelector('.t3.justdone');
+  SFX.set(false); r.mute = !SFX.on(); SFX.set(true);
+  d.top3 = JSON.parse(keep); commit({ skipXp: true }); render(); return r; });
+ok('home plays like a game: XP bar, boss fight, rewards up front; a tap flies +XP, plays a sound, pops the row; sounds can be muted', Object.values(gm338).every(Boolean), JSON.stringify(gm338));
 ok('no errors anywhere', errors.length === 0, errors[0]);
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');

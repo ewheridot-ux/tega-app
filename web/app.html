@@ -794,6 +794,34 @@ html body .app button.rd-e,html body button.rd-e{border:0;background:none;color:
 .rd-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:8px}.rd-f label{display:grid;gap:2px;font-size:11px;color:var(--muted);min-width:0}.rd-f .inp{padding:7px 9px;font-size:14px;width:100%;min-width:0}
 /* b337: bottom bar / toasts / select bar stay on the visible screen even when iOS leaves the page frame shifted after the keyboard */
 .nav,.selbar,.toast,.toast-act,#undo,#hitpop{translate:0 var(--vvdy,0px)}
+/* b338: home hero = the climb + the fight; rewards shown before you act; juice on every win */
+.hxp{display:grid;gap:6px;width:100%;background:var(--card2);border:0;border-radius:var(--r2);padding:12px 14px;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.hxp-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.hxp-top b{font-size:15px;letter-spacing:.04em}.hxp-top span{color:var(--good,#2fbf71);font-weight:700;font-size:14px}
+.hxp-bar{position:relative;height:14px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.hxp-bar>b{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:linear-gradient(90deg,var(--accent,#8b5cf6),var(--accent2,#22d3ee));box-shadow:0 0 12px var(--accent2,#22d3ee);transition:width .8s cubic-bezier(.2,1.2,.3,1)}
+.hxp-bar>i{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.35);animation:hxpGlow 1.6s ease-in-out infinite}
+@keyframes hxpGlow{50%{background:rgba(255,255,255,.12)}}
+.hxp small{color:var(--muted);font-size:12px}
+.hboss{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;width:100%;background:linear-gradient(135deg,color-mix(in srgb,var(--c,#f43f5e) 22%,var(--card2)),var(--card2));border:1px solid color-mix(in srgb,var(--c,#f43f5e) 45%,transparent);border-radius:var(--r2);padding:12px 14px;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.hboss.dead{border-color:var(--line)}
+.hb-ic{font-size:40px;line-height:1;filter:drop-shadow(0 0 10px var(--c,#f43f5e));animation:hbBob 2.4s ease-in-out infinite}
+.hb-ic.ph2{animation:hbShake .5s ease-in-out infinite}
+@keyframes hbBob{50%{transform:translateY(-4px) rotate(-3deg)}}@keyframes hbShake{25%{transform:translateX(-2px) rotate(-4deg)}75%{transform:translateX(2px) rotate(4deg)}}
+.hb-m{display:grid;gap:5px;min-width:0}.hb-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.hb-top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-m small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hboss .hp{position:relative;height:12px;border-radius:999px;background:rgba(0,0,0,.35);overflow:hidden}.hboss .hp>b{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ff3b5c,#ff8a3d);border-radius:inherit;transition:width .6s ease}
+.hboss .hp>span{position:relative;display:block;text-align:center;font-size:10px;line-height:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000}
+.t3{position:relative}.t3 .rw{position:absolute;right:10px;top:8px;font:800 11px/1 var(--px,inherit);color:var(--accent2,#22d3ee);background:rgba(34,211,238,.12);padding:4px 6px;border-radius:6px}
+.t3 .rw.got{color:var(--good,#2fbf71);background:rgba(47,191,113,.14)}
+.fly{position:fixed;z-index:9200;pointer-events:none;transform:translate(-50%,0);font:900 18px/1 var(--px,inherit);color:#fff;text-shadow:0 0 10px var(--accent2,#22d3ee),0 2px 0 #000;white-space:nowrap;animation:flyUp 1.1s cubic-bezier(.2,.9,.3,1) forwards}
+.fly.big{font-size:28px}.fly-hit,.fly-crit{color:#ff5a6e;text-shadow:0 0 10px #ff3b5c,0 2px 0 #000}.fly-crit{font-size:24px}.fly-kill{color:#ffd166;font-size:26px}
+@keyframes flyUp{0%{opacity:0;transform:translate(-50%,6px) scale(.6)}15%{opacity:1;transform:translate(-50%,-6px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
+.justdone{animation:jdPop .55s cubic-bezier(.3,1.7,.5,1)}
+@keyframes jdPop{0%{transform:scale(1)}35%{transform:scale(1.06);box-shadow:0 0 0 3px var(--accent2,#22d3ee),0 0 24px var(--accent2,#22d3ee)}100%{transform:scale(1);box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.fly,.justdone,.hb-ic,.hxp-bar>i{animation:none}}
+/* b338: the quote is flavor, not the headline — smaller, so the level bar and the boss sit on the first screen */
+.hero .quip{font-size:13px!important;line-height:1.35;padding:10px 12px}.hero .quip .sage-by{font-size:11px;display:block;margin-top:4px}
+.hero{gap:12px!important;padding:16px}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -2379,7 +2407,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b337';
+const BUILD='b338';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -2833,7 +2861,7 @@ function gameSnap(){ const g={v:1, d:TODAY, xp:computeXP(), st:{}, b:{}, fx:[], 
 function gameBase(fresh){ try { const o=S.rpg&&S.rpg.snap; if (!fresh && o && o.v===1 && o.b) return o; } catch(e){} return fresh ? gameSnap() : null; }  // null → the first change only sets the baseline (no pops on a first install)
 const fmtHit=(n,u)=>u==='$'?money0(n):u==='w'?Math.round(gShowW(n)).toLocaleString()+' '+gU():Math.round(n).toLocaleString();
 function hitDiff(a, b){ const L=[]; let boss=false, crit=false; const sameDay=a.d===b.d;
-  if (b.xp<a.xp && sameDay){ hitUndo(); return; }   // an undo: take back the last hits instead of popping
+  if (b.xp<a.xp && sameDay){ hitUndo(); try { SFX.play('undo'); } catch(e){} return; }   // an undo: take back the last hits instead of popping
   const dx=b.xp-a.xp, dg=(b.gold||0)-(a.gold||0); if (dx>0||dg>0) L.push({ic:'✦', t:[dx>0?`+${dx} XP`:'', dg>0?`+${dg} 💰`:''].filter(Boolean).join(' · '), k:'xp'});
   if (sameDay) for (const [k,ic] of STATS) if ((b.st[k]||0)>(a.st[k]||0)) L.push({ic, t:`${k} +${b.st[k]-a.st[k]}`, k:'st'});
   if (a.d.slice(0,7)===b.d.slice(0,7)) for (const [id,v] of Object.entries(b.b)){ const o=a.b[id]; if (!o) continue; const dmg=o[0]-v[0]; if (dmg<=0.5) continue;
@@ -2845,7 +2873,33 @@ function hitDiff(a, b){ const L=[]; let boss=false, crit=false; const sameDay=a.
   if ((b.ch||0)>(a.ch||0)) L.push({ic:'🎁', t:b.ch-a.ch>1?`${b.ch-a.ch} chests`:'Chest earned', k:'loot'});
   if ((b.tier||0)>(a.tier||0)) L.push({ic:'🏆', t:`Season tier ${b.tier}`, k:'tier'});
   if (!L.length) return;
-  hitLog(L); if (window.__quietPop){ window.__quietPop=0; return; } hitShow(L); if (boss){ try { sprPlay('hype'); } catch(e){} } if (L.some(x=>x.k==='kill')) setTimeout(confetti,200); else if (crit) try { nat('haptic','heavy'); } catch(e){} }
+  hitLog(L); if (window.__quietPop){ window.__quietPop=0; return; } hitShow(L); hitSound(L, dx, dg); hitFly(L, dx); if (boss){ try { sprPlay('hype'); } catch(e){} }
+  /* big moments look big: a kill, loot, a season tier, a 100+ XP move or real money in */
+  if (L.some(x=>x.k==='kill'||x.k==='tier') || dx>=100 || dg>=50) setTimeout(confetti,200); else if (crit) try { nat('haptic','heavy'); } catch(e){} }
+/* b338: game sounds — tiny synth blips (no files). Ambient audio session: the silent switch mutes them and music keeps playing. Settings → Sounds. */
+const SFX=(()=>{ let ctx=null; const on=()=>{ try { return localStorage.getItem('tega-sfx')!=='0'; } catch(e){ return true; } };
+  const ac=()=>{ if (!ctx){ const C=window.AudioContext||window.webkitAudioContext; if (!C) return null; try { if (navigator.audioSession) navigator.audioSession.type='ambient'; } catch(e){} try { ctx=new C(); } catch(e){ return null; } } if (ctx.state==='suspended') ctx.resume().catch(()=>{}); return ctx; };
+  const tone=(f,t0,dur,type,vol,f2)=>{ const c=ac(); if (!c) return; const o=c.createOscillator(), g=c.createGain(), t=c.currentTime+t0; o.type=type||'square'; o.frequency.setValueAtTime(f,t); if (f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur); g.gain.setValueAtTime(vol||.05,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.03); };
+  const P={ xp:()=>{ tone(660,0,.07,'square',.04); tone(990,.06,.1,'square',.04); },
+    coin:()=>{ tone(988,0,.06,'square',.05); tone(1319,.06,.2,'square',.05); },
+    hit:()=>{ tone(240,0,.13,'sawtooth',.07,90); tone(150,.02,.1,'square',.05,70); },
+    crit:()=>{ tone(280,0,.18,'sawtooth',.08,60); tone(1400,.05,.14,'square',.04,500); },
+    kill:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.09,.18,'square',.06)),
+    level:()=>[392,523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.22,'triangle',.09)),
+    loot:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,i*.05,.13,'triangle',.06)),
+    undo:()=>tone(420,0,.14,'triangle',.04,200) };
+  const api={ on, play(k){ if (!on()) return; try { P[k]&&P[k](); } catch(e){} }, set(v){ try { localStorage.setItem('tega-sfx', v?'1':'0'); } catch(e){} if (v) api.play('coin'); }, last:'' };
+  const play0=api.play; api.play=k=>{ api.last=k; play0(k); };
+  document.addEventListener('pointerdown', ()=>{ if (on()) ac(); }, {once:true, capture:true});   /* iPhone only lets sound start from a tap */
+  return api; })();
+let tapAt={x:0,y:0,t:0,act:''};
+document.addEventListener('pointerdown', e=>{ const el=e.target.closest&&e.target.closest('[onclick]'); tapAt={x:e.clientX, y:e.clientY, t:Date.now(), act:el?el.getAttribute('onclick'):''}; }, true);
+function hitFly(L, dx){ if (Date.now()-tapAt.t>2500 || !tapAt.x) return; const big=dx>=50;
+  const parts=[...(dx>0?[[`+${dx} XP`,'xp']]:[]), ...L.filter(x=>/^(hit|crit|kill)$/.test(x.k)).slice(0,2).map(x=>[x.k==='kill'?'💀 KO':(x.t.match(/−\S+/)||[''])[0], x.k])];
+  parts.forEach(([t,k],i)=>{ if (!t) return; const e=document.createElement('div'); e.className='fly fly-'+k+(big?' big':''); e.textContent=t;
+    e.style.left=Math.max(40,Math.min(innerWidth-40,tapAt.x))+'px'; e.style.top=(tapAt.y-10-i*26)+'px'; e.style.animationDelay=(i*.08)+'s'; document.body.appendChild(e); setTimeout(()=>e.remove(),1300); });
+  const act=tapAt.act; if (act) requestAnimationFrame(()=>requestAnimationFrame(()=>{ for (const el of document.querySelectorAll('[onclick]')) if (el.getAttribute('onclick')===act){ const t=el.closest('.t3,.check,.hdot,.qrow')||el; t.classList.remove('justdone'); void t.offsetWidth; t.classList.add('justdone'); setTimeout(()=>t.classList.remove('justdone'),700); break; } })); }
+function hitSound(L, dx, dg){ const k=L.some(x=>x.k==='kill')?'kill':L.some(x=>x.k==='tier'||x.k==='loot')?'loot':L.some(x=>x.k==='crit')?'crit':L.some(x=>x.k==='hit')?'hit':dg>0?'coin':dx>0?'xp':''; if (k) SFX.play(k); }
 function hitLog(L){ const R=R_(), H=(R.hits ||= {}), g=Date.now(); (H[TODAY] ||= []).push(...L.filter(x=>x.k!=='xp').map(x=>({ic:x.ic,t:x.t,k:x.k,g}))); H[TODAY]=H[TODAY].slice(-40); R.hitLast=g;
   for (const k of Object.keys(H)) if (k<addDays(TODAY,-14)) delete H[k]; }
 function hitShow(L, tries){ if (hitBusy() && (tries||0)<60){ setTimeout(()=>hitShow(L,(tries||0)+1),500); return; } let box=document.getElementById('hitpop'); if (!box){ box=document.createElement('div'); box.id='hitpop'; box.setAttribute('aria-live','polite'); document.body.appendChild(box); }
@@ -4102,7 +4156,7 @@ function lvsAvatar(stage){ if (!AV_CLIPS) return avatarSVG(stage,'hype',150,S.ev
   const ci=clipFor('char_idle'), rr=ci&&A_()[ci], pst=(rr&&rr.poster)||avCache().poster; if (ci){ const h=animEl(ci,''); if (h) return pst?`<div class="lvs-stack"><img class="anim" src="${pst}" alt="">${h}</div>`:h; }
   const r=ci&&A_()[ci], still=(r&&r.poster)||avCache().poster; if (still) return `<img class="anim" src="${still}" alt="">`; } catch(e){}
   return avatarSVG(stage,'hype',150,S.evo||{}); }
-function levelScene(lvl){ sprPlay('levelup');
+function levelScene(lvl){ sprPlay('levelup'); try { SFX.play('level'); } catch(e){}
   let m=document.getElementById('lvs'); if(!m){ m=document.createElement('div'); m.id='lvs'; document.body.appendChild(m); }
   const evo=lvl%5===0 && lvl<MAXLVL, ri=ringIdxAt(lvl), bi=bgIdxAt(lvl), stage=stageOf(lvl), un=[];
   if (ri>=0) un.push(`<span class="chip"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${RINGS[ri].css};margin-right:6px;vertical-align:-1px"></i>${esc(RINGS[ri].name)} ring</span>`);
@@ -5221,7 +5275,7 @@ function vToday(){
   const winsBlock = `<div class="tag" style="margin:14px 0 6px">Win from ${isToday?'today':'this day'}</div>
       <form class="inline" onsubmit="return addWin(event)"><input class="inp" id="winInput" maxlength="140" placeholder="e.g. sent 3 proposals · went to gym when I didn't want to" autocomplete="off"><button class="btn">+ Win</button></form>
       <div class="stack" style="margin-top:8px">${S.wins.filter(x=>x.d===curDay).map(x=>`<div class="check on" style="cursor:default" data-hold="win:${x.id}"><div class="box">★</div><div class="txt" style="text-decoration:none;color:var(--fg)">${esc(x.text)}</div><button class="x" onclick="delWin('${x.id}')">✕</button></div>`).join('')}</div>`;
-  const habitsBlock = `<div class="tag" style="margin:14px 0 8px">Habits · ${hdone}/${S.habits.length}${hdone===S.habits.length&&hdone?' · perfect day +15':''}</div>
+  const habitsBlock = `<div class="tag" style="margin:14px 0 8px">🔁 Dailies · ${hdone}/${S.habits.length} · ${hdone===S.habits.length&&hdone?`perfect day +${XP.dayBonus} ✓`:`+${XP.habit} each`}</div>
       <div class="hrow">${S.habits.filter(h=>!travelPaused(d).includes(h.id)).map(h=>{ const road=h.id==='datum'&&awayOn(curDay); return `<button class="hdot ${d.habits[h.id]?'on':''}" onclick="${road&&!d.habits[h.id]?'roadOpen()':`toggleHabit('${h.id}')`}" aria-pressed="${!!d.habits[h.id]}" aria-label="${esc(h.name)}"><i>${road?'✈️':h.icon}</i><small>${road?'Road':esc(hShort(h))}</small></button>`; }).join('')}</div>`;
   return `${rescueCard()}
   <div class="hero sec" style="grid-template-columns:minmax(0,1fr);gap:16px">
@@ -5235,34 +5289,50 @@ function vToday(){
       </div>
     </div>
     ${isToday && !d.checkin ? `<button class="btn pulse" style="width:100%;padding:15px;font-size:16px;justify-content:center;text-align:center" onclick="openCheckin()">☀️ Start the day</button>`
-      : `<div class="home3"><div><b class="num">${t3done}<span>/3</span></b><small>Top 3</small></div><div><b class="num">${hdone}<span>/${S.habits.length}</span></b><small>habits</small></div><div><b class="num">+${dayXpFor(curDay)}</b><small>XP ${isToday?'today':'that day'}</small></div></div>`}
+      : homeXpBar(xp, lvl, base, need, pctLvl)}
+    ${isToday?homeBoss():''}
   </div>
   ${isToday?syncWarn():''}
   <div class="card sec">
     <div class="hdr"><h2>${isToday?'Today':niceLong(curDay)}</h2>
       <div class="daynav"><button class="btn ghost sm" onclick="shiftDay(-1)">‹</button>${isToday?'':`<button class="btn ghost sm" onclick="curDay=TODAY;render()">today</button>`}<button class="btn ghost sm" onclick="shiftDay(1)" ${curDay>=TODAY?'disabled':''}>›</button></div></div>
-    ${isToday?autoToday():""}<div class="tag" style="margin-bottom:6px">Top 3 · ${t3done}/3</div>
+    ${isToday?autoToday():""}<div class="tag" style="margin-bottom:6px">⚔️ Main quests · ${t3done}/3${t3done===3?' · cleared 🔥':''}</div>
     <div class="top3">${d.top3.map((t,i)=>`
       <div class="t3 ${t.done?'on':''}">
         <div class="n" data-hold="t3:${i}" onclick="toggleTop3(${i})">${t.done?'✓':i+1}</div>
         <textarea class="t3in" rows="1" placeholder="${['Money move','Build','Life'][i]}" onchange="setTop3(${i},this.value)" oninput="t3fit(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">${esc(t.text)}</textarea>
         ${trackSelect(t.track,`setTop3Track(${i},this.value)`)}
+        <span class="rw ${t.done?'got':''}" aria-hidden="true">${t.done?'✓':'+'}${XP.top3}</span>
       </div>`).join('')}</div>
     
     ${habitsBlock}${homeWins(isToday)}${isToday && hr>=17 ? `<button class="btn ${d.close?.at?'ghost':''}" style="width:100%;justify-content:center;margin-top:14px" onclick="closeDayOpen()">${d.close?.at?'🌙 Day closed · edit':'🌙 Close the day'}</button>` : ''}
   </div>
-  ${isToday?yogaToday()+learnToday()+rpgStrip()+homeStrips()+homeAgenda():''}
-  ${isToday?homeQuests():''}${S.datum&&S.datum.session?benchCard():''}`;
+  ${isToday?rpgStrip()+homeStrips()+homeQuests()+yogaToday()+learnToday()+homeAgenda():''}${S.datum&&S.datum.session?benchCard():''}`;
 }
+/* b338: the hero shows the climb (XP bar to the next level, today's gain) and the fight (the boss closest to falling this month) */
+function homeXpBar(xp, lvl, base, need, pct){ const today=dayXpFor(curDay), left=Math.max(0,need-xp), max=lvl>=MAXLVL;
+  return `<button class="hxp" onclick="go('evolve')" aria-label="${max?'Max level':`${left} XP to level ${lvl+1}`}">
+    <div class="hxp-top"><b>${max?'MAX LEVEL':`→ Lv ${lvl+1}`}</b><span class="num">${today?`+${today} today`:'no XP yet today'}</span></div>
+    <div class="hxp-bar"><b style="width:${Math.round(pct*100)}%"></b>${today&&!max?`<i style="left:${Math.max(0,Math.round(pct*100)-Math.round(Math.min(today,xp-base)/Math.max(1,need-base)*100))}%;width:${Math.round(Math.min(today,xp-base)/Math.max(1,need-base)*100)}%"></i>`:''}</div>
+    <small class="num">${max?'every level cleared':`${left.toLocaleString()} XP to go`}</small></button>`; }
+function homeBossPick(){ try { const L=Object.keys(ABOSS).map(k=>aBossState(k)).filter(B=>!B.dead); if (!L.length) return null;
+    const hitToday=B=>B.E.some(e=>e.d===TODAY&&e.dmg>0); return L.sort((a,b)=>(hitToday(b)-hitToday(a))||(a.pct-b.pct))[0]; } catch(e){ return null; } }
+function homeBoss(){ const B=homeBossPick(); if (!B) return `<div class="hboss dead"><span class="hb-ic">💀</span><div><b>Every boss is down this month</b><small>New ones spawn on the 1st</small></div></div>`;
+  const tip=(B.hits[0]||[])[0]||'', dmgToday=B.E.filter(e=>e.d===TODAY&&e.dmg>0).reduce((a,e)=>a+e.dmg,0);
+  return `<button class="hboss" style="--c:${B.c}" onclick="bossSheet('${B.k}')" aria-label="Boss ${esc(B.name)}, ${Math.round(B.hp)} of ${B.max} HP">
+    <span class="hb-ic ph${B.phases.indexOf(B.phase)}">${B.ic}</span>
+    <div class="hb-m"><div class="hb-top"><b>${esc(B.name.replace(/^The /,''))}</b><span class="chip">${esc(B.phase)}</span></div>
+      <div class="hp"><b style="width:${Math.max(1,Math.round(B.pct*100))}%"></b><span class="num">${Math.round(B.hp)} / ${B.max} HP</span></div>
+      <small>${dmgToday?`−${Math.round(dmgToday)} HP today · `:''}hit it: ${esc(tip.toLowerCase())}</small></div></button>`; }
 /* b313: home shows quests again — side quests, this week (initiatives + money quest) and one season line; the old “More” fold is gone */
 function homeWins(isToday){ const L=S.wins.filter(x=>x.d===curDay);
-  if (!homeOpen.win && !L.length) return `<button class="btn ghost sm" style="margin-top:12px" onclick="homeOpen.win=true;render();setTimeout(()=>document.getElementById('winInput')?.focus(),60)">＋ Win</button>`;
-  return `<div class="tag" style="margin:14px 0 6px">Win${L.length>1?'s':''} from ${isToday?'today':'this day'}</div>
+  if (!homeOpen.win && !L.length) return `<button class="btn ghost sm" style="margin-top:12px" onclick="homeOpen.win=true;render();setTimeout(()=>document.getElementById('winInput')?.focus(),60)">🏆 Log a win · +${XP.win} XP</button>`;
+  return `<div class="tag" style="margin:14px 0 6px">🏆 Win${L.length>1?'s':''} ${isToday?'today':'that day'} · +${XP.win} XP each</div>
       <form class="inline" onsubmit="return addWin(event)"><input class="inp" id="winInput" maxlength="140" placeholder="e.g. went to gym when I didn't want to" autocomplete="off"><button class="btn">+ Win</button></form>
       ${L.length?`<div class="stack" style="margin-top:8px">${L.map(x=>`<div class="check on" style="cursor:default" data-hold="win:${x.id}"><div class="box">★</div><div class="txt" style="text-decoration:none;color:var(--fg)">${esc(x.text)}</div></div>`).join('')}</div>`:''}`; }
 function homeQuests(){ const Q=questLogData(), WL=weekInits(THIS_WEEK), wk=week(THIS_WEEK), SB=seasonBoss(), T=seasonTrack(), se=season();
   const row=(on,txt,act,sub)=>`<div class="check ${on?'on':''}" onclick="${act}"><div class="box">${on?'✓':''}</div><div class="txt">${txt}${sub?` <span class="sub">· ${sub}</span>`:''}</div></div>`;
-  const wkH=(WL.length||Q.mq)?`<div class="tag" style="margin:16px 0 8px">This week · ${Q.wDone}/${Q.wTot}${Q.weekly?' · ✓ cleared':' → 🎁 +60💰'}</div>
+  const wkH=(WL.length||Q.mq)?`<div class="tag" style="margin:16px 0 8px">📅 Weekly quests · ${Q.wDone}/${Q.wTot}${Q.weekly?' · ✓ cleared':' → 🎁 +60💰'}</div>
     <div class="stack">${(()=>{ const rows=[...WL.map(i=>[!!wk.inits[i.id],row(!!wk.inits[i.id],esc(i.text),`toggleInit('${THIS_WEEK}','${i.id}')`)]), ...(Q.mq?[[!!Q.mq.done,row(!!Q.mq.done,esc(Q.mq.text.replace(/^💰 /,'')),Q.mq.done?`questUndo('${Q.mq.id}')`:`questDone('${Q.mq.id}')`,'money quest')]]:[])];
       const todo=rows.filter(r=>!r[0]), done=rows.filter(r=>r[0]), all=homeOpen.wkAll, L=all?[...todo,...done]:todo.slice(0,4);   // open goals first, 4 at a glance
       return L.map(r=>r[1]).join('')+(rows.length>L.length||all?`<button class="btn ghost sm" style="width:100%" onclick="homeOpen.wkAll=!homeOpen.wkAll;render()">${all?'Show fewer':`Show all ${rows.length}${done.length?` · ${done.length} done`:''}`}</button>`:''); })()}</div>`
@@ -6096,7 +6166,7 @@ function homeAgenda(){
   const next=all.filter(x=>x.d>sel).slice(0,3);
   return `<div class="card sec mm-cal"><div class="row between" style="padding:0 16px 8px"><span class="tag">Calendar</span><span class="row" style="gap:8px;flex-wrap:nowrap;align-items:center"><span class="sub" style="font-size:12px">${all.filter(x=>x.d>=TODAY&&x.d<=addDays(TODAY,6)).length} this week</span><button class="btn ghost sm" onclick="dlSheetOpen()" aria-label="All deadlines">Deadlines${dlLateCount()?` · <b style="color:var(--bad)">${dlLateCount()}</b>`:''}</button><button class="iconbtn" onclick="dlAddOpen()" aria-label="Add a deadline">＋</button></span></div>${agOverdue()}
     <div class="mm-strip">${cells.map(k=>{ const ev=on(k), d=parseD(k); return `<button class="${k===sel?'on':''} ${k===TODAY?'today':''} ${d.getDate()===1?'m1':''}" onclick="hDay='${k}';render()"><small>${d.getDate()===1?d.toLocaleDateString('en-US',{month:'short'}):'SMTWTFS'[d.getDay()]}</small><b class="num">${d.getDate()}</b><span>${[...new Set(ev.map(e=>e.c))].slice(0,3).map(c=>`<i style="background:${c}"></i>`).join('')}</span></button>`; }).join('')}</div>
-    <div class="mm-day"><div class="tag">${sel===TODAY?'Today':niceLong(sel)}</div>${on(sel).length?on(sel).map(row).join(''):'<div class="sub" style="padding:4px 4px 8px">Nothing scheduled.</div>'}
+    <div class="mm-day"><div class="tag">${sel===TODAY?'Today':niceLong(sel)}</div>${on(sel).length?on(sel).map(row).join(''):'<div class="sub" style="padding:4px 4px 8px">Free day — nothing booked.</div>'}
       ${next.length?`<div class="tag" style="margin-top:6px">Next up</div>${next.map(x=>`<button class="ag-r" onclick="${x.go}"><span class="ag-d num">${nice(x.d)}</span><span class="mm-b" style="--c:${x.c}">${x.tag}</span><span class="ag-t">${esc(x.text)}</span></button>`).join('')}`:''}</div></div>`;
 }
 
@@ -9259,6 +9329,7 @@ function aiTrack(us){ if (!us) return; const u=aiUse(); u.msgs=(u.msgs||0)+1; u.
 const agWebOn = () => !!(window.claude && window.claude.native);
 const agWeb = () => agWebOn() && aiUse().cost < (+aiUse().cap||0);
 function aiCapSet(v){ const n=Math.max(0, Math.round((parseFloat(String(v).replace(/[^0-9.]/g,''))||0)*100)/100); aiUse().cap=n; commit({skipXp:true}); toast(n?`Search stops at ${money0(n)} a month`:'Web search off'); }
+function sfxCard(){ const on=SFX.on(); return `<div class="card sec"><div class="hdr"><h2>🔊 Sounds</h2></div><button class="check ${on?'on':''}" onclick="SFX.set(!SFX.on());render()"><div class="box">${on?'✓':''}</div><div class="txt">Game sounds for XP, coins, boss hits and level-ups<span class="sub"> · the silent switch mutes them</span></div></button></div>`; }
 function aiCard(){ if (!agWebOn()) return ''; const u=aiUse(), cap=+u.cap||0, on=u.cost<cap;
   return `<div class="card sec"><div class="hdr"><h2>🔎 Ask Tega · this month</h2><span class="sub" style="color:${on?'#2fbf71':'#ff6b6b'}">${on?'web search on':'search paused till next month'}</span></div>
   <div class="row between"><span class="sub">${u.msgs||0} messages · ${u.searches||0} searches</span><b class="num">≈$${(+u.cost||0).toFixed(2)}</b></div>
@@ -12792,9 +12863,9 @@ function questsCard(k){
   const smalls = today.filter(q=>q.size==='S').length, show = qcAll ? open : open.slice(0,6);
   const recent = (S.quests||[]).filter(q=>q.done).sort((a,b)=>b.done.localeCompare(a.done)).slice(0,12);
   return `<div class="card sec" style="margin-top:14px">
-    <div class="hdr" style="align-items:center"><h2>⚔️ Quests</h2><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="sub">${today.length?`${today.length} cleared · +${today.reduce((s,q)=>s+(QSIZE[q.size]?.xp||0),0)+(smalls>=5?XP.questCombo:0)} XP`:`${open.length+(boss?1:0)} open`}</span><button class="iconbtn" style="background:var(--fg);color:var(--bg);font-size:20px;font-weight:700" onclick="openQuick()" aria-label="New quest">＋</button></span></div>
+    <div class="hdr" style="align-items:center"><h2>🗡️ Side quests</h2><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="sub">${today.length?`${today.length} cleared · +${today.reduce((s,q)=>s+(QSIZE[q.size]?.xp||0),0)+(smalls>=5?XP.questCombo:0)} XP`:`${open.length+(boss?1:0)} open`}</span><button class="iconbtn" style="background:var(--fg);color:var(--bg);font-size:20px;font-weight:700" onclick="openQuick()" aria-label="New quest">＋</button></span></div>
     ${smalls>0&&smalls<5?`<div class="help keep" style="margin-bottom:8px">🗡️ ${smalls}/5 smalls today — clear 5 for a +${XP.questCombo} XP combo</div>`:smalls>=5?`<div class="help keep" style="margin-bottom:8px">🔥 Combo! 5 smalls cleared — +${XP.questCombo} XP banked</div>`:''}
-    <div class="stack">${boss?questRow(boss,k):''}${show.map(q=>questRow(q,k)).join('')}${!boss&&!open.length?'<div class="empty">No open quests. Tap ＋ to add one.</div>':''}</div>
+    <div class="stack">${boss?questRow(boss,k):''}${show.map(q=>questRow(q,k)).join('')}${!boss&&!open.length?'<div class="empty">No side quests. Tap ＋ to start one.</div>':''}</div>
     ${open.length>6?`<button class="btn ghost sm" style="margin-top:10px;width:100%" onclick="qcAll=!qcAll;render()">${qcAll?'Show fewer':`Show all ${open.length}`}</button>`:''}
     ${recent.length?`<details style="margin-top:12px" ${qcDone?'open':''} ontoggle="qcDone=this.open"><summary>Cleared${today.length?` ${k===TODAY?'today':nice(k)} · ${today.length}`:` · ${recent.length} recent`}</summary><div class="stack" style="margin-top:8px">${recent.map(q=>questRow(q,k)).join('')}</div></details>`:''}
   </div>`;
@@ -13021,7 +13092,7 @@ function vSettings(){ const sk=document.documentElement.getAttribute('data-skin'
     <button class="check ${lockOn()?'on':''}" style="width:100%" onclick="lockSet(${!lockOn()})"><div class="box">${lockOn()?'✓':''}</div><div class="txt">Face ID to open the app</div></button>
     <button class="check ${hwOn()?'on':''}" style="width:100%;margin-top:8px" onclick="hwSet(${!hwOn()})"><div class="box">${hwOn()?'✓':''}</div><div class="txt">Save workouts to Apple Health</div></button>
     <button class="check ${(()=>{ try { return localStorage.getItem('tega-cal')!=='off'; } catch(e){ return true; } })()?'on':''}" style="width:100%;margin-top:8px" onclick="calSet(${(()=>{ try { return localStorage.getItem('tega-cal')==='off'; } catch(e){ return false; } })()})"><div class="box">${(()=>{ try { return localStorage.getItem('tega-cal')!=='off'; } catch(e){ return true; } })()?'✓':''}</div><div class="txt">Put bookings and deadlines in my iPhone calendar</div></button></div>` : '';
-  return `${syncCard()}${aiCard()}${fixCard()}${holdTrashCard()}${sageCard()}<div class="card sec"><div class="hdr"><h2>Appearance</h2></div><div class="seg" style="display:flex">${[['crt','Night CRT'],['classic','Classic'],['auto','Match iPhone']].map(([k,l])=>`<button class="${ap===k?'on':''}" style="flex:1" onclick="apprSet('${k}')">${l}</button>`).join('')}</div>
+  return `${syncCard()}${sfxCard()}${aiCard()}${fixCard()}${holdTrashCard()}${sageCard()}<div class="card sec"><div class="hdr"><h2>Appearance</h2></div><div class="seg" style="display:flex">${[['crt','Night CRT'],['classic','Classic'],['auto','Match iPhone']].map(([k,l])=>`<button class="${ap===k?'on':''}" style="flex:1" onclick="apprSet('${k}')">${l}</button>`).join('')}</div>
     <div class="tag" style="margin:12px 0 6px">Text size</div><div class="seg" style="display:flex">${[[.9,'S'],[1,'M'],[1.1,'L'],[1.2,'XL']].map(([z,l])=>`<button class="${Math.abs(zm-z)<.01?'on':''}" style="flex:1" onclick="zoomSet(${z})">${l}</button>`).join('')}</div>${sk==='crt'?`<div class="tag" style="margin:12px 0 6px">Character</div>`:''}${sk==='crt'?`<button class="check ${S.pxChar!==false?'on':''}" style="margin-top:10px;width:100%" onclick="pxToggle()"><div class="box">${S.pxChar!==false?'✓':''}</div><div class="txt">Pixel character</div></button>${S.pxChar!==false?`<button class="check ${S.sprite!==false?'on':''}" style="margin-top:8px;width:100%" onclick="sprToggle()"><div class="box">${S.sprite!==false?'✓':''}</div><div class="txt">Animated character</div></button>`:''}`:''}</div>${phone}<div class="card sec"><div class="hdr"><h2>Habits on Today</h2><span class="sub">${S.habits.length} shown</span></div>
     <div class="stack" style="gap:6px">${[...S.habits.map(h=>[h,1]),...(S.habitsOff||[]).map(h=>[h,0])].map(([h,on])=>`<div class="check ${on?'on':''}" onclick="habitRestore('${h.id}',${on?0:1})"><div class="box">${on?'✓':''}</div><div class="txt" style="text-decoration:none;color:var(--fg)">${h.icon} ${esc(h.name)}</div></div>`).join('')}</div>
     <div class="help" style="margin-top:8px">Hidden habits keep all their history.</div></div>${vBackup()}<div class="help sec keep" style="text-align:center">Tega.exe · build ${BUILD}</div>`; }
