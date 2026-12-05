@@ -430,13 +430,13 @@ const tg = await page.evaluate(async () => { const B = S.money.budget, keep = JS
 ok('deleted transactions stay deleted after bank syncs and imports', tg.in && tg.stayGone && tg.importGone, JSON.stringify(tg));
 ok('undo a deleted transaction lets it back in; ones that came back before the fix are removed', tg.undo && tg.migrated, JSON.stringify(tg));
 // The line under the character is a quote with who said it; tap → next; hold → save / never again
-const sg = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ a: S.sageSaved, n: S.sageNo }); curDay = TODAY; view = 'today'; render();
+const sg = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ a: S.sageSaved, n: S.sageNo }); curDay = TODAY; view = 'today'; ensureDay(TODAY).checkin = ensureDay(TODAY).checkin || { at: 'x' }; quoteOn = false; render(); r.hiddenFirst = !document.getElementById('quip'); petAvatar();
   const el = document.getElementById('quip'); r.quote = !!el && /—/.test(el.textContent) && SAGE.some(q => el.textContent.includes(q[1]));
   const t0 = el.textContent; sageNext(); r.next = sageHtml() !== '' && sageNow() !== SAGE[-1] && t0 !== `“${sageNow()[0]}” — ${sageNow()[1]}`;
   const q = sageNow(), k = sageKey(q), h = holdInfo('sage', '0'); r.menu = !!h && h.acts.length === 2;
   sageSave(k); r.saved = sageCard().includes(q[1]); sageHide(k); r.hidden = !sageList().includes(q);
   const k2 = JSON.parse(keep); S.sageSaved = k2.a; S.sageNo = k2.n; commit({ skipXp: true }); document.querySelectorAll('#toast-act').forEach(m => m.remove()); return r; });
-ok('character line is a quote with its author; tap for the next one', sg.quote && sg.next, JSON.stringify(sg));
+ok('the quote waits behind the character (tap him): it has its author; tap for the next one', sg.hiddenFirst && sg.quote && sg.next, JSON.stringify(sg));
 ok('hold a quote: save it (Settings) or never see it again', sg.menu && sg.saved && sg.hidden, JSON.stringify(sg));
 // iPhone app: YouTube refuses embeds from capacitor:// (error 153) → the phone plays through our https page (docs/yt.html); web embeds directly
 const yt = await page.evaluate(() => { const keepV = YVID, id = Object.keys(YP)[0]; YVID = { [id]: { v: 'dQw4w9WgXcQ', start: 12 } }; const r = {};
@@ -904,6 +904,12 @@ const zh = await page.evaluate(async () => { const r = {}, w = ms => new Promise
   r.sameTabs = radii.size === 1; r.bossSomewhere = ['datum', 'content', 'learn', 'social'].some(v => { go(v); return !!document.querySelector('#view .zh-boss'); });
   go('today'); return r; });
 ok('every area page: one HUD (level, boss, quests here) in its color; tabs share one shape', Object.values(zh).every(Boolean), JSON.stringify(zh));
+// b340: Today reads like a game menu, not a terminal — clean type everywhere except pixel accents; the viewfinder corner draws as a corner; "1y 12mo" can't happen
+const b340 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); go('today'); await w(150);
+  const f = el => el ? getComputedStyle(el).fontFamily : ''; r.clean = /Manrope/.test(f(document.querySelector('#view .tag'))) && /Manrope/.test(f(document.querySelector('#view .hxp small')));
+  go('content'); await w(200); const c = document.querySelector('.vf-frame .c.tl'); r.corner = !c || (getComputedStyle(c).backgroundColor === 'rgba(0, 0, 0, 0)' && parseFloat(getComputedStyle(c).paddingTop) === 0);
+  r.gap = [365, 729, 760].map(gapTxt).join('|') === '1y|2y|2y 1mo'; go('today'); return r; });
+ok('Today in clean type (pixel only for accents); viewfinder corner is a corner; post gaps never read "1y 12mo"', Object.values(b340).every(Boolean), JSON.stringify(b340));
 ok('no errors anywhere', errors.length === 0, errors[0]);
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');

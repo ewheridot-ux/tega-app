@@ -843,6 +843,15 @@ html body .app button.rd-e,html body button.rd-e{border:0;background:none;color:
 /* b339: the same tabs on every page — one shape, one size, one case; each page still colors them */
 #app .seg{border-radius:14px!important;padding:4px!important;gap:4px!important}
 #app .seg button{border-radius:10px!important;min-height:38px!important;font-size:13px!important;font-weight:700!important;text-transform:none!important;letter-spacing:.01em!important;padding:0 10px!important}
+/* b340: the viewfinder's top-left corner shared the class .tl with the time tiles, so it drew as a filled box over "NEXT POST" */
+.vf-frame .c.tl{padding:0;background:none;border-radius:0;text-align:initial}
+/* b340: Today's look — keep the dark arcade colors, the pixel avatar, logo and numbers, but read like a modern game menu: clean type for every line of text, faint scanlines */
+[data-skin="crt"]{--vt:'Manrope',system-ui,-apple-system,sans-serif}
+[data-skin="crt"] body{font-family:'Manrope',system-ui,-apple-system,sans-serif!important;font-size-adjust:none!important;letter-spacing:0!important;word-spacing:normal!important;-webkit-font-smoothing:antialiased!important}
+[data-skin="crt"] body::after{opacity:.35}
+[data-skin="crt"] #app :is(*):not(.lvlpip):not(.rw):not(.fly):not(.wordmark):not(.wordmark *){font-family:'Manrope',system-ui,-apple-system,sans-serif!important}
+[data-skin="crt"] #app :is(h1,h2,.btn,.g-title){letter-spacing:.01em!important;line-height:1.25!important;font-weight:800!important}
+[data-skin="crt"] #app .tag{font-weight:800!important;letter-spacing:.08em!important}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -2428,7 +2437,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b339';
+const BUILD='b340';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -3905,7 +3914,10 @@ function vibeFor(k){
 function moodFor(k){ const v=vibeFor(k); const d=S.days[k]; const t3=d?d.top3.filter(x=>x.done).length:0; if(v>=95) return 'hype'; if(v>=75) return 'smile'; if(v>=35) return t3>0?'focused':'neutral'; if(v>=18) return 'tired'; return 'sad'; }
 function quipFor(mood,k){ const hr=new Date().getHours(); const d=S.days[k]; if(mood==='neutral' && hr<12 && !d?.checkin) return pick(QUOTES.morning); const st=streaks(); if(mood==='neutral' && st.daily>2 && TODAY===k) return `${st.daily} day streak. don’t fumble it.`; return pick(QUOTES[mood]||QUOTES.neutral, hr); }
 let petLine = null, petT=0;
-function petAvatar(){ const d=ensureDay(curDay); if(curDay===TODAY && !d.checkin){ openCheckin(); return; } d.pets=(d.pets||0)+1; const el=document.querySelector('.avatar'); if(el){ el.classList.remove('bounce'); void el.offsetWidth; el.classList.add('bounce'); } petLine = (d.pets<=5) ? QUOTES.pet[(d.pets*7+parseInt(TODAY.slice(-2)))%QUOTES.pet.length] : QUOTES.petDone[(d.pets+parseInt(TODAY.slice(-2)))%QUOTES.petDone.length]; commit({skipXp:true}); clearTimeout(petT); petT=setTimeout(()=>{petLine=null; const q=document.getElementById('quip'); if(q&&view==='today') q.innerHTML=sageHtml();},2500); }
+/* b340: fewer words on Today — the quote waits behind your character: tap him for one (tap again for the next, hold it to save); it tucks away after a bit */
+let quoteOn=false, quoteT=0;
+function petAvatar(){ const d=ensureDay(curDay); if(curDay===TODAY && !d.checkin){ openCheckin(); return; } d.pets=(d.pets||0)+1; const el=document.querySelector('.avatar'); if(el){ el.classList.remove('bounce'); void el.offsetWidth; el.classList.add('bounce'); }
+  if (quoteOn) sageNext(); else quoteOn=true; commit({skipXp:true}); clearTimeout(quoteT); quoteT=setTimeout(()=>{ quoteOn=false; if (view==='today') render(); }, 12000); }
 /* morning check-in */
 let ciStep=0, ciFeel=null;
 function openCheckin(){ ciStep=0; ciFeel=null; ciSleep=null; renderCheckin(); }
@@ -4328,7 +4340,7 @@ async function tkPull(){
   S.tk={at:TODAY,user:lastRow.profile__username||old.user,followers,daily:daily.map(d=>[String(d.profile__date).slice(0,10),n(d.profile__video_views),n(d.profile__profile_views),n(d.profile__likes)]).sort((a,b)=>a[0]<b[0]?-1:1),posts:Object.values(byLink).sort((a,b)=>a.ts<b.ts?1:-1).slice(0,40),hist};
 }
 function tkStats(){ const G=tkData(), D=G.daily||[], sum=(a,i)=>a.reduce((t,r)=>t+r[i],0), lastPost=(G.posts||[]).map(x=>x.ts).sort().pop()||''; return {G, views30:sum(D,1), views7:sum(D.slice(-7),1), pviews30:sum(D,2), lastPost, gap:lastPost?daysBetween(lastPost,TODAY):null}; }
-const gapTxt = n => n===null?'—':n>=365?`${Math.floor(n/365)}y ${Math.floor((n%365)/30)}mo`:n>=60?`${Math.floor(n/30)} months`:`${n} day${n===1?'':'s'}`;
+const gapTxt = n => n===null?'—':n>=365?(()=>{ let y=Math.floor(n/365), m=Math.round((n%365)/30.44); if (m>=12){ y++; m=0; } return m?`${y}y ${m}mo`:`${y}y`; })():n>=60?`${Math.floor(n/30)} months`:`${n} day${n===1?'':'s'}`;
 function tkCard(){
   const st=tkStats(), G=st.G, D=G.daily||[], mx=Math.max(1,...D.map(r=>r[1])), k=n=>n>=10000?(Math.round(n/100)/10)+'k':n.toLocaleString('en-US');
   const tile=(v,l)=>`<div class="stat"><b class="num">${v}</b><small>${l}</small></div>`, top=(G.posts||[]).slice().sort((a,b)=>b.views-a.views).slice(0,3);
@@ -5303,7 +5315,7 @@ function vToday(){
     <div class="lvl">
       <div class="avwrap">${isToday?shadowPeek():''}<div class="avatar ringed ${isToday&&!d.checkin?'wants':''}" style="--ringc:conic-gradient(from 0deg,transparent ${Math.round(pctLvl*100)}%,var(--card2) 0),${ringCss(lvl)}" onclick="petAvatar()" title="${isToday&&!d.checkin?'Start the day':`${Math.round(pctLvl*100)}% to Lv ${lvl+1}`}">${charAnim(120)||avWait(120)||avatarSVG(stg, mood, 120, S.evo||{})}<span class="lvlpip num" onclick="event.stopPropagation();go('evolve')">${lvl}</span>${idleEmote(mood,isToday,d)}</div></div>
       <div style="flex:1;min-width:0">
-        <div class="quip say" id="quip" role="button" tabindex="0" data-hold="sage:${SAGE.indexOf(sageNow())}" style="cursor:pointer;transition:opacity .12s" onclick="sageNext()" title="Tap for another quote · hold to save">${petLine?esc(petLine):sageHtml()}</div>
+        ${quoteOn?`<div class="quip say" id="quip" role="button" tabindex="0" data-hold="sage:${SAGE.indexOf(sageNow())}" style="cursor:pointer;transition:opacity .12s" onclick="sageNext()" title="Tap for another quote · hold to save">${sageHtml()}</div>`:''}
         <div class="sub" style="margin-top:8px;font-weight:600">${isToday?(hr<12?'Morning':hr<17?'Afternoon':'Tonight')+', Tega':niceLong(curDay)}</div>
         <div class="row" style="margin-top:10px;gap:8px;align-items:center;flex-wrap:nowrap"><span class="tag">Vibe</span><div class="vibe" style="max-width:none"><b style="width:${vibe}%;background:${vibe>=75?'var(--good)':vibe>=35?'var(--accent2)':vibe>=18?'var(--warn)':'var(--bad)'}"></b></div><span class="sub num">${vibe}</span></div>
         <div class="wkdots" aria-label="This week">${dots.map(k=>`<button class="${dayActive(k)?'on':''} ${k===curDay?'cur':''}" ${k>TODAY?'disabled':''} onclick="curDay='${k}';render()" aria-label="${nice(k)}${dayActive(k)?', active':''}">${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</button>`).join('')}</div>
