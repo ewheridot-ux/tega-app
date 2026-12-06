@@ -11,7 +11,7 @@ window.tegaFixture = function (n = { days: 60, txns: 1400, gym: 24, yoga: 20, wi
     d.top3 = d.top3 && d.top3.length ? d.top3 : [0, 1, 2].map(j => ({ text: 'task ' + i + '.' + j, track: '', done: (i + j) % 2 === 0 }));
     d.habits = Object.assign({ gym: i % 2 === 0, content: i % 3 === 0, datum: i % 4 === 0 }, d.habits || {});
   }
-  const g = G_(), ks = Object.keys(GX).slice(0, 6);
+  const g = G_(), ks = Object.keys(GX).slice(0, 6); g.setup.done = true; /* the real phone is past the setup questions — test the gym pages people actually see */
   for (let i = 0; i < n.gym; i++) g.sessions.push({ id: 'fx' + i, d: addDays(TODAY, -i * 2), t0: Date.now() - i * 2 * 864e5, t1: Date.now() - i * 2 * 864e5 + 3e6, name: 'Fixture', mode: 'push',
     ex: ks.map(x => ({ x, sets: [1, 2, 3].map(r => ({ w: 40 + r * 5, r: 8, t: 'n', ok: true })) })), prs: [] });
   try { S.yoga = S.yoga || {}; S.yoga.log = S.yoga.log || []; for (let i = 0; i < n.yoga; i++) S.yoga.log.push({ d: addDays(TODAY, -i * 3), id: 'quick', min: 12 }); } catch (e) { }

@@ -900,7 +900,7 @@ ok('home plays like a game: XP bar, boss fight, rewards up front; a tap flies +X
 // b339: every area page carries the same HUD (area level + feats bar, its boss, quests waiting here) in its own color; tabs share one shape everywhere
 const zh = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
   for (const [v, k] of [['model', 'MODEL'], ['content', 'CONTENT'], ['datum', 'DATUM'], ['gym', 'BODY'], ['money', 'MONEY'], ['learn', 'MIND'], ['social', 'SOCIAL']]) { go(v); await w(120); const h = document.querySelector('#view .zhud'); r[v] = !!h && h.dataset.zone === k && !!h.querySelector('.zh-bar u') && !!h.querySelector('.zh-q'); }
-  const radii = new Set(); for (const v of ['today', 'model', 'content', 'datum', 'money', 'learn']) { go(v); await w(100); const b = document.querySelector('#view .seg button'); if (b) radii.add(getComputedStyle(b).borderRadius + '|' + getComputedStyle(b).textTransform + '|' + getComputedStyle(b).fontSize); }
+  const radii = new Set(); for (const v of ['today', 'model', 'content', 'datum', 'money', 'learn']) { go(v); await w(100); const b = document.querySelector('#view .seg button'); if (b) radii.add(getComputedStyle(b).borderRadius + '|' + getComputedStyle(b).textTransform); }   /* b342: font size may step down so 5 tabs fit */
   r.sameTabs = radii.size === 1; r.bossSomewhere = ['datum', 'content', 'learn', 'social'].some(v => { go(v); return !!document.querySelector('#view .zh-boss'); });
   go('today'); return r; });
 ok('every area page: one HUD (level, boss, quests here) in its color; tabs share one shape', Object.values(zh).every(Boolean), JSON.stringify(zh));
@@ -910,6 +910,23 @@ const b340 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   go('content'); await w(200); const c = document.querySelector('.vf-frame .c.tl'); r.corner = !c || (getComputedStyle(c).backgroundColor === 'rgba(0, 0, 0, 0)' && parseFloat(getComputedStyle(c).paddingTop) === 0);
   r.gap = [365, 729, 760].map(gapTxt).join('|') === '1y|2y|2y 1mo'; go('today'); return r; });
 ok('Today in clean type (pixel only for accents); viewfinder corner is a corner; post gaps never read "1y 12mo"', Object.values(b340).every(Boolean), JSON.stringify(b340));
+// b342: one app, not seven sites — the same sheet looks the same from every page (card, title, close, button, field, font); the bottom bar and tab bars keep one shape (only the page colour changes);
+// every tab fits on screen; Gym puts the workout before the extras, its tabs fit, and the hold button lets a thumb scroll
+const b342 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), cs = (e, p) => e ? getComputedStyle(e)[p] : 'none';
+  const look = new Set(), nav = new Set(), tabs = new Set(); r.fits = [];
+  for (const v of ['today', 'gym', 'money', 'model', 'content', 'datum', 'learn', 'social']) { go(v); await w(150);
+    wishSheet(); await w(60); const m = document.getElementById('wish-m'), c = m.querySelector('.card'), x = c.querySelector('button[aria-label="Close"]'), b = c.querySelector('.btn'), i = c.querySelector('.inp');
+    look.add([cs(c, 'backgroundColor'), cs(c, 'borderTopLeftRadius'), cs(c, 'borderTopWidth'), cs(c.querySelector('h2'), 'fontFamily'), cs(c.querySelector('h2'), 'fontSize'), cs(c.querySelector('h2'), 'textTransform'), cs(x, 'width'), cs(x, 'borderTopLeftRadius'), cs(b, 'borderTopLeftRadius'), cs(b, 'textTransform'), cs(b, 'backgroundColor'), cs(i, 'borderTopLeftRadius'), cs(i, 'backgroundColor'), cs(i, 'fontSize')].join('|')); m.remove();
+    const on = document.querySelector('.nav button.on'); nav.add([cs(on, 'borderTopLeftRadius'), cs(on, 'backgroundImage'), cs(on, 'boxShadow')].join('|'));
+    const bar = swBar(); if (bar) { tabs.add([cs(bar, 'borderTopLeftRadius'), cs(bar, 'backgroundColor'), cs(bar.querySelector('button'), 'borderTopLeftRadius'), cs(bar.querySelector('button'), 'textTransform'), cs(bar.querySelector('button'), 'fontFamily')].join('|'));
+      const R = bar.getBoundingClientRect(); if (bar.scrollWidth > bar.clientWidth + 1 || [...bar.querySelectorAll('button')].some(e => { const q = e.getBoundingClientRect(); return q.left < R.left - 1 || q.right > R.right + 1 || e.scrollWidth > e.clientWidth + 1; })) r.fits.push(v); } }
+  r.sheetSame = look.size === 1; r.navSame = nav.size === 1; r.tabsSame = tabs.size === 1; r.fits = r.fits.length === 0 || r.fits.join(',');
+  const su = G_().setup, done0 = su.done; su.done = true; gTab = 'workout'; go('gym'); await w(150); const v = document.getElementById('view').innerHTML; r.workoutFirst = v.indexOf('fb-list') > 0 && v.indexOf('fb-list') < v.indexOf('a-sys');
+  r.noRingDup = !document.querySelector('#view .fb-mus'); r.planTab = [...document.querySelectorAll('#view .g-tabs button')].map(b => b.textContent).join(',') === 'Workout,Recovery,Log,Results,Plan';
+  const h = document.querySelector('#view .a-hold'); r.holdScrolls = !h || cs(h, 'touchAction') === 'pan-y';
+  gTab = 'recovery'; render(); await w(80); const rr = document.querySelector('#view button.g-rr'); r.recRows = !rr || cs(rr, 'backgroundColor') === 'rgba(0, 0, 0, 0)';
+  su.done = done0; gTab = 'workout'; go('today'); return r; });
+ok('one app: same sheet from every page, one bottom bar and tab shape, every tab fits; Gym shows the workout first, its tabs fit, the hold button scrolls', Object.values(b342).every(v => v === true), JSON.stringify(b342));
 ok('no errors anywhere', errors.length === 0, errors[0]);
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');

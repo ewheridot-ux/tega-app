@@ -852,6 +852,85 @@ html body .app button.rd-e,html body button.rd-e{border:0;background:none;color:
 [data-skin="crt"] #app :is(*):not(.lvlpip):not(.rw):not(.fly):not(.wordmark):not(.wordmark *){font-family:'Manrope',system-ui,-apple-system,sans-serif!important}
 [data-skin="crt"] #app :is(h1,h2,.btn,.g-title){letter-spacing:.01em!important;line-height:1.25!important;font-weight:800!important}
 [data-skin="crt"] #app .tag{font-weight:800!important;letter-spacing:.08em!important}
+/* b342: one sheet on every page. A sheet is the app's own surface, so the page's skin (pixel fonts, brackets, glows, paper) stops at its edge:
+   same dark card, grabber, title, round close, fields, buttons and chips whether it opens from Gym, Money or Today. */
+html[data-skin] body>.modal:not(#z):not(#zz){background:rgba(0,0,0,.55)}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card{--fg:#f4f4f6;--muted:#9b9ba4;--card:rgba(255,255,255,.06);--card2:rgba(255,255,255,.09);--line:rgba(255,255,255,.09);--bg:#17171b;--bg2:#1f1f24;--lr-ink:#f4f4f6;--lr-mute:#9b9ba4;--lr-paper:#17171b;--lr-tile:rgba(255,255,255,.06);--sh-on:#f4f4f6;--sh-onT:#0c0c0e;color-scheme:dark;
+  background:#17171b!important;color:var(--fg)!important;border:0!important;border-radius:22px 22px 0 0!important;box-shadow:0 -1px 0 rgba(255,255,255,.07),0 -24px 60px rgba(0,0,0,.55)!important;
+  font:500 15px/1.45 Manrope,-apple-system,system-ui,sans-serif!important;letter-spacing:0!important;word-spacing:normal!important;text-transform:none!important;-webkit-font-smoothing:antialiased!important;padding-top:28px!important;position:relative;gap:10px}
+@media(min-width:600px){html[data-skin] body>.modal:not(#z):not(#zz)>.card{border-radius:22px!important}}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card::before{content:'';position:absolute;top:9px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:rgba(255,255,255,.2);pointer-events:none}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card :is(*):not(svg *):not(.lvlpip):not(.rw):not(.fly):not(.wordmark):not(.pxe):not(.tt *):not(.lt:not(.lp) *):not([class^="cs-"]):not(.a-sys *){font-family:Manrope,-apple-system,system-ui,sans-serif!important;text-shadow:none!important;word-spacing:normal!important}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card :is(h1,h2,h3,.g-sh-t,.fb-title){font-size:20px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--fg)!important;margin-top:0}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card :is(h3){font-size:16px!important}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card .tag{font-size:11.5px!important;font-weight:700!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--muted)!important}
+/* close: a round grey button, top right, on every sheet */
+html[data-skin] body>.modal:not(#z):not(#zz)>.card :is(>.g-sh-x,>.row:first-child>:is(.x,.btn.ghost.sm):last-child,button[aria-label="Close"]){width:30px!important;height:30px!important;min-height:0!important;padding:0!important;display:grid!important;place-items:center;border-radius:50%!important;border:0!important;background:rgba(255,255,255,.1)!important;color:#c8c8cf!important;font-size:13px!important;font-weight:700!important;box-shadow:none!important;flex:none;letter-spacing:0!important}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card>.g-sh-x{top:16px!important;right:16px!important}
+/* buttons */
+html[data-skin] body>.modal:not(#z):not(#zz)>.card button{text-transform:none!important;letter-spacing:0!important}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card .btn{min-height:48px;padding:0 18px;border-radius:14px!important;border:0!important;background:var(--sh-on)!important;color:var(--sh-onT)!important;font-size:15px!important;font-weight:800!important;box-shadow:none!important;justify-content:center;text-shadow:none!important}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card .btn.sm{min-height:38px;padding:0 14px;border-radius:11px!important;font-size:13.5px!important}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card .btn:is(.ghost,.sec,.alt){background:rgba(255,255,255,.09)!important;color:var(--fg)!important}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card .btn:disabled{opacity:.4}
+/* fields */
+html[data-skin] body>.modal:not(#z):not(#zz)>.card :is(.inp,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),textarea,select){background:rgba(255,255,255,.07)!important;border:1px solid transparent!important;border-radius:12px!important;color:var(--fg)!important;font-size:16px!important;min-height:46px;padding:0 14px;box-shadow:none!important;outline:0}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card textarea{padding:12px 14px!important;line-height:1.4}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card :is(.inp,input,textarea,select):focus{border-color:rgba(255,255,255,.32)!important}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card :is(input,textarea)::placeholder{color:#6f6f78!important;text-transform:none!important;letter-spacing:0!important}
+/* tabs, chips, inner cards */
+html[data-skin] body>.modal:not(#z):not(#zz)>.card .seg{background:rgba(255,255,255,.07)!important;border:0!important;border-radius:12px!important;padding:3px!important;gap:3px!important;box-shadow:none!important}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card .seg button{border:0!important;border-radius:9px!important;background:transparent!important;color:var(--muted)!important;font-size:13.5px!important;font-weight:700!important;min-height:36px;box-shadow:none!important}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card .seg button.on{background:var(--sh-on)!important;color:var(--sh-onT)!important}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card :is(.pills>button,.chip,.g-chip,.fx){border-radius:99px!important;border:0!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card :is(.pills>button,.g-chip){background:rgba(255,255,255,.08)!important;color:var(--fg)!important;font-weight:700!important;font-size:13.5px!important;padding:8px 13px!important}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card :is(.pills>button,.g-chip):is(.on,[aria-pressed=true]){background:var(--sh-on)!important;color:var(--sh-onT)!important}
+html[data-skin] body>.modal:not(#z):not(#zz)>.card .card{background:rgba(255,255,255,.05)!important;background-image:none!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+/* b342: Gym reads like an app, still Arise. The bracket frame and the glow stay on the one System window; every other card is a plain rounded surface.
+   Buttons, tabs and pills are sentence case (no letter-spaced capitals); headings stop shouting. */
+:root[data-skin="arise"]:not(#x):not(#y){--r:16px;--r2:12px}
+html[data-skin="arise"] :is(.card,.fb-body):not(.a-sys):not(.g-sheet){background:linear-gradient(180deg,rgba(44,13,60,.7),rgba(20,6,26,.82));border:1px solid rgba(150,37,255,.2);border-radius:16px;box-shadow:none}
+html[data-skin="arise"] .a-sys{border-radius:10px}
+html[data-skin="arise"] :is(h1,h2,.fb-title){text-transform:none;letter-spacing:-.01em;text-shadow:0 0 16px rgba(117,23,255,.35)}
+html[data-skin="arise"] .fb-title{font-size:30px;line-height:1.05}
+html[data-skin="arise"] .fb-kick{letter-spacing:.06em;font-size:13px}
+html[data-skin="arise"] .fb-sec span{font-size:12.5px;letter-spacing:.12em}
+html[data-skin="arise"] .btn{border-radius:14px;text-transform:none;letter-spacing:0;font-weight:700;box-shadow:0 6px 18px rgba(117,23,255,.3)}
+html[data-skin="arise"] .btn.sm{border-radius:11px}
+html[data-skin="arise"] .btn.ghost{border-radius:12px;box-shadow:none}
+html[data-skin="arise"] :is(.fb-pills button,.fb-gym,.fb-ic,.fb-rank){border-radius:12px;letter-spacing:0}
+html[data-skin="arise"] .fb-ex{border-radius:14px;border-left-width:1px}
+html[data-skin="arise"] .fb-ex .g-th{border-radius:10px}
+html[data-skin="arise"] .fb-mtags i{border-radius:6px;letter-spacing:.02em;text-transform:none;font-size:11px}
+html[data-skin="arise"] .inp{border-radius:12px}
+html[data-skin="arise"] :is(.chip,.tag){letter-spacing:.06em}
+html[data-skin="arise"] .g-start{font-size:16px;padding:15px;border-radius:16px;letter-spacing:.02em}
+/* the hold button sits on a fade of the page, so cards don't show half-cut behind it */
+.fb-cta{padding-top:18px;margin-left:-6px;margin-right:-6px;padding-left:6px;padding-right:6px;background:linear-gradient(180deg,transparent,var(--bg) 55%)}
+/* b342: recovery rows are list rows, not grey browser buttons */
+#app .g-rr{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 2px;margin:0;color:var(--fg);text-align:left;width:100%;font:inherit;font-size:14px;box-shadow:none}
+#app .g-rr:last-child{border-bottom:0}#app .g-rr span{font-weight:700}
+/* b342: the app's chrome is the same on every page — bottom bar, tab bars and sheets keep one shape; only the page's colour changes.
+   --hl is the page colour, --hlT the text on it. The page's own cards and art keep their theme. */
+html[data-skin="crt"]{--hl:#39ff9f;--hlT:#04120b}
+html[data-skin="holo"]{--hl:#c9b8ff;--hlT:#140d24}
+html[data-skin="vf"]{--hl:#4dd8ff;--hlT:#021018}
+html[data-skin="chrome"]{--hl:#dfe8f1;--hlT:#07121c}
+html[data-skin="arise"]{--hl:#8d4dff;--hlT:#fff}
+html[data-skin="lab"]{--hl:#3fd6a0;--hlT:#03261c}
+html[data-skin="study"]{--hl:#ff6a13;--hlT:#161616}
+html[data-skin="fit"]{--hl:#f4f4f6;--hlT:#0c0c0e}
+html body .nav:not(#z):not(#zz){background:rgba(16,16,20,.93)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:22px!important;box-shadow:0 10px 30px rgba(0,0,0,.45)!important;backdrop-filter:blur(20px) saturate(1.3)!important;-webkit-backdrop-filter:blur(20px) saturate(1.3)!important}
+html body .nav:not(#z):not(#zz) button{color:rgba(255,255,255,.55)!important;border-radius:15px!important}
+html body .nav:not(#z):not(#zz) button.on{background:var(--hl,#f4f4f6)!important;background-image:none!important;color:var(--hlT,#0c0c0e)!important;border-radius:15px!important;box-shadow:none!important;transform:none}
+html body .nav:not(#z):not(#zz) button.on::after,html body .nav:not(#z):not(#zz) button.on::before{content:none!important}
+html body .nav:not(#z):not(#zz) button.on svg{filter:none!important}
+/* tab bars: one segmented control everywhere */
+html body #app .seg:not(#z):not(#zz){display:flex;background:rgba(255,255,255,.06)!important;background-image:none!important;border:0!important;border-radius:14px!important;padding:4px!important;gap:4px!important;box-shadow:none!important;transform:none!important}
+html body #app .seg:not(#z):not(#zz) button{flex:1 1 auto;min-width:0;white-space:nowrap;min-height:38px!important;padding:0 8px;border:0!important;border-radius:10px!important;background:transparent!important;background-image:none!important;box-shadow:none!important;color:rgba(255,255,255,.62)!important;font:700 13px/1 Manrope,-apple-system,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-shadow:none!important;transform:none!important}
+html body #app .seg:not(#z):not(#zz) button:first-child:nth-last-child(n+5),html body #app .seg:not(#z):not(#zz) button:first-child:nth-last-child(n+5)~button{padding:0 3px!important;font-size:12.5px!important}
+html body #app .seg:not(#z):not(#zz) button.on{background:var(--hl,#f4f4f6)!important;color:var(--hlT,#0c0c0e)!important}
+html body #app .seg:not(#z):not(#zz) button.on::before,html body #app .seg:not(#z):not(#zz) button.on::after{content:none!important}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -1609,7 +1688,7 @@ button.check{width:100%;border:0;background:none;color:inherit;font:inherit;text
 .a-qr{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13.5px;padding:5px 2px}.a-qr span{color:var(--a1);width:14px}.a-qr.on{color:rgba(246,232,255,.55);text-decoration:line-through}.a-qr.pen{color:#ff7b7b}.a-qr.pen span{color:#ff7b7b}.a-qr em{margin-left:auto;font-style:normal;font-size:10px;letter-spacing:.1em;color:rgba(246,232,255,.45);text-decoration:none}.a-qr:disabled{cursor:default}
 .a-boss{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(149,48,255,.25);display:grid;gap:5px}.a-boss b{font-size:13.5px}.a-hp{height:8px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}.a-hp i{display:block;height:100%;background:linear-gradient(90deg,#ff4f6d,#ff9a3d)}
 .a-gate{box-shadow:inset 0 0 0 1.5px #ff6b6b,0 0 22px rgba(255,80,80,.18)}
-.a-hold{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}.a-hold::before{content:'';position:absolute;inset:0;width:0;background:rgba(149,48,255,.35)}.a-hold.holding::before{width:100%;transition:width .85s linear}.a-hold span{position:relative}
+.a-hold{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y} /* b342: pan-y, not none — a thumb that lands on the sticky hold button can still scroll the page; scrolling cancels the hold (pointercancel) */.a-hold::before{content:'';position:absolute;inset:0;width:0;background:rgba(149,48,255,.35)}.a-hold.holding::before{width:100%;transition:width .85s linear}.a-hold span{position:relative}
 .a-pop{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.55);animation:aIn .25s ease-out}.a-popw{width:min(340px,100%);text-align:center;display:grid;gap:6px}.a-pt{font-size:20px;letter-spacing:.08em}.a-big{font-weight:900;font-size:64px;line-height:1;text-shadow:0 0 22px currentColor}
 @keyframes aIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .a-pot{display:flex;align-items:center;justify-content:space-around;gap:10px;padding:8px 0}.a-pot div{display:grid;justify-items:center;gap:2px}.a-pot small{font-size:10px;letter-spacing:.18em;color:var(--a1)}.a-pot b{font-weight:900;font-size:40px;line-height:1}.a-pot i{font-style:normal;font-size:22px;color:var(--a1)}
@@ -2437,7 +2516,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b341';
+const BUILD='b342';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -8793,8 +8872,8 @@ function gScore(asOf){ const M=gMStrength(asOf), v=Object.values(M).filter(Boole
 let gTab='workout', gStep=0, gLogOpen=null, gPeriod='month', gResX='bench';
 function vGym(){ const g=G_();
   if (!g.setup.done) return gWizard();
-  const tabs=[['workout','Workout'],['recovery','Recovery'],['log','Log'],['results','Results'],['plan','My Plan']];
-  const seg=`<div class="fb-tabs sec" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${gTab===k}" class="${gTab===k?'on':''}" onclick="gTab='${k}';render()">${l}</button>`).join('')}</div>`;
+  const tabs=[['workout','Workout'],['recovery','Recovery'],['log','Log'],['results','Results'],['plan','Plan']];
+  const seg=`<div class="seg sec g-tabs" role="tablist" style="display:flex;width:100%;overflow:hidden">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${gTab===k}" class="${gTab===k?'on':''}" style="flex:1 1 0;min-width:0;padding:0 2px" onclick="gTab='${k}';render()">${l}</button>`).join('')}</div>`;
   return seg + (gTab==='recovery'?gRecoveryView():gTab==='log'?gLogView():gTab==='results'?gResultsView():gTab==='plan'?gSetupView():gWorkoutView()); }
 const GXIMG=new Set(["abductor", "arnold", "band_apart", "band_curl", "band_row", "bb_bench", "bb_curl", "bb_row", "bench_dip", "bicycle", "bike", "bridge", "bulgarian", "bw_squat", "c_lat_raise", "cable_crunch", "cable_curl", "cable_fly", "cable_row", "calf_bw", "calf_db", "calf_m", "cg_bench", "chinup", "cs_row", "db_bench", "db_curl", "db_fly", "db_rdl", "db_row", "db_sp", "db_thrust", "dead_bug", "deadlift", "diamond", "dips", "face_pull", "goblet", "hammer", "hip_thrust", "hlr", "incl_bb", "incl_curl", "incl_db", "inv_row", "kb_swing", "kickback", "lat_raise", "leg_curl", "leg_ext", "leg_press", "lunge", "m_chest", "m_sp", "oh_ext", "ohp", "pec_deck", "pike_pu", "plank", "pulldown", "pullup", "pushdown", "pushup", "rdl", "rear_fly", "rope", "russian", "sa_pulldown", "side_plank", "skull", "sl_rdl", "squat", "st_abs", "st_chest", "st_glute", "st_ham", "st_lat", "st_quad", "st_shoulder", "st_tri", "stairs", "step_up", "treadmill", "st_bicep", "st_calf", "st_child", "st_hipflex", "st_neck", "st_pigeon", "wu_armcirc", "wu_bandpa", "wu_bwsquat", "wu_catcow", "wu_glutebr", "wu_inchworm", "wu_jacks", "wu_legswing", "wu_scappu", "wu_tspine", "wu_wgs", "wu_wristcirc"]);
 // yoga pose photos live at ex/y_<id>_0.webp (free-exercise-db + hand-drawn)
@@ -8955,22 +9034,21 @@ function gWorkoutView(){ const g=G_(), P=gPlan(), R=gFatigue(), su=g.setup, wc=g
       <button class="g-ic" onclick="gExMenu('plan',${i})" aria-label="More">⋯</button></div>`; }).map((h,i)=>gBlkHdr(P.ex[i],P.ex[i-1])+h).join('');
   const gate=P.ex.some(e=>e.max); let st=null; try { st=aStats(); aRankCheck(st); } catch(e){}
   let q=null, Bw=null; try { q=aQuest(); Bw=aBoss(); } catch(e){}
-  const allM=Object.keys(GMUS).sort((a,b)=>(mus.includes(b)-mus.includes(a))||R[b].pct-R[a].pct);
   return `${live}<div class="fb">
     <div class="fb-top"><button class="fb-gym" onclick="gProfSheet()">${gProf().id==='main'?'🏢':'🧳'} ${esc(gProf().name)} <i>▾</i></button>
       <span class="fb-sp"></span>${st?`<button class="fb-rank" style="--rc:${ARCOL[st.rank]}" onclick="aSysSheet()" aria-label="Rank, daily quest and boss"><b>${st.rank}</b><small>${q?`${q.n}/${q.L.length}`:''}</small></button>`:''}<button class="fb-ic" onclick="gTopMenu()" aria-label="Workout options">⋯</button></div>
-    <div class="fb-kick"><span class="a-tagq">${gate?'BOSS GATE':'QUEST'}</span>${dayLab} · ${GGOAL[su.goal].n}</div>
+    <div class="fb-kick"><span class="a-tagq">${gate?'BOSS GATE':'QUEST'}</span>${dayLab}</div>
     <h1 class="fb-title">${esc(P.name)}</h1>
     <div class="fb-meta">${P.ex.length} exercises · ${sets} sets · ~${est} min</div>
     <div class="fb-pills"><button onclick="gModsSheet()">⏱ ${mins} min</button><button onclick="gModsSheet()">${GEQI.db} Equipment</button><button onclick="gMuscleSheet()">🎯 Target muscles</button><button onclick="gSwapMenu()">⇄ Swap</button></div>
-    ${aSysCard()}
-    ${dungeonCard()}${yogaCard()}
-    <div class="fb-sec"><span>Muscle recovery</span><button onclick="gTab='recovery';render()">See all ›</button></div>
-    <button class="fb-body" onclick="gTab='recovery';render()" aria-label="Muscle recovery map">${gBodyMap(R,mus)}</button><div class="fb-mus">${allM.slice(0,10).map(m=>`<button class="${mus.includes(m)?'on':''}" style="--c:${gRecCol(R[m].pct)};--p:${R[m].pct}" onclick="gMuscleSheet()"><i></i><b class="num">${R[m].pct}%</b><small>${GMUS[m]}</small></button>`).join('')}</div>
     <div class="fb-sec"><span>Exercises</span><button onclick="gAddSheet('plan')" aria-label="Add exercise">＋</button></div>
     <div class="fb-list">${rows}</div>
     ${P.mode==='mobility'?`<button class="btn ghost sm" style="width:100%;max-width:100%;justify-content:center;margin-top:8px;white-space:normal" onclick="G_().plan=null;commit({skipXp:true})">💪 Back to a normal workout</button>`:`<button class="btn ghost sm" style="width:100%;max-width:100%;justify-content:center;margin-top:8px;white-space:normal;text-align:center" onclick="gMobility()">🧘 Mobility day instead · 15 min</button>`}
     <div class="fb-week">${Array.from({length:su.days},(_,i)=>`<i class="${i<wc?'on':''}"></i>`).join('')}<span>${wc}/${su.days} this week${streak?` · 🔥 ${streak}-week streak`:''}</span></div>
+    ${aSysCard()}
+    ${dungeonCard()}${yogaCard()}
+    <div class="fb-sec"><span>Muscle recovery</span><button onclick="gTab='recovery';render()">See all ›</button></div>
+    <button class="fb-body" onclick="gTab='recovery';render()" aria-label="Muscle recovery map">${gBodyMap(R,mus)}</button>
     <div class="fb-cta"><button class="btn g-start a-hold ${gate?'a-gate':''}" ${g.live?'onclick="gStart()"':'onpointerdown="aHoldStart(event,this)" onpointerup="aHoldEnd(this)" onpointerleave="aHoldEnd(this)" onpointercancel="aHoldEnd(this)" oncontextmenu="return false"'}><span>${g.live?'Resume workout':gate?'Hold to enter the gate':'Hold to accept quest'}</span></button></div>
   </div>`; }
 function gTopMenu(){ gSheet(`<span class="tag">Workout</span><h2 class="g-sh-t">Options</h2><div class="stack" style="gap:8px">
@@ -9016,7 +9094,7 @@ function gExMenu(where,i){ const L=where==='plan'?gPlan().ex:G_().live.ex, e=L[i
       <button onclick="gMove('${where}',${i},-1)" ${i===0?'disabled':''}>↑ Move up</button><button onclick="gMove('${where}',${i},1)" ${i===L.length-1?'disabled':''}>↓ Move down</button>
       ${e.grp?`<button onclick="gUngroup('${where}','${e.grp}')">⛓️‍💥 Unbundle superset</button>`:''}
       <button onclick="gPref('${x}',1)" class="${pr>0?'on':''}">👍 Recommend more</button><button onclick="gPref('${x}',-1)" class="${pr<0?'on':''}">👎 Recommend less</button>
-      <button onclick="G_().excl['${x}']=true;gSheetClose();${where==='plan'?`gPlan().ex.splice(${i},1);commit({skipXp:true})`:`gRemove(${i})`};toast('Excluded · undo in My Plan')">🚫 Exclude from all workouts</button>
+      <button onclick="G_().excl['${x}']=true;gSheetClose();${where==='plan'?`gPlan().ex.splice(${i},1);commit({skipXp:true})`:`gRemove(${i})`};toast('Excluded · undo in Plan')">🚫 Exclude from all workouts</button>
       <button class="danger" onclick="${where==='plan'?`gPlan().ex.splice(${i},1);gSheetClose();commit({skipXp:true})`:`gRemove(${i})`}">🗑 Delete from this workout</button>
     </div>`); }
 function gPref(x,v){ const g=G_(); g.pref[x] = g.pref[x]===v ? 0 : v; gSheetClose(); commit({skipXp:true}); toast(v>0?'Will show up more':'Will show up less'); }
@@ -9028,7 +9106,7 @@ function gSsMake(i,j){ const L=G_().live.ex, a=L[i], b=L[j], gid=a.grp||b.grp||(
 function gRecoveryView(){ const R=gFatigue(); const rows=Object.keys(GMUS).sort((a,b)=>R[a].pct-R[b].pct);
   return `<div class="card sec"><div class="hdr"><h2>Muscle recovery</h2></div>${gBodyMap(R)}
     <div class="g-legend"><span style="--c:#2fbf71">Ready</span><span style="--c:#f5c542">Recovering</span><span style="--c:#ff6b3d">Fatigued</span></div></div>
-  <div class="card sec"><div class="stack" style="gap:9px">${rows.map(m=>`<button class="g-rr" onclick="gRecSheet('${m}')"><span>${GMUS[m]}</span><div class="g-bar"><i style="width:${R[m].pct}%;background:${gRecCol(R[m].pct)}"></i></div><b class="num">${R[m].pct}%</b><small>${R[m].h==null?'—':R[m].h<24?'today':Math.round(R[m].h/24)+'d ago'}</small></button>`).join('')}</div>
+  <div class="card sec"><div class="stack" style="gap:0">${rows.map(m=>`<button class="g-rr" onclick="gRecSheet('${m}')"><span>${GMUS[m]}</span><div class="g-bar"><i style="width:${R[m].pct}%;background:${gRecCol(R[m].pct)}"></i></div><b class="num">${R[m].pct}%</b><small>${R[m].h==null?'—':R[m].h<24?'today':Math.round(R[m].h/24)+'d ago'}</small></button>`).join('')}</div>
   <div class="help" style="margin-top:10px">Tap a muscle to mark it recovered if it feels fresh.</div></div>`; }
 function gRecSheet(m){ const R=gFatigue(); gSheet(`<span class="tag">${GMUS[m]}</span><h2 class="g-sh-t">${R[m].pct}% recovered</h2><div class="help">Based on your last 7 days. Recovery usually takes 2–4 days after a hard session.</div>
   <button class="btn" style="margin-top:10px" onclick="G_().recOv['${m}']=Date.now();G_().plan=null;gSheetClose();commit({skipXp:true});toast('${GMUS[m]} marked recovered')">Mark as 100% recovered</button>
@@ -9160,7 +9238,7 @@ function gExInfo(x){ const X=GX[x]; if(!X) return; const H=gHist(x), b=gBest(x),
     ${b.e||b.r?`<div class="g-sh-sec">Records</div><div class="g-recs"><div><span>Est. max</span><b>${b.e?gShowW(b.e)+' '+gU():'—'}</b></div><div><span>Heaviest</span><b>${b.bw?gShowW(b.bw)+' '+gU():'—'}</b></div><div><span>Best set</span><b>${b.w?gShowW(b.w)+'×'+b.r:b.r}</b></div><div><span>Best volume</span><b>${b.vol?Math.round(gShowW(b.vol)).toLocaleString():'—'}</b></div></div>`:''}
     ${H.length?`<div class="g-sh-sec">History</div><div class="stack" style="gap:4px">${H.slice(-6).reverse().map(h=>`<div class="row between g-hrow"><span>${nice(h.d)}${h.max?' · max':''}</span><small>${h.sets.map(z=>X.k==='t'||X.k==='stretch'?z.r+'s':X.k==='cardio'?z.r+' min':(z.w?gShowW(z.w)+'×':'')+z.r).join(' · ')}${h.rir!=null?` · RiR ${h.rir}`:''}</small></div>`).join('')}</div>`:''}
     ${G_().notes[x]?`<div class="g-sh-sec">Your notes</div><div class="help keep">${esc(G_().notes[x])}</div>`:''}
-    <div class="g-menu" style="margin-top:6px"><button onclick="gPref('${x}',1)">👍 Recommend more</button><button onclick="gPref('${x}',-1)">👎 Recommend less</button><button onclick="G_().excl['${x}']=true;G_().plan=null;gSheetClose();commit({skipXp:true});toast('Excluded · undo in My Plan')">🚫 Exclude</button></div>`); }
+    <div class="g-menu" style="margin-top:6px"><button onclick="gPref('${x}',1)">👍 Recommend more</button><button onclick="gPref('${x}',-1)">👎 Recommend less</button><button onclick="G_().excl['${x}']=true;G_().plan=null;gSheetClose();commit({skipXp:true});toast('Excluded · undo in Plan')">🚫 Exclude</button></div>`); }
 function gAlts(x, inUse, sort){ const m=GX[x].p[0]||null, k=GX[x].k; let L=Object.keys(GX).filter(y=>y!==x&&!inUse.includes(y)&&gHas(y)&&!G_().excl[y]&&!gInjured(y)&&(m?GX[y].p.includes(m):GX[y].k===k));
   const cnt=y=>gHist(y).length; if (sort==='logged') L.sort((a,b)=>cnt(b)-cnt(a)); else if (sort==='new') L=L.filter(y=>!cnt(y)); else { const g=G_(), sc=y=>(GX[y].p[0]===m?4:0)+(GX[y].k===k?2:0)+(g.pref[y]||0)*3+Math.min(3,cnt(y))*.5; L.sort((a,b)=>sc(b)-sc(a)); } return L; }
 let gAltSort='best';

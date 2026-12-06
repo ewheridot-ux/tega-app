@@ -132,7 +132,7 @@ for (const v of ['social', 'today', 'money']) {
         if (!tgt) return false; const T = (type, x) => { const t = new Touch({ identifier: 2, target: tgt, clientX: x, clientY: yy }); tgt.dispatchEvent(new TouchEvent(type, { touches: type === 'touchend' ? [] : [t], targetTouches: type === 'touchend' ? [] : [t], changedTouches: [t], bubbles: true, cancelable: true })); };
         const x0 = W * 0.5; T('touchstart', x0); for (let k = 1; k <= steps; k++) { T('touchmove', x0 + dx * k / steps); await raf(); } await wait(120); T('touchend', x0 + dx); await wait(700); return true; };
       try { evoSnooze = true; closeEvo(); } catch (e) { } document.getElementById('lvs')?.remove();
-      location.hash = 'gym'; await wait(400); out.noTabs = !swInfo(); await fling(-60, 24); out.spring = view === 'gym' && !document.getElementById('view').style.transform;
+      location.hash = 'gym'; await wait(400); gTab = 'plan'; render(); await wait(300); { const I = swInfo(); out.lastTab = !I || I.i === I.B.length - 1; } await fling(-60, 24); out.spring = view === 'gym' && !document.getElementById('view').style.transform;
       await fling(-230); out.next = view === 'money';
       moneyTab = 'taxes'; render(); await wait(300); await fling(-230); out.end = view === 'money';   // money is the last page
       moneyTab = 'now'; render(); await wait(300); await fling(230); out.prev = view === 'gym';
