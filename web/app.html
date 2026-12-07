@@ -931,6 +931,50 @@ html body #app .seg:not(#z):not(#zz) button{flex:1 1 auto;min-width:0;white-spac
 html body #app .seg:not(#z):not(#zz) button:first-child:nth-last-child(n+5),html body #app .seg:not(#z):not(#zz) button:first-child:nth-last-child(n+5)~button{padding:0 3px!important;font-size:12.5px!important}
 html body #app .seg:not(#z):not(#zz) button.on{background:var(--hl,#f4f4f6)!important;color:var(--hlT,#0c0c0e)!important}
 html body #app .seg:not(#z):not(#zz) button.on::before,html body #app .seg:not(#z):not(#zz) button.on::after{content:none!important}
+/* b343: quest tiers. One colour per tier, the same on every page: Main gold, Weekly purple, Side blue, Dailies green, boss red. */
+#app :is(.qh-main,.qt-main){--qc:#ffbf3c;--qcT:#2a1a00}
+#app :is(.qh-week,.qt-week){--qc:#b47bff;--qcT:#1d0a33}
+#app :is(.qh-side,.qt-side){--qc:#4fa8ff;--qcT:#04172b}
+#app :is(.qh-daily){--qc:#3fdc8a;--qcT:#042014}
+#app :is(.qt-boss,.qt .check.qb){--qc:#ff5a6a}
+#app .qh{display:flex;align-items:center;gap:8px;margin:18px 0 9px;min-width:0}
+#app .hdr .qh{margin:0}
+#app .qh-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 9px;border-radius:9px;background:var(--qc);color:var(--qcT);font:800 12px/1 Manrope,-apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 4px 16px color-mix(in srgb,var(--qc) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.35);white-space:nowrap;text-shadow:none}
+#app .qh-tier{font:800 10px/1 Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--qc);opacity:.75}
+#app .qh-r{margin-left:auto;font:700 12px/1.2 Manrope,system-ui,sans-serif;color:var(--qc);text-align:right}
+html body #app .qt:not(#z) :is(.check,.t3,.qrow,.q-row){border:1px solid color-mix(in srgb,var(--qc) 28%,transparent)!important;border-left:4px solid var(--qc)!important;background:linear-gradient(90deg,color-mix(in srgb,var(--qc) 11%,transparent),color-mix(in srgb,var(--qc) 3%,transparent))!important;border-radius:12px!important;box-shadow:none!important}
+html body #app .qt:not(#z) :is(.check,.t3,.qrow,.q-row).on{background:color-mix(in srgb,var(--qc) 18%,transparent)!important}
+html body #app .qt:not(#z) .check .box{border:2px solid var(--qc)!important;color:var(--qcT)!important;background:transparent!important;font-weight:900}
+html body #app .qt:not(#z) .check.on .box{background:var(--qc)!important}
+html body #app .qt-main:not(#z) .t3 .n{width:30px;height:30px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border:0!important;border-radius:0!important;background:color-mix(in srgb,var(--qc) 30%,transparent)!important;color:var(--qc)!important;font-weight:900}
+html body #app .qt-main:not(#z) .t3.on .n{background:var(--qc)!important;color:var(--qcT)!important}
+html body #app .qt-main:not(#z) .t3 .rw{color:var(--qc)!important}
+html body #app .qt-week:not(#z) .check .box{border-radius:7px!important}
+html body #app .qt-side:not(#z) .check .box{border-radius:50%!important}
+#app .qt .txt .qpg{display:inline-block;vertical-align:middle;width:54px;height:6px;margin:0 6px 0 8px;border-radius:3px;background:color-mix(in srgb,var(--qc) 20%,transparent);overflow:hidden}
+#app .qt .txt .qpg i{display:block;height:100%;background:var(--qc);border-radius:3px}
+html body #app .ql-line.qt-boss:not(#z){border:1px solid color-mix(in srgb,var(--qc) 35%,transparent)!important;border-left:4px solid var(--qc)!important;background:color-mix(in srgb,var(--qc) 9%,transparent)!important;border-radius:12px!important}
+/* b343: Circle — the week's meter, one-tap "who was there", one people list */
+#app .soc-hero{padding:16px}
+#app .soc-top{display:flex;align-items:center;gap:12px}
+#app .soc-top>b{font:800 44px/1 Manrope,system-ui,sans-serif;color:var(--hl,#ff6a13)}
+#app .soc-top>span{display:flex;flex-direction:column;font-weight:800;font-size:16px}
+#app .soc-top small{font-weight:500;font-size:12px;color:var(--muted);margin-top:3px}
+#app .soc-top em{margin-left:auto;font-style:normal;font-weight:800;font-size:13px;color:var(--hl,#ff6a13);white-space:nowrap}
+#app .soc-bar{display:flex;gap:5px;margin-top:12px}
+#app .soc-bar i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.1)}
+#app .soc-bar i.on{background:var(--hl,#ff6a13)}
+#app .soc-ask{padding:9px 10px;border-bottom:1px solid var(--line)}
+#app .soc-ask:last-child{border-bottom:0}
+#app .soc-ask>div:first-child{display:flex;justify-content:space-between;gap:8px;margin-bottom:7px}
+#app .soc-chips{display:flex;flex-wrap:wrap;gap:6px}
+#app .soc-chips button{border:0;border-radius:99px;padding:7px 12px;background:rgba(255,255,255,.08);color:var(--fg);font:700 13px Manrope,system-ui,sans-serif}
+#app .soc-chips button.solo{background:none;color:var(--muted)}
+/* goal check */
+#app .gs-card .gs-r{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+#app .gs-card .gs-r:last-child{border-bottom:0}
+#app .gs-card .gs-r small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+#app .gs-card .gs-was{text-decoration:line-through;opacity:.7}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -2516,7 +2560,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b342';
+const BUILD='b343';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -2748,6 +2792,9 @@ function deriveAll(){
   try { wk7Migrate(); } catch(e){ console.warn('wk7',e); }
   try { runAutos(); } catch(e){ console.warn('autos',e); }
   try { twinSync(); } catch(e){ console.warn('twins',e); }
+  /* b343: before XP and goals are counted, so a night out from the bank and a fixed goal count in the same pass */
+  try { if (typeof _dbSettled!=='undefined' && _dbSettled) goalSense(); } catch(e){ console.warn('goal sense',e); }
+  try { if (typeof _dbSettled!=='undefined' && _dbSettled) socAuto(); } catch(e){ console.warn('circle auto',e); }
   try { syncLogKRs(); } catch(e){}
   try { syncDataKRs(); } catch(e){}
   try { rpgSync(); } catch(e){}
@@ -4446,7 +4493,7 @@ function skMetrics(){
     sold:(D.orders||[]).filter(o=>o.status==='delivered'||o.status==='closed').length, revenue:fact('revenue'),
     art:A.length, paper:A.filter(a=>a.kind!=='procreate').length, digi:A.filter(a=>a.kind!=='paper').length,   /* b308: new pieces aren't split, they count in both lanes */ process:A.filter(a=>a.imgs.length>1).length, artWeeks:wkOf(A.map(a=>a.d)), artBest:Math.max(0,...Object.values(byWk)),
     gSess:gl.length, gH:Math.round(gl.reduce((a,l)=>a+l.mins,0)/6)/10, gLong:Math.max(0,...gl.map(l=>l.mins)), songs:(G.songs||[]).length, canPlay:(G.songs||[]).filter(x=>x.status>=1).length, clean:(G.songs||[]).filter(x=>x.status===2).length, riffs:(G.riffs||[]).length, gWeeks:wkOf(gl.map(l=>l.d)),
-    posts:fact('posts'), weeks2:Object.values(pw).filter(n=>n>=2).length, ideas:(S.ideas||[]).length, ideasShot:(S.ideas||[]).filter(x=>x.done).length, outreach:L.filter(l=>l.kind==='outreach').length, pitches:L.filter(l=>l.kind==='proposal').length,
+    posts:fact('posts'), weeks2:Object.values(pw).filter(n=>n>=2).length, ideas:(S.ideas||[]).length, ideasShot:(S.ideas||[]).filter(x=>x.done).length, outreach:L.filter(l=>l.kind==='outreach').length, pitches:L.filter(l=>l.kind==='proposal').length, tests:(()=>{ try { return mAll().filter(e=>e.t==='test'&&!TEST_DEAD.includes(e.s)&&e.start<=TODAY).length; } catch(e){ return 0; } })(), tapes:fact('tapesent'),
     igF:ig.followers||0, igPeak:Math.max(0,...(ig.daily||[]).map(r=>r[2])), tkF:tk.followers||0,
     active:days.filter(dayActive).length, streak:bestDailyStreak(), early:days.filter(k=>S.days[k].checkin&&S.days[k].checkin.at<'09:00').length, perfect:days.filter(k=>{ const t=S.days[k].top3; return t.every(x=>x.text.trim()&&x.done); }).length,
     resets:Object.values(S.weeks||{}).filter(w=>w.review&&w.review.done).length, pWeeks:perfectWeeks(), quests:(S.quests||[]).filter(q=>q.done).length, dls:(S.dl||[]).filter(x=>x.done).length,
@@ -4463,7 +4510,7 @@ function skMetrics(){
   };
 }
 // Each tree has three lanes of twelve steps and a capstone. A step: [icon, name, metric, target]. Rows are paced as five years.
-const SK_UNIT={hustleH:'side hustle hours',hustleN:'side hustle sessions',hustleShip:'things shipped',hustleInc:'dollars earned on the side',setDays:'days on set',castings:'castings & fittings',mIncome:'dollars booked',gymWeeks:'weeks with 3+ workouts',prs:'personal records',hang:'hangout days',people:'people in your circle',nights:'new places eaten',benchH:'hours at the bench',benchLong:'minutes in one bench session',benchSess:'bench sessions',sketches:'Datum sketches linked',pins:'moodboard pins',learned:'lessons with an output',pieces:'pieces started',photos:'bench photos',cast:'pieces sent to cast',done:'pieces completed',shot:'pieces photographed',sold:'orders delivered',revenue:'dollars of Datum revenue',
+const SK_UNIT={tests:'test shoots',tapes:'self-tapes sent',hustleH:'side hustle hours',hustleN:'side hustle sessions',hustleShip:'things shipped',hustleInc:'dollars earned on the side',setDays:'days on set',castings:'castings & fittings',mIncome:'dollars booked',gymWeeks:'weeks with 3+ workouts',prs:'personal records',hang:'hangout days',people:'people in your circle',nights:'new places eaten',benchH:'hours at the bench',benchLong:'minutes in one bench session',benchSess:'bench sessions',sketches:'Datum sketches linked',pins:'moodboard pins',learned:'lessons with an output',pieces:'pieces started',photos:'bench photos',cast:'pieces sent to cast',done:'pieces completed',shot:'pieces photographed',sold:'orders delivered',revenue:'dollars of Datum revenue',
   art:'pieces on the art wall',paper:'paper pieces',digi:'Procreate pieces',process:'pieces with sketch → final',artWeeks:'weeks with art in them',artBest:'pieces in one week',
   gSess:'guitar sessions',gH:'hours of guitar',gLong:'minutes in one guitar session',songs:'songs on the list',canPlay:'songs you can play',clean:'songs clean',riffs:'clips in the riff vault',gWeeks:'weeks with guitar in them',
   posts:'posts logged',weeks2:'weeks with 2+ posts',ideas:'ideas banked',ideasShot:'ideas shot',outreach:'outreach logged',pitches:'proposals sent',igF:'Instagram followers',igPeak:'Instagram views in one day',tkF:'TikTok followers',
@@ -5387,7 +5434,7 @@ function vToday(){
   const winsBlock = `<div class="tag" style="margin:14px 0 6px">Win from ${isToday?'today':'this day'}</div>
       <form class="inline" onsubmit="return addWin(event)"><input class="inp" id="winInput" maxlength="140" placeholder="e.g. sent 3 proposals · went to gym when I didn't want to" autocomplete="off"><button class="btn">+ Win</button></form>
       <div class="stack" style="margin-top:8px">${S.wins.filter(x=>x.d===curDay).map(x=>`<div class="check on" style="cursor:default" data-hold="win:${x.id}"><div class="box">★</div><div class="txt" style="text-decoration:none;color:var(--fg)">${esc(x.text)}</div><button class="x" onclick="delWin('${x.id}')">✕</button></div>`).join('')}</div>`;
-  const habitsBlock = `<div class="tag" style="margin:14px 0 8px">🔁 Dailies · ${hdone}/${S.habits.length} · ${hdone===S.habits.length&&hdone?`perfect day +${XP.dayBonus} ✓`:`+${XP.habit} each`}</div>
+  const habitsBlock = `${qHead('daily','🔁','Dailies',`${hdone}/${S.habits.length} · ${hdone===S.habits.length&&hdone?`perfect day +${XP.dayBonus} ✓`:`+${XP.habit} each`}`)}
       <div class="hrow">${S.habits.filter(h=>!travelPaused(d).includes(h.id)).map(h=>{ const road=h.id==='datum'&&awayOn(curDay); return `<button class="hdot ${d.habits[h.id]?'on':''}" onclick="${road&&!d.habits[h.id]?'roadOpen()':`toggleHabit('${h.id}')`}" aria-pressed="${!!d.habits[h.id]}" aria-label="${esc(h.name)}"><i>${road?'✈️':h.icon}</i><small>${road?'Road':esc(hShort(h))}</small></button>`; }).join('')}</div>`;
   return `${rescueCard()}
   <div class="hero sec" style="grid-template-columns:minmax(0,1fr);gap:16px">
@@ -5408,8 +5455,8 @@ function vToday(){
   <div class="card sec">
     <div class="hdr"><h2>${isToday?'Today':niceLong(curDay)}</h2>
       <div class="daynav"><button class="btn ghost sm" onclick="shiftDay(-1)">‹</button>${isToday?'':`<button class="btn ghost sm" onclick="curDay=TODAY;render()">today</button>`}<button class="btn ghost sm" onclick="shiftDay(1)" ${curDay>=TODAY?'disabled':''}>›</button></div></div>
-    ${isToday?autoToday():""}<div class="tag" style="margin-bottom:6px">⚔️ Main quests · ${t3done}/3${t3done===3?' · cleared 🔥':''}</div>
-    <div class="top3">${d.top3.map((t,i)=>`
+    ${isToday?autoToday():""}${qHead('main','⚔️','Main quests',`${t3done}/3${t3done===3?' · cleared 🔥':` · +${XP.top3} XP each`}`)}
+    <div class="top3 qt qt-main">${d.top3.map((t,i)=>`
       <div class="t3 ${t.done?'on':''}">
         <div class="n" data-hold="t3:${i}" onclick="toggleTop3(${i})">${t.done?'✓':i+1}</div>
         <textarea class="t3in" rows="1" placeholder="${['Money move','Build','Life'][i]}" onchange="setTop3(${i},this.value)" oninput="t3fit(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">${esc(t.text)}</textarea>
@@ -5436,6 +5483,10 @@ function homeBoss(){ const B=homeBossPick(); if (!B) return `<div class="hboss d
     <div class="hb-m"><div class="hb-top"><b>${esc(B.name.replace(/^The /,''))}</b><span class="chip">${esc(B.phase)}</span></div>
       <div class="hp"><b style="width:${Math.max(1,Math.round(B.pct*100))}%"></b><span class="num">${Math.round(B.hp)} / ${B.max} HP</span></div>
       <small>${dmgToday?`−${Math.round(dmgToday)} HP today · `:''}hit it: ${esc(tip.toLowerCase())}</small></div></button>`; }
+/* b343: quests have tiers you can see — Main is legendary gold, Weekly epic purple, Side rare blue, Dailies common green, bosses red.
+   Same colour, badge and check shape wherever a quest shows, so the kind of quest reads before the words do. */
+const QRAR={main:'Legendary',week:'Epic',side:'Rare',daily:'Common'};
+function qHead(t,ic,label,right){ return `<div class="qh qh-${t}"><span class="qh-pill"><span aria-hidden="true">${ic}</span>${label}</span><span class="qh-tier">${QRAR[t]||''}</span>${right?`<span class="qh-r num">${right}</span>`:''}</div>`; }
 /* b313: home shows quests again — side quests, this week (initiatives + money quest) and one season line; the old “More” fold is gone */
 function homeWins(isToday){ const L=S.wins.filter(x=>x.d===curDay);
   if (!homeOpen.win && !L.length) return `<button class="btn ghost sm" style="margin-top:12px" onclick="homeOpen.win=true;render();setTimeout(()=>document.getElementById('winInput')?.focus(),60)">🏆 Log a win · +${XP.win} XP</button>`;
@@ -5444,12 +5495,14 @@ function homeWins(isToday){ const L=S.wins.filter(x=>x.d===curDay);
       ${L.length?`<div class="stack" style="margin-top:8px">${L.map(x=>`<div class="check on" style="cursor:default" data-hold="win:${x.id}"><div class="box">★</div><div class="txt" style="text-decoration:none;color:var(--fg)">${esc(x.text)}</div></div>`).join('')}</div>`:''}`; }
 function homeQuests(){ const Q=questLogData(), WL=weekInits(THIS_WEEK), wk=week(THIS_WEEK), SB=seasonBoss(), T=seasonTrack(), se=season();
   const row=(on,txt,act,sub)=>`<div class="check ${on?'on':''}" onclick="${act}"><div class="box">${on?'✓':''}</div><div class="txt">${txt}${sub?` <span class="sub">· ${sub}</span>`:''}</div></div>`;
-  const wkH=(WL.length||Q.mq)?`<div class="tag" style="margin:16px 0 8px">📅 Weekly quests · ${Q.wDone}/${Q.wTot}${Q.weekly?' · ✓ cleared':' → 🎁 +60💰'}</div>
-    <div class="stack">${(()=>{ const rows=[...WL.map(i=>[!!wk.inits[i.id],row(!!wk.inits[i.id],esc(i.text),`toggleInit('${THIS_WEEK}','${i.id}')`)]), ...(Q.mq?[[!!Q.mq.done,row(!!Q.mq.done,esc(Q.mq.text.replace(/^💰 /,'')),Q.mq.done?`questUndo('${Q.mq.id}')`:`questDone('${Q.mq.id}')`,'money quest')]]:[])];
+  const left=Math.max(0,daysBetween(TODAY,wRange(THIS_WEEK)[1]));
+  const wkH=(WL.length||Q.mq)?`<div class="qt-wrap qt-week">${qHead('week','📅','Weekly quests',`${Q.wDone}/${Q.wTot}${Q.weekly?' · ✓ cleared':` · 🎁 +60💰 · ${left?left+'d left':'last day'}`}`)}
+    <div class="stack qt qt-week">${(()=>{ const pg=i=>{ if (!i.src) return ''; const n=(wk.prog||{})[i.id] ?? wkProg(THIS_WEEK,i) ?? 0, t=wkTargetOf(i,THIS_WEEK); return t?`<span class="qpg"><i style="width:${Math.min(100,Math.round(n/t*100))}%"></i></span><span class="sub num">${Math.round(n*10)/10}/${t}</span>`:`<span class="sub">nothing booked</span>`; };
+      const rows=[...WL.map(i=>[!!wk.inits[i.id],row(!!wk.inits[i.id],esc(i.text)+pg(i),`toggleInit('${THIS_WEEK}','${i.id}')`)]), ...(Q.mq?[[!!Q.mq.done,row(!!Q.mq.done,esc(Q.mq.text.replace(/^💰 /,'')),Q.mq.done?`questUndo('${Q.mq.id}')`:`questDone('${Q.mq.id}')`,'money quest')]]:[])];
       const todo=rows.filter(r=>!r[0]), done=rows.filter(r=>r[0]), all=homeOpen.wkAll, L=all?[...todo,...done]:todo.slice(0,4);   // open goals first, 4 at a glance
-      return L.map(r=>r[1]).join('')+(rows.length>L.length||all?`<button class="btn ghost sm" style="width:100%" onclick="homeOpen.wkAll=!homeOpen.wkAll;render()">${all?'Show fewer':`Show all ${rows.length}${done.length?` · ${done.length} done`:''}`}</button>`:''); })()}</div>`
+      return L.map(r=>r[1]).join('')+(rows.length>L.length||all?`<button class="btn ghost sm" style="width:100%" onclick="homeOpen.wkAll=!homeOpen.wkAll;render()">${all?'Show fewer':`Show all ${rows.length}${done.length?` · ${done.length} done`:''}`}</button>`:''); })()}</div></div>`
     :`<button class="btn ghost sm" style="margin-top:14px" onclick="go('week')">Set this week’s goals ›</button>`;
-  const seasonL=`<button class="ql-line" style="margin-top:14px" onclick="seasonOpen()"><span>${SB.ic}</span><b>${SB.dead?esc(SB.n)+' defeated':'Defeat '+esc(SB.n)}</b><i>·</i><span>${SB.hp?`${SB.hits}/${SB.need}`:'set goals'}</span><em>›</em></button>`;
+  const seasonL=`<button class="ql-line qt-boss" style="margin-top:14px" onclick="seasonOpen()"><span>${SB.ic}</span><b>${SB.dead?esc(SB.n)+' defeated':'Defeat '+esc(SB.n)}</b><i>·</i><span>${SB.hp?`${SB.hits}/${SB.need}`:'set goals'}</span><em>›</em></button>`;
   return questsCard(TODAY).replace(/\n  <\/div>$/, '')+wkH+seasonL+`\n  </div>`; }
 function shiftDay(n){ const k=addDays(curDay,n); if(k>TODAY) return; curDay=k; render(); }
 function toggleTop3(i){ const d=ensureDay(curDay); if(!d.top3[i].text.trim()){ toast('Write it first'); return; } d.top3[i].done=!d.top3[i].done; if (!d.top3[i].done && d.top3[i].autoDone) d.top3[i].autoOff=1; krCredit('t3:'+curDay+':'+i, d.top3[i].text, d.top3[i].track, d.top3[i].done); commit(); if(d.top3.every(t=>t.done)){ toast('Top 3 done. That\'s the day. 🔥'); sprPlay('hype'); } }
@@ -5533,7 +5586,7 @@ function vQuarter(){
   const chN=Object.keys(S.quarters||{}).sort().indexOf(q)+1;
   const nav=`${Q?`<div class="tag" style="margin-bottom:2px">Chapter ${chN}</div><input class="chap" style="margin-bottom:8px" value="${esc(Q.chapter?.title||'')}" placeholder="Name this chapter" onchange="setChapter('${q}','title',this.value)" aria-label="Chapter title">`:''}<div class="hdr"><h2>${q} · Quarterly goals</h2><div class="daynav"><button class="btn ghost sm" onclick="curQ=qShift(curQ,-1);qOpen=null;render()">‹</button><button class="btn ghost sm" onclick="curQ=qShift(curQ,1);qOpen=null;render()">›</button></div></div>`;
   if(!Q) return nav+`<div class="card"><div class="empty">No goals yet for this quarter.</div><button class="btn good" style="width:100%;justify-content:center;margin-bottom:8px" onclick="openOkrSug('${q}')">💡 See suggested goals for ${q}</button><button class="btn ghost" onclick="newQuarter('${q}')">Write ${q} goals (copies the structure from last quarter)</button></div>`;
-  const elapsed = clamp(daysBetween(qs,TODAY)/Math.max(1,daysBetween(qs,qe)),0,1), rv=Q.review||{};
+  const elapsed = clamp(daysBetween(qs,TODAY)/Math.max(1,daysBetween(qs,qe)),0,1), rv=Q.review||{}, gsTop = q===THIS_Q ? gsCard() : '';
   const rows = Q.objectives.map(o=>{ const p=objPct(o), gap=p-elapsed; return {o, p, gap, st: p>=1?'done':gap>=-.05?'on pace':gap>=-.2?'behind':'well behind'}; }).sort((a,b)=>(a.st==='done')-(b.st==='done') || a.gap-b.gap);
   const total = rows.length ? rows.reduce((s,r)=>s+r.p,0)/rows.length : 0;
   const cnt = s => rows.filter(r=>r.st===s).length, nBehind = cnt('behind')+cnt('well behind');
@@ -5548,7 +5601,7 @@ function vQuarter(){
     if (hit && !qEdit) return `<div class="krl hit"><span class="krbox on">✓</span><div class="krt">${name}</div><span class="sub num">${k.unit==='$'?money0(k.current):k.current}</span></div>`;
     return `<div class="krl ${qEdit?'ed':''}"><div class="krt">${name}<span class="row" style="gap:6px;flex-wrap:nowrap;min-width:0">${k.src?`<span class="krauto" title="Updates from ${esc(srcLab(k.src))}">🔗 ${esc((ksrc(k.src)||[])[2]||'auto')}</span>`:krAuto(k)?'<span class="krauto">auto</span>':''}${dueLab}</span>${bar(krPct(k),tColor(o.track))}${krMeta(k,q)}</div>
       <div class="krc">${qEdit?`<button class="btn ghost sm" onclick="bumpKr(${args},-1)" aria-label="Minus one">−</button>`:''}<input class="krv num" type="number" inputmode="decimal" value="${k.current}" onchange="setKr(${args},'current',this.value)" aria-label="Current value"><span class="sub num">/ ${k.unit==='$'?money0(k.target):k.target}</span><button class="btn sm" onclick="bumpKr(${args},1)" aria-label="Plus one">+</button>${qEdit?`<button class="x" onclick="delKr(${args})">✕</button>`:''}</div>${ed}</div>`; };
-  return nav + okrBanner(q,Q) + `
+  return nav + gsTop + okrBanner(q,Q) + `
   <div class="card sec">
     ${Q.theme?`<div class="tag" style="margin-bottom:4px">${esc(Q.theme)}</div>`:''}<div class="row between" style="align-items:baseline"><h2 class="num">${Math.round(total*100)}%</h2><span class="sub">${Math.round(elapsed*100)}% of the quarter gone</span></div>
     <div class="pace" style="margin-top:8px"><div class="bar" style="height:8px"><b style="width:${Math.round(total*100)}%"></b></div><i style="left:${Math.round(elapsed*100)}%;height:14px"></i></div>
@@ -6561,7 +6614,7 @@ function openOkrSug(q){ if (okrSugQ!==q) okrChat=[]; okrSugQ=q; okrSug=okrSugFor
 function closeOkrSug(){ const m=document.getElementById('okrs'); if(m) m.remove(); }
 async function okrAsk(){
   if (!sampleLib||okrSugBusy) return; okrSugBusy=true; renderOkrSug();
-  const prompt=`You are a goals coach for Tega (call them quarterly goals / yearly goals, never "OKRs"), a 20-something full-time fashion model (${ME.client} regular) who is also starting a handmade grillz business (Datum Grillz), posting content, and getting his finances in order.\n\nWhere he is right now:\n${okrContext(okrSugQ)}\n\n${isYr(okrSugQ)?`Write his YEARLY goals for ${okrSugQ}: 6–8 objectives, each with 3–5 measurable key results for the whole year. Ambitious but believable — the app splits them into quarterly goals automatically, so use cumulative yearly targets. Ladder up to the 5-year milestones.`:`Write his quarterly goals for ${okrSugQ}: 5–7 objectives, each with 3–6 specific, measurable key results. Be concrete and realistic for one quarter given travel.`} Each objective gets a one-line "why" (grounded in the data above) and a one-line "done" (what success looks like). For one-off key results put the due date in the text like "(Nov 30)" and in "due" as YYYY-MM-DD. Prefer these exact key-result names when they fit, because the app counts them automatically: Days on set, Booked ($), Castings attended, Weeks under spending budget, Datum posts, Check-ins, Datum session days, Gym sessions, Journal days, Weekly reviews done, Paid orders, Revenue, Combined followers, Posts published, Weeks with 2 posts, Proposals sent, Client / agency outreach touches.\n\nReturn JSON: {"theme": string, "objectives": [{"track": one of ${TRACKS.map(t=>t.key).join('|')}, "title": string, "why": string, "done": string, "krs": [{"text": string, "target": number, "unit": "" or "$", "due": "" or "YYYY-MM-DD", "how": short note on how it is measured}]}]}`;
+  const prompt=`You are a goals coach for Tega (call them quarterly goals / yearly goals, never "OKRs"), a 20-something full-time fashion model (${ME.client} regular) who is also starting a handmade grillz business (Datum Grillz), posting content, and getting his finances in order.${mOutreachMine()?'':`\n\nHis agency (${ME.ag}) finds his modeling work — never suggest outreach, pitching or contacting clients for modeling. Modeling goals are things he controls: castings and fittings attended, test shoots, self-tapes, days on set, income.`}\n\nWhere he is right now:\n${okrContext(okrSugQ)}\n\n${isYr(okrSugQ)?`Write his YEARLY goals for ${okrSugQ}: 6–8 objectives, each with 3–5 measurable key results for the whole year. Ambitious but believable — the app splits them into quarterly goals automatically, so use cumulative yearly targets. Ladder up to the 5-year milestones.`:`Write his quarterly goals for ${okrSugQ}: 5–7 objectives, each with 3–6 specific, measurable key results. Be concrete and realistic for one quarter given travel.`} Each objective gets a one-line "why" (grounded in the data above) and a one-line "done" (what success looks like). For one-off key results put the due date in the text like "(Nov 30)" and in "due" as YYYY-MM-DD. Prefer these exact key-result names when they fit, because the app counts them automatically: Days on set, Booked ($), Castings attended, Weeks under spending budget, Datum posts, Check-ins, Datum session days, Gym sessions, Journal days, Weekly reviews done, Paid orders, Revenue, Combined followers, Posts published, Weeks with 2 posts, Proposals sent, Client / agency outreach touches.\n\nReturn JSON: {"theme": string, "objectives": [{"track": one of ${TRACKS.map(t=>t.key).join('|')}, "title": string, "why": string, "done": string, "krs": [{"text": string, "target": number, "unit": "" or "$", "due": "" or "YYYY-MM-DD", "how": short note on how it is measured}]}]}`;
   try { const r=await sampleLib.json(prompt); const o=r&&(r.objectives?r:r.value||r.data||r.result); if(!o||!Array.isArray(o.objectives)||!o.objectives.length) throw 0;
     okrSug={theme:String(o.theme||''), src:'claude', objectives:o.objectives.slice(0,8).map(x=>({track:TRACKS.some(t=>t.key===x.track)?x.track:'personal', title:String(x.title||'').slice(0,90), why:String(x.why||'').slice(0,160), done:String(x.done||'').slice(0,160), krs:(x.krs||[]).slice(0,7).map(k=>({text:String(k.text||'').slice(0,90), target:Math.max(1,+k.target||1), unit:k.unit==='$'?'$':'', due:/^\d{4}-\d{2}-\d{2}$/.test(k.due||'')?k.due:'', how:String(k.how||'').slice(0,80)})).filter(k=>k.text)}))};
     okrDefaultPick(); }
@@ -6949,21 +7002,44 @@ function socSawToday(names){ names=[...new Set((names||[]).map(x=>String(x).trim
   for (const n of names) if (!((C.saw ||= {})[TODAY]||[]).includes(n)){ socSeen(n, TODAY); (C.saw[TODAY] ||= []).push(n); }
   const id='D'+TODAY, all=C.saw[TODAY], e=C.ev.find(x=>x.id===id); const nm='Hung out · '+all.slice(0,3).join(', ')+(all.length>3?` +${all.length-3}`:'');
   if (e){ e.name=nm; e.where=all.join(', '); } else C.ev.push({id, d:TODAY, name:nm, where:all.join(', '), src:'close the day'}); }
+/* b343: Circle counts itself. Nights out come from the bank (bars, shows, events, a real dinner), plans from your calendar, texts and email,
+   and the people in them from their names. You never log a hangout — at most you tap who was there. Close the day still asks, one tap. */
+const SOC_WORK=/casting|fitting|shoot|call ?time|booking|\boption|go-?see|\bjob\b|dentist|doctor|\bdr\.|appointment|\bappt|interview|meeting|\bclass\b|lesson|flight|\bgym\b|bench|datum|therapy|haircut|nails|\bbill\b|\brent\b|payment|deadline|tega\.exe/i;
+const SOC_MORE=/coffee|walk|picnic|beach|karaoke|bowling|museum|gallery|visit|sleepover|watch party|road ?trip|catch ?up|link ?up|kick it|pull up|hoop|golf|spa day|game day|tailgate|bonfire|sleepover/i;
+const socIsSocial = t => (SOC_RE.test(t) || SOC_MORE.test(t)) && !SOC_WORK.test(t);
+function socPeopleIn(t){ const P=(S.circle||{}).people||[], txt=' '+String(t||'')+' '; return P.filter(p=>{ const f=String(p.name||'').split(/\s+/)[0]; return f.length>=3 && new RegExp('[^A-Za-z]'+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[^A-Za-z]','i').test(txt); }).map(p=>p.name); }
+const SOC_SOLO=/UBER\s*\*?\s*EATS|DOORDASH|GRUBHUB|SEAMLESS|POSTMATES|STARBUCKS|DUNKIN|COFFEE|VENDING|HUDSONNEWS|CONCS|CONCESSIO|AIRPORT|\bAIR\b/i;
+function socAuto(){ const C=(S.circle ||= {ev:[],people:[]}); C.ev ||= []; const since=addDays(TODAY,-60), has=new Set(C.ev.map(e=>e.id)); let n=0;
+  for (const t of (S.money?.budget?.txns||[])){ if (!(t.amt<0) || t.d<since || t.d>TODAY || has.has('bank:'+t.id)) continue;
+    const c=t.sc||spendCat(t), desc=String(t.desc||''); if (c==='work') continue;
+    const fun=c==='fun', meal=c==='food' && -t.amt>=45 && !SOC_SOLO.test(desc); if (!fun && !meal) continue;
+    if (C.ev.some(e=>e.d===t.d && !String(e.id).startsWith('bank:'))) continue;   // that night is already a hangout (calendar, email, close the day)
+    const m=desc.split(' · ')[0].replace(/^(TST|SQ|SP|UEP)\s*\*\s*/i,'').replace(/\s{2,}/g,' ').trim().slice(0,28);
+    C.ev.push({id:'bank:'+t.id, d:t.d, name:(fun?'Out · ':'Dinner · ')+(m||'somewhere'), where:'', src:'from your bank', who:[]}); n++; }
+  return n; }
+function socWho(id,name){ const C=S.circle||{}, e=(C.ev||[]).find(x=>x.id===id); if (!e||!name) return; e.who=[...new Set([...(e.who||[]), name])]; e.where=e.who.join(', '); socSeen(name, e.d); commit({skipXp:true}); }
+function socSolo(id){ const e=((S.circle||{}).ev||[]).find(x=>x.id===id); if (!e) return; e.solo=1; commit({skipXp:true}); }
+function socWhoAdd(id){ const v=prompt('Who else was there?'); if (v&&v.trim()) socWho(id, v.trim()); }
+function socWeeks(){ const ds=hangDays(), cnt=w=>{ const [a,b]=wRange(w); let n=0; for (const d of ds) if (d>=a&&d<=b) n++; return n; };
+  const past=[1,2,3,4,5,6,7,8].map(i=>cnt(weekShift(THIS_WEEK,-i))), now=cnt(THIS_WEEK), norm=Math.max(1, Math.round(past.reduce((a,b)=>a+b,0)/8));
+  let st=0; for (const n of past){ if (n>0) st++; else break; } return {now, norm, streak:st+(now>0?1:0)}; }
+function socRhythm(p){ const gap=(p.n||1)>1 ? daysBetween(p.first||p.last, p.last)/((p.n||1)-1) : 30; return Math.max(7, Math.round(gap||30)); }
 function vCircle(){
   if (mcpLib && (S.circle||{}).syncDay!==TODAY) setTimeout(()=>socSync(false),0);
-  const E=socAll(), C=S.circle||{people:[]}, P=(C.people||[]).slice().sort((a,b)=>(a.last||'').localeCompare(b.last||''));
+  const E=socAll(), C=S.circle||{people:[]}, W=socWeeks();
   const up=E.filter(e=>e.d>TODAY).sort((a,b)=>a.d.localeCompare(b.d)), past=E.filter(e=>e.d<=TODAY);
   const bdays=(C.people||[]).map(p=>[p,socBdayNext(p)]).filter(([,d])=>d && daysBetween(TODAY,d)<=14).sort((a,b)=>a[1].localeCompare(b[1]));
-  const nudge=P.filter(p=>p.last && daysBetween(p.last,TODAY)>=21).slice(0,3);
-  const evRow=e=>`<div class="ag-r" style="cursor:default" data-hold="socev:${e.id}"><span class="ag-d num">${nice(e.d)}${e.d.slice(0,4)!==THIS_Y?' '+e.d.slice(2,4):''}</span><span class="ag-t"><b>${esc(e.name)}</b><small class="sub" style="display:block;font-size:11.5px">${esc(e.where||'')}${e.src?` · ${e.src}`:''}</small></span>${e.url?`<a href="${e.url}" target="_blank" rel="noopener" class="mm-pl">📎</a>`:''}</div>`;
-  const pRow=p=>{ const dd=daysBetween(p.last,TODAY), b=bondOf(p); return `<div class="mm-pay" data-hold="person:${esc(p.name)}"><span><span class="fire" style="opacity:${Math.max(.15,1-dd/45)}">🔥</span> ${esc(p.name)}${p.bday?' <span class="sub">🎂</span>':''}</span><span class="sub"><span class="bond b${b.i}">${b.name}</span> · ${p.n||1}×</span><b class="num" style="${dd>30?'color:var(--warn)':''}">${dd===0?'today':dd+'d'}</b><button class="mm-dis" onclick="socSawToday([${qa(p.name)}]);commit()" aria-label="Saw them today">✓</button></div>`; };
-  return `<div class="row" style="justify-content:flex-end;gap:8px;margin-bottom:8px">${mcpLib?`<button class="btn ghost sm" onclick="socSync(true)">↻ Check email</button>`:''}<button class="btn sm" onclick="socLogOpen()">＋ Log a plan</button></div>
+  const P=(C.people||[]).filter(p=>p.last).map(p=>({p, dd:daysBetween(p.last,TODAY), r:socRhythm(p)})).sort((a,b)=>b.dd/b.r-a.dd/a.r);
+  const top=socTop(6).map(p=>p.name), ask=past.filter(e=>daysBetween(e.d,TODAY)<=10 && !(e.who||[]).length && !e.solo && !e.where && e.src!=='close the day').slice(0,3);
+  const evRow=e=>`<div class="ag-r" style="cursor:default" data-hold="socev:${e.id}"><span class="ag-d num">${nice(e.d)}${e.d.slice(0,4)!==THIS_Y?' '+e.d.slice(2,4):''}</span><span class="ag-t"><b>${esc(e.name)}</b><small class="sub" style="display:block;font-size:11.5px">${esc(e.where||'')}${e.where&&e.src?' · ':''}${e.src?esc(e.src):''}</small></span>${e.url?`<a href="${e.url}" target="_blank" rel="noopener" class="mm-pl">📎</a>`:''}</div>`;
+  const seg=Array.from({length:Math.max(W.norm,W.now)},(_, i)=>`<i class="${i<W.now?'on':''}"></i>`).join('');
+  return `<div class="card sec soc-hero"><div class="soc-top"><b class="num">${W.now}</b><span>hangout${W.now===1?'':'s'} this week<small>your normal is ${W.norm} · counts itself from your bank, calendar, texts and email</small></span>${W.streak?`<em class="num">🔥 ${W.streak} wk</em>`:''}</div><div class="soc-bar">${seg}</div></div>
+    ${ask.length?`<div class="card sec mm-list"><div class="tag mm-lab">Who was there? · optional</div>${ask.map(e=>`<div class="soc-ask"><div><b>${esc(e.name)}</b><small class="sub">${nice(e.d)}</small></div><div class="soc-chips">${top.map(n=>`<button onclick='socWho(${qa(e.id)},${qa(n)})'>${esc(n.split(' ')[0])}</button>`).join('')}<button onclick='socWhoAdd(${qa(e.id)})' aria-label="Someone else">＋</button><button class="solo" onclick='socSolo(${qa(e.id)})'>Just me</button></div></div>`).join('')}</div>`:''}
     <div class="card sec mm-list"><div class="tag mm-lab">Coming up</div>${up.length||bdays.length?[...bdays.map(([p,d])=>`<div class="ag-r" style="cursor:default"><span class="ag-d num">${nice(d)}</span><span class="ag-t"><b>🎂 ${esc(p.name)}’s birthday</b><small class="sub" style="display:block;font-size:11.5px">${daysBetween(TODAY,d)===0?'today':`in ${daysBetween(TODAY,d)} days`}</small></span></div>`), ...up.map(evRow)].join(''):'<div class="sub" style="padding:6px 10px">Nothing planned yet.</div>'}</div>
-    ${nudge.length?`<div class="card sec mm-list"><div class="tag mm-lab">Reach out</div>${nudge.map(p=>`<div class="mm-pay" data-hold="person:${esc(p.name)}"><span>👋 ${esc(p.name)}</span><span class="sub">haven’t seen them in ${daysBetween(p.last,TODAY)} days</span><b></b><button class="mm-dis" onclick="socSawToday([${qa(p.name)}]);commit()" aria-label="Saw them today">✓</button></div>`).join('')}</div>`:''}
-    <div class="card sec mm-list"><div class="tag mm-lab">Recent · ${past.filter(e=>e.d>=qRange(THIS_Q)[0]).length} this quarter</div>${past.slice(0,8).map(evRow).join('')||'<div class="empty">Nothing yet.</div>'}${past.length>8?infold('socmore','Older',`${past.length-8}`,past.slice(8).map(evRow).join('')):''}</div>
-    <div class="card sec mm-list"><div class="tag mm-lab">People</div>${P.map(pRow).join('')||'<div class="sub" style="padding:6px 10px">No one yet.</div>'}
+    <div class="card sec mm-list"><div class="tag mm-lab">Your people</div>${P.map(({p,dd,r})=>{ const b=bondOf(p), late=dd>r*1.5; return `<div class="mm-pay" data-hold="person:${esc(p.name)}"><span>${late?'👋':'<span class="fire" style="opacity:'+Math.max(.15,1-dd/45)+'">🔥</span>'} ${esc(p.name)}${p.bday?' <span class="sub">🎂</span>':''}</span><span class="sub"><span class="bond b${b.i}">${b.name}</span>${late?` · usually every ${r}d`:''}</span><b class="num" style="${late?'color:var(--warn)':''}">${dd===0?'today':dd+'d'}</b><button class="mm-dis" onclick="socSawToday([${qa(p.name)}]);commit()" aria-label="Saw ${esc(p.name)} today">✓</button></div>`; }).join('')||'<div class="sub" style="padding:6px 10px">People show up here from your plans and Close the day.</div>'}
       <form class="ct-add" style="padding:8px 10px" onsubmit="return socPersonAdd(event)"><input class="inp" placeholder="add a person"><button class="btn sm">Add</button></form></div>
-    <div class="help" style="padding:0 6px">Plans in your email (Posh, Partiful, Resy, OpenTable, AXS) and your iPhone calendar come in by themselves. Close the day asks who you saw — one tap. Hold a person for their birthday.</div>`;
+    <div class="card sec mm-list"><div class="tag mm-lab">Recent · ${past.filter(e=>e.d>=qRange(THIS_Q)[0]).length} this quarter</div>${past.slice(0,5).map(evRow).join('')||'<div class="empty">Nothing yet.</div>'}${past.length>5?infold('socmore','Older',`${past.length-5}`,past.slice(5).map(evRow).join('')):''}</div>
+    <div class="row" style="justify-content:center;gap:8px;margin-bottom:8px">${mcpLib?`<button class="btn ghost sm" onclick="socSync(true)">↻ Check email</button>`:''}<button class="btn ghost sm" onclick="socLogOpen()">＋ Add a plan</button></div>`;
 }
 
 /* ===================== Quarter Close: a ceremony, not a form ===================== */
@@ -7173,7 +7249,7 @@ for (const [a,T] of Object.entries(TTREES)){ for (const n of T.nodes) n.t=n.t===
    months 28–36 (year 3), keystones ~month 48 (year 4), the capstone at month 60 (year 5). Records (longest session, best streak) climb a
    ladder instead. The pace never moves once set, so goals don't shift under you; nodes you already own stay yours. */
 const TP={gym:12,gymWeeks:3,prs:2,active:20,yoga:10,split:1,tax:400,ef:300,roth:500,net:1500,landed:1,income:4000,
-  setDays:3,castings:4,mIncome:4000,outreach:8,pitches:2,igF:150,
+  setDays:3,castings:4,mIncome:4000,outreach:8,pitches:2,tests:.7,tapes:1.5,igF:150,
   benchH:10,benchSess:8,done:.5,sold:.5,revenue:600,sketches:2,pins:10,pieces:1,shot:.6,
   posts:8,ideasShot:4,weeks2:2,art:6,process:2,artWeeks:2.5,digi:4,gSess:8,canPlay:.5,riffs:2,gH:4,clean:.3,
   hang:6,people:.5,nights:2,learn:15,learnOut:6,lrProofs:.5,lrDays:15,early:12,perfect:6,pWeeks:1,journal:12,resets:3};
@@ -9834,11 +9910,12 @@ function setKrSrc(kind,key,oid,kid,v){ const k=objStore(kind,key).objectives.fin
   commit({skipXp:true}); if (v) toast(`🔗 Now counts ${srcLab(v)}`); }
 
 /* ---------- weekly goals: same idea, counted over the week ---------- */
-const wkTargetOf = i => Math.max(1, +i.target||1);
+/* b343: tgt 'due' = as many as are booked that week (castings your agency sends) — none booked, nothing to miss */
+const wkTargetOf = (i,w=THIS_WEEK) => { if (i.tgt==='due'){ try { const [a,b]=wRange(w); return liveBookings().filter(e=>['casting','selftape','test','fitting'].includes(e.t)&&(e.d||[]).some(k=>k>=a&&k<=b)).length; } catch(e){ return 1; } } return Math.max(1, +i.target||1); };
 function wkProg(w,i){ if(!i.src) return null; const [a,b]=wRange(w); return srcVal(i.src,a,b); }
 function syncWeekGoals(){ const ws=[THIS_WEEK]; const pw=weekShift(THIS_WEEK,-1); if (!(week(pw).review||{}).done) ws.push(pw);
   for (const w of ws){ const L=weekInits(w).filter(i=>i.src); if(!L.length) continue; const wk=ensureWeek(w); wk.prog ||= {}; wk.autoT ||= {};
-    for (const i of L){ const n=wkProg(w,i); if (n===null) continue; wk.prog[i.id]=n; const hit=n>=wkTargetOf(i);
+    for (const i of L){ const n=wkProg(w,i); if (n===null) continue; wk.prog[i.id]=n; const hit=n>=wkTargetOf(i,w);
       if (hit && !wk.inits[i.id]){ wk.inits[i.id]=true; wk.autoT[i.id]=1; krCredit('in:'+w+':'+i.id, i.text, i.track, true); }
       else if (!hit && wk.autoT[i.id] && wk.inits[i.id]){ wk.inits[i.id]=false; delete wk.autoT[i.id]; krCredit('in:'+w+':'+i.id, i.text, i.track, false); } } } }
 // first time: link the default weekly goals that obviously map to something the app already tracks
@@ -9862,7 +9939,7 @@ function wkEditHTML(w){ const tplIds=new Set((S.weeklyTemplate||[]).map(i=>i.id)
     <div class="row" style="gap:6px;flex-wrap:nowrap"><select class="inp wk-tr" name="tr" aria-label="Track">${TRACKS.map(t=>`<option value="${t.key}">${t.icon}</option>`).join('')}</select><select class="inp" name="src" style="flex:1;min-width:0" aria-label="Updates from">${srcOpts('')}</select><input class="inp wk-n num" name="n" type="number" min="1" value="1" aria-label="Target"></div>
     <select class="inp" name="sc"><option value="tpl">Every week</option><option value="wk">This week only</option></select>
     <button class="btn sm" style="width:100%;justify-content:center">Add goal</button></form>`; }
-function wkSide(w,i){ if (!i.src) return ''; const n=(week(w).prog||{})[i.id] ?? wkProg(w,i) ?? 0, t=wkTargetOf(i); return `<span class="wk-pg num ${n>=t?'ok':''}" title="${esc(srcLab(i.src))}">${Math.round(n*10)/10}/${t}</span>`; }
+function wkSide(w,i){ if (!i.src) return ''; const n=(week(w).prog||{})[i.id] ?? wkProg(w,i) ?? 0, t=wkTargetOf(i,w); return `<span class="wk-pg num ${n>=t?'ok':''}" title="${esc(srcLab(i.src))}">${Math.round(n*10)/10}/${t}</span>`; }
 
 
 /* ===================== Gym × Arise: system window, stats, ranks, daily quest, boss gate, hold-to-start, potential ===================== */
@@ -10194,7 +10271,7 @@ function statAttrs(){
   const b=TODAY, a=addDays(TODAY,-29), sv=k=>{ const x=srcVal(k,a,b); return x==null?0:x; }, pct=(x,t)=>Math.max(0,Math.min(100,Math.round(x/t*100)));
   const set=sv('setdays'), out=sv('outreach'), bh=sv('benchhrs'), posts=sv('posts'), gym=sv('gym'), ev=sv('events'), jr=sv('habit:journal'), bw=sv('budgetweeks'), ord=sv('orders'), gtrm=sv('guitar');
   const A=[
-    {n:'MODEL',c:CS_COL.modeling,v:Math.round((pct(set,4)+pct(out,8))/2),sub:`${set} set days · ${out} outreach`,go:"go('model')"},
+    (()=>{ const mine=mOutreachMine(), c2=mine?out:sv('castings'); return {n:'MODEL',c:CS_COL.modeling,v:Math.round((pct(set,4)+pct(c2,mine?8:4))/2),sub:`${set} set days · ${c2} ${mine?'outreach':'castings'}`,go:"go('model')"}; })(),
     {n:'DATUM',c:CS_COL.grillz,v:Math.round((pct(bh,16)*3+pct(ord,1))/4),sub:`${bh}h bench · ${ord} paid orders`,go:"go('datum')"},
     {n:'CONTENT',c:CS_COL.content,v:Math.round((pct(posts,8)*2+pct(gtrm,240))/3),sub:`${posts} posts · ${Math.round(gtrm)} guitar min`,go:"go('content')"},
     {n:'BODY',c:CS_COL.fitness,v:pct(gym,12),sub:`${gym} workouts`,go:"go('gym')"},
@@ -10237,6 +10314,51 @@ function goalRings(v){ try {
     ${v==='week'&&onT.length?`<div class="gr-box"><div class="gr-h">ON TRACK · ${onT.length}</div><div class="gr-on">${onT.slice(0,8).map(x=>esc(x.k.text.replace(/\s*\([^)]*\)\s*$/,''))).join(' · ')}${onT.length>8?` · +${onT.length-8} more`:''}</div></div>`:''}</div>`;
   } catch(e){ console.warn('goal rings',e); return ''; } }
 
+/* ===================== b343: goals that fit your life ===================== */
+/* Tega reads what you actually do and fixes goals that can't move or no longer mean anything — then says what it changed and why (Undo puts it back, and that rule leaves it alone):
+   1. Someone else's job: with an agency, finding modeling work is theirs — outreach goals become what you control (castings you go to, tests, self-tapes). Still log outreach yourself? Nothing changes.
+   2. Beaten early: a quarter goal hit with 40%+ of the quarter left moves up to where your pace ends.
+   3. Out of reach: past half the quarter, a goal that needs 3× your pace comes down to a stretch of your real pace.
+   4. Stuck at zero past half the quarter: flagged — you pick swap or keep. */
+const OUT_RE=/\boutreach\b|reach(?:ing)? out to|\bpitch(?:es|ing)?\b|cold (?:email|dm)s?|\bdm \d+|contact \d+ (?:clients|brands)/i;
+function mOutreachMine(){ if (!ME.ag) return true; const since=addDays(TODAY,-120); return (S.logs||[]).some(l=>l.kind==='outreach'&&l.d>=since); }
+function castPace(){ const n=[1,2].map(i=>{ const [a,b]=qRange(qShift(THIS_Q,-i)); return fact('castings',a,b); }); return (n[0]+n[1])/2; }
+function gsLog(x){ (S.goalFix ||= []).unshift({id:uid(), d:TODAY, ...x}); S.goalFix=S.goalFix.slice(0,40); }
+const gsModelK = (o,k) => o && (o.track==='modeling' || /model/i.test(o.title||'')) ;
+function goalSense(){ const own=mOutreachMine();
+  if (!own){
+    for (const i of S.weeklyTemplate||[]){ if ((i.gsKeep||{}).out) continue;
+      if (!(i.src==='outreach' || (i.track==='modeling' && OUT_RE.test(i.text||'')))) continue;
+      const was={text:i.text, src:i.src, target:i.target, tgt:i.tgt}, tail=String(i.text||'').split('·').slice(1).join('·').trim();
+      i.text='Every casting & fitting '+ME.ag+' sends'+(tail?' · '+tail:''); i.src='castings'; i.tgt='due'; delete i.target;
+      gsLog({ref:'w:'+i.id, rule:'out', was, now:i.text, why:`${ME.ag} finds the work. Your part is showing up — this counts the castings and fittings on your books each week.`}); }
+    for (const [q,Q] of Object.entries(S.quarters||{})){ if (q<THIS_Q) continue;
+      for (const o of Q.objectives||[]) for (const k of o.krs||[]){ if ((k.gsKeep||{}).out) continue;
+        if (!(k.src==='outreach' || (gsModelK(o,k) && OUT_RE.test(k.text||'')))) continue;
+        const was={text:k.text, src:k.src, target:k.target, current:k.current, autoN:k.autoN}, t=Math.max(3, Math.round(castPace()*1.15)), [a,b]=qRange(q);
+        k.text='Castings attended'; delete k.src; k.target=t; k.current=fact('castings',a,b); k.autoN={castings:k.current};
+        gsLog({ref:'k:'+q+':'+k.id, rule:'out', was, now:`Castings attended · ${t}`, why:`${ME.ag} does the outreach. ${t} is your recent pace (${Math.round(castPace()*10)/10} a quarter) plus a bit.`}); } }
+    ttFitModel(); }
+  const [qs,qe]=qRange(THIS_Q), el=clamp(daysBetween(qs,TODAY)/Math.max(1,daysBetween(qs,qe)),0,1);
+  for (const o of S.quarters?.[THIS_Q]?.objectives||[]) for (const k of o.krs||[]){
+    if (!(k.src||krDataKey(k)) || !(+k.target>0)) continue; const g=(k.gs ||= {}), keep=k.gsKeep||{}, cur=+k.current||0, T=+k.target, lab=String(k.text||'').replace(/\s*\([^)]*\)\s*$/,'');
+    if (!g.up && !keep.up && el>.1 && el<=.6 && cur>=T){ const nt=Math.round(cur/el); if (nt>T){ g.up=TODAY; gsLog({ref:'k:'+THIS_Q+':'+k.id, rule:'up', was:{target:T}, now:`${lab} · ${T} → ${nt}`, why:`You hit ${T} with ${Math.round((1-el)*100)}% of the quarter left. ${nt} is where your pace lands.`}); k.target=nt; } }
+    if (!g.down && !keep.down && el>=.5 && el<.97 && cur>0 && cur<T){ const pace=cur/el, need=(T-cur)/Math.max(.03,1-el); if (need>pace*3){ const nt=Math.max(cur+1, Math.round(pace*1.25)); if (nt<T){ g.down=TODAY; gsLog({ref:'k:'+THIS_Q+':'+k.id, rule:'down', was:{target:T}, now:`${lab} · ${T} → ${nt}`, why:`At your pace you'd end near ${Math.round(pace)}; ${T} needed ${Math.round(need/pace*10)/10}× that. ${nt} is a real stretch.`}); k.target=nt; } } }
+    if (el>=.5 && cur===0 && !keep.dead) g.dead=1; else delete g.dead; } }
+function gsFind(ref){ const [t,a,b]=ref.split(':'); if (t==='w') return (S.weeklyTemplate||[]).find(i=>i.id===a); for (const o of S.quarters?.[a]?.objectives||[]) for (const k of o.krs||[]) if (k.id===b) return k; return null; }
+function gsUndo(id){ const x=(S.goalFix||[]).find(f=>f.id===id), it=x&&gsFind(x.ref); if (!it) return;
+  for (const [k,v] of Object.entries(x.was)) if (v===undefined) delete it[k]; else it[k]=v; (it.gsKeep ||= {})[x.rule]=1; x.undone=TODAY; commit({skipXp:true}); toast('Put back · Tega won’t change it again'); }
+function gsKeepDead(q,kid){ const k=gsFind('k:'+q+':'+kid); if (!k) return; (k.gsKeep ||= {}).dead=1; delete (k.gs||{}).dead; commit({skipXp:true}); }
+function gsCard(){ const L=(S.goalFix||[]).filter(f=>!f.undone && daysBetween(f.d,TODAY)<=21), dead=[];
+  for (const o of S.quarters?.[THIS_Q]?.objectives||[]) for (const k of o.krs||[]) if ((k.gs||{}).dead) dead.push([o,k]);
+  if (!L.length && !dead.length) return '';
+  return `<div class="card sec gs-card"><div class="tag" style="margin-bottom:8px">🧭 Goal check · fit to what you do</div>
+    ${L.map(f=>`<div class="gs-r"><div><b>${esc(f.now)}</b><small>${esc(f.why)}</small>${f.was?.text&&f.rule==='out'?`<small class="gs-was">was: ${esc(f.was.text)}</small>`:''}</div><button class="btn ghost sm" onclick="gsUndo('${f.id}')">Undo</button></div>`).join('')}
+    ${dead.map(([o,k])=>`<div class="gs-r"><div><b>${esc(k.text)}</b><small>Still at 0 past half the quarter. Swap it for something that fits, or keep it.</small></div><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn ghost sm" onclick="qEdit=true;render()">Swap</button><button class="btn ghost sm" onclick="gsKeepDead('${THIS_Q}','${k.id}')">Keep</button></span></div>`).join('')}</div>`; }
+/* talent trees follow the same rule: the Network branch becomes your Book — tests and self-tapes, not cold outreach (nodes you own stay yours) */
+function ttFitModel(){ const M={reachout:['📸','Test Shoot',['tests',2],'cast'], portfolio:['🗂️','Portfolio',['tests',5],'cast'], slidein:['🎬','Self-Tape',['tapes',5],'cast'], agencylove:['🤝','Agency Love',['setDays',15],'job']};
+  const L=[...(TTREES.MODEL?.nodes||[]), ...(TT_MORE.MODEL||[])]; for (const n of L){ const m=M[n.id]; if (!m) continue; n.ic=m[0]; n.n=m[1]; n.g=m[2]; if (n.fx) n.fx.c=m[3]; }
+  if (TTREES.MODEL?.br?.[2]) TTREES.MODEL.br[2]=['Book','🗂️']; }
 /* ===================== weekly goals: 7 repeating, one per area (b183) ===================== */
 const WK7=[['modeling','Reach out to 2 clients · log every deposit','outreach',2],['grillz','2 bench sessions (Mon + Fri)','benchn',2],['content','Post Tue + Fri','posts',2],['financial','Money check-in · log expenses',null,0],['fitness','Gym ×3','gym',3],['personal','Journal 5× · 1 hangout','habit:journal',5]];
 function wk7Migrate(){ if (S.wk7V) return; S.wk7V=1;
@@ -10897,8 +11019,8 @@ async function nsCalendar(){ if (!window.native?.calendar) return; if (S.icalAt 
   let r; try { r=await window.native.calendar(Date.now()-14*864e5, Date.now()+30*864e5); } catch(e){ return; } if (!r||!r.ok) return;
   const dk=ms=>{ const d=new Date(ms); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
   S.ical=(r.events||[]).filter(e=>e.title).slice(0,120).map(e=>({id:e.id, d:dk(e.start), t:e.title.slice(0,80), tm:e.allDay?'':new Date(e.start).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}), loc:e.loc.slice(0,60)}));
-  const C=(S.circle ||= {ev:[],people:[]}); let n=0; for (const e of S.ical) if (e.d<=addDays(TODAY,30) && SOC_RE.test(e.t+' '+(e.loc||'')) && !C.ev.some(x=>x.id==='cal:'+e.id || (x.d===e.d && x.name===e.t))){ C.ev.push({id:'cal:'+e.id, d:e.d, name:e.t, where:e.loc||'', src:'from your calendar'}); n++; }
-  for (const e of S.ical) if (e.d<=TODAY && SOC_RE.test(e.t+' '+(e.loc||''))){ const m=/\b(?:w\/|with)\s+([A-Z][a-z]+(?:\s*(?:,|&|and)\s*[A-Z][a-z]+)*)/.exec(e.t); if (!m) continue;
+  const C=(S.circle ||= {ev:[],people:[]}); let n=0; const isSoc=e=>socIsSocial(e.t+' '+(e.loc||'')) || (!SOC_WORK.test(e.t) && socPeopleIn(e.t).length>0); for (const e of S.ical) if (e.d<=addDays(TODAY,30) && isSoc(e) && !C.ev.some(x=>x.id==='cal:'+e.id || (x.d===e.d && x.name===e.t))){ C.ev.push({id:'cal:'+e.id, d:e.d, name:e.t, where:e.loc||'', src:'from your calendar'}); n++; }
+  for (const e of S.ical) if (e.d<=TODAY && isSoc(e)){ C.seenK ||= {}; for (const nm of socPeopleIn(e.t)){ const k='cal:'+e.id+':'+nm; if (!C.seenK[k]){ C.seenK[k]=1; socSeen(nm, e.d); } } const m=/\b(?:w\/|with)\s+([A-Z][a-z]+(?:\s*(?:,|&|and)\s*[A-Z][a-z]+)*)/.exec(e.t); if (!m) continue;
     for (const nm of m[1].split(/\s*(?:,|&|and)\s*/)) { const k='cal:'+e.id+':'+nm; C.seenK ||= {}; if (!C.seenK[k]){ C.seenK[k]=1; socSeen(nm, e.d); } } }   // b317
   if (n) autoNote('cal',`${n} hangout${n===1?'':'s'} from your calendar`); commit({skipXp:true}); }
 async function nativeSync(){ if (!window.native) return; for (const f of [nsLocation, nsHealth, nsCalendar]) { try { await f(); } catch(e){ console.warn('native sync',f.name,e); } } }
@@ -12987,7 +13109,7 @@ const openQuests = () => (S.quests||[]).filter(q=>!q.done);
 const activeBoss = () => openQuests().find(q=>q.size==='B');
 function questRow(q, k){
   const z = QSIZE[q.size]||QSIZE.S;
-  return `<div class="check ${q.done?'on':''}" data-hold="quest:${q.id}" style="${q.size==='B'?'border-color:var(--bad)':''}">
+  return `<div class="check ${q.done?'on':''} ${q.size==='B'?'qb':''}" data-hold="quest:${q.id}" style="${q.size==='B'?'border-color:var(--bad)':''}">
     <div class="box" onclick="${q.done?`questUndo('${q.id}')`:`questDone('${q.id}','${k}')`}">${q.done?'✓':''}</div>
     <div class="txt"><div>${esc(q.text)}</div>${q.defn?`<div class="sub" style="font-size:12px;margin-top:2px">Done means: ${esc(q.defn)}</div>`:''}${q.done?`<div class="sub" style="font-size:11px">cleared ${nice(q.done)}</div>`:''}
       <div class="q-meta"><span class="chip" style="${q.size==='B'?'background:var(--bad);color:#fff':q.size==='M'?'background:var(--accent);color:#fff':''}">${z.icon} +${z.xp}</span>${q.track?trackChip(q.track):''}</div></div>
@@ -13000,9 +13122,9 @@ function questsCard(k){
   const smalls = today.filter(q=>q.size==='S').length, show = qcAll ? open : open.slice(0,6);
   const recent = (S.quests||[]).filter(q=>q.done).sort((a,b)=>b.done.localeCompare(a.done)).slice(0,12);
   return `<div class="card sec" style="margin-top:14px">
-    <div class="hdr" style="align-items:center"><h2>🗡️ Side quests</h2><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="sub">${today.length?`${today.length} cleared · +${today.reduce((s,q)=>s+(QSIZE[q.size]?.xp||0),0)+(smalls>=5?XP.questCombo:0)} XP`:`${open.length+(boss?1:0)} open`}</span><button class="iconbtn" style="background:var(--fg);color:var(--bg);font-size:20px;font-weight:700" onclick="openQuick()" aria-label="New quest">＋</button></span></div>
+    <div class="hdr qt-side" style="align-items:center">${qHead('side','🗡️','Side quests','')}<span class="row" style="gap:10px;flex-wrap:nowrap"><span class="sub">${today.length?`${today.length} cleared · +${today.reduce((s,q)=>s+(QSIZE[q.size]?.xp||0),0)+(smalls>=5?XP.questCombo:0)} XP`:`${open.length+(boss?1:0)} open`}</span><button class="iconbtn" style="background:var(--fg);color:var(--bg);font-size:20px;font-weight:700" onclick="openQuick()" aria-label="New quest">＋</button></span></div>
     ${smalls>0&&smalls<5?`<div class="help keep" style="margin-bottom:8px">🗡️ ${smalls}/5 smalls today — clear 5 for a +${XP.questCombo} XP combo</div>`:smalls>=5?`<div class="help keep" style="margin-bottom:8px">🔥 Combo! 5 smalls cleared — +${XP.questCombo} XP banked</div>`:''}
-    <div class="stack">${boss?questRow(boss,k):''}${show.map(q=>questRow(q,k)).join('')}${!boss&&!open.length?'<div class="empty">No side quests. Tap ＋ to start one.</div>':''}</div>
+    <div class="stack qt qt-side">${boss?questRow(boss,k):''}${show.map(q=>questRow(q,k)).join('')}${!boss&&!open.length?'<div class="empty">No side quests. Tap ＋ to start one.</div>':''}</div>
     ${open.length>6?`<button class="btn ghost sm" style="margin-top:10px;width:100%" onclick="qcAll=!qcAll;render()">${qcAll?'Show fewer':`Show all ${open.length}`}</button>`:''}
     ${recent.length?`<details style="margin-top:12px" ${qcDone?'open':''} ontoggle="qcDone=this.open"><summary>Cleared${today.length?` ${k===TODAY?'today':nice(k)} · ${today.length}`:` · ${recent.length} recent`}</summary><div class="stack" style="margin-top:8px">${recent.map(q=>questRow(q,k)).join('')}</div></details>`:''}
   </div>`;

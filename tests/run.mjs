@@ -213,7 +213,7 @@ ok('the city has no Workshop any more', !/Workshop/.test(hzCity) && /Library/.te
 const ci = await page.evaluate(() => { const r = {}, keep = JSON.stringify(S.circle || {}); const C = (S.circle ||= { ev: [], people: [] }); C.people ||= [];
   C.people.push({ name: 'Zed', first: addDays(TODAY, -60), last: addDays(TODAY, -30), n: 3 }, { name: 'Ama', first: addDays(TODAY, -10), last: addDays(TODAY, -2), n: 5, bday: addDays(TODAY, 5).slice(5) });
   C.ev = (C.ev || []).concat([{ id: 'Gfut', d: addDays(TODAY, 3), name: 'Dinner · Test Spot', where: '', src: 'Resy' }]); commit({ skipXp: true });
-  const v = vCircle(); r.order = v.indexOf('Coming up') < v.indexOf('Recent') && /Ama’s birthday/.test(v) && /Dinner · Test Spot/.test(v) && /Reach out/.test(v) && /Zed/.test(v);
+  const v = vCircle(); r.order = v.indexOf('Coming up') < v.indexOf('Recent') && /Ama’s birthday/.test(v) && /Dinner · Test Spot/.test(v) && /👋 Zed/.test(v) && /usually every 15d/.test(v) && (v.match(/>Zed</g)||[]).length <= 1;   /* b343: one people list — the overdue ones wave, no second Reach out list */
   const n0 = fact('events', TODAY, TODAY); closeDayOpen(); const chip = [...document.querySelectorAll('#cdSaw button')].find(b => b.dataset.n === 'Ama'); chip && chip.click(); document.getElementById('cdSawNew').value = 'Kofi';
   closeDaySave(); r.saw = fact('events', TODAY, TODAY) === n0 + 1 && C.people.some(p => p.name === 'Kofi' && p.last === TODAY) && C.people.find(p => p.name === 'Ama').last === TODAY;
   r.personHold = !!holdInfo('person', 'Ama')?.acts.some(a => /birthday/.test(a[0])); socHide('Gfut'); r.hidden = !socAll().some(e => e.id === 'Gfut');
@@ -448,8 +448,8 @@ ok('YouTube on the phone plays through the https video page; web keeps the direc
 // Home: quests are back on the page (side quests + this week + season), the old “More” fold is gone, log lives in Content
 const hq = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ q: S.quests, w: S.wins }); curDay = TODAY; view = 'today';
   (S.quests ||= []).push({ id: 'HQ1', text: 'home quest', size: 'S' }); commit({ skipXp: true }); render(); const v = document.getElementById('view').innerHTML;
-  r.quests = /🗡️ Side quests/.test(v) && v.includes('home quest') && /Defeat|defeated/.test(v); r.noMore = !/more-fold/.test(v) && !/📝 Log/.test(v);
-  r.oneQuests = (v.match(/🗡️ Side quests/g) || []).length === 1; r.win = v.includes('homeOpen.win') || /winInput/.test(v);
+  r.quests = /qh-side[\s\S]{0,120}Side quests/.test(v) && v.includes('home quest') && /Defeat|defeated/.test(v); r.noMore = !/more-fold/.test(v) && !/📝 Log/.test(v);
+  r.oneQuests = (v.match(/>Side quests</g) || []).length === 1; r.win = v.includes('homeOpen.win') || /winInput/.test(v);
   ctTab = 'plan'; view = 'content'; render(); r.log = /📝 Log/.test(document.getElementById('view').innerHTML);
   const k = JSON.parse(keep); S.quests = k.q; S.wins = k.w; view = 'today'; commit({ skipXp: true }); return r; });
 ok('home shows Quests again (side quests, this week, season), once', hq.quests && hq.oneQuests, JSON.stringify(hq));
@@ -910,6 +910,47 @@ const b340 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   go('content'); await w(200); const c = document.querySelector('.vf-frame .c.tl'); r.corner = !c || (getComputedStyle(c).backgroundColor === 'rgba(0, 0, 0, 0)' && parseFloat(getComputedStyle(c).paddingTop) === 0);
   r.gap = [365, 729, 760].map(gapTxt).join('|') === '1y|2y|2y 1mo'; go('today'); return r; });
 ok('Today in clean type (pixel only for accents); viewfinder corner is a corner; post gaps never read "1y 12mo"', Object.values(b340).every(Boolean), JSON.stringify(b340));
+// b343: Circle counts itself — bank nights out and real dinners become hangouts (not takeout, not coffee, not work, never twice, not on a night that's already a hangout);
+// a known name in a calendar event makes it social, work events never are; "who was there" is one optional tap; the week meter knows your normal
+const b343c = await page.evaluate(() => { const r = {}, keep = JSON.stringify(S.circle || {}), keepT = JSON.stringify(S.money.budget.txns || []); const C = (S.circle ||= { ev: [], people: [] }); C.people ||= []; C.ev ||= [];
+  C.people.push({ name: 'Zola Q', first: addDays(TODAY, -40), last: addDays(TODAY, -20), n: 2 });
+  const d1 = addDays(TODAY, -2), d2 = addDays(TODAY, -3), d3 = addDays(TODAY, -4);
+  S.money.budget.txns.push({ id: 'tb1', d: d1, amt: -38, desc: 'PUBLIC HOUSE BAR · Chicago' }, { id: 'tb2', d: d2, amt: -72, desc: 'TST* MOMOTARO · Chicago' }, { id: 'tb3', d: d2, amt: -9, desc: 'STARBUCKS · Chicago' }, { id: 'tb4', d: d3, amt: -55, desc: 'UBER EATS · Chicago' }, { id: 'tb5', d: d3, amt: -60, desc: 'STEAK PLACE · work', sc: 'work' });
+  C.ev.push({ id: 'calX', d: addDays(TODAY, -5), name: 'Movie night', where: '', src: 'from your calendar' }); S.money.budget.txns.push({ id: 'tb6', d: addDays(TODAY, -5), amt: -30, desc: 'AMC THEATRE' });
+  const n1 = socAuto(), n2 = socAuto(); commit({ skipXp: true }); r.auto = n1 === 2 && n2 === 0 && C.ev.some(e => e.id === 'bank:tb1' && /^Out · PUBLIC HOUSE/.test(e.name)) && C.ev.some(e => e.id === 'bank:tb2' && /^Dinner · MOMOTARO/.test(e.name));
+  r.counts = hangDays().has(d1) && hangDays().has(d2);
+  r.cal = socIsSocial('Brunch at Lula') && !socIsSocial('Casting call w/ Zola') && socPeopleIn('Zola + me ice skating').includes('Zola Q') && !socPeopleIn('Zolander fitting').length && SOC_WORK.test('Fitting for Zola');
+  let v = vCircle(); r.ask = /Who was there\?/.test(v) && /Out · PUBLIC HOUSE/.test(v) && /Just me/.test(v);
+  socWho('bank:tb1', 'Zola Q'); r.who = C.ev.find(e => e.id === 'bank:tb1').who.includes('Zola Q') && C.people.find(p => p.name === 'Zola Q').last === d1;
+  socSolo('bank:tb2'); v = vCircle(); r.asked = !/Out · PUBLIC HOUSE[^<]*<\/b><small class="sub">/.test(v.split('Coming up')[0]) && !/Dinner · MOMOTARO[^<]*<\/b><small class="sub">/.test(v.split('Coming up')[0]);
+  const W = socWeeks(); r.meter = W.norm >= 1 && /hangouts? this week/.test(v) && /your normal is/.test(v) && (v.match(/class="soc-bar"/g) || []).length === 1;
+  S.circle = JSON.parse(keep); S.money.budget.txns = JSON.parse(keepT); commit({ skipXp: true }); return r; });
+ok('Circle counts itself: bank nights out + real dinners (never takeout, coffee, work or twice), names make calendar events social, one-tap who, a week meter', Object.values(b343c).every(v => v === true), JSON.stringify(b343c));
+// b343: goals that fit — with an agency and no outreach of your own, modeling outreach goals become castings (weekly: as many as are booked; quarterly: your pace), the Network branch becomes Book;
+// Undo puts it back for good; log outreach yourself and nothing changes; a goal 3× past your pace comes down to a stretch of your real pace
+const b343g = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ t: S.weeklyTemplate, q: S.quarters, l: S.logs, f: S.goalFix }), agWas = ME.ag; ME.ag = 'Test Agency';
+  S.logs = (S.logs || []).filter(l => l.kind !== 'outreach');
+  S.weeklyTemplate = [{ id: 'wo', track: 'modeling', text: 'Reach out to 2 clients · log every deposit', src: 'outreach', target: 2 }, { id: 'wg', track: 'fitness', text: 'Gym ×3', src: 'gym', target: 3 }];
+  const Q = (S.quarters[THIS_Q] ||= { objectives: [] }); Q.objectives.push({ id: 'om', track: 'modeling', title: 'Get booked', krs: [{ id: 'ko', text: 'Reach out to 30 clients', target: 30, current: 2 }, { id: 'kd', text: 'Gym sessions', target: 500, current: 1 }] });
+  goalSense(); const w = S.weeklyTemplate[0], k = Q.objectives.at(-1).krs[0];
+  r.week = w.src === 'castings' && w.tgt === 'due' && /^Every casting & fitting Test Agency sends · log every deposit$/.test(w.text) && S.weeklyTemplate[1].text === 'Gym ×3';
+  r.dueTarget = wkTargetOf(w) === liveBookings().filter(e => ['casting', 'selftape', 'test', 'fitting'].includes(e.t) && (e.d || []).some(x => x >= wRange(THIS_WEEK)[0] && x <= wRange(THIS_WEEK)[1])).length;
+  r.kr = k.text === 'Castings attended' && krDataKey(k) === 'castings' && k.target >= 3 && !k.src;
+  r.tree = TTREES.MODEL.nodes.find(n => n.id === 'reachout').g[0] === 'tests' && TTREES.MODEL.br[2][0] === 'Book' && TT_MORE.MODEL.find(n => n.id === 'slidein').g[0] === 'tapes';
+  const [qs, qe] = qRange(THIS_Q), el = clamp(daysBetween(qs, TODAY) / Math.max(1, daysBetween(qs, qe)), 0, 1), kd = Q.objectives.at(-1).krs[1];
+  r.down = (el >= .5 && el < .97) ? kd.target < 500 && kd.target >= 2 && S.goalFix.some(f => f.rule === 'down') : kd.target === 500;
+  quarterView = 'quarter'; const card = gsCard(); r.card = /Goal check/.test(card) && /Castings attended/.test(card) && /Test Agency does the outreach/.test(card) && /Undo/.test(card);
+  const fx = S.goalFix.find(f => f.ref === 'k:' + THIS_Q + ':ko'); gsUndo(fx.id); goalSense(); r.undo = k.text === 'Reach out to 30 clients' && k.target === 30 && k.gsKeep.out === 1;
+  S.weeklyTemplate = [{ id: 'wo2', track: 'modeling', text: 'Reach out to 2 clients', src: 'outreach', target: 2 }]; S.logs.push({ id: 'lo', kind: 'outreach', d: addDays(TODAY, -10), a: 'x' }); goalSense(); r.mine = S.weeklyTemplate[0].src === 'outreach';
+  const o = JSON.parse(keep); S.weeklyTemplate = o.t; S.quarters = o.q; S.logs = o.l; S.goalFix = o.f; ME.ag = agWas; commit({ skipXp: true }); return r; });
+ok('goals fit your life: agency outreach → castings (weekly = what’s booked, quarterly = your pace), trees follow, Undo sticks, your own outreach stays, impossible goals come down', Object.values(b343g).every(v => v === true), JSON.stringify(b343g));
+// b343: quest tiers you can see — Main gold, Dailies green, Weekly purple with progress bars, Side blue; four different pill colours, the same on every skin
+const b343q = await page.evaluate(async () => { const r = {}; go('today'); await new Promise(z => setTimeout(z, 150)); const v = document.getElementById('view'), bg = c => { const e = v.querySelector('.qh-' + c + ' .qh-pill'); return e ? getComputedStyle(e).backgroundColor : null; };
+  const cols = ['main', 'daily', 'week', 'side'].map(bg); r.tiers = cols.every(Boolean) && new Set(cols).size === 4; r.gold = cols[0] === 'rgb(255, 191, 60)';
+  const t3 = v.querySelector('.qt-main .t3'); r.mainRow = !!t3 && getComputedStyle(t3).borderLeftColor === 'rgb(255, 191, 60)' && getComputedStyle(t3).borderLeftWidth === '4px';
+  r.weekBar = !v.querySelector('.qt-week .check') || !!v.querySelector('.qt-week .qpg') || !weekInits(THIS_WEEK).some(i => i.src);
+  r.labels = /Legendary/.test(v.textContent) && /Epic/.test(v.textContent || '') || !v.querySelector('.qh-week'); return r; });
+ok('quest tiers look different: Main gold (legendary), Dailies green, Weekly purple with progress, Side blue', Object.values(b343q).every(v => v === true), JSON.stringify(b343q));
 // b342: one app, not seven sites — the same sheet looks the same from every page (card, title, close, button, field, font); the bottom bar and tab bars keep one shape (only the page colour changes);
 // every tab fits on screen; Gym puts the workout before the extras, its tabs fit, and the hold button lets a thumb scroll
 const b342 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), cs = (e, p) => e ? getComputedStyle(e)[p] : 'none';
