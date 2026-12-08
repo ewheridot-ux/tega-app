@@ -213,7 +213,7 @@ ok('the city has no Workshop any more', !/Workshop/.test(hzCity) && /Library/.te
 const ci = await page.evaluate(() => { const r = {}, keep = JSON.stringify(S.circle || {}); const C = (S.circle ||= { ev: [], people: [] }); C.people ||= [];
   C.people.push({ name: 'Zed', first: addDays(TODAY, -60), last: addDays(TODAY, -30), n: 3 }, { name: 'Ama', first: addDays(TODAY, -10), last: addDays(TODAY, -2), n: 5, bday: addDays(TODAY, 5).slice(5) });
   C.ev = (C.ev || []).concat([{ id: 'Gfut', d: addDays(TODAY, 3), name: 'Dinner · Test Spot', where: '', src: 'Resy' }]); commit({ skipXp: true });
-  const v = vCircle(); r.order = v.indexOf('Coming up') < v.indexOf('Recent') && /Ama’s birthday/.test(v) && /Dinner · Test Spot/.test(v) && /👋 Zed/.test(v) && /usually every 15d/.test(v) && (v.match(/>Zed</g)||[]).length <= 1;   /* b343: one people list — the overdue ones wave, no second Reach out list */
+  const v = vCircle(); r.order = v.indexOf('Coming up') < v.indexOf('Recent') && /Ama’s birthday/.test(v) && /Dinner · Test Spot/.test(v) && /👋 Zed/.test(v) && (v.match(/>Zed</g)||[]).length <= 1;   /* b343: one people list — the overdue ones wave, no second Reach out list */
   const n0 = fact('events', TODAY, TODAY); closeDayOpen(); const chip = [...document.querySelectorAll('#cdSaw button')].find(b => b.dataset.n === 'Ama'); chip && chip.click(); document.getElementById('cdSawNew').value = 'Kofi';
   closeDaySave(); r.saw = fact('events', TODAY, TODAY) === n0 + 1 && C.people.some(p => p.name === 'Kofi' && p.last === TODAY) && C.people.find(p => p.name === 'Ama').last === TODAY;
   r.personHold = !!holdInfo('person', 'Ama')?.acts.some(a => /birthday/.test(a[0])); socHide('Gfut'); r.hidden = !socAll().some(e => e.id === 'Gfut');
@@ -754,8 +754,8 @@ const leak = await page.evaluate(async () => { const bad = [], w = ms => new Pro
   go('today'); return bad; });
 ok('every page stays inside #view', leak.length === 0, JSON.stringify(leak));
 // b331: explanations fold into ⓘ (tap to read); short notes and data stay
-const hxr = await page.evaluate(() => { gSheet('<div class="help keep">one two three four five six seven eight nine ten words here</div><div class="help keep">short note</div>'); const h = document.querySelectorAll('#g-sheet .help'), b = document.querySelector('#g-sheet .hx-b');
-  const r = { folded: h[0].classList.contains('hx') && getComputedStyle(h[0]).display === 'none', short: !h[1].classList.contains('hx') }; b?.click(); r.opens = getComputedStyle(h[0]).display !== 'none'; gSheetClose(); return r; });
+const hxr = await page.evaluate(() => { gSheet('<div class="help keep note">one two three four five six seven eight nine ten words here</div><div class="help keep note">short note</div><div class="help keep">how to use this screen in many many words</div>'); const h = document.querySelectorAll('#g-sheet .help'), b = document.querySelector('#g-sheet .hx-b');
+  const r = { folded: h[0].classList.contains('hx') && getComputedStyle(h[0]).display === 'none', short: !h[1].classList.contains('hx') }; b?.click(); r.opens = getComputedStyle(h[0]).display !== 'none'; r.howtoGone = getComputedStyle(h[2]).display === 'none' && document.querySelectorAll('#g-sheet .hx-b').length === 1; gSheetClose(); return r; });   /* b344: how-to text is gone, no stray ⓘ */
 ok('long explanations fold into ⓘ and open on tap; short notes stay', Object.values(hxr).every(Boolean), JSON.stringify(hxr));
 // b332: read a text — the rule reader sorts a booking / option / plan / bill / appointment / to-do; a confirmation upgrades the option (no duplicate); AI results are filtered and filed
 const rd = await page.evaluate(async () => { const r = {}, t0 = TODAY, saveLib = sampleLib;
@@ -888,7 +888,7 @@ ok('bottom bar stays on the visible screen after the keyboard closes (iOS frame 
 const gm338 = await page.evaluate(async () => { const r = {}, d = ensureDay(TODAY), keep = JSON.stringify(d.top3); curDay = TODAY; view = 'today'; d.checkin = d.checkin || { at: 'x' }; render();
   const v = document.getElementById('view').innerHTML;
   r.xpbar = /class="hxp"/.test(v) && /XP to go|every level cleared/.test(v); r.boss = /class="hboss/.test(v) && (/ HP/.test(v) || /Every boss is down/.test(v));
-  r.words = /Main quests/.test(v) && /Dailies/.test(v) && /class="rw/.test(v); r.noTiles = !/class="home3"/.test(v);
+  r.words = /Main quests/.test(v) && /Dailies/.test(v) && !/XP each|\+\d+ XP/.test(v.replace(/<span class="hxp[\s\S]*?<\/button>/,''));   /* b344: counts, not XP labels — XP shows when you earn it */ r.noTiles = !/class="home3"/.test(v);
   r.order = v.indexOf('Side quests') < v.indexOf('class="mm-day"') || !/class="mm-day"/.test(v);
   d.top3[0].text = 'Send invoice'; d.top3[0].done = false; commit({ skipXp: true }); render();
   const n = document.querySelector('.t3 .n'), b = n.getBoundingClientRect(); n.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: b.x + 5, clientY: b.y + 5 })); n.click();
@@ -923,7 +923,7 @@ const b343c = await page.evaluate(() => { const r = {}, keep = JSON.stringify(S.
   let v = vCircle(); r.ask = /Who was there\?/.test(v) && /Out · PUBLIC HOUSE/.test(v) && /Just me/.test(v);
   socWho('bank:tb1', 'Zola Q'); r.who = C.ev.find(e => e.id === 'bank:tb1').who.includes('Zola Q') && C.people.find(p => p.name === 'Zola Q').last === d1;
   socSolo('bank:tb2'); v = vCircle(); r.asked = !/Out · PUBLIC HOUSE[^<]*<\/b><small class="sub">/.test(v.split('Coming up')[0]) && !/Dinner · MOMOTARO[^<]*<\/b><small class="sub">/.test(v.split('Coming up')[0]);
-  const W = socWeeks(); r.meter = W.norm >= 1 && /hangouts? this week/.test(v) && /your normal is/.test(v) && (v.match(/class="soc-bar"/g) || []).length === 1;
+  const W = socWeeks(); r.meter = W.norm >= 1 && /this week/.test(v) && (v.match(/class="soc-bar"/g) || []).length === 1 && (v.split('class="soc-bar"')[0].replace(/<[^>]+>/g, ' ').match(/[A-Za-z]{3,}/g) || []).length <= 4;   /* b344: a number, a bar, a streak — few words */
   S.circle = JSON.parse(keep); S.money.budget.txns = JSON.parse(keepT); commit({ skipXp: true }); return r; });
 ok('Circle counts itself: bank nights out + real dinners (never takeout, coffee, work or twice), names make calendar events social, one-tap who, a week meter', Object.values(b343c).every(v => v === true), JSON.stringify(b343c));
 // b343: goals that fit — with an agency and no outreach of your own, modeling outreach goals become castings (weekly: as many as are booked; quarterly: your pace), the Network branch becomes Book;
@@ -939,7 +939,7 @@ const b343g = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ 
   r.tree = TTREES.MODEL.nodes.find(n => n.id === 'reachout').g[0] === 'tests' && TTREES.MODEL.br[2][0] === 'Book' && TT_MORE.MODEL.find(n => n.id === 'slidein').g[0] === 'tapes';
   const [qs, qe] = qRange(THIS_Q), el = clamp(daysBetween(qs, TODAY) / Math.max(1, daysBetween(qs, qe)), 0, 1), kd = Q.objectives.at(-1).krs[1];
   r.down = (el >= .5 && el < .97) ? kd.target < 500 && kd.target >= 2 && S.goalFix.some(f => f.rule === 'down') : kd.target === 500;
-  quarterView = 'quarter'; const card = gsCard(); r.card = /Goal check/.test(card) && /Castings attended/.test(card) && /Test Agency does the outreach/.test(card) && /Undo/.test(card);
+  quarterView = 'quarter'; const card = gsCard(); r.card = /Castings attended/.test(card) && /<s>Reach out to 30 clients<\/s>/.test(card) && /aria-label="Undo">↶/.test(card) && !/Keep|Swap|does the outreach/.test(card);   /* b344: one line per change, ↶ to undo */
   const fx = S.goalFix.find(f => f.ref === 'k:' + THIS_Q + ':ko'); gsUndo(fx.id); goalSense(); r.undo = k.text === 'Reach out to 30 clients' && k.target === 30 && k.gsKeep.out === 1;
   S.weeklyTemplate = [{ id: 'wo2', track: 'modeling', text: 'Reach out to 2 clients', src: 'outreach', target: 2 }]; S.logs.push({ id: 'lo', kind: 'outreach', d: addDays(TODAY, -10), a: 'x' }); goalSense(); r.mine = S.weeklyTemplate[0].src === 'outreach';
   const o = JSON.parse(keep); S.weeklyTemplate = o.t; S.quarters = o.q; S.logs = o.l; S.goalFix = o.f; ME.ag = agWas; commit({ skipXp: true }); return r; });
@@ -949,8 +949,18 @@ const b343q = await page.evaluate(async () => { const r = {}; go('today'); await
   const cols = ['main', 'daily', 'week', 'side'].map(bg); r.tiers = cols.every(Boolean) && new Set(cols).size === 4; r.gold = cols[0] === 'rgb(255, 191, 60)';
   const t3 = v.querySelector('.qt-main .t3'); r.mainRow = !!t3 && getComputedStyle(t3).borderLeftColor === 'rgb(255, 191, 60)' && getComputedStyle(t3).borderLeftWidth === '4px';
   r.weekBar = !v.querySelector('.qt-week .check') || !!v.querySelector('.qt-week .qpg') || !weekInits(THIS_WEEK).some(i => i.src);
-  r.labels = /Legendary/.test(v.textContent) && /Epic/.test(v.textContent || '') || !v.querySelector('.qh-week'); return r; });
-ok('quest tiers look different: Main gold (legendary), Dailies green, Weekly purple with progress, Side blue', Object.values(b343q).every(v => v === true), JSON.stringify(b343q));
+  r.labels = !/Legendary|Epic|XP each/.test(v.textContent); return r; });   /* b344: colour says the tier — no tier words */
+ok('quest tiers look different by colour alone: Main gold, Dailies green, Weekly purple with progress, Side blue — no XP or tier words', Object.values(b343q).every(v => v === true), JSON.stringify(b343q));
+// b344: fun, not words — back-to-back clears chain a COMBO fly (XP unchanged), the Sunday Review drops a chest, money quests are short, zone HUDs show no feat sentences or XP labels
+const b344 = await page.evaluate(async () => { const r = {}; document.querySelectorAll('.fly').forEach(e => e.remove()); comboT = 0; comboN = 0; tapAt = { x: 100, y: 300, t: Date.now(), act: '' };
+  const a = { v: 1, d: TODAY, xp: 100, st: {}, b: {}, fx: [], ch: 0, gold: 0, tier: 0 }, b = { ...a, xp: 110 }, c = { ...a, xp: 120 }; window.__quietPop = 0;
+  hitDiff(a, b); hitDiff(b, c); r.combo = [...document.querySelectorAll('.fly')].some(e => /×2 COMBO/.test(e.textContent)) && comboN === 2;
+  const wk = ensureWeek(weekShift(THIS_WEEK, -1)), keep = JSON.stringify(wk.review || null), keepC = JSON.stringify(R_().chests); wk.review = { ...(wk.review || {}), done: TODAY }; commit({ skipXp: true });
+  r.reviewChest = !!R_().chests['rv:' + weekShift(THIS_WEEK, -1)]; wk.review = JSON.parse(keep); R_().chests = JSON.parse(keepC); commit({ skipXp: true });
+  r.mq = mqOpts().every(x => x.split(' ').length <= 6);
+  go('gym'); await new Promise(z => setTimeout(z, 120)); const z = document.querySelector('#view .zhud')?.innerText || ''; r.hud = !/feat|closest|XP/.test(z);
+  go('today'); document.querySelectorAll('.fly').forEach(e => e.remove()); return r; });
+ok('fun, not words: combo chain fly, review loot, short money quests, quiet zone HUDs', Object.values(b344).every(v => v === true), JSON.stringify(b344));
 // b342: one app, not seven sites — the same sheet looks the same from every page (card, title, close, button, field, font); the bottom bar and tab bars keep one shape (only the page colour changes);
 // every tab fits on screen; Gym puts the workout before the extras, its tabs fit, and the hold button lets a thumb scroll
 const b342 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), cs = (e, p) => e ? getComputedStyle(e)[p] : 'none';

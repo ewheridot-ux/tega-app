@@ -940,7 +940,6 @@ html body #app .seg:not(#z):not(#zz) button.on::before,html body #app .seg:not(#
 #app .qh{display:flex;align-items:center;gap:8px;margin:18px 0 9px;min-width:0}
 #app .hdr .qh{margin:0}
 #app .qh-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 9px;border-radius:9px;background:var(--qc);color:var(--qcT);font:800 12px/1 Manrope,-apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 4px 16px color-mix(in srgb,var(--qc) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.35);white-space:nowrap;text-shadow:none}
-#app .qh-tier{font:800 10px/1 Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--qc);opacity:.75}
 #app .qh-r{margin-left:auto;font:700 12px/1.2 Manrope,system-ui,sans-serif;color:var(--qc);text-align:right}
 html body #app .qt:not(#z) :is(.check,.t3,.qrow,.q-row){border:1px solid color-mix(in srgb,var(--qc) 28%,transparent)!important;border-left:4px solid var(--qc)!important;background:linear-gradient(90deg,color-mix(in srgb,var(--qc) 11%,transparent),color-mix(in srgb,var(--qc) 3%,transparent))!important;border-radius:12px!important;box-shadow:none!important}
 html body #app .qt:not(#z) :is(.check,.t3,.qrow,.q-row).on{background:color-mix(in srgb,var(--qc) 18%,transparent)!important}
@@ -971,10 +970,20 @@ html body #app .ql-line.qt-boss:not(#z){border:1px solid color-mix(in srgb,var(-
 #app .soc-chips button{border:0;border-radius:99px;padding:7px 12px;background:rgba(255,255,255,.08);color:var(--fg);font:700 13px Manrope,system-ui,sans-serif}
 #app .soc-chips button.solo{background:none;color:var(--muted)}
 /* goal check */
-#app .gs-card .gs-r{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+#app .gs-card{padding:6px 12px}
+#app .gs-card .gs-r{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
 #app .gs-card .gs-r:last-child{border-bottom:0}
-#app .gs-card .gs-r small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
-#app .gs-card .gs-was{text-decoration:line-through;opacity:.7}
+#app .gs-card .gs-r b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .gs-card .gs-r s{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+#app .gs-card .gs-x{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--fg);font-size:15px}
+#app .qcombo{display:flex;gap:4px;align-items:center;margin:0 0 8px}
+#app .qcombo i{width:18px;height:6px;border-radius:3px;background:rgba(79,168,255,.2)}
+#app .qcombo i.on{background:#4fa8ff}
+#app .qcombo b{font-size:12px;margin-left:6px;color:#4fa8ff}
+/* b344: words out, game in. How-to text is gone — the screen should explain itself. Only real info (alerts, numbers, status) stays, marked .note. */
+#app .help:not(.note), body>.modal .help:not(.note){display:none!important}
+.fly.fly-combo{color:#ffd23c;font-weight:900;letter-spacing:.04em;text-shadow:0 0 12px rgba(255,190,40,.7),0 2px 0 #000}
+#app .gr-l span{line-height:17px;height:17px;overflow:hidden}   /* b344: the ⏳ emoji can't nudge the rings card's height while it loads */
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -2560,7 +2569,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b343';
+const BUILD='b344';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -3016,6 +3025,9 @@ function gameSnap(){ const g={v:1, d:TODAY, xp:computeXP(), st:{}, b:{}, fx:[], 
 // the baseline after a load: the snapshot saved with your data (so changes since last time still pop), else now
 function gameBase(fresh){ try { const o=S.rpg&&S.rpg.snap; if (!fresh && o && o.v===1 && o.b) return o; } catch(e){} return fresh ? gameSnap() : null; }  // null → the first change only sets the baseline (no pops on a first install)
 const fmtHit=(n,u)=>u==='$'?money0(n):u==='w'?Math.round(gShowW(n)).toLocaleString()+' '+gU():Math.round(n).toLocaleString();
+/* b344: chain combo — clear things back-to-back (within 90 s) and a counter climbs ×2, ×3… with a rising blip. Pure fun: XP is unchanged. */
+let comboN=0, comboT=0;
+function comboBump(){ const now=Date.now(); comboN=now-comboT<90000?comboN+1:1; comboT=now; return comboN; }
 function hitDiff(a, b){ const L=[]; let boss=false, crit=false; const sameDay=a.d===b.d;
   if (b.xp<a.xp && sameDay){ hitUndo(); try { SFX.play('undo'); } catch(e){} return; }   // an undo: take back the last hits instead of popping
   const dx=b.xp-a.xp, dg=(b.gold||0)-(a.gold||0); if (dx>0||dg>0) L.push({ic:'✦', t:[dx>0?`+${dx} XP`:'', dg>0?`+${dg} 💰`:''].filter(Boolean).join(' · '), k:'xp'});
@@ -3029,7 +3041,8 @@ function hitDiff(a, b){ const L=[]; let boss=false, crit=false; const sameDay=a.
   if ((b.ch||0)>(a.ch||0)) L.push({ic:'🎁', t:b.ch-a.ch>1?`${b.ch-a.ch} chests`:'Chest earned', k:'loot'});
   if ((b.tier||0)>(a.tier||0)) L.push({ic:'🏆', t:`Season tier ${b.tier}`, k:'tier'});
   if (!L.length) return;
-  hitLog(L); if (window.__quietPop){ window.__quietPop=0; return; } hitShow(L); hitSound(L, dx, dg); hitFly(L, dx); if (boss){ try { sprPlay('hype'); } catch(e){} }
+  const cN=dx>0&&sameDay?comboBump():0;
+  hitLog(L); if (window.__quietPop){ window.__quietPop=0; return; } hitShow(L); hitSound(L, dx, dg); hitFly(L, dx, cN); if (cN>=2) setTimeout(()=>SFX.combo(cN),180); if (boss){ try { sprPlay('hype'); } catch(e){} }
   /* big moments look big: a kill, loot, a season tier, a 100+ XP move or real money in */
   if (L.some(x=>x.k==='kill'||x.k==='tier') || dx>=100 || dg>=50) setTimeout(confetti,200); else if (crit) try { nat('haptic','heavy'); } catch(e){} }
 /* b338: game sounds — tiny synth blips (no files). Ambient audio session: the silent switch mutes them and music keeps playing. Settings → Sounds. */
@@ -3044,14 +3057,14 @@ const SFX=(()=>{ let ctx=null; const on=()=>{ try { return localStorage.getItem(
     level:()=>[392,523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.22,'triangle',.09)),
     loot:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,i*.05,.13,'triangle',.06)),
     undo:()=>tone(420,0,.14,'triangle',.04,200) };
-  const api={ on, play(k){ if (!on()) return; try { P[k]&&P[k](); } catch(e){} }, set(v){ try { localStorage.setItem('tega-sfx', v?'1':'0'); } catch(e){} if (v) api.play('coin'); }, last:'' };
+  const api={ on, play(k){ if (!on()) return; try { P[k]&&P[k](); } catch(e){} }, combo(n){ if (!on()) return; const b=440*Math.pow(1.12,Math.min(n,10)); try { tone(b,0,.06,'square',.045); tone(b*1.5,.05,.12,'square',.045); } catch(e){} }, set(v){ try { localStorage.setItem('tega-sfx', v?'1':'0'); } catch(e){} if (v) api.play('coin'); }, last:'' };
   const play0=api.play; api.play=k=>{ api.last=k; play0(k); };
   document.addEventListener('pointerdown', ()=>{ if (on()) ac(); }, {once:true, capture:true});   /* iPhone only lets sound start from a tap */
   return api; })();
 let tapAt={x:0,y:0,t:0,act:''};
 document.addEventListener('pointerdown', e=>{ const el=e.target.closest&&e.target.closest('[onclick]'); tapAt={x:e.clientX, y:e.clientY, t:Date.now(), act:el?el.getAttribute('onclick'):''}; }, true);
-function hitFly(L, dx){ if (Date.now()-tapAt.t>2500 || !tapAt.x) return; const big=dx>=50;
-  const parts=[...(dx>0?[[`+${dx} XP`,'xp']]:[]), ...L.filter(x=>/^(hit|crit|kill)$/.test(x.k)).slice(0,2).map(x=>[x.k==='kill'?'💀 KO':(x.t.match(/−\S+/)||[''])[0], x.k])];
+function hitFly(L, dx, cN){ if (Date.now()-tapAt.t>2500 || !tapAt.x) return; const big=dx>=50;
+  const parts=[...(dx>0?[[`+${dx} XP`,'xp']]:[]), ...(cN>=2?[[`×${cN} COMBO`,'combo']]:[]), ...L.filter(x=>/^(hit|crit|kill)$/.test(x.k)).slice(0,2).map(x=>[x.k==='kill'?'💀 KO':(x.t.match(/−\S+/)||[''])[0], x.k])];
   parts.forEach(([t,k],i)=>{ if (!t) return; const e=document.createElement('div'); e.className='fly fly-'+k+(big?' big':''); e.textContent=t;
     e.style.left=Math.max(40,Math.min(innerWidth-40,tapAt.x))+'px'; e.style.top=(tapAt.y-10-i*26)+'px'; e.style.animationDelay=(i*.08)+'s'; document.body.appendChild(e); setTimeout(()=>e.remove(),1300); });
   const act=tapAt.act; if (act) requestAnimationFrame(()=>requestAnimationFrame(()=>{ for (const el of document.querySelectorAll('[onclick]')) if (el.getAttribute('onclick')===act){ const t=el.closest('.t3,.check,.hdot,.qrow')||el; t.classList.remove('justdone'); void t.offsetWidth; t.classList.add('justdone'); setTimeout(()=>t.classList.remove('justdone'),700); break; } })); }
@@ -3540,7 +3553,7 @@ function dRoadmap(){
     ${tDone.length?infold('rt'+n,`${tDone.length} done`,'',`<div class="stack">${tDone.map(([t,i])=>tRow(t,i)).join('')}</div>`):''}
     ${infold('ro'+n,'Outcomes',`${p.outcomes.length}`,`<ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.6">${p.outcomes.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`)}
     <div class="gate"><div class="tag" style="color:var(--gold)">Exit gate</div><div style="font-weight:600">${esc(p.gate)}</div>
-      ${P.status==='active'?`<button class="btn good" style="margin-top:10px;width:100%;justify-content:center" onclick="dAdvance(${n})" ${gateReady?'':'disabled'}>${DPHASES[n]?`🚪 Gate cleared → start Phase ${n+1}`:'🏁 Gate cleared — DATUM is a design house'}</button>${gateReady?'':`<div class="help keep" style="margin-top:6px">${krOpen.length} key result${krOpen.length===1?'':'s'} left</div>`}`:P.status==='complete'?`<span class="chip" style="margin-top:8px">✓ cleared</span>`:''}</div>
+      ${P.status==='active'?`<button class="btn good" style="margin-top:10px;width:100%;justify-content:center" onclick="dAdvance(${n})" ${gateReady?'':'disabled'}>${DPHASES[n]?`🚪 Gate cleared → start Phase ${n+1}`:'🏁 Gate cleared — DATUM is a design house'}</button>${gateReady?'':`<div class="help keep note" style="margin-top:6px">${krOpen.length} key result${krOpen.length===1?'':'s'} left</div>`}`:P.status==='complete'?`<span class="chip" style="margin-top:8px">✓ cleared</span>`:''}</div>
   </div>
   <div class="card sec" style="padding:4px 18px">${infold('rsys','Runs through every phase',`${DSYSTEMS.length} systems`,`<div class="grid g3">${DSYSTEMS.map(([a,d])=>`<div style="font-size:13px"><b>${a}</b><div class="sub">${d}</div></div>`).join('')}</div>`)}</div>`;
 }
@@ -3567,7 +3580,7 @@ function benchEndSheet(){
   let m=document.getElementById('bench-end'); if(!m){ m=document.createElement('div'); m.id='bench-end'; document.body.appendChild(m); }
   m.className='modal'; m.innerHTML=`<div class="card"><div class="row between" style="margin-bottom:6px"><span class="tag">End session · ${p.id} ${esc(p.name)}</span><button class="x" onclick="document.getElementById('bench-end').remove()">✕</button></div>
     <h2 style="font-size:24px;font-weight:800;letter-spacing:-.03em">${fmtMins(mins)} on the bench.</h2>
-    ${mins>=240?`<div class="help keep" style="color:var(--warn);margin-top:4px">That's a long one — forgot to stop the clock? Fix the time below.</div>`:''}
+    ${mins>=240?`<div class="help keep note" style="color:var(--warn);margin-top:4px">That's a long one — forgot to stop the clock? Fix the time below.</div>`:''}
     <div class="row" style="gap:10px;margin-top:10px;flex-wrap:wrap;align-items:flex-end"><div><div class="tag" style="margin-bottom:6px">Time at the bench</div>${hmInputs('be', mins)}</div><div><div class="tag" style="margin-bottom:6px">or I started at</div><input id="be-start" class="inp" type="time" onchange="sessStartAt()" style="width:auto"></div></div>
     <div class="stack" style="margin-top:12px">
       <div><div class="tag" style="margin-bottom:6px">What did you do?</div><textarea id="be-did" class="inp" placeholder="carved the lingual side, checked margins on the model…"></textarea></div>
@@ -3617,7 +3630,7 @@ function pieceCard(D, p, full){
   const ta=(f,ph)=>`<textarea class="inp" onchange="dSetProto('${p.id}','${f}',this.value)" placeholder="${ph}">${esc(p[f]||'')}</textarea>`;
   return `${full==='bare'?'<div class="pc-body">':'<div class="card sec piece-full">'+head}
     ${stageRail(p)}
-    ${atCaster!==null?`<div class="help keep" style="margin:8px 0">🔥 At ${p.caster?`<a href="#" onclick="event.preventDefault();cstGo(${JSON.stringify(p.caster).replace(/"/g,'&quot;')})" style="color:inherit;text-decoration:underline">${esc(p.caster)}</a>`:'the caster'} since ${nice(p.sentOn)} · day ${atCaster}${p.material?` · ${esc(p.material)}`:''}</div>`:''}
+    ${atCaster!==null?`<div class="help keep note" style="margin:8px 0">🔥 At ${p.caster?`<a href="#" onclick="event.preventDefault();cstGo(${JSON.stringify(p.caster).replace(/"/g,'&quot;')})" style="color:inherit;text-decoration:underline">${esc(p.caster)}</a>`:'the caster'} since ${nice(p.sentOn)} · day ${atCaster}${p.material?` · ${esc(p.material)}`:''}</div>`:''}
     ${brief?`<div class="brief"><div class="tag">Brief from ${brief.from}</div>${brief.lessons?`<div>${esc(brief.lessons)}</div>`:''}${brief.problems?`<div class="sub" style="margin-top:4px">Problems last time: ${esc(brief.problems)}</div>`:''}</div>`:''}
     ${p.next?`<div class="row" style="gap:8px;margin:8px 0"><span class="chip" style="background:var(--fg);color:var(--bg)">Next</span><span>${esc(p.next)}</span></div>`:''}
     ${artDatumBlock(p)}
@@ -3753,7 +3766,7 @@ function dMoney0(){
   <div class="card sec" style="padding:4px 18px">${infold('mprice','Pricing calculator',`${money0(withMargin)}`,`<div class="help keep" style="margin-bottom:8px"><b>Price = materials + casting + (bench hours × rate) + margin</b></div>
       <div class="settings">${[['metal','Metal + consumables $'],['casting','Casting $'],['consum','Packaging / misc $'],['hours','Bench hours'],['rate','Hourly rate $'],['margin','Margin (0.35 = 35%)']].map(([k,l])=>`<label>${l}<input class="inp num" type="number" step="any" value="${s[k]}" onchange="ensureDatum().pricing['${k}']=+this.value||0;commit({skipXp:true})"></label>`).join('')}</div>
       <div class="row" style="margin-top:10px;gap:16px"><div class="stat"><b class="num">${money0(price)}</b><small>cost + labor</small></div><div class="stat"><b class="num" style="color:var(--good)">${money0(withMargin)}</b><small>price</small></div><div class="stat"><b class="num">${money0(withMargin*(1-S.money.s.taxRate)-price)}</b><small>profit after 32.2% tax</small></div></div>
-      <div class="help keep" style="margin-top:8px">Market check from the Q4 plan: silver single $50–90 · silver 6-top $250–450 · 10k gold 6-top $900–1,800. Rule: one sale must cover its own cost plus ~$40/hr <i>after</i> the tax set-aside.</div>`)}</div>`;
+      <div class="help keep note" style="margin-top:8px">Market check from the Q4 plan: silver single $50–90 · silver 6-top $250–450 · 10k gold 6-top $900–1,800. Rule: one sale must cover its own cost plus ~$40/hr <i>after</i> the tax set-aside.</div>`)}</div>`;
 }
 function dBuy(id){ const e=ensureDatum().expenses.find(e=>e.id===id); e.status='purchased'; e.actual=e.actual??e.planned; e.date=e.date||TODAY; const d=ensureDay(TODAY); d.habits.expense=true; commit(); toast(`Logged ${money0(e.actual)} — deductible. Fix the real cost if it differs.`); }
 function dSetExp(id,f,v){ const e=ensureDatum().expenses.find(e=>e.id===id); e[f]=v; commit({skipXp:true}); }
@@ -3769,7 +3782,7 @@ function dOrders(){
     ${infold('oadd','New order','',`<form class="inline" onsubmit="return dAddOrder(event)"><input class="inp" placeholder="who (name / IG)" required><input class="inp" placeholder="spec — teeth, metal, finish" required><input class="inp num" type="number" placeholder="price $" style="max-width:100px" required><input class="inp" type="date" style="max-width:150px"><button class="btn sm">+ Order</button></form>`)}
     ${infold('ohelp','Who to ask first','',`<div class="help">First customers, in order of warmth: models, photographers and stylists you already work with (founder's price; one free set for a shoot) → friends of friends from Instagram → TikTok DMs. 50% deposit on order, 50% before shipping. Every deposit is Schedule C income — same 32.2% rule.</div>`)}
   </div>
-  <div class="card sec" style="padding:4px 18px">${infold('ocon','Contacts',`${D.contacts.length}`,`<div class="stack">${D.contacts.map(c=>`<div class="row between" style="font-size:13px" data-hold="contact:${c.id}"><span><b>${esc(c.name)}</b> <span class="chip">${esc(c.role)}</span> <span class="sub">${esc(c.note||'')}</span></span><button class="x" onclick="dDelContact('${c.id}')">✕</button></div>`).join('')||'<div class="empty">No contacts yet. Start with the 2 dental labs and 2 casting houses from Phase A.</div>'}</div>
+  <div class="card sec" style="padding:4px 18px">${infold('ocon','Contacts',`${D.contacts.length}`,`<div class="stack">${D.contacts.map(c=>`<div class="row between" style="font-size:13px" data-hold="contact:${c.id}"><span><b>${esc(c.name)}</b> <span class="chip">${esc(c.role)}</span> <span class="sub">${esc(c.note||'')}</span></span><button class="x" onclick="dDelContact('${c.id}')">✕</button></div>`).join('')||'<div class="empty">No contacts yet.</div>'}</div>
     <form class="inline" style="margin-top:8px" onsubmit="return dAddContact(event)"><input class="inp" placeholder="name" required><select class="inp" style="width:auto">${['lead','customer','supplier','caster','collaborator'].map(r=>`<option>${r}</option>`).join('')}</select><input class="inp" placeholder="note — how you met, what they want"><button class="btn sm">+ Contact</button></form>`)}</div>`;
 }
 function dAddOrder(e){ e.preventDefault(); const [who,spec,price,due]=e.target.querySelectorAll('input'); ensureDatum().orders.push({id:uid(),who:who.value.trim(),spec:spec.value.trim(),price:+price.value||0,deposit:0,status:'inquiry',opened:TODAY,due:due.value||''}); commit({skipXp:true}); return false; }
@@ -4076,7 +4089,7 @@ function renderEvo(l){
     <h2 style="font-size:24px;margin:2px 0 4px">Level ${evoLevel(l)} · ${LEVELS[l-1]}</h2>
     <div class="sub" style="margin-bottom:12px">You leveled up. Pick one piece — it stays with you. Three paths, your call.</div>
     <div class="evo-opts">${['M','E','D'].map(k=>`<button class="evo-opt" onclick="pickEvo(${l},'${k}')"><div>${avatarSVG(l,'smile',110,S.evo||{},opts[k])}</div><b style="color:${PATHS[k].color}">${PATHS[k].icon} ${PATHS[k].name}</b><span>${esc(opts[k].name)}</span></button>`).join('')}</div>
-    <div class="row between" style="margin-top:10px"><span class="help keep">Evolution ${l-1} of ${LEVELS.length-1}</span><button class="btn ghost sm" onclick="evoSnooze=true;closeEvo()">Decide later</button></div></div>`;
+    <div class="row between" style="margin-top:10px"><span class="help keep note">Evolution ${l-1} of ${LEVELS.length-1}</span><button class="btn ghost sm" onclick="evoSnooze=true;closeEvo()">Decide later</button></div></div>`;
   confetti();
 }
 function closeEvo(){ const m=document.getElementById('evo'); if(m) m.remove(); }
@@ -4092,7 +4105,7 @@ function nextUp(){
   const strip=(ic,title,sub,act,tone,hold)=>`<button class="nextup sec" ${hold?`data-hold="${hold}"`:''} onclick="${act}" style="${tone?`box-shadow:inset 3px 0 0 ${tone}`:''}"><span class="nu-ic">${ic}</span><span class="nu-t"><b>${title}</b><small>${sub}</small></span><span class="nu-go">›</span></button>`;
   if (S.gym?.live) return (Date.now()-S.gym.live.t0)>3*3600e3 ? strip('💪','Unfinished workout','Finish or discard it','go(\'gym\')','var(--warn)') : strip('💪','Workout in progress','Resume','gLiveOpen()','var(--good)');
   const sh=shieldOffer(); if (sh) return strip('🛡️','Yesterday was missed — use a shield?',`Keeps your streak alive · ${shieldsLeft()} left`,`useShield('${sh}')`,'var(--accent2)');
-  const rs=resetDue(); if (rs && (S.rsSnooze||{})[rs]!==TODAY) return `<div class="sr-strip sec"><button class="nextup" onclick="openReview('${rs}')" style="box-shadow:inset 3px 0 0 var(--accent2)"><span class="nu-ic">🔁</span><span class="nu-t"><b>Sunday Review</b><small>Recap, grade, plan next week · 3 min · +50 XP</small></span><span class="nu-go">›</span></button><button class="mm-dis" aria-label="Dismiss" onclick="(S.rsSnooze ||= {})['${rs}']=TODAY;commit({skipXp:true})">✕</button></div>`;
+  const rs=resetDue(); if (rs && (S.rsSnooze||{})[rs]!==TODAY) return `<div class="sr-strip sec"><button class="nextup" onclick="openReview('${rs}')" style="box-shadow:inset 3px 0 0 var(--accent2)"><span class="nu-ic">🔁</span><span class="nu-t"><b>Sunday Review</b><small>3 min · 🎁 inside</small></span><span class="nu-go">›</span></button><button class="mm-dis" aria-label="Dismiss" onclick="(S.rsSnooze ||= {})['${rs}']=TODAY;commit({skipXp:true})">✕</button></div>`;
   const todo=C.find(c=>c.got && openMoves(c).length);
   if (todo){ const n=openMoves(todo).length; return strip('💵',`${money0(todo.amt)} landed · ${n} move${n===1?'':'s'}`,`Tax Buffer first: ${money0(todo.split.tax)}`,"moneyTab='waterfall';go('money')",'var(--good)'); }
   const late=C.filter(c=>!c.got && c.d<TODAY).sort((a,b)=>a.d.localeCompare(b.d))[0];
@@ -4220,7 +4233,7 @@ function artDetach(aid){ const a=(S.art||[]).find(x=>x.id===aid); if (!a) return
 function artAttach(aid, pid){ const a=(S.art||[]).find(x=>x.id===aid); if (!a) return; a.proto=pid; gSheetClose(); commit({skipXp:true}); toast(`Sketch attached to ${pid}`); }
 function artPickFor(pid){ const A=(S.art||[]).filter(a=>a.proto!==pid && (a.imgs||[]).length).sort((a,b)=>a.d<b.d?1:-1), free=A.filter(a=>a.proto==='datum'), other=A.filter(a=>a.proto&&a.proto!=='datum'), rest=A.filter(a=>!a.proto);
   const grid=(L,lab)=>L.length?`<div class="tag" style="margin:12px 0 6px">${lab} · ${L.length}</div><div class="ds-pick">${L.map(a=>`<button onclick="artAttach('${a.id}','${pid}')" aria-label="Attach ${esc(a.title||'sketch')}"><img src="${BLOBURL}${a.imgs[a.imgs.length-1]}" alt="" loading="lazy">${a.proto&&a.proto!=='datum'?`<i>${esc(a.proto)}</i>`:''}</button>`).join('')}</div>`:'';
-  gSheet(`<span class="tag">Attach a sketch to ${esc(pid)}</span><button class="btn" style="width:100%;justify-content:center;margin-top:10px" onclick="gSheetClose();openArtAdd('${pid}')">＋ New sketch</button>${A.length?grid(free,'Not on a piece yet')+grid(other,'On another piece (moves here)')+grid(rest,'Other art'):`<div class="help" style="margin-top:8px">No sketches yet. Add one in Content → Art.</div>`}`); }
+  gSheet(`<span class="tag">Attach a sketch to ${esc(pid)}</span><button class="btn" style="width:100%;justify-content:center;margin-top:10px" onclick="gSheetClose();openArtAdd('${pid}')">＋ New sketch</button>${A.length?grid(free,'Not on a piece yet')+grid(other,'On another piece (moves here)')+grid(rest,'Other art'):`<div class="help note" style="margin-top:8px">No sketches yet. Add one in Content → Art.</div>`}`); }
 function artStats(){ const A=S.art||[], wk=A.filter(a=>isoWeek(a.d)===THIS_WEEK).length, last=A.map(a=>a.d).sort().pop()||''; return {n:A.length, wk, last, gap:last?daysBetween(last,TODAY):null, today:A.filter(a=>a.d===TODAY).length}; }
 function vArt(){
   const A=(S.art||[]).slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0), st=artStats(), list=A.filter(a=>artFilter!=='datum'||!!a.proto), nDatum=A.filter(a=>a.proto).length;
@@ -5019,9 +5032,9 @@ function lrTree(x){ const st=lrSteps(x); if (!st.length && x.kind!=='custom') re
    things in your head), a boss that's ready, the next step where you left off, and a subject you've let slide for a week. Each says what
    it's worth. The week row shows the days you learned (Daily 10). */
 function lrCoach(){ try { const live=lrSubs().filter(x=>!x.archived&&x.kind!=='project'), due=lrDue().length, on=lrActDays().has(TODAY), st=lrStreak(), E=LR_PROOF_EVERY, acts=[];
-  if (due) acts.push({ic:'🃏', t:`Review ${due} card${due===1?'':'s'}`, s:`~${Math.max(1,Math.round(due*.3))} min · +${due*LX.card} XP`, go:'lrReview()'});
+  if (due) acts.push({ic:'🃏', t:`Review ${due} card${due===1?'':'s'}`, s:`~${Math.max(1,Math.round(due*.3))} min`, go:'lrReview()'});
   for (const x of live){ const dn=lrSteps(x).filter(z=>z.done).length, k=Math.floor(dn/E); if (k>=1 && !((x.proofs||{})[k]||{}).done){ acts.push({ic:'⚔️', t:`Proof of skill · ${x.name}`, s:`chapter ${k} boss · +${LX.proof} XP`, go:`lrTab='${x.id}';go('learn');setTimeout(()=>lrNode('${x.id}','P${k}'),160)`}); break; } }
-  const c=lrContinue(); if (c) acts.push({ic:'▶', t:c.s.t, s:`${c.x.name}${lrMeta(c.x,c.s)?` · ${lrMeta(c.x,c.s)}`:''} · +${LXP.lesson} XP`, go:'lrContinueGo()'});
+  const c=lrContinue(); if (c) acts.push({ic:'▶', t:c.s.t, s:`${c.x.name}${lrMeta(c.x,c.s)?` · ${lrMeta(c.x,c.s)}`:''}`, go:'lrContinueGo()'});
   const sl=live.map(x=>({x, d:lrLastAct(x), s:lrSteps(x).find(z=>!z.done)})).filter(o=>o.s && (!c||o.x.id!==c.x.id) && (!o.d || daysBetween(o.d,TODAY)>=7)).sort((p,q)=>(p.d||'').localeCompare(q.d||''))[0];
   if (sl) acts.push({ic:sl.x.icon||'✦', t:`${sl.x.name} · ${sl.s.t}`, s:sl.d?`untouched for ${daysBetween(sl.d,TODAY)} days — keep it alive`:'not started yet — one step gets it going', go:`lrGoNext('${sl.x.id}');setTimeout(()=>lrNode('${sl.x.id}','${sl.s.id}'),140)`});
   const wk=weekDays(THIS_WEEK), A=lrActDays(), n=wk.filter(k=>A.has(k)).length, goal=(S.learn||{}).wkGoal||5;
@@ -5256,7 +5269,7 @@ function renderReset(){
        <div class="stack" style="gap:4px;margin-top:10px;font-size:13px">${MOVES.filter(([k])=>sp[k]>0).map(([k,l,,ic])=>`<div class="row between"><span>${ic} ${k==='ret'&&sp.retLabel?esc(sp.retLabel):l}</span><b class="num">${money0(sp[k])}</b></div>`).join('')}<div class="row between" style="border-top:1px solid var(--line,rgba(128,128,128,.25));padding-top:6px;margin-top:4px"><span>Stays for bills + flex</span><b class="num">${money0(sp.stay)}</b></div></div></div>`:`<div class="empty" style="margin-bottom:12px">No checks on the schedule.</div>`}
      ${F?`<div class="row between" style="font-size:14px;margin-bottom:8px"><span>Spending money left</span><b class="num" style="color:${F.left<0?'var(--bad)':'var(--fg)'}">${money0(F.left)}</b></div>`:''}
      ${soon.length?`<div class="tag" style="margin:12px 0 6px">Due in the next week</div><div class="stack" style="gap:4px;font-size:13px">${soon.slice(0,5).map(x=>`<div class="row between"><span style="min-width:0">${esc(x.text)}</span><span class="sub">${nice(x.d)}</span></div>`).join('')}</div>`:''}
-     <div class="help keep" style="margin-top:14px">Locking: ${[nCarry&&`${nCarry} carried to next week`,nQ&&`${nQ} turned into quest${nQ===1?'':'s'}`,nPush&&`${nPush} deadline${nPush===1?'':'s'} pushed a week`,nKill&&`${nKill} quest${nKill===1?'':'s'} deleted`,rv.oneThing&&`one thing set`].filter(Boolean).join(' · ')||'nothing changes except the week is marked reviewed'}.${rv.done?'':' +50 XP.'}</div>`,
+     <div class="help keep note" style="margin-top:14px">Locking: ${[nCarry&&`${nCarry} carried to next week`,nQ&&`${nQ} turned into quest${nQ===1?'':'s'}`,nPush&&`${nPush} deadline${nPush===1?'':'s'} pushed a week`,nKill&&`${nKill} quest${nKill===1?'':'s'} deleted`,rv.oneThing&&`one thing set`].filter(Boolean).join(' · ')||'nothing changes except the week is marked reviewed'}.${rv.done?'':' +50 XP.'}</div>`,
   ];
   m.className='modal'; m.innerHTML=`<div class="card ci-card"><div class="row between" style="margin-bottom:8px"><span class="tag" style="color:var(--accent2)">Weekly reset · ${rsStep+1}/4</span><button class="x" onclick="closeReset()" aria-label="Close">✕</button></div>${steps[rsStep]}
     <div class="row between" style="margin-top:16px">${rsStep>0?`<button class="btn ghost sm" onclick="rsStep--;renderReset()">‹ Back</button>`:'<span></span>'}${rsStep<3?`<button class="btn" onclick="rsStep++;renderReset()">Next ›</button>`:`<button class="btn good" onclick="finishReset()">🔒 Lock the week</button>`}</div></div>`;
@@ -5432,9 +5445,9 @@ function vToday(){
   const mood = isToday && (t3done===3 || landedNow) ? 'hype' : moodFor(curDay);
   const vibe = vibeFor(curDay), dots = weekDays(w);
   const winsBlock = `<div class="tag" style="margin:14px 0 6px">Win from ${isToday?'today':'this day'}</div>
-      <form class="inline" onsubmit="return addWin(event)"><input class="inp" id="winInput" maxlength="140" placeholder="e.g. sent 3 proposals · went to gym when I didn't want to" autocomplete="off"><button class="btn">+ Win</button></form>
+      <form class="inline" onsubmit="return addWin(event)"><input class="inp" id="winInput" maxlength="140" placeholder="What did you win?" autocomplete="off"><button class="btn">+ Win</button></form>
       <div class="stack" style="margin-top:8px">${S.wins.filter(x=>x.d===curDay).map(x=>`<div class="check on" style="cursor:default" data-hold="win:${x.id}"><div class="box">★</div><div class="txt" style="text-decoration:none;color:var(--fg)">${esc(x.text)}</div><button class="x" onclick="delWin('${x.id}')">✕</button></div>`).join('')}</div>`;
-  const habitsBlock = `${qHead('daily','🔁','Dailies',`${hdone}/${S.habits.length} · ${hdone===S.habits.length&&hdone?`perfect day +${XP.dayBonus} ✓`:`+${XP.habit} each`}`)}
+  const habitsBlock = `${qHead('daily','🔁','Dailies',`${hdone}/${S.habits.length}${hdone===S.habits.length&&hdone?' ✨':''}`)}
       <div class="hrow">${S.habits.filter(h=>!travelPaused(d).includes(h.id)).map(h=>{ const road=h.id==='datum'&&awayOn(curDay); return `<button class="hdot ${d.habits[h.id]?'on':''}" onclick="${road&&!d.habits[h.id]?'roadOpen()':`toggleHabit('${h.id}')`}" aria-pressed="${!!d.habits[h.id]}" aria-label="${esc(h.name)}"><i>${road?'✈️':h.icon}</i><small>${road?'Road':esc(hShort(h))}</small></button>`; }).join('')}</div>`;
   return `${rescueCard()}
   <div class="hero sec" style="grid-template-columns:minmax(0,1fr);gap:16px">
@@ -5455,13 +5468,12 @@ function vToday(){
   <div class="card sec">
     <div class="hdr"><h2>${isToday?'Today':niceLong(curDay)}</h2>
       <div class="daynav"><button class="btn ghost sm" onclick="shiftDay(-1)">‹</button>${isToday?'':`<button class="btn ghost sm" onclick="curDay=TODAY;render()">today</button>`}<button class="btn ghost sm" onclick="shiftDay(1)" ${curDay>=TODAY?'disabled':''}>›</button></div></div>
-    ${isToday?autoToday():""}${qHead('main','⚔️','Main quests',`${t3done}/3${t3done===3?' · cleared 🔥':` · +${XP.top3} XP each`}`)}
+    ${isToday?autoToday():""}${qHead('main','⚔️','Main quests',`${t3done}/3${t3done===3?' 🔥':''}`)}
     <div class="top3 qt qt-main">${d.top3.map((t,i)=>`
       <div class="t3 ${t.done?'on':''}">
         <div class="n" data-hold="t3:${i}" onclick="toggleTop3(${i})">${t.done?'✓':i+1}</div>
         <textarea class="t3in" rows="1" placeholder="${['Money move','Build','Life'][i]}" onchange="setTop3(${i},this.value)" oninput="t3fit(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">${esc(t.text)}</textarea>
         ${trackSelect(t.track,`setTop3Track(${i},this.value)`)}
-        <span class="rw ${t.done?'got':''}" aria-hidden="true">${t.done?'✓':'+'}${XP.top3}</span>
       </div>`).join('')}</div>
     
     ${habitsBlock}${homeWins(isToday)}${isToday && hr>=17 ? `<button class="btn ${d.close?.at?'ghost':''}" style="width:100%;justify-content:center;margin-top:14px" onclick="closeDayOpen()">${d.close?.at?'🌙 Day closed · edit':'🌙 Close the day'}</button>` : ''}
@@ -5485,19 +5497,18 @@ function homeBoss(){ const B=homeBossPick(); if (!B) return `<div class="hboss d
       <small>${dmgToday?`−${Math.round(dmgToday)} HP today · `:''}hit it: ${esc(tip.toLowerCase())}</small></div></button>`; }
 /* b343: quests have tiers you can see — Main is legendary gold, Weekly epic purple, Side rare blue, Dailies common green, bosses red.
    Same colour, badge and check shape wherever a quest shows, so the kind of quest reads before the words do. */
-const QRAR={main:'Legendary',week:'Epic',side:'Rare',daily:'Common'};
-function qHead(t,ic,label,right){ return `<div class="qh qh-${t}"><span class="qh-pill"><span aria-hidden="true">${ic}</span>${label}</span><span class="qh-tier">${QRAR[t]||''}</span>${right?`<span class="qh-r num">${right}</span>`:''}</div>`; }
+function qHead(t,ic,label,right){ return `<div class="qh qh-${t}"><span class="qh-pill"><span aria-hidden="true">${ic}</span>${label}</span>${right?`<span class="qh-r num">${right}</span>`:''}</div>`; }
 /* b313: home shows quests again — side quests, this week (initiatives + money quest) and one season line; the old “More” fold is gone */
 function homeWins(isToday){ const L=S.wins.filter(x=>x.d===curDay);
-  if (!homeOpen.win && !L.length) return `<button class="btn ghost sm" style="margin-top:12px" onclick="homeOpen.win=true;render();setTimeout(()=>document.getElementById('winInput')?.focus(),60)">🏆 Log a win · +${XP.win} XP</button>`;
-  return `<div class="tag" style="margin:14px 0 6px">🏆 Win${L.length>1?'s':''} ${isToday?'today':'that day'} · +${XP.win} XP each</div>
-      <form class="inline" onsubmit="return addWin(event)"><input class="inp" id="winInput" maxlength="140" placeholder="e.g. went to gym when I didn't want to" autocomplete="off"><button class="btn">+ Win</button></form>
+  if (!homeOpen.win && !L.length) return `<button class="btn ghost sm" style="margin-top:12px" onclick="homeOpen.win=true;render();setTimeout(()=>document.getElementById('winInput')?.focus(),60)">🏆 Win</button>`;
+  return `<div class="tag" style="margin:14px 0 6px">🏆 Wins</div>
+      <form class="inline" onsubmit="return addWin(event)"><input class="inp" id="winInput" maxlength="140" placeholder="What did you win?" autocomplete="off"><button class="btn">+ Win</button></form>
       ${L.length?`<div class="stack" style="margin-top:8px">${L.map(x=>`<div class="check on" style="cursor:default" data-hold="win:${x.id}"><div class="box">★</div><div class="txt" style="text-decoration:none;color:var(--fg)">${esc(x.text)}</div></div>`).join('')}</div>`:''}`; }
 function homeQuests(){ const Q=questLogData(), WL=weekInits(THIS_WEEK), wk=week(THIS_WEEK), SB=seasonBoss(), T=seasonTrack(), se=season();
   const row=(on,txt,act,sub)=>`<div class="check ${on?'on':''}" onclick="${act}"><div class="box">${on?'✓':''}</div><div class="txt">${txt}${sub?` <span class="sub">· ${sub}</span>`:''}</div></div>`;
   const left=Math.max(0,daysBetween(TODAY,wRange(THIS_WEEK)[1]));
-  const wkH=(WL.length||Q.mq)?`<div class="qt-wrap qt-week">${qHead('week','📅','Weekly quests',`${Q.wDone}/${Q.wTot}${Q.weekly?' · ✓ cleared':` · 🎁 +60💰 · ${left?left+'d left':'last day'}`}`)}
-    <div class="stack qt qt-week">${(()=>{ const pg=i=>{ if (!i.src) return ''; const n=(wk.prog||{})[i.id] ?? wkProg(THIS_WEEK,i) ?? 0, t=wkTargetOf(i,THIS_WEEK); return t?`<span class="qpg"><i style="width:${Math.min(100,Math.round(n/t*100))}%"></i></span><span class="sub num">${Math.round(n*10)/10}/${t}</span>`:`<span class="sub">nothing booked</span>`; };
+  const wkH=(WL.length||Q.mq)?`<div class="qt-wrap qt-week">${qHead('week','📅','Weekly quests',`${Q.wDone}/${Q.wTot}${Q.weekly?' 🔥':` · ⏳${left}d`}`)}
+    <div class="stack qt qt-week">${(()=>{ const pg=i=>{ if (!i.src) return ''; const n=(wk.prog||{})[i.id] ?? wkProg(THIS_WEEK,i) ?? 0, t=wkTargetOf(i,THIS_WEEK); return t?`<span class="qpg"><i style="width:${Math.min(100,Math.round(n/t*100))}%"></i></span><span class="sub num">${Math.round(n*10)/10}/${t}</span>`:''; };
       const rows=[...WL.map(i=>[!!wk.inits[i.id],row(!!wk.inits[i.id],esc(i.text)+pg(i),`toggleInit('${THIS_WEEK}','${i.id}')`)]), ...(Q.mq?[[!!Q.mq.done,row(!!Q.mq.done,esc(Q.mq.text.replace(/^💰 /,'')),Q.mq.done?`questUndo('${Q.mq.id}')`:`questDone('${Q.mq.id}')`,'money quest')]]:[])];
       const todo=rows.filter(r=>!r[0]), done=rows.filter(r=>r[0]), all=homeOpen.wkAll, L=all?[...todo,...done]:todo.slice(0,4);   // open goals first, 4 at a glance
       return L.map(r=>r[1]).join('')+(rows.length>L.length||all?`<button class="btn ghost sm" style="width:100%" onclick="homeOpen.wkAll=!homeOpen.wkAll;render()">${all?'Show fewer':`Show all ${rows.length}${done.length?` · ${done.length} done`:''}`}</button>`:''); })()}</div></div>`
@@ -5599,7 +5610,7 @@ function vQuarter(){
     const ed = qEdit ? `<div class="kr-src" style="grid-column:1/-1"><select class="inp" onchange="setKrSrc(${args},this.value)" aria-label="Updates from">${srcOpts(k.src)}</select><span class="sub" style="font-size:12px;align-self:center">goal</span><input class="inp num" type="number" min="1" value="${k.target}" onchange="setKr(${args},'target',this.value)" aria-label="Target"></div>` : '';
     if (k.target===1) return `<div class="krl ${hit?'hit':''}"><button class="krbox ${hit?'on':''}" onclick="setKr(${args},'current',${hit?0:1})" aria-label="${hit?'Undo':'Mark done'}">${hit?'✓':''}</button><div class="krt">${name}${dueLab}</div>${qEdit?`<button class="x" onclick="delKr(${args})">✕</button>`:''}${ed}</div>`;
     if (hit && !qEdit) return `<div class="krl hit"><span class="krbox on">✓</span><div class="krt">${name}</div><span class="sub num">${k.unit==='$'?money0(k.current):k.current}</span></div>`;
-    return `<div class="krl ${qEdit?'ed':''}"><div class="krt">${name}<span class="row" style="gap:6px;flex-wrap:nowrap;min-width:0">${k.src?`<span class="krauto" title="Updates from ${esc(srcLab(k.src))}">🔗 ${esc((ksrc(k.src)||[])[2]||'auto')}</span>`:krAuto(k)?'<span class="krauto">auto</span>':''}${dueLab}</span>${bar(krPct(k),tColor(o.track))}${krMeta(k,q)}</div>
+    return `<div class="krl ${qEdit?'ed':''}"><div class="krt">${(k.gs||{}).dead?'💤 ':''}${name}<span class="row" style="gap:6px;flex-wrap:nowrap;min-width:0">${k.src?`<span class="krauto" title="Updates from ${esc(srcLab(k.src))}">🔗 ${esc((ksrc(k.src)||[])[2]||'auto')}</span>`:krAuto(k)?'<span class="krauto">auto</span>':''}${dueLab}</span>${bar(krPct(k),tColor(o.track))}${krMeta(k,q)}</div>
       <div class="krc">${qEdit?`<button class="btn ghost sm" onclick="bumpKr(${args},-1)" aria-label="Minus one">−</button>`:''}<input class="krv num" type="number" inputmode="decimal" value="${k.current}" onchange="setKr(${args},'current',this.value)" aria-label="Current value"><span class="sub num">/ ${k.unit==='$'?money0(k.target):k.target}</span><button class="btn sm" onclick="bumpKr(${args},1)" aria-label="Plus one">+</button>${qEdit?`<button class="x" onclick="delKr(${args})">✕</button>`:''}</div>${ed}</div>`; };
   return nav + gsTop + okrBanner(q,Q) + `
   <div class="card sec">
@@ -5610,18 +5621,18 @@ function vQuarter(){
   <div class="row between sec" style="flex-wrap:nowrap;gap:8px"><div class="seg" style="width:auto;flex:1">${[[false,'All'],[true,`Behind · ${nBehind}`]].map(([v,l])=>`<button class="${qBehind===v?'on':''}" style="flex:1" onclick="qBehind=${v};render()">${l}</button>`).join('')}</div><button class="btn ${qEdit?'':'ghost'} sm" onclick="qEdit=!qEdit;render()">${qEdit?'Done':'Edit'}</button></div>
   ${show.map(({o,p,st})=>{ const open=qOpen===o.id, t=T[o.track]||{}, hits=o.krs.filter(krHit).length;
     return `<div class="card sec objc" style="--tc:${tColor(o.track)}">
-      <button class="objh" onclick="qOpen=qOpen==='${o.id}'?null:'${o.id}';render()" aria-expanded="${open}"><span class="objt"><span>${tIcon(o.track)}</span><b>${esc(o.title)}</b></span><span class="objs"><span class="sub" style="${st==='well behind'?'color:var(--bad)':st==='behind'?'color:var(--warn)':st==='done'?'color:var(--good)':''}">${st}</span><b class="num">${Math.round(p*100)}%</b></span>
+      <button class="objh" onclick="qOpen=qOpen==='${o.id}'?null:'${o.id}';render()" aria-expanded="${open}"><span class="objt"><span>${tIcon(o.track)}</span><b>${esc(o.title)}</b></span><span class="objs"><b class="num" style="${st==='well behind'?'color:var(--bad)':st==='behind'?'color:var(--warn)':st==='done'?'color:var(--good)':''}">${st==='done'?'✓':Math.round(p*100)+'%'}</b></span>
         <span class="pace" style="grid-column:1/-1;margin-top:2px"><span class="bar" style="display:block;height:6px"><b style="width:${Math.round(p*100)}%;background:${tColor(o.track)}"></b></span><i style="left:${Math.round(elapsed*100)}%"></i></span></button>
       ${open?`<div class="objb">${o.track==='hustle'?`<button class="btn ghost sm" style="margin-bottom:8px" onclick="go('hustle')">${T.hustle.icon} Open ${esc(T.hustle.name)} ›</button>`:''}${o.why||o.done?`<div class="obj-why">${o.why?`<div><small>Why</small>${esc(o.why)}</div>`:''}${o.done?`<div><small>Done looks like</small>${esc(o.done)}</div>`:''}</div>`:''}
         ${qEdit?`<div class="row" style="gap:6px;flex-wrap:nowrap;margin-bottom:8px"><textarea class="inp grow" rows="1" style="flex:1;min-width:0" onchange="setObjTitle('q','${q}','${o.id}',this.value)" aria-label="Objective title">${esc(o.title)}</textarea><button class="btn danger sm" onclick="delObj('q','${q}','${o.id}')">Delete</button></div>`:`<div class="sub" style="margin-bottom:6px">${esc(t.name||'')} · ${hits}/${o.krs.length} key results hit</div>`}
         ${o.krs.filter(k=>qEdit||!krHit(k)||k.target===1).map(k=>kr(o,k)).join('')}
         ${!qEdit?o.krs.filter(k=>krHit(k)&&k.target!==1).map(k=>kr(o,k)).join(''):''}
-        ${o.krs.length?'':'<div class="empty">No key results yet. Tap Edit to add one.</div>'}
+        ${o.krs.length?'':'<div class="empty">No key results yet.</div>'}
         ${qEdit?`<form class="kr-add" onsubmit="return addKr(event,'q','${q}','${o.id}')"><div class="row" style="gap:6px;flex-wrap:nowrap"><input class="inp" style="flex:1;min-width:0" placeholder="new key result" required><input class="inp num" type="number" placeholder="target" style="width:76px" value="1" min="1"></div><div class="row" style="gap:6px;flex-wrap:nowrap"><select class="inp" style="flex:1;min-width:0">${srcOpts('')}</select><button class="btn sm">Add</button></div></form>`:''}
       </div>`:''}</div>`; }).join('') || `<div class="card sec"><div class="empty">${qBehind?'Nothing behind pace. Keep the load.':'No objectives yet.'}</div></div>`}
   ${qAdd?`<div class="card sec"><div class="row between" style="margin-bottom:8px"><h3>Add an objective</h3><button class="x" onclick="qAdd=false;render()">✕</button></div><form class="stack" onsubmit="qAdd=false;return addObj(event,'q','${q}')"><select class="inp" name="track">${TRACKS.map(t=>`<option value="${t.key}" ${qAddTrack===t.key?'selected':''}>${t.icon} ${t.name}</option>`).join('')}</select><input class="inp" name="title" placeholder="objective — the outcome, not the task" required><button class="btn">Add objective</button></form></div>`:`<button class="btn ghost sm sec" style="width:100%;justify-content:center" onclick="qAdd=true;render()">＋ Add an objective</button>`}
-  <button class="card sec qc-ban ${rv.closed?'done':''}" onclick="openQClose('${q}')"><span>🏁</span><span><b>${rv.closed?'Chapter closed · relive it':'Quarter Close'}</b><small>${rv.closed?nice(rv.closed):lastWeek?'it’s time — the victory lap for this chapter':`opens the last week of ${q}`}</small></span><i>›</i></button>
-  <details class="card sec fold" ${revOpen?'open':''} ontoggle="qRev=this.open" style="${rv.closed?'box-shadow:inset 0 0 0 1.5px var(--good)':''}"><summary><span>Quarterly review</span><span class="sub">${rv.closed?'✅ closed '+nice(rv.closed):lastWeek?'due now ›':'week of '+nice(addDays(qe,-3))+' ›'}</span></summary>
+  <button class="card sec qc-ban ${rv.closed?'done':''}" onclick="openQClose('${q}')"><span>🏁</span><span><b>${rv.closed?'Chapter closed · relive it':'Quarter Close'}</b><small>${rv.closed?nice(rv.closed):lastWeek?'🔓':'🔒'}</small></span><i>›</i></button>
+  <details class="card sec fold" ${revOpen?'open':''} ontoggle="qRev=this.open" style="${rv.closed?'box-shadow:inset 0 0 0 1.5px var(--good)':''}"><summary><span>Quarterly review</span><span class="sub">${rv.closed?'✅':lastWeek?'now ›':nice(addDays(qe,-3))+' ›'}</span></summary>
     <div class="review-q" style="margin-top:12px"><label>How does this chapter end? One line.</label><input class="inp" value="${esc(Q.chapter?.ending||'')}" placeholder="the sentence you'd write on the last page" onchange="setChapter('${q}','ending',this.value)"></div>
     <div class="help keep" style="margin:12px 0 10px">Score every key result first. Anything under 30% either gets cut or becomes <i>the</i> focus — never carried forward as-is.</div>
     ${[['hit','What actually moved the needle — and why?'],['miss','What did I keep not doing? What was the real reason?'],['change','Which goal was wrong (too big, too small, wrong track)?'],['next','If next quarter had one theme, what is it?']].map(([k,qq])=>`<div class="review-q"><label>${qq}</label><textarea class="inp" onchange="setQReview('${q}','${k}',this.value)">${esc(rv[k]||'')}</textarea></div>`).join('')}
@@ -5916,7 +5927,7 @@ function vBills(){
         ${recent.length?`<div class="bil-rec">${recent.map(t=>`<div class="row between"><span>${nice(t.d)} · ${esc(t.desc.slice(0,34))}</span><b class="num">${money0(t.amt)}</b></div>`).join('')}</div>`:''}
         <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px">${link(b)}${!b.auto?`<button class="btn ghost sm" onclick="billMark('${b.id}')">${S.money.billPaid[b.id]?'Undo paid':'Mark paid'}</button>`:''}</div>
         <label class="bil-amt">Monthly amount (feeds the waterfall)<input class="inp num" type="number" step="any" value="${b.amt}" onchange="billAmt('${b.id}',this.value)"></label>
-        <div class="help keep">Source: ${esc(b.src)}</div>`;
+        <div class="help keep note">Source: ${esc(b.src)}</div>`;
       return line(b, '$'+b.amt.toLocaleString('en-US',{minimumFractionDigits:b.amt%1?2:0,maximumFractionDigits:2}), sub, right, open, body); }).join('')}
   </div>
 
@@ -6139,7 +6150,7 @@ function mHistory0(E, P){
   if (mHist==='jobs'||mHist==='owed'){
     const L=jobs.filter(cf).filter(j=>mHist!=='owed'||['shot','invoiced'].includes(P[j.id]?.stage)).sort((a,b)=>b.start.localeCompare(a.start));
     body=[...new Set(L.map(j=>j.start.slice(0,4)))].map(y=>{ const ys=L.filter(j=>j.start.startsWith(y)); const hd=`<div class="mm-yh"><span class="tag">${y}</span><span class="sub num">${ys.reduce((a,j)=>a+j.days,0)} days${mHist==='owed'?` · ≈ ${money0(ys.reduce((a,j)=>a+(P[j.id].net-(P[j.id].part||0)),0))} owed`:''} ${y===TODAY.slice(0,4)||mHist==='owed'||mClient?'':'›'}</span></div>`, gr=(ys.length>6&&!mClient&&mHist!=='owed')?`<div class="mm-grid">${ys.slice(0,6).map(j=>mTile(j,P)).join('')}</div><details class="mm-more"><summary>Show ${ys.length-6} more</summary><div class="mm-grid">${ys.slice(6).map(j=>mTile(j,P)).join('')}</div></details>`:`<div class="mm-grid">${ys.map(j=>mTile(j,P)).join('')}</div>`; return y===TODAY.slice(0,4)||mHist==='owed'||mClient ? hd+gr : `<details class="mm-yd"><summary>${hd}</summary>${gr}</details>`; }).join('') || '<div class="empty">Nothing here.</div>';
-    if (mHist==='owed') body=`<div class="help keep" style="margin:0 4px 10px">From ${ME.ag}'s financial statement (${nice(stmtNow().asOf)}): every job here is invoiced but not paid yet.</div>`+body;
+    if (mHist==='owed') body=`<div class="help keep note" style="margin:0 4px 10px">From ${ME.ag}'s financial statement (${nice(stmtNow().asOf)}): every job here is invoiced but not paid yet.</div>`+body;
   } else {
     const L=E.filter(e=>(e.t===mHist||(mHist==='casting'&&(e.t==='selftape'||e.t==='digitals'))||(mHist==='test'&&e.t==='fitting'))&&cf(e)).sort((a,b)=>b.start.localeCompare(a.start));
     body=[...new Set(L.map(e=>e.start.slice(0,4)))].map(y=>{ const ys=L.filter(e=>e.start.slice(0,4)===y); return `<div class="card sec mm-list"><div class="row between mm-lab"><span class="tag">${y||'No date'}</span><span class="sub num">${ys.length}</span></div>${ys.map(mRow).join('')}</div>`; }).join('') || '<div class="empty">Nothing here.</div>';
@@ -6160,7 +6171,7 @@ function mClients(E){
       <small>${x.jobs[0]?parseD(x.jobs[0].start).toLocaleDateString('en-US',{month:'short',year:'numeric'}):''}${x.jobs.length>1?' → '+parseD(x.jobs[x.jobs.length-1].start).toLocaleDateString('en-US',{month:'short',year:'numeric'}):''}</small>
       ${x.rates.length?`<span class="mm-rh">${x.rates.map(r=>`<i class="num">${money0(r).replace(',000','k')}</i>`).join('')}</span>`:''}
       ${x.bk.length?`<small>Booked by ${esc(x.bk.join(', '))}</small>`:''}</button>`).join('')}</div>
-    <div class="help" style="padding:0 6px">Plus ${rest} brands you've cast or optioned for but not shot yet — they're in History.</div>${dreamCard()}`;
+    <div class="help note" style="padding:0 6px">Plus ${rest} brands you've cast or optioned for but not shot yet — they're in History.</div>${dreamCard()}`;
 }
 function mBook(E, P){
   const jobs=E.filter(e=>e.t==='job'&&e.s!=='cancelled'), yr=TODAY.slice(0,4);
@@ -6185,7 +6196,7 @@ function mBook(E, P){
     <details class="card sec fold mm-fold"><summary><span>Fees & chargebacks</span><span class="sub">›</span></summary><div class="more-in"><div class="card sec mm-list"><div class="tag mm-lab">Fees & chargebacks</div>${(st.chg||[]).map(c=>`<div class="mm-pay"><span class="num">${nice(c.d)}</span><span class="sub">${esc(c.desc)}</span><b class="num">${money0(c.amt)}</b><span></span></div>`).join('')}<div class="help" style="padding:6px 10px">Travel charges offset the travel ${ME.ag} added to those invoices. Marketing fee runs $60/month.</div></div></div></details>
     <div class="card sec"><div class="tag">${yr} so far</div>
       <div class="spc-rule" style="margin-top:8px"><div><b class="num">${money0(gy)}</b><small>booked${unk?` +${unk}?`:''}</small></div><div><b class="num">${money0(gy*0.8)}</b><small>≈ yours</small></div><div><b class="num" style="color:var(--good)">${money0(depY)}</b><small>in bank*</small></div></div>
-      <div class="help" style="margin-top:8px">*Bank feed starts in April. ${unk} job${unk===1?'':'s'} this year had no rate in the email.</div></div>
+      <div class="help note" style="margin-top:8px">*Bank feed starts in April. ${unk} job${unk===1?'':'s'} this year had no rate in the email.</div></div>
     <details class="card sec fold mm-fold"><summary><span>Rate card</span><span class="sub">›</span></summary><div class="more-in"><div class="card sec mm-list"><div class="tag mm-lab">Rate card · per day</div>${rates.map(([k,a,b,n])=>`<div class="mm-pay"><span>${esc(k)}</span><span class="sub">${n} job${n===1?'':'s'}</span><b class="num">${a===b?money0(a):money0(a)+'–'+money0(b).replace('$','')}</b><span></span></div>`).join('')}</div></div></details>
     <details class="card sec fold mm-fold mm-agents"><summary><b>Agents</b><span class="sub">${MODEL_AGENTS.length}</span></summary>${MODEL_AGENTS.map((a,i)=>`<details class="mm-ag"><summary><b>${esc(a.n)}</b><small>${esc(a.r)}</small></summary>${a.c.filter(c=>c.email||c.phone).map(c=>`<div class="mm-ct"><div style="min-width:0"><b>${esc(c.name)}</b>${c.title?`<small>${esc(c.title)}</small>`:''}</div><div class="mm-cv">${c.email?`<span>${esc(c.email)}</span>`:''}${c.phone?`<span class="num">${esc(c.phone)}</span>`:''}</div></div>`).join('')}</details>`).join('')}</details>`;
 }
@@ -6220,7 +6231,7 @@ function vOpen(id){ const x=V_().find(z=>z.id===id); if (!x) return; document.ge
     ${x.kind==='video'?`<video src="${vSrc(x.file)}" controls playsinline preload="metadata" ${x.thumb?`poster="${vSrc(x.thumb)}"`:''}></video>`:`<img src="${vSrc(x.file)}" alt="">`}
     <div class="vt-cats" style="margin-top:12px">${Object.entries(VCAT).map(([k,[ic,l]])=>`<button class="${x.cat===k?'on':''}" onclick="vRecat('${id}','${k}')">${ic} ${l}</button>`).join('')}</div>
     <button class="btn" style="width:100%;justify-content:center;margin-top:12px" onclick="vSend('${id}')">Send to your agent ›</button>
-    ${x.sent?`<div class="help" style="margin-top:6px;text-align:center">sent ${x.sent}×</div>`:''}</div>`;
+    ${x.sent?`<div class="help note" style="margin-top:6px;text-align:center">sent ${x.sent}×</div>`:''}</div>`;
   m.addEventListener('click',e=>{ if (e.target===m) m.remove(); }); document.body.appendChild(m); }
 function vRecat(id,k){ const x=V_().find(z=>z.id===id); if (!x) return; x.cat=k; commit({skipXp:true}); vOpen(id); }
 async function vSend(id){ const x=V_().find(z=>z.id===id); if (!x) return; if (!vHas()){ toast('Send it from your iPhone'); return; }
@@ -6235,7 +6246,7 @@ function vVault(){ try { vaultPurge(); } catch(e){}
   const quick=['selfie','tape'].map(k=>latest(k)).filter(Boolean);
   const mb=Math.round(A.reduce((a,x)=>a+(+x.size||0),0)/1048576);
   return `<div class="card sec"><div class="hdr"><h2>🎬 Tape vault</h2><button class="btn sm" onclick="vaultAdd()">＋ Move from Photos</button></div>
-    <div class="sub" style="font-size:12.5px">${A.length?`${A.length} saved${mb?` · ${mb>=1024?(mb/1024).toFixed(1)+' GB':mb+' MB'}`:''} · on this iPhone, out of your camera roll`:'Casting tapes, selfies and digitals you want to keep — without filling your camera roll.'}</div>
+    <div class="sub" style="font-size:12.5px">${A.length?`${A.length} saved${mb?` · ${mb>=1024?(mb/1024).toFixed(1)+' GB':mb+' MB'}`:''}`:'🎬 Tapes & digitals, off your camera roll'}</div>
     ${quick.length?`<div class="tag" style="margin:14px 0 6px">Send to agent</div><div class="row" style="gap:8px">${quick.map(x=>`<button class="btn ghost sm" onclick="vSend('${x.id}')">${VCAT[x.cat][0]} Latest ${x.cat==='tape'?'self-tape':'selfie'}</button>`).join('')}</div>`:''}
     ${A.length?`<div class="vt-cats" style="margin-top:14px">${[['all','All',A.length],...Object.entries(VCAT).map(([k,[ic,l]])=>[k,ic+' '+l,n(k)])].map(([k,l,c])=>`<button class="${vCat===k?'on':''}" onclick="vCat='${k}';render()">${l} <span class="num">${c}</span></button>`).join('')}</div>
       <div class="vt-grid">${L.map(x=>`<button class="vt-it" data-hold="vault:${x.id}" onclick="vOpen('${x.id}')">${x.thumb||x.kind==='photo'?`<img src="${vSrc(x.thumb||x.file)}" alt="" loading="lazy">`:`<i>${VCAT[x.cat]?.[0]||'🎬'}</i>`}${x.kind==='video'?`<b class="num">${x.dur?Math.floor(x.dur/60)+':'+String(Math.round(x.dur%60)).padStart(2,'0'):'▶'}</b>`:''}</button>`).join('')||'<div class="empty">Nothing here yet.</div>'}</div>`:''}
@@ -6566,7 +6577,7 @@ function vContent(){
       <div class="card sec"><div class="hdr"><h2>Pillar mix</h2><span class="sub">last 30 days · ${tot} post${tot===1?'':'s'}</span></div>
         <div class="ct-mix">${PILLARS.map(([k,l,ic,c])=>`<i style="flex:${byP[k]||0};background:${c}"></i>`).join('')||''}${tot?'':'<i style="flex:1;background:var(--card2)"></i>'}</div>
         <div class="ct-leg">${PILLARS.map(([k,l,ic,c])=>`<span><i style="background:${c}"></i>${ic} ${l} <b class="num">${byP[k]||0}</b></span>`).join('')}</div>
-        ${tot&&!byP.datum?`<div class="help" style="margin-top:8px">No Datum posts this month — a bench clip counts toward both content and the grillz track.</div>`:''}</div>${postedCard()}${logsCard()}`;
+        ${tot&&!byP.datum?`<div class="help note" style="margin-top:8px">No Datum posts this month — a bench clip counts toward both content and the grillz track.</div>`:''}</div>${postedCard()}${logsCard()}`;
   }
   if (ctTab==='create') return head + vCreate();
   if (ctTab==='ideas'){
@@ -6698,7 +6709,7 @@ function audCard(){
     <div class="au-age">${A.cities.slice(0,8).map(([c,n])=>`<div><span>${esc(c)}</span><i><b style="width:${Math.round(n/cmx*100)}%;background:var(--accent2)"></b></i><em class="num">${n}</em></div>`).join('')}</div>
     <div class="tag" style="margin:14px 0 6px">Countries</div>
     <div class="row" style="gap:6px">${A.countries.slice(0,8).map(([c,n])=>`<span class="chip">${esc(CC[c]||c)} <b class="num">${Math.round(n/Math.max(tot,igData().followers||0,A.countries.reduce((x,y)=>x+y[1],0))*100)}%</b></span>`).join('')}</div>
-    ${A.cities.find(c=>/los angeles/i.test(c[0]))?`<div class="help keep" style="margin-top:10px">${A.cities.find(c=>/los angeles/i.test(c[0]))[1]} followers already in LA — worth a post or two when you land in January.</div>`:''}</div>`;
+    ${A.cities.find(c=>/los angeles/i.test(c[0]))?`<div class="help keep note" style="margin-top:10px">${A.cities.find(c=>/los angeles/i.test(c[0]))[1]} followers already in LA — worth a post or two when you land in January.</div>`:''}</div>`;
 }
 function storiesCard(){
   const L=igStories(); if (!L.length) return '';
@@ -6821,7 +6832,7 @@ function taxDebtCard(){ const L=TD_(), tot=tdTotal(); let clr=null; try { clr=to
       <small>${money0(+t.amt||0)} tax${+t.pen?` + ${money0(+t.pen)} penalties & interest`:''}${paid?` · ${money0(paid)} paid`:''} · ${t.filed?'filed '+nice(t.filed):'not filed yet'}${P&&+P.mo>0?` · plan ${money0(+P.mo)}/mo`:''} ›</small></button>`; };
   return `<div class="card sec td-card"><div class="row between"><span class="tag">Old tax bills</span>${tot>0.5?`<b class="num" style="color:var(--bad)">${money0(tot)}</b>`:''}</div>
     ${L.length?L.map(row).join(''):`<div class="help keep" style="margin-top:6px">Owe for an earlier year? Add it — each check pays it right after your credit cards, and investing waits until it's $0.</div>`}
-    ${tot>0.5?`<div class="help keep" style="margin-top:8px">${clr?`Paid off by <b>${nice(clr)}</b> on the checks you're expecting.`:`Your expected checks don't clear it yet — set up a payment plan (tap a bill).`} Investing and the house fund wait until then.</div>`:''}
+    ${tot>0.5?`<div class="help keep note" style="margin-top:8px">${clr?`Paid off by <b>${nice(clr)}</b> on the checks you're expecting.`:`Your expected checks don't clear it yet — set up a payment plan (tap a bill).`} Investing and the house fund wait until then.</div>`:''}
     <form class="td-add" onsubmit="return tdAdd(event)"><input class="inp" name="yr" type="number" inputmode="numeric" min="2000" max="2099" placeholder="Year" required>
       <input class="inp" name="who" list="td-who" placeholder="IRS / state" required><datalist id="td-who"><option>IRS</option><option>Illinois</option><option>New York</option></datalist>
       <input class="inp" name="amt" type="number" inputmode="decimal" min="0" step="1" placeholder="Tax owed $" required><input class="inp" name="pen" type="number" inputmode="decimal" min="0" step="1" placeholder="Penalties + interest $">
@@ -6852,7 +6863,7 @@ function taxCard(){
   const T=taxState(), rec=T.rec, dInc=T.dInc, ded=T.ded, taxable=T.taxable, need=T.need, paid=T.paid, buf=T.buf, gap=T.gap, rv=((S.money.budget||{}).deductibles||[]).filter(x=>!x.ok&&(x.d||'')>=y+'-01-01').length;
   return `<div class="card sec tx-card"><div class="row between"><span class="tag">Taxes · since Jan 2026</span><span class="sub" style="font-size:12px">Jan 15 est. due</span></div>
     <div class="st-flow" style="margin-top:10px">${[['Modeling paid since Jan 1',rec],...(dInc?[['+ Datum sales',dInc]]:[]),['− write-offs',-ded],['× '+Math.round(s.taxRate*100)+'% on '+money0(taxable),need],['− estimated payments made',-paid],['− in your Tax Buffer',-buf],['= gap · 🐉 Tax Wyrm HP',gap]].map(([l,v])=>`<div><span>${l}</span><b class="num">${v<0?'−'+money0(-v).replace('−',''):money0(v)}</b></div>`).join('')}</div>
-    ${ded?`<div class="help keep" style="margin-top:8px;color:var(--good)">Write-offs cut what you owe by ${money0(Math.min(rec+dInc,ded)*s.taxRate)}.</div>`:''}${rv?`<button class="btn sm ghost" style="margin-top:8px" onclick="dedN=20;setDedFilter('review');setTimeout(()=>document.getElementById('dedList')?.scrollIntoView({behavior:'smooth'}),60)">${rv} write-off${rv===1?'':'s'} to confirm → lowers the tax</button>`:''}
+    ${ded?`<div class="help keep note" style="margin-top:8px;color:var(--good)">Write-offs cut what you owe by ${money0(Math.min(rec+dInc,ded)*s.taxRate)}.</div>`:''}${rv?`<button class="btn sm ghost" style="margin-top:8px" onclick="dedN=20;setDedFilter('review');setTimeout(()=>document.getElementById('dedList')?.scrollIntoView({behavior:'smooth'}),60)">${rv} write-off${rv===1?'':'s'} to confirm → lowers the tax</button>`:''}
     <div class="help" style="margin-top:8px">You're taxed when ${ME.ag} actually pays you, not when you shoot — so the $${Math.round(agencyOwed()).toLocaleString()} they still owe is taxed in the year it lands. ${pre?`${money0(pre)} landed before September, when the waterfall's set-aside started. `:''}Ask the CPA how much of this your ${ME.employer} W-2 withholding already covers.</div>
     <form class="ct-add" style="margin-top:10px" onsubmit="return wyrmFeed(event)"><input class="inp" type="number" min="1" step="1" inputmode="decimal" placeholder="$ just set aside for taxes"><button class="btn sm">Set aside</button></form></div>`;
 }
@@ -7033,13 +7044,13 @@ function vCircle(){
   const top=socTop(6).map(p=>p.name), ask=past.filter(e=>daysBetween(e.d,TODAY)<=10 && !(e.who||[]).length && !e.solo && !e.where && e.src!=='close the day').slice(0,3);
   const evRow=e=>`<div class="ag-r" style="cursor:default" data-hold="socev:${e.id}"><span class="ag-d num">${nice(e.d)}${e.d.slice(0,4)!==THIS_Y?' '+e.d.slice(2,4):''}</span><span class="ag-t"><b>${esc(e.name)}</b><small class="sub" style="display:block;font-size:11.5px">${esc(e.where||'')}${e.where&&e.src?' · ':''}${e.src?esc(e.src):''}</small></span>${e.url?`<a href="${e.url}" target="_blank" rel="noopener" class="mm-pl">📎</a>`:''}</div>`;
   const seg=Array.from({length:Math.max(W.norm,W.now)},(_, i)=>`<i class="${i<W.now?'on':''}"></i>`).join('');
-  return `<div class="card sec soc-hero"><div class="soc-top"><b class="num">${W.now}</b><span>hangout${W.now===1?'':'s'} this week<small>your normal is ${W.norm} · counts itself from your bank, calendar, texts and email</small></span>${W.streak?`<em class="num">🔥 ${W.streak} wk</em>`:''}</div><div class="soc-bar">${seg}</div></div>
-    ${ask.length?`<div class="card sec mm-list"><div class="tag mm-lab">Who was there? · optional</div>${ask.map(e=>`<div class="soc-ask"><div><b>${esc(e.name)}</b><small class="sub">${nice(e.d)}</small></div><div class="soc-chips">${top.map(n=>`<button onclick='socWho(${qa(e.id)},${qa(n)})'>${esc(n.split(' ')[0])}</button>`).join('')}<button onclick='socWhoAdd(${qa(e.id)})' aria-label="Someone else">＋</button><button class="solo" onclick='socSolo(${qa(e.id)})'>Just me</button></div></div>`).join('')}</div>`:''}
-    <div class="card sec mm-list"><div class="tag mm-lab">Coming up</div>${up.length||bdays.length?[...bdays.map(([p,d])=>`<div class="ag-r" style="cursor:default"><span class="ag-d num">${nice(d)}</span><span class="ag-t"><b>🎂 ${esc(p.name)}’s birthday</b><small class="sub" style="display:block;font-size:11.5px">${daysBetween(TODAY,d)===0?'today':`in ${daysBetween(TODAY,d)} days`}</small></span></div>`), ...up.map(evRow)].join(''):'<div class="sub" style="padding:6px 10px">Nothing planned yet.</div>'}</div>
-    <div class="card sec mm-list"><div class="tag mm-lab">Your people</div>${P.map(({p,dd,r})=>{ const b=bondOf(p), late=dd>r*1.5; return `<div class="mm-pay" data-hold="person:${esc(p.name)}"><span>${late?'👋':'<span class="fire" style="opacity:'+Math.max(.15,1-dd/45)+'">🔥</span>'} ${esc(p.name)}${p.bday?' <span class="sub">🎂</span>':''}</span><span class="sub"><span class="bond b${b.i}">${b.name}</span>${late?` · usually every ${r}d`:''}</span><b class="num" style="${late?'color:var(--warn)':''}">${dd===0?'today':dd+'d'}</b><button class="mm-dis" onclick="socSawToday([${qa(p.name)}]);commit()" aria-label="Saw ${esc(p.name)} today">✓</button></div>`; }).join('')||'<div class="sub" style="padding:6px 10px">People show up here from your plans and Close the day.</div>'}
+  return `<div class="card sec soc-hero"><div class="soc-top"><b class="num">${W.now}</b><span>this week</span>${W.streak?`<em class="num">🔥 ${W.streak} wk</em>`:''}</div><div class="soc-bar">${seg}</div></div>
+    ${ask.length?`<div class="card sec mm-list"><div class="tag mm-lab">Who was there?</div>${ask.map(e=>`<div class="soc-ask"><div><b>${esc(e.name)}</b><small class="sub">${nice(e.d)}</small></div><div class="soc-chips">${top.map(n=>`<button onclick='socWho(${qa(e.id)},${qa(n)})'>${esc(n.split(' ')[0])}</button>`).join('')}<button onclick='socWhoAdd(${qa(e.id)})' aria-label="Someone else">＋</button><button class="solo" onclick='socSolo(${qa(e.id)})'>Just me</button></div></div>`).join('')}</div>`:''}
+    <div class="card sec mm-list"><div class="tag mm-lab">Coming up</div>${up.length||bdays.length?[...bdays.map(([p,d])=>`<div class="ag-r" style="cursor:default"><span class="ag-d num">${nice(d)}</span><span class="ag-t"><b>🎂 ${esc(p.name)}’s birthday</b><small class="sub" style="display:block;font-size:11.5px">${daysBetween(TODAY,d)===0?'today':`in ${daysBetween(TODAY,d)} days`}</small></span></div>`), ...up.map(evRow)].join(''):'<div class="sub" style="padding:6px 10px">—</div>'}</div>
+    <div class="card sec mm-list"><div class="tag mm-lab">Your people</div>${P.map(({p,dd,r})=>{ const b=bondOf(p), late=dd>r*1.5; return `<div class="mm-pay" data-hold="person:${esc(p.name)}"><span>${late?'👋':'<span class="fire" style="opacity:'+Math.max(.15,1-dd/45)+'">🔥</span>'} ${esc(p.name)}${p.bday?' <span class="sub">🎂</span>':''}</span><span class="sub"><span class="bond b${b.i}">${b.name}</span></span><b class="num" style="${late?'color:var(--warn)':''}">${dd===0?'today':dd+'d'}</b><button class="mm-dis" onclick="socSawToday([${qa(p.name)}]);commit()" aria-label="Saw ${esc(p.name)} today">✓</button></div>`; }).join('')||'<div class="sub" style="padding:6px 10px">No one yet</div>'}
       <form class="ct-add" style="padding:8px 10px" onsubmit="return socPersonAdd(event)"><input class="inp" placeholder="add a person"><button class="btn sm">Add</button></form></div>
-    <div class="card sec mm-list"><div class="tag mm-lab">Recent · ${past.filter(e=>e.d>=qRange(THIS_Q)[0]).length} this quarter</div>${past.slice(0,5).map(evRow).join('')||'<div class="empty">Nothing yet.</div>'}${past.length>5?infold('socmore','Older',`${past.length-5}`,past.slice(5).map(evRow).join('')):''}</div>
-    <div class="row" style="justify-content:center;gap:8px;margin-bottom:8px">${mcpLib?`<button class="btn ghost sm" onclick="socSync(true)">↻ Check email</button>`:''}<button class="btn ghost sm" onclick="socLogOpen()">＋ Add a plan</button></div>`;
+    <div class="card sec mm-list"><div class="tag mm-lab">Recent</div>${past.slice(0,5).map(evRow).join('')||'<div class="empty">Nothing yet.</div>'}${past.length>5?infold('socmore','Older',`${past.length-5}`,past.slice(5).map(evRow).join('')):''}</div>
+    <div class="row" style="justify-content:center;gap:8px;margin-bottom:8px">${mcpLib?`<button class="btn ghost sm" onclick="socSync(true)" aria-label="Check email">↻</button>`:''}<button class="btn ghost sm" onclick="socLogOpen()">＋ Plan</button></div>`;
 }
 
 /* ===================== Quarter Close: a ceremony, not a form ===================== */
@@ -7085,7 +7096,7 @@ function renderQClose(){
     ['The awards', `<div class="qc-aw">${qcAwards(D).map(([ic,t,s,v],i)=>`<div class="qc-a" style="animation-delay:${i*0.12}s"><span>${ic}</span><div><small>${t}</small><b>${s}</b></div>${v?`<em class="num">${v}</em>`:''}</div>`).join('')}</div>`],
     ['Real talk', [['hit','What actually moved the needle?'],['miss','What kept not happening — and the real reason?'],['change','Which goal was wrong for you?'],['next','If next quarter had one theme…']].map(([k,q])=>`<div class="sr-q"><div class="quip say">${q}</div><textarea class="inp" rows="2" onchange="setQReview('${qcQ}','${k}',this.value)">${esc(R[k]||'')}</textarea></div>`).join('')+`<div class="sr-q"><div class="quip say">how does this chapter end? one line.</div><input class="inp" value="${esc(Q.chapter?.ending||'')}" onchange="setChapter('${qcQ}','ending',this.value)"></div>`],
     ['Next chapter', `<div class="tag" style="margin-bottom:6px">Name chapter ${ch+1}</div><input class="inp" style="width:100%;box-sizing:border-box;font-size:18px" placeholder="e.g. LA Season" value="${esc(S.quarters[nq]?.chapter?.title||R.nextTitle||'')}" onchange="setQReview('${qcQ}','nextTitle',this.value);if(S.quarters['${nq}']) setChapter('${nq}','title',this.value)">
-      <button class="btn" style="width:100%;justify-content:center;margin-top:12px" onclick="openOkrSug('${nq}')">💬 Plan ${nq} with Claude</button><div class="tag" style="margin:16px 0 8px;color:#fff;opacity:.8">Class for ${nq}</div>${classPickHtml(nq)}<button class="btn ghost sm" style="color:#fff;margin-top:10px;width:100%;justify-content:center" onclick="respecOpen()">🔄 Respec stat points</button><div class="help keep" style="margin-top:8px">${S.quarters[nq]?`${nq} goals are set.`:'Talk through the suggestions, change them, then approve.'}</div>`],
+      <button class="btn" style="width:100%;justify-content:center;margin-top:12px" onclick="openOkrSug('${nq}')">💬 Plan ${nq} with Claude</button><div class="tag" style="margin:16px 0 8px;color:#fff;opacity:.8">Class for ${nq}</div>${classPickHtml(nq)}<button class="btn ghost sm" style="color:#fff;margin-top:10px;width:100%;justify-content:center" onclick="respecOpen()">🔄 Respec stat points</button><div class="help keep note" style="margin-top:8px">${S.quarters[nq]?`${nq} goals are set.`:'Talk through the suggestions, change them, then approve.'}</div>`],
     ['', `<div class="qc-open"><div class="qc-ch">CHAPTER ${ch} · COMPLETE</div><h1>🏁</h1><div class="qc-sub">+200 XP · Chapter badge · you made it through another one.</div><button class="btn good" style="margin-top:18px;padding:14px 26px;font-size:16px" onclick="qcFinish()">Close the chapter</button></div>`]
   ];
   const [t,body]=steps[qcStep], last=qcStep===steps.length-1;
@@ -7563,7 +7574,7 @@ function rpgSync(){ if (!richness(S)) return 0; const R=R_(); let n=0; if (R.lvl
   for (const p of ensureDatum().prototypes){ const q=craftQ(p); if (q.i===4) n+=chestGive('legend:'+p.id, `${p.id} is Legendary`, 2); if (q.mw) n+=chestGive('mw:'+p.id, `${p.id} Masterwork`, 2); }
   for (const w of Object.keys(R.hc)) if (hcState(w)?.clean) n+=chestGive('hc:'+w, `Hardcore ${w} cleared`, 1);
   for (const q of Object.keys(R.cls)){ const cq=classQuest(q); if (cq && cq.n>=cq.target) n+=chestGive('cq:'+q, `${classFor(q).name} quest · ${q}`, 1); }
-  try { if (dayClear(TODAY)) n+=chestGive('day:'+TODAY, 'Daily clear'); if (weekClear(THIS_WEEK) && weekMonday(THIS_WEEK)>=weekMonday(isoWeek(QL_START))) n+=chestGive('wk:'+THIS_WEEK, 'Weekly clear', 1);
+  try { if (dayClear(TODAY)) n+=chestGive('day:'+TODAY, 'Daily clear'); if (weekClear(THIS_WEEK) && weekMonday(THIS_WEEK)>=weekMonday(isoWeek(QL_START))) n+=chestGive('wk:'+THIS_WEEK, 'Weekly clear', 1); for (const w of [THIS_WEEK, weekShift(THIS_WEEK,-1)]) if (reviewDone(w)) n+=chestGive('rv:'+w, 'Sunday Review');   /* b344: the review drops loot */
     for (const q of seasonsSeen()){ const t=seasonTrack(q).tier; for (let i=1;i<=t;i++) if (TIERS[i].c!=null) n+=chestGive(`st:${q}:${i}`, `Season tier ${i}`, TIERS[i].c);
     } } catch(e){ console.warn('game chests',e); }
   return n; }
@@ -7645,11 +7656,11 @@ function goldEarned(){ return rpgC('goldE',()=>{ const B={}, add=(k,n)=>{ if (n>
 const goldSpent=()=>(R_().spent||[]).reduce((a,x)=>a+(+x.cost||0),0);
 function goldNow(){ return Math.max(0, Object.values(goldEarned()).reduce((a,b)=>a+b,0) - goldSpent()); }
 // ---- shop ----
-const SHOP=[{id:'shield',ic:'🛡️',n:'Streak shield',d:'Covers one missed day so your streak holds. Hold up to 3.',cost:150,g:'p'},{id:'respec',ic:'🔄',n:'Talent reset',d:'Refund every talent point and spend them again. XP you already earned stays.',cost:200,g:'p'},
-  {id:'xp2',ic:'⚡',n:'Double XP today',d:'Everything you log today earns 2× XP.',cost:250,g:'p'},
-  {id:'chest',ic:'🎁',n:'Open a chest now',d:'A loot chest lands in your inbox right away.',cost:200,g:'p'},
-  {id:'bomb',ic:'🧨',n:'Boss bomb',d:'25 damage to a boss of your choice this month.',cost:350,g:'p'},
-  {id:'reroll',ic:'🎲',n:'Re-roll the weekly quest',d:'Swap this week’s money quest for a different one.',cost:75,g:'p'},
+const SHOP=[{id:'shield',ic:'🛡️',n:'Streak shield',d:'Saves a missed day · max 3',cost:150,g:'p'},{id:'respec',ic:'🔄',n:'Talent reset',d:'Refund all talent points',cost:200,g:'p'},
+  {id:'xp2',ic:'⚡',n:'Double XP today',d:'2× XP till midnight',cost:250,g:'p'},
+  {id:'chest',ic:'🎁',n:'Open a chest now',d:'Instant loot',cost:200,g:'p'},
+  {id:'bomb',ic:'🧨',n:'Boss bomb',d:'25 dmg to any boss',cost:350,g:'p'},
+  {id:'reroll',ic:'🎲',n:'Re-roll the weekly quest',d:'New money quest',cost:75,g:'p'},
   {id:'rw_food',ic:'🍜',n:'Guilt-free takeout',d:'Order the thing. No tracking guilt.',cost:300,g:'r'},
   {id:'rw_movie',ic:'🎬',n:'Movie or night out',d:'A night out, earned.',cost:450,g:'r'},
   {id:'rw_off',ic:'🛋️',n:'Night off',d:'No tasks tonight — rest is part of the plan.',cost:500,g:'r'},
@@ -7716,9 +7727,9 @@ function seasonOpen(){ const se=season(), T=seasonTrack(), SB=seasonBoss(), cq=c
     ${SB.showdown&&!SB.dead?`<div class="st-show">⚔️ Showdown week — finish key results to bring down ${SB.n}</div>`:''}
     <div class="st-h"><b>Tier ${T.tier}/13</b><span>${T.played} week${T.played===1?'':'s'} played · ${T.kills.length} boss kill${T.kills.length===1?'':'s'}</span></div>
     <div class="st-track" id="st-track">${tiers}</div>
-    <div class="sub" style="font-size:12px;margin:6px 0 12px">+1 tier per strong week or boss kill.</div>
+    
     <div class="sb-card ${SB.dead?'dead':''}"><div class="sb-ic">${SB.dead?'💀':SB.ic}</div><div class="sb-in"><small>SEASON BOSS</small><b>${SB.n}</b><div class="sb-bar"><i style="width:${Math.round(SB.pct*100)}%"></i></div>
-      <small>${SB.dead?`Defeated${SB.killed?' '+nice(SB.killed):''} · trophy, title, +300 XP`:SB.hp?`${SB.hits} of ${SB.need} key results needed · each one you finish hits it`:'Set this quarter’s goals and it appears'}</small></div></div>
+      <small>${SB.dead?`💀 ${SB.killed?nice(SB.killed):''}`:SB.hp?`${SB.hits}/${SB.need}`:'Set goals to summon'}</small></div></div>
     ${cq?`<div class="st-cq"><span>${cl.ic}</span><div><b>${esc(cq.label)}</b><small>${cl.name} class quest · ${Math.min(cq.n,cq.target)}/${cq.target}</small><div class="sb-bar cq"><i style="width:${Math.round(Math.min(1,cq.n/cq.target)*100)}%"></i></div></div></div>`:''}
     ${seasonHubMore()}`);
   setTimeout(()=>{ const t=document.getElementById('st-track'), on=t?.children[Math.max(0,T.tier-1)]; if (t&&on) t.scrollLeft=on.offsetLeft-t.clientWidth/2+on.clientWidth/2; },50); }
@@ -7823,7 +7834,7 @@ function vWorldOld(){ const W=world(), Z=Object.values(W), open=Z.filter(z=>z.op
     <svg viewBox="0 0 360 180" class="wm-svg" role="img" aria-label="World map"><path d="M8 60 C40 40 80 52 120 58 S170 70 180 96 S150 150 120 168 M240 30 C270 18 320 20 352 40 S350 80 330 90 S280 70 260 60Z" class="wm-land"/>${arcs}${nodes}</svg>
     <div class="zone"><div class="row between"><b style="font-size:17px">${sel.ic} ${sel.n}</b><span class="chip">Lv ${sel.lvl} · ${sel.n_} day${sel.n_===1?'':'s'}</span></div>
       <div class="stack" style="gap:6px;margin-top:10px">${sel.quests.map(([t,ok])=>`<div class="zq ${ok?'on':''}"><span>${ok?'✅':'◻️'}</span>${esc(t)}</div>`).join('')}</div>
-      ${sel.done?`<div class="help keep" style="margin-top:8px">Cleared · title “Made It in ${sel.n}” unlocked</div>`:''}</div></div>
+      ${sel.done?`<div class="help keep note" style="margin-top:8px">Cleared · title “Made It in ${sel.n}” unlocked</div>`:''}</div></div>
   ${raidCard('vault')}${raidCard('wyrm')}
   <div class="card sec"><div class="hdr"><h2>Reputation</h2><span class="sub">${F.list.filter(f=>repTier(f.rep).i>=1).length} friendly or better</span></div>
     <div class="stack" style="gap:10px">${[F.one, ...F.list.filter(f=>f.jobs).slice(0,8), F.dc].map(f=>`<div class="facr"><b>${esc(f.n)}</b>${repBar(f.rep)}</div>`).join('')}</div></div>
@@ -7836,7 +7847,7 @@ function raidCard(which){ const B=which==='vault'?vault():wyrm(); if (!B.max || 
     <h2 style="margin:6px 0 2px">${name}</h2><div class="sub" style="font-size:12.5px">${sub}</div><div class="arena">${(()=>{ const hit=bossHitCheck(which,B); return (pxOn() && PXW[which+'_idle']) ? bossSprite(which,B,hit) : which==='vault'?vaultArt(B,hit):wyrmArt(B,hit); })()}</div>
     <div class="hp big"><b style="width:${Math.max(B.hp>0?1:0,Math.round(B.pct*100))}%"></b><span class="num">${money0(B.hp)} / ${money0(B.max)}</span></div>
     ${which==='wyrm'?`<div class="sub" style="margin-top:8px;font-size:12.5px">HP = your tax gap after write-offs. Every Tax Buffer move you tick on a check is a hit.</div><button class="btn ghost sm" style="margin-top:8px" onclick="gSheetClose();moneyTab='taxes';go('money')">⚔️ Hit it ›</button>`:''}
-    ${B.hits.length?`<div class="hits">${B.hits.slice(0,5).map(h=>`<div><span class="sub num">${h.d?nice(h.d):'—'}</span><b class="num" style="color:var(--good)">−${money0(h.amt).replace('$','$')}</b>${h.l?`<small class="sub">${esc(h.l)}</small>`:''}</div>`).join('')}</div>`:`<div class="help keep" style="margin-top:8px">No hits yet.</div>`}</div>`; }
+    ${B.hits.length?`<div class="hits">${B.hits.slice(0,5).map(h=>`<div><span class="sub num">${h.d?nice(h.d):'—'}</span><b class="num" style="color:var(--good)">−${money0(h.amt).replace('$','$')}</b>${h.l?`<small class="sub">${esc(h.l)}</small>`:''}</div>`).join('')}</div>`:`<div class="help keep note" style="margin-top:8px">No hits yet.</div>`}</div>`; }
 function raidMini(){ try { return raidCard('vault')+raidCard('wyrm')+wardenCard(); } catch(e){ return ''; } }
 
 /* ---------- UI: Week (ghost + hardcore) ---------- */
@@ -7988,7 +7999,7 @@ async function animUp(slot, input){ const f=input.files&&input.files[0]; input.v
 function animDel(slot){ const a=A_()[slot]; if (!a) return; (S.animOld ||= []).push({...a, slot, replacedOn:TODAY}); delete A_()[slot]; commit({skipXp:true}); toast('Removed — back to the built-in art'); }
 function animPrompt(slot){ const s=ANIM_SLOTS.find(x=>x[0]===slot); if (!s) return; let m=document.getElementById('anp'); if(!m){ m=document.createElement('div'); m.id='anp'; m.addEventListener('click',e=>{ if(e.target===m) m.remove(); }); document.body.appendChild(m); }
   m.className='modal'; m.innerHTML=`<div class="card ci-card"><div class="row between"><span class="tag">Prompt · ${esc(s[1])}</span><button class="x" onclick="document.getElementById('anp').remove()" aria-label="Close">✕</button></div>
-    <div class="help keep" style="margin:6px 0 8px">Source image: <b>${ANIM_SRC[s[3]][0]} ${ANIM_SRC[s[3]][1]}</b>. Paste this into Runway, Kling or Pika with that image.</div>
+    <div class="help keep note" style="margin:6px 0 8px">Source image: <b>${ANIM_SRC[s[3]][0]} ${ANIM_SRC[s[3]][1]}</b>. Paste this into Runway, Kling or Pika with that image.</div>
     <textarea id="anpT" class="inp" readonly style="width:100%;box-sizing:border-box;min-height:150px;font-size:13px;line-height:1.45">${esc(s[4])}</textarea>
     <div class="row" style="gap:8px;margin-top:10px"><button class="btn" style="flex:1;justify-content:center" onclick="animCopy()">Copy prompt</button><button class="btn ghost" style="flex:1;justify-content:center" onclick="document.getElementById('anp').remove();animExport('${s[3]}')">Save ${ANIM_SRC[s[3]][1].toLowerCase()} image</button></div></div>`; }
 function animCopy(){ const t=document.getElementById('anpT'); if (!t) return; const v=t.value; try { navigator.clipboard.writeText(v).then(()=>toast('Copied'),()=>{ t.focus(); t.select(); toast('Select all and copy'); }); } catch(e){ t.focus(); t.select(); toast('Select all and copy'); } }
@@ -8268,11 +8279,11 @@ function yLive(){ const Y=ySt(), R=Y.res, mode=cstCRM().mode||'transit';
       <div class="cst-modes">${CST_MODES.map(([k,ic,l])=>`<button class="${mode===k?'on':''}" onclick="cstMode('${k}')">${ic} ${l}</button>`).join('')}</div>
       <div class="cst-go"><a class="btn" href="${yDir(b,'google')}" target="_blank" rel="noopener">Google Maps</a><a class="btn ghost" href="${yDir(b,'apple')}" target="_blank" rel="noopener">Apple Maps</a></div>
       <div class="cst-act"><a class="btn ghost sm" href="${cstWeb({id:'y_'+b.id,n:b.n,a:b.a})}" target="_blank" rel="noopener">🌐 Website</a><a class="btn ghost sm" href="${b.url}" target="_blank" rel="noopener">${b.src==='g'?'📍 Google listing':'<span style="color:#d32323;font-weight:900">y</span> Yelp'}</a>${b.ph?`<button class="btn ghost sm" onclick="cstCopy('${esc(b.ph)}')">📞 ${esc(b.ph.replace(/^\+1(\d{3})(\d{3})(\d{4})$/,'($1) $2-$3'))}</button>`:''}<button class="btn ghost sm" onclick="ySave(${i})">＋ Save</button><button class="btn ghost sm" onclick="cstSend(${JSON.stringify(b.n).replace(/"/g,'&quot;')})">🔥 Send a piece</button></div>
-      ${b.quote?`<div class="help keep">Takes quote requests on Yelp${b.resp?` · replies in ~${esc(b.resp)}`:''} — tap “Yelp page”.</div>`:''}</div>`:''}</div>`; };
+      ${b.quote?`<div class="help keep note">Takes quote requests on Yelp${b.resp?` · replies in ~${esc(b.resp)}`:''} — tap “Yelp page”.</div>`:''}</div>`:''}</div>`; };
   return `<div class="card sec ysearch"><div class="row between"><span class="tag">Find casters</span><span class="sub" style="font-size:11.5px">live from Yelp</span></div>
     <form class="yw" onsubmit="return ySearch(event)"><span>📍</span><input id="yWhere" class="inp" placeholder="Address or ZIP" value="${esc(Y.where||'')}" autocomplete="postal-code" enterkeyhint="search"><button class="btn sm" ${yS.busy?'disabled':''}>${yS.busy?'…':'Search'}</button></form>
     <div class="tchips" style="margin:8px -2px 0;gap:6px"><button class="${Y.open?'on':''}" onclick="yToggleOpen()">🕒 Open now</button><button class="${cstCRM().hideTrade?'on':''}" onclick="cstHideTrade()">🏢 Hide business-only</button></div>
-    ${yS.err?`<div class="help keep" style="color:var(--warn);margin-top:8px">${esc(yS.err)}</div>`:''}
+    ${yS.err?`<div class="help keep note" style="color:var(--warn);margin-top:8px">${esc(yS.err)}</div>`:''}
     ${R?`<div class="row between" style="margin:12px 0 6px"><span class="sub" style="font-size:12px">${R.list.length} result${R.list.length===1?'':'s'} near <b>${esc(R.where)}</b> · metal casters only</span><a class="sub" style="font-size:12px" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(R.q+' near '+R.where)}" target="_blank" rel="noopener">See on map ↗</a></div>
       <div class="yfrom"><span>Directions from</span><button class="${Y.from==='addr'?'on':''}" onclick="yFrom('addr')">${esc(R.where)}</button><button class="${Y.from==='me'?'on':''}" onclick="yFrom('me')">My location</button></div>
       <div class="stack" style="gap:8px;margin-top:8px">${R.list.filter(b=>!(cstCRM().hideTrade&&cstTradeOf(b.n)==='yes')).map(card).join('')||'<div class="empty">No metal casters on Yelp near there — try a nearby ZIP or the city’s jewelry district.</div>'}</div>`
@@ -8341,7 +8352,7 @@ function vetCard(c){ const m=cstCRM().crm[c.id]||{}, open=cstOpen===c.id, used=c
       <div class="vc-facts">${c.price?`<div><span>Price</span><b>${esc(c.price)}</b></div>`:''}${c.metals?`<div><span>Metals</span><b>${esc(c.metals)}</b></div>`:''}${c.who?`<div><span>Who</span><b>${esc(c.who)}</b></div>`:''}</div>
       <div class="cst-act">${ph?`<button class="btn ghost sm" onclick="cstCopy('${esc(ph)}')">📞 ${esc(ph)}</button>`:''}${c.em?`<button class="btn ghost sm" onclick="cstCopy('${esc(c.em)}')">✉️ Email</button>`:''}<a class="btn ghost sm" href="${cstWeb(c)}" target="_blank" rel="noopener">🌐 Website</a></div>
       ${c.k==='drop'?`<div class="cst-modes">${CST_MODES.map(([k,ic,l])=>`<button class="${(cstCRM().mode||'transit')===k?'on':''}" onclick="cstMode('${k}')">${ic} ${l}</button>`).join('')}</div><div class="cst-go"><a class="btn" href="${vetDir(c,'google')}" target="_blank" rel="noopener">Google Maps</a><a class="btn ghost" href="${vetDir(c,'apple')}" target="_blank" rel="noopener">Apple Maps</a></div>`
-        :`<div class="help keep">📦 Mail it: wax in a small rigid box with foam, plus a note with your name, phone, metal (sterling .925), and “cast only — sprue on, no polish” to keep cost down. Ship to: <b>${esc(c.a)}</b></div>`}
+        :`<div class="help keep note">📦 Mail it: wax in a small rigid box with foam, plus a note with your name, phone, metal (sterling .925), and “cast only — sprue on, no polish” to keep cost down. Ship to: <b>${esc(c.a)}</b></div>`}
       <button class="btn sm" style="justify-self:start" onclick="cstSend(${JSON.stringify(c.n).replace(/"/g,'&quot;')})">🔥 Send a piece here</button>
       <div class="cst-seg">${CST_ST.slice(1).map(([k,l])=>`<button class="${m.st===k?'on':''}" onclick="cstSet('${c.id}','st',${m.st===k?"''":`'${k}'`})">${l}</button>`).join('')}</div>
       <button class="cst-trade t-${m.trade||'u'}" onclick="cstTrade('${c.id}')">${TRADE.find(t=>t[0]===(m.trade||''))[1]}</button>
@@ -8403,7 +8414,7 @@ function dBenchCards(){ const D=ensureDatum(); if (D.session) return dBench();
   return `<div class="row between sec" style="align-items:center"><h2 style="font-size:20px;margin:0">Pieces <span class="sub" style="font-size:14px">${open.length} open${loose?` · ✏️ ${loose} sketch${loose===1?'':'es'} not on a piece`:''}</span></h2><span class="row" style="gap:6px"><button class="btn ghost sm" onclick="openArtAdd('datum')">✏️ Sketch</button><button class="btn sm" onclick="dFold.addPiece=!dFold.addPiece;render()">＋ New piece</button></span></div>
   ${dFold.addPiece?`<div class="card sec"><div class="row between" style="margin-bottom:8px"><h3>New piece · ${pcNextId(D)}</h3><button class="x" onclick="dFold.addPiece=false;render()" aria-label="Close">✕</button></div>
     <form class="inline" onsubmit="return dAddProto(event)"><input class="inp" placeholder="name (e.g. OG v2)" required><select class="inp" style="width:auto">${D.designs.map(d=>`<option value="${d.id}">${d.id} ${esc(d.name)}</option>`).join('')}<option value="">no design</option></select><button class="btn sm">Add</button></form></div>`:''}
-  <div class="pcs sec">${open.map(p=>pcCard(D,p)).join('')||'<div class="card"><div class="empty">No pieces on the bench. Tap ＋ New piece.</div></div>'}</div>
+  <div class="pcs sec">${open.map(p=>pcCard(D,p)).join('')||'<div class="card"><div class="empty">Bench is empty. ＋ a piece</div></div>'}</div>
   ${done.length?`<details class="sec pc-done"><summary>Finished · ${done.length}</summary><div class="pcs" style="margin-top:8px">${done.map(p=>pcCard(D,p)).join('')}</div></details>`:''}
   <div class="card sec" style="padding:4px 18px">${lazyFold('gallery','Gallery',`${D.prototypes.reduce((a,p)=>a+(p.log||[]).filter(l=>l.photo).length,0)} photos`,galleryHtml)}</div>
   <div class="card sec" style="padding:4px 18px">${infold('designs','Design library',`${D.designs.length}`,`<div class="stack">${D.designs.map(d=>`<div class="row between" style="font-size:13px"><span><b>${d.id}</b> ${esc(d.name)} <span class="sub">· ${esc(d.collection||'')}</span></span></div>`).join('')}</div><form class="inline" style="margin-top:8px" onsubmit="return dAddDesign(event)"><input class="inp" placeholder="design name" required><input class="inp" placeholder="collection" style="max-width:160px"><button class="btn sm">+ Design</button></form>`)}</div>
@@ -8528,7 +8539,7 @@ function holdOpen(spec, el){ if (_sel && el){ selToggle(el); return; }   // whil
   holdSheet(spec); }
 function holdSheet(spec){ const [kind,...r]=spec.split(':'), id=r.join(':'), I=holdInfo(kind,id); if(!I) return;
   let m=document.getElementById('hold-m'); if(!m){ m=document.createElement('div'); m.id='hold-m'; m.addEventListener('click',e=>{ if(e.target===m) m.remove(); }); document.body.appendChild(m); }
-  m.className='modal hold-m'; m.innerHTML=`<div class="card hold-sheet"><div class="hold-t">${esc(I.title)}</div><div class="stack" style="gap:8px">${I.acts.map(([l,a,cl])=>`<button class="btn ${cl==='danger'?'danger':'ghost'}" onclick="document.getElementById('hold-m').remove();${a}">${l}</button>`).join('')}<button class="btn ghost" onclick="document.getElementById('hold-m').remove()">Cancel</button></div>${I.note?`<div class="help keep" style="margin-top:8px">${I.note}</div>`:''}</div>`; }
+  m.className='modal hold-m'; m.innerHTML=`<div class="card hold-sheet"><div class="hold-t">${esc(I.title)}</div><div class="stack" style="gap:8px">${I.acts.map(([l,a,cl])=>`<button class="btn ${cl==='danger'?'danger':'ghost'}" onclick="document.getElementById('hold-m').remove();${a}">${l}</button>`).join('')}<button class="btn ghost" onclick="document.getElementById('hold-m').remove()">Cancel</button></div>${I.note?`<div class="help keep note" style="margin-top:8px">${I.note}</div>`:''}</div>`; }
 function holdHide(k,id){ hidStore(k)[id]=TODAY; commit({skipXp:true}); toast('Hidden · undo in “Hidden”'); }
 function holdUnhide(k,id){ delete hidStore(k)[id]; commit({skipXp:true}); toast('Back'); }
 function holdDlDone(id){ const f=dlFind(id); if(!f) return; if (f.kind==='own'){ if(!f.x.done) dlToggle(id); return; } if (!krHit(f.k)) f.k.current=f.k.target; commit(); confetti(); toast('Done — key result ticked'); }
@@ -9225,7 +9236,7 @@ function gResultsView(){ const g=G_(), P={week:7,month:30,'6mo':182,year:365}[gP
   <div class="card sec"><div class="hdr"><h2>Workout report</h2></div><div class="g-opts" style="margin-bottom:10px">${[['week','Week'],['month','Month'],['6mo','6 months'],['year','Year']].map(([k,l])=>`<button class="${gPeriod===k?'on':''}" onclick="gPeriod='${k}';render()">${l}</button>`).join('')}</div>
     <div class="g-rep"><div><span>Workouts</span><b class="num">${A.n}</b>${d(A.n,B.n)}</div><div><span>Weight lifted</span><b class="num">${Math.round(gShowW(A.vol)).toLocaleString()}</b><small>${gU()}</small>${d(A.vol,B.vol)}</div><div><span>Calories</span><b class="num">${A.cal.toLocaleString()}</b>${d(A.cal,B.cal)}</div><div><span>Time</span><b class="num">${Math.round(A.min)}</b><small>min</small>${d(A.min,B.min)}</div></div></div>
   <div class="card sec"><div class="hdr"><h2>Benchmark lifts</h2><span class="sub">estimated 1-rep max</span></div><div class="g-opts" style="margin-bottom:8px">${BENCH.map(([k,l])=>`<button class="${gResX===k?'on':''}" onclick="gResX='${k}';render()">${l}</button>`).join('')}</div>
-    ${bh.length>1?gChart(bh, v=>gShowW(v)+' '+gU()):`<div class="help keep">${bh.length?`${esc(GX[bx].n)}: ${gShowW(bh[0])} ${gU()} est. max. One more session and the trend shows here.`:'Do one of these lifts to start tracking it.'}</div>`}</div>
+    ${bh.length>1?gChart(bh, v=>gShowW(v)+' '+gU()):`<div class="help keep note">${bh.length?`${esc(GX[bx].n)}: ${gShowW(bh[0])} ${gU()} est. max. One more session and the trend shows here.`:'Do one of these lifts to start tracking it.'}</div>`}</div>
   ${gVolumeCard()}${gBodyCard()}
   <div class="card sec"><div class="hdr"><h2>Muscle strength</h2><span class="sub">last 6 weeks</span></div><div class="stack" style="gap:8px">${Object.keys(GMUS).sort((a,b)=>ms[b]-ms[a]).map(m=>`<div class="g-rr"><span>${GMUS[m]}</span><div class="g-bar"><i style="width:${ms[m]/mx*100}%;background:${GMC[m]}"></i></div><b class="num">${ms[m]?`<em class="a-ml" style="color:${ARCOL[aMRank(ms[m])]}">${aMRank(ms[m])}</em> `:''}${ms[m]||'—'}</b><small>${ms[m]&&ms30[m]?(ms[m]>ms30[m]?'▲':ms[m]<ms30[m]?'▼':'＝'):''}</small></div>`).join('')}</div></div>
   <div class="card sec"><div class="hdr"><h2>Weekly volume</h2><span class="sub">${gU()} lifted</span></div><div class="g-vbars">${wv.map((v,i)=>`<div><i style="height:${Math.max(2,v/wmx*100)}%"></i><small>${i===7?'now':'-'+(7-i)}</small></div>`).join('')}</div></div>
@@ -9296,7 +9307,7 @@ function gWzDone(){ const g=G_(); g.setup.done=true; g.plan=null; gTab='workout'
 /* ---------- sheets ---------- */
 function gSheet(html){ gSheetClose(); _sheetFn=null; const m=document.createElement('div'); m.className='modal g-modal'; m.id='g-sheet'; m.addEventListener('click',e=>{ if(e.target===m) gSheetClose(); }); m.innerHTML=`<div class="card ci-card g-sheet"><button class="x g-sh-x" onclick="gSheetClose()" aria-label="Close">✕</button>${html}</div>`; document.body.appendChild(m); try { tidyHelp(m); } catch(e){} }
 /* b331: fewer words on screen — a visible note of 10+ words folds into a small ⓘ; tap it to read. Data lines and empty states stay. Runs after every render and every sheet, so new text follows the same rule. */
-const HELP_SEL='.help.keep:not(.hx), .tt-sea-f, .tt-foot, .lt-key';   // plain .help is hidden app-wide since b183
+const HELP_SEL='.help.keep.note:not(.hx), .tt-sea-f, .tt-foot, .lt-key';   // plain .help is hidden app-wide since b183; b344: how-to .help.keep is gone too — only .note (real info) stays, long ones fold into ⓘ
 function tidyHelp(root){ if (!root) return; for (const el of root.querySelectorAll(HELP_SEL)){ if (el.dataset.hx) continue; const t=(el.innerText||el.textContent||'').trim(); if (t.split(/\s+/).length<10 || el.querySelector('input,button,select,textarea,a') || el.closest('.lt-empty')) continue;
     el.dataset.hx='1'; el.classList.add('hx'); const b=document.createElement('button'); b.className='hx-b'; b.type='button'; b.setAttribute('aria-label','More info'); b.textContent='ⓘ'; b.onclick=e=>{ e.stopPropagation(); el.classList.toggle('open'); b.classList.toggle('on'); }; el.before(b); } }
 function gSheetClose(){ document.getElementById('g-sheet')?.remove(); _sheetFn=null; }
@@ -9313,7 +9324,7 @@ function gExInfo(x){ const X=GX[x]; if(!X) return; const H=gHist(x), b=gBest(x),
     ${pts.length>1?`<div class="g-sh-sec">Progress</div>`+gChart(pts, v=>X.base?gShowW(v)+' '+gU()+' est. max':Math.round(v)+' reps'):''}
     ${b.e||b.r?`<div class="g-sh-sec">Records</div><div class="g-recs"><div><span>Est. max</span><b>${b.e?gShowW(b.e)+' '+gU():'—'}</b></div><div><span>Heaviest</span><b>${b.bw?gShowW(b.bw)+' '+gU():'—'}</b></div><div><span>Best set</span><b>${b.w?gShowW(b.w)+'×'+b.r:b.r}</b></div><div><span>Best volume</span><b>${b.vol?Math.round(gShowW(b.vol)).toLocaleString():'—'}</b></div></div>`:''}
     ${H.length?`<div class="g-sh-sec">History</div><div class="stack" style="gap:4px">${H.slice(-6).reverse().map(h=>`<div class="row between g-hrow"><span>${nice(h.d)}${h.max?' · max':''}</span><small>${h.sets.map(z=>X.k==='t'||X.k==='stretch'?z.r+'s':X.k==='cardio'?z.r+' min':(z.w?gShowW(z.w)+'×':'')+z.r).join(' · ')}${h.rir!=null?` · RiR ${h.rir}`:''}</small></div>`).join('')}</div>`:''}
-    ${G_().notes[x]?`<div class="g-sh-sec">Your notes</div><div class="help keep">${esc(G_().notes[x])}</div>`:''}
+    ${G_().notes[x]?`<div class="g-sh-sec">Your notes</div><div class="help keep note">${esc(G_().notes[x])}</div>`:''}
     <div class="g-menu" style="margin-top:6px"><button onclick="gPref('${x}',1)">👍 Recommend more</button><button onclick="gPref('${x}',-1)">👎 Recommend less</button><button onclick="G_().excl['${x}']=true;G_().plan=null;gSheetClose();commit({skipXp:true});toast('Excluded · undo in Plan')">🚫 Exclude</button></div>`); }
 function gAlts(x, inUse, sort){ const m=GX[x].p[0]||null, k=GX[x].k; let L=Object.keys(GX).filter(y=>y!==x&&!inUse.includes(y)&&gHas(y)&&!G_().excl[y]&&!gInjured(y)&&(m?GX[y].p.includes(m):GX[y].k===k));
   const cnt=y=>gHist(y).length; if (sort==='logged') L.sort((a,b)=>cnt(b)-cnt(a)); else if (sort==='new') L=L.filter(y=>!cnt(y)); else { const g=G_(), sc=y=>(GX[y].p[0]===m?4:0)+(GX[y].k===k?2:0)+(g.pref[y]||0)*3+Math.min(3,cnt(y))*.5; L.sort((a,b)=>sc(b)-sc(a)); } return L; }
@@ -9391,8 +9402,8 @@ function gWarmAdd(i){ const e=G_().live.ex[i], w=(e.sets.find(z=>z.t!=='w')||e.s
 function gNote(x){ gSheet(`<span class="tag">Notes</span><h2 class="g-sh-t">${esc(GX[x].n)}</h2><textarea class="inp" id="g-note" placeholder="seat height 4, grip width…" style="min-height:110px">${esc(G_().notes[x]||'')}</textarea><button class="btn" style="margin-top:8px" onclick="G_().notes['${x}']=document.getElementById('g-note').value.trim();gSheetClose();gSaveLive();gLiveRender()">Save</button>`); }
 function gPlates(i){ const e=G_().live.ex[i], z=e.sets.find(q=>!q.ok)||e.sets[e.sets.length-1], kg=gU()==='kg', bar=kg?20:45, target=gShowW(z.w), P=kg?[25,20,15,10,5,2.5,1.25]:[45,35,25,10,5,2.5];
   let side=(target-bar)/2; const out=[]; for (const p of P){ while (side>=p-1e-6){ out.push(p); side-=p; } }
-  gSheet(`<span class="tag">Plate calculator</span><h2 class="g-sh-t">${target} ${gU()}</h2><div class="help keep">${bar} ${gU()} bar · each side:</div>
-    <div class="g-plates">${target<=bar?'<span class="sub">Just the bar</span>':out.map(p=>`<i style="--h:${30+p/P[0]*50}px">${p}</i>`).join('')}</div>${side>0.01?`<div class="help keep">${Math.round(side*100)/100} ${gU()} per side left over — round to the nearest plate.</div>`:''}`); }
+  gSheet(`<span class="tag">Plate calculator</span><h2 class="g-sh-t">${target} ${gU()}</h2><div class="help keep note">${bar} ${gU()} bar · each side:</div>
+    <div class="g-plates">${target<=bar?'<span class="sub">Just the bar</span>':out.map(p=>`<i style="--h:${30+p/P[0]*50}px">${p}</i>`).join('')}</div>${side>0.01?`<div class="help keep note">${Math.round(side*100)/100} ${gU()} per side left over — round to the nearest plate.</div>`:''}`); }
 function gSetAdd(i){ const s=G_().live.ex[i].sets, l=[...s].reverse().find(z=>z.t!=='w')||s[s.length-1]||{w:0,r:10}; s.push({w:l.w, r:l.r, t:'n', ok:false}); gSaveLive(); gLiveRender(); }
 function gSetDel(i){ const s=G_().live.ex[i].sets; const k=s.map(z=>z.ok).lastIndexOf(false); s.splice(k>=0?k:s.length-1,1); gSaveLive(); gLiveRender(); }
 function gRemove(i){ G_().live.ex.splice(i,1); gSheetClose(); gSaveLive(); gLiveRender(); }
@@ -9633,7 +9644,7 @@ function oReady(id){ const o=ensureDatum().orders.find(x=>x.id===id); if(!o) ret
   const ph=String(o.phone||'').replace(/[^\d+]/g,'');
   gSheet(`<span class="tag">Message ${esc(o.who)}</span><textarea class="inp" id="o-msg" style="min-height:120px">${esc(t)}</textarea>
     <div class="row" style="gap:8px;margin-top:8px">${ph?`<a class="btn" href="sms:${ph}&body=${encodeURIComponent(t)}">Text ${esc(ph)}</a>`:''}<button class="btn ghost" onclick="const v=document.getElementById('o-msg').value;try{navigator.clipboard.writeText(v).then(()=>toast('Copied'),()=>{})}catch(e){}">Copy</button></div>
-    <div class="help keep">${ph?'If texting doesn’t open, copy and paste it into Messages or IG.':'Add their phone on the order to text straight from here.'}</div>`); }
+    <div class="help keep note">${ph?'If texting doesn’t open, copy and paste it into Messages or IG.':'Add their phone on the order to text straight from here.'}</div>`); }
 
 /* ---------- 4. Quick capture + deep links (Siri Shortcuts: tegaexe://win?text=…) ---------- */
 function capOpen(){ const D=ensureDatum(), act=D.prototypes.filter(p=>!['complete','failed'].includes(p.status));
@@ -9760,13 +9771,13 @@ function sleepCard(){ const days=[...Array(14)].map((_,i)=>addDays(TODAY,-13+i))
   if (good.length>=3&&bad.length>=3){ const a=avg(good.map(t3)), b=avg(bad.map(t3)), ga=avg(good.map(gym)), gb=avg(bad.map(gym)); tip=`After 7h+ sleep you finish <b>${a.toFixed(1)}</b> of your Top 3 vs <b>${b.toFixed(1)}</b> on short nights${ga>gb+.15?`, and you hit the gym ${Math.round((ga-gb)*100)}% more often`:''}.`; }
   return `<div class="card sec"><div class="hdr"><h2>Sleep & energy</h2><span class="sub">last 14 days</span></div>
     ${any?`<div class="sl-bars">${days.map(k=>{ const c=ck(k); return `<div title="${nice(k)}"><i class="e" style="height:${c?(c.feel+1)*18:0}%"></i><i class="s" style="height:${c&&c.sleep!=null?(c.sleep+1)*18:0}%"></i><small>${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</small></div>`; }).join('')}</div><div class="g-legend"><span style="--c:var(--accent2)">Energy</span><span style="--c:var(--accent)">Sleep</span></div>`:''}
-    <div class="help keep" style="margin-top:8px">${tip||'Log sleep in your morning check-in. After a week or two this shows how sleep changes your days.'}</div></div>`; }
+    <div class="help keep note" style="margin-top:8px">${tip||'Log sleep in your morning check-in. After a week or two this shows how sleep changes your days.'}</div></div>`; }
 
 /* ---------- 9. Accountability buddy (Me → Settings) ---------- */
 function B_(){ return (S.buddy ||= {name:'', phone:''}); }
 function buddyCard(){ const B=B_(); return `<div class="card sec"><div class="hdr"><h2>Accountability buddy</h2></div>
   <div class="o-grid"><label>Name<input class="inp" value="${esc(B.name)}" placeholder="Name" onchange="B_().name=this.value.trim();commit({skipXp:true})"></label><label>Phone<input class="inp" inputmode="tel" value="${esc(B.phone)}" placeholder="for texting" onchange="B_().phone=this.value.trim();commit({skipXp:true})"></label></div>
-  <button class="btn ghost sm" style="margin-top:10px" onclick="buddySend()" ${B.name?'':'disabled'}>Send this week’s card</button>${B.sent?`<div class="help keep" style="margin-top:6px">Last sent week ${String(B.sent).split('-W')[1]}.</div>`:''}</div>`; }
+  <button class="btn ghost sm" style="margin-top:10px" onclick="buddySend()" ${B.name?'':'disabled'}>Send this week’s card</button>${B.sent?`<div class="help keep note" style="margin-top:6px">Last sent week ${String(B.sent).split('-W')[1]}.</div>`:''}</div>`; }
 function buddyText(){ const B=B_(), d=wkData(THIS_WEEK); return `${B.name?B.name.split(' ')[0]+', ':''}my week: showed up ${d.active}/${d.n} days, ${d.gym} gym, ${d.posts} posts, ${d.mDays} days on set. Hold me to it 👊`; }
 function buddySend(){ const B=B_(), t=buddyText(), ph=String(B.phone||'').replace(/[^\d+]/g,''); B.sent=THIS_WEEK; commit({skipXp:true});
   try { srSaveCard(THIS_WEEK); } catch(e){}
@@ -9782,7 +9793,7 @@ const PICON={TikTok:'🎵',Instagram:'📷','Instagram collab':'🤝',YouTube:'�
 function postedCard(){ const L=(S.logs||[]).filter(l=>l.kind==='post').sort((a,b)=>b.d.localeCompare(a.d)), mo=L.filter(l=>l.d.slice(0,7)===TODAY.slice(0,7)).length, show=L.slice(0,12);
   const k=n=>n>=1000?(Math.round(n/100)/10)+'k':String(n);
   return `<details class="card sec fold pd" ${pdOpen?'open':''} ontoggle="pdOpen=this.open"><summary><span>Posted</span><span class="sub">${mo} this month ›</span></summary>
-    ${show.length?`<div class="pd-list">${show.map(l=>`<button class="pd-row" onclick="postEdit('${l.id}')"><span>${PICON[l.a]||'📱'}</span><b>${nice(l.d)}</b><small>${esc(l.a)}${l.auto?' · auto':''}</small><em>${l.views?`👁 ${k(l.views)} `:''}${l.likes?`♥ ${k(l.likes)}`:''}</em></button>`).join('')}</div>${L.length>12?`<div class="sub" style="font-size:12px;margin-top:6px">Showing the latest 12 of ${L.length}</div>`:''}`:`<div class="help keep">Nothing logged yet.</div>`}</details>`; }
+    ${show.length?`<div class="pd-list">${show.map(l=>`<button class="pd-row" onclick="postEdit('${l.id}')"><span>${PICON[l.a]||'📱'}</span><b>${nice(l.d)}</b><small>${esc(l.a)}${l.auto?' · auto':''}</small><em>${l.views?`👁 ${k(l.views)} `:''}${l.likes?`♥ ${k(l.likes)}`:''}</em></button>`).join('')}</div>${L.length>12?`<div class="sub" style="font-size:12px;margin-top:6px">Showing the latest 12 of ${L.length}</div>`:''}`:`<div class="help keep note">Nothing logged yet.</div>`}</details>`; }
 function postEdit(id){ const l=(S.logs||[]).find(x=>x.id===id); if(!l) return; const opts=LOGK.post.opts.includes(l.a)?LOGK.post.opts:[l.a,...LOGK.post.opts];
   gSheet(`<h2 class="g-sh-t">${PICON[l.a]||'📱'} Post</h2><div class="stack" style="gap:8px">
     <div class="row" style="gap:8px;flex-wrap:nowrap"><select id="pe-a" class="inp" style="flex:1;min-width:0">${opts.map(o=>`<option ${o===l.a?'selected':''}>${esc(o)}</option>`).join('')}</select><input id="pe-d" class="inp" type="date" style="flex:1;min-width:0" value="${l.d}" max="${TODAY}"></div>
@@ -10299,8 +10310,8 @@ function goalRings(v){ try {
   const C={w:'#39ff9f',q:'#4dd8ff',y:'#ffe14d'};
   const arc=(r,p,c,on)=>{ const L=2*Math.PI*r; return `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${c}" stroke-opacity=".18" stroke-width="10"/><circle cx="80" cy="80" r="${r}" fill="none" stroke="${c}" stroke-width="${on?12:10}" stroke-linecap="butt" stroke-dasharray="${(L*clamp(p,0,1)).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 80 80)"/>`; };
   const svg=`<svg viewBox="0 0 160 160" class="gr-svg" role="img" aria-label="Week ${Math.round(wP*100)}%, quarter ${Math.round(qP*100)}%, year ${Math.round(yP*100)}%">${arc(70,wP,C.w,v==='week')}${arc(55,qP,C.q,v==='quarter')}${arc(40,yP,C.y,v==='year'||v==='vision')}</svg>`;
-  const yInc=(()=>{ const k=YO.flatMap(o=>o.krs||[]).find(k=>/income/i.test(k.text)); return k?`$${(+k.current/1000).toFixed(1)}k of $${(+k.target/1000).toFixed(0)}k`:`${YO.length} goals`; })();
-  const leg=[['WEEK',wP,C.w,`${wDone} of ${WL.length} goals`,'week'],['QUARTER',qP,C.q,`${Math.round(pace*100)}% of the time gone`,'quarter'],['YEAR',yP,C.y,yInc,'year']].map(([t,p,c,s,k])=>`<button class="gr-l ${v===k?'on':''}" style="--c:${c}" onclick="go('${k}')"><small>${t}</small><b class="num">${Math.round(p*100)}%</b><span>${esc(s)}</span></button>`).join('');
+  const yInc=(()=>{ const k=YO.flatMap(o=>o.krs||[]).find(k=>/income/i.test(k.text)); return k?`$${(+k.current/1000).toFixed(1)}k / $${(+k.target/1000).toFixed(0)}k`:''; })();
+  const leg=[['WEEK',wP,C.w,`${wDone}/${WL.length}`,'week'],['QUARTER',qP,C.q,`⏳ ${Math.round(pace*100)}%`,'quarter'],['YEAR',yP,C.y,yInc,'year']].map(([t,p,c,s,k])=>`<button class="gr-l ${v===k?'on':''}" style="--c:${c}" onclick="go('${k}')"><small>${t}</small><b class="num">${Math.round(p*100)}%</b><span>${esc(s)}</span></button>`).join('');
   // key results behind / on pace this quarter
   const krs=QO.flatMap(o=>(o.krs||[]).map(k=>({k,o}))).filter(x=>+x.k.target>0);
   const gap=x=>krPct(x.k)-pace;
@@ -10347,14 +10358,10 @@ function goalSense(){ const own=mOutreachMine();
     if (el>=.5 && cur===0 && !keep.dead) g.dead=1; else delete g.dead; } }
 function gsFind(ref){ const [t,a,b]=ref.split(':'); if (t==='w') return (S.weeklyTemplate||[]).find(i=>i.id===a); for (const o of S.quarters?.[a]?.objectives||[]) for (const k of o.krs||[]) if (k.id===b) return k; return null; }
 function gsUndo(id){ const x=(S.goalFix||[]).find(f=>f.id===id), it=x&&gsFind(x.ref); if (!it) return;
-  for (const [k,v] of Object.entries(x.was)) if (v===undefined) delete it[k]; else it[k]=v; (it.gsKeep ||= {})[x.rule]=1; x.undone=TODAY; commit({skipXp:true}); toast('Put back · Tega won’t change it again'); }
-function gsKeepDead(q,kid){ const k=gsFind('k:'+q+':'+kid); if (!k) return; (k.gsKeep ||= {}).dead=1; delete (k.gs||{}).dead; commit({skipXp:true}); }
-function gsCard(){ const L=(S.goalFix||[]).filter(f=>!f.undone && daysBetween(f.d,TODAY)<=21), dead=[];
-  for (const o of S.quarters?.[THIS_Q]?.objectives||[]) for (const k of o.krs||[]) if ((k.gs||{}).dead) dead.push([o,k]);
-  if (!L.length && !dead.length) return '';
-  return `<div class="card sec gs-card"><div class="tag" style="margin-bottom:8px">🧭 Goal check · fit to what you do</div>
-    ${L.map(f=>`<div class="gs-r"><div><b>${esc(f.now)}</b><small>${esc(f.why)}</small>${f.was?.text&&f.rule==='out'?`<small class="gs-was">was: ${esc(f.was.text)}</small>`:''}</div><button class="btn ghost sm" onclick="gsUndo('${f.id}')">Undo</button></div>`).join('')}
-    ${dead.map(([o,k])=>`<div class="gs-r"><div><b>${esc(k.text)}</b><small>Still at 0 past half the quarter. Swap it for something that fits, or keep it.</small></div><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn ghost sm" onclick="qEdit=true;render()">Swap</button><button class="btn ghost sm" onclick="gsKeepDead('${THIS_Q}','${k.id}')">Keep</button></span></div>`).join('')}</div>`; }
+  for (const [k,v] of Object.entries(x.was)) if (v===undefined) delete it[k]; else it[k]=v; (it.gsKeep ||= {})[x.rule]=1; x.undone=TODAY; commit({skipXp:true}); toast('↶'); }
+function gsCard(){ const L=(S.goalFix||[]).filter(f=>!f.undone && daysBetween(f.d,TODAY)<=21);
+  if (!L.length) return '';
+  return `<div class="card sec gs-card">${L.map(f=>`<div class="gs-r"><span class="gs-ic">${f.rule==='up'?'⬆️':f.rule==='down'?'⬇️':'🔁'}</span><b>${esc(f.now)}</b>${f.rule==='out'&&f.was?.text?`<s>${esc(f.was.text)}</s>`:''}<button class="gs-x" onclick="gsUndo('${f.id}')" aria-label="Undo">↶</button></div>`).join('')}</div>`; }
 /* talent trees follow the same rule: the Network branch becomes your Book — tests and self-tapes, not cold outreach (nodes you own stay yours) */
 function ttFitModel(){ const M={reachout:['📸','Test Shoot',['tests',2],'cast'], portfolio:['🗂️','Portfolio',['tests',5],'cast'], slidein:['🎬','Self-Tape',['tapes',5],'cast'], agencylove:['🤝','Agency Love',['setDays',15],'job']};
   const L=[...(TTREES.MODEL?.nodes||[]), ...(TT_MORE.MODEL||[])]; for (const n of L){ const m=M[n.id]; if (!m) continue; n.ic=m[0]; n.n=m[1]; n.g=m[2]; if (n.fx) n.fx.c=m[3]; }
@@ -10923,7 +10930,7 @@ let skArea=null;
 function areaOpen(k){ const A=areaInfo(k); if(!A) return; tAreaTab='tree'; charGo('skills',k); }   // b326: the tree lives on the Character screen now
 function areaSheet(){ const A=areaInfo(skArea); if(!A) return; const st=(()=>{ try { return statAttrs().find(x=>x.n===A.k); } catch(e){ return null; } })();
   gSheet(`<div class="ar-hd" style="--c:${A.c}"><div><small>${esc(A.n.toUpperCase())}</small><h2 class="g-sh-t" style="margin:0">${esc(A.rank)}</h2></div><span class="ar-lv">LV ${A.lvl}</span></div>
-    <div class="ar-row"><span>Feats</span><b class="num">${A.on}/${A.tot}</b></div>${A.toNext>0?`<small class="sub">${A.toNext} more to LV ${A.lvl+1}${A.next?` · closest: ${esc(A.next.name)} (${Math.round(A.next.pct*100)}%)`:''}</small>`:'<small class="sub">Max level</small>'}
+    <div class="ar-row"><span>Feats</span><b class="num">${A.on}/${A.tot}</b></div>${A.toNext>0?`<small class="sub">${A.toNext} to LV ${A.lvl+1}</small>`:'<small class="sub">Max level</small>'}
     ${st?`<div class="ar-row"><span>Last 30 days</span><b class="num">${st.v}%</b></div><small class="sub">${esc(st.sub)}</small>`:''}
     ${(AREA_VIEW[view]===A.k)?'':`<button class="btn ghost sm" style="margin:10px 0 4px" onclick="gSheetClose();${A.go}">Go to ${esc(A.n==='Social'?'Circle':A.n==='Mind'?'Today':A.n==='Body'?'Gym':A.n)} ›</button>`}
     ${areaExtra(A.k)}<div style="margin-top:14px">${featBar(A.k)}${tTree(A.k)}</div>`); document.querySelector('#g-sheet .g-sheet')?.classList.add('ar-sheet'); }
@@ -11044,16 +11051,16 @@ function zoneBoss(k){ try {
   } catch(e){} return null; }
 function zoneHud(k){ try { const A=areaInfo(k); if (!A) return ''; const span=A.toNext>0?(AREA_STEPS[A.lvl]-(AREA_STEPS[A.lvl-1]||0)):1, got=A.toNext>0?span-A.toNext:span, pts=tFree(k);
   const rank=k==='MONEY'?(()=>{ try { return moneyRank().r[1]; } catch(e){ return A.rank||''; } })():(A.rank||'');
-  const tr=new Set([A.track].concat(k==='MIND'?['learning']:[])), Q=(S.quests||[]).filter(q=>!q.done && tr.has(q.track)), qxp=Q.reduce((s,q)=>s+(QSIZE[q.size]?.xp||0),0);
+  const tr=new Set([A.track].concat(k==='MIND'?['learning']:[])), Q=(S.quests||[]).filter(q=>!q.done && tr.has(q.track));
   const B=zoneBoss(k), bp=B?Math.max(B.dead?0:2,Math.round(B.hp/Math.max(1,B.max)*100)):0;
   return `<div class="zhud sec" style="--c:${A.c}" data-zone="${k}">
     <button class="zh-top" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its talent tree">
       <div class="zh-r1"><b>${esc(A.k)}</b><span>${esc(rank)}</span>${pts?`<i class="zh-pt">${pts} pt${pts===1?'':'s'}</i>`:''}<em class="num">LV ${A.lvl}</em></div>
       <div class="zh-bar"><u style="width:${Math.round(got/span*100)}%"></u></div>
-      <small>${A.toNext>0?`${A.toNext} feat${A.toNext===1?'':'s'} to LV ${A.lvl+1}${A.next?` · closest: ${esc(A.next.name||'')}`:''}`:'max level'}</small></button>
+    </button>
     <div class="zh-row">
       ${B?`<button class="zh-boss ${B.dead?'dead':''}" onclick="${B.go}" aria-label="Boss ${esc(B.n)}: ${esc(B.txt)}"><span class="zh-bi">${B.ic}</span><span class="zh-bm"><b>${esc(B.n)}</b><span class="zh-hp"><u style="width:${bp}%"></u></span><small>${esc(B.txt)}</small></span></button>`:''}
-      <button class="zh-q" onclick="${Q.length?'questLogOpen()':'openQuick()'}" aria-label="${Q.length} quests here"><b class="num">${Q.length}</b><small>${Q.length?`quest${Q.length===1?'':'s'} · +${qxp} XP`:'quests · ＋ add'}</small></button>
+      <button class="zh-q" onclick="${Q.length?'questLogOpen()':'openQuick()'}" aria-label="${Q.length} quests here"><b class="num">${Q.length}</b><small>${Q.length?`quest${Q.length===1?'':'s'}`:'＋ quest'}</small></button>
     </div></div>`; } catch(e){ return areaChipOld(k); } }
 function statPick(html, titles){ const t=document.createElement('template'); t.innerHTML=html; return [...t.content.children].filter(e=>titles.includes((e.querySelector('h2')?.textContent||'').trim())).map(e=>e.outerHTML).join(''); }
 function statDrop(html, titles){ const t=document.createElement('template'); t.innerHTML=html; return [...t.content.children].filter(e=>!titles.includes((e.querySelector('h2')?.textContent||'').trim())).map(e=>e.outerHTML).join(''); }
@@ -11120,7 +11127,7 @@ function wardenCard(){ try { const B=aBoss(); if (!B.max) return ''; const pct=B
     <h2 style="margin:6px 0 2px">The Iron Warden</h2><div class="sub" style="font-size:12.5px">Every ${u} you lift is damage. PRs crit. New gate every month.</div>
     <div class="arena">${PXW.warden_idle?(pxOn()?bossSprite('warden',{hp:B.hp,max:B.max,pct:B.hp/B.max},false):`<img class="bossimg ${B.dead?'dead':''}" src="${PXW.warden_still.src}" alt="The Iron Warden">`):wardenArt(B)}</div>
     <div class="hp big"><b style="width:${Math.max(B.hp>0?1:0,Math.round(pct*100))}%"></b><span class="num">${w(B.hp)} / ${w(B.max)} ${u}</span></div>
-    ${hits.length?`<div class="hits">${hits.map(h=>`<div><span class="sub num">${nice(h.d)}</span><b class="num" style="color:var(--good)">−${w(h.dmg)}</b>${h.crit?`<small class="sub">${h.crit} crit${h.crit>1?'s':''}</small>`:''}</div>`).join('')}</div>`:`<div class="help keep" style="margin-top:8px">No hits this month yet.</div>`}
+    ${hits.length?`<div class="hits">${hits.map(h=>`<div><span class="sub num">${nice(h.d)}</span><b class="num" style="color:var(--good)">−${w(h.dmg)}</b>${h.crit?`<small class="sub">${h.crit} crit${h.crit>1?'s':''}</small>`:''}</div>`).join('')}</div>`:`<div class="help keep note" style="margin-top:8px">No hits this month yet.</div>`}
     <button class="btn ghost sm" style="margin-top:10px" onclick="go('gym')">⚔️ Train to hit it ›</button></div>`; } catch(e){ return ''; } }
 function bossOpen(){ bossGo(''); }
 
@@ -11758,7 +11765,7 @@ function netCard(){ const B=S.money.budget, A=(B.accounts||[]).filter(a=>a.bal!=
   const when=B.syncedAt?(B.syncedDay===TODAY?'today':nice(B.syncedDay)):'never';
   return `<div class="card sec"><div class="row between" style="align-items:flex-start"><div><div class="tag">Net worth</div><b class="num nw-big" style="color:${net<0?'var(--bad)':'var(--good)'}">${net<0?'−':''}${money0(Math.abs(net))}</b></div></div>
     <div class="nw-3"><span><b class="num" style="color:var(--good)">${money0(cash)}</b><small>cash</small></span><span><b class="num">${money0(inv)}</b><small>invested</small></span><span><b class="num" style="color:var(--bad)">${money0(debt)}</b><small>owed</small></span></div>
-    <details class="pc-edit"><summary>${(B.accounts||[]).length} accounts · history through ${(()=>{ const th=bankThrough(); return th?nice(th):'—'; })()}</summary>${(B.accounts||[]).map(a=>`<div class="row between" style="gap:8px;flex-wrap:nowrap;padding:7px 0;border-top:1px solid var(--line)"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px">${esc(a.name)} <span class="sub" style="font-size:12px">${esc((a.inst||'').split(/ - /)[0])}</span></span><b class="num" style="${a.bal<0?'color:var(--bad)':''}">${a.bal==null?'—':(a.bal<0?'−':'')+money0(Math.abs(a.bal))}</b></div>`).join('')}${bankErr?`<div class="help keep" style="color:var(--warn)">${esc(bankErr)}</div>`:''}</details></div>`; }
+    <details class="pc-edit"><summary>${(B.accounts||[]).length} accounts · history through ${(()=>{ const th=bankThrough(); return th?nice(th):'—'; })()}</summary>${(B.accounts||[]).map(a=>`<div class="row between" style="gap:8px;flex-wrap:nowrap;padding:7px 0;border-top:1px solid var(--line)"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px">${esc(a.name)} <span class="sub" style="font-size:12px">${esc((a.inst||'').split(/ - /)[0])}</span></span><b class="num" style="${a.bal<0?'color:var(--bad)':''}">${a.bal==null?'—':(a.bal<0?'−':'')+money0(Math.abs(a.bal))}</b></div>`).join('')}${bankErr?`<div class="help keep note" style="color:var(--warn)">${esc(bankErr)}</div>`:''}</details></div>`; }
 function cardsCard(P){ const L=cardList(); if(!L.length) return ''; const tot=L.reduce((t,c)=>t+c.bal,0), cz=P.rows.find(r=>r.cardsLeft!=null&&r.cardsLeft<=0.5), s=S.money.s;
   const meta={Savor:{lim:1000,min:+s.minCap1||25,due:27},Discover:{lim:3000,min:+s.minDisc||35,due:3}};
   return `<div class="card sec"><div class="hdr"><h2>💳 Cards</h2><span class="sub num">${money0(tot)} owed</span></div>
@@ -11801,7 +11808,7 @@ function checkArrived(id){ const c=S.money.checks.find(c=>c.id===id); if(!c) ret
 /* b218 money: one ordered page — what landed, what's next (no guessed amounts), what's due, debt, goals */
 function bankThrough(){ const T=(S.money.budget?.txns||[]); let m=''; for (const t of T) if (t.d>m) m=t.d; return m; }
 function freshLine(){ const B=S.money.budget, th=bankThrough(), age=th?daysBetween(th,TODAY):null;
-  return `<div class="mn-fresh"><span>🏦 Bank data through <b>${th?nice(th):'—'}</b>${age>2?` <em>· banks lag 2–4 days</em>`:''}</span><button class="btn ghost sm" onclick="bankRefresh(true)" ${bankBusy?'disabled':''}>${bankBusy?'…':'↻'}</button></div>${bankErr?`<div class="help keep" style="color:var(--warn);margin:-4px 6px 10px">${esc(bankErr)}</div>`:''}`; }
+  return `<div class="mn-fresh"><span>🏦 Bank data through <b>${th?nice(th):'—'}</b>${age>2?` <em>· banks lag 2–4 days</em>`:''}</span><button class="btn ghost sm" onclick="bankRefresh(true)" ${bankBusy?'disabled':''}>${bankBusy?'…':'↻'}</button></div>${bankErr?`<div class="help keep note" style="color:var(--warn);margin:-4px 6px 10px">${esc(bankErr)}</div>`:''}`; }
 function lastLanded(){ return S.money.checks.filter(c=>c.got).sort((a,b)=>(b.gotOn||b.d).localeCompare(a.gotOn||a.d))[0]; }
 function nextCheckCard(P){ const nx=P.rows[0]; if (!nx) return `<div class="card sec"><div class="tag">Next check</div><div class="sub" style="margin-top:6px">Nothing expected.</div></div>`;
   const dd=daysBetween(TODAY,nx.d), ll=lastLanded(), owe=agencyOwed();
@@ -11947,9 +11954,9 @@ function payHistCard(){ const C=(S.money.checks||[]).filter(c=>c.got).sort((a,b)
   const nIssue=C.slice(0,6).filter(c=>{ const f=flags(c); return f.late||f.off; }).length;
   return `<div class="card sec ph-c"><div class="hdr"><h2>💵 Paychecks</h2><span class="sub">${nIssue?`${nIssue} to check`:'all moved'}</span></div>
     ${L.map(c=>{ const f=flags(c), op=phOpen===c.id, d=c.gotOn||c.d; return `<button class="ph-h" onclick="phOpen=phOpen==='${c.id}'?null:'${c.id}';render()" aria-expanded="${op}"><span><b>${nice(d)}</b><small>${esc((c.note||'').split(' · ')[0])}</small></span><span class="ph-s"><b class="num">${money0(c.amt)}</b><em class="${f.old?'':f.late?'late':f.off?'off':'ok'}">${f.old?(c.verified||/from bank/.test(c.note||'')?'✓ bank':'marked by hand'):f.late?`${f.late} not moved`:f.off?`${f.off} off plan`:'✓ done'}</em></span></button>
-      ${op&&!c.split?`<div class="ph-b"><div class="help keep">Landed before buckets were tracked, so there’s no split for this one.</div>${c.unsched&&S.money.checks.some(x=>!x.got)?`<select class="inp" style="margin-top:6px;font-size:13px" onchange="matchLanded('${c.id}',this.value)"><option value="">Which job was this for?</option>${S.money.checks.filter(x=>!x.got).slice(0,8).map(x=>`<option value="${x.id}">${nice(x.d)} · ${money0(x.amt)}</option>`).join('')}</select>`:''}<button class="linkbtn ph-undo" onclick="unGotAsk('${c.id}')">un-land this check</button></div>`:''}
+      ${op&&!c.split?`<div class="ph-b"><div class="help keep note">Landed before buckets were tracked, so there’s no split for this one.</div>${c.unsched&&S.money.checks.some(x=>!x.got)?`<select class="inp" style="margin-top:6px;font-size:13px" onchange="matchLanded('${c.id}',this.value)"><option value="">Which job was this for?</option>${S.money.checks.filter(x=>!x.got).slice(0,8).map(x=>`<option value="${x.id}">${nice(x.d)} · ${money0(x.amt)}</option>`).join('')}</select>`:''}<button class="linkbtn ph-undo" onclick="unGotAsk('${c.id}')">un-land this check</button></div>`:''}
       ${op&&c.split?`<div class="ph-b">${phRows(c).map(r=>`<div class="ph-r ${r.late?'late':r.off?'off':''}"><span class="ph-n">${r.ic} ${esc(r.n)}${r.k!=='stay'?`<small>${r.moved?'moved ✓':'not moved yet'}${r.bank?' · seen in bank':''}${r.plan!=null?` · plan ${money0(r.plan)}`:''}</small>`:''}</span><b class="num">${money0(r.amt)}</b>${r.ci!=null?`<button class="ph-t ${r.moved?'on':''}" onclick="tickCard('${c.id}',${r.ci})" aria-label="${r.moved?'Mark not paid':'Mark paid'}">${r.moved?'✓':''}</button>`:r.k!=='stay'&&r.k!=='cards'?`<button class="ph-t ${r.moved?'on':''}" onclick="tickMove('${c.id}','${r.k}')" aria-label="${r.moved?'Mark not moved':'Mark moved'}">${r.moved?'✓':''}</button>`:'<span></span>'}</div>`).join('')}
-        ${(()=>{ const R=phRows(c), o=R.filter(r=>r.off); return o.length?`<div class="help keep" style="margin-top:6px">Off plan: ${o.map(r=>`${esc(r.n)} got ${money0(r.amt)}, the schedule expected ${money0(r.plan)}`).join(' · ')}. Usually a bigger or smaller check than the plan assumed.</div>`:''; })()}<button class="linkbtn ph-undo" onclick="unGotAsk('${c.id}')">un-land this check</button></div>`:''}`; }).join('')}
+        ${(()=>{ const R=phRows(c), o=R.filter(r=>r.off); return o.length?`<div class="help keep note" style="margin-top:6px">Off plan: ${o.map(r=>`${esc(r.n)} got ${money0(r.amt)}, the schedule expected ${money0(r.plan)}`).join(' · ')}. Usually a bigger or smaller check than the plan assumed.</div>`:''; })()}<button class="linkbtn ph-undo" onclick="unGotAsk('${c.id}')">un-land this check</button></div>`:''}`; }).join('')}
     ${C.length>5?`<button class="btn ghost sm" style="width:100%;justify-content:center;margin-top:8px" onclick="phAll=!phAll;render()">${phAll?'Show fewer':`All ${C.length} paychecks`}</button>`:''}
     ${(()=>{ const up=(S.money.checks||[]).filter(c=>!c.got).sort((a,b)=>a.d.localeCompare(b.d)); return up.length?`<div class="ph-next">Next: <b>${up.slice(0,3).map(c=>nice(c.d)).join(' · ')}</b></div>`:''; })()}${dbHandle&&dbHandle.historyData?`<button class="linkbtn" style="margin-top:8px;display:block" onclick="checksRecover()">${ckBusy?'Looking…':'Missing a paycheck? Bring it back from a saved copy'}</button>`:''}</div>`; }
 function vMoneyAccounts(){ const b=moneyBits(), T=f=>{ try { return f(); } catch(e){ return ''; } };
@@ -12007,7 +12014,7 @@ function bossesCard(){ const B=cardBosses(); if (!B.length) return ''; const liv
     ${B.map(b=>{ const on=b===cur, ph=b.dead?'Slain':b.pct>.66?'Full power':b.pct>.33?'Wounded':'Cornered';
       return `<div class="cb-b ${on?'on':''} ${b.dead?'dead':''}"><div class="cb-ic">${b.dead?'💀':b.ic}</div><div class="cb-m"><div class="row between"><b>${esc(b.name)} <span class="sub" style="font-weight:500">· ${b.title}</span></b><span class="chip">${on?'⚔️ fighting':b.dead?'🏆':'waiting'}</span></div>
         <div class="hp"><b style="width:${Math.max(b.dead?0:2,Math.round(b.pct*100))}%"></b><span class="num">${b.dead?'$0':money0(b.hp)} / ${money0(b.max)}</span></div>
-        <div class="sub" style="font-size:12px">${b.dead?`Paid off · +500 XP`:`${b.lim&&b.hp>b.lim+1?`<b style="color:var(--bad)">over its ${money0(b.lim)} limit</b> · `:''}${ph}${b.hits.length?` · last hit ${money0(b.hits[0].amt)} ${nice(b.hits[0].d)}`:''}`}</div></div></div>`; }).join('')}
+        <div class="sub" style="font-size:12px">${b.dead?`Paid off 💀`:`${b.lim&&b.hp>b.lim+1?`<b style="color:var(--bad)">over its ${money0(b.lim)} limit</b> · `:''}${ph}${b.hits.length?` · last hit ${money0(b.hits[0].amt)} ${nice(b.hits[0].d)}`:''}`}</div></div></div>`; }).join('')}
     <div class="sub" style="margin-top:8px">Every card payment you tick is a hit. 10 XP per $100 · 500 XP per kill. Smallest boss first.</div></div>`; }
 // clean check: every move ticked within 48h of landing. Chain them for a combo.
 function cleanChain(){ const L=S.money.checks.filter(c=>c.got && c.split && (c.gotOn||'')>='2026-10-19').sort((a,b)=>(a.gotOn||a.d).localeCompare(b.gotOn||b.d)); let run=0, best=0, xp=0; const res=[];
@@ -12015,7 +12022,7 @@ function cleanChain(){ const L=S.money.checks.filter(c=>c.got && c.split && (c.g
     if (clean){ run++; best=Math.max(best,run); xp+=50*Math.min(3,run); res.push([c.id,'clean',run]); } else if (open){ res.push([c.id,'open',run]); } else { run=0; res.push([c.id,'missed',0]); } }
   return {run, best, xp, res}; }
 function comboLine(c){ const C=cleanChain(), r=C.res.find(x=>x[0]===c.id); if (!r || r[1]!=='open') return ''; const h=Math.max(0, 72-Math.round((Date.now()-parseD(c.landedAt||c.gotOn).getTime())/36e5));
-  return `<div class="cc-line">⏱ <b>${h}h</b> left for a clean check · <b>+${50*Math.min(3,r[2]+1)} XP</b>${r[2]?` · combo ×${Math.min(3,r[2]+1)}`:''}</div>`; }
+  return `<div class="cc-line">⏱ <b>${h}h</b>${r[2]?` · 🔥×${Math.min(3,r[2]+1)}`:''}</div>`; }
 // spending coins: what's left of the $250 at the daily pace, through the bank's latest day
 function coins(){ const F=flexNow(); if (!F) return null; const per=F.earned/Math.max(1,F.days), thru=bankThrough()||TODAY, last=thru<F.since?F.since:(thru>TODAY?TODAY:thru), el=Math.max(0,Math.min(F.days, daysBetween(F.since,last)+1));
   const spent=F.spentTx.filter(t=>t.d<=last).reduce((a,t)=>a-t.amt,0); return {banked:Math.round(per*el-spent), per, el, spent, thru:last, days:F.days}; }
@@ -12023,7 +12030,7 @@ function coinXP(){ let xp=0; try { const L=S.money.checks.filter(c=>c.got&&(c.go
   L.forEach((c,i)=>{ const st=(c.gotOn||c.d)<GAME_START?GAME_START:(c.gotOn||c.d), nx=L[i+1], en=nx?(nx.gotOn||nx.d):addDays(st,14), per=flexForCheck(c)/Math.max(1,daysBetween(st,en));
     for (let d=st; d<en && d<=thru && d<TODAY; d=addDays(d,1)){ const sp=spendOn(d); if (sp<=per) xp+=5; } }); } catch(e){} return xp; }
 function coinChip(){ const C=coins(); if (!C) return ''; const up=C.banked>=0;
-  return `<div class="coin-chip ${up?'up':'down'}"><span>🪙</span><div><b class="num">${up?'+':'−'}${money0(Math.abs(C.banked))}</b> ${up?'banked':'over pace'}<small>spending pace ${money0(C.per)}/day · through ${nice(C.thru)} · 5 XP per day under</small></div></div>`; }
+  return `<div class="coin-chip ${up?'up':'down'}"><span>🪙</span><div><b class="num">${up?'+':'−'}${money0(Math.abs(C.banked))}</b> ${up?'banked':'over pace'}<small>spending pace ${money0(C.per)}/day · thru ${nice(C.thru)}</small></div></div>`; }
 // ranks: real milestones, in order
 const MRANKS=[['🌊','Underwater','a card is over its limit'],['🏊','Surfaced','both cards under their limits'],['🔓','Debt-free','cards at $0'],['🧾','Covered','taxes caught up'],['🛡️','Cushioned','3 months of bills saved'],['📈','Compounding',(ME.broker+" at your growth target")]];
 function moneyRank(){ const C=cardsAll(), s=S.money.s; const tests=[()=>C.every(c=>!(c.limit||CARD_LIM[c.name])||c.bal<=(c.limit||CARD_LIM[c.name])+1), ()=>C.every(c=>c.bal<=0.5), ()=>taxBehind()<=0.5, ()=>(bal('ef'))>=fixedMo()*3, ()=>invNow()>=(+(S.money.growth||{}).target||10000)];
@@ -12044,12 +12051,12 @@ function paydayShow(c){ try { if (!c||!c.split) return; const sp=c.split, A=card
   el.innerHTML=`<div class="pd-box"><div class="pd-k">💵 Payday</div><div class="pd-amt num">+${money0(c.amt)}</div><div class="pd-bk">${rows.map((r,i)=>`<div class="pd-b" style="--i:${i};--c:${r[3]}"><span>${r[0]}</span><b>${esc(r[1])}</b><em class="num">${money0(r[2])}</em></div>`).join('')}</div><div class="pd-tap">Tap to start moving it · tick all within 48h for a clean check</div></div>`;
   document.body.appendChild(el); confetti(); } catch(e){} }
 // weekly money quest (one per week, joins your quests)
-function mqOpts(){ const cur=cardBosses().find(b=>!b.dead), F=flexNow(); return [cur?`Hit ${cur.name} with an extra $50 this week`:null, 'No food delivery apps this week', F?`Stay under the ${money0(F.earned/Math.max(1,F.days)*7)}/week spending pace`:null, 'Check your bank app twice this week and type any new check into Money', 'Cancel or pause one subscription you don’t use', 'Cook at home 4 nights this week', 'Move $25 extra into the emergency fund'].filter(Boolean); }
+function mqOpts(){ const cur=cardBosses().find(b=>!b.dead), F=flexNow(); return [cur?`Hit ${cur.name} with +$50`:null, 'Zero delivery apps', F?`Spend under ${money0(F.earned/Math.max(1,F.days)*7)} this week`:null, 'Log every new check', 'Kill one unused subscription', 'Cook at home 4 nights', '+$25 to the emergency fund'].filter(Boolean); }
 function moneyQuest(){ const wk=isoWeek(TODAY), M=S.money; if (M.mqWeek===wk) return; M.mqWeek=wk; const cur=cardBosses().find(b=>!b.dead), F=flexNow();
   const opts=mqOpts();
   const t=opts[(parseInt(wk.slice(-2))||0)%opts.length]; S.quests ||= []; S.quests.push({id:uid(), text:'💰 '+t, size:'M', track:'financial', defn:'', created:TODAY, done:'', mq:wk}); setTimeout(()=>commit({skipXp:true}),0); }
 function mqCard(){ const q=(S.quests||[]).find(q=>q.mq===isoWeek(TODAY)); if (!q) return '';
-  return `<div class="card sec mq-card"><div class="row between"><span class="tag">Weekly money quest · +${QSIZE.M.xp} XP</span>${q.done?'<span class="chip">✓ done</span>':''}</div><div class="check ${q.done?'on':''}" style="margin-top:8px" onclick="${q.done?'':`questDone('${q.id}')`}"><div class="box">${q.done?'✓':''}</div><div class="txt">${esc(q.text.replace(/^💰 /,''))}</div></div></div>`; }
+  return `<div class="card sec mq-card"><div class="row between"><span class="tag">💰 Money quest</span>${q.done?'<span class="chip">✓ done</span>':''}</div><div class="check ${q.done?'on':''}" style="margin-top:8px" onclick="${q.done?'':`questDone('${q.id}')`}"><div class="box">${q.done?'✓':''}</div><div class="txt">${esc(q.text.replace(/^💰 /,''))}</div></div></div>`; }
 
 /* ===================== b225: a boss for every area — monthly gates, real data, they fight back ===================== */
 const ABOSS={
@@ -12138,7 +12145,7 @@ function bossSheet(k){ let html='';
       <div class="ab-ph">${B.phases.map((p,i)=>`<span class="${p===B.phase||(B.dead&&i===3)?'on':''}">${p}</span>`).join('')}</div>
       <div class="ab-grid"><div><div class="tag">⚔️ How to hit it</div>${B.hits.map(([a,b])=>`<div class="row between ab-li"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
         <div><div class="tag">🩸 Its attack</div><div class="ab-li"><b>${B.attack[0]}</b><div class="sub">${B.attack[1]}</div></div><div class="tag" style="margin-top:10px">🎁 Loot</div><div class="ab-li">${B.loot}</div></div></div>
-      <div class="tag" style="margin-top:12px">This month</div>${hit.length?`<div class="hits">${hit.map(h=>`<div><span class="sub num">${nice(h.d)}</span><b class="num" style="color:var(--good)">−${h.dmg}</b><small class="sub">${esc(h.l)}${h.crit?' · crit':''}</small></div>`).join('')}</div>`:'<div class="help keep">No hits yet this month.</div>'}
+      <div class="tag" style="margin-top:12px">This month</div>${hit.length?`<div class="hits">${hit.map(h=>`<div><span class="sub num">${nice(h.d)}</span><b class="num" style="color:var(--good)">−${h.dmg}</b><small class="sub">${esc(h.l)}${h.crit?' · crit':''}</small></div>`).join('')}</div>`:'<div class="help keep note">No hits yet this month.</div>'}
       ${hl.length?`<div class="hits" style="margin-top:6px">${hl.map(h=>`<div><span class="sub num">${nice(h.d)}</span><b class="num" style="color:var(--bad)">+${-h.dmg}</b><small class="sub">${esc(h.l)}</small></div>`).join('')}</div>`:''}
       <button class="btn sm" style="margin-top:12px;width:100%;justify-content:center" onclick="gSheetClose();${B.go}">⚔️ Go hit it ›</button></div>`; }
   gSheet(html); }
@@ -12255,7 +12262,7 @@ function bossCardHtml(b){ const pi=b.dead?b.phases.length-1:Math.max(0,b.phases.
       <p class="ab-lore">${b.lore}</p>
       <div class="ab-grid"><div><div class="tag">⚔️ How to hit it</div>${b.how.map(([x,y])=>`<div class="row between ab-li"><span>${x}</span><b>${y}</b></div>`).join('')}</div>
         <div><div class="tag">🩸 Its attack</div><div class="ab-li"><b>${b.attack[0]}</b><div class="sub">${b.attack[1]}</div></div><div class="tag" style="margin-top:10px">🎁 Loot</div><div class="ab-li">${b.loot}</div></div></div>
-      <details class="pc-edit"><summary>Battle log · ${b.hits.length}</summary>${b.hits.length?`<div class="hits">${b.hits.slice(0,12).map(h=>`<div><span class="sub num">${h.d?nice(h.d):'—'}</span><b class="num" style="color:${h.heal?'var(--bad)':'var(--good)'}">${h.v}</b><small class="sub">${esc(h.l||'')}</small></div>`).join('')}</div>`:'<div class="help keep">No hits yet.</div>'}</details>
+      <details class="pc-edit"><summary>Battle log · ${b.hits.length}</summary>${b.hits.length?`<div class="hits">${b.hits.slice(0,12).map(h=>`<div><span class="sub num">${h.d?nice(h.d):'—'}</span><b class="num" style="color:${h.heal?'var(--bad)':'var(--good)'}">${h.v}</b><small class="sub">${esc(h.l||'')}</small></div>`).join('')}</div>`:'<div class="help keep note">No hits yet.</div>'}</details>
       <button class="btn sm" style="margin-top:12px;width:100%;justify-content:center" onclick="${b.go}">⚔️ Go hit it ›</button></div>`; }
 // b332: every boss, one sheet — awake ones first
 function bossAll(){ const L=bossList().slice().sort((a,b)=>(a.dead?1:0)-(b.dead?1:0)); gSheet(`<span class="tag">⚔️ Bosses</span><h2 class="g-sh-t">${L.filter(b=>!b.dead).length} awake · ${L.filter(b=>b.dead).length} beaten</h2>`+L.map(b=>bossCardHtml(b).replace('card sec bp-card','bp-card bp-in')).join('')); }
@@ -12463,7 +12470,7 @@ function aDungeon(w){ w=w||isoWeek(TODAY); const g=G_(); g.dun ||= {}; let D=g.d
   const W=gWeekSets(w), prog=D.ms.map(m=>Math.min(D.need,Math.floor(W[m]))), clear=prog.every(v=>v>=D.need); return {...D, w, prog, clear}; }
 function dungeonCard(){ const D=aDungeon(), left=7-((parseD(TODAY).getDay()+6)%7);
   return `<div class="card sec dg-card ${D.clear?'clear':''}"><div class="row between"><span class="tag">🌀 Weekly dungeon</span><span class="sub">${D.clear?'CLEARED · +150 XP':`${left} day${left===1?'':'s'} left`}</span></div>
-    <h2 style="margin:6px 0 4px">${D.ms.map(m=>GMUS[m]).join(' & ')} Gate</h2><div class="sub" style="margin-bottom:8px">Your least-trained muscles last week. ${D.need} hard sets each to clear it — they’re weighted into your workouts this week.</div>
+    <h2 style="margin:6px 0 4px">${D.ms.map(m=>GMUS[m]).join(' & ')} Gate</h2><div class="sub" style="margin-bottom:8px">${D.need} hard sets each to break it</div>
     ${D.ms.map((m,i)=>`<div class="g-rr"><span>${GMUS[m]}</span><div class="g-bar"><b style="width:${D.prog[i]/D.need*100}%;background:${D.prog[i]>=D.need?'var(--good)':'#9b5cff'}"></b></div><em class="num">${D.prog[i]}/${D.need}</em></div>`).join('')}</div>`; }
 function dungeonXP(){ const g=S.gym; if (!g||!g.dun) return 0; let x=0; for (const w of Object.keys(g.dun)) if (addDays(weekMonday(w),6)>=GAME_START && aDungeon(w).clear) x+=150; return x; }
 
@@ -12765,7 +12772,7 @@ function vDeduct(){
   <div class="card sec">
     <div class="row between" style="align-items:flex-start;gap:10px"><div><div class="tag">Confirmed deductible</div><h2 class="num" style="font-size:34px;font-weight:800;letter-spacing:-.04em;color:var(--good)">${money0(tot)}</h2></div><button class="btn sm" onclick="copyDeductibles()">Copy CSV for CPA</button></div>
     <div class="home3" style="margin-top:12px"><div><b class="num">${money0((tot-ag)*S.money.s.taxRate)}</b><small>off your tax</small></div><div><b class="num" style="${review.length?'color:var(--warn)':''}">${review.length}</b><small>to review</small></div><div><b class="num">${money0(totAll-tot)}</b><small>unconfirmed</small></div></div>
-    ${ag>0.5?`<div class="help keep" style="margin-top:10px">🧾 ${money0(ag)} agency fees ${ME.ag} kept · already left out of your taxes</div>`:''}
+    ${ag>0.5?`<div class="help keep note" style="margin-top:10px">🧾 ${money0(ag)} agency fees ${ME.ag} kept · already left out of your taxes</div>`:''}
     ${infold('dcat','By category',`${byCat.length}`,`<div class="stack" style="gap:6px">${byCat.map(([k,v])=>`<div class="row between" style="font-size:14px"><span>${DCATS[k]}</span><b class="num">${money0(v)}</b></div>`).join('')||'<div class="empty">Nothing confirmed yet.</div>'}</div>`)}
     ${infold('dq','By quarter','for estimated payments',`<div class="stack" style="gap:6px">${Object.entries(byQ).sort().map(([q,v])=>`<div class="row between" style="font-size:14px"><span>${q}</span><b class="num">${money0(v)}</b></div>`).join('')||'<div class="empty">—</div>'}</div>`)}
     ${infold('dadd','Add one by hand','cash fares, receipts',`<form onsubmit="return addDedManual(event)" class="row" style="gap:6px;flex-wrap:wrap"><input id="ddD" type="date" class="inp" value="${TODAY}"><input id="ddDesc" class="inp" style="flex:1;min-width:140px" placeholder="e.g. Uber home → ORD"><input id="ddAmt" class="inp num" style="width:90px" placeholder="$"><select id="ddCat" class="inp">${Object.entries(DCATS).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select><select id="ddAcct" class="inp">${accts.map(a=>`<option>${a}</option>`).join('')}</select><button class="btn" type="submit">+ Add</button></form>`)}
@@ -12828,7 +12835,7 @@ function wfTodo(){
     return `<div class="card sec" style="background:linear-gradient(135deg,rgba(0,214,50,.14),transparent 70%),var(--card)"><div class="hdr" style="margin-bottom:6px"><h2>💵 ${money0(c.amt)} landed</h2><span class="sub">${nice(c.gotOn||c.d)}${c.verified?' · <span style="color:var(--good)">✓ bank</span>':''}</span></div>
       <div class="sub" style="margin-bottom:10px">${left} move${left===1?'':'s'} left · tick after each transfer</div>${comboLine(c)}
       <div class="stack">${mv.map(([k,l,f,ic])=>{ const on=!!(c.done||{})[k]; if (k==='cards' && cardAlloc(c).length) return cardAlloc(c).map(([nm,amt,zero,bal],i)=>{ const o=!!(c.done||{})['card'+i]||on; return `<div class="check ${o?'on':''}" onclick="tickCard('${c.id}',${i})"><div class="box">${o?'✓':''}</div><div class="txt">💳 Pay <b>${esc(nm)}</b> <span class="sub">${zero?'· pays it off':`· ${money0(bal-amt)} left after`}</span></div><b class="num" style="white-space:nowrap">${money0(amt)}</b></div>`; }).join(''); return `<div class="check ${on?'on':''}" onclick="tickMove('${c.id}','${k}')"><div class="box">${on?'✓':''}</div><div class="txt">${ic} ${k==='cards'?`Pay <b>${esc(cardList().map(c=>c.name).join(' → ')||'credit cards')}</b>`:k==='own'?`Draw to <b>BofA</b> <span class="sub">· bills + spending</span>`:k==='tax'&&sp.own!=null?(sp.taxKeep>=sp.tax-0.5?`Keep in <b>Business</b> <span class="sub">· tax money, fills the ${money0(bizS().floor)} minimum</span>`:`Tax: move <b>${money0(sp.tax-(sp.taxKeep||0))}</b> to <b>Tax Buffer</b> <span class="sub">· ${sp.taxKeep>0.5?`keep ${money0(sp.taxKeep)} in Business for the minimum`:'Business already has its '+money0(bizS().floor)}</span>`):k==='ret'&&sp.retLabel!=='Roth'?`Move to <b>SEP IRA</b> <span class="sub">· from Business · mark it as a ${(c.gotOn||c.d).slice(0,4)} contribution, then invest it</span>`:`Move to <b>${k==='ret'?(sp.retLabel==='Roth'?'Roth IRA':'SEP IRA'):l}</b>`}</div><b class="num" style="white-space:nowrap">${money0(sp[k])}</b></div>`; }).join('')}</div>
-      ${sp.draw>0?`<div class="help keep" style="margin-top:8px;color:var(--warn)">This check doesn't cover its share of bills — ${money0(sp.draw)} short.</div>`:''}
+      ${sp.draw>0?`<div class="help keep note" style="margin-top:8px;color:var(--warn)">This check doesn't cover its share of bills — ${money0(sp.draw)} short.</div>`:''}
       <div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn ghost sm" onclick="dismissMoves('${c.id}')">Already handled</button></div></div>`; }).join('');
 }
 function wfTiles(P, nextPay){
@@ -12910,7 +12917,7 @@ function moneyBits(){
     stmt: `${(()=>{ const st=stmtNow(), open=P.future.reduce((a,c)=>a+c.amt,0), diff=Math.round(open-st.balance); return `<div class="help sec keep" style="margin:-6px 4px 10px">${Math.abs(diff)<5?`✓ Matches ${ME.ag}'s ${nice(st.asOf)} statement ($${Math.round(st.balance).toLocaleString()})`:`Expected checks total ${money0(open)} vs ${money0(st.balance)} on ${ME.ag}'s ${nice(st.asOf)} statement`}</div>`; })()}`,
     taxFold: `<div class="card sec" style="padding:4px 18px">
     ${infold('wtax','Tax payments',nextPay?`${money0(nextPay.pay)} due ${nice(nextPay.d)}`:'',`<div class="scroll"><table class="tbl"><tr><th>Due</th><th>Covers</th><th class="r">Pay</th></tr>${P.payouts.map(p=>`<tr><td>${nice(p.d)}, ${p.d.slice(0,4)}</td><td>${esc(p.label)}</td><td class="r num">${money0(p.pay)}</td></tr>`).join('')}</table></div>
-      <div class="help keep" style="margin-top:10px">Next IRS/Illinois date: <b>${nextDue?nice(nextDue[0])+', '+nextDue[0].slice(0,4):'—'}</b> · ${nextDue?esc(nextDue[1]):''}. Split ~80% federal / 20% Illinois.</div>
+      <div class="help keep note" style="margin-top:10px">Next IRS/Illinois date: <b>${nextDue?nice(nextDue[0])+', '+nextDue[0].slice(0,4):'—'}</b> · ${nextDue?esc(nextDue[1]):''}. Split ~80% federal / 20% Illinois.</div>
       <form class="inline" style="margin-top:8px" onsubmit="return addTaxPaid(event)"><input class="inp" type="date" value="${TODAY}" required><select class="inp" style="width:auto"><option>Federal</option><option>Illinois</option></select><input class="inp num" type="number" placeholder="amount" required min="1"><button class="btn sm">Log payment</button></form>
       <div class="stack" style="margin-top:6px">${S.money.taxPaid.map(p=>`<div class="row between" style="font-size:13px"><span>${nice(p.d)} · ${esc(p.who)}</span><span class="row"><b class="num">${money0(p.amt)}</b><button class="x" onclick="delTaxPaid('${p.id}')">✕</button></span></div>`).join('')}</div>`)}
   </div>`,
@@ -12918,7 +12925,7 @@ function moneyBits(){
     ${infold('wset','Settings','the standing numbers',`<div class="settings">
       ${[['taxRate','Tax set-aside (0.322)'],['rent','Rent /mo'],['car','Car note /mo'],['grocW','Groceries /wk'],['elec','Electric /mo'],['gas','Gas /mo'],['ins','Car insurance /mo'],['net','Internet /mo'],['efMonthly','Emergency /mo'],['retMonthly','Retirement /mo'],['flexPerCheck','Spending money per check'],['efMonths','EF target (months)'],['rothLimit','Roth limit']].map(([k,l])=>`<label>${l}<input class="inp num" type="number" step="any" value="${k==='cushTarget'?cushTarget():s[k]}" onchange="setMoney('${k}',this.value)"></label>`).join('')}
       </div>
-      <div class="help keep" style="margin-top:8px">Fixed costs: <b class="num">${money0(fixedMo())}/mo</b> → ${money0(fixedMo()/perMo())} per check · Emergency target: <b class="num">${money0(efTarget())}</b> (${s.efMonths} months).</div>`)}
+      <div class="help keep note" style="margin-top:8px">Fixed costs: <b class="num">${money0(fixedMo())}/mo</b> → ${money0(fixedMo()/perMo())} per check · Emergency target: <b class="num">${money0(efTarget())}</b> (${s.efMonths} months).</div>`)}
   </div>` };
 }
 function depositHtml(r){ return `<div class="flow">
@@ -13004,8 +13011,8 @@ function acctDash(){
       <div class="stat"><b class="num" style="color:${net<0?'var(--bad)':'var(--good)'}">${net<0?'−':''}${money0(Math.abs(net))}</b><small>net worth</small></div>
     </div>
     <div class="stack" style="gap:0;grid-template-columns:minmax(0,1fr)">${all.map(a=>{ const k=acctKind(a); return `<div class="row between" style="gap:10px;flex-wrap:nowrap;min-width:0;padding:10px 0;border-top:1px solid var(--line)"><div style="min-width:0;flex:1"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px">${esc(a.name)}</b><div class="sub" style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.inst?esc(a.inst)+(a.mask?' ····'+esc(a.mask):''):esc(a.note||'')}${a.asOf?' · '+nice(a.asOf):''}</div></div><b class="num" style="white-space:nowrap;color:${a.bal==null?'var(--muted)':k==='debt'?'var(--bad)':'var(--fg)'}">${a.bal==null?'—':(a.bal<0?'−':'')+'$'+Math.abs(a.bal).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></div>`; }).join('')||'<div class="empty">No accounts yet.</div>'}</div>
-    ${bankErr?`<div class="help keep" style="margin-top:10px;color:var(--warn)">${esc(bankErr)}</div>`:''}
-    <div class="help keep" style="margin-top:10px">Updated ${when}${stale?` · newest bank balance is from ${nice(oldest)}`:''}</div></div>`;
+    ${bankErr?`<div class="help keep note" style="margin-top:10px;color:var(--warn)">${esc(bankErr)}</div>`:''}
+    <div class="help keep note" style="margin-top:10px">Updated ${when}${stale?` · newest bank balance is from ${nice(oldest)}`:''}</div></div>`;
 }
 async function verifyLanded(id){
   const c=S.money.checks.find(c=>c.id===id); if(!c) return;
@@ -13112,7 +13119,7 @@ function questRow(q, k){
   return `<div class="check ${q.done?'on':''} ${q.size==='B'?'qb':''}" data-hold="quest:${q.id}" style="${q.size==='B'?'border-color:var(--bad)':''}">
     <div class="box" onclick="${q.done?`questUndo('${q.id}')`:`questDone('${q.id}','${k}')`}">${q.done?'✓':''}</div>
     <div class="txt"><div>${esc(q.text)}</div>${q.defn?`<div class="sub" style="font-size:12px;margin-top:2px">Done means: ${esc(q.defn)}</div>`:''}${q.done?`<div class="sub" style="font-size:11px">cleared ${nice(q.done)}</div>`:''}
-      <div class="q-meta"><span class="chip" style="${q.size==='B'?'background:var(--bad);color:#fff':q.size==='M'?'background:var(--accent);color:#fff':''}">${z.icon} +${z.xp}</span>${q.track?trackChip(q.track):''}</div></div>
+      <div class="q-meta"><span class="chip" style="${q.size==='B'?'background:var(--bad);color:#fff':q.size==='M'?'background:var(--accent);color:#fff':''}">${z.icon}</span>${q.track?trackChip(q.track):''}</div></div>
     <button class="btn danger sm" style="padding:2px 7px" onclick="questDel('${q.id}')" title="remove">✕</button>
   </div>`;
 }
@@ -13122,9 +13129,9 @@ function questsCard(k){
   const smalls = today.filter(q=>q.size==='S').length, show = qcAll ? open : open.slice(0,6);
   const recent = (S.quests||[]).filter(q=>q.done).sort((a,b)=>b.done.localeCompare(a.done)).slice(0,12);
   return `<div class="card sec" style="margin-top:14px">
-    <div class="hdr qt-side" style="align-items:center">${qHead('side','🗡️','Side quests','')}<span class="row" style="gap:10px;flex-wrap:nowrap"><span class="sub">${today.length?`${today.length} cleared · +${today.reduce((s,q)=>s+(QSIZE[q.size]?.xp||0),0)+(smalls>=5?XP.questCombo:0)} XP`:`${open.length+(boss?1:0)} open`}</span><button class="iconbtn" style="background:var(--fg);color:var(--bg);font-size:20px;font-weight:700" onclick="openQuick()" aria-label="New quest">＋</button></span></div>
-    ${smalls>0&&smalls<5?`<div class="help keep" style="margin-bottom:8px">🗡️ ${smalls}/5 smalls today — clear 5 for a +${XP.questCombo} XP combo</div>`:smalls>=5?`<div class="help keep" style="margin-bottom:8px">🔥 Combo! 5 smalls cleared — +${XP.questCombo} XP banked</div>`:''}
-    <div class="stack qt qt-side">${boss?questRow(boss,k):''}${show.map(q=>questRow(q,k)).join('')}${!boss&&!open.length?'<div class="empty">No side quests. Tap ＋ to start one.</div>':''}</div>
+    <div class="hdr qt-side" style="align-items:center">${qHead('side','🗡️','Side quests','')}<span class="row" style="gap:10px;flex-wrap:nowrap"><span class="sub num">${today.length?`✓ ${today.length}`:''}</span><button class="iconbtn" style="background:var(--fg);color:var(--bg);font-size:20px;font-weight:700" onclick="openQuick()" aria-label="New quest">＋</button></span></div>
+    ${smalls>0?`<div class="qcombo" aria-label="${Math.min(5,smalls)} of 5 for a combo">${[0,1,2,3,4].map(i=>`<i class="${i<smalls?'on':''}"></i>`).join('')}${smalls>=5?'<b>🔥 combo</b>':''}</div>`:''}
+    <div class="stack qt qt-side">${boss?questRow(boss,k):''}${show.map(q=>questRow(q,k)).join('')}</div>
     ${open.length>6?`<button class="btn ghost sm" style="margin-top:10px;width:100%" onclick="qcAll=!qcAll;render()">${qcAll?'Show fewer':`Show all ${open.length}`}</button>`:''}
     ${recent.length?`<details style="margin-top:12px" ${qcDone?'open':''} ontoggle="qcDone=this.open"><summary>Cleared${today.length?` ${k===TODAY?'today':nice(k)} · ${today.length}`:` · ${recent.length} recent`}</summary><div class="stack" style="margin-top:8px">${recent.map(q=>questRow(q,k)).join('')}</div></details>`:''}
   </div>`;
@@ -13140,12 +13147,12 @@ function renderQuick(text, defn, fresh, added){
     <button type="button" class="tx-cta" onclick="closeQuick();rdOpen()"><span>📋</span><b>Add from a text</b><small>booking, plan, bill…</small></button>
     <form onsubmit="return quickAdd(event)" class="stack" style="gap:10px">
       <input id="qsText" class="inp" style="font-size:17px;padding:14px 16px" placeholder="${qsSize==='B'?'Name the boss…':'What needs doing?'}" autocomplete="off" enterkeyhint="done" value="${esc(text||'')}">
-      <div class="row" style="gap:6px">${Object.entries(QSIZE).map(([k,z])=>`<button type="button" class="btn ghost sm ${qsSize===k?'on':''}" style="flex:1;${k==='B'&&blocked?'opacity:.45':''}" onclick="qsSetSize('${k}')" ${k==='B'&&blocked?'disabled':''}>${z.icon} ${z.name} <span class="num">+${z.xp}</span></button>`).join('')}</div>
+      <div class="row" style="gap:6px">${Object.entries(QSIZE).map(([k,z])=>`<button type="button" class="btn ghost sm ${qsSize===k?'on':''}" style="flex:1;${k==='B'&&blocked?'opacity:.45':''}" onclick="qsSetSize('${k}')" ${k==='B'&&blocked?'disabled':''}>${z.icon} ${z.name}</button>`).join('')}</div>
       ${qsSize==='B'?`<input id="qsDefn" class="inp" placeholder="Done means… (what proves it's dead?)" autocomplete="off" value="${esc(defn||'')}">`:''}
       ${trackSelect('', 'void 0').replace('<select','<select id="qsTrack" class="inp" style="width:100%"')}
       <button class="btn" type="submit" style="width:100%;padding:14px">Add quest</button>
     </form>
-    <div class="row between" style="margin-top:12px;flex-wrap:nowrap;gap:10px"><span class="help keep" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${added?`<span style="color:var(--good)">✓ Added</span> ${esc(added)}`:n?`${n} open`:'Add as many as you like'}</span><button class="btn ghost sm" type="button" onclick="closeQuick()">Done</button></div></div>`;
+    <div class="row between" style="margin-top:12px;flex-wrap:nowrap;gap:10px"><span class="help keep note" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${added?`<span style="color:var(--good)">✓ Added</span> ${esc(added)}`:n?`${n} open`:'Add as many as you like'}</span><button class="btn ghost sm" type="button" onclick="closeQuick()">Done</button></div></div>`;
   const el=document.getElementById('qsText'); if(el){ try{ el.focus({preventScroll:true}); el.setSelectionRange(el.value.length, el.value.length); }catch(e){} }
 }
 function qsSetSize(z){ const t=document.getElementById('qsText')?.value||'', d=document.getElementById('qsDefn')?.value||''; qsSize=z; renderQuick(t,d,false); }
@@ -13188,25 +13195,25 @@ function vQuests(){
   const weekDone = done.filter(q=>isoWeek(q.done)===THIS_WEEK).length;
   const bossBlocked = !!boss;
   return `
-  <div class="hero"><div><h2 style="font-size:22px">Quests</h2><div class="sub">Pick a fight, size it, clear it. Small +${QSIZE.S.xp} · Medium +${QSIZE.M.xp} · Boss +${QSIZE.B.xp}. Five smalls in a day = +${XP.questCombo} combo. One Boss at a time.</div></div></div>
+  <div class="hero"><div><h2 style="font-size:22px">Quests</h2></div></div>
   <div class="grid g4 sec">
     <div class="stat"><b class="num">${open.length+(boss?1:0)}</b><small>open</small></div>
     <div class="stat"><b class="num">${todayDone.length}</b><small>cleared today</small></div>
     <div class="stat"><b class="num">${weekDone}</b><small>this week</small></div>
-    <div class="stat"><b class="num">${done.length}</b><small>all time · ${questXP().toLocaleString()} XP</small></div>
+    <div class="stat"><b class="num">${done.length}</b><small>all time</small></div>
   </div>
   <div class="card sec">
     <div class="hdr"><h2>New quest</h2><span class="sub">${QSIZE[qSize].icon} ${QSIZE[qSize].name} · ${QSIZE[qSize].hint}</span></div>
-    <div class="row" style="gap:6px;margin-bottom:8px;flex-wrap:wrap">${Object.entries(QSIZE).map(([k,z])=>`<button class="btn ghost sm ${qSize===k?'on':''}" style="${k==='B'&&bossBlocked?'opacity:.45':''}" onclick="setQSize('${k}')" ${k==='B'&&bossBlocked?'disabled title="One Boss at a time"':''}>${z.icon} ${z.name} <span class="num">+${z.xp}</span></button>`).join('')}</div>
+    <div class="row" style="gap:6px;margin-bottom:8px;flex-wrap:wrap">${Object.entries(QSIZE).map(([k,z])=>`<button class="btn ghost sm ${qSize===k?'on':''}" style="${k==='B'&&bossBlocked?'opacity:.45':''}" onclick="setQSize('${k}')" ${k==='B'&&bossBlocked?'disabled title="One Boss at a time"':''}>${z.icon} ${z.name}</button>`).join('')}</div>
     <form onsubmit="return addQuest(event)" class="stack" style="gap:8px">
       <div class="row" style="gap:8px"><input id="qText" class="inp" style="flex:1" placeholder="${qSize==='B'?'Name the boss…':qSize==='M'?'What are you taking on?':'Quick one…'}" autocomplete="off">${trackSelect('', 'void 0').replace('<select','<select id="qTrack"')}</div>
       ${qSize==='B'?`<input id="qDefn" class="inp" placeholder="Done means… (required for a Boss — what proves it's dead?)" autocomplete="off">`:''}
       <div class="row"><button class="btn" type="submit">${QSIZE[qSize].icon} Add ${QSIZE[qSize].name}</button>${bossBlocked&&qSize!=='B'?'<span class="sub">Boss slot taken — clear it to open another</span>':''}</div>
     </form>
   </div>
-  ${boss?`<div class="card sec" style="border-color:var(--bad)"><div class="hdr"><h2>👹 Active Boss</h2><span class="sub">+${QSIZE.B.xp} XP · since ${nice(boss.created)}</span></div>${questRow(boss,TODAY)}</div>`:''}
+  ${boss?`<div class="card sec" style="border-color:var(--bad)"><div class="hdr"><h2>👹 Active Boss</h2><span class="sub">since ${nice(boss.created)}</span></div>${questRow(boss,TODAY)}</div>`:''}
   <div class="card sec"><div class="hdr"><h2>Open</h2><span class="sub">${smalls>0&&smalls<5?`🗡️ ${smalls}/5 smalls today`:smalls>=5?'🔥 combo banked':''}</span></div>
-    <div class="stack">${open.map(q=>questRow(q,TODAY)).join('')||'<div class="empty">Nothing open. Add a quest above.</div>'}</div></div>
+    <div class="stack">${open.map(q=>questRow(q,TODAY)).join('')||'<div class="empty">All clear ⚔️</div>'}</div></div>
   <div class="card sec"><div class="hdr"><h2>Cleared</h2><span class="sub">last 15</span></div>
     <div class="stack">${done.slice(0,15).map(q=>questRow(q,TODAY)).join('')||'<div class="empty">No kills yet.</div>'}</div></div>`;
 }
@@ -13264,7 +13271,7 @@ function vStats(){
   <div class="card sec"><div class="hdr"><h2>Bench time</h2><span class="sub">last 8 weeks · ${hrs(bTot)}</span></div>${cols(bw.map(w=>bm[w]||0),hrs,'var(--grillz)')}</div>
   <div class="card sec"><div class="hdr"><h2>Records</h2></div>
     <div class="home3"><div><b class="num">${bestDailyStreak()}</b><small>longest streak</small></div><div><b class="num">${bestW&&bestW[1]?bestW[1]:0}</b><small>best week XP${bestW&&bestW[1]?' · '+nice(weekMonday(bestW[0])):''}</small></div><div><b class="num">${bestB?hrs(bestB[1]):'0'}</b><small>most bench in a week</small></div></div>
-    <div class="help keep" style="margin-top:10px">🛡️ Streak shields: <b>${shieldsLeft()}</b> of 3. Earn one with a week where all seven days are active; spend one to cover a missed day.</div>
+    <div class="help keep note" style="margin-top:10px">🛡️ Streak shields: <b>${shieldsLeft()}</b> of 3. Earn one with a week where all seven days are active; spend one to cover a missed day.</div>
   </div>`;
 }
 function lazyFold(key, title, sub, bodyFn){ const open=!!dFold[key]; return `<details class="infold" ${open?'open':''} ontoggle="if(dFold['${key}']!==this.open){dFold['${key}']=this.open;render()}"><summary><span>${title}</span><span class="sub">${sub||''} ›</span></summary>${open?`<div class="infold-b">${bodyFn()}</div>`:''}</details>`; }
@@ -13295,7 +13302,7 @@ function vCharacter(){
   if (chMode==='trophies') return top + vCards() + `
   <div class="card sec"><div class="hdr"><h2>Trophies</h2><span class="sub">${unlocked}/${BADGES.filter(b=>!b.secret).length} badges</span></div>
     <div class="home3" style="margin-bottom:12px"><div><b class="num">${bestDailyStreak()}</b><small>best streak</small></div><div><b class="num">${S.wins.length}</b><small>wins logged</small></div><div><b class="num">${allKRs().filter(k=>k.target&&k.current>=k.target).length}</b><small>key results hit</small></div></div>
-    ${infold('cbadge','Badges',`${unlocked} unlocked`,`<div class="badges">${BADGES.filter(b=>!b.secret||S.badges[b.key]).map(b=>{ const on=!!S.badges[b.key], myst=!on&&!b.manual; return `<div class="bdg ${on?'on':''}"><div class="ic" style="${myst?'filter:brightness(0) invert(.35);':''}">${PXB[b.key]?`<img class="pxb" src="${PXB[b.key]}" alt="">`:b.icon}</div><div class="nm">${myst?'???':b.name}${b.secret?' <span class="krauto">secret</span>':''}</div><div class="hint">${on?'unlocked '+nice(S.badges[b.key])+' · '+esc(b.hint):myst?esc(BADGE_MYST[b.key]||'Keep going.'):esc(b.hint)}</div>${b.manual?`<button class="btn sm ${on?'ghost':''}" style="margin-top:6px" onclick="claimBadge('${b.key}')">${on?'undo':'claim'}</button>`:''}</div>`;}).join('')}</div><div class="help" style="margin-top:10px">${BADGES.filter(b=>b.secret&&!S.badges[b.key]).length} secret badge${BADGES.filter(b=>b.secret&&!S.badges[b.key]).length===1?'':'s'} out there. They aren't listed until you trip them.</div>`)}
+    ${infold('cbadge','Badges',`${unlocked} unlocked`,`<div class="badges">${BADGES.filter(b=>!b.secret||S.badges[b.key]).map(b=>{ const on=!!S.badges[b.key], myst=!on&&!b.manual; return `<div class="bdg ${on?'on':''}"><div class="ic" style="${myst?'filter:brightness(0) invert(.35);':''}">${PXB[b.key]?`<img class="pxb" src="${PXB[b.key]}" alt="">`:b.icon}</div><div class="nm">${myst?'???':b.name}${b.secret?' <span class="krauto">secret</span>':''}</div><div class="hint">${on?'unlocked '+nice(S.badges[b.key])+' · '+esc(b.hint):myst?esc(BADGE_MYST[b.key]||'Keep going.'):esc(b.hint)}</div>${b.manual?`<button class="btn sm ${on?'ghost':''}" style="margin-top:6px" onclick="claimBadge('${b.key}')">${on?'undo':'claim'}</button>`:''}</div>`;}).join('')}</div><div class="help note" style="margin-top:10px">${BADGES.filter(b=>b.secret&&!S.badges[b.key]).length} secret badge${BADGES.filter(b=>b.secret&&!S.badges[b.key]).length===1?'':'s'} out there. They aren't listed until you trip them.</div>`)}
     ${infold('crew','Streak rewards','write yours',`<div class="help" style="margin-bottom:8px">Write the reward before you start so it's real. Any streak hitting 4 → claim it.</div><div class="stack">${[['review4','🔁 4 Sunday reviews in a row',st.review],['gym4','💪 4 weeks gym 3×',st.gym],['post4','📱 4 weeks posting 2×',st.post],['fullstack','⭐ Full Stack Week (every track ✅)',Object.keys(S.weeks).filter(fullStackWeek).length],['closer','🏁 Quarter closer',Object.values(S.quarters).filter(q=>q.review?.closed).length]].map(([k,l,n])=>`<div><div class="row between"><b style="font-size:13px">${l}</b><span class="chip num ${n>=4||(k==='fullstack'||k==='closer')&&n>0?'t':''}" style="${n>=4||((k==='fullstack'||k==='closer')&&n>0)?'background:var(--gold);color:#1a1200':''}">${n}${k==='fullstack'||k==='closer'?'×':' / 4'}</span></div><input class="inp" placeholder="your reward…" value="${esc(S.rewards[k]||'')}" onchange="S.rewards['${k}']=this.value;commit({skipXp:true})"></div>`).join('')}</div>`)}
   </div>`;
   return top + `
@@ -13308,9 +13315,9 @@ function vCharacter(){
       <div class="tag" id="routeTag" style="margin-bottom:6px">This route at Lv ${evoLevel(routeLvl)}</div>
       <div id="routePrev" style="width:100%;display:grid;justify-items:center">${routePrevInner()}</div>
       <input type="range" min="1" max="10" value="${routeLvl}" oninput="routeLevel(this.value)" style="width:100%;margin:10px 0 4px;accent-color:var(--accent)" aria-label="Preview level">
-      <div id="routeList" class="help keep">${routeListInner()}</div>
+      <div id="routeList" class="help keep note">${routeListInner()}</div>
     </div>
-    ${['M','E','D'].map(pp=>lazyFold('all'+pp,`${PATHS[pp].icon} All-in ${PATHS[pp].name}`,'every level',()=>`<div class="evo-strip">${[1,2,3,4,5,6,7,8,9,10].map(x=>evoTile(x,lvl,pure(pp),64)).join('')}</div><div class="help keep" style="margin-top:8px">${[2,3,4,5,6,7,8,9,10].map(x=>`<b>${evoLevel(x)}</b> ${esc(EVO[x][pp].name)}`).join(' · ')}</div>`)).join('')}
+    ${['M','E','D'].map(pp=>lazyFold('all'+pp,`${PATHS[pp].icon} All-in ${PATHS[pp].name}`,'every level',()=>`<div class="evo-strip">${[1,2,3,4,5,6,7,8,9,10].map(x=>evoTile(x,lvl,pure(pp),64)).join('')}</div><div class="help keep note" style="margin-top:8px">${[2,3,4,5,6,7,8,9,10].map(x=>`<b>${evoLevel(x)}</b> ${esc(EVO[x][pp].name)}`).join(' · ')}</div>`)).join('')}
     <div class="help" style="margin-top:10px">Nine evolutions, one every fifth level from 5 to 45. You can preview any of them here; a pick only locks when you earn that level.</div>
   </div>
   `;
@@ -13362,7 +13369,7 @@ function vBackup(){
     ${infold('bkpaste','Paste a backup','',`<textarea class="inp" id="impTxt" placeholder="paste the copied backup here"></textarea><button class="btn sm" style="margin-top:8px" onclick="importJson()">Import</button>`)}
     ${infold('bkreset','Reset everything','danger',`<div class="help keep" style="margin-bottom:10px">Wipes all data in the app and starts over. Save a backup file first.</div><button class="btn danger sm" onclick="resetAll()">Reset everything</button>`)}
   </div>
-  <div class="help keep" style="margin:4px 4px 0">${dbStatus==='cloud'?'Your data is saved to the cloud and synced across your devices.':'Your data is saved in this browser only right now.'}</div>`;
+  <div class="help keep note" style="margin:4px 4px 0">${dbStatus==='cloud'?'Your data is saved to the cloud and synced across your devices.':'Your data is saved in this browser only right now.'}</div>`;
 }
 function foldCards(html, order, openKey, subs={}){ const t=document.createElement('template'); t.innerHTML=html; const top=[], folds={};
   for (const el of [...t.content.children]){ const hdr=el.classList&&el.classList.contains('card')?el.querySelector(':scope > .hdr'):null, h2=hdr&&hdr.querySelector('h2');
@@ -13439,7 +13446,7 @@ function lookPick(l){ const E=S.evo||{}, pk=E[l], real=levelFor(computeXP());
 function charCollTab(){ const ch=(()=>{ try { return chestsWaiting().length; } catch(e){ return 0; } })(), Q=(()=>{ try { return questLogData(); } catch(e){ return {}; } })();
   const b=(ic,t,sub,on,badge)=>`<button class="ch-tile" onclick="${on}"><span>${ic}</span><b>${t}</b><small>${sub}</small>${badge?`<i>${badge}</i>`:''}</button>`;
   const grid=`<div class="ch-tiles sec">${b('🏆','Trophies & titles',`${titlesAll().filter(t=>t[2]).length} titles`,'gSheetLive(trophiesBody)')}${b('📜','Quest log',`${Q.t3d||0}/3 today`,'questLogOpen()')}${b('💰','Shop',`${(()=>{ try { return goldNow(); } catch(e){ return 0; } })()} gold`,'shopOpen()')}${b(season().ic,'Season',`tier ${(()=>{ try { return seasonTrack().tier; } catch(e){ return 0; } })()}/13`,'seasonOpen()')}${b('⚔️','Bosses','who’s awake',"go('bosses')")}${b('🏙️','Your City','year by year',"go('city')")}</div>`;
-  chMode='trophies'; ME_MERGED=true; try { return grid+(ch?`<div class="help" style="margin:2px 4px 8px">🎁 ${ch} chest${ch===1?'':'s'} waiting below</div>`:'')+vCharacter(); } finally { ME_MERGED=false; } }
+  chMode='trophies'; ME_MERGED=true; try { return grid+(ch?`<div class="help note" style="margin:2px 4px 8px">🎁 ${ch} chest${ch===1?'':'s'} waiting below</div>`:'')+vCharacter(); } finally { ME_MERGED=false; } }
 function vEvolve(){
   if (stMode==='art'){ stMode='progress'; ctTab='create'; setTimeout(()=>go('content'),0); }
   if (stMode==='backup') stMode='settings';
@@ -13509,7 +13516,7 @@ function addLog(e){ e.preventDefault(); const a=document.getElementById('lgA').v
 let lgDelArmed=null;
 function delLog(id){ if(lgDelArmed!==id){ lgDelArmed=id; toast('Tap ✕ again to remove'); setTimeout(()=>{ if(lgDelArmed===id) lgDelArmed=null; },3000); return; } lgDelArmed=null; S.logs=(S.logs||[]).filter(l=>l.id!==id); commit({skipXp:true}); }
 function logsCard(){ const c=logCounts(THIS_Q), recent=(S.logs||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,5);
-  return `<div class="card sec"><div class="hdr"><h2>📝 Log</h2><span class="sub">${THIS_Q} · ${c.post} posts · ${c.proposal} proposals · ${c.outreach} outreach</span></div>
+  return `<div class="card sec"><div class="hdr"><h2>📝 Log</h2><span class="sub">${[c.post&&`${c.post} posts`,c.proposal&&`${c.proposal} pitches`,c.outreach&&`${c.outreach} outreach`].filter(Boolean).join(' · ')||THIS_Q}</span></div>
     <div class="row" style="gap:6px">${Object.entries(LOGK).map(([k,K])=>`<button class="btn ghost sm" style="flex:1" onclick="openLog('${k}')">${K.icon} ${K.label}</button>`).join('')}</div>
     ${recent.length?`<div class="stack" style="margin-top:10px;gap:6px;grid-template-columns:minmax(0,1fr)">${recent.map(l=>{ const K=LOGK[l.kind]||LOGK.post, u=safeUrl(l.b); return `<div class="row between" style="gap:10px;flex-wrap:nowrap;font-size:14px;padding:10px 12px;border-radius:var(--r2);background:var(--card2)"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${K.icon} <b>${esc(l.a)}</b> <span class="sub">· ${nice(l.d)}${l.b&&!u?' · '+esc(l.b):''}</span></span><span class="row" style="gap:8px;flex-wrap:nowrap">${u?`<a href="${esc(u)}" target="_blank" rel="noopener" style="font-size:12px">open</a>`:''}<button class="x" onclick="delLog('${l.id}')" aria-label="Remove">✕</button></span></div>`; }).join('')}</div>`:`<div class="help" style="margin-top:10px">Log a post, a proposal or an outreach and the matching goal on the Quarter tab moves by itself.</div>`}</div>`; }
 
