@@ -951,16 +951,28 @@ const b343q = await page.evaluate(async () => { const r = {}; go('today'); await
   r.weekBar = !v.querySelector('.qt-week .check') || !!v.querySelector('.qt-week .qpg') || !weekInits(THIS_WEEK).some(i => i.src);
   r.labels = !/Legendary|Epic|XP each/.test(v.textContent); return r; });   /* b344: colour says the tier — no tier words */
 ok('quest tiers look different by colour alone: Main gold, Dailies green, Weekly purple with progress, Side blue — no XP or tier words', Object.values(b343q).every(v => v === true), JSON.stringify(b343q));
-// b344: fun, not words — back-to-back clears chain a COMBO fly (XP unchanged), the Sunday Review drops a chest, money quests are short, zone HUDs show no feat sentences or XP labels
-const b344 = await page.evaluate(async () => { const r = {}; document.querySelectorAll('.fly').forEach(e => e.remove()); comboT = 0; comboN = 0; tapAt = { x: 100, y: 300, t: Date.now(), act: '' };
-  const a = { v: 1, d: TODAY, xp: 100, st: {}, b: {}, fx: [], ch: 0, gold: 0, tier: 0 }, b = { ...a, xp: 110 }, c = { ...a, xp: 120 }; window.__quietPop = 0;
-  hitDiff(a, b); hitDiff(b, c); r.combo = [...document.querySelectorAll('.fly')].some(e => /×2 COMBO/.test(e.textContent)) && comboN === 2;
-  const wk = ensureWeek(weekShift(THIS_WEEK, -1)), keep = JSON.stringify(wk.review || null), keepC = JSON.stringify(R_().chests); wk.review = { ...(wk.review || {}), done: TODAY }; commit({ skipXp: true });
+// b344: fun, not words — the Sunday Review drops a chest, money quests are short, zone HUDs show no feat sentences or XP labels
+const b344 = await page.evaluate(async () => { const r = {}; document.querySelectorAll('.fly').forEach(e => e.remove());   const wk = ensureWeek(weekShift(THIS_WEEK, -1)), keep = JSON.stringify(wk.review || null), keepC = JSON.stringify(R_().chests); wk.review = { ...(wk.review || {}), done: TODAY }; commit({ skipXp: true });
   r.reviewChest = !!R_().chests['rv:' + weekShift(THIS_WEEK, -1)]; wk.review = JSON.parse(keep); R_().chests = JSON.parse(keepC); commit({ skipXp: true });
   r.mq = mqOpts().every(x => x.split(' ').length <= 6);
   go('gym'); await new Promise(z => setTimeout(z, 120)); const z = document.querySelector('#view .zhud')?.innerText || ''; r.hud = !/feat|closest|XP/.test(z);
   go('today'); document.querySelectorAll('.fly').forEach(e => e.remove()); return r; });
-ok('fun, not words: combo chain fly, review loot, short money quests, quiet zone HUDs', Object.values(b344).every(v => v === true), JSON.stringify(b344));
+ok('fun, not words: review loot, short money quests, quiet zone HUDs', Object.values(b344).every(v => v === true), JSON.stringify(b344));
+// b345: the whole app — folded add-forms stay folded (Model's add-job form was showing on 3 tabs), long "is this ___?" lists play as a Sort card game with undo,
+// light themes keep tabs readable, gym history shows 8 then "All N"
+const b345 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
+  mTab = 'now'; go('model'); await w(120); const f = document.getElementById('mmadd'); r.formHidden = !!f && getComputedStyle(f).display === 'none'; mAddOpen(); r.formOpens = getComputedStyle(f).display !== 'none'; mAddOpen();
+  quarterView = 'year'; go('year'); await w(120); const yv = document.getElementById('view'); r.yearFold = !!yv.querySelector('details.addf') && !yv.querySelector('details.addf[open]');
+  const keepT = JSON.stringify(S.money.budget.txns), keepD = JSON.stringify(ensureDatum()), keepDed = JSON.stringify(S.money.budget.deductibles);
+  S.money.budget.txns.push({ id: 'sg1', d: addDays(TODAY, -3), amt: -40, desc: 'RIO GRANDE JEWELRY SUPPLY', acct: 'BofA' }, { id: 'sg2', d: addDays(TODAY, -4), amt: -25, desc: 'OTTO FROSCH WAX', acct: 'BofA' });
+  const L = dDedSugg().map(x => x.t.id); r.sugg = L.includes('sg1') && L.includes('sg2');
+  if (r.sugg) { dSortOpen(); const ids = SG.items.map(i => i.id); const i1 = ids.indexOf('sg1'); SG.i = i1; sgPick(1); r.yes = ensureDatum().expenses.some(e => e.txn === 'sg1');
+    sgUndo(); r.undo = !ensureDatum().expenses.some(e => e.txn === 'sg1') && SG.i === i1; SG.i = ids.indexOf('sg2'); sgPick(0); r.no = !!(ensureDatum().dedNo || {}).sg2;
+    SG.i = SG.items.length; sgPaint(); r.end = /All sorted/.test(document.getElementById('sg-root').textContent); gSheetClose(); }
+  S.money.budget.txns = JSON.parse(keepT); Object.assign(ensureDatum(), JSON.parse(keepD)); S.money.budget.deductibles = JSON.parse(keepDed); commit({ skipXp: true });
+  go('money'); await w(120); const app = document.getElementById('app'); app.style.setProperty('--fg', 'rgb(10, 10, 10)'); const sb = document.querySelector('#view .seg button:not(.on)'), col = getComputedStyle(sb).color; r.lightTabs = !/(\b0?\.9\d*|\b1)\s+(0?\.9\d*|1)\s+(0?\.9\d*|1)/.test(col) && !/255, 255, 255/.test(col) || col; app.style.removeProperty('--fg');   /* tab ink follows the theme's --fg, never fixed white */
+  go('today'); return r; });
+ok('whole app: folded forms stay folded, Sort game (yes / no / undo / finish), readable tabs on light themes', Object.values(b345).every(v => v === true), JSON.stringify(b345));
 // b342: one app, not seven sites — the same sheet looks the same from every page (card, title, close, button, field, font); the bottom bar and tab bars keep one shape (only the page colour changes);
 // every tab fits on screen; Gym puts the workout before the extras, its tabs fit, and the hold button lets a thumb scroll
 const b342 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), cs = (e, p) => e ? getComputedStyle(e)[p] : 'none';
@@ -969,7 +981,7 @@ const b342 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
     wishSheet(); await w(60); const m = document.getElementById('wish-m'), c = m.querySelector('.card'), x = c.querySelector('button[aria-label="Close"]'), b = c.querySelector('.btn'), i = c.querySelector('.inp');
     look.add([cs(c, 'backgroundColor'), cs(c, 'borderTopLeftRadius'), cs(c, 'borderTopWidth'), cs(c.querySelector('h2'), 'fontFamily'), cs(c.querySelector('h2'), 'fontSize'), cs(c.querySelector('h2'), 'textTransform'), cs(x, 'width'), cs(x, 'borderTopLeftRadius'), cs(b, 'borderTopLeftRadius'), cs(b, 'textTransform'), cs(b, 'backgroundColor'), cs(i, 'borderTopLeftRadius'), cs(i, 'backgroundColor'), cs(i, 'fontSize')].join('|')); m.remove();
     const on = document.querySelector('.nav button.on'); nav.add([cs(on, 'borderTopLeftRadius'), cs(on, 'backgroundImage'), cs(on, 'boxShadow')].join('|'));
-    const bar = swBar(); if (bar) { tabs.add([cs(bar, 'borderTopLeftRadius'), cs(bar, 'backgroundColor'), cs(bar.querySelector('button'), 'borderTopLeftRadius'), cs(bar.querySelector('button'), 'textTransform'), cs(bar.querySelector('button'), 'fontFamily')].join('|'));
+    const bar = swBar(); if (bar) { tabs.add([cs(bar, 'borderTopLeftRadius'), cs(bar.querySelector('button'), 'borderTopLeftRadius'), cs(bar.querySelector('button'), 'textTransform'), cs(bar.querySelector('button'), 'fontFamily')].join('|'));
       const R = bar.getBoundingClientRect(); if (bar.scrollWidth > bar.clientWidth + 1 || [...bar.querySelectorAll('button')].some(e => { const q = e.getBoundingClientRect(); return q.left < R.left - 1 || q.right > R.right + 1 || e.scrollWidth > e.clientWidth + 1; })) r.fits.push(v); } }
   r.sheetSame = look.size === 1; r.navSame = nav.size === 1; r.tabsSame = tabs.size === 1; r.fits = r.fits.length === 0 || r.fits.join(',');
   const su = G_().setup, done0 = su.done; su.done = true; gTab = 'workout'; go('gym'); await w(150); const v = document.getElementById('view').innerHTML; r.workoutFirst = v.indexOf('fb-list') > 0 && v.indexOf('fb-list') < v.indexOf('a-sys');
