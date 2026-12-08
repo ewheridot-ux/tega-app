@@ -91,7 +91,9 @@ const gm = await page.evaluate(async () => {
   // season
   const T = seasonTrack(); r.tier = T.tier >= 1 && T.tier <= 13;
   const Q = (S.quarters[THIS_Q] ||= { objectives: [] }); Q.objectives = [{ id: 'tobj', text: 'test', track: '', krs: [1, 2, 3].map(i => ({ id: 'tk' + i, text: 'kr ' + i, current: 1, target: 1 })) }];
-  const xb = computeXP(); commit(); r.sboss = !!R_().sboss?.[THIS_Q] && computeXP() >= xb + 300;
+  const xb = computeXP(); commit(); const SB0 = seasonBoss();
+  if (!SB0.cards) r.sboss = !!R_().sboss?.[THIS_Q] && computeXP() >= xb + 300;
+  else { const auto = !!R_().sboss?.[THIS_Q], deck = seasonDeck(THIS_Q).length; if (SB0.fight) { seasonPlay(THIS_Q, '*'); gSheetClose(); } r.sboss = !auto && deck === 3 && (!SB0.fight || (!!R_().sboss?.[THIS_Q] && computeXP() >= xb + 300)); }
   seasonOpen(); r.seasonSheet = document.querySelectorAll('#g-sheet .st-t').length === 13; gSheetClose();
   r.pills = [...document.querySelectorAll('.pills .pill')].map(p => p.textContent).join(' | ');
   r.xpUp = computeXP() >= x0;
@@ -789,7 +791,7 @@ ok('shorthand: client initials + your corrections are read; any booking can be e
 const wt = await page.evaluate(async () => { go('city'); await new Promise(z => setTimeout(z, 1500)); const r = { boss: [], place: [] };
   const opened = sel => { const g = document.getElementById('g-sheet') || document.querySelector('.modal:not(#lvs):not(.evo-m)'); const ok = !!(sel ? document.querySelector('#g-sheet ' + sel) : g); try { gSheetClose(); } catch (e) {} document.querySelectorAll('.modal').forEach(e => e.remove()); return ok; };
   const nB = document.querySelectorAll('.cy-b, #cy-mk .cy-m').length, nP = document.querySelectorAll('.cy-pi').length;   // re-find after each tap: the page re-renders
-  for (let i = 0; i < nB; i++) { const b = document.querySelectorAll('.cy-b, #cy-mk .cy-m')[i]; b && b.click(); r.boss.push(opened('.bp-card')); go('city'); await new Promise(z => setTimeout(z, 150)); }
+  for (let i = 0; i < nB; i++) { const b = document.querySelectorAll('.cy-b, #cy-mk .cy-m')[i]; b && b.click(); r.boss.push(opened('.bp-card, #g-sheet .cf')); go('city'); await new Promise(z => setTimeout(z, 150)); }
   for (let i = 0; i < nP; i++) { const b = document.querySelectorAll('.cy-pi')[i]; b && b.click(); r.place.push(opened()); go('city'); await new Promise(z => setTimeout(z, 150)); }
   const q = document.querySelector('.cy-qm'); q && q.click(); r.quest = opened(); bossAll(); r.all = document.querySelectorAll('#g-sheet .bp-card').length === bossList().length; gSheetClose();
   return r; });
@@ -945,6 +947,23 @@ const b343g = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ 
   S.weeklyTemplate = [{ id: 'wo2', track: 'modeling', text: 'Reach out to 2 clients', src: 'outreach', target: 2 }]; S.logs.push({ id: 'lo', kind: 'outreach', d: addDays(TODAY, -10), a: 'x' }); goalSense(); r.mine = S.weeklyTemplate[0].src === 'outreach';
   const o = JSON.parse(keep); S.weeklyTemplate = o.t; S.quarters = o.q; S.logs = o.l; S.goalFix = o.f; ME.ag = agWas; commit({ skipXp: true }); return r; });
 ok('goals fit your life: agency outreach → castings (weekly = what’s booked, quarterly = your pace), trees follow, Undo sticks, your own outreach stays, impossible goals come down', Object.values(b343g).every(v => v === true), JSON.stringify(b343g));
+// b348: card fights — hits after CARD_START land in your hand instead of the boss; playing one lands it (with the day's charge); older hits stay landed;
+// Profile opens with the hexagon and the collection; the Sunday Review chest is a pick-one draft; city boss markers open the fight
+const b348 = await page.evaluate(async () => { const r = {}, keepCS = CARD_START, keepP = JSON.stringify(R_().played || {}), m = TODAY.slice(0, 7);
+  const before = aBossState('mind'); CARD_START = '2000-01-01'; _mVer++; r.noJump = aBossState('mind').hp >= before.hp; CARD_START = keepCS; _mVer++;
+  CARD_START = TODAY; _mVer++; const day = ensureDay(TODAY); const hadCi = day.checkin; day.checkin = day.checkin || { mood: 3 }; _mVer++;
+  const A = aBossState('mind'); r.hand = A.hand.length > 0 && A.hand.every(c => c.key && c.rar);
+  const hp0 = A.hp, n0 = A.hand.length; cardPlay('mind', 0); const B = aBossState('mind'); r.played = B.hand.length === n0 - 1 && B.hp < hp0 && Object.keys(R_().played).length >= 1;
+  r.sheet = !!document.querySelector('#g-sheet .cf .cf-hp'); gSheetClose();
+  r.fade = cardFade(addDays(TODAY, -3)) === .5 && cardFade(TODAY) === 1 && chargeX() >= 1 && chargeX() <= 1.5;
+  r.rar = cardRar({ dmg: 3 }) === 'C' && cardRar({ dmg: 20 }) === 'E' && cardRar({ dmg: 5, crit: 1 }) === 'L';
+  R_().played = JSON.parse(keepP); if (!hadCi) delete day.checkin; CARD_START = keepCS; _mVer++;
+  profileOpen(); const pf = document.querySelector('#g-sheet .pf'); r.profile = !!pf && pf.querySelectorAll('.pf-st polygon').length === 3 && pf.querySelectorAll('.pf-sl > div').length === 6 && !!pf.querySelector('.pf-grid .tro');
+  r.fit = pf && pf.scrollWidth <= pf.clientWidth + 1; gSheetClose();
+  const R = R_(); R.chests['rv:test'] = { d: TODAY, src: 'Sunday Review', min: 0, open: false }; const L0 = R.loot.length; chestOpen('rv:test');
+  r.draft = document.querySelectorAll('#g-sheet .hcard').length === 3 && R.loot.length === L0; draftPick('rv:test', 1); r.pick = R.loot.length === L0 + 1 && !!R.chests['rv:test'].open;
+  R.loot.splice(L0); delete R.chests['rv:test']; bossPeek('ab_mind'); r.city = !!document.querySelector('#g-sheet .cf'); gSheetClose(); commit({ skipXp: true }); return r; });
+ok('card fights: new hits wait in your hand, playing lands them, old hits stay landed (no boss heals up), Profile hexagon + collection, Review draft picks one, city opens the fight', Object.values(b348).every(Boolean), JSON.stringify(b348));
 // b343: quest tiers you can see — Main gold, Dailies green, Weekly purple with progress bars, Side blue; four different pill colours, the same on every skin
 const b343q = await page.evaluate(async () => { const r = {}; go('today'); await new Promise(z => setTimeout(z, 150)); const v = document.getElementById('view'), bg = c => { const e = v.querySelector('.qh-' + c + ' .qh-pill'); return e ? getComputedStyle(e).backgroundColor : null; };
   const cols = ['main', 'daily', 'week', 'side'].map(bg); r.tiers = cols.every(Boolean) && new Set(cols).size === 4; r.gold = cols[0] === 'rgb(255, 191, 60)';

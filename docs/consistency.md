@@ -63,3 +63,11 @@ Rules that never bend:
 - **Goal check (goalSense):** goals follow what you actually do. With an agency (ME.ag) and no outreach of your own in 120 days, modeling outreach goals become castings (weekly target = castings booked that week, `tgt:'due'`; quarterly = your castings pace +15%), and the MODEL tree's Network branch becomes Book (tests, self-tapes). Quarter goals hit early move up to your pace; goals needing 3× your pace come down to 1.25× it; goals at 0 past half the quarter get flagged. Every change shows in the Quarter tab's Goal check with Undo (`gsKeep` stops that rule for good).
 - **Circle counts itself (socAuto):** bank "going out" spends and sit-down dinners ≥ $45 become hangouts (not takeout, coffee, work, or a night already logged); calendar events with a known person's name count; "Who was there?" is an optional one-tap chip row.
 - **Quest tiers:** Main gold/Legendary, Weekly purple/Epic, Side blue/Rare, Dailies green/Common, bosses red — `qHead()` + `.qt-*` classes.
+
+## b348 — card fights, Profile, finale, draft, city
+- Area bosses (Spider, Golem, Algorithm, Hermit, Fog): from CARD_START every hit is a card in your hand (rarity by damage; crit = Legendary). Played in the fight sheet (fightOpen). Dailies done today charge cards up to ×1.5; cards 3+ days old play at half. Heals still land on their own. Hits before CARD_START stay landed — no HP or XP goes back.
+- Kill = 300 XP (bossXP, unchanged) + chest + a Legendary card in the collection.
+- Season boss: from SEASON_CARDS the deck is every key result hit; showdown in the last 7 days of the quarter (+14 after); need = 70% of KRs. Kill = sboss (300 XP) + chest.
+- Sunday Review chest = draft: 3 face up, keep 1 (same loot pool and gold).
+- Profile (tap your name on Today, or the Hall in the city): holo card, hexagon of the six stats, records, collection (kills, crit hits, epic+ loot, season kills), titles to wear.
+- City: boss markers and rows show a gold card count and open the fight; Titles building is now the Hall.
