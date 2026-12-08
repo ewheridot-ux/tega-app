@@ -1,6 +1,6 @@
-# iPhone build #201 — failure
+# iPhone build #202 — failure
 
-Tue Dec  8 19:24:57 UTC 2026
+Tue Dec  8 21:57:44 UTC 2026
 
 ```
 ✓ Character screen: area chip → its tree on the page; 7 area tabs; feats a tap away; one row per area (level + stat + 30 days); Look, Collection, Settings and old links all land there — {"chipToTree":true,"areaTabs":true,"switch":true,"feats":true,"nodeBack":true,"rows":true,"stats":true,"statList":true,"head":true,"look":true,"coll":true,"oldCards":true,"settings":true,"lvPill":true}
@@ -25,7 +25,7 @@ Tue Dec  8 19:24:57 UTC 2026
 ✓ every area page: one HUD (level, boss, quests here) in its color; tabs share one shape — {"model":true,"content":true,"datum":true,"gym":true,"money":true,"learn":true,"social":true,"sameTabs":true,"bossSomewhere":true}
 ✓ Today in clean type (pixel only for accents); viewfinder corner is a corner; post gaps never read "1y 12mo" — {"clean":true,"corner":true,"gap":true}
 ✓ Circle counts itself: bank nights out + real dinners (never takeout, coffee, work or twice), names make calendar events social, one-tap who, a week meter — {"auto":true,"counts":true,"cal":true,"ask":true,"who":true,"asked":true,"meter":true}
-✓ goals fit your life: agency outreach → castings (weekly = what’s booked, quarterly = your pace), trees follow, Undo sticks, your own outreach stays, impossible goals come down — {"week":true,"dueTarget":true,"kr":true,"tree":true,"down":true,"card":true,"undo":true,"mine":true}
+✓ goals fit your life: agency outreach → castings (weekly = what’s booked, quarterly = your pace), trees follow, Undo sticks, your own outreach stays, impossible goals come down — {"week":true,"dueTarget":true,"kr":true,"tree":true,"down":true,"restored":true,"card":true,"undo":true,"mine":true}
 ✓ quest tiers look different by colour alone: Main gold, Dailies green, Weekly purple with progress, Side blue — no XP or tier words — {"tiers":true,"gold":true,"mainRow":true,"weekBar":true,"labels":true}
 ✓ fun, not words: review loot, short money quests, quiet zone HUDs — {"reviewChest":true,"mq":true,"hud":true}
 ✓ whole app: folded forms stay folded, Sort game (yes / no / undo / finish), readable tabs on light themes — {"formHidden":true,"formOpens":true,"yearFold":true,"sugg":true,"yes":true,"undo":true,"no":true,"end":true,"lightTabs":true}
@@ -38,50 +38,50 @@ testing app.html · engine chromium
 fixture {"days":60,"txns":2183,"gym":24}
 ✓ avatar gets baked and saved on the phone
 ✓ avatar is a real picture on the first render (not a placeholder), cloud still loading
-✓ avatar painted within 300 ms of the app's first frame — -1340 ms
-page-change render ms today:276 week:146 quests:210 model:228 content:150 datum:207 gym:197 money:169 social:106 learn:175 city:106 evolve:279
-after-data-change render ms today:395 week:316 quests:233 model:384 content:270 datum:244 gym:293 money:293 social:166 learn:268 city:265 evolve:354
-✗ render today < 100 ms — 276 ms
-✗ render week < 100 ms — 103 ms (first look 146)
-✓ render quests < 100 ms — 83 ms (first look 210)
-✗ render model < 100 ms — 146 ms (first look 228)
-✓ render content < 100 ms — 95 ms (first look 150)
-✓ render datum < 100 ms — 97 ms (first look 207)
-✗ render gym < 100 ms — 197 ms
-✗ render money < 100 ms — 159 ms (first look 169)
-✓ render social < 100 ms — 98 ms (first look 106)
-✗ render learn < 100 ms — 160 ms (first look 175)
-✗ render city < 100 ms — 106 ms
-✗ render evolve < 100 ms — 260 ms (first look 279)
-✗ a tap that saves data (commit) on Today < 200 ms — 615 ms (first look 950)
+✓ avatar painted within 300 ms of the app's first frame — -246 ms
+page-change render ms today:107 week:35 quests:39 model:64 content:37 datum:41 gym:59 money:40 social:38 learn:74 city:60 evolve:74
+after-data-change render ms today:120 week:58 quests:70 model:105 content:59 datum:50 gym:71 money:74 social:47 learn:115 city:89 evolve:89
+✓ render today < 100 ms — 58 ms (first look 107)
+✓ render week < 100 ms — 35 ms
+✓ render quests < 100 ms — 39 ms
+✓ render model < 100 ms — 64 ms
+✓ render content < 100 ms — 37 ms
+✓ render datum < 100 ms — 41 ms
+✓ render gym < 100 ms — 59 ms
+✓ render money < 100 ms — 40 ms
+✓ render social < 100 ms — 38 ms
+✓ render learn < 100 ms — 74 ms
+✓ render city < 100 ms — 60 ms
+✓ render evolve < 100 ms — 74 ms
+✓ a tap that saves data (commit) on Today < 200 ms — 111 ms
 ✓ Life look via #life — study/street
 ✓ Life look via #social — study/street
 ✓ Life look via #learn — study/street
-✓ swipe social: page never blank — min opacity 0.60 over 7 frames
+✓ swipe social: page never blank — min opacity 1.00 over 31 frames
 ✓ swipe social: one #view — 1
 ✓ swipe social: no transform left on #view
 ✓ swipe social: moved to next tab
 ✓ swipe social: header and tab bar hold still — 0 px
 ✓ swipe social: the tab's content slides — 390 px
-✓ swipe week: page never blank — min opacity 1.00 over 2 frames
+✓ swipe week: page never blank — min opacity 1.00 over 24 frames
 ✓ swipe week: one #view — 1
 ✓ swipe week: no transform left on #view
 ✓ swipe week: moved to next tab
 ✓ swipe week: header and tab bar hold still — 0 px
 ✓ swipe week: the tab's content slides — 390 px
-✓ swipe today: page never blank — min opacity 1.00 over 3 frames
+✓ swipe today: page never blank — min opacity 1.00 over 30 frames
 ✓ swipe today: one #view — 1
 ✓ swipe today: no transform left on #view
 ✓ swipe today: moved to next tab
 ✓ swipe today: header and tab bar hold still — 0 px
 ✓ swipe today: the tab's content slides — 390 px
-✓ swipe money: page never blank — min opacity 1.00 over 10 frames
+✓ swipe money: page never blank — min opacity 1.00 over 52 frames
 ✓ swipe money: one #view — 1
 ✓ swipe money: no transform left on #view
 ✓ swipe money: moved to next tab
 ✓ swipe money: header and tab bar hold still — 0 px
 ✓ swipe money: the tab's content slides — 390 px
-✓ swipe gym: page never blank — min opacity 1.00 over 5 frames
+✓ swipe gym: page never blank — min opacity 1.00 over 46 frames
 ✓ swipe gym: one #view — 1
 ✓ swipe gym: no transform left on #view
 ✓ swipe gym: moved to next tab
@@ -90,7 +90,7 @@ after-data-change render ms today:395 week:316 quests:233 model:384 content:270 
 ✓ swipe social: next tab keeps your scroll — was 500 → 500
 ✓ swipe today: next tab keeps your scroll — was 500 → 500
 ✓ swipe money: next tab keeps your scroll — was 500 → 500
-✓ swipe: past the last tab (or on a page with no tabs) it goes to the next page; short drags spring back; the ends stay put — {"lastTab":true,"spring":true,"next":true,"end":true,"prev":true}
+✗ swipe: past the last tab (or on a page with no tabs) it goes to the next page; short drags spring back; the ends stay put — {"lastTab":true,"spring":false,"next":true,"end":true,"prev":true}
 ✓ drag social (scrolled 300): next tab shows beside your finger, no gap
 ✓ drag social: scroll holds while dragging
 ✓ drag social: let go early → back on the same tab
@@ -122,5 +122,5 @@ after-data-change render ms today:395 week:316 quests:233 model:384 content:270 
 ✓ Ask Tega: at the top of the chat, pulling down still closes the sheet
 ✓ finger pass: every page/tab and 19 sheets scroll both ways under a finger, no sheet drags closed
 ✓ no page errors
-9 check(s) failed
+1 check(s) failed
 ```
