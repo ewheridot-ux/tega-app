@@ -10414,6 +10414,7 @@ function castPace(){ const n=[1,2].map(i=>{ const [a,b]=qRange(qShift(THIS_Q,-i)
 function gsLog(x){ (S.goalFix ||= []).unshift({id:uid(), d:TODAY, ...x}); S.goalFix=S.goalFix.slice(0,40); }
 const gsModelK = (o,k) => o && (o.track==='modeling' || /model/i.test(o.title||'')) ;
 function goalSense(){ const own=mOutreachMine();
+  for (const f of S.goalFix||[]) if ((f.rule==='down'||f.rule==='up') && !f.undone){ const k=gsFind(f.ref); if (k && f.was && f.was.target!=null) k.target=f.was.target; f.undone=TODAY; f.back=1; }
   if (!own){
     for (const i of S.weeklyTemplate||[]){ if ((i.gsKeep||{}).out) continue;
       if (!(i.src==='outreach' || (i.track==='modeling' && OUT_RE.test(i.text||'')))) continue;
@@ -10430,8 +10431,7 @@ function goalSense(){ const own=mOutreachMine();
   const [qs,qe]=qRange(THIS_Q), el=clamp(daysBetween(qs,TODAY)/Math.max(1,daysBetween(qs,qe)),0,1);
   for (const o of S.quarters?.[THIS_Q]?.objectives||[]) for (const k of o.krs||[]){
     if (!(k.src||krDataKey(k)) || !(+k.target>0)) continue; const g=(k.gs ||= {}), keep=k.gsKeep||{}, cur=+k.current||0, T=+k.target, lab=String(k.text||'').replace(/\s*\([^)]*\)\s*$/,'');
-    if (!g.up && !keep.up && el>.1 && el<=.6 && cur>=T){ const nt=Math.round(cur/el); if (nt>T){ g.up=TODAY; gsLog({ref:'k:'+THIS_Q+':'+k.id, rule:'up', was:{target:T}, now:`${lab} · ${T} → ${nt}`, why:`You hit ${T} with ${Math.round((1-el)*100)}% of the quarter left. ${nt} is where your pace lands.`}); k.target=nt; } }
-    if (!g.down && !keep.down && el>=.5 && el<.97 && cur>0 && cur<T){ const pace=cur/el, need=(T-cur)/Math.max(.03,1-el); if (need>pace*3){ const nt=Math.max(cur+1, Math.round(pace*1.25)); if (nt<T){ g.down=TODAY; gsLog({ref:'k:'+THIS_Q+':'+k.id, rule:'down', was:{target:T}, now:`${lab} · ${T} → ${nt}`, why:`At your pace you'd end near ${Math.round(pace)}; ${T} needed ${Math.round(need/pace*10)/10}× that. ${nt} is a real stretch.`}); k.target=nt; } } }
+    /* b347: pace rules removed — Tega never moves your targets. Goals it moved (up or down) go back to what you set, once. */
     if (el>=.5 && cur===0 && !keep.dead) g.dead=1; else delete g.dead; } }
 function gsFind(ref){ const [t,a,b]=ref.split(':'); if (t==='w') return (S.weeklyTemplate||[]).find(i=>i.id===a); for (const o of S.quarters?.[a]?.objectives||[]) for (const k of o.krs||[]) if (k.id===b) return k; return null; }
 function gsUndo(id){ const x=(S.goalFix||[]).find(f=>f.id===id), it=x&&gsFind(x.ref); if (!it) return;

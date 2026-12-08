@@ -938,7 +938,8 @@ const b343g = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ 
   r.kr = k.text === 'Castings attended' && krDataKey(k) === 'castings' && k.target >= 3 && !k.src;
   r.tree = TTREES.MODEL.nodes.find(n => n.id === 'reachout').g[0] === 'tests' && TTREES.MODEL.br[2][0] === 'Book' && TT_MORE.MODEL.find(n => n.id === 'slidein').g[0] === 'tapes';
   const [qs, qe] = qRange(THIS_Q), el = clamp(daysBetween(qs, TODAY) / Math.max(1, daysBetween(qs, qe)), 0, 1), kd = Q.objectives.at(-1).krs[1];
-  r.down = (el >= .5 && el < .97) ? kd.target < 500 && kd.target >= 2 && S.goalFix.some(f => f.rule === 'down') : kd.target === 500;
+  r.down = kd.target === 500 && !S.goalFix.some(f => f.rule === 'down');   /* b347: Tega never moves your targets */
+  kd.target = 8; S.goalFix.unshift({ id: 'gd1', ref: 'k:' + THIS_Q + ':kd', rule: 'down', was: { target: 500 }, now: 'x', d: TODAY }); goalSense(); r.restored = kd.target === 500 && S.goalFix.find(f => f.id === 'gd1').undone === TODAY;
   quarterView = 'quarter'; const card = gsCard(); r.card = /Castings attended/.test(card) && /<s>Reach out to 30 clients<\/s>/.test(card) && /aria-label="Undo">↶/.test(card) && !/Keep|Swap|does the outreach/.test(card);   /* b344: one line per change, ↶ to undo */
   const fx = S.goalFix.find(f => f.ref === 'k:' + THIS_Q + ':ko'); gsUndo(fx.id); goalSense(); r.undo = k.text === 'Reach out to 30 clients' && k.target === 30 && k.gsKeep.out === 1;
   S.weeklyTemplate = [{ id: 'wo2', track: 'modeling', text: 'Reach out to 2 clients', src: 'outreach', target: 2 }]; S.logs.push({ id: 'lo', kind: 'outreach', d: addDays(TODAY, -10), a: 'x' }); goalSense(); r.mine = S.weeklyTemplate[0].src === 'outreach';
