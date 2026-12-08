@@ -973,6 +973,17 @@ const b345 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   go('money'); await w(120); const app = document.getElementById('app'); app.style.setProperty('--fg', 'rgb(10, 10, 10)'); const sb = document.querySelector('#view .seg button:not(.on)'), col = getComputedStyle(sb).color; r.lightTabs = !/(\b0?\.9\d*|\b1)\s+(0?\.9\d*|1)\s+(0?\.9\d*|1)/.test(col) && !/255, 255, 255/.test(col) || col; app.style.removeProperty('--fg');   /* tab ink follows the theme's --fg, never fixed white */
   go('today'); return r; });
 ok('whole app: folded forms stay folded, Sort game (yes / no / undo / finish), readable tabs on light themes', Object.values(b345).every(v => v === true), JSON.stringify(b345));
+// b346: every tab opens on its own content (no repeated hero: rings only on Week, Model/Datum heroes on their first tab, no LIFE RN banner);
+// one reading font on every page; solid buttons sit on a ledge
+const b346 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), V = () => document.getElementById('view');
+  go('week'); await w(100); r.ringsWeek = !!V().querySelector('.grg'); go('quarter'); await w(100); r.noRingsQ = !V().querySelector('.grg'); go('year'); await w(100); r.noRingsY = !V().querySelector('.grg');
+  mTab = 'now'; go('model'); await w(100); r.mHero = !!V().querySelector('.mm-hero'); mTab = 'clients'; render(); await w(60); r.mNoHero = !V().querySelector('.mm-hero');
+  dView = 'roadmap'; go('datum'); await w(100); const has = () => /Lookbook/.test(V().innerHTML); r.dHero = has(); dView = 'bench'; render(); await w(60); r.dNoHero = !has();
+  go('social'); await w(100); r.noBanner = !V().querySelector('.lf-hero');
+  go('content'); await w(100); const sm = V().querySelector('.card small, .card .sub'); r.font = !sm || /Manrope/.test(getComputedStyle(sm).fontFamily);
+  go('gym'); await w(100); const b = V().querySelector('.btn:not(.ghost):not(:disabled)'); r.ledge = !b || /0px 4px 0px/.test(getComputedStyle(b).boxShadow);
+  mTab = 'now'; dView = 'roadmap'; go('today'); return r; });
+ok('every tab opens on its own content, one reading font, buttons on a ledge', Object.values(b346).every(v => v === true), JSON.stringify(b346));
 // b342: one app, not seven sites — the same sheet looks the same from every page (card, title, close, button, field, font); the bottom bar and tab bars keep one shape (only the page colour changes);
 // every tab fits on screen; Gym puts the workout before the extras, its tabs fit, and the hold button lets a thumb scroll
 const b342 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), cs = (e, p) => e ? getComputedStyle(e)[p] : 'none';

@@ -1021,6 +1021,24 @@ html body #app .ql-line.qt-boss:not(#z){border:1px solid color-mix(in srgb,var(-
 @media (prefers-color-scheme: light){ :root[data-skin="classic"]:not([data-theme="dark"]) body .nav:not(#z):not(#zz){background:rgba(255,255,255,.9)!important;border-color:rgba(0,0,0,.08)!important;box-shadow:0 10px 30px rgba(0,0,0,.12)!important} :root[data-skin="classic"]:not([data-theme="dark"]) body .nav:not(#z):not(#zz) button{color:rgba(0,0,0,.5)!important} }
 :root[data-skin="classic"][data-theme="light"]{--hl:#16161a;--hlT:#fff}
 @media (prefers-color-scheme: light){ :root[data-skin="classic"]:not([data-theme="dark"]){--hl:#16161a;--hlT:#fff} }
+/* b345: one reading font on every page. Each page keeps its personality in headlines, hero numbers, colour and art — but the words you read are Manrope,
+   the same fix Today got (Content was 42% typewriter, Model/Gym ~90% condensed sci-fi, Life mixed four fonts). */
+html:is([data-skin="vf"],[data-skin="holo"],[data-skin="arise"],[data-skin="study"],[data-skin="chrome"],[data-skin="lab"]) #app :is(p,span,small,div,button,input,textarea,select,li,label,a,em,i,b,strong,td,th):not(h1 *,h2 *,.fb-title *,.mm-big *,.lr-hero *,.lr-big,.lr-big *,.lvlpip,.rw,.fly,.wordmark,.pxe,svg *,.tt *,[class^="cs-"],.qh-pill,.qh-pill *){font-family:Manrope,-apple-system,system-ui,sans-serif!important;letter-spacing:0}
+html:is([data-skin="vf"],[data-skin="holo"],[data-skin="arise"],[data-skin="study"],[data-skin="chrome"],[data-skin="lab"]) #app :is(.tag,.mm-lab,.sec-l,.kick){letter-spacing:.06em}
+/* Today + Character: the old terminal boxes (square, thick green outline) become soft cards */
+html[data-skin="crt"] body #app:not(#z) .card:not(.qt *){border:1px solid rgba(57,255,159,.2)!important;border-radius:16px!important;box-shadow:none!important}
+/* b346: game feel, every page. Solid buttons sit on a ledge and press down into it; bars are chunky and glossy like XP/HP bars. Colours stay each page's own. */
+html body #app .btn:not(.ghost):not(.x):not(:disabled):not(#z):not(#zz),html body>.modal .btn:not(.ghost):not(:disabled):not(#z):not(#zz){box-shadow:0 4px 0 rgba(0,0,0,.4),0 7px 16px rgba(0,0,0,.18)!important;transition:transform .07s,box-shadow .07s}
+html body #app .btn:not(.ghost):not(.x):not(:disabled):not(#z):not(#zz):active,html body>.modal .btn:not(.ghost):not(:disabled):not(#z):not(#zz):active{transform:translateY(3px)!important;box-shadow:0 1px 0 rgba(0,0,0,.4)!important}
+html body #app .btn.ghost:not(:disabled):not(#z):not(#zz){box-shadow:0 2px 0 rgba(0,0,0,.28)!important}
+html body #app .btn.ghost:not(:disabled):not(#z):not(#zz):active{transform:translateY(2px)!important;box-shadow:none!important}
+#app :is(.g-bar>i,.g-bar>b,.eat-bar>i,.eat-b>i,.qpg>i,.hxp-bar>b,.zh-bar>u,.zh-hp>u,.bar>b,.hp>b,.st-bar>b,.wl-bar>i,.sb-bar>i,.lo-bar>i,.cs-bar>i,.tt-bar>u,.lt-bar>u,.fb-bar>u,.ch-bar>u,.br-hp>u,.soc-bar>i.on),.sg-prog>i{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.18)}
+/* b346: things on the HUD are alive — the area boss floats, level pills catch the light now and then. Off when the phone asks for less motion. */
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes shine{0%,80%{background-position:-120% 0}100%{background-position:220% 0}}
+#app .zh-bi{display:inline-block;animation:bob 2.6s ease-in-out infinite}
+#app .lvlpip{background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);background-size:60% 100%;background-repeat:no-repeat;animation:shine 6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#app .zh-bi,#app .lvlpip{animation:none}}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -3556,11 +3574,11 @@ function vDatum(){
   if (dView==='mood') dView='bench'; if (dView==='money'||dView==='orders') dView='biz';
   const seg=[['roadmap','Roadmap'],['bench','Bench'],['casters','Casters'],['biz','Orders']];
   return `
-  <div class="card sec" style="padding:14px 16px;background:linear-gradient(135deg,rgba(249,115,22,.16),rgba(244,200,74,.05) 60%,transparent),var(--card)">
+  <div class="seg sec" style="display:flex;width:100%;overflow:hidden">${seg.map(([k,l])=>`<button class="${dView===k?'on':''}" style="flex:1;min-width:0;padding:9px 1px;font-size:12px;letter-spacing:-.01em" onclick="dView='${k}';render()">${l}</button>`).join('')}</div>
+  ${dView==='roadmap'?`<div class="card sec" style="padding:14px 16px;background:linear-gradient(135deg,rgba(249,115,22,.16),rgba(244,200,74,.05) 60%,transparent),var(--card)">
     <div class="row between" style="flex-wrap:nowrap;gap:10px">${dlogo('word','height:20px')}<span class="sub" style="min-width:0;flex:1;line-height:1.3">Phase ${ph.n} · ${esc(ph.name)}</span><button class="btn sm" style="flex:none" onclick="openLook()">Lookbook</button></div>
     <div class="tchips" style="margin:10px -2px 0;gap:6px"><span class="chip" style="flex:none">${onBench.length} on bench</span>${(()=>{ const out=D.prototypes.filter(p=>p.status==='cast'); return out.length?`<button class="chip" style="flex:none;border:0;cursor:pointer;background:var(--grillz);color:#fff" onclick="${out[0].caster?`cstGo(${JSON.stringify(out[0].caster).replace(/"/g,'&quot;')})`:`dView='casters';render()`}">🔥 ${out.length} at caster</button>`:''; })()}<span class="chip num" style="flex:none">${money0(spent)} / ${money0(planned)}</span><span class="chip" style="flex:none">${openOrders.length} open order${openOrders.length===1?'':'s'}</span><span class="chip num" style="flex:none;color:var(--good)">${money0(dRevenue())} in</span></div>
-  </div>
-  <div class="seg sec" style="display:flex;width:100%;overflow:hidden">${seg.map(([k,l])=>`<button class="${dView===k?'on':''}" style="flex:1;min-width:0;padding:9px 1px;font-size:12px;letter-spacing:-.01em" onclick="dView='${k}';render()">${l}</button>`).join('')}</div>
+  </div>`:''}
   ${({roadmap:dRoadmap,bench:()=>dBenchCards()+`<details class="card sec fold"><summary><span>Moodboard</span><span class="sub">${(ensureDatum().mood||[]).length} pins ›</span></summary><div class="more-in">${dMood()}</div></details>`+picTrashFold('datum'),biz:()=>dOrders()+dMoney(),casters:dCasters,learn:dLearn})[dView]()}`;
 }
 const dFold = {};
@@ -3919,11 +3937,7 @@ function xlinks(){ const L=XLINKS[view]; if (!L) return ''; return `<div class="
 function pageSkeleton(){ const v=document.getElementById('view'); if (!v) return; const K=[...v.children], chip=K.find(e=>e.classList.contains('zhud')||e.classList.contains('ar-chip')), tabs=K.find(e=>e.matches('.seg.sec')&&e.querySelector('button.on'));
   if (!tabs) return; if (chip && (tabs.compareDocumentPosition(chip)&Node.DOCUMENT_POSITION_FOLLOWING)) { tabs.before(chip); return; }
   const at=chip||K.find(e=>e.classList.contains('lf-hero')); if (at && at.nextElementSibling!==tabs) at.after(tabs); }
-function lifeHero(){ try { const [qs]=qRange(THIS_Q), wk=weekMonday(THIS_WEEK), mo=TODAY.slice(0,7)+'-01', pad=n=>String(Math.round(+n||0)).padStart(2,'0');
-  const rows=[['social','Circle','nights out this quarter',fact('events',qs,TODAY)],['learn','Learning','lessons + project hours this month',lrLessonsDone(mo,TODAY)+Math.round(fact('hustlehrs',mo,TODAY))]], nx=lifeNext();
-  return `<div class="lf-hero"><span class="lf-stk">WK ${String(THIS_WEEK).split('W').pop()} · ${MON3[+TODAY.slice(5,7)-1].toUpperCase()}</span><h1 class="lf-h">LIFE <span>RN.</span></h1>
-    ${rows.map(([k,n,sub,v])=>`<button class="lf-r ${view===k?'on':''}" onclick="go('${k}')"><span>${esc(n)}<small>${sub}</small></span><b class="num">${pad(v)}</b></button>`).join('')}
-    ${nx&&view!=='learn'?`<button class="lf-r lf-nx" onclick="${nx.go}"><span>Next up<small>${esc(nx.t)}</small></span><b>→</b></button>`:''}</div>`; } catch(e){ return ''; } }
+/* b346: the LIFE RN banner is gone — it stacked a second hero under the zone card and repeated Circle/Learning numbers; each tab opens on its own content */
 const lifeTabs = () => `<div class="seg sec" style="display:flex;width:100%;overflow:hidden">${LIFE.map(([k,l])=>`<button class="${view===k?'on':''}" style="flex:${l.length+2} 1 0;min-width:0;padding:9px 0;font-size:clamp(11px,3.4vw,12.5px);letter-spacing:0" onclick="go('${k}')">${l}</button>`).join('')}</div>`;
 const goalsTabs = () => `<div class="seg sec" style="display:flex;width:100%;overflow:hidden">${[['today','Today'],...GOALS].map(([k,l])=>`<button class="${view===k?'on':''}" style="flex:${l.length+2} 1 0;min-width:0;padding:9px 0;font-size:clamp(11px,3.4vw,12.5px);letter-spacing:0" onclick="go('${k}')">${l}</button>`).join('')}</div>`;
 const go = v => { if (v==='city'||v==='bosses'){ chTab='world'; stMode='progress'; v='evolve'; if (view==='evolve'){ render(); window.scrollTo(0,0); return; } }   // b331: City + Bosses live in Character → World
@@ -3973,7 +3987,7 @@ function render(){
       ${(()=>{ const se=season(); let t=0, sd=false; try { t=seasonTrack().tier; sd=seasonBoss().showdown&&!seasonBoss().dead; } catch(e){} return `<span class="pill" style="cursor:pointer;box-shadow:inset 0 0 0 1.5px ${se.c}" onclick="seasonOpen()" title="Season ${se.no} · ${se.name}">${sd?'⚔️':se.ic} ${t}/13</span>`; })()}
     </div>
     <div class="nav" data-hl="${LIFE.some(([k])=>k===view)?'study':({model:'holo',content:'vf',datum:'chrome',gym:'arise',money:'lab'})[view]||'crt'}">${nav.map(([v,l])=>v==='add'?`<button class="add" onclick="openQuick()" aria-label="${l}">${ICONS.add}<span>${l}</span></button>`:`<button class="${view===v||(v==='today'&&GOALS.some(([k])=>k===view))||(v==='life'&&LIFE.some(([k])=>k===view))?'on':''}" data-tab="${v}" onclick="if(!navHeld())go('${v}')" aria-label="${l}">${ICONS[v]||''}<span>${l}</span></button>`).join('')}</div>
-    <div id="view">${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs()+goalRings(view):LIFE.some(([k])=>k===view)?(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')+lifeTabs()+lifeHero():(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')}${({today:vToday,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
+    <div id="view">${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs()+(view==='week'?goalRings(view):''):LIFE.some(([k])=>k===view)?(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')+lifeTabs():(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')}${({today:vToday,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
   if (window.__avPaint==null) try { const p=document.querySelector('.pfp-sm img, .pfp-sm svg'); if (p){ const first=(window.__r1||0)===1, t=()=>{ if (window.__avPaint==null){ window.__avPaint=performance.now(); window.__avFirst=first; } }; if (p.tagName!=='IMG'||p.complete) t(); else p.addEventListener('load',t,{once:true}); } } catch(e){}
   try { pageSkeleton(); tidyHelp(document.getElementById('view')); } catch(e){}
   dlSheetRefresh(); try { if (_swAnim) swAnimApply(); else if (_pgLast!==view){ const v=document.getElementById('view'); if (v&&_pgLast&&!pgDissolve(_oldR&&_oldV, _oldR)){ v.classList.remove('pg-in'); void v.offsetWidth; v.classList.add('pg-in'); } } _pgLast=view; } catch(e){}
@@ -6325,14 +6339,14 @@ function vModel(){
   const E=mAll(), P=mPipe(), jobs=E.filter(e=>e.t==='job'&&!DEAD_S.includes(e.s)), days=fact('setdays'), ck=fact('setdays:ck');
   const first=jobs.map(j=>j.start).filter(Boolean).sort()[0]||'';
   const tabs=MT5;
-  return `<div class="mm-hero sec">
+  return `<div class="seg sec" style="display:flex;width:100%;overflow:hidden">${tabs.map(([k,l])=>`<button class="${mTab===k?'on':''}" style="flex:1;min-width:0;padding:9px 2px;font-size:13px" onclick="mTab='${k}';render()">${l}</button>`).join('')}</div>
+    ${mTab==='now'?`<div class="mm-hero sec">
       <div class="row between"><span class="tag">Modeling · since ${first.slice(0,4)}</span><span class="row" style="gap:6px"><button class="btn ghost sm" onclick="rdOpen()">📋 From text</button><button class="btn ghost sm" onclick="mAddOpen()">+ Add</button>${mcpLib?`<button class="btn ghost sm" ${mBusy?'disabled':''} onclick="mSync(true)">${mBusy?'…':'↻'}</button>`:''}</span></div>
       <div class="mm-big"><b class="num">${days}</b><span>days on set<br><em>${ck} for ${ME.client}</em></span></div>
       ${mcpLib||mState().syncAt?`<div class="sub" style="font-size:11.5px;margin-top:-4px">✉️ ${mState().syncAt?`Email checked ${new Date(mState().syncAt).toLocaleDateString('en-US',{month:'short',day:'numeric'})} ${new Date(mState().syncAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}${mState().syncN?` · ${mState().syncN} new`:''}`:'Email not checked yet'}${mState().agLast?` · newest ${nice(mState().agLast)}`:''}</div>${mAgQuiet()?`<div class="sub" style="font-size:11.5px;color:var(--warn)">Nothing from ${esc(ME.ag)} in ${daysBetween(mState().agLast,TODAY)} days — if they email another address, it isn’t reaching Gmail. Paste texts with 📋 From text.</div>`:''}`:''}
       ${(()=>{ const o=mOwed(P), un=E.filter(e=>P[e.id]&&P[e.id].stage==='invoiced').sort((a,b)=>a.start.localeCompare(b.start))[0]; return o>0?`<button class="mm-owe" onclick="mTab='book';render()"><span>${ME.ag} owes you <b class="num">${money0(o)}</b></span><small>${un?'oldest '+parseD(un.start).toLocaleDateString('en-US',{month:'short',year:'numeric'}):''} ›</small></button>`:''; })()}
       <form id="mmadd" hidden class="mm-add" onsubmit="return mAddSave(event)"><select class="inp" name="t">${Object.entries(MT).filter(([k])=>k!=='selftape'&&k!=='travel').map(([k,[l]])=>`<option value="${k}">${l}</option>`).join('')}</select><input class="inp" name="c" placeholder="Client" required><input class="inp" name="p" placeholder="What (e-com, campaign…)"><input class="inp" type="date" name="d1" value="${TODAY}"><input class="inp" type="date" name="d2" title="Last day (optional)"><input class="inp" name="r" placeholder="Rate e.g. 5k"><input class="inp" name="loc" placeholder="Where"><button class="btn">Save</button></form>
-    </div>
-    <div class="seg sec" style="display:flex;width:100%;overflow:hidden">${tabs.map(([k,l])=>`<button class="${mTab===k?'on':''}" style="flex:1;min-width:0;padding:9px 2px;font-size:13px" onclick="mTab='${k}';render()">${l}</button>`).join('')}</div>
+    </div>`:''}
     ${mTab==='now'?prepCard()+mNow(E,P)+mHistory(E,P):mTab==='clients'?mClients(E):mBook(E,P)}`;
 }
 function mAgQuiet(){ const a=mState().agLast; return !!a && daysBetween(a,TODAY)>21; }
