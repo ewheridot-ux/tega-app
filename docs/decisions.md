@@ -5,8 +5,8 @@ list every screen it touches (see "Where each rule shows up") and update them al
 
 ## 1. Look (applies to every screen)
 - Base: Today's style — dark plum #120c16, panels #1d1424, rounded panels, thin borders.
-- Type (T3): Jersey 25 = titles, numbers, buttons · Silkscreen = small labels/caps · Jersey 15 = body + message boxes. No Bungee, VT323, Press Start, Inter in game UI.
-- Plates: the N1 skewed nameplate shape (fighting-game plate) for names/titles, set in Jersey 25.
+- Type = variety by role (user's call): Bungee = big titles + N1 nameplates · Press Start 2P = small labels/caps · VT323 = game message boxes + card text · Jersey 25 = HUD numbers, buttons · Pixelify/Jersey 15 = body. Places (shop, hall, war room, guild, library) use T3 (Jersey 25 / Silkscreen / Jersey 15) by the user's pick. Each face only in its role.
+- Plates: the N1 skewed nameplate shape for names/titles.
 - Game colours mean things: gold = main quests / level / legendary · purple = weekly / epic · red = villain HP · green = done. Area colours (Model pink, Datum gold, Content cyan, Body coral, Money green, Social lilac, Mind purple) tint area things only.
 - Places get one accent each (shop, hall, war room, guild, library) on their chrome only.
 - Pixel UI kit frames (status boxes, message box, buttons) inside battles. Painted PixelLab scenes for arenas and places; NPCs idle still, move briefly every ~8 s.
@@ -33,10 +33,10 @@ list every screen it touches (see "Where each rule shows up") and update them al
 - World: A full-bleed city, villain pin, place buttons, bosses side by side.
 - Rituals: R2 loadout (start) / victory results (close), with the avatar portrait.
 - Places: P1 rooms + NPC + message box — Shop, Hall (trophies, badges, card collection), War room (season deck), Guild (quest log), Library (how to play).
-- Evolve: in progress — must reuse the above: districts/tiers, real cards, collector card; no new visual language, no repeat of Profile.
+- Evolve: VA districts — Overview = slim collector card (opens Profile) + living mini town + district cards at their tier with spendable points; Skills = grow the district building tier 1→5, each tier a perk. Role fonts. Look tab next (avatar-rule questions: evolutions, backgrounds).
 
 ## Where each rule shows up (update all of them when a rule changes)
-- Type/plates → Today, battles, rewards, planning ×4, area header, World, rituals, places ×5, Evolve.
+- Type roles/plates → Today, battles, rewards, planning ×4, area header, World, rituals, places ×5, Evolve.
 - Colour meanings → every screen with quests, villains, levels, rarity.
 - Avatar rule → Today card, VS intro, battles, rituals, rewards level-up, Evolve, Profile.
 - District tiers → area header, World map, Evolve skills, boss rewards.
