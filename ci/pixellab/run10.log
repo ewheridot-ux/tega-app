@@ -1,0 +1,29 @@
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":2489.0,"total":2719.5}}
+scene arena_forest (400, 500) 1
+scene arena_vault (400, 500) 1
+scene arena_night (400, 500) 1
+scene vs_scene_me (400, 300) 1
+panel ui_dialog (400, 200) 1
+panel ui_hpbox (320, 192) 1
+ui ui_btn_gold (240, 72) 1
+ui ui_btn_dark (160, 72) 4
+ui ui_hpbar (256, 40) 1
+ui card_C (128, 192) 1
+ui card_R (128, 192) 1
+ui card_E (128, 192) 1
+ui card_L (128, 192) 1
+art cart_gym (64, 64) 1
+art cart_post (64, 64) 1
+art cart_bench (64, 64) 1
+art cart_paid (64, 64) 1
+art cart_main (64, 64) 1
+art cart_checkin (64, 64) 1
+art cart_stretch (64, 64) 1
+image vfx_impact (96, 96) 1
+anim vfx_impact_a 9
+image vfx_coins (96, 96) 1
+anim vfx_coins_a 9
+image vfx_slash2 (96, 96) 1
+anim vfx_slash2_a 7
+anim leak_attack 9
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":2248.8,"total":2719.5}}
