@@ -23,3 +23,6 @@ Agreed with the user. Newest last. If a design breaks one of these, fix it befor
 - Today order: collector profile card → Top 3 + this week's quests together in ONE card → the versus intro art (fighting-game look, more character). Your side of any versus art sits on your own profile sky, never a season scene.
 - Battle screen = layout A (villain big, HP on top, you lower-left, hand fanned at the bottom) with game character (impact, slashes, "your turn", taunts).
 - Cards anywhere in the UI use the real card design: PixelLab rarity frame, power, picture, name, stat icon, rarity label.
+- Today = U2's tabbed Top 3 / This week card + U1's intro, cleaned up: ONE clean diagonal strike between you (your own sky) and the villain (its scene). No clutter: no speed lines, taunts or extra badges on the intro.
+- Battle must read as a real game screen: pixel HUD panels (framed boxes, pixel font for numbers), one clear layout, a ground shadow under each fighter, real card faces in the hand. No decoration piled on.
+- Before showing any design: render it, look at it, fix alignment (seams, overlaps, unreadable text) first.
