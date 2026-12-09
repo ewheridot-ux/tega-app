@@ -490,7 +490,7 @@ ok('mass delete: hold one, tap others, delete them all, one Undo brings all back
 const so = await page.evaluate(async () => { const keep = JSON.stringify(S.wins); curDay = TODAY; view = 'today'; for (const n of [1, 2, 3]) S.wins.push({ id: 'SO' + n, d: TODAY, text: 'row ' + n }); commit({ skipXp: true }); render();
   const q = n => document.querySelector(`[data-hold="win:SO${n}"]`), before = [1, 2, 3].map(n => q(n).getBoundingClientRect());
   holdOpen('win:SO1', q(1)); q(2).click(); q(3).click(); await new Promise(r => setTimeout(r, 350)); const after = [1, 2, 3].map(n => q(n).getBoundingClientRect());
-  const gap = A => [A[1].top - A[0].bottom, A[2].top - A[1].bottom], same = before.every((b, i) => Math.abs(b.height - after[i].height) < 1 && Math.abs(b.width - after[i].width) < 1) && gap(after).every((g, i) => Math.abs(g - gap(before)[i]) < 1 && g >= 0);
+  const gap = A => [A[1].top - A[0].bottom, A[2].top - A[1].bottom], same = before.every((b, i) => Math.abs(b.height - after[i].height) < 1 && Math.abs(b.width - after[i].width) < 1 && Math.abs(b.top - after[i].top) < 1 && Math.abs(b.left - after[i].left) < 1);   /* b350: wins are chips — nothing moves */
   const r = { badges: document.querySelectorAll('.hold-x').length, same, three: /Delete 3/.test(document.getElementById('selbar')?.textContent || '') };
   holdBadgeOff(); S.wins = JSON.parse(keep); commit({ skipXp: true }); return r; });
 ok('selecting is minimal: no floating badges, rows keep their size and place', so.badges === 0 && so.same && so.three, JSON.stringify(so));
@@ -984,8 +984,8 @@ const b349 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
 ok('the ladder: every log is a card with an area, the weekly villain is your weakest stat’s (×2 on cards of that stat, capped), kills pay and feed the season deck, yearly boss, money quests not bosses, How to play, deck builder', Object.values(b349).every(Boolean), JSON.stringify(b349));
 // b343: quest tiers you can see — Main gold, Dailies green, Weekly purple with progress bars, Side blue; four different pill colours, the same on every skin
 const b343q = await page.evaluate(async () => { const r = {}; go('today'); await new Promise(z => setTimeout(z, 150)); const v = document.getElementById('view'), bg = c => { const e = v.querySelector('.qh-' + c + ' .qh-pill'); return e ? getComputedStyle(e).backgroundColor : null; };
-  const cols = ['main', 'daily', 'week', 'side'].map(bg); r.tiers = cols.every(Boolean) && new Set(cols).size === 4; r.gold = cols[0] === 'rgb(255, 191, 60)';
-  const t3 = v.querySelector('.qt-main .t3'); r.mainRow = !!t3 && getComputedStyle(t3).borderLeftColor === 'rgb(255, 191, 60)' && getComputedStyle(t3).borderLeftWidth === '4px';
+  const cols = ['week', 'side'].map(bg); r.tiers = cols.every(Boolean) && new Set(cols).size === 2 && !!v.querySelector('.td-daily .hdot'); r.gold = /gradient/.test(getComputedStyle(v.querySelector('.td-mq .t3')).backgroundImage);   /* b350: Main = gold cards, Dailies = the charge row */
+  const t3 = v.querySelector('.qt-main .t3'); r.mainRow = !!t3 && /gradient/.test(getComputedStyle(t3).backgroundImage) && t3.closest('.td-mq') !== null;   /* b350: main quests are gold cards */
   r.weekBar = !v.querySelector('.qt-week .check') || !!v.querySelector('.qt-week .qpg') || !weekInits(THIS_WEEK).some(i => i.src);
   r.labels = !/Legendary|Epic|XP each/.test(v.textContent); return r; });   /* b344: colour says the tier — no tier words */
 ok('quest tiers look different by colour alone: Main gold, Dailies green, Weekly purple with progress, Side blue — no XP or tier words', Object.values(b343q).every(v => v === true), JSON.stringify(b343q));

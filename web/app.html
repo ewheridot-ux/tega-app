@@ -1112,6 +1112,29 @@ html .g-sheet .hcard.hcard{border-radius:14px!important}html .g-sheet .pf-ti but
 @keyframes cfslash{to{background-position:100% 0;opacity:.2}}
 .hb-px{width:44px;height:44px;image-rendering:pixelated}.chest-px{width:96px;height:96px;image-rendering:pixelated}.dr-chest{display:block;margin:4px auto 0;width:64px;height:64px}
 @media (prefers-reduced-motion:reduce){.cf-slash{display:none}}
+/* b350: Today in the card style — a holo player card, the weekly fight, dailies as a charge, main quests as three gold cards */
+#app .td-player{display:flex;gap:14px;align-items:center;padding:12px;border-radius:20px;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--holo) border-box;box-shadow:0 10px 30px #b07bff26}
+#app .td-player .avwrap{flex:none}#app .td-player .avatar{width:96px;height:auto}
+#app .td-pm{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}#app .td-pm .pf-chip{margin-top:0}#app .td-pm .hxp{margin:0;padding:8px 10px}
+#app .td-pm .wkdots{margin-top:0}.td-back{all:unset;cursor:pointer;font-size:12px;font-weight:800;color:var(--accent2,#c9a6ff);margin-left:6px}
+#app .td-start{width:100%;padding:15px;font-size:16px;justify-content:center}
+#app .td-sec{margin-top:16px}
+#app .td-h{display:flex;align-items:center;gap:10px;margin:0 2px 10px}#app .td-h b{font-size:18px;font-weight:900;letter-spacing:-.01em}#app .td-h>span{margin-left:auto;font-size:13px;font-weight:800;color:var(--sub)}
+#app .td-chg{color:#ffd36b!important}#app .td-chgbar{display:flex;gap:3px;width:70px}#app .td-chgbar u{flex:1;height:8px;border-radius:2px;background:#ffffff18}#app .td-chgbar u.on{background:linear-gradient(#ffe066,#ffb02e);box-shadow:0 0 6px #ffd36b88}
+#app .td-daily .hrow{justify-content:space-between}
+html body #app .td-mq:not(#z):not(#y){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html body #app .td-mq:not(#z):not(#y) .t3{display:flex;flex-direction:column;gap:6px;min-height:150px;padding:9px!important;border:2px solid transparent!important;border-radius:14px!important;background:linear-gradient(180deg,#3a2a12,#1d1424 70%) padding-box,var(--f-L) border-box!important;color:#fff;margin:0!important;grid-template-columns:none!important}
+html body #app .td-mq:not(#z):not(#y) .t3.on{box-shadow:0 0 18px #ffd36b66}html body #app .td-mq:not(#z):not(#y) .t3.on .t3in{text-decoration:line-through;opacity:.6}
+html body #app .td-mq:not(#z):not(#y) .mq-h{display:flex;align-items:center;justify-content:space-between}
+html body #app .td-mq:not(#z):not(#y) .n{width:30px!important;height:30px!important;border-radius:9px!important;display:grid;place-items:center;font-weight:900;background:#ffd36b22!important;color:#ffd36b!important;border:2px solid #ffd36b!important;cursor:pointer}
+html body #app .td-mq:not(#z):not(#y) .t3.on .n{background:#ffd36b!important;color:#2a1c00!important}html body #app .td-mq:not(#z):not(#y) .mq-p{font-size:11px;font-weight:900;color:#ffd36b}
+html body #app .td-mq:not(#z):not(#y) .t3in{flex:1;width:100%;min-height:58px;resize:none;border:0!important;background:transparent!important;color:#fff!important;font:800 14px/1.25 inherit!important;padding:0!important;box-shadow:none!important}
+html body #app .td-mq:not(#z):not(#y) .t3in::placeholder{color:#ffffff55}
+html body #app .td-mq:not(#z):not(#y) .mq-tr{position:relative;display:block;font-size:11px;font-weight:800;color:#e9c98a;white-space:nowrap;overflow:hidden}html body #app .td-mq:not(#z):not(#y) .mq-tr select{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+html body #app .td-close:not(#z){width:100%;justify-content:center;margin-top:14px;background:linear-gradient(90deg,#1c1640,#2a1f5c)!important;color:#d9d0ff!important;border:1px solid #6b5bd655!important;box-shadow:none!important}
+#app .td-wins{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}#app .td-win{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:99px;background:#ffd36b1f;color:#ffe9a8;font-size:12.5px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app button.td-win.add{all:unset;cursor:pointer;padding:6px 12px;border-radius:99px;background:var(--card2);font-size:12.5px;font-weight:800}#app .td-winf{margin-top:8px}
+#app .hb-play{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--c);color:#111}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -2697,7 +2720,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b349';
+const BUILD='b350';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -5601,34 +5624,34 @@ function vToday(){
       <div class="stack" style="margin-top:8px">${S.wins.filter(x=>x.d===curDay).map(x=>`<div class="check on" style="cursor:default" data-hold="win:${x.id}"><div class="box">★</div><div class="txt" style="text-decoration:none;color:var(--fg)">${esc(x.text)}</div><button class="x" onclick="delWin('${x.id}')">✕</button></div>`).join('')}</div>`;
   const habitsBlock = `${qHead('daily','🔁','Dailies',`${hdone}/${S.habits.length}${hdone===S.habits.length&&hdone?' ✨':''}`)}
       <div class="hrow">${S.habits.filter(h=>!travelPaused(d).includes(h.id)).map(h=>{ const road=h.id==='datum'&&awayOn(curDay); return `<button class="hdot ${d.habits[h.id]?'on':''}" onclick="${road&&!d.habits[h.id]?'roadOpen()':`toggleHabit('${h.id}')`}" aria-pressed="${!!d.habits[h.id]}" aria-label="${esc(h.name)}"><i>${road?'✈️':h.icon}</i><small>${road?'Road':esc(hShort(h))}</small></button>`; }).join('')}</div>`;
+  const tr=t=>{ const T0=T[t]; return T0?`${T0.icon} ${esc(T0.name.split(' ')[0])}`:'＋ area'; }, xc=chargeX(), hn=S.habits.filter(h=>d.habits[h.id]).length;
   return `${rescueCard()}
-  <div class="hero sec" style="grid-template-columns:minmax(0,1fr);gap:16px">
-    <div class="lvl">
-      <div class="avwrap">${isToday?shadowPeek():''}<div class="avatar ringed ${isToday&&!d.checkin?'wants':''}" style="--ringc:conic-gradient(from 0deg,transparent ${Math.round(pctLvl*100)}%,var(--card2) 0),${ringCss(lvl)}" onclick="petAvatar()" title="${isToday&&!d.checkin?'Start the day':`${Math.round(pctLvl*100)}% to Lv ${lvl+1}`}">${charAnim(120)||avWait(120)||avatarSVG(stg, mood, 120, S.evo||{})}<span class="lvlpip num" onclick="event.stopPropagation();go('evolve')">${lvl}</span>${idleEmote(mood,isToday,d)}</div></div>
-      <div style="flex:1;min-width:0">
-        ${quoteOn?`<div class="quip say" id="quip" role="button" tabindex="0" data-hold="sage:${SAGE.indexOf(sageNow())}" style="cursor:pointer;transition:opacity .12s" onclick="sageNext()" title="Tap for another quote · hold to save">${sageHtml()}</div>`:''}
-        <button class="pf-chip" onclick="profileOpen()" aria-label="Your profile"><b>${isToday?(hr<12?'Morning':hr<17?'Afternoon':'Tonight')+', '+esc(ME.name||'Tega'):niceLong(curDay)}</b><span>${esc(titleNow()||titleOf(lvl))} ›</span></button>
-        <div class="row" style="margin-top:10px;gap:8px;align-items:center;flex-wrap:nowrap"><span class="tag">Vibe</span><div class="vibe" style="max-width:none"><b style="width:${vibe}%;background:${vibe>=75?'var(--good)':vibe>=35?'var(--accent2)':vibe>=18?'var(--warn)':'var(--bad)'}"></b></div><span class="sub num">${vibe}</span></div>
-        <div class="wkdots" aria-label="This week">${dots.map(k=>`<button class="${dayActive(k)?'on':''} ${k===curDay?'cur':''}" ${k>TODAY?'disabled':''} onclick="curDay='${k}';render()" aria-label="${nice(k)}${dayActive(k)?', active':''}">${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</button>`).join('')}</div>
-      </div>
+  <div class="td-player sec ${isToday&&!d.checkin?'wants':''}">
+    <div class="avwrap">${isToday?shadowPeek():''}<div class="avatar ringed ${isToday&&!d.checkin?'wants':''}" style="--ringc:conic-gradient(from 0deg,transparent ${Math.round(pctLvl*100)}%,var(--card2) 0),${ringCss(lvl)}" onclick="petAvatar()" title="${isToday&&!d.checkin?'Start the day':`${Math.round(pctLvl*100)}% to Lv ${lvl+1}`}">${charAnim(96)||avWait(96)||avatarSVG(stg, mood, 96, S.evo||{})}<span class="lvlpip num" onclick="event.stopPropagation();go('evolve')">${lvl}</span>${idleEmote(mood,isToday,d)}</div></div>
+    <div class="td-pm">
+      ${quoteOn?`<div class="quip say" id="quip" role="button" tabindex="0" data-hold="sage:${SAGE.indexOf(sageNow())}" style="cursor:pointer;transition:opacity .12s" onclick="sageNext()" title="Tap for another quote · hold to save">${sageHtml()}</div>`:''}
+      <button class="pf-chip" onclick="profileOpen()" aria-label="Your profile"><b>${isToday?(hr<12?'Morning':hr<17?'Afternoon':'Tonight')+', '+esc(ME.name||'Tega'):niceLong(curDay)}</b><span>${esc(titleNow()||titleOf(lvl))} ›</span></button>
+      ${isToday && !d.checkin ? '' : homeXpBar(xp, lvl, base, need, pctLvl)}
+      <div class="wkdots" aria-label="This week">${dots.map(k=>`<button class="${dayActive(k)?'on':''} ${k===curDay?'cur':''}" ${k>TODAY?'disabled':''} onclick="curDay='${k}';render()" aria-label="${nice(k)}${dayActive(k)?', active':''}">${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</button>`).join('')}${isToday?'':`<button class="td-back" onclick="curDay=TODAY;render()">Today ›</button>`}</div>
     </div>
-    ${isToday && !d.checkin ? `<button class="btn pulse" style="width:100%;padding:15px;font-size:16px;justify-content:center;text-align:center" onclick="openCheckin()">☀️ Start the day</button>`
-      : homeXpBar(xp, lvl, base, need, pctLvl)}
-    ${isToday?homeBoss():''}
   </div>
+  ${isToday && !d.checkin ? `<button class="btn pulse td-start" onclick="openCheckin()">☀️ Start the day</button>` : ''}
+  ${isToday?homeBoss():''}
   ${isToday?syncWarn():''}
-  <div class="card sec">
-    <div class="hdr"><h2>${isToday?'Today':niceLong(curDay)}</h2>
-      <div class="daynav"><button class="btn ghost sm" onclick="shiftDay(-1)">‹</button>${isToday?'':`<button class="btn ghost sm" onclick="curDay=TODAY;render()">today</button>`}<button class="btn ghost sm" onclick="shiftDay(1)" ${curDay>=TODAY?'disabled':''}>›</button></div></div>
-    ${isToday?autoToday():""}${qHead('main','⚔️','Main quests',`${t3done}/3${t3done===3?' 🔥':''}`)}
-    <div class="top3 qt qt-main">${d.top3.map((t,i)=>`
+  <div class="td-sec td-daily">
+    <div class="td-h"><b>Dailies</b><span class="td-chg num">${pxImg('fx_charge','px-i')||'⚡'} ×${xc.toFixed(1)}</span><i class="td-chgbar">${S.habits.map(h=>`<u class="${d.habits[h.id]?'on':''}"></u>`).join('')}</i></div>
+    <div class="hrow">${S.habits.filter(h=>!travelPaused(d).includes(h.id)).map(h=>{ const road=h.id==='datum'&&awayOn(curDay); return `<button class="hdot ${d.habits[h.id]?'on':''}" onclick="${road&&!d.habits[h.id]?'roadOpen()':`toggleHabit('${h.id}')`}" aria-pressed="${!!d.habits[h.id]}" aria-label="${esc(h.name)}"><i>${road?'✈️':h.icon}</i><small>${road?'Road':esc(hShort(h))}</small></button>`; }).join('')}</div>
+  </div>
+  <div class="td-sec">
+    <div class="td-h"><b>Main quests</b><span class="num">${t3done}/3</span></div>
+    ${isToday?autoToday():""}
+    <div class="top3 qt qt-main td-mq">${d.top3.map((t,i)=>`
       <div class="t3 ${t.done?'on':''}">
-        <div class="n" data-hold="t3:${i}" onclick="toggleTop3(${i})">${t.done?'✓':i+1}</div>
-        <textarea class="t3in" rows="1" placeholder="${['Money move','Build','Life'][i]}" onchange="setTop3(${i},this.value)" oninput="t3fit(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">${esc(t.text)}</textarea>
-        ${trackSelect(t.track,`setTop3Track(${i},this.value)`)}
+        <div class="mq-h"><div class="n" data-hold="t3:${i}" onclick="toggleTop3(${i})">${t.done?'✓':['I','II','III'][i]}</div><span class="mq-p num">+${RULES.mainP}</span></div>
+        <textarea class="t3in" rows="3" placeholder="${['Money move','Build','Life'][i]}" onchange="setTop3(${i},this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">${esc(t.text)}</textarea>
+        <label class="mq-tr">${tr(t.track)}${trackSelect(t.track,`setTop3Track(${i},this.value)`)}</label>
       </div>`).join('')}</div>
-    
-    ${habitsBlock}${homeWins(isToday)}${isToday && hr>=17 ? `<button class="btn ${d.close?.at?'ghost':''}" style="width:100%;justify-content:center;margin-top:14px" onclick="closeDayOpen()">${d.close?.at?'🌙 Day closed · edit':'🌙 Close the day'}</button>` : ''}
+    ${homeWins(isToday)}${isToday && hr>=17 ? `<button class="btn ${d.close?.at?'ghost':''} td-close" onclick="closeDayOpen()">${d.close?.at?'🌙 Day closed · edit':'🌙 Close the day'}</button>` : ''}
   </div>
   ${isToday?rpgStrip()+homeStrips()+homeQuests()+yogaToday()+learnToday()+homeAgenda():''}${S.datum&&S.datum.session?benchCard():''}`;
 }
@@ -5652,16 +5675,14 @@ function homeWk(B){ const n=wkHand(B).length, A=areaOf(B.area);
     <span class="hb-ic">${B.dead?'💀':pxImg(B.k+'_still','hb-px')||B.ic}</span>
     <div class="hb-m"><div class="hb-top"><b>${esc(B.n.replace(/^The /,''))}</b><span class="chip">${B.dead?'Beaten':B.st+' ×2'}</span></div>
       <div class="hp"><b style="width:${Math.max(B.dead?0:1,Math.round(B.pct*100))}%"></b><span class="num">${Math.round(B.hp)} / ${B.max} HP</span></div>
-      <small>${B.dead?'Trophy won · next villain Monday':n?`<b class="hb-cards">${n} card${n===1?'':'s'} to play</b> · ${B.left}d left`:`${B.left}d left · ${esc(B.st)} cards hit ×2`}</small></div></button>`; }
+      <small>${B.dead?'Trophy won · next villain Monday':n?`<b class="hb-cards hb-play">▶ Play ${n} card${n===1?'':'s'}</b> · ${B.left}d left`:`${B.left}d left · ${esc(B.st)} cards hit ×2`}</small></div></button>`; }
 /* b343: quests have tiers you can see — Main is legendary gold, Weekly epic purple, Side rare blue, Dailies common green, bosses red.
    Same colour, badge and check shape wherever a quest shows, so the kind of quest reads before the words do. */
 function qHead(t,ic,label,right){ return `<div class="qh qh-${t}"><span class="qh-pill"><span aria-hidden="true">${ic}</span>${label}</span>${right?`<span class="qh-r num">${right}</span>`:''}</div>`; }
 /* b313: home shows quests again — side quests, this week (initiatives + money quest) and one season line; the old “More” fold is gone */
-function homeWins(isToday){ const L=S.wins.filter(x=>x.d===curDay);
-  if (!homeOpen.win && !L.length) return `<button class="btn ghost sm" style="margin-top:12px" onclick="homeOpen.win=true;render();setTimeout(()=>document.getElementById('winInput')?.focus(),60)">🏆 Win</button>`;
-  return `<div class="tag" style="margin:14px 0 6px">🏆 Wins</div>
-      <form class="inline" onsubmit="return addWin(event)"><input class="inp" id="winInput" maxlength="140" placeholder="What did you win?" autocomplete="off"><button class="btn">+ Win</button></form>
-      ${L.length?`<div class="stack" style="margin-top:8px">${L.map(x=>`<div class="check on" style="cursor:default" data-hold="win:${x.id}"><div class="box">★</div><div class="txt" style="text-decoration:none;color:var(--fg)">${esc(x.text)}</div></div>`).join('')}</div>`:''}`; }
+function homeWins(isToday){ const L=S.wins.filter(x=>x.d===curDay), open=homeOpen.win;
+  return `<div class="td-wins">${L.map(x=>`<span class="td-win" data-hold="win:${x.id}">${pxImg('ck_win','px-i')||'★'}${esc(x.text)}</span>`).join('')}${open?'':`<button class="td-win add" onclick="homeOpen.win=true;render();setTimeout(()=>document.getElementById('winInput')?.focus(),60)">＋ Win</button>`}</div>
+    ${open?`<form class="inline td-winf" onsubmit="homeOpen.win=false;return addWin(event)"><input class="inp" id="winInput" maxlength="140" placeholder="What did you win?" autocomplete="off"><button class="btn">Add</button></form>`:''}`; }
 function homeQuests(){ const Q=questLogData(), WL=weekInits(THIS_WEEK), wk=week(THIS_WEEK), SB=seasonBoss(), T=seasonTrack(), se=season();
   const row=(on,txt,act,sub)=>`<div class="check ${on?'on':''}" onclick="${act}"><div class="box">${on?'✓':''}</div><div class="txt">${txt}${sub?` <span class="sub">· ${sub}</span>`:''}</div></div>`;
   const left=Math.max(0,daysBetween(TODAY,wRange(THIS_WEEK)[1]));
