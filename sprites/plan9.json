@@ -1,0 +1,737 @@
+[
+{
+"id": "leak",
+"kind": "style",
+"desc": "Menacing pixel art RPG boss, same style as the reference bosses: dark near-black body, thick dark outline, glowing accent light, front-facing, full body centered, transparent background. The Leak: a hunched shadowy sludge creature made of dripping dark green water and loose gold coins, a cracked open coin purse for a mouth spilling coins, two small glowing green eyes, coins and drops falling from its body."
+},
+{
+"id": "gate",
+"kind": "style",
+"desc": "Menacing pixel art RPG boss, same style as the reference bosses: dark near-black body, thick dark outline, glowing accent light, front-facing, full body centered, transparent background. The Gatekeeper: a tall armored door-knight whose torso is a heavy closed iron door with a glowing magenta keyhole, velvet rope and brass stanchions as weapons, a visor that glows pink, a clipboard in one gauntlet."
+},
+{
+"id": "oldyear",
+"kind": "style",
+"desc": "Menacing pixel art RPG final boss, same style as the reference bosses: dark near-black body, thick dark outline, glowing gold accent light, front-facing, full body centered, transparent background. The Old Year: a towering cloaked giant whose head is a cracked glowing golden hourglass with sand pouring down, a long robe covered in torn calendar pages, a scythe made from a clock hand, twelve small glowing month runes orbiting."
+},
+{
+"id": "reaper",
+"kind": "style",
+"desc": "Menacing pixel art RPG boss, same style as the reference bosses: dark near-black body, thick dark outline, glowing orange accent light, front-facing, full body centered, transparent background. The Harvest Reaper: a scarecrow reaper with a carved glowing jack-o-lantern head, tattered burlap cloak, a curved wheat scythe, autumn leaves swirling."
+},
+{
+"id": "leak_idle",
+"kind": "anim",
+"from": "leak",
+"action": "idle breathing, dripping, coins falling",
+"frames": 8
+},
+{
+"id": "gate_idle",
+"kind": "anim",
+"from": "gate",
+"action": "idle, standing guard, keyhole glowing",
+"frames": 8
+},
+{
+"id": "oldyear_idle",
+"kind": "anim",
+"from": "oldyear",
+"action": "idle, sand pouring, cloak floating",
+"frames": 8
+},
+{
+"id": "reaper_idle",
+"kind": "anim",
+"from": "reaper",
+"action": "idle, head glowing, cloak swaying",
+"frames": 8
+},
+{
+"id": "trophy",
+"kind": "image",
+"size": 32,
+"desc": "pixel art gold trophy cup on a small dark pedestal, bold dark outline, shiny highlights, cute game UI icon, transparent background"
+},
+{
+"id": "cardback",
+"kind": "image",
+"size": 64,
+"h": 96,
+"nobg": false,
+"desc": "pixel art trading card back, ornate holographic purple and gold frame, a glowing gold diamond emblem in the center on deep purple, symmetrical, no text"
+},
+{
+"id": "leak_hit",
+"kind": "anim",
+"from": "leak",
+"action": "taking a heavy hit, recoiling backwards, flashing, then recovering",
+"frames": 6
+},
+{
+"id": "leak_dead",
+"kind": "anim",
+"from": "leak",
+"action": "defeated, collapsing and dissolving into dust and sparks",
+"frames": 8
+},
+{
+"id": "oldyear_hit",
+"kind": "anim",
+"from": "oldyear",
+"action": "taking a heavy hit, recoiling backwards, flashing, then recovering",
+"frames": 6
+},
+{
+"id": "oldyear_dead",
+"kind": "anim",
+"from": "oldyear",
+"action": "defeated, collapsing and dissolving into dust and sparks",
+"frames": 8
+},
+{
+"id": "reaper_hit",
+"kind": "anim",
+"from": "reaper",
+"action": "taking a heavy hit, recoiling backwards, flashing, then recovering",
+"frames": 6
+},
+{
+"id": "reaper_dead",
+"kind": "anim",
+"from": "reaper",
+"action": "defeated, collapsing and dissolving into dust and sparks",
+"frames": 8
+},
+{
+"id": "warden_dead",
+"kind": "anim",
+"from": "warden",
+"action": "defeated, collapsing and dissolving into dust and sparks",
+"frames": 8
+},
+{
+"id": "frost",
+"kind": "style",
+"desc": "Menacing pixel art RPG boss, same style as the reference bosses: dark near-black body, thick dark outline, glowing accent light, front-facing, full body centered, transparent background. The Frost Giant: a towering giant of blue glacier ice with a frozen crown of icicles, glowing pale blue eyes, a club of ice, snow swirling around"
+},
+{
+"id": "frost_idle",
+"kind": "anim",
+"from": "frost",
+"action": "idle, breathing, aura glowing",
+"frames": 8
+},
+{
+"id": "frost_hit",
+"kind": "anim",
+"from": "frost",
+"action": "taking a heavy hit, recoiling backwards, flashing, then recovering",
+"frames": 6
+},
+{
+"id": "frost_dead",
+"kind": "anim",
+"from": "frost",
+"action": "defeated, collapsing and dissolving into dust and sparks",
+"frames": 8
+},
+{
+"id": "thorn",
+"kind": "style",
+"desc": "Menacing pixel art RPG boss, same style as the reference bosses: dark near-black body, thick dark outline, glowing accent light, front-facing, full body centered, transparent background. The Thorn Queen: a regal plant witch made of twisting dark thorny vines and pink blossoms, a crown of roses, glowing magenta eyes, thorn whip arms, petals falling"
+},
+{
+"id": "thorn_idle",
+"kind": "anim",
+"from": "thorn",
+"action": "idle, breathing, aura glowing",
+"frames": 8
+},
+{
+"id": "thorn_hit",
+"kind": "anim",
+"from": "thorn",
+"action": "taking a heavy hit, recoiling backwards, flashing, then recovering",
+"frames": 6
+},
+{
+"id": "thorn_dead",
+"kind": "anim",
+"from": "thorn",
+"action": "defeated, collapsing and dissolving into dust and sparks",
+"frames": 8
+},
+{
+"id": "sun",
+"kind": "style",
+"desc": "Menacing pixel art RPG boss, same style as the reference bosses: dark near-black body, thick dark outline, glowing accent light, front-facing, full body centered, transparent background. The Sun Tyrant: a burning armored king whose head is a blazing sun mask, golden armor cracked with fire, a flaming spear, heat shimmer and embers"
+},
+{
+"id": "sun_idle",
+"kind": "anim",
+"from": "sun",
+"action": "idle, breathing, aura glowing",
+"frames": 8
+},
+{
+"id": "sun_hit",
+"kind": "anim",
+"from": "sun",
+"action": "taking a heavy hit, recoiling backwards, flashing, then recovering",
+"frames": 6
+},
+{
+"id": "sun_dead",
+"kind": "anim",
+"from": "sun",
+"action": "defeated, collapsing and dissolving into dust and sparks",
+"frames": 8
+},
+{
+"id": "hd_modeling_4",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art large prestigious photo studio and agency tower, magenta colour scheme, two wings, glowing windows and banners, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_modeling_5",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art legendary monumental photo studio and agency tower skyscraper landmark, magenta colour scheme, golden trim, spotlights and a rooftop emblem, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_grillz_4",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art large prestigious jewelry workshop and forge, gold yellow colour scheme, two wings, glowing windows and banners, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_grillz_5",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art legendary monumental jewelry workshop and forge skyscraper landmark, gold yellow colour scheme, golden trim, spotlights and a rooftop emblem, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_content_4",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art large prestigious media studio with a broadcast antenna, cyan colour scheme, two wings, glowing windows and banners, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_content_5",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art legendary monumental media studio with a broadcast antenna skyscraper landmark, cyan colour scheme, golden trim, spotlights and a rooftop emblem, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_fitness_4",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art large prestigious gym, red colour scheme, two wings, glowing windows and banners, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_fitness_5",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art legendary monumental gym skyscraper landmark, red colour scheme, golden trim, spotlights and a rooftop emblem, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_financial_4",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art large prestigious bank, green colour scheme, two wings, glowing windows and banners, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_financial_5",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art legendary monumental bank skyscraper landmark, green colour scheme, golden trim, spotlights and a rooftop emblem, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_relationships_4",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art large prestigious community hall and cafe, purple colour scheme, two wings, glowing windows and banners, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_relationships_5",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art legendary monumental community hall and cafe skyscraper landmark, purple colour scheme, golden trim, spotlights and a rooftop emblem, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_personal_4",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art large prestigious library and observatory, pink colour scheme, two wings, glowing windows and banners, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_personal_5",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art legendary monumental library and observatory skyscraper landmark, pink colour scheme, golden trim, spotlights and a rooftop emblem, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_place_arena",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art small stone colosseum arena with banners and torches, a glowing card sigil above the gate, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_place_hall",
+"kind": "image",
+"size": 128,
+"iso": true,
+"desc": "isometric pixel art grand museum hall of trading cards with marble columns and giant framed glowing cards on the facade, single building on a small square base, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_tro_str",
+"kind": "image",
+"size": 64,
+"iso": true,
+"desc": "isometric pixel art small bronze victory statue of a stone armored knight sentinel holding a gate defeated, on a white stone pedestal with a gold plaque, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_tro_dex",
+"kind": "image",
+"size": 64,
+"iso": true,
+"desc": "isometric pixel art small bronze victory statue of a hulking lava rock golem defeated, on a white stone pedestal with a gold plaque, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_tro_int",
+"kind": "image",
+"size": 64,
+"iso": true,
+"desc": "isometric pixel art small bronze victory statue of a giant spider defeated, on a white stone pedestal with a gold plaque, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_tro_wis",
+"kind": "image",
+"size": 64,
+"iso": true,
+"desc": "isometric pixel art small bronze victory statue of a swirling fog cloud with eyes defeated, on a white stone pedestal with a gold plaque, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_tro_cha",
+"kind": "image",
+"size": 64,
+"iso": true,
+"desc": "isometric pixel art small bronze victory statue of a slumped king on a couch with a crown defeated, on a white stone pedestal with a gold plaque, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_tro_luck",
+"kind": "image",
+"size": 64,
+"iso": true,
+"desc": "isometric pixel art small bronze victory statue of a dripping slime monster with coins defeated, on a white stone pedestal with a gold plaque, cozy city-builder game, detailed high-resolution pixel art, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_folkc_nw",
+"kind": "image",
+"size": 48,
+"view": "low top-down",
+"direction": "north-west",
+"desc": "pixel art small townsperson, older woman with grey hair in a bun, green cardigan and long skirt, carrying a tote bag, simple friendly proportions, full body standing, same style as an isometric cozy city-builder game, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_folkc_nw_walk",
+"kind": "anim",
+"from": "hd_folkc_nw",
+"action": "walking forward, smooth walk cycle, arms swinging, same direction",
+"frames": 6
+},
+{
+"id": "hd_folkd_nw",
+"kind": "image",
+"size": 48,
+"view": "low top-down",
+"direction": "north-west",
+"desc": "pixel art small townsperson, kid with a red cap riding a skateboard, yellow hoodie, simple friendly proportions, full body standing, same style as an isometric cozy city-builder game, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_folkd_nw_walk",
+"kind": "anim",
+"from": "hd_folkd_nw",
+"action": "walking forward, smooth walk cycle, arms swinging, same direction",
+"frames": 6
+},
+{
+"id": "hd_folke_nw",
+"kind": "image",
+"size": 48,
+"view": "low top-down",
+"direction": "north-west",
+"desc": "pixel art small townsperson, jogger in a neon running outfit and headband, simple friendly proportions, full body standing, same style as an isometric cozy city-builder game, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_folke_nw_walk",
+"kind": "anim",
+"from": "hd_folke_nw",
+"action": "walking forward, smooth walk cycle, arms swinging, same direction",
+"frames": 6
+},
+{
+"id": "hd_folkf_nw",
+"kind": "image",
+"size": 48,
+"view": "low top-down",
+"direction": "north-west",
+"desc": "pixel art small townsperson, photographer with a big camera around the neck, black outfit, beanie, simple friendly proportions, full body standing, same style as an isometric cozy city-builder game, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_folkf_nw_walk",
+"kind": "anim",
+"from": "hd_folkf_nw",
+"action": "walking forward, smooth walk cycle, arms swinging, same direction",
+"frames": 6
+},
+{
+"id": "hd_folkg_nw",
+"kind": "image",
+"size": 48,
+"view": "low top-down",
+"direction": "north-west",
+"desc": "pixel art small townsperson, businesswoman in a navy suit with a briefcase and long braids, simple friendly proportions, full body standing, same style as an isometric cozy city-builder game, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_folkg_nw_walk",
+"kind": "anim",
+"from": "hd_folkg_nw",
+"action": "walking forward, smooth walk cycle, arms swinging, same direction",
+"frames": 6
+},
+{
+"id": "hd_folkh_nw",
+"kind": "image",
+"size": 48,
+"view": "low top-down",
+"direction": "north-west",
+"desc": "pixel art small townsperson, artist in a paint-splattered apron carrying a canvas, simple friendly proportions, full body standing, same style as an isometric cozy city-builder game, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_folkh_nw_walk",
+"kind": "anim",
+"from": "hd_folkh_nw",
+"action": "walking forward, smooth walk cycle, arms swinging, same direction",
+"frames": 6
+},
+{
+"id": "hd_cat",
+"kind": "image",
+"size": 32,
+"view": "low top-down",
+"direction": "north-west",
+"desc": "pixel art a small orange tabby cat, full body, same style as an isometric cozy city-builder game, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_cat_walk",
+"kind": "anim",
+"from": "hd_cat",
+"action": "walking forward, trotting, same direction",
+"frames": 6
+},
+{
+"id": "hd_dog",
+"kind": "image",
+"size": 32,
+"view": "low top-down",
+"direction": "north-west",
+"desc": "pixel art a small brown corgi dog, full body, same style as an isometric cozy city-builder game, soft shading, clean dark outline, transparent background"
+},
+{
+"id": "hd_dog_walk",
+"kind": "anim",
+"from": "hd_dog",
+"action": "walking forward, trotting, same direction",
+"frames": 6
+},
+{
+"id": "st_str",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a pumping steel dumbbell, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "st_dex",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a craftsman hammer crossed with a paintbrush, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "st_int",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of an open glowing spellbook, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "st_wis",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a wise purple owl, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "st_cha",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a shining star microphone, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "st_luck",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a four leaf clover on a gold coin, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_daily",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a green check mark badge, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_checkin",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a rising sun, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_close",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a crescent moon with stars, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_main",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a golden sword, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_weekly",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a purple quest scroll, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_side",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a blue dagger, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_gym",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a red kettlebell, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_bench",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a hammer on an anvil with a gold ring, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_post",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a smartphone recording video, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_lesson",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a stack of books with a bookmark, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_booking",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a camera flash over a signed contract, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_paid",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a stack of gold coins with a dollar bill, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_debt",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a broken chain with a credit card, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_hangout",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of two friends high-fiving, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_deadline",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of an hourglass with red sand, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_win",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a shining gold star trophy, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "ck_bomb",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a cartoon bomb with a lit fuse, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "frame_C",
+"kind": "image",
+"size": 64,
+"h": 96,
+"nobg": false,
+"desc": "pixel art empty trading card frame border, ornate grey stone border, dark empty center, symmetrical, no text"
+},
+{
+"id": "chest_C",
+"kind": "image",
+"size": 48,
+"desc": "pixel art icon of a closed treasure chest made of grey stone, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "frame_R",
+"kind": "image",
+"size": 64,
+"h": 96,
+"nobg": false,
+"desc": "pixel art empty trading card frame border, ornate glowing blue crystal border, dark empty center, symmetrical, no text"
+},
+{
+"id": "chest_R",
+"kind": "image",
+"size": 48,
+"desc": "pixel art icon of a closed treasure chest made of glowing blue crystal, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "frame_E",
+"kind": "image",
+"size": 64,
+"h": 96,
+"nobg": false,
+"desc": "pixel art empty trading card frame border, ornate purple amethyst border, dark empty center, symmetrical, no text"
+},
+{
+"id": "chest_E",
+"kind": "image",
+"size": 48,
+"desc": "pixel art icon of a closed treasure chest made of purple amethyst, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "frame_L",
+"kind": "image",
+"size": 64,
+"h": 96,
+"nobg": false,
+"desc": "pixel art empty trading card frame border, ornate shining gold border, dark empty center, symmetrical, no text"
+},
+{
+"id": "chest_L",
+"kind": "image",
+"size": 48,
+"desc": "pixel art icon of a closed treasure chest made of shining gold, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "bg_frost",
+"kind": "image",
+"size": 128,
+"nobg": false,
+"desc": "pixel art scenic background, snowy mountain night with aurora, no characters, soft dithered gradient sky, game character portrait backdrop"
+},
+{
+"id": "bg_bloom",
+"kind": "image",
+"size": 128,
+"nobg": false,
+"desc": "pixel art scenic background, cherry blossom park at sunrise, no characters, soft dithered gradient sky, game character portrait backdrop"
+},
+{
+"id": "bg_heat",
+"kind": "image",
+"size": 128,
+"nobg": false,
+"desc": "pixel art scenic background, sunny beach at golden hour, no characters, soft dithered gradient sky, game character portrait backdrop"
+},
+{
+"id": "bg_harvest",
+"kind": "image",
+"size": 128,
+"nobg": false,
+"desc": "pixel art scenic background, autumn forest with pumpkins at dusk, no characters, soft dithered gradient sky, game character portrait backdrop"
+},
+{
+"id": "shop_reroll",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a pair of red dice, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "shop_chestbuy",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a gift chest with a gold coin tag, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "shop_bombcard",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a playing card with a bomb on it, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "fx_charge",
+"kind": "image",
+"size": 32,
+"desc": "pixel art icon of a crackling yellow lightning bolt, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "fx_crit",
+"kind": "image",
+"size": 64,
+"desc": "pixel art icon of a jagged orange impact burst star, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "fx_slash",
+"kind": "image",
+"size": 64,
+"desc": "pixel art icon of a white glowing sword slash arc, single object centered, bold dark outline, bright saturated colors, cute game UI icon, transparent background"
+},
+{
+"id": "fx_slash_a",
+"kind": "anim",
+"from": "fx_slash",
+"action": "slash streaking across and fading out",
+"frames": 6
+},
+{
+"id": "fx_crit_a",
+"kind": "anim",
+"from": "fx_crit",
+"action": "exploding outward and fading",
+"frames": 6
+}
+]
