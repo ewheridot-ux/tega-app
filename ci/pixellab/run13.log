@@ -1,11 +1,2 @@
-balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":2059.45,"total":2719.5}}
-scene int_war (400, 300) 1
-scene int_guild (400, 300) 1
-scene int_library (400, 300) 1
-image npc_strategist (64, 64) 1
-image npc_guildmaster (64, 64) 1
-image npc_tutor (64, 64) 1
-anim npc_strategist_idle 5
-anim npc_guildmaster_idle 5
-anim npc_tutor_idle 5
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1978.3,"total":2719.5}}
 balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1978.3,"total":2719.5}}
