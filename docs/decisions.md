@@ -20,3 +20,6 @@ Agreed with the user. Newest last. If a design breaks one of these, fix it befor
 - Tapping FIGHT opens a full-screen battle arena, like a video-game battle screen.
 - Top 3 and weekly quests must say plainly what they are (named headers + one short line saying what they are).
 - After Today + Battle are settled: map the other screens (Week, Quarter, Year, 5-Year, quests, bosses) the same way.
+- Today order: collector profile card → Top 3 + this week's quests together in ONE card → the versus intro art (fighting-game look, more character). Your side of any versus art sits on your own profile sky, never a season scene.
+- Battle screen = layout A (villain big, HP on top, you lower-left, hand fanned at the bottom) with game character (impact, slashes, "your turn", taunts).
+- Cards anywhere in the UI use the real card design: PixelLab rarity frame, power, picture, name, stat icon, rarity label.
