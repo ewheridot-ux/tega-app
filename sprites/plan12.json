@@ -1,0 +1,46 @@
+[
+{
+"id": "int_shop",
+"kind": "scene",
+"w": 400,
+"h": 300,
+"desc": "pixel art JRPG interior, 16-bit era, detailed, warm lighting, no text, no UI, cozy fantasy item shop interior, wooden counter across the front, shelves of potions, scrolls, shields and gold coins behind, hanging lanterns, no people"
+},
+{
+"id": "int_hall",
+"kind": "scene",
+"w": 400,
+"h": 300,
+"desc": "pixel art JRPG interior, 16-bit era, detailed, warm lighting, no text, no UI, grand trophy hall interior, stone pillars, purple banners, empty marble pedestals in a row, torches on the walls, red carpet, no people"
+},
+{
+"id": "npc_shopkeeper",
+"kind": "image",
+"w": 64,
+"h": 64,
+"nobg": true,
+"desc": "pixel art friendly fantasy shopkeeper behind nothing, half body, apron, round glasses, mustache, waving, front view, 16-bit RPG NPC"
+},
+{
+"id": "npc_curator",
+"kind": "image",
+"w": 64,
+"h": 64,
+"nobg": true,
+"desc": "pixel art old museum curator wizard, long robe, monocle, holding a small golden trophy, front view, 16-bit RPG NPC"
+},
+{
+"id": "npc_shopkeeper_idle",
+"kind": "anim",
+"from": "npc_shopkeeper",
+"action": "idle breathing, small wave",
+"frames": 4
+},
+{
+"id": "npc_curator_idle",
+"kind": "anim",
+"from": "npc_curator",
+"action": "idle breathing, polishing the trophy",
+"frames": 4
+}
+]

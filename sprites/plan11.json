@@ -1,0 +1,72 @@
+[
+{
+"id": "arena_frost",
+"kind": "scene",
+"w": 400,
+"h": 500,
+"desc": "pixel art JRPG battle background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, frozen glacier valley under a pale winter sky, ice spires, snow drifting, blue and white palette, a round stone battle platform far away at upper right and a larger one close at lower left"
+},
+{
+"id": "arena_bloom",
+"kind": "scene",
+"w": 400,
+"h": 500,
+"desc": "pixel art JRPG battle background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, overgrown spring garden of giant thorny roses, pink petals in the air, soft morning light, a round stone battle platform far away at upper right and a larger one close at lower left"
+},
+{
+"id": "arena_heat",
+"kind": "scene",
+"w": 400,
+"h": 500,
+"desc": "pixel art JRPG battle background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, scorched desert canyon at noon, blazing sun, heat shimmer, orange and gold rocks, a round stone battle platform far away at upper right and a larger one close at lower left"
+},
+{
+"id": "arena_harvest",
+"kind": "scene",
+"w": 400,
+"h": 500,
+"desc": "pixel art JRPG battle background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, harvest field at blood-red sunset, wheat sheaves, scarecrows, giant pumpkins, crows, a round stone battle platform far away at upper right and a larger one close at lower left"
+},
+{
+"id": "arena_oldyear",
+"kind": "scene",
+"w": 400,
+"h": 500,
+"desc": "pixel art JRPG battle background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, grand clocktower throne room at midnight, giant broken clock face, hourglasses, candles, gold and dark purple, a round stone battle platform far away at upper right and a larger one close at lower left"
+},
+{
+"id": "reaper_attack",
+"kind": "anim",
+"from": "reaper",
+"action": "swings its scythe forward in a big slash attack",
+"frames": 8
+},
+{
+"id": "oldyear_attack",
+"kind": "anim",
+"from": "oldyear",
+"action": "raises its hourglass and releases a burst of sand magic",
+"frames": 8
+},
+{
+"id": "frost_attack",
+"kind": "anim",
+"from": "frost",
+"action": "slams its fists down sending ice shards",
+"frames": 8
+},
+{
+"id": "thorn_attack",
+"kind": "anim",
+"from": "thorn",
+"action": "lashes thorny vines forward",
+"frames": 8
+},
+{
+"id": "sun_attack",
+"kind": "anim",
+"from": "sun",
+"action": "blasts a beam of fire forward",
+"frames": 8
+}
+]
