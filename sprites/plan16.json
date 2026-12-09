@@ -1,0 +1,1018 @@
+[
+{
+"id": "gr_model_head_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single designer sunglasses, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_head_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single designer sunglasses, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_head_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single designer sunglasses, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_body_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single tailored runway blazer jacket, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_body_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single tailored runway blazer jacket, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_body_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single tailored runway blazer jacket, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_hands_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single stack of silver rings, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_hands_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single stack of silver rings, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_hands_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single stack of silver rings, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_feet_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single polished black chelsea boots, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_feet_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single polished black chelsea boots, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_feet_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single polished black chelsea boots, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_tool_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single vintage film camera, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_tool_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single vintage film camera, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_tool_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single vintage film camera, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_acc_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather portfolio book of photos, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_acc_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather portfolio book of photos, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_acc_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather portfolio book of photos, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_head_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single dental magnifying loupes on a headband, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_head_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single dental magnifying loupes on a headband, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_head_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single dental magnifying loupes on a headband, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_body_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single white dental lab coat, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_body_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single white dental lab coat, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_body_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single white dental lab coat, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_hands_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single pair of blue nitrile lab gloves, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_hands_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single pair of blue nitrile lab gloves, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_hands_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single pair of blue nitrile lab gloves, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_feet_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single comfy white lab clogs, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_feet_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single comfy white lab clogs, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_feet_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single comfy white lab clogs, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_acc_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single shiny gold teeth grill, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_acc_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single shiny gold teeth grill, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_acc_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single shiny gold teeth grill, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_head_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single over-ear studio headphones, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_head_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single over-ear studio headphones, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_head_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single over-ear studio headphones, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_body_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single streetwear hoodie, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_body_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single streetwear hoodie, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_body_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single streetwear hoodie, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_hands_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single large digital drawing tablet with stylus, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_hands",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single large digital drawing tablet with stylus, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_hands_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single large digital drawing tablet with stylus, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_hands_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single large digital drawing tablet with stylus, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_feet_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single high-top sneakers, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_feet_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single high-top sneakers, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_feet_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single high-top sneakers, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_tool_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single studio podcast microphone, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_tool_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single studio podcast microphone, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_tool_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single studio podcast microphone, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_acc_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single round LED ring light, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_acc_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single round LED ring light, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_acc_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single round LED ring light, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_head_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single athletic terry cloth sweatband headband worn around the forehead, front view, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_head",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single athletic terry cloth sweatband headband worn around the forehead, front view, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_head_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single athletic terry cloth sweatband headband worn around the forehead, front view, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_head_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single athletic terry cloth sweatband headband worn around the forehead, front view, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_body_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single sleeveless athletic tank top shirt, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_body",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single sleeveless athletic tank top shirt, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_body_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single sleeveless athletic tank top shirt, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_body_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single sleeveless athletic tank top shirt, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_hands_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single pair of weight lifting gloves, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_hands_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single pair of weight lifting gloves, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_hands_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single pair of weight lifting gloves, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_feet_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single training shoes, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_feet_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single training shoes, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_feet_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single training shoes, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_tool_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single iron kettlebell, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_tool_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single iron kettlebell, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_tool_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single iron kettlebell, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_acc_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather weight lifting belt, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_acc_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather weight lifting belt, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_acc_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather weight lifting belt, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_head_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single fitted cap with a gold coin emblem, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_head_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single fitted cap with a gold coin emblem, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_head_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single fitted cap with a gold coin emblem, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_body_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single tailored suit vest, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_body_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single tailored suit vest, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_body_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single tailored suit vest, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_hands_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather wallet with cash peeking out, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_hands_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather wallet with cash peeking out, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_hands_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather wallet with cash peeking out, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_feet_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather loafers, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_feet_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather loafers, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_feet_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather loafers, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_tool_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single ledger book with gold corners, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_tool_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single ledger book with gold corners, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_tool_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single ledger book with gold corners, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_acc_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single gold wristwatch, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_acc_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single gold wristwatch, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_acc_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single gold wristwatch, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_head_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single snapback cap, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_head_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single snapback cap, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_head_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single snapback cap, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_body_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single satin bomber jacket, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_body_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single satin bomber jacket, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_body_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single satin bomber jacket, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_hands_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single woven friendship bracelet, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_hands_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single woven friendship bracelet, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_hands_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single woven friendship bracelet, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_feet_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single fresh white sneakers, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_feet_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single fresh white sneakers, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_feet_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single fresh white sneakers, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_tool_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single smartphone with chat bubbles, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_tool_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single smartphone with chat bubbles, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_tool_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single smartphone with chat bubbles, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_acc_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single gold cuban link chain, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_acc_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single gold cuban link chain, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_acc_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single gold cuban link chain, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_head_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single large round tortoiseshell reading glasses, bright and clearly visible, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_head",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single large round tortoiseshell reading glasses, bright and clearly visible, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_head_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single large round tortoiseshell reading glasses, bright and clearly visible, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_head_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single large round tortoiseshell reading glasses, bright and clearly visible, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_body_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single cozy knit cardigan, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_body_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single cozy knit cardigan, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_body_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single cozy knit cardigan, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_hands_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single open hardcover book, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_hands_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single open hardcover book, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_hands_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single open hardcover book, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_feet_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single cozy slippers, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_feet_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single cozy slippers, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_feet_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single cozy slippers, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_tool_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single fountain pen and leather journal, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_tool_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single fountain pen and leather journal, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_tool_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single fountain pen and leather journal, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_acc_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single wooden meditation beads, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_acc_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single wooden meditation beads, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_acc_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single wooden meditation beads, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+}
+]
