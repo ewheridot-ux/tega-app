@@ -849,7 +849,7 @@ html body .app button.rd-e,html body button.rd-e{border:0;background:none;color:
 [data-skin="crt"]{--vt:'Manrope',system-ui,-apple-system,sans-serif}
 [data-skin="crt"] body{font-family:'Manrope',system-ui,-apple-system,sans-serif!important;font-size-adjust:none!important;letter-spacing:0!important;word-spacing:normal!important;-webkit-font-smoothing:antialiased!important}
 [data-skin="crt"] body::after{opacity:.35}
-[data-skin="crt"] #app :is(*):not(.lvlpip):not(.rw):not(.fly):not(.wordmark):not(.wordmark *){font-family:'Manrope',system-ui,-apple-system,sans-serif!important}
+[data-skin="crt"] #app :is(*):not(.lvlpip):not(.rw):not(.fly):not(.wordmark):not(.wordmark *):not(.td1 *):not(.vs *){font-family:'Manrope',system-ui,-apple-system,sans-serif!important}
 [data-skin="crt"] #app :is(h1,h2,.btn,.g-title){letter-spacing:.01em!important;line-height:1.25!important;font-weight:800!important}
 [data-skin="crt"] #app .tag{font-weight:800!important;letter-spacing:.08em!important}
 /* b342: one sheet on every page. A sheet is the app's own surface, so the page's skin (pixel fonts, brackets, glows, paper) stops at its edge:
@@ -1023,7 +1023,7 @@ html body #app .ql-line.qt-boss:not(#z){border:1px solid color-mix(in srgb,var(-
 @media (prefers-color-scheme: light){ :root[data-skin="classic"]:not([data-theme="dark"]){--hl:#16161a;--hlT:#fff} }
 /* b345: one reading font on every page. Each page keeps its personality in headlines, hero numbers, colour and art — but the words you read are Manrope,
    the same fix Today got (Content was 42% typewriter, Model/Gym ~90% condensed sci-fi, Life mixed four fonts). */
-html:is([data-skin="vf"],[data-skin="holo"],[data-skin="arise"],[data-skin="study"],[data-skin="chrome"],[data-skin="lab"]) #app :is(p,span,small,div,button,input,textarea,select,li,label,a,em,i,b,strong,td,th):not(h1 *,h2 *,.fb-title *,.mm-big *,.lr-hero *,.lr-big,.lr-big *,.lvlpip,.rw,.fly,.wordmark,.pxe,svg *,.tt *,[class^="cs-"],.qh-pill,.qh-pill *){font-family:Manrope,-apple-system,system-ui,sans-serif!important;letter-spacing:0}
+html:is([data-skin="vf"],[data-skin="holo"],[data-skin="arise"],[data-skin="study"],[data-skin="chrome"],[data-skin="lab"]) #app :is(p,span,small,div,button,input,textarea,select,li,label,a,em,i,b,strong,td,th):not(h1 *,h2 *,.fb-title *,.mm-big *,.lr-hero *,.lr-big,.lr-big *,.lvlpip,.rw,.fly,.wordmark,.pxe,svg *,.tt *,[class^="cs-"],.qh-pill,.qh-pill *,.td1 *,.vs *){font-family:Manrope,-apple-system,system-ui,sans-serif!important;letter-spacing:0}
 html:is([data-skin="vf"],[data-skin="holo"],[data-skin="arise"],[data-skin="study"],[data-skin="chrome"],[data-skin="lab"]) #app :is(.tag,.mm-lab,.sec-l,.kick){letter-spacing:.06em}
 /* Today + Character: the old terminal boxes (square, thick green outline) become soft cards */
 html[data-skin="crt"] body #app:not(#z) .card:not(.qt *){border:1px solid rgba(57,255,159,.2)!important;border-radius:16px!important;box-shadow:none!important}
@@ -1237,6 +1237,125 @@ html body .bt-m{position:fixed;inset:0;z-index:300;background:#05030a;display:fl
 .bt-leaf{position:absolute;top:-4%;width:6px;height:4px;background:#e07b39;animation:btfall 6s linear infinite;pointer-events:none}.bt-leaf:nth-child(2n){background:#ffb347}.bt-leaf:nth-child(3n){background:#c0392b}
 @keyframes btfall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(-50px,520px) rotate(320deg);opacity:0}}
 @media (prefers-reduced-motion: reduce){.vs *,.bt *,.vs{animation:none!important}.bt-pop{opacity:1}}
+/* b352: Today = V1 HUD. Status bar (portrait, segmented XP, buffs, stats, week) → quest log in the gold dialog → dailies hotbar → versus → loot, calendar, bounties. Fonts by role: Bungee name, Press Start labels, VT323 messages, Jersey 25 numbers, Pixelify body. */
+html body #app:not(#z) #view .td1{font-family:'Pixelify Sans',sans-serif;color:#f3e9ff}
+html body #app:not(#z) #view .hud.td1{display:grid;grid-template-columns:72px 1fr;gap:8px 12px;padding:6px;margin-bottom:14px;background:none;border-style:solid;border-width:16px;border-image:var(--px) 22 fill stretch;image-rendering:pixelated}
+html body #app:not(#z) #view .hud.td1.wants{animation:none}
+.hud-pic{position:relative;width:72px;height:86px;border-radius:8px;box-shadow:0 0 0 2px #ffd36b;cursor:pointer}
+.hud-pic svg,.hud-pic img{display:block}
+.hud-m{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.hud-n{display:flex;align-items:flex-start;gap:8px;min-width:0}
+html body #app:not(#z) #view .td1 .tdc-h{all:unset;flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+html body #app:not(#z) #view .td1 .tdc-h b{font:20px/1 Bungee,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app:not(#z) #view .td1 .tdc-h span{font:7px/1.3 'Press Start 2P',monospace;color:#ffd36b}
+.hud-sh{all:unset;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;cursor:pointer}
+.hud-sh small{font:6px/1 'Press Start 2P',monospace;color:#8d7aa3}
+.hud-sh b{font:16px/1 'Jersey 25',sans-serif;color:#7dffa8}.hud-sh.dn b{color:#ff8aa8}
+html body #app:not(#z) #view .td1 .tdc-xp{all:unset;display:flex;align-items:center;gap:6px;cursor:pointer}
+html body #app:not(#z) #view .td1 .tdc-xp em{font:16px/1 'Jersey 25',sans-serif;font-style:normal;color:#ffd36b;flex:none}
+html body #app:not(#z) #view .td1 .tdc-xp i{flex:1;display:grid;grid-template-columns:repeat(20,1fr);gap:1px;height:10px;padding:1px;background:#0b0710}
+html body #app:not(#z) #view .td1 .tdc-xp u{background:#2a1c35}html body #app:not(#z) #view .td1 .tdc-xp u.f{background:#7dffa8}
+.hud-xt{display:flex;justify-content:space-between;gap:6px;font:15px/1 VT323,monospace;color:#bfa9d6}
+.hud-xt b{font-weight:400;color:#7dffa8;flex:none}
+html body #app:not(#z) #view .td1 .fx-row{grid-column:1/-1;margin:0;padding:8px 0 0;background:none;border:0;border-top:1px solid #ffffff14;border-radius:0;box-shadow:none}
+html body #app:not(#z) #view .td1 .fx-scroll{gap:6px}
+html body #app:not(#z) #view .td1 .fxi{width:34px;height:34px;border-radius:4px;background:#0b0710;box-shadow:inset 0 0 0 2px #7dffa8;border:0}
+html body #app:not(#z) #view .td1 .fxi.debuff{box-shadow:inset 0 0 0 2px #ff5f8a}html body #app:not(#z) #view .td1 .fxi.chest,html body #app:not(#z) #view .td1 .fxi.perk{box-shadow:inset 0 0 0 2px #ffd36b;width:auto;padding:0 6px 0 4px;gap:3px;display:flex;align-items:center}
+html body #app:not(#z) #view .td1 .fxi i{position:static;font:17px/1 'Jersey 25',sans-serif;font-style:normal;color:#ffd36b;background:none;padding:0;min-width:0;height:auto;box-shadow:none}
+html body #app:not(#z) #view .td1 .fx-x{font:26px/1 'Jersey 25',sans-serif;color:#ffd36b;background:none;box-shadow:none;padding:0 2px}
+html body #app:not(#z) #view .td1 .fx-x.down{color:#ff8aa8}
+html body #app:not(#z) #view .td1 .fx-none{font:15px/1 VT323,monospace;color:#8d7aa3}
+html body #app:not(#z) #view .td1 .tdc-st{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:0}
+html body #app:not(#z) #view .td1 .tdc-st span{display:flex;align-items:center;justify-content:center;gap:2px;padding:4px 0;background:#0b071088;border-radius:4px;flex-direction:row}
+html body #app:not(#z) #view .td1 .tdc-st small{display:none}
+html body #app:not(#z) #view .td1 .tdc-st .px-i{width:18px;height:18px}
+html body #app:not(#z) #view .td1 .tdc-st b{font:17px/1 'Jersey 25',sans-serif;color:#f3e9ff}
+html body #app:not(#z) #view .td1 .wkdots{grid-column:1/-1;display:flex;gap:4px;margin:0}
+html body #app:not(#z) #view .td1 .wkdots button{flex:1;height:22px;padding:0;border-radius:3px;font:7px/1 'Press Start 2P',monospace;color:#8d7aa3;background:#0b071088;box-shadow:none}
+html body #app:not(#z) #view .td1 .wkdots button.on{background:#7dffa8;color:#0b2a17}
+html body #app:not(#z) #view .td1 .wkdots button.cur{box-shadow:inset 0 0 0 2px #ffd36b}
+html body #app:not(#z) #view .td1 .td-back{flex:none;width:auto;padding:0 6px}
+html body #app:not(#z) #view .tq.td1{padding:2px 4px;margin-bottom:12px;background:none;border-radius:0;border-style:solid;border-width:18px;border-image:var(--px) 24 fill stretch;image-rendering:pixelated}
+html body #app:not(#z) #view .td1 .tq-tabs{gap:6px;margin-bottom:4px}
+html body #app:not(#z) #view .td1 .tq-tabs button{flex:none;padding:7px 8px;border-radius:0;font:8px/1 'Press Start 2P',monospace;color:#8d7aa3;background:#0b071066}
+html body #app:not(#z) #view .td1 .tq-tabs button.on{background:#ffd36b;color:#2a1c00}
+html body #app:not(#z) #view .td1 .tq-b{padding:0}
+html body #app:not(#z) #view .td1 .ql-rows{display:block}
+html body #app:not(#z) #view .td1 .ql-rows .t3{display:flex;align-items:center;gap:10px;min-height:0;padding:8px 2px;border:0;border-bottom:1px dashed #ffffff1c;border-radius:0;background:linear-gradient(90deg,#ffd36b0f,transparent 60%);box-shadow:none}
+html body #app:not(#z) #view .td1 .ql-rows .t3:last-child{border-bottom:0}
+html body #app:not(#z) #view .td1 .t3 .n{all:unset;width:18px;height:18px;flex:none;display:grid;place-items:center;background:#0b0710;box-shadow:inset 0 0 0 2px #ffd36b;font:12px/1 'Jersey 25',sans-serif;color:#7dffa8;cursor:pointer}
+html body #app:not(#z) #view .td1 .t3.on .n{background:#7dffa8;color:#0b2a17}
+html body #app:not(#z) #view .td1 .t3 em{font:9px/1 'Press Start 2P',monospace;font-style:normal;color:#ffd36b;width:30px;flex:none;white-space:nowrap}
+html body #app:not(#z) #view .td1 .t3in{all:unset;flex:1;min-width:0;font:20px/1.1 VT323,monospace;color:#f3e9ff;resize:none;white-space:pre-wrap}
+html body #app:not(#z) #view .td1 .t3in::placeholder{color:#7f6c92}
+html body #app:not(#z) #view .td1 .t3.on .t3in{color:#8d7aa3;text-decoration:line-through}
+html body #app:not(#z) #view .td1 .mq-tr{position:relative;flex:none;width:24px;height:24px;display:grid;place-items:center;font-size:14px;color:#8d7aa3;margin:0;padding:0;background:none;border:0}
+html body #app:not(#z) #view .td1 .mq-tr select{position:absolute;inset:0;opacity:0}
+html body #app:not(#z) #view .td1 .mq-p{font:17px/1 'Jersey 25',sans-serif;color:#7dffa8;flex:none;background:none;padding:0}
+html body #app:not(#z) #view .td-daily.td1{margin:0 2px 14px;padding:0;background:none;border:0}
+html body #app:not(#z) #view .td1 .td-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+html body #app:not(#z) #view .td1 .td-h b{font:9px/1 'Press Start 2P',monospace;color:#ffd36b}
+html body #app:not(#z) #view .td1 .td-chg{display:flex;align-items:center;gap:4px;font:18px/1 'Jersey 25',sans-serif;color:#ffd36b}
+html body #app:not(#z) #view .td1 .td-chg .px-i{width:16px;height:16px}
+html body #app:not(#z) #view .td1 .hrow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;overflow:visible}
+html body #app:not(#z) #view .td1 .hdot{display:flex;flex-direction:column;align-items:center;gap:6px;width:auto;height:auto;padding:10px 0 8px;border:0;border-radius:6px;background:#120b17;box-shadow:inset 0 0 0 2px #3a2a48,0 3px 0 #07040a}
+html body #app:not(#z) #view .td1 .hdot.on{background:#10221a;box-shadow:inset 0 0 0 2px #7dffa8,0 3px 0 #07040a}
+html body #app:not(#z) #view .td1 .hdot i{width:30px;height:30px;display:grid;place-items:center;font-style:normal;font-size:20px;background:none;box-shadow:none;border:0}
+html body #app:not(#z) #view .td1 .hdot i img{width:30px;height:30px}
+html body #app:not(#z) #view .td1 .hdot small{font:12px/1 'Pixelify Sans',sans-serif;color:#bfa9d6;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #app:not(#z) #view .td1 .td-wins{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+html body #app:not(#z) #view .td1 .td-win{font:16px/1.1 VT323,monospace;color:#e8dcf5;background:#120b17;border-radius:4px;padding:6px 8px;box-shadow:inset 0 0 0 1px #ffd36b55}
+html body #app:not(#z) #view .td1 .td-win.add{color:#ffd36b;cursor:pointer}
+html body #app:not(#z) #view .td-loot.td1{margin-bottom:12px}
+html body #app:not(#z) #view .td-loot .strips{margin:0;gap:8px}
+html body #app:not(#z) #view .td-loot .nextup{display:flex;align-items:center;gap:12px;padding:6px 10px;margin:0;background:none;border-radius:0;border-style:solid;border-width:12px;border-image:var(--px) 18 fill stretch;image-rendering:pixelated;box-shadow:none!important}
+html body #app:not(#z) #view .td-loot .nu-t b{font:8px/1.4 'Press Start 2P',monospace;color:#ffd36b;text-transform:uppercase}
+html body #app:not(#z) #view .td-loot .nu-t small{font:16px/1 VT323,monospace;color:#e8dcf5}
+html body #app:not(#z) #view .td-loot .nu-go{font:20px/1 'Jersey 25',sans-serif;color:#ffd36b}
+html body #app:not(#z) #view .td1.card{background:#1a1020;border:0;border-radius:12px;box-shadow:inset 0 0 0 2px #2e1f38,0 3px 0 #07040a}
+html body #app:not(#z) #view .td1.card .tag{font:9px/1 'Press Start 2P',monospace;color:#ffd36b;letter-spacing:0;text-transform:uppercase}
+html body #app:not(#z) #view .td1.card .sub{font:16px/1.1 VT323,monospace;color:#bfa9d6}
+html body #app:not(#z) #view .td1.mm-cal .mm-strip small{font:7px/1 'Press Start 2P',monospace}
+html body #app:not(#z) #view .td1.mm-cal .mm-strip b{font:20px/1 'Jersey 25',sans-serif}
+html body #app:not(#z) #view .td1.mm-cal .mm-strip button.today{background:#ffd36b;color:#2a1c00}
+html body #app:not(#z) #view .td1.mm-cal .mm-strip button.today small,html body #app:not(#z) #view .td1.mm-cal .mm-strip button.today b{color:#2a1c00}
+html body #app:not(#z) #view .td1 .ag-t,html body #app:not(#z) #view .td1 .ql-line b{font:600 15px/1.2 'Pixelify Sans',sans-serif}
+html body #app:not(#z) #view .td1 .ql-line{background:#120b17;border-radius:8px;box-shadow:inset 3px 0 0 #ff5f8a}
+html body #app:not(#z) #view .td1 .ql-line span,html body #app:not(#z) #view .td1 .ql-line i{font:16px/1 VT323,monospace;color:#bfa9d6}
+html body #app:not(#z) #view .td1 .qh-pill{font:8px/1 'Press Start 2P',monospace}
+html body #app:not(#z) #view .td1 .btn,html body #app:not(#z) #view .td1 .iconbtn{font-family:'Jersey 25',sans-serif;font-size:16px}
+html body #app:not(#z) #view .td-foot.td1{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px}
+html body #app:not(#z) #view .td-foot .qr{font:17px/1.1 VT323,monospace;color:#bfa9d6;background:none;border:0;box-shadow:none;padding:4px}
+html body #app:not(#z) #view .td-foot .qr span{font:17px/1.1 VT323,monospace;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body #app:not(#z) #view .td-foot .qr em{font:16px/1 'Jersey 25',sans-serif;font-style:normal}
+html body #app:not(#z) #view .td1.mm-cal .btn.sm{font:8px/1 'Press Start 2P',monospace;padding:8px}
+html body #app:not(#z) #view .td1 .ql-line b{font-size:14px}
+html body #app:not(#z) #view .td1 .tdc-xp u{border-radius:0;box-shadow:none}
+html body #app:not(#z) #view .hud .emote{display:none}
+html body #app:not(#z) #view .td1 .ql-line>i{display:none}
+html body #app:not(#z) #view .td1 .ql-line span{font-size:14px}
+html body #app:not(#z) #view .td1 .ql-line b{font-size:13px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #app:not(#z) #view .td1 .ql-line>span{flex:none}
+html body #app:not(#z):not(#y):not(#x):not(#w) #view .tq.td1 .qt-week>.hdr,html body #app:not(#z):not(#y):not(#x):not(#w) #view .tq.td1 .qt-wrap>.hdr,html body #app:not(#z):not(#y):not(#x):not(#w) #view .tq.td1 .qh-week{display:none}
+html body #app:not(#z):not(#y):not(#x):not(#w) #view .tq.td1 .check{display:flex!important;align-items:center!important;gap:10px!important;margin:0!important;padding:8px 2px!important;border:0!important;border-bottom:1px dashed #ffffff1c!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html body #app:not(#z):not(#y):not(#x):not(#w) #view .tq.td1 .check:last-child{border-bottom:0!important}
+html body #app:not(#z):not(#y):not(#x):not(#w) #view .tq.td1 .check .box{width:18px!important;height:18px!important;flex:none!important;border:0!important;border-radius:0!important;background:#0b0710!important;box-shadow:inset 0 0 0 2px #b07bff!important;font:12px/18px 'Jersey 25',sans-serif!important;text-align:center!important;color:#0b2a17!important}
+html body #app:not(#z):not(#y):not(#x):not(#w) #view .tq.td1 .check.on .box{background:#b07bff!important}
+html body #app:not(#z):not(#y):not(#x):not(#w) #view .tq.td1 .check .txt{font:19px/1.1 VT323,monospace!important;color:#f3e9ff!important;display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:4px 8px!important}
+html body #app:not(#z):not(#y):not(#x):not(#w) #view .tq.td1 .check.on .txt{color:#8d7aa3!important;text-decoration:line-through!important}
+html body #app:not(#z):not(#y):not(#x):not(#w) #view .tq.td1 .check .sub{font:16px/1 'Jersey 25',sans-serif!important;color:#bfa9d6!important}
+html body #app:not(#z):not(#y):not(#x):not(#w) #view .tq.td1 .qpg{width:60px!important;height:8px!important;border-radius:0!important;background:#0b0710!important}html body #app:not(#z):not(#y):not(#x):not(#w) #view .tq.td1 .qpg i{border-radius:0!important;background:#b07bff!important}
+html body #app:not(#z):not(#y):not(#x):not(#w) #view .tq.td1 .btn.ghost{font:8px/1 'Press Start 2P',monospace;color:#ffd36b}
+html body #app:not(#z) #view .td1 .fx-row{height:43px;box-sizing:border-box;align-items:center}
+html body #app:not(#z) #view .td1 .fx-scroll{height:34px;align-items:center;overflow-y:hidden}
+html body #app:not(#z) #view .td1 .fxi{flex:none;height:34px!important;min-height:0}
+html body #app:not(#z) #view .td1 .tq-tabs button{height:24px;box-sizing:border-box;display:flex;align-items:center;gap:4px}
+html body #app:not(#z) #view .td1 .tq-tabs button img{width:12px;height:12px}
+/* b352: VS plates in Press Start 2P (arcade) */
+.vs .vs-np b{font:18px/1 'Press Start 2P',monospace;padding:7px 12px 5px}
+.vs .vs-np.foe b{font-size:15px}
+.vs .vs-vs{font-family:'Press Start 2P',monospace;font-size:28px}
+.vs-full .vs .vs-vs{font-size:40px}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -2822,7 +2941,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b351';
+const BUILD='b352';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -4183,7 +4302,7 @@ function render(){
     <div class="pills">
       ${S.travel&&S.travel.on?`<span class="pill" style="cursor:pointer" onclick="travelSheet()">✈️ ${esc(S.travel.city||'Away')}</span>`:''}
       <span class="pill fire" style="cursor:pointer" onclick="shopOpen()" title="Streak and shields">🔥 <span class="num">${st.daily}</span><span class="pl-w">&nbsp;day streak</span>&nbsp;·&nbsp;🛡️${shieldsLeft()}/3</span>
-      <span class="pill" style="cursor:pointer" onclick="charGo('overview')" title="Your character">Lv ${lvl}<span class="pl-w"> · ${titleOf(lvl)}</span></span>
+      ${view==='today'?'':`<span class="pill" style="cursor:pointer" onclick="charGo('overview')" title="Your character">Lv ${lvl}<span class="pl-w"> · ${titleOf(lvl)}</span></span>`}
       <span class="pill gold-pill" style="cursor:pointer" onclick="shopOpen()" title="Gold — tap for the shop">💰 <span class="num">${(()=>{ try { return goldNow().toLocaleString(); } catch(e){ return 0; } })()}</span></span>
       ${(()=>{ const se=season(); let t=0, sd=false; try { t=seasonTrack().tier; sd=seasonBoss().showdown&&!seasonBoss().dead; } catch(e){} return `<span class="pill" style="cursor:pointer;box-shadow:inset 0 0 0 1.5px ${se.c}" onclick="seasonOpen()" title="Season ${se.no} · ${se.name}">${sd?'⚔️':se.ic} ${t}/13</span>`; })()}
     </div>
@@ -5728,37 +5847,39 @@ function vToday(){
       <div class="hrow">${S.habits.filter(h=>!travelPaused(d).includes(h.id)).map(h=>{ const road=h.id==='datum'&&awayOn(curDay); return `<button class="hdot ${d.habits[h.id]?'on':''}" onclick="${road&&!d.habits[h.id]?'roadOpen()':`toggleHabit('${h.id}')`}" aria-pressed="${!!d.habits[h.id]}" aria-label="${esc(h.name)}"><i>${road?'✈️':h.icon}</i><small>${road?'Road':esc(hShort(h))}</small></button>`; }).join('')}</div>`;
   const tr=t=>{ const T0=T[t]; return T0?`${T0.icon} ${esc(T0.name.split(' ')[0])}`:'＋ area'; }, xc=chargeX(), hn=S.habits.filter(h=>d.habits[h.id]).length;
   const Q=questLogData(), tab=isToday?(homeOpen.qtab||'t3'):'t3', W=isToday?wkBoss():{none:1}, xpT=dayXpFor(curDay), mx=lvl>=MAXLVL;
-  const statsRow=STATS.map(([k])=>`<span><small>${k}</small><b class="num">${Math.round(+statNow(k)||0)}</b></span>`).join('');
   const t3Body=`${isToday?autoToday():""}
-    <div class="top3 qt qt-main td-mq">${d.top3.map((t,i)=>`
+    <div class="top3 ql-rows">${d.top3.map((t,i)=>`
       <div class="t3 ${t.done?'on':''}">
-        <div class="mq-h"><div class="n" data-hold="t3:${i}" onclick="toggleTop3(${i})">${t.done?'✓':['I','II','III'][i]}</div><span class="mq-p num">+${RULES.mainP}</span></div>
-        <textarea class="t3in" rows="3" placeholder="${['Money move','Build','Life'][i]}" onchange="setTop3(${i},this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">${esc(t.text)}</textarea>
-        <label class="mq-tr">${tr(t.track)}${trackSelect(t.track,`setTop3Track(${i},this.value)`)}</label>
-      </div>`).join('')}</div>
-    <div class="td-daily"><div class="td-h"><b>Dailies</b><span class="td-chg num">${pxImg('fx_charge','px-i')||'⚡'} ×${xc.toFixed(1)}</span></div>
-    <div class="hrow">${S.habits.filter(h=>!travelPaused(d).includes(h.id)).map(h=>{ const road=h.id==='datum'&&awayOn(curDay); return `<button class="hdot ${d.habits[h.id]?'on':''}" onclick="${road&&!d.habits[h.id]?'roadOpen()':`toggleHabit('${h.id}')`}" aria-pressed="${!!d.habits[h.id]}" aria-label="${esc(h.name)}"><i>${road?'✈️':h.icon}</i><small>${road?'Road':esc(hShort(h))}</small></button>`; }).join('')}</div></div>
-    ${homeWins(isToday)}${isToday && hr>=17 ? `<button class="btn ${d.close?.at?'ghost':''} td-close" onclick="closeDayOpen()">${d.close?.at?'🌙 Day closed · edit':'🌙 Close the day'}</button>` : ''}`;
+        <button class="n" data-hold="t3:${i}" onclick="toggleTop3(${i})" aria-label="${t.done?'Undo':'Done'}">${t.done?'✓':''}</button><em>${['I','II','III'][i]}</em>
+        <textarea class="t3in" rows="1" placeholder="${['Money move','Build','Life'][i]}" onchange="setTop3(${i},this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">${esc(t.text)}</textarea>
+        <label class="mq-tr" aria-label="Area">${T[t.track]?T[t.track].icon:'＋'}${trackSelect(t.track,`setTop3Track(${i},this.value)`)}</label><span class="mq-p num">+${RULES.mainP}</span>
+      </div>`).join('')}</div>`;
+  const dailies=`<div class="td1 td-daily sec"><div class="td-h"><b>DAILIES <span class="num">${hdone}/${S.habits.length}</span></b><span class="td-chg num">${pxImg('fx_charge','px-i')||'⚡'}×${xc.toFixed(1)}</span></div>
+    <div class="hrow">${S.habits.filter(h=>!travelPaused(d).includes(h.id)).map(h=>{ const road=h.id==='datum'&&awayOn(curDay); return `<button class="hdot ${d.habits[h.id]?'on':''}" onclick="${road&&!d.habits[h.id]?'roadOpen()':`toggleHabit('${h.id}')`}" aria-pressed="${!!d.habits[h.id]}" aria-label="${esc(h.name)}"><i>${road?'✈️':h.icon}</i><small>${road?'Road':esc(hShort(h))}</small></button>`; }).join('')}</div>
+    ${homeWins(isToday)}${isToday && hr>=17 ? `<button class="btn ${d.close?.at?'ghost':''} td-close" onclick="closeDayOpen()">${d.close?.at?'🌙 Day closed · edit':'🌙 Close the day'}</button>` : ''}</div>`;
+  const segs=Math.round(pctLvl*20), sh=isToday?rival():null, shk=n=>n>=1000?(Math.round(n/100)/10)+'k':n;
   return `${rescueCard()}
-  <div class="tdc sec ${isToday&&!d.checkin?'wants':''}"><div class="tdc-in">
-    <div class="avwrap">${isToday?shadowPeek():''}<div class="avatar ringed ${isToday&&!d.checkin?'wants':''}" style="--ringc:conic-gradient(from 0deg,transparent ${Math.round(pctLvl*100)}%,var(--card2) 0),${ringCss(lvl)}" onclick="petAvatar()" title="${isToday&&!d.checkin?'Start the day':`${Math.round(pctLvl*100)}% to Lv ${lvl+1}`}">${charAnim(96)||avWait(96)||avatarSVG(stg, mood, 96, S.evo||{})}<span class="lvlpip num" onclick="event.stopPropagation();go('evolve')">${lvl}</span>${idleEmote(mood,isToday,d)}</div></div>
-    <div class="tdc-m">
-      <button class="tdc-h" onclick="profileOpen()" aria-label="Your profile"><b>${esc(ME.name||'Tega')}</b><span class="tdc-lv num">LV ${lvl}</span></button>
-      <span class="tdc-t">${isToday?esc(titleNow()||titleOf(lvl)):niceLong(curDay)}</span>
-      <div class="tdc-st">${statsRow}</div>
-      <button class="tdc-xp" onclick="go('evolve')" aria-label="${mx?'Max level':`${Math.max(0,need-xp)} XP to level ${lvl+1}`}"><i><u style="width:${Math.round(pctLvl*100)}%"></u></i><span class="num">${mx?'MAX LEVEL':`${Math.max(0,need-xp).toLocaleString()} XP to LV ${lvl+1}`}</span>${xpT?`<em class="num">+${xpT}</em>`:''}</button>
-      <div class="wkdots" aria-label="This week">${dots.map(k=>`<button class="${dayActive(k)?'on':''} ${k===curDay?'cur':''}" ${k>TODAY?'disabled':''} onclick="curDay='${k}';render()" aria-label="${nice(k)}${dayActive(k)?', active':''}">${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</button>`).join('')}${isToday?'':`<button class="td-back" onclick="curDay=TODAY;render()">Today ›</button>`}</div>
-    </div></div>
-    ${quoteOn?`<div class="quip say" id="quip" role="button" tabindex="0" data-hold="sage:${SAGE.indexOf(sageNow())}" style="cursor:pointer;transition:opacity .12s" onclick="sageNext()" title="Tap for another quote · hold to save">${sageHtml()}</div>`:''}
+  <div class="hud td1 sec ${pxc('ui_hpbox')} ${isToday&&!d.checkin?'wants':''}">
+    <div class="hud-pic" onclick="petAvatar()" title="${isToday&&!d.checkin?'Start the day':`${Math.round(pctLvl*100)}% to Lv ${lvl+1}`}">${charAnim(72)||avWait(72)||avatarSVG(stg, mood, 72, S.evo||{})}${idleEmote(mood,isToday,d)}</div>
+    <div class="hud-m">
+      <div class="hud-n"><button class="tdc-h" onclick="profileOpen()" aria-label="Your profile"><b>${esc((ME.name||'Tega').toUpperCase())}</b><span>${isToday?esc(String(titleNow()||titleOf(lvl)).toUpperCase()):niceLong(curDay)}</span></button>${sh?`<button class="hud-sh ${sh.diff>=0?'up':'dn'}" onclick="stMode='progress';go('evolve')" aria-label="Your Shadow is level ${sh.lvl}, ${sh.diff>=0?`${sh.diff} XP behind you`:`${-sh.diff} XP ahead of you`}"><small>SHADOW</small><b class="num">${sh.diff>=0?'+':'−'}${shk(Math.abs(sh.diff))}</b></button>`:''}</div>
+      <button class="tdc-xp" onclick="go('evolve')" aria-label="${mx?'Max level':`${Math.max(0,need-xp)} XP to level ${lvl+1}`}"><em class="num">LV${lvl}</em><i>${[...Array(20)].map((_,k)=>`<u class="${k<segs?'f':''}"></u>`).join('')}</i></button>
+      <div class="hud-xt"><span class="num">${mx?'MAX LEVEL':`${Math.max(0,need-xp).toLocaleString()} XP TO LV ${lvl+1}`}</span>${xpT?`<b class="num">+${xpT} TODAY</b>`:''}</div>
+    </div>
+    ${isToday?rpgStrip():''}
+    <div class="tdc-st">${STATS.map(([k])=>`<span title="${k}">${pxImg('st_'+k.toLowerCase(),'px-i')}<small>${k}</small><b class="num">${Math.round(+statNow(k)||0)}</b></span>`).join('')}</div>
+    <div class="wkdots" aria-label="This week">${dots.map(k=>`<button class="${dayActive(k)?'on':''} ${k===curDay?'cur':''}" ${k>TODAY?'disabled':''} onclick="curDay='${k}';render()" aria-label="${nice(k)}${dayActive(k)?', active':''}">${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</button>`).join('')}${isToday?'':`<button class="td-back" onclick="curDay=TODAY;render()">Today ›</button>`}</div>
   </div>
+  ${quoteOn?`<div class="quip say" id="quip" role="button" tabindex="0" data-hold="sage:${SAGE.indexOf(sageNow())}" style="cursor:pointer;transition:opacity .12s" onclick="sageNext()" title="Tap for another quote · hold to save">${sageHtml()}</div>`:''}
   ${isToday && !d.checkin ? `<button class="btn pulse td-start" onclick="openCheckin()">☀️ Start the day</button>` : ''}
   ${isToday?syncWarn():''}
-  <div class="tq sec">
-    ${isToday?`<div class="tq-tabs" role="tablist"><button role="tab" class="${tab==='t3'?'on':''}" aria-selected="${tab==='t3'}" onclick="homeOpen.qtab='t3';render()">Today’s Top 3 · <span class="num">${t3done}/3</span></button><button role="tab" class="wk ${tab==='wk'?'on':''}" aria-selected="${tab==='wk'}" onclick="homeOpen.qtab='wk';render()">This week · <span class="num">${Q.wDone}/${Q.wTot}</span></button></div>`:`<div class="tq-tabs"><button class="on">Top 3 · <span class="num">${t3done}/3</span></button></div>`}
+  <div class="tq td1 sec ${pxc('ui_dialog')}">
+    ${isToday?`<div class="tq-tabs" role="tablist"><button role="tab" class="${tab==='t3'?'on':''}" aria-selected="${tab==='t3'}" onclick="homeOpen.qtab='t3';render()">TODAY <span class="num">${t3done}/3</span></button><button role="tab" class="wk ${tab==='wk'?'on':''}" aria-selected="${tab==='wk'}" onclick="homeOpen.qtab='wk';render()">WEEK <span class="num">${Q.wDone}/${Q.wTot}</span> <span class="num">⏳${Math.max(0,daysBetween(TODAY,wRange(THIS_WEEK)[1]))}D</span></button></div>`:`<div class="tq-tabs"><button class="on">TOP 3 <span class="num">${t3done}/3</span></button></div>`}
     <div class="tq-b">${tab==='wk'?homeWeek():t3Body}</div>
   </div>
+  ${dailies}
   ${isToday?(W.none?homeBoss():vsHtml(W, vsReveal(W))):''}
-  ${isToday?rpgStrip()+homeStrips()+homeQuests(1)+yogaToday()+learnToday()+homeAgenda():''}${S.datum&&S.datum.session?benchCard():''}`;
+  ${isToday?(()=>{ const ms=homeStrips(); return (ms?`<div class="td1 td-loot ${pxc('ui_btn_dark')}">${ms}</div>`:'')+homeAgenda().replace('class="card sec mm-cal','class="td1 card sec mm-cal')+homeQuests(1).replace('class="card sec','class="td1 card sec')+`<div class="td1 td-foot">${yogaToday()}${learnToday()}</div>`; })():''}${S.datum&&S.datum.session?benchCard():''}`;
 }
 /* b338: the hero shows the climb (XP bar to the next level, today's gain) and the fight (the boss closest to falling this month) */
 function homeXpBar(xp, lvl, base, need, pct){ const today=dayXpFor(curDay), left=Math.max(0,need-xp), max=lvl>=MAXLVL;
@@ -5785,7 +5906,7 @@ function homeWk(B){ const n=wkHand(B).length, A=areaOf(B.area);
    Same colour, badge and check shape wherever a quest shows, so the kind of quest reads before the words do. */
 function qHead(t,ic,label,right){ return `<div class="qh qh-${t}"><span class="qh-pill"><span aria-hidden="true">${ic}</span>${label}</span>${right?`<span class="qh-r num">${right}</span>`:''}</div>`; }
 /* b313: home shows quests again — side quests, this week (initiatives + money quest) and one season line; the old “More” fold is gone */
-function homeWins(isToday){ const L=S.wins.filter(x=>x.d===curDay), open=homeOpen.win;
+function homeWins(isToday){ const mu=isToday?String(nextUp()||''):'', L=S.wins.filter(x=>x.d===curDay&&!(/landed/.test(x.text)&&/landed/.test(mu))), open=homeOpen.win;   /* b352: the loot banner already says it */
   return `<div class="td-wins">${L.map(x=>`<span class="td-win" data-hold="win:${x.id}">${pxImg('ck_win','px-i')||'★'}${esc(x.text)}</span>`).join('')}${open?'':`<button class="td-win add" onclick="homeOpen.win=true;render();setTimeout(()=>document.getElementById('winInput')?.focus(),60)">＋ Win</button>`}</div>
     ${open?`<form class="inline td-winf" onsubmit="homeOpen.win=false;return addWin(event)"><input class="inp" id="winInput" maxlength="140" placeholder="What did you win?" autocomplete="off"><button class="btn">Add</button></form>`:''}`; }
 function homeWeek(){ const Q=questLogData(), WL=weekInits(THIS_WEEK), wk=week(THIS_WEEK), SB=seasonBoss(), T=seasonTrack(), se=season();

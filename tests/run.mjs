@@ -888,9 +888,9 @@ ok('bottom bar stays on the visible screen after the keyboard closes (iOS frame 
 // b338: home plays like a game — XP bar to the next level, the boss closest to falling, rewards shown before you act, game words; a real tap on a main quest flies "+XP" from your finger, plays a sound and pops the row
 const gm338 = await page.evaluate(async () => { const r = {}, d = ensureDay(TODAY), keep = JSON.stringify(d.top3); curDay = TODAY; view = 'today'; d.checkin = d.checkin || { at: 'x' }; render();
   const v = document.getElementById('view').innerHTML;
-  r.xpbar = /class="tdc-xp"/.test(v) && /XP to LV|MAX LEVEL/.test(v); r.boss = (/class="vs /.test(v) && /aria-label="Fight /.test(v)) || (/class="hboss/.test(v) && (/ HP/.test(v) || /Every boss is down/.test(v)));   /* b351: collector card XP bar + the versus intro */
-  r.words = /Top 3/.test(v) && /Dailies/.test(v) && !/XP each|\+\d+ XP/.test(v.replace(/<span class="hxp[\s\S]*?<\/button>/,''));   /* b344: counts, not XP labels — XP shows when you earn it */ r.noTiles = !/class="home3"/.test(v);
-  r.order = v.indexOf('Side quests') < v.indexOf('class="mm-day"') || !/class="mm-day"/.test(v);
+  r.xpbar = /class="tdc-xp"/.test(v) && /XP to LV|MAX LEVEL/i.test(v); r.boss = (/class="vs /.test(v) && /aria-label="Fight /.test(v)) || (/class="hboss/.test(v) && (/ HP/.test(v) || /Every boss is down/.test(v)));   /* b351: collector card XP bar + the versus intro */
+  r.words = /TODAY <span/.test(v) && /DAILIES/.test(v) && !/XP each|\+\d+ XP/.test(v.replace(/<span class="hxp[\s\S]*?<\/button>/,''));   /* b344: counts, not XP labels — XP shows when you earn it */ r.noTiles = !/class="home3"/.test(v);
+  r.order = v.indexOf('class="vs ') < v.indexOf('class="mm-day"') || !/class="mm-day"/.test(v);   /* b352: V1 order — fight, then loot, calendar, bounties */
   d.top3[0].text = 'Send invoice'; d.top3[0].done = false; commit({ skipXp: true }); render();
   const n = document.querySelector('.t3 .n'), b = n.getBoundingClientRect(); n.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: b.x + 5, clientY: b.y + 5 })); n.click();
   await new Promise(z => setTimeout(z, 120)); r.fly = [...document.querySelectorAll('.fly')].some(e => /\+\d+ XP/.test(e.textContent)); r.sound = ['xp', 'coin', 'hit', 'crit', 'kill', 'loot'].includes(SFX.last);
@@ -907,7 +907,7 @@ const zh = await page.evaluate(async () => { const r = {}, w = ms => new Promise
 ok('every area page: one HUD (level, boss, quests here) in its color; tabs share one shape', Object.values(zh).every(Boolean), JSON.stringify(zh));
 // b340: Today reads like a game menu, not a terminal — clean type everywhere except pixel accents; the viewfinder corner draws as a corner; "1y 12mo" can't happen
 const b340 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); go('today'); await w(150);
-  const f = el => el ? getComputedStyle(el).fontFamily : ''; r.clean = /Manrope/.test(f(document.querySelector('#view .tag'))) && /Manrope/.test(f(document.querySelector('#view .tdc-xp span')));
+  const f = el => el ? getComputedStyle(el).fontFamily : ''; r.clean = /Bungee/.test(f(document.querySelector('#view .hud .tdc-h b'))) && /Press Start/.test(f(document.querySelector('#view .tq-tabs button'))) && /VT323/.test(f(document.querySelector('#view .hud-xt span')));   /* b352: Today uses the role fonts */
   go('content'); await w(200); const c = document.querySelector('.vf-frame .c.tl'); r.corner = !c || (getComputedStyle(c).backgroundColor === 'rgba(0, 0, 0, 0)' && parseFloat(getComputedStyle(c).paddingTop) === 0);
   r.gap = [365, 729, 760].map(gapTxt).join('|') === '1y|2y|2y 1mo'; go('today'); return r; });
 ok('Today in clean type (pixel only for accents); viewfinder corner is a corner; post gaps never read "1y 12mo"', Object.values(b340).every(Boolean), JSON.stringify(b340));
@@ -982,16 +982,29 @@ const b349 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   profileOpen(); r.profile = !!document.querySelector('#g-sheet .pf-btns'); gSheetClose();
   R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); r.noDrop = computeXP() >= x0 - 1; return r; });
 ok('the ladder: every log is a card with an area, the weekly villain is your weakest stat’s (×2 on cards of that stat, capped), kills pay and feed the season deck, yearly boss, money quests not bosses, How to play, deck builder', Object.values(b349).every(Boolean), JSON.stringify(b349));
+// b352: Today = HUD (buffs inside) → quest log → dailies → versus. Nothing in the top half overlaps or spills, the top bar drops its Lv, a landed check shows once, VS plates are Press Start
+const b352 = await page.evaluate(async () => { const r = {}; curDay = TODAY; homeOpen.qtab = 't3'; go('today'); await new Promise(z => setTimeout(z, 200)); const v = document.getElementById('view');
+  const leaf = [...v.querySelectorAll('.hud *, .tq *, .td-daily *')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !e.closest('select') && !e.closest('svg *') && !e.closest('.fx-scroll') && (e.matches('img,svg,textarea') || [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())));
+  const R = leaf.map(e => e.getBoundingClientRect()), bad = [];
+  leaf.forEach((a, i) => { for (let j = i + 1; j < leaf.length; j++) { const b = leaf[j]; if (a.contains(b) || b.contains(a)) continue; const ix = Math.min(R[i].right, R[j].right) - Math.max(R[i].left, R[j].left), iy = Math.min(R[i].bottom, R[j].bottom) - Math.max(R[i].top, R[j].top); if (ix > 1 && iy > 1) bad.push((a.className || a.tagName) + '×' + (b.className || b.tagName)); } });
+  r.noOverlap = bad.length === 0 || bad.slice(0, 3).join(',');
+  const box = v.querySelector('.hud').getBoundingClientRect(); r.inside = [...v.querySelectorAll('.hud .fxi, .hud .fx-x, .hud .tdc-st span')].every(e => { const q = e.getBoundingClientRect(); return q.left >= box.left - .5 && q.right <= box.right + .5; });
+  r.noTopLv = ![...document.querySelectorAll('.pill')].some(p => /^Lv \d/.test(p.textContent) && p.getClientRects().length);
+  r.order = !!v.querySelector('.hud .fx-row') && (v.querySelector('.td-daily').compareDocumentPosition(v.querySelector('.vs') || v.querySelector('.hboss') || document.body) & 4) > 0;
+  const mu = String(nextUp() || ''); r.onceMoney = !/landed/.test(mu) || !/landed/.test(v.querySelector('.td-wins')?.textContent || '');
+  const pl = v.querySelector('.vs-np b'); r.plate = !pl || /Press Start/.test(getComputedStyle(pl).fontFamily);
+  return r; });
+ok('Today HUD: buffs sit inside the status card, quest log and dailies come before the fight, nothing overlaps, no Lv in the top bar, a landed check shows once, VS plates in Press Start', Object.values(b352).every(x => x === true), JSON.stringify(b352));
 // b351: Today = collector card → Top 3 / This week tabs → versus intro (N1 plates); the intro plays once per new villain, FIGHT opens the full-screen battle
 const b351 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, keepP = JSON.stringify(R_().played || {}), keepCh = JSON.stringify(R_().chests); WEEKLY_START = addDays(TODAY, -21); _mVer++;
   const day = ensureDay(TODAY); const hadG = day.habits.gym, hadCi = day.checkin; day.habits.gym = true; day.checkin = day.checkin || { at: 'x' }; _mVer++; curDay = TODAY; localStorage.removeItem('tg.vs'); localStorage.removeItem('tg.bt'); go('today'); await new Promise(z => setTimeout(z, 150)); render();
   const v = () => document.getElementById('view'), B = wkBoss();
-  r.order = (() => { const a = v().querySelector('.tdc'), b = v().querySelector('.tq'), c = v().querySelector('.vs'); return !!(a && b && c) && (a.compareDocumentPosition(b) & 4) && (b.compareDocumentPosition(c) & 4); })();
+  r.order = (() => { const a = v().querySelector('.hud'), b = v().querySelector('.tq'), d = v().querySelector('.td-daily'), c = v().querySelector('.vs'); return !!(a && b && c && d) && (a.compareDocumentPosition(b) & 4) && (b.compareDocumentPosition(d) & 4) && (d.compareDocumentPosition(c) & 4) && !!a.querySelector('.fx-row'); })();
   r.stats = v().querySelectorAll('.tdc-st span').length === STATS.length;
   r.plates = !!v().querySelector('.vs-np.me b') && v().querySelector('.vs-np.foe b').textContent === B.n.toUpperCase() && !!v().querySelector('.vs-np.foe span').textContent;
-  if (!v().querySelector('.vs')) return { novs: false, why: (() => { try { vsHtml(wkBoss(), false); return 'ok ' + curDay + ' ' + TODAY + ' ' + view + ' ' + !!v().querySelector('.tdc'); } catch (e) { return String(e); } })() };
+  if (!v().querySelector('.vs')) return { novs: false, why: (() => { try { vsHtml(wkBoss(), false); return 'ok ' + curDay + ' ' + TODAY + ' ' + view + ' ' + !!v().querySelector('.hud'); } catch (e) { return String(e); } })() };
   r.playsOnce = v().querySelector('.vs').classList.contains('play'); render(); r.settled = !v().querySelector('.vs').classList.contains('play');
-  v().querySelectorAll('.tq-tabs button')[1].click(); r.tabWk = !!v().querySelector('.tq-tabs button.wk.on') && !v().querySelector('.tq .td-mq'); v().querySelectorAll('.tq-tabs button')[0].click(); r.tabT3 = !!v().querySelector('.tq .td-mq .t3') && !!v().querySelector('.tq .td-daily .hdot');
+  v().querySelectorAll('.tq-tabs button')[1].click(); r.tabWk = !!v().querySelector('.tq-tabs button.wk.on') && !v().querySelector('.tq .ql-rows') && !!v().querySelector('.td-daily .hdot'); v().querySelectorAll('.tq-tabs button')[0].click(); r.tabT3 = !!v().querySelector('.tq .ql-rows .t3') && !!v().querySelector('.td-daily .hdot');
   window.__noIntro = true; v().querySelector('.vs').click(); const bt = document.getElementById('bt'); r.battle = !!bt && !!bt.querySelector('.bt-foe') && !!bt.querySelector('.bt-box.foe') && !!bt.querySelector('.bt-dlg') && bt.querySelectorAll('.bt-btns .bt-b').length === 3;
   r.cards = bt.querySelectorAll('.bt-c').length === wkHand(B).length && [...bt.querySelectorAll('.btc')].every(c => c.querySelector('.btc-a') && c.querySelector('.btc-p').textContent.trim());
   const h0 = wkBoss().hp; bt.querySelector('.bt-c').click(); const B1 = wkBoss(), bt1 = document.getElementById('bt'); r.hit = B1.hp < h0 && bt1.querySelector('.bt').classList.contains('hit') && !!bt1.querySelector('.bt-pop') && /played/.test(bt1.querySelector('.bt-dlg').textContent);
@@ -1001,8 +1014,8 @@ const b351 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
 ok('Today: collector card → Top 3 / This week tabs → versus intro with nameplates; intro plays once then stays settled; FIGHT opens the battle — real card faces, a hit flashes and pops, a skipped day shows the strike back once, RUN leaves', Object.values(b351).every(Boolean), JSON.stringify(b351));
 // b343: quest tiers you can see — Main gold, Dailies green, Weekly purple with progress bars, Side blue; four different pill colours, the same on every skin
 const b343q = await page.evaluate(async () => { const r = {}; go('today'); await new Promise(z => setTimeout(z, 150)); const wkC = (homeOpen.qtab = 'wk', render(), getComputedStyle(document.querySelector('#view .qh-week .qh-pill') || document.body).backgroundColor); homeOpen.qtab = 't3'; render(); const v = document.getElementById('view'), bg = c => { const e = v.querySelector('.qh-' + c + ' .qh-pill'); return e ? getComputedStyle(e).backgroundColor : null; };
-  const cols = [wkC, bg('side')]; r.tiers = cols.every(Boolean) && new Set(cols).size === 2 && !!v.querySelector('.td-daily .hdot'); r.gold = /gradient/.test(getComputedStyle(v.querySelector('.td-mq .t3')).backgroundImage);   /* b350: Main = gold cards, Dailies = the charge row */
-  const t3 = v.querySelector('.qt-main .t3'); r.mainRow = !!t3 && /gradient/.test(getComputedStyle(t3).backgroundImage) && t3.closest('.td-mq') !== null;   /* b350: main quests are gold cards */
+  const cols = [wkC, bg('side')]; r.tiers = cols.every(Boolean) && new Set(cols).size === 2 && !!v.querySelector('.td-daily .hdot'); r.gold = /gradient/.test(getComputedStyle(v.querySelector('.ql-rows .t3')).backgroundImage);   /* b350: Main = gold cards, Dailies = the charge row */
+  const t3 = v.querySelector('.ql-rows .t3'); r.mainRow = !!t3 && /gradient/.test(getComputedStyle(t3).backgroundImage);   /* b350: main quests are gold cards */
   r.weekBar = !v.querySelector('.qt-week .check') || !!v.querySelector('.qt-week .qpg') || !weekInits(THIS_WEEK).some(i => i.src);
   r.labels = !/Legendary|Epic|XP each/.test(v.textContent); return r; });   /* b344: colour says the tier — no tier words */
 ok('quest tiers look different by colour alone: Main gold, Dailies green, Weekly purple with progress, Side blue — no XP or tier words', Object.values(b343q).every(v => v === true), JSON.stringify(b343q));

@@ -5,7 +5,7 @@ list every screen it touches (see "Where each rule shows up") and update them al
 
 ## 1. Look (applies to every screen)
 - Base: Today's style — dark plum #120c16, panels #1d1424, rounded panels, thin borders.
-- Type = variety by role (user's call): Bungee = big titles + N1 nameplates · Press Start 2P = small labels/caps · VT323 = game message boxes + card text · Jersey 25 = HUD numbers, buttons · Pixelify/Jersey 15 = body. Places (shop, hall, war room, guild, library) use T3 (Jersey 25 / Silkscreen / Jersey 15) by the user's pick. Each face only in its role.
+- Type = variety by role (user's call): Bungee = big titles · Press Start 2P = VS nameplates + VS (intro and Today arena) · Press Start 2P = small labels/caps · VT323 = game message boxes + card text · Jersey 25 = HUD numbers, buttons · Pixelify/Jersey 15 = body. Places (shop, hall, war room, guild, library) use T3 (Jersey 25 / Silkscreen / Jersey 15) by the user's pick. Each face only in its role.
 - Plates: the N1 skewed nameplate shape for names/titles.
 - Game colours mean things: gold = main quests / level / legendary · purple = weekly / epic · red = villain HP · green = done. Area colours (Model pink, Datum gold, Content cyan, Body coral, Money green, Social lilac, Mind purple) tint area things only.
 - Places get one accent each (shop, hall, war room, guild, library) on their chrome only.
@@ -25,7 +25,7 @@ list every screen it touches (see "Where each rule shows up") and update them al
 - Out of the game: Ask Tega, Tega Plan, morning brief, financial plan; measurements one tap from Profile.
 
 ## 3. Screens picked (layout)
-- Today: collector card → Top 3 / This week tabs → versus intro (N1 plates; plays once per new villain and as the FIGHT swoosh).
+- Today (V1 HUD, b352): status card (portrait, segmented XP, buffs + ×mult, stats, week) → quest log in the gold dialog (Today / Week tabs) → dailies hotbar + wins → versus arena (plays once per new villain) → loot banner → calendar → bounties → stretch/learning. Top bar hides Lv on Today; a landed check shows only in the loot banner.
 - Battle: CleanW1–3 (weekly), CleanS1 (season), CleanY1 (year).
 - Rewards: G2 card table (level-up / chest / Sunday pick).
 - Planning: Week B road · Quarter B 13-week road · Year B four-season map · 5-Year B campaign of worlds.
@@ -33,7 +33,7 @@ list every screen it touches (see "Where each rule shows up") and update them al
 - World: A full-bleed city, villain pin, place buttons, bosses side by side.
 - Rituals: R2 loadout (start) / victory results (close), with the avatar portrait.
 - Places: P1 rooms + NPC + message box — Shop, Hall (trophies, badges, card collection), War room (season deck), Guild (quest log), Library (how to play).
-- Evolve: VA districts — Overview = slim collector card (opens Profile) + living mini town + district cards at their tier with spendable points; Skills = grow the district building tier 1→5, each tier a perk. Role fonts. Look tab next (avatar-rule questions: evolutions, backgrounds).
+- Evolve: VA rejected (too city-like) — new options pending. Was: VA districts — Overview = slim collector card (opens Profile) + living mini town + district cards at their tier with spendable points; Skills = grow the district building tier 1→5, each tier a perk. Role fonts. Look tab next (avatar-rule questions: evolutions, backgrounds).
 
 ## Where each rule shows up (update all of them when a rule changes)
 - Type roles/plates → Today, battles, rewards, planning ×4, area header, World, rituals, places ×5, Evolve.
