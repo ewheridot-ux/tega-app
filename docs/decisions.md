@@ -35,3 +35,4 @@ Agreed with the user. Newest last. If a design breaks one of these, fix it befor
 - Planning tabs follow Week B (road + map): Week = road to Sunday's villain; Quarter = 13-week road to the season boss; Year = world map of four seasons around the Old Year; 5-Year = campaign of worlds, one per year.
 - Area pages (Body, Money, Datum, Model, Content, Life): header = Zone A district banner (district building at its tier, N1 plate with rank + LV, stat bar to next rank, gold zone-quest card, villain sign when this week's villain is that stat). Page content below unchanged.
 - World page = A: full-bleed city map, N1 city plate, villain pin on its district, pixel place buttons, bosses side by side in pixel boxes.
+- Fonts standard: Bungee titles, Press Start 2P small labels, VT323 game messages, Pixelify Sans / Jersey 25 HUD.
