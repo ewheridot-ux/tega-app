@@ -1,0 +1,12 @@
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":2248.8,"total":2719.5}}
+scene arena_frost (400, 500) 1
+scene arena_bloom (400, 500) 1
+scene arena_heat (400, 500) 1
+scene arena_harvest (400, 500) 1
+scene arena_oldyear (400, 500) 1
+anim reaper_attack 9
+anim oldyear_attack 9
+anim frost_attack 9
+anim thorn_attack 9
+anim sun_attack 9
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":2113.55,"total":2719.5}}
