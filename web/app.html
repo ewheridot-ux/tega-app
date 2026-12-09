@@ -12375,7 +12375,7 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
   gSheet(`<div class="pf">
     <div class="pf-card" style="background:${fr.bg}"><div class="pf-in">
       <div class="pf-h"><b class="pf-name">${esc(ME.name||'Tega')}</b><span class="pf-lv"><small>LV</small><b class="num">${lv}</b></span></div>
-      <div class="pf-av" style="${(()=>{ const b=PXW['bg_'+String((SEASON_T[+THIS_Q.slice(-1)]||{}).name||'').toLowerCase()]; return b?`background:center/cover url(${b.src});image-rendering:pixelated`:''; })()}">${av}</div>
+      <div class="pf-av">${av}</div>
       <div class="pf-sub"><span>${esc(cur||titleOf(lv))}</span><span class="num">${lv>=MAXLVL?'max level':(hi-xp).toLocaleString()+' XP to '+(lv+1)}</span></div>
       <div class="pf-xp"><i style="width:${Math.round(pct*100)}%"></i></div>
       <div class="pf-st"><svg viewBox="-62 -62 124 124" aria-hidden="true"><polygon points="${hexPts(6,R,[1,1,1,1,1,1])}" class="h0"/><polygon points="${hexPts(6,R,[.5,.5,.5,.5,.5,.5])}" class="h0"/>

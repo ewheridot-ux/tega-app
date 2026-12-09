@@ -1,0 +1,18 @@
+# Decisions log — check every design and build against this before showing it
+
+Agreed with the user. Newest last. If a design breaks one of these, fix it before sending.
+
+## Look
+- Calm palette (collector-card direction): dark plum base #120c16, cards #1d1424. Colour only means something: gold = main quests / level / legendary, purple = weekly / epic, red = villain HP, green = done. No neon across whole sections.
+- Collector-card aesthetic for the profile: foil frame, avatar window, LV badge, 3×2 stat grid, XP bar.
+- **The avatar and name are the user's own art and name. Never re-background, recolour, crop into a new scene or restyle them.** (Season backdrops go behind bosses/arena, not behind the user's picture.)
+- Fewer words; icons and pictures over lists. Phone-first. No duplicated numbers.
+- Every option set must differ clearly in structure, not just colour.
+
+## Game
+- One action → one card, XP once. Villains per stat (STR Warden, DEX Golem, INT Spider, WIS Fog, CHA Hermit, LUCK Leak). Weekly / season / yearly bosses. Money goals are money quests, not bosses. No gym-only boss.
+- No combo. Buffs untouched until the user decides. XP/level never drop.
+- Personal items: keep the user's name and art (not scaling yet); measurements out of the game but one tap from Profile; Ask Tega / Tega Plan / morning brief out of the game; financial plan untouched.
+
+## Today (in progress)
+- Chosen direction: collector-card profile on top, then the Arena as the intro into the boss battle; Versus layout (option V3) is closest.
