@@ -1,0 +1,8 @@
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":2113.55,"total":2719.5}}
+scene int_shop (400, 300) 1
+scene int_hall (400, 300) 1
+image npc_shopkeeper (64, 64) 1
+image npc_curator (64, 64) 1
+anim npc_shopkeeper_idle 5
+anim npc_curator_idle 5
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":2059.45,"total":2719.5}}
