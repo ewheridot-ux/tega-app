@@ -1088,6 +1088,19 @@ html .g-sheet .hcard.hcard{border-radius:14px!important}html .g-sheet .pf-ti but
 @media (prefers-reduced-motion:reduce){.cf-pop,.cf.hit .cf-art{animation:none}}
 .dr-hand{justify-content:center;overflow:visible}.dr-hand .hcard{width:calc((100% - 20px) / 3)}.dr-ic{font-size:34px;margin-top:10px}
 .cy-hand{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#ffd36b;color:#2a1c00;font:900 10px/16px system-ui;font-style:normal;text-align:center;box-shadow:0 2px 0 #0006}.cy-m,.cy-b{position:relative}
+/* b349: ladder, area dot on cards, money quests, trophies, profile buttons, rules, deck builder */
+.lad{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.lad .lad-r{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--card2,#ffffff0c);position:relative;width:100%;flex:none}
+.lad-r.dead{opacity:.55}.lad-ic{font-size:28px;width:40px;text-align:center}.lad-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.lad-m b{font-size:15px;font-weight:800}.lad-m small{font-size:11px;color:var(--sub);font-weight:700}
+.lad-m i{height:6px;border-radius:99px;background:#ffffff14;overflow:hidden}.lad-m u{display:block;height:100%;background:var(--c)}
+.lad-r em{font-style:normal;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#ffd36b;color:#2a1c00;font-size:12px;font-weight:900;display:grid;place-items:center}
+.tc-a{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-right:4px;vertical-align:middle}.cf-note{font-size:12px;color:var(--sub);text-align:center}
+.mq-r{margin-top:10px}.mq-r b{font-size:14px}.mq-r span{font-size:12px;font-weight:700;color:var(--sub)}.mq-r i{display:block;height:8px;margin-top:5px;border-radius:99px;background:#ffffff14;overflow:hidden}.mq-r u{display:block;height:100%;background:var(--f-L)}.mq-r.done{opacity:.6}
+.cy-tro{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:900;color:#ffd36b;text-shadow:0 1px 0 #000a;pointer-events:none}
+.pf-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pf-btns .btn{justify-content:center;padding:10px 4px;font-size:13px}
+.tro{cursor:pointer}.tro.pin{box-shadow:0 0 0 2px #ffd36b}
+.rules .ru-l{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:9px;font-size:14px;line-height:1.4}
+.db-r{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff10}.db-r i{width:8px;height:32px;border-radius:4px;background:var(--ac)}.db-r span{flex:1;min-width:0;display:flex;flex-direction:column}.db-r small{font-size:11px;color:var(--sub)}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -2673,7 +2686,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b348';
+const BUILD='b349';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -2701,7 +2714,7 @@ function syncInfo(){ toast(BUILD+' · '+(dbStatus==='cloud'?'cloud on':dbStatus=
 /* ===================== helpers ===================== */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad = n => String(n).padStart(2,'0');
-let CARD_START='2026-12-09'; const SEASON_CARDS='2026-Q4';   /* b348: boss hits become cards from this day; season bosses are fought from this quarter */
+let CARD_START='2026-12-09', WEEKLY_START='2026-12-14'; const SEASON_CARDS='2026-Q4';   /* b348: boss hits become cards from this day; season bosses are fought from this quarter */
 const dkey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parseD = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d); };
 const addDays = (k,n) => { const d = parseD(k); d.setDate(d.getDate()+n); return dkey(d); };
@@ -2989,6 +3002,7 @@ function computeXP0(){
   xp += gymXP();
   xp += moneyXP();
   xp += bossXP();
+  try { xp += wkBossXP() + yearBossXP(); } catch(e){}
   try { xp += sbossXP(); } catch(e){}
   try { xp += yogaXP() + dungeonXP(); } catch(e){}
   try { xp += learnXP() + socialXP(); } catch(e){}
@@ -5614,13 +5628,19 @@ function homeXpBar(xp, lvl, base, need, pct){ const today=dayXpFor(curDay), left
     <small class="num">${max?'every level cleared':`${left.toLocaleString()} XP to go`}</small></button>`; }
 function homeBossPick(){ try { const L=Object.keys(ABOSS).map(k=>aBossState(k)).filter(B=>!B.dead); if (!L.length) return null;
     const hitToday=B=>B.E.some(e=>e.d===TODAY&&e.dmg>0); return L.sort((a,b)=>((b.hand.length>0)-(a.hand.length>0))||(hitToday(b)-hitToday(a))||(a.pct-b.pct))[0]; } catch(e){ return null; } }
-function homeBoss(){ const B=homeBossPick(); if (!B) return `<div class="hboss dead"><span class="hb-ic">💀</span><div><b>Every boss is down this month</b><small>New ones spawn on the 1st</small></div></div>`;
+function homeBoss(){ const W=wkBoss(); if (!W.none) return homeWk(W); const B=homeBossPick(); if (!B) return `<div class="hboss dead"><span class="hb-ic">💀</span><div><b>Every boss is down this month</b><small>New ones spawn on the 1st</small></div></div>`;
   const tip=(B.hits[0]||[])[0]||'', dmgToday=B.E.filter(e=>e.d===TODAY&&e.dmg>0).reduce((a,e)=>a+e.dmg,0);
   return `<button class="hboss" style="--c:${B.c}" onclick="bossSheet('${B.k}')" aria-label="Boss ${esc(B.name)}, ${Math.round(B.hp)} of ${B.max} HP">
     <span class="hb-ic ph${B.phases.indexOf(B.phase)}">${B.ic}</span>
     <div class="hb-m"><div class="hb-top"><b>${esc(B.name.replace(/^The /,''))}</b><span class="chip">${esc(B.phase)}</span></div>
       <div class="hp"><b style="width:${Math.max(1,Math.round(B.pct*100))}%"></b><span class="num">${Math.round(B.hp)} / ${B.max} HP</span></div>
       <small>${B.hand.length?`<b class="hb-cards">${B.hand.length} card${B.hand.length===1?'':'s'} to play</b>`:`${dmgToday?`−${Math.round(dmgToday)} HP today · `:''}${esc(tip.toLowerCase())} → card`}</small></div></button>`; }
+function homeWk(B){ const n=wkHand(B).length, A=areaOf(B.area);
+  return `<button class="hboss" style="--c:${B.c}" onclick="wkFightOpen()" aria-label="Weekly villain ${esc(B.n)}, ${Math.round(B.hp)} of ${B.max} HP">
+    <span class="hb-ic">${B.dead?'💀':B.ic}</span>
+    <div class="hb-m"><div class="hb-top"><b>${esc(B.n.replace(/^The /,''))}</b><span class="chip">${B.dead?'Beaten':esc(A.n.split(' ')[0])+' ×2'}</span></div>
+      <div class="hp"><b style="width:${Math.max(B.dead?0:1,Math.round(B.pct*100))}%"></b><span class="num">${Math.round(B.hp)} / ${B.max} HP</span></div>
+      <small>${B.dead?'Trophy won · next villain Monday':n?`<b class="hb-cards">${n} card${n===1?'':'s'} to play</b> · ${B.left}d left`:`${B.left}d left · do something ${esc(A.n.split(' ')[0])}`}</small></div></button>`; }
 /* b343: quests have tiers you can see — Main is legendary gold, Weekly epic purple, Side rare blue, Dailies common green, bosses red.
    Same colour, badge and check shape wherever a quest shows, so the kind of quest reads before the words do. */
 function qHead(t,ic,label,right){ return `<div class="qh qh-${t}"><span class="qh-pill"><span aria-hidden="true">${ic}</span>${label}</span>${right?`<span class="qh-r num">${right}</span>`:''}</div>`; }
@@ -5640,7 +5660,7 @@ function homeQuests(){ const Q=questLogData(), WL=weekInits(THIS_WEEK), wk=week(
       return L.map(r=>r[1]).join('')+(rows.length>L.length||all?`<button class="btn ghost sm" style="width:100%" onclick="homeOpen.wkAll=!homeOpen.wkAll;render()">${all?'Show fewer':`Show all ${rows.length}${done.length?` · ${done.length} done`:''}`}</button>`:''); })()}</div></div>`
     :`<button class="btn ghost sm" style="margin-top:14px" onclick="go('week')">Set this week’s goals ›</button>`;
   const seasonL=`<button class="ql-line qt-boss" style="margin-top:14px" onclick="${SB.cards?'seasonFight()':'seasonOpen()'}"><span>${SB.ic}</span><b>${SB.dead?esc(SB.n)+' defeated':'Defeat '+esc(SB.n)}</b><i>·</i><span>${SB.cards&&!SB.dead?(SB.fight?`fight · ${seasonDeck(SB.q).filter(c=>!c.played).length} cards`:`${SB.hits} cards`):SB.hp?`${SB.hits}/${SB.need}`:'set goals'}</span><em>›</em></button>`;
-  return questsCard(TODAY).replace(/\n  <\/div>$/, '')+wkH+seasonL+`\n  </div>`; }
+  return questsCard(TODAY).replace(/\n  <\/div>$/, '')+wkH+seasonL+(()=>{ const Y=yearBoss(); return `<button class="ql-line qt-boss" style="margin-top:8px" onclick="yearFight()"><span>${Y.dead?'💀':Y.ic}</span><b>${Y.dead?esc(Y.n)+' defeated':'Defeat '+esc(Y.n)}</b><i>·</i><span>${Y.open?'showdown':Y.deck.length+' cards'}</span><em>›</em></button>`; })()+`\n  </div>`; }
 function shiftDay(n){ const k=addDays(curDay,n); if(k>TODAY) return; curDay=k; render(); }
 function toggleTop3(i){ const d=ensureDay(curDay); if(!d.top3[i].text.trim()){ toast('Write it first'); return; } d.top3[i].done=!d.top3[i].done; if (!d.top3[i].done && d.top3[i].autoDone) d.top3[i].autoOff=1; krCredit('t3:'+curDay+':'+i, d.top3[i].text, d.top3[i].track, d.top3[i].done); commit(); if(d.top3.every(t=>t.done)){ toast('Top 3 done. That\'s the day. 🔥'); sprPlay('hype'); } }
 function setTop3(i,v){ const d=ensureDay(curDay); d.top3[i].text=v; commit({skipXp:true}); }
@@ -5648,7 +5668,7 @@ function setTop3Track(i,v){ const d=ensureDay(curDay); d.top3[i].track=v; commit
 function toggleHabit(h){ const d=ensureDay(curDay); d.habits[h]=!d.habits[h]; if (!d.habits[h] && d.hAuto && d.hAuto[h]) d.hAuto[h+'Off']=1; commit(); }
 function addWin(e){ e.preventDefault(); sprPlay('hype'); const inp=document.getElementById('winInput'); const t=inp.value.trim(); if(!t) return false; S.wins.push({id:uid(),d:curDay,text:t}); commit(); return false; }
 function delWin(id){ S.wins=S.wins.filter(w=>w.id!==id); commit({skipXp:true}); }
-function toggleInit(w,id){ const wk=ensureWeek(w); wk.inits[id]=!wk.inits[id]; const it=weekInits(w).find(i=>i.id===id); if (it) krCredit('in:'+w+':'+id, it.text, it.track, wk.inits[id]); commit(); }
+function toggleInit(w,id){ const wk=ensureWeek(w); wk.inits[id]=!wk.inits[id]; (wk.initAt ||= {})[id]=wk.inits[id]?TODAY:''; const it=weekInits(w).find(i=>i.id===id); if (it) krCredit('in:'+w+':'+id, it.text, it.track, wk.inits[id]); commit(); }
 
 /* ---------- WEEK ---------- */
 let wkMode=null, wkTrack=null, wkModeFor=null;
@@ -7717,7 +7737,7 @@ function draftOpen(key){ const c=R_().chests[key]; if (!c||c.open) return; const
     <div class="cf-hand dr-hand">${P.map((it,i)=>`<button class="hcard r-${F[it.r]}" onclick="draftPick('${key}',${i})"><span class="tc-in"><span class="tc-r">${LOOT_R[it.r][0]}</span><b class="dr-ic">${it.ic}</b><span class="tc-l">${esc(it.n)}</span><small>+${LOOT_GOLD[it.r]} gold</small></span></button>`).join('')}</div></div>`); }
 function draftPick(key,i){ const R=R_(), c=R.chests[key], it=draftPicks(key)[i]; if (!c||c.open||!it) return; R.loot.push({...it, d:TODAY, src:c.src, k:key}); c.open=TODAY; commit({skipXp:true}); gSheetClose(); toast(`${it.ic} ${it.n} · ${LOOT_R[it.r][0]}`); if (it.r>=2) try { confetti(); } catch(e){} }
 function chestNext(){ const w=chestsWaiting(); if (w.length) chestOpen(w[0][0]); }
-function titlesAll(){ const R=R_(), W=world(), F=factions().list, T=[['Rookie','Where everyone starts',1]];
+function titlesAll(){ const R=R_(), W=world(), F=factions().list, T=[['Rookie','Where everyone starts',1]]; for (const y of Object.keys(R.yboss||{})) T.push([`${y} Conqueror`,`Beat ${YEAR_BOSS.n} of ${y}`,1]);
   T.push(['Broke the Bank','Defeat The Vault',!!R.chests.vaultkill], ['Wyrmslayer','Slay the Tax Wyrm',!!R.chests.wyrmkill]);
   for (const f of F.filter(f=>repTier(f.rep).i===4)) T.push([`${f.n.split(' ')[0]}’s Own`,`Exalted with ${f.n}`,1]);
   T.push(['Frequent Flyer','Unlock 5 cities',Object.values(W).filter(z=>z.open).length>=5]);
@@ -7774,7 +7794,7 @@ function seasonBoss(q){ q=q||THIS_Q; const n=+q.split('-Q')[1], B=SEASON_BOSS[n]
   const [,end]=qBounds(q), left=daysBetween(TODAY,end); return {...B, q, hp, hits, need, krs, dead:!!R_().sboss?.[q] || (q<SEASON_CARDS && hp>0 && hits>=need), cards:q>=SEASON_CARDS, fight:q>=SEASON_CARDS && left<7 && left>=-14, left, killed:R_().sboss?.[q]||'', showdown:q===THIS_Q && left>=0 && left<7, pct:hp?Math.max(0,1-hits/need):1}; }
 /* b348: season finale — from SEASON_CARDS on, the season boss isn't beaten by the numbers alone. In the last week of the quarter
    (and two weeks after) it comes to fight; your deck is every key result you hit, and you play them to bring it down. */
-function seasonDeck(q){ const SB=seasonBoss(q), P=(R_().splay||{})[q]||{}; return SB.krs.filter(krHit).map(k=>({k, played:!!P[k.id]})); }
+function seasonDeck(q){ const SB=seasonBoss(q), P=(R_().splay||{})[q]||{}; return [...SB.krs.filter(krHit), ...wkKillCards(q)].map(k=>({k, played:!!P[k.id]})); }
 function seasonFight(q, last){ q=q||(()=>{ const pq=quarterOf(addDays(TODAY,-14)); return pq<THIS_Q && seasonBoss(pq).fight && !seasonBoss(pq).dead ? pq : THIS_Q; })();
   const SB=seasonBoss(q), D=seasonDeck(q), used=D.filter(c=>c.played).length, hp=Math.max(0,SB.need-used), H=D.filter(c=>!c.played), [,end]=qBounds(q);
   gSheet(`<div class="cf ${last?'hit':''}" style="--c:#ff9a3d">
@@ -7783,9 +7803,9 @@ function seasonFight(q, last){ q=q||(()=>{ const pq=quarterOf(addDays(TODAY,-14)
       <h2 class="cf-n">${esc(SB.n)}</h2><div class="cf-hp"><i style="width:${SB.dead?0:Math.round(hp/Math.max(1,SB.need)*100)}%"></i></div><div class="cf-hpn num">${SB.dead?0:hp} / ${SB.need} HP</div></div>
     ${SB.dead?`<div class="cf-won"><b>Defeated</b><span>Its card is in your collection</span></div>`
     :!SB.cards?`<div class="cf-empty"><b>${SB.hits}/${SB.need} key results</b><span>This season is scored by the numbers</span></div>`
-    :`<div class="cf-bar"><b>Your deck · ${H.length}</b><span class="cf-chg num">${SB.hits} of ${SB.hp} key results hit</span></div>
+    :`<div class="cf-bar"><b>Your deck · ${H.length}</b><span class="cf-chg num">${SB.hits}/${SB.hp} key results · ${wkKillCards(q).length} weekly kills</span></div>
       ${H.length?`<div class="cf-hand">${H.map(c=>`<button class="hcard r-L ${SB.fight?'':'faded'}" ${SB.fight?`onclick="seasonPlay('${q}','${c.k.id}')"`:'disabled'}><span class="tc-in"><span class="tc-r">Legendary</span><b class="tc-d num">−1</b><span class="tc-l">${esc(c.k.text)}</span><small>key result</small></span></button>`).join('')}</div>`
-        :`<div class="cf-empty"><b>No cards yet</b><span>Every key result you hit becomes a card</span></div>`}
+        :`<div class="cf-empty"><b>No cards yet</b><span>Every key result you hit becomes a card</span></div><button class="btn cf-all" onclick="deckBuildOpen()">Build your season deck ›</button>`}
       ${SB.fight&&H.length>1?`<button class="btn cf-all" onclick="seasonPlay('${q}','*')">Play all · −${H.length}</button>`:''}
       ${!SB.fight?`<div class="cf-empty"><b>Showdown opens ${nice(addDays(end,-6))}</b><span>Need ${SB.need} cards to win · hit more key results before then</span></div>`:''}`}
   </div>`); }
@@ -7913,9 +7933,8 @@ function bossMini(id, dead){ const k=['vault','wyrm','warden'].includes(id)?id:B
   if (window.PXM&&PXM[k]) return `<i class="bmini${dead?' dead':''}" style="background-image:url('${PXM[k]}');background-size:100% 100%"></i>`;
   const S2=dead&&PXW[k+'_dead']?PXW[k+'_dead']:(PXW[k+'_still']||PXW[k+'_idle']); if (!S2) return null; const n=S2.n||1;
   return `<i class="bmini${dead?' dead':''}" style="background-image:url('${S2.src}');background-size:${n*100}% 100%;background-position:${dead&&n>1?'100%':'0%'} 0"></i>`; }
-function cityBosses(){ const g=gameSnap(), out={}; for (const [a,ids] of Object.entries(CITY_BOSS)){ for (const id of ids){ const b=g.b[id]; if (!b) continue; let max=1;
-  try { if (id==='vault') max=vault().max; else if (id==='wyrm') max=wyrm().max; else if (id==='warden') max=aBoss().max; else max=aBossState(id.slice(3)).max; } catch(e){}
-  out[a]={id, ic:b[1], n:b[2], hp:b[0], pct:Math.max(0,Math.min(1,b[0]/Math.max(1,max))), dead:b[0]<=0.5}; } } return out; }
+function cityBosses(){ const out={}, W=wkBoss(); if (!W.none) out[W.area]={id:'wk', ic:W.ic, n:W.n.replace(/^The /,''), hp:W.hp, pct:W.pct, dead:W.dead}; return out; }
+function cityTrophies(){ const [a,b]=qBounds(THIS_Q), T={}; for (const B of wkKills(a<WEEKLY_START?WEEKLY_START:a,b)) T[B.area]=(T[B.area]||0)+1; return T; }
 function cityMore(){ const W=(()=>{ try { return world(); } catch(e){ return null; } })(), ws=W?wmStats(W):null, lm=(()=>{ try { return landmarks(); } catch(e){ return {done:[],todo:[]}; } })(), an=(()=>{ try { return annToday().length; } catch(e){ return 0; } })();
   return `<div class="card sec hq-more" style="padding-top:6px;padding-bottom:6px">${W?lazyFold('hq_world','✈️ World',`${ws.cities} cities · ${ws.countries} countries`,()=>wmCard(W)+wmPassport(W)):''}
     ${lazyFold('hq_dates','📅 Dates he’s keeping',an?`${an} today`:'next up',()=>annCard())}
@@ -7936,7 +7955,9 @@ function cityMarks(D,B,Q){ const box=document.getElementById('cy-mk'), W=box.off
   for (const m of hqPlaceSpr()) if (m.k!=='season') put.push([(m.x+m.w/2)*k, (m.y+m.h*.55)*k]);   /* keep boss icons off the Shop, Vault and Titles so tapping those buildings opens them */
   const fm=(HQI.spr||[]).find(m=>/fountain/.test(m.key)), fq=fm?[fm.x+fm.w*.2, fm.y+fm.h*.42]:ISO.P(HQ_FTN[0],HQ_FTN[1],30*ISO.Z), qd=Q.daily&&Q.weekly;
   place(fq[0]*k, fq[1]*k, (x,y)=>`<button class="cy-qm ${qd?'done':''}" style="left:${x}%;top:${y}%" onclick="questLogOpen()" aria-label="Quest board">📜<b>${qd?'✓':'!'}</b></button>`);
-  for (const bx of (HQI.boxes||[])){ const b=D[bx.i], bo=B[b.a], L=HQ_LOT[b.k]; if (!bo||!L) continue; const rp=ISO.P(L[0]+L[2]/2, L[1]+L[3]/2, (b.lvl?hqH(b):4*ISO.Z)+15*ISO.Z);
+  const TR=cityTrophies(), done={};
+  for (const bx of (HQI.boxes||[])){ const b=D[bx.i], bo=B[b.a], L=HQ_LOT[b.k]; if (!L||done[b.a]) continue; const rp=ISO.P(L[0]+L[2]/2, L[1]+L[3]/2, (b.lvl?hqH(b):4*ISO.Z)+15*ISO.Z);
+    const tro=TR[b.a]; if (tro||bo) done[b.a]=1; if (tro) place(rp[0]*k, rp[1]*k-18, (x,y)=>`<span class="cy-tro" style="left:${x}%;top:${y}%">🏆${tro>1?tro:''}</span>`); if (!bo) continue;
     place(rp[0]*k, rp[1]*k, (x,y)=>`<button class="cy-m ${bo.dead?'dead':''}" style="left:${x}%;top:${y}%;--c:${b.c};--p:${Math.round(bo.pct*100)}" onclick="bossPeek('${bo.id}')" aria-label="${esc(bo.n)} — ${b.n} boss"><span>${bossMini(bo.id,bo.dead)||(bo.dead?'💀':((TRACKS.find(t=>t.key===b.k)||{}).icon||bo.ic))}</span>${cityHand(bo.id)}</button>`); }
   return out.join(''); }
 function vCity(){ const D=hqData(), CY=hqCity(D), B=cityBosses(), Q=questLogData(), lvl=levelFor(computeXP()), ch=chestsWaiting().length, pf=ptsFree();
@@ -7946,9 +7967,8 @@ function vCity(){ const D=hqData(), CY=hqCity(D), B=cityBosses(), Q=questLogData
     <div class="cy-wrap">${hqLive()}<div id="cy-mk" class="cy-mk"></div></div>
     <div class="cy-pls">${Object.entries(HQ_PLACE).map(([k,pl])=>{ const n=k==='vault'?chestsWaiting().length:0; return `<button class="cy-pi" onclick="hqPlaceFlash('${k}');${pl.go}"><span>${k==='season'?season().ic:pl.ic}</span>${pl.n}${n?`<i>${n}</i>`:''}</button>`; }).join('')}</div>
     </div>
-  <div class="card sec cy-awake"><div class="row between"><span class="tag">⚔️ Bosses awake</span><button class="linkbtn" onclick="bossAll()">${Object.values(B).filter(b=>!b.dead).length} of ${Object.keys(B).length} · All ›</button></div>
-    <div class="cy-bl">${Object.entries(B).map(([a,b])=>`<button class="cy-b ${b.dead?'dead':''}" onclick="bossPeek('${b.id}')"><span>${bossMini(b.id,b.dead)||(b.dead?'💀':b.ic)}</span><b>${esc(b.n)}</b><i><u style="width:${Math.round(b.pct*100)}%"></u></i>${cityHand(b.id)}</button>`).join('')}</div></div>${cityMore()}`; }
-function cityHand(id){ try { const k=String(id).replace(/^ab_/,''); const n=ABOSS[k]?aBossState(k).hand.length:0; return n?`<em class="cy-hand num">${n}</em>`:''; } catch(e){ return ''; } }
+  <div class="card sec cy-awake"><div class="row between"><span class="tag">⚔️ This week's fight</span><button class="linkbtn" onclick="bossAll()">All ›</button></div>${ladderHtml()}</div>${cityMore()}`; }
+function cityHand(id){ try { const k=String(id).replace(/^ab_/,''); const n=id==='wk'?wkHand(wkBoss()).length:ABOSS[k]?aBossState(k).hand.length:0; return n?`<em class="cy-hand num">${n}</em>`:''; } catch(e){ return ''; } }
 
 /* ---------- UI: Stats tab ---------- */
 function vRpgStats(){ const R=R_(), free=ptsFree(), P=perks(), F=rpgFx(TODAY), cls=classFor(THIS_Q), cq=classQuest(THIS_Q), T=titlesAll(), open=R.respec===THIS_Q+':open';
@@ -10082,7 +10102,7 @@ function wkProg(w,i){ if(!i.src) return null; const [a,b]=wRange(w); return srcV
 function syncWeekGoals(){ const ws=[THIS_WEEK]; const pw=weekShift(THIS_WEEK,-1); if (!(week(pw).review||{}).done) ws.push(pw);
   for (const w of ws){ const L=weekInits(w).filter(i=>i.src); if(!L.length) continue; const wk=ensureWeek(w); wk.prog ||= {}; wk.autoT ||= {};
     for (const i of L){ const n=wkProg(w,i); if (n===null) continue; wk.prog[i.id]=n; const hit=n>=wkTargetOf(i,w);
-      if (hit && !wk.inits[i.id]){ wk.inits[i.id]=true; wk.autoT[i.id]=1; krCredit('in:'+w+':'+i.id, i.text, i.track, true); }
+      if (hit && !wk.inits[i.id]){ wk.inits[i.id]=true; (wk.initAt ||= {})[i.id]=TODAY; wk.autoT[i.id]=1; krCredit('in:'+w+':'+i.id, i.text, i.track, true); }
       else if (!hit && wk.autoT[i.id] && wk.inits[i.id]){ wk.inits[i.id]=false; delete wk.autoT[i.id]; krCredit('in:'+w+':'+i.id, i.text, i.track, false); } } } }
 // first time: link the default weekly goals that obviously map to something the app already tracks
 function wkAutoLink(){ if (S.wkSrcV) return; S.wkSrcV=1; const R=[[/reach out to (\d+)/i,'outreach'],[/(\d+)-hr datum|datum .*session/i,'benchhrs'],[/post (tue|\d)/i,'posts'],[/send (\d+) upwork proposals|(\d+) proposals/i,'proposals'],[/log business expenses/i,'habit:expense'],[/journal (\d+)/i,'habit:journal'],[/gym ×?(\d+)/i,'gym'],[/(\d+) hangout|hangout or event/i,'events']];
@@ -11070,13 +11090,13 @@ function logoSVG(h){ h=h||26; const F=[]; let cx=1;
 /* ===================== one system (b185): 7 areas, one level each, shown the same everywhere ===================== */
 // Character sheet (last 30 days), HQ buildings, skill trees and goal tracks all use these seven.
 const AREAS=[
-  {k:'MODEL',n:'Modeling',track:'modeling',c:'#ff3df2',trees:['model'],go:"go('model')"},
-  {k:'DATUM',n:'Datum',track:'grillz',c:'#ffe14d',trees:['datum'],go:"go('datum')"},
-  {k:'CONTENT',n:'Content',track:'content',c:'#4dd8ff',trees:['content','draw','gtr'],go:"go('content')"},
-  {k:'BODY',n:'Body',track:'fitness',c:'#ff5a5a',trees:['body'],go:"go('gym')"},
-  {k:'MONEY',n:'Money',track:'financial',c:'#39ff9f',trees:['money'],go:"go('money')"},
-  {k:'SOCIAL',n:'Social',track:'relationships',c:'#b98cff',trees:['social'],go:"go('social')"},
-  {k:'MIND',n:'Mind & Learning',track:'personal',c:'#ff9ad5',trees:['mind','disc','hustle'],go:"go('learn')"}];   // b317: the old hustle tree lives here now
+  {k:'MODEL',tracks:['modeling'],vil:{k:'gate',n:'The Gatekeeper',ic:'🚪',t:'Keeper of the Closed Door',lore:'It stands between you and the next booking and wins every week you send nothing out.'},n:'Modeling',track:'modeling',c:'#ff3df2',trees:['model'],go:"go('model')"},
+  {k:'DATUM',tracks:['grillz','cad'],vil:{k:'datum'},n:'Datum',track:'grillz',c:'#ffe14d',trees:['datum'],go:"go('datum')"},
+  {k:'CONTENT',tracks:['content'],vil:{k:'content'},n:'Content',track:'content',c:'#4dd8ff',trees:['content','draw','gtr'],go:"go('content')"},
+  {k:'BODY',tracks:['fitness'],vil:{k:'warden',n:'The Iron Warden',ic:'🗿',t:'Keeper of the Gate',lore:'A stone sentinel that grows every week you skip the work. Every session chips it.'},n:'Body',track:'fitness',c:'#ff5a5a',trees:['body'],go:"go('gym')"},
+  {k:'MONEY',tracks:['financial'],vil:{k:'leak',n:'The Leak',ic:'🕳️',t:'Drain of the Small Purchases',lore:'It lives in the gaps of your budget and drinks a little every day nobody looks.'},n:'Money',track:'financial',c:'#39ff9f',trees:['money'],go:"go('money')"},
+  {k:'SOCIAL',tracks:['relationships'],vil:{k:'social'},n:'Social',track:'relationships',c:'#b98cff',trees:['social'],go:"go('social')"},
+  {k:'MIND',tracks:['personal','learning','hustle'],vil:{k:'mind'},n:'Mind & Learning',track:'personal',c:'#ff9ad5',trees:['mind','disc','hustle'],go:"go('learn')"}];   // b317: the old hustle tree lives here now
 const AREA_STEPS=[1,4,10,18,28];   // skill nodes unlocked across the area's trees → level 1..5
 function areaInfo(k){ return rpgC('area:'+k,()=>{ const a=AREAS.find(x=>x.k===k); if(!a) return null; const T=a.trees.map(skBuild), on=T.reduce((s,t)=>s+t.on,0), tot=T.reduce((s,t)=>s+t.nodes.length,0), lvl=AREA_STEPS.filter(x=>on>=x).length;
   const next=T.flatMap(t=>t.nodes.filter(n=>n.avail&&!n.on).map(n=>({...n,tree:t.name}))).sort((x,y)=>y.pct-x.pct)[0];
@@ -11195,7 +11215,11 @@ function areaChipOld(k){ try { const A=areaInfo(k); if(!A) return ''; const span
   return `<button class="ar-chip sec" style="--c:${A.c}" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its talent tree"><b>${A.k}</b><span class="num">LV ${A.lvl}</span><small>${esc(k==='money'?(()=>{ try { const R=moneyRank(); return R.r[1]; } catch(e){ return A.rank||''; } })():(A.rank||''))}${tFree(k)?` · <b class="tt-dot">${tFree(k)} pt${tFree(k)===1?'':'s'}</b>`:''}</small><i><u style="width:${Math.round(got/span*100)}%"></u></i><em>›</em></button>`; } catch(e){ return ''; } }
 /* b339: one HUD on every area page, in that page's color — the area's level (feats to the next LV), its boss, and the quests waiting here.
    Every page keeps its own world; this part never moves, so your eye always knows where the game is. */
-function zoneBoss(k){ try {
+function zoneBoss(k){ try { const W=wkBoss();
+  if (k==='MONEY'||k==='MODEL'){ const Q=moneyQuests().filter(q=>!q.done&&(k==='MODEL'?/owed/.test(q.n):!/owed/.test(q.n)))[0]; if (Q) return {ic:'💰', n:Q.n, hp:Q.of-Q.have, max:Q.of, dead:false, txt:`${money0(Q.have)} / ${money0(Q.of)}`, go:"go('money')"}; }
+  if (!W.none){ if (W.area===k) return {ic:W.dead?'💀':W.ic, n:W.n.replace(/^The /,''), hp:W.hp, max:W.max, dead:W.dead, txt:W.dead?'beaten':`${Math.round(W.hp)} / ${W.max} HP · weekly`, go:'wkFightOpen()'};
+    const t=cityTrophies()[k]; return t?{ic:'🏆', n:`${t} trophy${t===1?'':'s'}`, hp:0, max:1, dead:true, txt:'this quarter', go:'wkFightOpen()'}:null; }
+  if (k==='MONEY'||k==='MODEL') return null;
   const ab=x=>{ const B=aBossState(x); return {ic:B.dead?'💀':B.ic, n:B.name.replace(/^The /,''), hp:B.hp, max:B.max, dead:B.dead, txt:B.dead?'defeated':`${Math.round(B.hp)} / ${B.max} HP`, go:`bossSheet('${x}')`}; };
   if (k==='MIND') return ab('mind'); if (k==='SOCIAL') return ab('social'); if (k==='CONTENT') return ab('content'); if (k==='DATUM') return ab('datum');
   if (k==='BODY'){ const B=aBoss(); if (!B.max) return null; return {ic:B.dead?'💀':'🗿', n:'Iron Warden', hp:B.hp, max:B.max, dead:B.dead, txt:B.dead?'defeated':`${Math.round(gShowW(B.hp)).toLocaleString()} ${gU()} left`, go:"bossSheet('warden')"}; }
@@ -11940,7 +11964,7 @@ function vMoneyOverview(){ const b=moneyBits(), F=flexNow(), m=TODAY.slice(0,7),
   const out=S.money.budget.txns.filter(t=>t.d.startsWith(m)&&t.amt<0&&['flex','fixed','deduct'].includes(t.cat)).reduce((a,t)=>a-t.amt,0), nx=b.P.rows[0];
   const cz=(()=>{ const r=b.P.rows.find(r=>r.cardsLeft!=null&&r.cardsLeft<=0.5); return r?nice(r.d):''; })();
   const tile=(tab,big,small,col)=>`<button class="stat ov-t" onclick="setMoneyTab('${tab}')"><b class="num" style="${col?'color:'+col:''}">${big}</b><small>${small}</small></button>`;
-  return `${acctDash()}
+  return `${moneyQuestsCard()}${acctDash()}
     <div class="card sec"><div class="hdr"><h2>${parseD(m+'-01').toLocaleDateString('en-US',{month:'long'})}</h2><span class="sub">in vs out</span></div>
       <div class="home3"><div><b class="num" style="color:var(--good)">${money0(inTot)}</b><small>in</small></div><div><b class="num" style="color:var(--bad)">${money0(out)}</b><small>out</small></div><div><b class="num" style="color:${inTot-out<0?'var(--bad)':'var(--good)'}">${inTot-out<0?'−':'+'}${money0(Math.abs(inTot-out))}</b><small>net</small></div></div></div>
     <div class="grid g2 sec ov-grid">${tile('income', nx?money0(nx.amt):'—', nx?'next check · '+nice(nx.d):'no check scheduled', 'var(--good)')}${tile('spending', F?money0(Math.max(0,F.left)):'—', 'safe to spend', F&&F.left<0?'var(--bad)':'')}${tile('plan', money0(cardDebt()), cz?'cards · $0 by '+cz:'on credit cards', 'var(--accent)')}${tile('plan', money0(invNow()), (ME.broker+" · growth goal"), '')}</div>`; }
@@ -12273,9 +12297,9 @@ function heals(E, m, dates, gap, amt, label){ const first=m+'-01', end=m===TODAY
    and the boss still heals when you go quiet. Hits from before CARD_START stay landed, so no boss heals back up and no kill (or its XP) is lost. */
 const RAR={C:'Common',R:'Rare',E:'Epic',L:'Legendary'};
 function cardRar(e){ return e.crit||e.dmg>=30?'L':e.dmg>=15?'E':e.dmg>=6?'R':'C'; }
-function cardFade(d){ return daysBetween(d,TODAY)>=3?.5:1; }
+function cardFade(d){ return daysBetween(d,TODAY)>=(typeof RULES!=='undefined'?RULES.fadeDays:3)?.5:1; }
 function chargeX(){ const d=S.days[TODAY]||{}, H=S.habits||[], n=H.filter(h=>(d.habits||{})[h.id]).length; return 1+(H.length?Math.round(n/H.length*5)/10:0); }
-function aBossState(k, m){ m=m||TODAY.slice(0,7); return rpgC('ab:'+k+m,()=>{ const B=ABOSS[k], E0=aBossEvents(k,m), max=k==='mind'?monthDays(m)*5:B.hp, P=R_().played||{}, seen={}, L=[], hand=[], live=m===TODAY.slice(0,7);
+function aBossState(k, m){ m=m||TODAY.slice(0,7); return rpgC('ab:'+k+m,()=>{ const B=ABOSS[k], E0=aBossEvents(k,m).filter(e=>e.d<WEEKLY_START), max=k==='mind'?monthDays(m)*5:B.hp, P=R_().played||{}, seen={}, L=[], hand=[], live=m===TODAY.slice(0,7);
   for (const e of E0){ if (e.heal || e.d<CARD_START){ L.push(e); continue; } const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key=k+'|'+id+'|'+n, p=P[key], c={...e, key, rar:cardRar(e)};
     if (p) L.push({...c, d:p.on, from:e.d, dmg:Math.round(e.dmg*(+p.x||1))}); else if (live) hand.push(c); }
   L.sort((a,b)=>b.d.localeCompare(a.d));
@@ -12296,7 +12320,9 @@ function trophyCards(){ return rpgC('trophies',()=>{ const C=[], now=TODAY.slice
       if (B.dead && B.killedOn>=GAME_START) C.push({t:B.name.replace(/^The /,'')+' slain', d:B.killedOn, r:'L', c:B.c});
       for (const e of B.E) if (e.crit && !e.heal && e.d>=GAME_START && !/bomb/i.test(e.l)) C.push({t:e.l, d:e.d, r:'E', c:B.c});
       const d=new Date(+m.slice(0,4), +m.slice(5,7), 1); m=dkey(d).slice(0,7); } }
-  const R=R_(); for (const [q,d] of Object.entries(R.sboss||{})){ const n=+q.split('-Q')[1]; if (SEASON_BOSS[n]) C.push({t:SEASON_BOSS[n].n.replace(/^The /,'')+' · '+q, d, r:'L', c:'#ff9a3d'}); }
+  try { for (const B of wkKills(WEEKLY_START, TODAY)) C.push({t:B.n.replace(/^The /,'')+' · week '+B.w.slice(-2), d:B.killedOn, r:'E', c:B.c}); } catch(e){}
+  const R=R_(); for (const [y,d] of Object.entries(R.yboss||{})) C.push({t:YEAR_BOSS.n.replace(/^The /,'')+' '+y, d, r:'L', c:YEAR_BOSS.c});
+  for (const [q,d] of Object.entries(R.sboss||{})){ const n=+q.split('-Q')[1]; if (SEASON_BOSS[n]) C.push({t:SEASON_BOSS[n].n.replace(/^The /,'')+' · '+q, d, r:'L', c:'#ff9a3d'}); }
   for (const [k,t] of [['vaultkill','Vault broken'],['wyrmkill','Wyrm slain']]) if (R.chests[k]) C.push({t, d:R.chests[k].d||TODAY, r:'L', c:'#ffd36b'});
   for (const l of R.loot||[]) if (l.r>=2 && l.d>=GAME_START) C.push({t:l.n, d:l.d, r:l.r>=3?'L':'E', c:LOOT_R[l.r][1]});
   const L=Object.keys(ABOSS).map(k=>aBossState(k)).filter(B=>!B.dead).map(B=>({t:B.name.replace(/^The /,''), lock:1, c:B.c}));
@@ -12306,10 +12332,12 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
   const V=STATS.map(([k])=>[k,statNow(k)]), mx=Math.max(10,...V.map(v=>v[1])), top=Math.max(...V.map(v=>v[1])), R=44, cur=titleNow(), T=titlesAll().filter(t=>t[2]), TC=trophyCards(), se=season();
   let killed=0; try { killed=TC.got.filter(c=>c.r==='L').length; } catch(e){}
   const av=(()=>{ try { return charAnim(150)||avatarSVG(stg, moodFor(TODAY), 150, S.evo||{}); } catch(e){ return ''; } })();
-  const grid=[...TC.got.slice(0,11).map(c=>`<div class="tro r-${c.r}"><span class="tro-in" style="--c:${c.c}"><small>${RAR[c.r]}</small><b>${esc(c.t)}</b><em class="num">${nice(c.d)}</em></span></div>`),
+  const PINS=(R_().pf||{}).pins||[], G0=[...TC.got.filter(c=>PINS.includes(c.t+'|'+c.d)), ...TC.got.filter(c=>!PINS.includes(c.t+'|'+c.d))];
+  const grid=[...G0.slice(0,11).map(c=>`<div class="tro r-${c.r} ${PINS.includes(c.t+'|'+c.d)?'pin':''}" role="button" onclick="pfPin('${esc(c.t+'|'+c.d).replace(/&#39;/g,'')}')"><span class="tro-in" style="--c:${c.c}"><small>${RAR[c.r]}</small><b>${esc(c.t)}</b><em class="num">${nice(c.d)}</em></span></div>`),
     ...TC.lock.slice(0,Math.max(1,12-Math.min(11,TC.got.length))).map(c=>`<div class="tro lock"><span class="tro-in"><small>Locked</small><b>${esc(c.t)}</b><em>beat it</em></span></div>`)].join('');
+  const PF=(R_().pf ||= {pins:[]}), FR=pfFrames(), fr=FR.find(f=>f.k===PF.frame)||FR[0];
   gSheet(`<div class="pf">
-    <div class="pf-card"><div class="pf-in">
+    <div class="pf-card" style="background:${fr.bg}"><div class="pf-in">
       <div class="pf-h"><b class="pf-name">${esc(ME.name||'Tega')}</b><span class="pf-lv"><small>LV</small><b class="num">${lv}</b></span></div>
       <div class="pf-av">${av}</div>
       <div class="pf-sub"><span>${esc(cur||titleOf(lv))}</span><span class="num">${lv>=MAXLVL?'max level':(hi-xp).toLocaleString()+' XP to '+(lv+1)}</span></div>
@@ -12322,9 +12350,155 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
     <div class="pf-hd"><b>Collection</b><span class="num">${TC.got.length} cards</span></div>
     <div class="pf-grid">${grid}</div>
     ${T.length?`<div class="pf-hd"><b>Titles</b><span class="num">${T.length}</span></div><div class="pf-ti">${T.map((t,i)=>`<button class="${t[0]===cur?'on':''}" onclick="titleWear(${i})">${esc(t[0])}</button>`).join('')}</div>`:''}
-    <button class="btn ghost pf-more" onclick="gSheetClose();go('evolve')">Skills & talents ›</button>
+    ${FR.length>1?`<div class="pf-hd"><b>Card frame</b><span>${FR.length} earned</span></div><div class="pf-ti">${FR.map(f=>`<button class="${f.k===fr.k?'on':''}" onclick="pfFrame('${f.k}')">${esc(f.n)}</button>`).join('')}</div>`:''}
+    <div class="pf-btns"><button class="btn ghost" onclick="rulesOpen()">How to play</button><button class="btn ghost" onclick="gSheetClose();mTab='card';go('model')">Measurements</button><button class="btn ghost" onclick="gSheetClose();go('evolve')">Skills ›</button></div>
   </div>`); }
+function pfFrames(){ const R=R_(), F=[{k:'holo', n:'Holo', bg:'var(--holo)'}];
+  for (const q of Object.keys(R.sboss||{}).sort()){ const T=SEASON_T[+q.slice(-1)]||{}; F.push({k:'s-'+q, n:(T.name||'Season')+' '+q.slice(0,4), bg:`linear-gradient(135deg,${T.c||'#ff9a3d'},#1a1226 55%,${T.c||'#ff9a3d'})`}); }
+  for (const y of Object.keys(R.yboss||{})) F.push({k:'y-'+y, n:'Gold '+y, bg:'var(--f-L)'}); return F; }
+function pfFrame(k){ (R_().pf ||= {pins:[]}).frame=k; commit({skipXp:true}); profileOpen(); }
+function pfPin(id){ const P=(R_().pf ||= {pins:[]}), L=(P.pins ||= []), k=c=>(c).replace(/'/g,''), i=L.findIndex(x=>k(x)===id); if (i>=0) L.splice(i,1); else { const c=trophyCards().got.find(c=>k(c.t+'|'+c.d)===id); if (!c) return; L.unshift(c.t+'|'+c.d); L.splice(3); } commit({skipXp:true}); profileOpen(); }
 function titleWear(i){ const t=(titlesAll().filter(x=>x[2])[i]||[])[0]; if (!t) return; const R=R_(); R.title=R.title===t?'':t; commit({skipXp:true}); profileOpen(); }
+/* ===================== b349: the game — one rules table, an action stream, the weekly / season / yearly ladder =====================
+   Every log in the app is an action with an area and a power (the action table below). XP is paid by the action itself (unchanged);
+   the card is the action's second life: you play it against this week's villain. Money goals are money quests, not bosses. */
+const RULES={ dailyP:3, checkinP:2, closeP:2, winP:4, mainP:15, weeklyP:10, sideP:{S:5,M:15,B:40}, gymP:12, prP:5, deadlineP:10, castP:8, optP:10, jobP:35,
+  hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, healPct:.05, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
+const YEAR_BOSS={n:'The Old Year', ic:'⌛', c:'#ffd36b', t:'Everything you said you would do'};
+function areaOfTrack(t){ const a=AREAS.find(x=>(x.tracks||[x.track]).includes(t)); return a?a.k:'MIND'; }
+function areaOf(k){ return AREAS.find(a=>a.k===k)||AREAS[AREAS.length-1]; }
+function habitArea(h){ if (h.area) return h.area; const n=((h.name||'')+' '+(h.id||'')).toLowerCase();
+  const G=[[/gym|lift|run|yoga|walk|stretch|workout/,'fitness'],[/post|film|content|art|guitar|draw|music|paint/,'content'],[/expense|money|budget|spend|save/,'financial'],[/bench|datum|grill|craft|cast/,'grillz'],[/call|friend|family|hang/,'relationships']];
+  const m=G.find(([r])=>r.test(n)); return areaOfTrack(m?m[1]:'personal'); }
+function areaStat(a){ return Object.keys(T_STAT).find(k=>T_STAT[k].includes(a))||''; }
+function villain(area){ const A=areaOf(area), v=A.vil||{k:'mind'}, B=ABOSS[v.k]; return B?{k:v.k, n:B.name, ic:B.ic, t:B.title, lore:B.lore, area:A.k, c:A.c, an:A.n}:{k:v.k, n:v.n, ic:v.ic, t:v.t, lore:v.lore, area:A.k, c:A.c, an:A.n}; }
+function vilArt(v, pct, dead){ try { const A={datum:golemArt, content:algoArt, social:hermitArt, mind:fogArt}[v.k]; if (A) return bossArtFor(v.k, pct, dead, A);
+    if (PXW[v.k+'_idle']) return bossSprite(v.k, {hp:dead?0:Math.max(1,pct*100), max:100, pct}, 0); } catch(e){}
+  return `<div class="cf-ic">${dead?'💀':v.ic}</div>`; }
+function actionsIn(a,b){ return rpgC('act:'+a+'|'+b,()=>{ const E=[], P=RULES, add=(d,l,dmg,area,crit)=>{ d=String(d||'').slice(0,10); if (d&&d>=a&&d<=b&&d<=TODAY&&dmg>0) E.push({d, l:String(l||'').slice(0,42), dmg:Math.round(dmg), area, crit:crit?1:0}); };
+  const AK={hustle:'MIND',datum:'DATUM',content:'CONTENT',social:'SOCIAL',mind:'MIND'}, months=[...new Set([a.slice(0,7), b.slice(0,7)])];
+  for (const k of Object.keys(ABOSS)) for (const m of months) for (const e of aBossEvents(k,m)) if (!e.heal && !/^(Clear day|Perfect day)$/.test(e.l)) add(e.d, e.l, e.dmg, AK[k]||'MIND', e.crit);
+  for (let d=a; d<=b && d<=TODAY; d=addDays(d,1)){ const D=S.days[d]; if (!D) continue;
+    for (const h of S.habits||[]) if ((D.habits||{})[h.id]) add(d, h.name, P.dailyP, habitArea(h));
+    if (D.checkin) add(d, 'Check-in', P.checkinP, 'MIND'); if (D.close?.at) add(d, 'Day closed', P.closeP, 'MIND');
+    for (const t of D.top3||[]) if (t.done && (t.text||'').trim()) add(d, t.text, P.mainP, areaOfTrack(t.track)); }
+  for (const x of S.wins||[]) add(x.d, x.text, P.winP, 'MIND');
+  for (const q of S.quests||[]) if (q.done) add(q.done, q.text||'Side quest', P.sideP[q.size]||5, areaOfTrack(q.track), q.size==='B');
+  for (let w=isoWeek(a), i=0; weekMonday(w)<=b && i<60; w=weekShift(w,1), i++){ const wk=S.weeks?.[w]; if (!wk) continue; const end=addDays(weekMonday(w),6);
+    for (const it of weekInits(w)) if (wk.inits?.[it.id]) add((wk.initAt||{})[it.id]||(end<TODAY?end:TODAY), it.text, P.weeklyP, areaOfTrack(it.track)); }
+  try { for (const g of G_().sessions) add(g.d, 'Gym session', P.gymP+(g.prs||[]).length*P.prP, 'BODY', (g.prs||[]).length>0); } catch(e){}
+  try { for (const c of S.money.checks) if (c.got) add(c.gotOn, 'Paid '+money0(+c.amt||0), Math.min(40, 10+Math.round((+c.amt||0)/200)), 'MONEY', 1); } catch(e){}
+  try { for (const h of cardHits()) add(h.d, 'Debt paid '+money0(h.amt), Math.min(40, 10+Math.round(h.amt/50)), 'MONEY', h.amt>=500); } catch(e){}
+  try { for (const e of liveE()){ if (e.t==='job') add(e.start, 'Booked: '+(e.c||'job'), P.jobP, 'MODEL', 1); else if (e.t==='option') add(e.start, 'Option'+(e.c?': '+e.c:''), P.optP, 'MODEL');
+    else if (['casting','fitting','test','selftape','digitals'].includes(e.t)) add(e.start, (e.t==='casting'?'Casting':e.t[0].toUpperCase()+e.t.slice(1))+(e.c?': '+e.c:''), P.castP, 'MODEL'); } } catch(e){}
+  try { for (const x of S.dl||[]) if (x.done) add(x.done, x.text||'Deadline', P.deadlineP, areaOfTrack({datum:'grillz',money:'financial',tax:'financial'}[x.type]||x.track||x.type)); } catch(e){}
+  return E.sort((x,y)=>y.d.localeCompare(x.d)); }); }
+function wkPower(a,b,area){ return actionsIn(a,b).reduce((s,e)=>s+(!area||e.area===area?e.dmg:0),0); }
+function wkVillainArea(w){ return rpgC('wva:'+w,()=>{ const m=weekMonday(w); let best=null;
+  for (const A of AREAS){ const base=wkPower(addDays(m,-56),addDays(m,-1),A.k)/8; if (base<=0) continue; const r=(wkPower(addDays(m,-14),addDays(m,-1),A.k)/2)/base; if (!best||r<best[1]) best=[A.k,r]; }
+  return best?best[0]:'MIND'; }); }
+function wkBoss(w){ w=w||THIS_WEEK; return rpgC('wk:'+w,()=>{ const m=weekMonday(w), end=addDays(m,6); if (end<WEEKLY_START) return {none:1, w, m, end, dead:false};
+  const area=wkVillainArea(w), V=villain(area), prev=weekShift(w,-1), pb=addDays(weekMonday(prev),6)>=WEEKLY_START?wkBoss(prev):null, esc=!!(pb&&!pb.dead&&pb.area===area);
+  const max=Math.max(RULES.wkHpMin, Math.round(wkPower(addDays(m,-28),addDays(m,-1))/4*RULES.wkHpPct*(esc?RULES.escape:1)));
+  const P=R_().played||{}, seen={}, cards=[], plays=[];
+  for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, p=P[key], c={...e, key, rar:cardRar(e)};
+    if (p) plays.push({on:p.on, dmg:Math.round(e.dmg*(+p.x||1)), c}); else cards.push(c); }
+  let hp=max, killedOn=''; const last=TODAY<end?TODAY:end;
+  for (let d=m; d<=last; d=addDays(d,1)){ const T=plays.filter(p=>p.on===d); for (const p of T){ hp=Math.max(0,hp-p.dmg); if (hp<=0){ killedOn=d; break; } } if (killedOn) break; if (d<TODAY && !T.length) hp=Math.min(max, hp+Math.round(max*RULES.healPct)); }
+  const live=m<=TODAY&&TODAY<=end, dead=!!killedOn;
+  return {...V, w, m, end, esc, max, hp, pct:hp/max, dead, killedOn, cards:dead||!live?[]:cards, plays, live, gone:!live&&!dead&&end<TODAY, left:daysBetween(TODAY,end)}; }); }
+function handMax(){ return RULES.hand+Math.floor(levelFor(computeXP())/5)*RULES.handPer5; }
+function wkHand(B){ return (B.cards||[]).slice(0,handMax()); }
+function critRoll(c){ const L=Math.max(0,+statNow('LUCK')||0); return hashN(c.key)%100 < L; }
+function playX(c, weakArea){ let x=cardFade(c.d)*chargeX(); if (c.area===weakArea) x*=RULES.weak; const st=areaStat(c.area); if (st) x*=1+Math.max(0,+statNow(st)||0)/100; if (titleNow()) x*=1+RULES.titleX; if (critRoll(c)) x*=2; return Math.round(Math.min(RULES.cap,x)*100)/100; }
+function weeksFrom(a,b){ const L=[]; for (let w=isoWeek(a), i=0; weekMonday(w)<=b && i<600; w=weekShift(w,1), i++) L.push(w); return L; }
+function wkKills(a,b){ return rpgC('wkk:'+a+b,()=>weeksFrom(a,b).map(w=>wkBoss(w)).filter(B=>!B.none&&B.dead)); }
+function wkBossXP(){ return wkKills(WEEKLY_START, TODAY).length*RULES.wkXP; }
+function wkPlay(i){ const B=wkBoss(), c=wkHand(B)[i]; if (!c||B.dead||!B.live) return; (R_().played ||= {})[c.key]={on:TODAY, x:playX(c,B.area)}; commit(); wkAfter(B); }
+function wkPlayAll(){ const B=wkBoss(); if (B.dead||!B.live) return; const R=(R_().played ||= {}); for (const c of wkHand(B)) R[c.key]={on:TODAY, x:playX(c,B.area)}; commit(); wkAfter(B); }
+function wkAfter(B){ const A=wkBoss(); try { navigator.vibrate?.(25); } catch(e){}
+  if (A.dead && !B.dead){ chestGive('wb:'+A.w, A.n); commit({skipXp:true}); sprPlay('hype'); toast(`💀 ${A.n.replace(/^The /,'')} is down · +${RULES.wkXP} XP, chest, trophy`); }
+  wkFightOpen(Math.round(B.hp-A.hp)); }
+function cardFace(c, act, x, weak){ const f=cardFade(c.d), A=areaOf(c.area), dm=Math.round(c.dmg*Math.min(RULES.cap,f*(x||1)*(c.area===weak?RULES.weak:1)));
+  return `<button class="hcard r-${c.rar} ${f<1?'faded':''}" onclick="${act}"><span class="tc-in"><span class="tc-r">${RAR[c.rar]}${c.area===weak?' · ×2':''}</span><b class="tc-d num">−${dm}</b><span class="tc-l">${esc(c.l)}</span><small><i class="tc-a" style="--ac:${A.c}"></i>${esc(A.n.split(' ')[0])} · ${c.d===TODAY?'today':nice(c.d)}${f<1?' · fading':''}</small></span></button>`; }
+function fightShell(o){ return `<div class="cf ${o.last?'hit':''}" style="--c:${o.c}">
+    <div class="cf-opp"><div class="cf-top"><span>${esc(o.tag)}</span><span>${esc(o.state)}</span></div>
+      <div class="cf-art">${o.art}${o.last?`<b class="cf-pop num">−${o.last}</b>`:''}</div>
+      <h2 class="cf-n">${esc(o.n)}</h2><div class="cf-hp"><i style="width:${Math.max(o.dead?0:1,Math.round(o.pct*100))}%"></i></div><div class="cf-hpn num">${o.hpT}</div>${o.note?`<div class="cf-back">${o.note}</div>`:''}</div>${o.body}</div>`; }
+function wkFightOpen(last){ const B=wkBoss(); if (B.none) return fightOpen(homeBossPick()?.k||'mind');
+  const H=wkHand(B), x=chargeX(), d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, over=Math.max(0,(B.cards||[]).length-H.length);
+  const all=H.reduce((a,c)=>a+Math.round(c.dmg*Math.min(RULES.cap,cardFade(c.d)*x*(c.area===B.area?RULES.weak:1))),0), AN=areaOf(B.area).n;
+  const body=B.dead?`<div class="cf-won"><b>Beaten ${nice(B.killedOn)}</b><span>A trophy stands in the ${esc(AN)} district · next villain Monday</span></div>`
+    :H.length?`<div class="cf-bar"><b>Your hand · ${H.length}/${handMax()}</b><span class="cf-chg num">⚡ ×${x.toFixed(1)} · ${hn}/${(S.habits||[]).length} dailies</span></div>
+      <div class="cf-hand">${H.map((c,i)=>cardFace(c,`wkPlay(${i})`,x,B.area)).join('')}</div>${over?`<div class="cf-note">${over} older card${over===1?'':'s'} fell out of your hand</div>`:''}
+      ${H.length>1?`<button class="btn cf-all" onclick="wkPlayAll()">Play all · −${all}</button>`:''}`
+    :`<div class="cf-empty"><b>No cards in hand</b><span>${esc(AN)} cards hit it ×2</span></div><button class="btn cf-all" onclick="gSheetClose();go('${AREAS.find(a=>a.k===B.area)?.go?.match(/go\('(\w+)'\)/)?.[1]||'today'}')">Go earn cards ›</button>`;
+  gSheet(fightShell({c:B.c, last, tag:`Weekly · ${AN}`, state:B.dead?'Beaten':`${B.left} day${B.left===1?'':'s'} left`, art:vilArt(B,B.pct,B.dead), n:B.n, dead:B.dead, pct:B.pct, hpT:`${Math.round(B.hp)} / ${B.max} HP`,
+    note:B.dead?'':`${B.esc?'Escaped last week · +20% HP · ':''}weak to ${esc(AN)} · heals 5% each day you don’t play`, body})); }
+/* season: your key results plus every weekly villain beaten this quarter */
+function wkKillCards(q){ const [a,b]=qBounds(q); return wkKills(a<WEEKLY_START?WEEKLY_START:a, b).map(B=>({id:'wb-'+B.w, text:B.n.replace(/^The /,'')+' beaten'})); }
+/* yearly boss: quarterly kills (3 cards each) + yearly key results hit + vision milestones done that year */
+function yearOf(){ const y=+TODAY.slice(0,4); return TODAY.slice(5)<=RULES.yearWin[1]?String(y-1):String(y); }
+function yearBoss(y){ y=y||yearOf(); return rpgC('yb:'+y,()=>{ const Y=(S.years||{})[y]||{}, ykrs=(Y.objectives||[]).flatMap(o=>(o.krs||[]).filter(k=>+k.target>0)), qs=[1,2,3,4].map(i=>y+'-Q'+i);
+  const ms=(S.vision?.milestones||[]).filter(m=>{ const d=typeof m.done==='string'?m.done:(m.doneAt||''); return d.slice(0,4)===y; });
+  const deck=[...qs.filter(q=>{ try { return seasonBoss(q).dead; } catch(e){ return false; } }).flatMap(q=>[1,2,3].map(i=>({id:'sq-'+q+'-'+i, text:(SEASON_BOSS[+q.slice(-1)]||{}).n+' · '+q.slice(-2)}))),
+    ...ykrs.filter(krHit).map(k=>({id:k.id, text:k.text})), ...ms.map((m,i)=>({id:'ms-'+(m.id||i), text:m.text||'Milestone'}))];
+  const possible=12+ykrs.length+ms.length, need=Math.max(3,Math.ceil(possible*RULES.yearPct)), P=((R_().yplay||{})[y])||{}, used=deck.filter(c=>P[c.id]).length;
+  const open=TODAY>=y+'-'+RULES.yearWin[0] && TODAY<=(+y+1)+'-'+RULES.yearWin[1], dead=!!(R_().yboss||{})[y];
+  return {...YEAR_BOSS, y, deck, need, used, hp:dead?0:Math.max(0,need-used), open, dead, opens:y+'-'+RULES.yearWin[0]}; }); }
+function yearBossXP(){ return Object.keys(R_().yboss||{}).length*RULES.yrXP; }
+function yearFight(last){ const Y=yearBoss(), H=Y.deck.filter(c=>!(((R_().yplay||{})[Y.y]||{})[c.id]));
+  const body=Y.dead?`<div class="cf-won"><b>Defeated</b><span>${Y.y} Conqueror · holo frame unlocked</span></div>`
+    :`<div class="cf-bar"><b>Your deck · ${H.length}</b><span class="cf-chg num">need ${Y.need}</span></div>
+      ${H.length?`<div class="cf-hand">${H.map(c=>`<button class="hcard r-L ${Y.open?'':'faded'}" ${Y.open?`onclick="yearPlay('${esc(c.id)}')"`:'disabled'}><span class="tc-in"><span class="tc-r">Legendary</span><b class="tc-d num">−1</b><span class="tc-l">${esc(c.text)}</span><small>${Y.y}</small></span></button>`).join('')}</div>`:`<div class="cf-empty"><b>No cards yet</b><span>Season kills, yearly goals and milestones become cards</span></div>`}
+      ${Y.open&&H.length>1?`<button class="btn cf-all" onclick="yearPlay('*')">Play all · −${H.length}</button>`:''}${Y.open?'':`<div class="cf-empty"><b>Showdown opens ${nice(Y.opens)}</b><span>Build the deck all year</span></div>`}`;
+  gSheet(fightShell({c:Y.c, last, tag:`Yearly boss · ${Y.y}`, state:Y.dead?'Defeated':Y.open?'Showdown':'Waiting', art:`<div class="cf-ic">${Y.dead?'💀':Y.ic}</div>`, n:Y.n, dead:Y.dead, pct:Y.need?Y.hp/Y.need:1, hpT:`${Y.hp} / ${Y.need} HP`, note:esc(Y.t), body})); }
+function yearPlay(id){ const Y=yearBoss(); if (!Y.open||Y.dead) return; const R=R_(), P=((R.yplay ||= {})[Y.y] ||= {}); let n=0;
+  for (const c of Y.deck) if (!P[c.id] && (id==='*'||c.id===id)){ P[c.id]=TODAY; n++; }
+  if (Y.deck.filter(c=>P[c.id]).length>=Y.need && !(R.yboss||{})[Y.y]){ (R.yboss ||= {})[Y.y]=TODAY; chestGive('yb:'+Y.y, Y.n, 3); sprPlay('hype'); toast(`💀 ${Y.n.replace(/^The /,'')} falls · +${RULES.yrXP} XP`); }
+  commit(); yearFight(n); }
+/* money quests — the old raids, shown as what they are: real dollars moving toward a goal */
+function moneyQuests(){ const L=[];
+  try { const V=vault(); if (V.max) L.push({n:'Collect what you’re owed', have:V.max-V.hp, of:V.max, done:V.hp<=0, t:'Broke the Bank'}); } catch(e){}
+  try { const W=wyrm(); if (W.need>1) L.push({n:'Set tax aside', have:W.max-W.hp, of:W.max, done:W.hp<=0, t:'Wyrmslayer'}); } catch(e){}
+  try { for (const b of cardBosses()) L.push({n:`${b.name} to $0`, have:b.max-b.hp, of:b.max, done:!!b.dead, t:'Debt Slayer'}); } catch(e){}
+  return L; }
+function moneyQuestsCard(){ const L=moneyQuests(); if (!L.length) return '';
+  return `<div class="card sec mq-card"><div class="pf-hd"><b>Money quests</b><span>${L.filter(q=>q.done).length}/${L.length} done</span></div>${L.map(q=>`<div class="mq-r ${q.done?'done':''}"><div class="row between"><b>${esc(q.n)}</b><span class="num">${q.done?'Done':money0(q.have)+' / '+money0(q.of)}</span></div><i><u style="width:${Math.round(Math.min(1,q.have/Math.max(1,q.of))*100)}%"></u></i></div>`).join('')}<div class="sub" style="margin-top:6px">Each payment is a Money card for the weekly fight</div></div>`; }
+/* the ladder: what's on the board right now */
+function ladder(){ const L=[], W=wkBoss(); if (!W.none) L.push({id:'wk', ic:W.ic, n:W.n, sub:`Weekly · ${areaOf(W.area).n}`, pct:W.pct, dead:W.dead, cards:wkHand(W).length, c:W.c, open:'wkFightOpen()'});
+  const SB=seasonBoss(); L.push({id:'season', ic:SB.ic, n:SB.n, sub:`Season · ${SB.q}`, pct:SB.dead?0:SB.pct, dead:SB.dead, cards:SB.cards?seasonDeck(SB.q).filter(c=>!c.played).length:0, c:'#ff9a3d', open:'seasonFight()'});
+  const Y=yearBoss(); L.push({id:'year', ic:Y.ic, n:Y.n, sub:`Year · ${Y.y}`, pct:Y.need?Y.hp/Y.need:1, dead:Y.dead, cards:Y.deck.length-Y.used, c:Y.c, open:'yearFight()'});
+  return L; }
+function ladderHtml(){ return `<div class="lad">${ladder().map(b=>`<button class="lad-r ${b.dead?'dead':''}" style="--c:${b.c}" onclick="${b.open}"><span class="lad-ic">${b.dead?'💀':b.ic}</span><span class="lad-m"><b>${esc(b.n.replace(/^The /,''))}</b><small>${esc(b.sub)}</small><i><u style="width:${Math.round(b.pct*100)}%"></u></i></span>${b.cards&&!b.dead?`<em class="num">${b.cards}</em>`:''}</button>`).join('')}</div>`; }
+/* how to play — written from RULES, so the page can never disagree with the game */
+function rulesOpen(){ const P=RULES;
+  gSheet(`<div class="cf rules"><h2 class="cf-n" style="color:inherit;text-align:left">How to play</h2>
+    <ol class="ru-l">
+      <li><b>One action, one card, XP once.</b> XP is paid when you do the thing. The card is extra: playing or losing it never touches XP.</li>
+      <li><b>Every action has an area.</b> Its colour, its villain and its tree.</li>
+      <li><b>Power sets rarity.</b> Under 6 Common · 6–14 Rare · 15–29 Epic · 30+ or a big win Legendary.</li>
+      <li><b>Your hand holds ${P.hand} + 1 per 5 levels</b> (now ${handMax()}). New cards push the oldest out.</li>
+      <li><b>Cards fade</b> to half power after ${P.fadeDays} days.</li>
+      <li><b>Dailies charge you</b> up to ×1.5 for every card you play today.</li>
+      <li><b>The weekly villain</b> comes from your most neglected area. Its area's cards hit ×${P.weak}. It heals ${Math.round(P.healPct*100)}% each day you don't play, and returns +${Math.round((P.escape-1)*100)}% if it escapes.</li>
+      <li><b>The season boss</b> is fought in the quarter's last week with your key results and weekly kills. Need ${Math.round(P.seasonPct*100)}%.</li>
+      <li><b>The yearly boss</b> is fought Dec 15–Jan 14 with season kills, yearly goals and milestones.</li>
+      <li><b>Money goals are quests,</b> moved only by real money. Each payment is a Money card.</li>
+      <li><b>Kills pay:</b> weekly ${P.wkXP} XP, season 300, year ${P.yrXP.toLocaleString()} · plus chests and trophies.</li>
+      <li><b>Your build:</b> stats add 1% per point to their areas' cards, LUCK is crit %, a worn title adds ${Math.round(P.titleX*100)}%, talents change cards. Damage caps at ×${P.cap}.</li>
+    </ol></div>`); }
+/* season deck builder — new goals come from what you actually did last quarter, scaled up a notch */
+function deckSuggest(){ const [a,b]=qBounds(qShift(THIS_Q,-1)), E=actionsIn(a,b), by={};
+  for (const e of E){ const k=e.area+'|'+e.l.replace(/[:·].*$/,'').trim(); (by[k] ||= {area:e.area, l:e.l.replace(/[:·].*$/,'').trim(), n:0}).n++; }
+  const have=new Set((S.quarters[THIS_Q]?.objectives||[]).flatMap(o=>(o.krs||[]).map(k=>k.text.toLowerCase())));
+  return AREAS.map(A=>Object.values(by).filter(x=>x.area===A.k&&x.n>=3).sort((x,y)=>y.n-x.n)[0]).filter(Boolean).map(x=>({...x, target:Math.ceil(x.n*1.1), text:`${x.l} ×${Math.ceil(x.n*1.1)}`})).filter(x=>!have.has(x.text.toLowerCase())); }
+function deckBuildOpen(){ const L=deckSuggest();
+  gSheet(`<div class="cf"><div class="pf-hd"><b>Build your season deck</b><span>${THIS_Q}</span></div><div class="sub">From what you did last quarter, one notch up. Each one you hit is a card for the season boss.</div>
+    ${L.length?L.map((x,i)=>`<div class="db-r" style="--ac:${areaOf(x.area).c}"><i></i><span><b>${esc(x.text)}</b><small>${esc(areaOf(x.area).n)} · did ${x.n} last quarter</small></span><button class="btn sm" onclick="deckAdd(${i})">Add</button></div>`).join(''):'<div class="cf-empty"><b>Nothing to suggest yet</b><span>Suggestions come from last quarter’s actions</span></div>'}</div>`); }
+function deckAdd(i){ const x=deckSuggest()[i]; if (!x) return; const A=areaOf(x.area), tr=(A.tracks||[A.track])[0], Q=(S.quarters[THIS_Q] ||= {objectives:[], review:{}});
+  let o=Q.objectives.find(o=>o.track===tr); if (!o){ o={id:uid(), track:tr, text:A.n, krs:[]}; Q.objectives.push(o); }
+  o.krs.push({id:uid(), text:x.text, target:x.target, current:0, unit:''}); commit({skipXp:true}); toast('Added to '+THIS_Q); deckBuildOpen(); }
 function fightOpen(k, last){ if (!ABOSS[k]) return; const B=aBossState(k), I=abItem(k), x=chargeX(), H=B.hand, back=B.E.filter(e=>e.heal).slice(0,2), d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length;
   let art=''; try { art=I.art(); } catch(e){ art=`<div class="cf-ic">${B.ic}</div>`; }
   const all=H.reduce((a,c)=>a+Math.round(c.dmg*cardFade(c.d)*x),0);
@@ -12445,7 +12619,8 @@ function drakeArt(pct, dead){ return `<svg viewBox="0 0 200 150" class="ba ${dea
     </g></svg>`; }
 
 /* ===================== b226: the Bosses page — every boss, animated, in one place ===================== */
-function bossList(){ const L=[];
+function bossList(){ return ladder().map(b=>({id:b.id, area:b.sub, c:b.c, name:b.n, title:b.sub, pct:b.pct, dead:b.dead, hpT:Math.round(b.pct*100)+'%', maxT:'100%', phase:b.dead?'Beaten':'Awake', phases:['Awake','Beaten'], lore:'', how:[['Play your cards',b.cards+' ready']], attack:['Heals','when you go quiet'], loot:'XP · chest · trophy', hits:[], art:()=>`<div class="cf-ic">${b.dead?'💀':b.ic}</div>`, go:b.open})); }
+function bossListOld(){ const L=[];
   try { const V=vault(); if (V.max) L.push({id:'vault', area:'MODEL', c:'#ff3df2', name:'The Vault', title:'Hoard of the Agency', pct:V.pct, dead:V.hp<=0, hpT:money0(V.hp), maxT:money0(V.max), phase:phaseOf(V.pct)[1], phases:VAULT_PH.map(p=>p[1]),
     lore:'Your agency’s ledger, swollen with money you already earned on set. It doesn’t fight — it just sits on your pay and waits for you to forget.',
     how:[['An agency check lands','its full amount'],['You type in a check the bank hasn’t posted','counts right away']], attack:['Slow Pay','every month a job stays unpaid, it gets harder to pry loose — chase the oldest invoice'], loot:'Broke the Bank trophy · big XP chest',
@@ -12472,7 +12647,8 @@ function abItem(k){ const B=aBossState(k), A={datum:golemArt, content:algoArt, s
     hits:B.E.map(e=>({d:e.d, v:(e.heal?'+':'−')+Math.abs(e.dmg), l:e.l+(e.crit?' · crit':''), heal:e.heal})), art:()=>bossArtFor(k,B.pct,B.dead,A), go:B.go, loot:B.dead&&B.killedOn<GAME_START?'Already down when bosses arrived · next month’s gate pays 300 XP':B.loot}; }
 let bossFocus=null;
 function bossGo(id){ bossFocus=id; go('bosses'); setTimeout(()=>document.getElementById('boss-'+id)?.scrollIntoView({behavior:'smooth',block:'start'}),120); }
-function vBosses(){ const L=bossList(), up=L.filter(b=>!b.dead).length, mo=MON3[+TODAY.slice(5,7)-1], left=monthDays(TODAY.slice(0,7))-(+TODAY.slice(8,10));
+function vBosses(){ return `<div class="bp-head sec"><button class="btn ghost sm" onclick="stMode='progress';go('evolve')">‹ Profile</button><div><h1>Bosses</h1><div class="sub">Weekly · season · year</div></div></div><div class="card sec">${ladderHtml()}</div>${moneyQuestsCard()}`; }
+function vBossesOld(){ const L=bossList(), up=L.filter(b=>!b.dead).length, mo=MON3[+TODAY.slice(5,7)-1], left=monthDays(TODAY.slice(0,7))-(+TODAY.slice(8,10));
   return `<div class="bp-head sec"><button class="btn ghost sm" onclick="stMode='progress';go('evolve')">‹ Profile</button><div><h1>⚔️ Bosses</h1><div class="sub">${up} awake · ${L.length-up} down · ${mo} gates close in ${left} day${left===1?'':'s'}</div></div></div>
     <div class="bp-jump sec">${L.map(b=>`<button style="--c:${b.c}" class="${b.dead?'dead':''}" onclick="document.getElementById('boss-${b.id}')?.scrollIntoView({behavior:'smooth',block:'start'})"><i>${b.dead?'💀':''}</i>${esc(b.name.replace(/^The /,''))}</button>`).join('')}</div>
     ${L.map(bossCardHtml).join('')}`; }
@@ -12490,7 +12666,7 @@ function bossCardHtml(b){ const pi=b.dead?b.phases.length-1:Math.max(0,b.phases.
       <button class="btn sm" style="margin-top:12px;width:100%;justify-content:center" onclick="${b.go}">⚔️ Go hit it ›</button></div>`; }
 // b332: every boss, one sheet — awake ones first
 function bossAll(){ const L=bossList().slice().sort((a,b)=>(a.dead?1:0)-(b.dead?1:0)); gSheet(`<span class="tag">⚔️ Bosses</span><h2 class="g-sh-t">${L.filter(b=>!b.dead).length} awake · ${L.filter(b=>b.dead).length} beaten</h2>`+L.map(b=>bossCardHtml(b).replace('card sec bp-card','bp-card bp-in')).join('')); }
-function bossPeek(id){ const ak=String(id).replace(/^ab_/,''); if (ABOSS[ak]) return fightOpen(ak); const L=bossList(), b=L.find(x=>x.id===id)||L.find(x=>x.id===String(id).replace(/^ab_/,'')); if (!b) return; /* the city calls area bosses ab_<area> */ bossFocus=b.id; gSheet(bossCardHtml(b).replace('card sec bp-card','bp-card bp-in')); }
+function bossPeek(id){ if (id==='wk') return wkFightOpen(); if (id==='season') return seasonFight(); if (id==='year') return yearFight(); const ak=String(id).replace(/^ab_/,''); if (ABOSS[ak]) return fightOpen(ak); const L=bossList(), b=L.find(x=>x.id===id)||L.find(x=>x.id===String(id).replace(/^ab_/,'')); if (!b) return; /* the city calls area bosses ab_<area> */ bossFocus=b.id; gSheet(bossCardHtml(b).replace('card sec bp-card','bp-card bp-in')); }
 
 /* b228: new places you've eaten — every restaurant charge in the bank + Resy/OpenTable bookings; a place counts once, the first time it shows up */
 function spotKey(desc){ let s=String(desc||'').toUpperCase(); if (/VENDING|HUDSON ?NEWS|DOORDASH|UBER\s*\*?\s*EATS|GRUBHUB|SEAMLESS|POSTMATES|INSTACART/.test(s)) return null;

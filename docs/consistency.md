@@ -71,3 +71,13 @@ Rules that never bend:
 - Sunday Review chest = draft: 3 face up, keep 1 (same loot pool and gold).
 - Profile (tap your name on Today, or the Hall in the city): holo card, hexagon of the six stats, records, collection (kills, crit hits, epic+ loot, season kills), titles to wear.
 - City: boss markers and rows show a gold card count and open the fight; Titles building is now the Hall.
+
+## b349 — the game ladder (design doc: "Tega.exe — Game System Design")
+- RULES table holds every number (powers, hand, fade, charge, weakness, cap, HP %, rewards). How to play (rulesOpen) is written from it.
+- Action stream (actionsIn): dailies (habit.area or a name guess), check-in, close day, Top 3, wins, side/weekly quests, gym, checks, debt payments, bookings/castings/options, deadlines, plus every old area-boss event. Each has an area from AREAS (tracks + villain live on the area).
+- Weekly villain (wkBoss) from WEEKLY_START: most neglected area (last 2 weeks vs last 8); HP 60% of your weekly power; heals 5% per day with no play; +20% if it escaped and returns; kill = 100 XP + chest + trophy. Monthly area bosses stop at WEEKLY_START (past kills keep their XP).
+- Season deck = key results hit + weekly kills. Yearly boss (yearBoss) Dec 15–Jan 14: season kills ×3, yearly KRs, milestones; kill = 1,000 XP, title, gold frame.
+- Money goals (Vault, Tax Wyrm, card debts) are money quests (Money page, Money/Model HUD), not bosses.
+- Card damage: fade × charge × weakness × (1 + stat%) × title 10% × crit (LUCK%) — capped ×4. XP math unchanged; buffs untouched.
+- City: villain on its district, a 🏆 per kill this quarter; ladder replaces the boss list. Profile: frame earned, 3 pinned cards, How to play, Measurements.
+- Season deck builder (deckBuildOpen): key results suggested from last quarter's actions, one notch up.

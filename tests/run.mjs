@@ -121,18 +121,18 @@ ok('undo takes the hits back', rv.undo); ok('pops wait while a sheet is open', s
 // b326: your picture opens the Character screen (Overview · Skills · Look · Collection); the city opens from Collection — bosses on buildings, quest board on the fountain
 const cy = await page.evaluate(async () => {
   const w = ms => new Promise(r => setTimeout(r, ms)), r = {};
-  document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove());
+  document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove()); const wsKeep = WEEKLY_START; WEEKLY_START = addDays(TODAY, -7); _mVer++;   /* b349: the weekly villain is the boss on the map */
   document.querySelector('.pfp-sm')?.click(); await w(700);
   r.char = view === 'evolve' && chTab === 'overview' && document.querySelectorAll('.ch-tabs button').length === 4 && document.querySelectorAll('.ch-row').length === 7;
   chTab = 'world'; render(); await w(700);
   r.view = view === 'evolve' && chTab === 'world' ? 'world' : view; r.markers = document.querySelectorAll('#cy-mk .cy-m:not(.cy-mp)').length; r.quest = !!document.querySelector('#cy-mk .cy-qm');
   r.places = hqPlaceSpr().length === 4 && document.querySelectorAll('#view .cy-pi').length === 4 && !document.querySelector('#view .cy-mp');
-  r.noOverlap = (() => { const m = [...document.querySelectorAll('#view .cy-mk > button')].map(e => e.getBoundingClientRect()); r.nMk = m.length; return m.length >= 2 && m.every((a, i) => m.every((b, j) => j <= i || a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)); })(); r.bossSheet = (() => { document.querySelector('#view .cy-b')?.click(); const ok = !!document.querySelector('#g-sheet .bp-card'); gSheetClose(); return ok; })();
+  r.noOverlap = (() => { const m = [...document.querySelectorAll('#view .cy-mk > button')].map(e => e.getBoundingClientRect()); r.nMk = m.length; return m.length >= 2 && m.every((a, i) => m.every((b, j) => j <= i || a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)); })(); r.bossSheet = (() => { document.querySelector('#view .cy-b, #view .lad-r')?.click(); const ok = !!document.querySelector('#g-sheet .bp-card, #g-sheet .cf'); gSheetClose(); return ok; })();
   document.querySelector('#cy-mk .cy-qm')?.click(); await w(200); r.qlog = !!document.querySelector('#g-sheet .ql-s'); gSheetClose();
   charGo('overview'); await w(300); r.noDup = !document.querySelector('#view .hq-iso') && !/BOSSES/i.test(document.querySelector('#view')?.innerText.slice(0, 4000) || '');
-  go('city'); await w(300); r.cityRoute = view === 'evolve' && chTab === 'world'; go('bosses'); await w(200); r.bossRoute = view === 'evolve' && chTab === 'world'; return r;
+  go('city'); await w(300); r.cityRoute = view === 'evolve' && chTab === 'world'; go('bosses'); await w(200); r.bossRoute = view === 'evolve' && chTab === 'world'; WEEKLY_START = wsKeep; _mVer++; return r;
 });
-ok('your picture opens the Character screen; City + Bosses + Collection are its World tab (old links land there)', cy.char && cy.view === 'world' && cy.cityRoute && cy.bossRoute, JSON.stringify({ char: cy.char, view: cy.view, city: cy.cityRoute, bosses: cy.bossRoute })); ok('bosses float on their buildings', cy.markers >= 3, String(cy.markers));
+ok('your picture opens the Character screen; City + Bosses + Collection are its World tab (old links land there)', cy.char && cy.view === 'world' && cy.cityRoute && cy.bossRoute, JSON.stringify({ char: cy.char, view: cy.view, city: cy.cityRoute, bosses: cy.bossRoute })); ok('the weekly villain stands on its district', cy.markers >= 1, String(cy.markers));
 ok('quest board marker on the fountain opens the quest log', cy.quest && cy.qlog); ok('World: places are buildings on the map (shop, vault, titles, season gate + the quest board); a boss opens as a card', cy.places && cy.bossSheet, JSON.stringify({ places: cy.places, sheet: cy.bossSheet }));
 ok('World map: no two markers overlap (quest board, bosses)', cy.noOverlap, String(cy.nMk));
 ok('town and bosses not repeated on the Character page', cy.noDup);
@@ -204,8 +204,7 @@ const hz = await page.evaluate(() => { const r = {}, H = ensureHustle(), keep = 
   const f = document.createElement('form'); f.innerHTML = '<input name="mins" value="60"><input name="note" value="x">'; projLog({ preventDefault() { }, target: f }, 'pNew'); r.newXp = computeXP() > x1; r.src = !!ksrc('proj:pNew');
   H.log = H.log.filter(l => l.id !== 'hzT'); H.ships = H.ships.filter(l => l.id !== 'hzS'); _mVer++; commit({ skipXp: true }); r.xpKept = computeXP() >= xBefore;
   const k = JSON.parse(keep); S.hustle = k.h; S.learn = k.l; S.quarters = k.q; S.weeklyTemplate = k.w; _mVer++; commit({ skipXp: true }); go('city'); return r; }).catch(e => ({ err: String(e) }));
-await page.waitForFunction(() => document.querySelectorAll('.cy-m').length > 3, null, { timeout: 12000 }).catch(() => {});   // markers wait for the city's sprites; slow CI needs longer
-const hzCity = await page.evaluate(() => [...document.querySelectorAll('.cy-m')].map(e=>e.getAttribute('aria-label')).join('|'));
+const hzCity = await page.evaluate(() => hqData().map(b => b.n).join('|'));
 ok('Hustle is gone as a category (Life, tracks, areas, bosses)', hz.noNav, JSON.stringify(hz));
 ok('old side-hustle items move to the Learning track', hz.retracked, JSON.stringify(hz));
 ok('the side hustle lives in Learning as a Project, with its log', hz.project && hz.page && hz.hrs === 2, JSON.stringify(hz));
@@ -790,8 +789,8 @@ ok('shorthand: client initials + your corrections are read; any booking can be e
 // b332: every tappable thing on the World tab opens something — each boss (map icon + list row), each place, the quest board
 const wt = await page.evaluate(async () => { go('city'); await new Promise(z => setTimeout(z, 1500)); const r = { boss: [], place: [] };
   const opened = sel => { const g = document.getElementById('g-sheet') || document.querySelector('.modal:not(#lvs):not(.evo-m)'); const ok = !!(sel ? document.querySelector('#g-sheet ' + sel) : g); try { gSheetClose(); } catch (e) {} document.querySelectorAll('.modal').forEach(e => e.remove()); return ok; };
-  const nB = document.querySelectorAll('.cy-b, #cy-mk .cy-m').length, nP = document.querySelectorAll('.cy-pi').length;   // re-find after each tap: the page re-renders
-  for (let i = 0; i < nB; i++) { const b = document.querySelectorAll('.cy-b, #cy-mk .cy-m')[i]; b && b.click(); r.boss.push(opened('.bp-card, #g-sheet .cf')); go('city'); await new Promise(z => setTimeout(z, 150)); }
+  const nB = document.querySelectorAll('.cy-b, .lad-r, #cy-mk .cy-m').length, nP = document.querySelectorAll('.cy-pi').length;   // re-find after each tap: the page re-renders
+  for (let i = 0; i < nB; i++) { const b = document.querySelectorAll('.cy-b, .lad-r, #cy-mk .cy-m')[i]; b && b.click(); r.boss.push(opened('.bp-card, #g-sheet .cf')); go('city'); await new Promise(z => setTimeout(z, 150)); }
   for (let i = 0; i < nP; i++) { const b = document.querySelectorAll('.cy-pi')[i]; b && b.click(); r.place.push(opened()); go('city'); await new Promise(z => setTimeout(z, 150)); }
   const q = document.querySelector('.cy-qm'); q && q.click(); r.quest = opened(); bossAll(); r.all = document.querySelectorAll('#g-sheet .bp-card').length === bossList().length; gSheetClose();
   return r; });
@@ -964,6 +963,25 @@ const b348 = await page.evaluate(async () => { const r = {}, keepCS = CARD_START
   r.draft = document.querySelectorAll('#g-sheet .hcard').length === 3 && R.loot.length === L0; draftPick('rv:test', 1); r.pick = R.loot.length === L0 + 1 && !!R.chests['rv:test'].open;
   R.loot.splice(L0); delete R.chests['rv:test']; bossPeek('ab_mind'); r.city = !!document.querySelector('#g-sheet .cf'); gSheetClose(); commit({ skipXp: true }); return r; });
 ok('card fights: new hits wait in your hand, playing lands them, old hits stay landed (no boss heals up), Profile hexagon + collection, Review draft picks one, city opens the fight', Object.values(b348).every(Boolean), JSON.stringify(b348));
+// b349: the ladder — actions become cards for this week's villain (from the most neglected area, ×2 on its area), it heals on quiet days,
+// a kill pays 100 XP + chest + trophy; the season deck adds weekly kills; the yearly boss has its deck; money goals are quests, not bosses
+const b349 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, keepP = JSON.stringify(R_().played || {}), keepCh = JSON.stringify(R_().chests);
+  WEEKLY_START = addDays(TODAY, -21); _mVer++; const x0 = computeXP();
+  const A = actionsIn(addDays(TODAY, -27), TODAY); r.actions = A.length > 0 && A.every(e => e.area && AREAS.some(a => a.k === e.area) && e.dmg > 0);
+  const day = ensureDay(TODAY); const hadG = day.habits.gym; day.habits.gym = true; _mVer++;
+  const B = wkBoss(); r.boss = !B.none && AREAS.some(a => a.k === B.area) && B.max >= RULES.wkHpMin && B.n;
+  r.hand = wkHand(B).length > 0 && wkHand(B).length <= handMax();
+  const h0 = B.hp; wkPlay(0); const B1 = wkBoss(); r.hit = B1.hp < h0 && wkHand(B1).length === wkHand(B).length - (B.cards.length > handMax() ? 0 : 1); r.sheet = !!document.querySelector('#g-sheet .cf .hcard, #g-sheet .cf .cf-won, #g-sheet .cf .cf-empty'); gSheetClose();
+  r.cap = (() => { const c = { d: TODAY, key: 'x', area: B.area }; return playX(c, B.area) <= RULES.cap; })();
+  for (let i = 0; i < 40 && !wkBoss().dead && wkHand(wkBoss()).length; i++) { wkPlayAll(); gSheetClose(); }
+  const B2 = wkBoss(); r.kill = !B2.dead || (computeXP() >= x0 + RULES.wkXP && !!R_().chests['wb:' + B2.w] && wkKillCards(THIS_Q).length >= 1);
+  r.ladder = ladder().length >= 2 && ladder().every(b => b.open); r.year = !!yearBoss().n && yearBoss().need >= 3;
+  r.money = Array.isArray(moneyQuests()) && !bossList().some(b => /Vault|Wyrm/.test(b.name));
+  rulesOpen(); r.rules = document.querySelectorAll('#g-sheet .ru-l li').length >= 10; gSheetClose();
+  deckBuildOpen(); r.deck = !!document.querySelector('#g-sheet .cf'); gSheetClose();
+  profileOpen(); r.profile = !!document.querySelector('#g-sheet .pf-btns'); gSheetClose();
+  R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); r.noDrop = computeXP() >= x0 - 1; return r; });
+ok('the ladder: every log is a card with an area, the weekly villain takes cards (×2 on its area, capped), kills pay and feed the season deck, yearly boss, money quests not bosses, How to play, deck builder', Object.values(b349).every(Boolean), JSON.stringify(b349));
 // b343: quest tiers you can see — Main gold, Dailies green, Weekly purple with progress bars, Side blue; four different pill colours, the same on every skin
 const b343q = await page.evaluate(async () => { const r = {}; go('today'); await new Promise(z => setTimeout(z, 150)); const v = document.getElementById('view'), bg = c => { const e = v.querySelector('.qh-' + c + ' .qh-pill'); return e ? getComputedStyle(e).backgroundColor : null; };
   const cols = ['main', 'daily', 'week', 'side'].map(bg); r.tiers = cols.every(Boolean) && new Set(cols).size === 4; r.gold = cols[0] === 'rgb(255, 191, 60)';
