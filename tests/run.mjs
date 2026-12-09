@@ -967,9 +967,9 @@ ok('card fights: new hits wait in your hand, playing lands them, old hits stay l
 // a kill pays 100 XP + chest + trophy; the season deck adds weekly kills; the yearly boss has its deck; money goals are quests, not bosses
 const b349 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, keepP = JSON.stringify(R_().played || {}), keepCh = JSON.stringify(R_().chests);
   WEEKLY_START = addDays(TODAY, -21); _mVer++; const x0 = computeXP();
-  const A = actionsIn(addDays(TODAY, -27), TODAY); r.actions = A.length > 0 && A.every(e => e.area && AREAS.some(a => a.k === e.area) && e.dmg > 0);
+  const A = actionsIn(addDays(TODAY, -27), TODAY); r.actions = A.length > 0 && A.every(e => e.area && AREAS.some(a => a.k === e.area) && STATS.some(x => x[0] === e.st) && e.dmg > 0) && actionsIn('2000-01-01', TODAY).some(e => e.st === 'INT') === actionsIn('2000-01-01', TODAY).some(e => cardStat(e) === 'INT');
   const day = ensureDay(TODAY); const hadG = day.habits.gym; day.habits.gym = true; _mVer++;
-  const B = wkBoss(); r.boss = !B.none && AREAS.some(a => a.k === B.area) && B.max >= RULES.wkHpMin && B.n;
+  const B = wkBoss(); r.boss = !B.none && !!STAT_VIL[B.st] && AREAS.some(a => a.k === B.area) && B.max >= RULES.wkHpMin && B.n;
   r.hand = wkHand(B).length > 0 && wkHand(B).length <= handMax();
   const h0 = B.hp; wkPlay(0); const B1 = wkBoss(); r.hit = B1.hp < h0 && wkHand(B1).length === wkHand(B).length - (B.cards.length > handMax() ? 0 : 1); r.sheet = !!document.querySelector('#g-sheet .cf .hcard, #g-sheet .cf .cf-won, #g-sheet .cf .cf-empty'); gSheetClose();
   r.cap = (() => { const c = { d: TODAY, key: 'x', area: B.area }; return playX(c, B.area) <= RULES.cap; })();
@@ -981,7 +981,7 @@ const b349 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   deckBuildOpen(); r.deck = !!document.querySelector('#g-sheet .cf'); gSheetClose();
   profileOpen(); r.profile = !!document.querySelector('#g-sheet .pf-btns'); gSheetClose();
   R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); r.noDrop = computeXP() >= x0 - 1; return r; });
-ok('the ladder: every log is a card with an area, the weekly villain takes cards (×2 on its area, capped), kills pay and feed the season deck, yearly boss, money quests not bosses, How to play, deck builder', Object.values(b349).every(Boolean), JSON.stringify(b349));
+ok('the ladder: every log is a card with an area, the weekly villain is your weakest stat’s (×2 on cards of that stat, capped), kills pay and feed the season deck, yearly boss, money quests not bosses, How to play, deck builder', Object.values(b349).every(Boolean), JSON.stringify(b349));
 // b343: quest tiers you can see — Main gold, Dailies green, Weekly purple with progress bars, Side blue; four different pill colours, the same on every skin
 const b343q = await page.evaluate(async () => { const r = {}; go('today'); await new Promise(z => setTimeout(z, 150)); const v = document.getElementById('view'), bg = c => { const e = v.querySelector('.qh-' + c + ' .qh-pill'); return e ? getComputedStyle(e).backgroundColor : null; };
   const cols = ['main', 'daily', 'week', 'side'].map(bg); r.tiers = cols.every(Boolean) && new Set(cols).size === 4; r.gold = cols[0] === 'rgb(255, 191, 60)';

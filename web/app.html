@@ -5638,9 +5638,9 @@ function homeBoss(){ const W=wkBoss(); if (!W.none) return homeWk(W); const B=ho
 function homeWk(B){ const n=wkHand(B).length, A=areaOf(B.area);
   return `<button class="hboss" style="--c:${B.c}" onclick="wkFightOpen()" aria-label="Weekly villain ${esc(B.n)}, ${Math.round(B.hp)} of ${B.max} HP">
     <span class="hb-ic">${B.dead?'💀':B.ic}</span>
-    <div class="hb-m"><div class="hb-top"><b>${esc(B.n.replace(/^The /,''))}</b><span class="chip">${B.dead?'Beaten':esc(A.n.split(' ')[0])+' ×2'}</span></div>
+    <div class="hb-m"><div class="hb-top"><b>${esc(B.n.replace(/^The /,''))}</b><span class="chip">${B.dead?'Beaten':B.st+' ×2'}</span></div>
       <div class="hp"><b style="width:${Math.max(B.dead?0:1,Math.round(B.pct*100))}%"></b><span class="num">${Math.round(B.hp)} / ${B.max} HP</span></div>
-      <small>${B.dead?'Trophy won · next villain Monday':n?`<b class="hb-cards">${n} card${n===1?'':'s'} to play</b> · ${B.left}d left`:`${B.left}d left · do something ${esc(A.n.split(' ')[0])}`}</small></div></button>`; }
+      <small>${B.dead?'Trophy won · next villain Monday':n?`<b class="hb-cards">${n} card${n===1?'':'s'} to play</b> · ${B.left}d left`:`${B.left}d left · ${esc(B.st)} cards hit ×2`}</small></div></button>`; }
 /* b343: quests have tiers you can see — Main is legendary gold, Weekly epic purple, Side rare blue, Dailies common green, bosses red.
    Same colour, badge and check shape wherever a quest shows, so the kind of quest reads before the words do. */
 function qHead(t,ic,label,right){ return `<div class="qh qh-${t}"><span class="qh-pill"><span aria-hidden="true">${ic}</span>${label}</span>${right?`<span class="qh-r num">${right}</span>`:''}</div>`; }
@@ -11090,13 +11090,13 @@ function logoSVG(h){ h=h||26; const F=[]; let cx=1;
 /* ===================== one system (b185): 7 areas, one level each, shown the same everywhere ===================== */
 // Character sheet (last 30 days), HQ buildings, skill trees and goal tracks all use these seven.
 const AREAS=[
-  {k:'MODEL',tracks:['modeling'],vil:{k:'gate',n:'The Gatekeeper',ic:'🚪',t:'Keeper of the Closed Door',lore:'It stands between you and the next booking and wins every week you send nothing out.'},n:'Modeling',track:'modeling',c:'#ff3df2',trees:['model'],go:"go('model')"},
-  {k:'DATUM',tracks:['grillz','cad'],vil:{k:'datum'},n:'Datum',track:'grillz',c:'#ffe14d',trees:['datum'],go:"go('datum')"},
-  {k:'CONTENT',tracks:['content'],vil:{k:'content'},n:'Content',track:'content',c:'#4dd8ff',trees:['content','draw','gtr'],go:"go('content')"},
-  {k:'BODY',tracks:['fitness'],vil:{k:'warden',n:'The Iron Warden',ic:'🗿',t:'Keeper of the Gate',lore:'A stone sentinel that grows every week you skip the work. Every session chips it.'},n:'Body',track:'fitness',c:'#ff5a5a',trees:['body'],go:"go('gym')"},
-  {k:'MONEY',tracks:['financial'],vil:{k:'leak',n:'The Leak',ic:'🕳️',t:'Drain of the Small Purchases',lore:'It lives in the gaps of your budget and drinks a little every day nobody looks.'},n:'Money',track:'financial',c:'#39ff9f',trees:['money'],go:"go('money')"},
-  {k:'SOCIAL',tracks:['relationships'],vil:{k:'social'},n:'Social',track:'relationships',c:'#b98cff',trees:['social'],go:"go('social')"},
-  {k:'MIND',tracks:['personal','learning','hustle'],vil:{k:'mind'},n:'Mind & Learning',track:'personal',c:'#ff9ad5',trees:['mind','disc','hustle'],go:"go('learn')"}];   // b317: the old hustle tree lives here now
+  {k:'MODEL',st:'CHA',tracks:['modeling'],vil:{k:'gate',n:'The Gatekeeper',ic:'🚪',t:'Keeper of the Closed Door',lore:'It stands between you and the next booking and wins every week you send nothing out.'},n:'Modeling',track:'modeling',c:'#ff3df2',trees:['model'],go:"go('model')"},
+  {k:'DATUM',st:'DEX',tracks:['grillz','cad'],vil:{k:'datum'},n:'Datum',track:'grillz',c:'#ffe14d',trees:['datum'],go:"go('datum')"},
+  {k:'CONTENT',st:'DEX',tracks:['content'],vil:{k:'content'},n:'Content',track:'content',c:'#4dd8ff',trees:['content','draw','gtr'],go:"go('content')"},
+  {k:'BODY',st:'STR',tracks:['fitness'],vil:{k:'warden',n:'The Iron Warden',ic:'🗿',t:'Keeper of the Gate',lore:'A stone sentinel that grows every week you skip the work. Every session chips it.'},n:'Body',track:'fitness',c:'#ff5a5a',trees:['body'],go:"go('gym')"},
+  {k:'MONEY',st:'LUCK',tracks:['financial'],vil:{k:'leak',n:'The Leak',ic:'🕳️',t:'Drain of the Small Purchases',lore:'It lives in the gaps of your budget and drinks a little every day nobody looks.'},n:'Money',track:'financial',c:'#39ff9f',trees:['money'],go:"go('money')"},
+  {k:'SOCIAL',st:'CHA',tracks:['relationships'],vil:{k:'social'},n:'Social',track:'relationships',c:'#b98cff',trees:['social'],go:"go('social')"},
+  {k:'MIND',st:'WIS',tracks:['personal','learning','hustle'],vil:{k:'mind'},n:'Mind & Learning',track:'personal',c:'#ff9ad5',trees:['mind','disc','hustle'],go:"go('learn')"}];   // b317: the old hustle tree lives here now
 const AREA_STEPS=[1,4,10,18,28];   // skill nodes unlocked across the area's trees → level 1..5
 function areaInfo(k){ return rpgC('area:'+k,()=>{ const a=AREAS.find(x=>x.k===k); if(!a) return null; const T=a.trees.map(skBuild), on=T.reduce((s,t)=>s+t.on,0), tot=T.reduce((s,t)=>s+t.nodes.length,0), lvl=AREA_STEPS.filter(x=>on>=x).length;
   const next=T.flatMap(t=>t.nodes.filter(n=>n.avail&&!n.on).map(n=>({...n,tree:t.name}))).sort((x,y)=>y.pct-x.pct)[0];
@@ -11217,7 +11217,7 @@ function areaChipOld(k){ try { const A=areaInfo(k); if(!A) return ''; const span
    Every page keeps its own world; this part never moves, so your eye always knows where the game is. */
 function zoneBoss(k){ try { const W=wkBoss();
   if (k==='MONEY'||k==='MODEL'){ const Q=moneyQuests().filter(q=>!q.done&&(k==='MODEL'?/owed/.test(q.n):!/owed/.test(q.n)))[0]; if (Q) return {ic:'💰', n:Q.n, hp:Q.of-Q.have, max:Q.of, dead:false, txt:`${money0(Q.have)} / ${money0(Q.of)}`, go:"go('money')"}; }
-  if (!W.none){ if (W.area===k) return {ic:W.dead?'💀':W.ic, n:W.n.replace(/^The /,''), hp:W.hp, max:W.max, dead:W.dead, txt:W.dead?'beaten':`${Math.round(W.hp)} / ${W.max} HP · weekly`, go:'wkFightOpen()'};
+  if (!W.none){ if (W.area===k||areaOf(k).st===W.st) return {ic:W.dead?'💀':W.ic, n:W.n.replace(/^The /,''), hp:W.hp, max:W.max, dead:W.dead, txt:W.dead?'beaten':`${Math.round(W.hp)} / ${W.max} HP · weekly`, go:'wkFightOpen()'};
     const t=cityTrophies()[k]; return t?{ic:'🏆', n:`${t} trophy${t===1?'':'s'}`, hp:0, max:1, dead:true, txt:'this quarter', go:'wkFightOpen()'}:null; }
   if (k==='MONEY'||k==='MODEL') return null;
   const ab=x=>{ const B=aBossState(x); return {ic:B.dead?'💀':B.ic, n:B.name.replace(/^The /,''), hp:B.hp, max:B.max, dead:B.dead, txt:B.dead?'defeated':`${Math.round(B.hp)} / ${B.max} HP`, go:`bossSheet('${x}')`}; };
@@ -12367,17 +12367,24 @@ const RULES={ dailyP:3, checkinP:2, closeP:2, winP:4, mainP:15, weeklyP:10, side
 const YEAR_BOSS={n:'The Old Year', ic:'⌛', c:'#ffd36b', t:'Everything you said you would do'};
 function areaOfTrack(t){ const a=AREAS.find(x=>(x.tracks||[x.track]).includes(t)); return a?a.k:'MIND'; }
 function areaOf(k){ return AREAS.find(a=>a.k===k)||AREAS[AREAS.length-1]; }
-function habitArea(h){ if (h.area) return h.area; const n=((h.name||'')+' '+(h.id||'')).toLowerCase();
+function habitArea(h){ if (h.area) return h.area; if (/read|study|learn/i.test(h.name||'')) return 'MIND'; const n=((h.name||'')+' '+(h.id||'')).toLowerCase();
   const G=[[/gym|lift|run|yoga|walk|stretch|workout/,'fitness'],[/post|film|content|art|guitar|draw|music|paint/,'content'],[/expense|money|budget|spend|save/,'financial'],[/bench|datum|grill|craft|cast/,'grillz'],[/call|friend|family|hang/,'relationships']];
   const m=G.find(([r])=>r.test(n)); return areaOfTrack(m?m[1]:'personal'); }
 function areaStat(a){ return Object.keys(T_STAT).find(k=>T_STAT[k].includes(a))||''; }
-function villain(area){ const A=areaOf(area), v=A.vil||{k:'mind'}, B=ABOSS[v.k]; return B?{k:v.k, n:B.name, ic:B.ic, t:B.title, lore:B.lore, area:A.k, c:A.c, an:A.n}:{k:v.k, n:v.n, ic:v.ic, t:v.t, lore:v.lore, area:A.k, c:A.c, an:A.n}; }
+/* b349: one villain per stat, not per category — the week's villain is your weakest stat, and every card that feeds that stat hits it ×2 */
+const STAT_VIL={STR:{k:'warden', n:'The Iron Warden', ic:'🗿', t:'Keeper of the Gate', lore:'A stone sentinel that grows every week you skip the work.', home:'BODY'},
+  DEX:{k:'datum', home:'DATUM'}, INT:{k:'hustle', home:'MIND'}, WIS:{k:'mind', home:'MIND'}, CHA:{k:'social', home:'SOCIAL'},
+  LUCK:{k:'leak', n:'The Leak', ic:'🕳️', t:'Drain of the Small Purchases', lore:'It lives in the gaps of your budget and drinks a little every day nobody looks.', home:'MONEY'}};
+const INT_RE=/^(Lesson|Quiz|Taught|Proof)|flashcards|\b(read|study|learn)/i;
+function cardStat(e){ if (e.area==='MIND' && (e.int || INT_RE.test(e.l))) return 'INT'; return areaOf(e.area).st||areaStat(e.area)||'WIS'; }
+function villain(st){ const V=STAT_VIL[st]||STAT_VIL.WIS, B=ABOSS[V.k], A=areaOf(V.home), S0=STATS.find(x=>x[0]===st)||[st,'',st];
+  return B?{k:V.k, n:B.name, ic:B.ic, t:B.title, lore:B.lore, st, sn:S0[2], area:A.k, c:B.c||A.c}:{k:V.k, n:V.n, ic:V.ic, t:V.t, lore:V.lore, st, sn:S0[2], area:A.k, c:A.c}; }
 function vilArt(v, pct, dead){ try { const A={datum:golemArt, content:algoArt, social:hermitArt, mind:fogArt}[v.k]; if (A) return bossArtFor(v.k, pct, dead, A);
     if (PXW[v.k+'_idle']) return bossSprite(v.k, {hp:dead?0:Math.max(1,pct*100), max:100, pct}, 0); } catch(e){}
   return `<div class="cf-ic">${dead?'💀':v.ic}</div>`; }
-function actionsIn(a,b){ return rpgC('act:'+a+'|'+b,()=>{ const E=[], P=RULES, add=(d,l,dmg,area,crit)=>{ d=String(d||'').slice(0,10); if (d&&d>=a&&d<=b&&d<=TODAY&&dmg>0) E.push({d, l:String(l||'').slice(0,42), dmg:Math.round(dmg), area, crit:crit?1:0}); };
+function actionsIn(a,b){ return rpgC('act:'+a+'|'+b,()=>{ const E=[], P=RULES, add=(d,l,dmg,area,crit)=>{ d=String(d||'').slice(0,10); if (d&&d>=a&&d<=b&&d<=TODAY&&dmg>0) { const e={d, l:String(l||'').slice(0,42), dmg:Math.round(dmg), area, crit:crit?1:0, int:area==='MIND'&&intK}; e.st=cardStat(e); E.push(e); } }; let intK=0;
   const AK={hustle:'MIND',datum:'DATUM',content:'CONTENT',social:'SOCIAL',mind:'MIND'}, months=[...new Set([a.slice(0,7), b.slice(0,7)])];
-  for (const k of Object.keys(ABOSS)) for (const m of months) for (const e of aBossEvents(k,m)) if (!e.heal && !/^(Clear day|Perfect day)$/.test(e.l)) add(e.d, e.l, e.dmg, AK[k]||'MIND', e.crit);
+  for (const k of Object.keys(ABOSS)) for (const m of months) for (const e of aBossEvents(k,m)) if (!e.heal && !/^(Clear day|Perfect day)$/.test(e.l)){ intK=k==='hustle'||(k==='mind'&&/ \d+(h|m|min)/.test(e.l)); add(e.d, e.l, e.dmg, AK[k]||'MIND', e.crit); intK=0; }
   for (let d=a; d<=b && d<=TODAY; d=addDays(d,1)){ const D=S.days[d]; if (!D) continue;
     for (const h of S.habits||[]) if ((D.habits||{})[h.id]) add(d, h.name, P.dailyP, habitArea(h));
     if (D.checkin) add(d, 'Check-in', P.checkinP, 'MIND'); if (D.close?.at) add(d, 'Day closed', P.closeP, 'MIND');
@@ -12393,12 +12400,12 @@ function actionsIn(a,b){ return rpgC('act:'+a+'|'+b,()=>{ const E=[], P=RULES, a
     else if (['casting','fitting','test','selftape','digitals'].includes(e.t)) add(e.start, (e.t==='casting'?'Casting':e.t[0].toUpperCase()+e.t.slice(1))+(e.c?': '+e.c:''), P.castP, 'MODEL'); } } catch(e){}
   try { for (const x of S.dl||[]) if (x.done) add(x.done, x.text||'Deadline', P.deadlineP, areaOfTrack({datum:'grillz',money:'financial',tax:'financial'}[x.type]||x.track||x.type)); } catch(e){}
   return E.sort((x,y)=>y.d.localeCompare(x.d)); }); }
-function wkPower(a,b,area){ return actionsIn(a,b).reduce((s,e)=>s+(!area||e.area===area?e.dmg:0),0); }
+function wkPower(a,b,st){ return actionsIn(a,b).reduce((s,e)=>s+(!st||e.st===st?e.dmg:0),0); }
 function wkVillainArea(w){ return rpgC('wva:'+w,()=>{ const m=weekMonday(w); let best=null;
-  for (const A of AREAS){ const base=wkPower(addDays(m,-56),addDays(m,-1),A.k)/8; if (base<=0) continue; const r=(wkPower(addDays(m,-14),addDays(m,-1),A.k)/2)/base; if (!best||r<best[1]) best=[A.k,r]; }
-  return best?best[0]:'MIND'; }); }
+  for (const [k] of STATS){ const base=wkPower(addDays(m,-56),addDays(m,-1),k)/8; if (base<=0) continue; const r=(wkPower(addDays(m,-14),addDays(m,-1),k)/2)/base; if (!best||r<best[1]) best=[k,r]; }
+  return best?best[0]:'WIS'; }); }
 function wkBoss(w){ w=w||THIS_WEEK; return rpgC('wk:'+w,()=>{ const m=weekMonday(w), end=addDays(m,6); if (end<WEEKLY_START) return {none:1, w, m, end, dead:false};
-  const area=wkVillainArea(w), V=villain(area), prev=weekShift(w,-1), pb=addDays(weekMonday(prev),6)>=WEEKLY_START?wkBoss(prev):null, esc=!!(pb&&!pb.dead&&pb.area===area);
+  const V=villain(wkVillainArea(w)), area=V.area, prev=weekShift(w,-1), pb=addDays(weekMonday(prev),6)>=WEEKLY_START?wkBoss(prev):null, esc=!!(pb&&!pb.dead&&pb.st===V.st);
   const max=Math.max(RULES.wkHpMin, Math.round(wkPower(addDays(m,-28),addDays(m,-1))/4*RULES.wkHpPct*(esc?RULES.escape:1)));
   const P=R_().played||{}, seen={}, cards=[], plays=[];
   for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, p=P[key], c={...e, key, rar:cardRar(e)};
@@ -12410,31 +12417,31 @@ function wkBoss(w){ w=w||THIS_WEEK; return rpgC('wk:'+w,()=>{ const m=weekMonday
 function handMax(){ return RULES.hand+Math.floor(levelFor(computeXP())/5)*RULES.handPer5; }
 function wkHand(B){ return (B.cards||[]).slice(0,handMax()); }
 function critRoll(c){ const L=Math.max(0,+statNow('LUCK')||0); return hashN(c.key)%100 < L; }
-function playX(c, weakArea){ let x=cardFade(c.d)*chargeX(); if (c.area===weakArea) x*=RULES.weak; const st=areaStat(c.area); if (st) x*=1+Math.max(0,+statNow(st)||0)/100; if (titleNow()) x*=1+RULES.titleX; if (critRoll(c)) x*=2; return Math.round(Math.min(RULES.cap,x)*100)/100; }
+function playX(c, weakSt){ let x=cardFade(c.d)*chargeX(); if (c.st===weakSt) x*=RULES.weak; const st=c.st||areaStat(c.area); if (st) x*=1+Math.max(0,+statNow(st)||0)/100; if (titleNow()) x*=1+RULES.titleX; if (critRoll(c)) x*=2; return Math.round(Math.min(RULES.cap,x)*100)/100; }
 function weeksFrom(a,b){ const L=[]; for (let w=isoWeek(a), i=0; weekMonday(w)<=b && i<600; w=weekShift(w,1), i++) L.push(w); return L; }
 function wkKills(a,b){ return rpgC('wkk:'+a+b,()=>weeksFrom(a,b).map(w=>wkBoss(w)).filter(B=>!B.none&&B.dead)); }
 function wkBossXP(){ return wkKills(WEEKLY_START, TODAY).length*RULES.wkXP; }
-function wkPlay(i){ const B=wkBoss(), c=wkHand(B)[i]; if (!c||B.dead||!B.live) return; (R_().played ||= {})[c.key]={on:TODAY, x:playX(c,B.area)}; commit(); wkAfter(B); }
-function wkPlayAll(){ const B=wkBoss(); if (B.dead||!B.live) return; const R=(R_().played ||= {}); for (const c of wkHand(B)) R[c.key]={on:TODAY, x:playX(c,B.area)}; commit(); wkAfter(B); }
+function wkPlay(i){ const B=wkBoss(), c=wkHand(B)[i]; if (!c||B.dead||!B.live) return; (R_().played ||= {})[c.key]={on:TODAY, x:playX(c,B.st)}; commit(); wkAfter(B); }
+function wkPlayAll(){ const B=wkBoss(); if (B.dead||!B.live) return; const R=(R_().played ||= {}); for (const c of wkHand(B)) R[c.key]={on:TODAY, x:playX(c,B.st)}; commit(); wkAfter(B); }
 function wkAfter(B){ const A=wkBoss(); try { navigator.vibrate?.(25); } catch(e){}
   if (A.dead && !B.dead){ chestGive('wb:'+A.w, A.n); commit({skipXp:true}); sprPlay('hype'); toast(`💀 ${A.n.replace(/^The /,'')} is down · +${RULES.wkXP} XP, chest, trophy`); }
   wkFightOpen(Math.round(B.hp-A.hp)); }
-function cardFace(c, act, x, weak){ const f=cardFade(c.d), A=areaOf(c.area), dm=Math.round(c.dmg*Math.min(RULES.cap,f*(x||1)*(c.area===weak?RULES.weak:1)));
-  return `<button class="hcard r-${c.rar} ${f<1?'faded':''}" onclick="${act}"><span class="tc-in"><span class="tc-r">${RAR[c.rar]}${c.area===weak?' · ×2':''}</span><b class="tc-d num">−${dm}</b><span class="tc-l">${esc(c.l)}</span><small><i class="tc-a" style="--ac:${A.c}"></i>${esc(A.n.split(' ')[0])} · ${c.d===TODAY?'today':nice(c.d)}${f<1?' · fading':''}</small></span></button>`; }
+function cardFace(c, act, x, weak){ const f=cardFade(c.d), A=areaOf(c.area), dm=Math.round(c.dmg*Math.min(RULES.cap,f*(x||1)*(c.st===weak?RULES.weak:1)));
+  return `<button class="hcard r-${c.rar} ${f<1?'faded':''}" onclick="${act}"><span class="tc-in"><span class="tc-r">${RAR[c.rar]}${c.st===weak?' · ×2':''}</span><b class="tc-d num">−${dm}</b><span class="tc-l">${esc(c.l)}</span><small><i class="tc-a" style="--ac:${A.c}"></i>${c.st||''} · ${c.d===TODAY?'today':nice(c.d)}${f<1?' · fading':''}</small></span></button>`; }
 function fightShell(o){ return `<div class="cf ${o.last?'hit':''}" style="--c:${o.c}">
     <div class="cf-opp"><div class="cf-top"><span>${esc(o.tag)}</span><span>${esc(o.state)}</span></div>
       <div class="cf-art">${o.art}${o.last?`<b class="cf-pop num">−${o.last}</b>`:''}</div>
       <h2 class="cf-n">${esc(o.n)}</h2><div class="cf-hp"><i style="width:${Math.max(o.dead?0:1,Math.round(o.pct*100))}%"></i></div><div class="cf-hpn num">${o.hpT}</div>${o.note?`<div class="cf-back">${o.note}</div>`:''}</div>${o.body}</div>`; }
 function wkFightOpen(last){ const B=wkBoss(); if (B.none) return fightOpen(homeBossPick()?.k||'mind');
   const H=wkHand(B), x=chargeX(), d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, over=Math.max(0,(B.cards||[]).length-H.length);
-  const all=H.reduce((a,c)=>a+Math.round(c.dmg*Math.min(RULES.cap,cardFade(c.d)*x*(c.area===B.area?RULES.weak:1))),0), AN=areaOf(B.area).n;
-  const body=B.dead?`<div class="cf-won"><b>Beaten ${nice(B.killedOn)}</b><span>A trophy stands in the ${esc(AN)} district · next villain Monday</span></div>`
+  const all=H.reduce((a,c)=>a+Math.round(c.dmg*Math.min(RULES.cap,cardFade(c.d)*x*(c.st===B.st?RULES.weak:1))),0), AN=B.st;
+  const body=B.dead?`<div class="cf-won"><b>Beaten ${nice(B.killedOn)}</b><span>A trophy stands in the ${esc(areaOf(B.area).n)} district · next villain Monday</span></div>`
     :H.length?`<div class="cf-bar"><b>Your hand · ${H.length}/${handMax()}</b><span class="cf-chg num">⚡ ×${x.toFixed(1)} · ${hn}/${(S.habits||[]).length} dailies</span></div>
-      <div class="cf-hand">${H.map((c,i)=>cardFace(c,`wkPlay(${i})`,x,B.area)).join('')}</div>${over?`<div class="cf-note">${over} older card${over===1?'':'s'} fell out of your hand</div>`:''}
+      <div class="cf-hand">${H.map((c,i)=>cardFace(c,`wkPlay(${i})`,x,B.st)).join('')}</div>${over?`<div class="cf-note">${over} older card${over===1?'':'s'} fell out of your hand</div>`:''}
       ${H.length>1?`<button class="btn cf-all" onclick="wkPlayAll()">Play all · −${all}</button>`:''}`
-    :`<div class="cf-empty"><b>No cards in hand</b><span>${esc(AN)} cards hit it ×2</span></div><button class="btn cf-all" onclick="gSheetClose();go('${AREAS.find(a=>a.k===B.area)?.go?.match(/go\('(\w+)'\)/)?.[1]||'today'}')">Go earn cards ›</button>`;
-  gSheet(fightShell({c:B.c, last, tag:`Weekly · ${AN}`, state:B.dead?'Beaten':`${B.left} day${B.left===1?'':'s'} left`, art:vilArt(B,B.pct,B.dead), n:B.n, dead:B.dead, pct:B.pct, hpT:`${Math.round(B.hp)} / ${B.max} HP`,
-    note:B.dead?'':`${B.esc?'Escaped last week · +20% HP · ':''}weak to ${esc(AN)} · heals 5% each day you don’t play`, body})); }
+    :`<div class="cf-empty"><b>No cards in hand</b><span>${esc(AN)} cards (${esc(B.sn)}) hit it ×2</span></div><button class="btn cf-all" onclick="gSheetClose();go('${AREAS.find(a=>a.k===B.area)?.go?.match(/go\('(\w+)'\)/)?.[1]||'today'}')">Go earn cards ›</button>`;
+  gSheet(fightShell({c:B.c, last, tag:`Weekly · ${AN} · ${B.sn}`, state:B.dead?'Beaten':`${B.left} day${B.left===1?'':'s'} left`, art:vilArt(B,B.pct,B.dead), n:B.n, dead:B.dead, pct:B.pct, hpT:`${Math.round(B.hp)} / ${B.max} HP`,
+    note:B.dead?'':`${B.esc?'Escaped last week · +20% HP · ':''}weak to ${esc(AN)} cards · heals 5% each day you don’t play`, body})); }
 /* season: your key results plus every weekly villain beaten this quarter */
 function wkKillCards(q){ const [a,b]=qBounds(q); return wkKills(a<WEEKLY_START?WEEKLY_START:a, b).map(B=>({id:'wb-'+B.w, text:B.n.replace(/^The /,'')+' beaten'})); }
 /* yearly boss: quarterly kills (3 cards each) + yearly key results hit + vision milestones done that year */
@@ -12466,7 +12473,7 @@ function moneyQuests(){ const L=[];
 function moneyQuestsCard(){ const L=moneyQuests(); if (!L.length) return '';
   return `<div class="card sec mq-card"><div class="pf-hd"><b>Money quests</b><span>${L.filter(q=>q.done).length}/${L.length} done</span></div>${L.map(q=>`<div class="mq-r ${q.done?'done':''}"><div class="row between"><b>${esc(q.n)}</b><span class="num">${q.done?'Done':money0(q.have)+' / '+money0(q.of)}</span></div><i><u style="width:${Math.round(Math.min(1,q.have/Math.max(1,q.of))*100)}%"></u></i></div>`).join('')}<div class="sub" style="margin-top:6px">Each payment is a Money card for the weekly fight</div></div>`; }
 /* the ladder: what's on the board right now */
-function ladder(){ const L=[], W=wkBoss(); if (!W.none) L.push({id:'wk', ic:W.ic, n:W.n, sub:`Weekly · ${areaOf(W.area).n}`, pct:W.pct, dead:W.dead, cards:wkHand(W).length, c:W.c, open:'wkFightOpen()'});
+function ladder(){ const L=[], W=wkBoss(); if (!W.none) L.push({id:'wk', ic:W.ic, n:W.n, sub:`Weekly · ${W.st} · ${W.sn}`, pct:W.pct, dead:W.dead, cards:wkHand(W).length, c:W.c, open:'wkFightOpen()'});
   const SB=seasonBoss(); L.push({id:'season', ic:SB.ic, n:SB.n, sub:`Season · ${SB.q}`, pct:SB.dead?0:SB.pct, dead:SB.dead, cards:SB.cards?seasonDeck(SB.q).filter(c=>!c.played).length:0, c:'#ff9a3d', open:'seasonFight()'});
   const Y=yearBoss(); L.push({id:'year', ic:Y.ic, n:Y.n, sub:`Year · ${Y.y}`, pct:Y.need?Y.hp/Y.need:1, dead:Y.dead, cards:Y.deck.length-Y.used, c:Y.c, open:'yearFight()'});
   return L; }
@@ -12476,12 +12483,12 @@ function rulesOpen(){ const P=RULES;
   gSheet(`<div class="cf rules"><h2 class="cf-n" style="color:inherit;text-align:left">How to play</h2>
     <ol class="ru-l">
       <li><b>One action, one card, XP once.</b> XP is paid when you do the thing. The card is extra: playing or losing it never touches XP.</li>
-      <li><b>Every action has an area.</b> Its colour, its villain and its tree.</li>
+      <li><b>Every action has an area and a stat.</b> The area is its colour and tree; the stat is which villain it hurts most.</li>
       <li><b>Power sets rarity.</b> Under 6 Common · 6–14 Rare · 15–29 Epic · 30+ or a big win Legendary.</li>
       <li><b>Your hand holds ${P.hand} + 1 per 5 levels</b> (now ${handMax()}). New cards push the oldest out.</li>
       <li><b>Cards fade</b> to half power after ${P.fadeDays} days.</li>
       <li><b>Dailies charge you</b> up to ×1.5 for every card you play today.</li>
-      <li><b>The weekly villain</b> comes from your most neglected area. Its area's cards hit ×${P.weak}. It heals ${Math.round(P.healPct*100)}% each day you don't play, and returns +${Math.round((P.escape-1)*100)}% if it escapes.</li>
+      <li><b>The weekly villain</b> is your weakest stat's villain (STR, DEX, INT, WIS, CHA, LUCK). Cards that feed that stat hit ×${P.weak}. It heals ${Math.round(P.healPct*100)}% each day you don't play, and returns +${Math.round((P.escape-1)*100)}% if it escapes.</li>
       <li><b>The season boss</b> is fought in the quarter's last week with your key results and weekly kills. Need ${Math.round(P.seasonPct*100)}%.</li>
       <li><b>The yearly boss</b> is fought Dec 15–Jan 14 with season kills, yearly goals and milestones.</li>
       <li><b>Money goals are quests,</b> moved only by real money. Each payment is a Money card.</li>
