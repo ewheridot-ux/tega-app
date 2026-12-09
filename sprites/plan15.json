@@ -1,0 +1,362 @@
+[
+{
+"id": "gr_model_head",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single designer sunglasses, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_body",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single tailored runway blazer jacket, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_hands",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single stack of silver rings, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_feet",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single polished black chelsea boots, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_tool",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single vintage film camera, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_model_acc",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather portfolio book of photos, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_head",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single dental magnifying loupes on a headband, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_body",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single white dental lab coat, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_hands",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single pair of blue nitrile lab gloves, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_feet",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single comfy white lab clogs, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_tool",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single dental handpiece drill with a small bur, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_acc",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single shiny gold teeth grill, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_head",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single over-ear studio headphones, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_body",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single streetwear hoodie, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_hands",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single digital drawing stylus pen, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_feet",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single high-top sneakers, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_tool",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single studio podcast microphone, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_content_acc",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single round LED ring light, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_head",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single sweat headband, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_body",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single compression training tank top, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_hands",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single pair of weight lifting gloves, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_feet",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single training shoes, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_tool",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single iron kettlebell, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_body_acc",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather weight lifting belt, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_head",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single fitted cap with a gold coin emblem, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_body",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single tailored suit vest, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_hands",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather wallet with cash peeking out, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_feet",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single leather loafers, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_tool",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single ledger book with gold corners, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_money_acc",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single gold wristwatch, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_head",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single snapback cap, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_body",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single satin bomber jacket, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_hands",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single woven friendship bracelet, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_feet",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single fresh white sneakers, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_tool",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single smartphone with chat bubbles, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_social_acc",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single gold cuban link chain, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_head",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single round reading glasses, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_body",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single cozy knit cardigan, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_hands",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single open hardcover book, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_feet",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single cozy slippers, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_tool",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single fountain pen and leather journal, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_mind_acc",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single wooden meditation beads, polished, with a small blue gem accent, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_tool_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single dental handpiece drill with a small bur, plain simple materials, muted colors, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_tool_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single dental handpiece drill with a small bur, enchanted, purple glow and violet sparkles, centered, clean dark outline, no text, no background"
+},
+{
+"id": "gr_datum_tool_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single dental handpiece drill with a small bur, legendary, ornate gold trim, radiant golden glow, red jewel, centered, clean dark outline, no text, no background"
+}
+]
