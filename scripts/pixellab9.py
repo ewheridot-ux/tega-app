@@ -1,4 +1,4 @@
-# b349: game visuals — new villains (Leak, Gatekeeper), the yearly boss, the Harvest Reaper, a trophy and a card back
+# b349: game visuals — villains, season bosses, city tiers 4–5, arena, hall, trophies, people, pets, card art, frames, chests, backdrops, effects
 import os, sys, time, json, base64, io, requests
 from PIL import Image
 K = os.environ.get('PXKEY'); B = 'https://api.pixellab.ai/v2'; H = {'Authorization': 'Bearer ' + (K or '')}
