@@ -29,4 +29,4 @@ Agreed with the user. Newest last. If a design breaks one of these, fix it befor
 - Picked: Today intro X1 (low strike, split-colour VS with sparks). Battle Y2 (G2 layout: Leak top-right on a platform, you bottom-left, framed HP boxes, message box, real cards, PLAY ALL / BAG / RUN; hits fly, slash, shake, damage rises).
 - Type: different faces and sizes by role (display for VS/damage, pixel for names/buttons, a readable pixel face for the message box, small caps for labels). Options F1 Arcade / F2 RPG classic / F3 Neo-retro on the canvas.
 - Battle is built from real PixelLab art: painted arenas (forest / vault / rooftop) with platforms, pixel UI kit (dialog, status boxes, buttons) used as 9-slice frames, illustrated card frames (common/rare/epic recoloured from one frame, legendary gold) with painted card art, sprite-sheet effects (slash, impact, coin burst) and the Leak's attack animation.
-- Intro: Z3 without the banner; names get character (options N1/N2/N3).
+- Intro: Z3 without the banner, N1 nameplates (skewed fighting-game plates, Bungee + Press Start 2P). Keep all battle animations (R1–R3).
