@@ -1,0 +1,68 @@
+[
+{
+"id": "int_war",
+"kind": "scene",
+"w": 400,
+"h": 300,
+"desc": "pixel art JRPG interior, 16-bit era, detailed, warm lighting, no text, no UI, strategy war room, big wooden table with a map and card piles, candles, banners, shelves of scrolls, no people"
+},
+{
+"id": "int_guild",
+"kind": "scene",
+"w": 400,
+"h": 300,
+"desc": "pixel art JRPG interior, 16-bit era, detailed, warm lighting, no text, no UI, adventurers guild hall, large cork quest board covered with pinned paper notes, wooden beams, a reception counter, lanterns, no people"
+},
+{
+"id": "int_library",
+"kind": "scene",
+"w": 400,
+"h": 300,
+"desc": "pixel art JRPG interior, 16-bit era, detailed, warm lighting, no text, no UI, cozy wizard library, tall bookshelves, a chalkboard with diagrams, globe, warm fireplace, no people"
+},
+{
+"id": "npc_strategist",
+"kind": "image",
+"w": 64,
+"h": 64,
+"nobg": true,
+"desc": "pixel art fantasy strategist general, cape, holding a small card fan, confident, front view, 16-bit RPG NPC"
+},
+{
+"id": "npc_guildmaster",
+"kind": "image",
+"w": 64,
+"h": 64,
+"nobg": true,
+"desc": "pixel art friendly guild receptionist, ponytail, vest, holding a quest scroll, front view, 16-bit RPG NPC"
+},
+{
+"id": "npc_tutor",
+"kind": "image",
+"w": 64,
+"h": 64,
+"nobg": true,
+"desc": "pixel art owl professor tutor wearing glasses and a tiny graduation cap, holding a pointer stick, front view, 16-bit RPG NPC"
+},
+{
+"id": "npc_strategist_idle",
+"kind": "anim",
+"from": "npc_strategist",
+"action": "idle breathing, shuffling cards",
+"frames": 4
+},
+{
+"id": "npc_guildmaster_idle",
+"kind": "anim",
+"from": "npc_guildmaster",
+"action": "idle breathing, small wave with the scroll",
+"frames": 4
+},
+{
+"id": "npc_tutor_idle",
+"kind": "anim",
+"from": "npc_tutor",
+"action": "idle, tapping the pointer, blinking",
+"frames": 4
+}
+]
