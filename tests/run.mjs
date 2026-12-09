@@ -127,7 +127,7 @@ const cy = await page.evaluate(async () => {
   chTab = 'world'; render(); await w(700);
   r.view = view === 'evolve' && chTab === 'world' ? 'world' : view; r.markers = document.querySelectorAll('#cy-mk .cy-m:not(.cy-mp)').length; r.quest = !!document.querySelector('#cy-mk .cy-qm');
   r.places = hqPlaceSpr().length === 4 && document.querySelectorAll('#view .cy-pi').length === 4 && !document.querySelector('#view .cy-mp');
-  r.noOverlap = (() => { const m = [...document.querySelectorAll('#view .cy-mk > button')].map(e => e.getBoundingClientRect()); r.nMk = m.length; return m.length >= 2 && m.every((a, i) => m.every((b, j) => j <= i || a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)); })(); r.bossSheet = (() => { document.querySelector('#view .cy-b, #view .lad-r')?.click(); const ok = !!document.querySelector('#g-sheet .bp-card, #g-sheet .cf'); gSheetClose(); return ok; })();
+  r.noOverlap = (() => { const m = [...document.querySelectorAll('#view .cy-mk > button')].map(e => e.getBoundingClientRect()); r.nMk = m.length; return m.length >= 2 && m.every((a, i) => m.every((b, j) => j <= i || a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)); })(); r.bossSheet = (() => { document.querySelector('#view .cy-b, #view .lad-r')?.click(); const ok = !!document.querySelector('#g-sheet .bp-card, #g-sheet .cf, #bt .bt-foe'); gSheetClose(); document.getElementById('bt')?.remove(); return ok; })();
   document.querySelector('#cy-mk .cy-qm')?.click(); await w(200); r.qlog = !!document.querySelector('#g-sheet .ql-s'); gSheetClose();
   charGo('overview'); await w(300); r.noDup = !document.querySelector('#view .hq-iso') && !/BOSSES/i.test(document.querySelector('#view')?.innerText.slice(0, 4000) || '');
   go('city'); await w(300); r.cityRoute = view === 'evolve' && chTab === 'world'; go('bosses'); await w(200); r.bossRoute = view === 'evolve' && chTab === 'world'; WEEKLY_START = wsKeep; _mVer++; return r;
@@ -790,7 +790,7 @@ ok('shorthand: client initials + your corrections are read; any booking can be e
 const wt = await page.evaluate(async () => { go('city'); await new Promise(z => setTimeout(z, 1500)); const r = { boss: [], place: [] };
   const opened = sel => { const g = document.getElementById('g-sheet') || document.querySelector('.modal:not(#lvs):not(.evo-m)'); const ok = !!(sel ? document.querySelector('#g-sheet ' + sel) : g); try { gSheetClose(); } catch (e) {} document.querySelectorAll('.modal').forEach(e => e.remove()); return ok; };
   const nB = document.querySelectorAll('.cy-b, .lad-r, #cy-mk .cy-m').length, nP = document.querySelectorAll('.cy-pi').length;   // re-find after each tap: the page re-renders
-  for (let i = 0; i < nB; i++) { const b = document.querySelectorAll('.cy-b, .lad-r, #cy-mk .cy-m')[i]; b && b.click(); r.boss.push(opened('.bp-card, #g-sheet .cf')); go('city'); await new Promise(z => setTimeout(z, 150)); }
+  for (let i = 0; i < nB; i++) { const b = document.querySelectorAll('.cy-b, .lad-r, #cy-mk .cy-m')[i]; b && b.click(); const bt = document.getElementById('bt'); bt && bt.remove(); r.boss.push(!!bt || opened('.bp-card, #g-sheet .cf')); go('city'); await new Promise(z => setTimeout(z, 150)); }
   for (let i = 0; i < nP; i++) { const b = document.querySelectorAll('.cy-pi')[i]; b && b.click(); r.place.push(opened()); go('city'); await new Promise(z => setTimeout(z, 150)); }
   const q = document.querySelector('.cy-qm'); q && q.click(); r.quest = opened(); bossAll(); r.all = document.querySelectorAll('#g-sheet .bp-card').length === bossList().length; gSheetClose();
   return r; });
@@ -888,8 +888,8 @@ ok('bottom bar stays on the visible screen after the keyboard closes (iOS frame 
 // b338: home plays like a game — XP bar to the next level, the boss closest to falling, rewards shown before you act, game words; a real tap on a main quest flies "+XP" from your finger, plays a sound and pops the row
 const gm338 = await page.evaluate(async () => { const r = {}, d = ensureDay(TODAY), keep = JSON.stringify(d.top3); curDay = TODAY; view = 'today'; d.checkin = d.checkin || { at: 'x' }; render();
   const v = document.getElementById('view').innerHTML;
-  r.xpbar = /class="hxp"/.test(v) && /XP to go|every level cleared/.test(v); r.boss = /class="hboss/.test(v) && (/ HP/.test(v) || /Every boss is down/.test(v));
-  r.words = /Main quests/.test(v) && /Dailies/.test(v) && !/XP each|\+\d+ XP/.test(v.replace(/<span class="hxp[\s\S]*?<\/button>/,''));   /* b344: counts, not XP labels — XP shows when you earn it */ r.noTiles = !/class="home3"/.test(v);
+  r.xpbar = /class="tdc-xp"/.test(v) && /XP to LV|MAX LEVEL/.test(v); r.boss = (/class="vs /.test(v) && /aria-label="Fight /.test(v)) || (/class="hboss/.test(v) && (/ HP/.test(v) || /Every boss is down/.test(v)));   /* b351: collector card XP bar + the versus intro */
+  r.words = /Top 3/.test(v) && /Dailies/.test(v) && !/XP each|\+\d+ XP/.test(v.replace(/<span class="hxp[\s\S]*?<\/button>/,''));   /* b344: counts, not XP labels — XP shows when you earn it */ r.noTiles = !/class="home3"/.test(v);
   r.order = v.indexOf('Side quests') < v.indexOf('class="mm-day"') || !/class="mm-day"/.test(v);
   d.top3[0].text = 'Send invoice'; d.top3[0].done = false; commit({ skipXp: true }); render();
   const n = document.querySelector('.t3 .n'), b = n.getBoundingClientRect(); n.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: b.x + 5, clientY: b.y + 5 })); n.click();
@@ -907,7 +907,7 @@ const zh = await page.evaluate(async () => { const r = {}, w = ms => new Promise
 ok('every area page: one HUD (level, boss, quests here) in its color; tabs share one shape', Object.values(zh).every(Boolean), JSON.stringify(zh));
 // b340: Today reads like a game menu, not a terminal — clean type everywhere except pixel accents; the viewfinder corner draws as a corner; "1y 12mo" can't happen
 const b340 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); go('today'); await w(150);
-  const f = el => el ? getComputedStyle(el).fontFamily : ''; r.clean = /Manrope/.test(f(document.querySelector('#view .tag'))) && /Manrope/.test(f(document.querySelector('#view .hxp small')));
+  const f = el => el ? getComputedStyle(el).fontFamily : ''; r.clean = /Manrope/.test(f(document.querySelector('#view .tag'))) && /Manrope/.test(f(document.querySelector('#view .tdc-xp span')));
   go('content'); await w(200); const c = document.querySelector('.vf-frame .c.tl'); r.corner = !c || (getComputedStyle(c).backgroundColor === 'rgba(0, 0, 0, 0)' && parseFloat(getComputedStyle(c).paddingTop) === 0);
   r.gap = [365, 729, 760].map(gapTxt).join('|') === '1y|2y|2y 1mo'; go('today'); return r; });
 ok('Today in clean type (pixel only for accents); viewfinder corner is a corner; post gaps never read "1y 12mo"', Object.values(b340).every(Boolean), JSON.stringify(b340));
@@ -971,9 +971,9 @@ const b349 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   const day = ensureDay(TODAY); const hadG = day.habits.gym; day.habits.gym = true; _mVer++;
   const B = wkBoss(); r.boss = !B.none && !!STAT_VIL[B.st] && AREAS.some(a => a.k === B.area) && B.max >= RULES.wkHpMin && B.n;
   r.hand = wkHand(B).length > 0 && wkHand(B).length <= handMax();
-  const h0 = B.hp; wkPlay(0); const B1 = wkBoss(); r.hit = B1.hp < h0 && wkHand(B1).length === wkHand(B).length - (B.cards.length > handMax() ? 0 : 1); r.sheet = !!document.querySelector('#g-sheet .cf .hcard, #g-sheet .cf .cf-won, #g-sheet .cf .cf-empty'); gSheetClose();
+  const h0 = B.hp; wkPlay(0); const B1 = wkBoss(); r.hit = B1.hp < h0 && wkHand(B1).length === wkHand(B).length - (B.cards.length > handMax() ? 0 : 1); r.sheet = !!document.querySelector('#bt .bt-c, #bt .bt-dlg'); fightEnd();
   r.cap = (() => { const c = { d: TODAY, key: 'x', area: B.area }; return playX(c, B.area) <= RULES.cap; })();
-  for (let i = 0; i < 40 && !wkBoss().dead && wkHand(wkBoss()).length; i++) { wkPlayAll(); gSheetClose(); }
+  for (let i = 0; i < 40 && !wkBoss().dead && wkHand(wkBoss()).length; i++) { wkPlayAll(); fightEnd(); }
   const B2 = wkBoss(); r.kill = !B2.dead || (computeXP() >= x0 + RULES.wkXP && !!R_().chests['wb:' + B2.w] && wkKillCards(THIS_Q).length >= 1);
   r.ladder = ladder().length >= 2 && ladder().every(b => b.open); r.year = !!yearBoss().n && yearBoss().need >= 3;
   r.money = Array.isArray(moneyQuests()) && !bossList().some(b => /Vault|Wyrm/.test(b.name));
@@ -982,9 +982,26 @@ const b349 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   profileOpen(); r.profile = !!document.querySelector('#g-sheet .pf-btns'); gSheetClose();
   R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); r.noDrop = computeXP() >= x0 - 1; return r; });
 ok('the ladder: every log is a card with an area, the weekly villain is your weakest stat’s (×2 on cards of that stat, capped), kills pay and feed the season deck, yearly boss, money quests not bosses, How to play, deck builder', Object.values(b349).every(Boolean), JSON.stringify(b349));
+// b351: Today = collector card → Top 3 / This week tabs → versus intro (N1 plates); the intro plays once per new villain, FIGHT opens the full-screen battle
+const b351 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, keepP = JSON.stringify(R_().played || {}), keepCh = JSON.stringify(R_().chests); WEEKLY_START = addDays(TODAY, -21); _mVer++;
+  const day = ensureDay(TODAY); const hadG = day.habits.gym, hadCi = day.checkin; day.habits.gym = true; day.checkin = day.checkin || { at: 'x' }; _mVer++; curDay = TODAY; localStorage.removeItem('tg.vs'); localStorage.removeItem('tg.bt'); go('today'); await new Promise(z => setTimeout(z, 150)); render();
+  const v = () => document.getElementById('view'), B = wkBoss();
+  r.order = (() => { const a = v().querySelector('.tdc'), b = v().querySelector('.tq'), c = v().querySelector('.vs'); return !!(a && b && c) && (a.compareDocumentPosition(b) & 4) && (b.compareDocumentPosition(c) & 4); })();
+  r.stats = v().querySelectorAll('.tdc-st span').length === STATS.length;
+  r.plates = !!v().querySelector('.vs-np.me b') && v().querySelector('.vs-np.foe b').textContent === B.n.toUpperCase() && !!v().querySelector('.vs-np.foe span').textContent;
+  if (!v().querySelector('.vs')) return { novs: false, why: (() => { try { vsHtml(wkBoss(), false); return 'ok ' + curDay + ' ' + TODAY + ' ' + view + ' ' + !!v().querySelector('.tdc'); } catch (e) { return String(e); } })() };
+  r.playsOnce = v().querySelector('.vs').classList.contains('play'); render(); r.settled = !v().querySelector('.vs').classList.contains('play');
+  v().querySelectorAll('.tq-tabs button')[1].click(); r.tabWk = !!v().querySelector('.tq-tabs button.wk.on') && !v().querySelector('.tq .td-mq'); v().querySelectorAll('.tq-tabs button')[0].click(); r.tabT3 = !!v().querySelector('.tq .td-mq .t3') && !!v().querySelector('.tq .td-daily .hdot');
+  window.__noIntro = true; v().querySelector('.vs').click(); const bt = document.getElementById('bt'); r.battle = !!bt && !!bt.querySelector('.bt-foe') && !!bt.querySelector('.bt-box.foe') && !!bt.querySelector('.bt-dlg') && bt.querySelectorAll('.bt-btns .bt-b').length === 3;
+  r.cards = bt.querySelectorAll('.bt-c').length === wkHand(B).length && [...bt.querySelectorAll('.btc')].every(c => c.querySelector('.btc-a') && c.querySelector('.btc-p').textContent.trim());
+  const h0 = wkBoss().hp; bt.querySelector('.bt-c').click(); const B1 = wkBoss(), bt1 = document.getElementById('bt'); r.hit = B1.hp < h0 && bt1.querySelector('.bt').classList.contains('hit') && !!bt1.querySelector('.bt-pop') && /played/.test(bt1.querySelector('.bt-dlg').textContent);
+  localStorage.setItem('tg.bt', JSON.stringify({ w: B1.w, hp: Math.round(B1.hp) - 5 })); fightEnd(); fightStart(); r.strike = document.querySelector('#bt .bt').classList.contains('atk') && /heals \+5/.test(document.querySelector('#bt .bt-dlg').textContent);
+  fightEnd(); fightStart(); r.strikeOnce = !document.querySelector('#bt .bt').classList.contains('atk'); document.querySelector('#bt .bt-b:last-child').click(); r.run = !document.getElementById('bt');
+  window.__noIntro = false; R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; day.checkin = hadCi; WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); return r; });
+ok('Today: collector card → Top 3 / This week tabs → versus intro with nameplates; intro plays once then stays settled; FIGHT opens the battle — real card faces, a hit flashes and pops, a skipped day shows the strike back once, RUN leaves', Object.values(b351).every(Boolean), JSON.stringify(b351));
 // b343: quest tiers you can see — Main gold, Dailies green, Weekly purple with progress bars, Side blue; four different pill colours, the same on every skin
-const b343q = await page.evaluate(async () => { const r = {}; go('today'); await new Promise(z => setTimeout(z, 150)); const v = document.getElementById('view'), bg = c => { const e = v.querySelector('.qh-' + c + ' .qh-pill'); return e ? getComputedStyle(e).backgroundColor : null; };
-  const cols = ['week', 'side'].map(bg); r.tiers = cols.every(Boolean) && new Set(cols).size === 2 && !!v.querySelector('.td-daily .hdot'); r.gold = /gradient/.test(getComputedStyle(v.querySelector('.td-mq .t3')).backgroundImage);   /* b350: Main = gold cards, Dailies = the charge row */
+const b343q = await page.evaluate(async () => { const r = {}; go('today'); await new Promise(z => setTimeout(z, 150)); const wkC = (homeOpen.qtab = 'wk', render(), getComputedStyle(document.querySelector('#view .qh-week .qh-pill') || document.body).backgroundColor); homeOpen.qtab = 't3'; render(); const v = document.getElementById('view'), bg = c => { const e = v.querySelector('.qh-' + c + ' .qh-pill'); return e ? getComputedStyle(e).backgroundColor : null; };
+  const cols = [wkC, bg('side')]; r.tiers = cols.every(Boolean) && new Set(cols).size === 2 && !!v.querySelector('.td-daily .hdot'); r.gold = /gradient/.test(getComputedStyle(v.querySelector('.td-mq .t3')).backgroundImage);   /* b350: Main = gold cards, Dailies = the charge row */
   const t3 = v.querySelector('.qt-main .t3'); r.mainRow = !!t3 && /gradient/.test(getComputedStyle(t3).backgroundImage) && t3.closest('.td-mq') !== null;   /* b350: main quests are gold cards */
   r.weekBar = !v.querySelector('.qt-week .check') || !!v.querySelector('.qt-week .qpg') || !weekInits(THIS_WEEK).some(i => i.src);
   r.labels = !/Legendary|Epic|XP each/.test(v.textContent); return r; });   /* b344: colour says the tier — no tier words */

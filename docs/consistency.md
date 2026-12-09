@@ -81,3 +81,4 @@ Rules that never bend:
 - Card damage: fade × charge × weakness × (1 + stat%) × title 10% × crit (LUCK%) — capped ×4. XP math unchanged; buffs untouched.
 - City: villain on its district, a 🏆 per kill this quarter; ladder replaces the boss list. Profile: frame earned, 3 pinned cards, How to play, Measurements.
 - Season deck builder (deckBuildOpen): key results suggested from last quarter's actions, one notch up.
+- b351: Today restructured (collector card, quest tabs, versus intro); the weekly fight is a full-screen battle built from PXW battle art. Nothing new to count — plays still go through wkPlay → R_().played, so XP, chests and trophies are unchanged.
