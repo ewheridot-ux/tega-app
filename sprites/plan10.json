@@ -1,0 +1,177 @@
+[
+{
+"id": "arena_forest",
+"kind": "scene",
+"w": 400,
+"h": 500,
+"desc": "pixel art JRPG battle background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, autumn forest clearing at dusk, a round mossy stone battle platform far away at upper right and a larger one close at lower left, warm orange rim light through trees, falling leaves, pumpkins at the edges"
+},
+{
+"id": "arena_vault",
+"kind": "scene",
+"w": 400,
+"h": 500,
+"desc": "pixel art JRPG battle background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, underground treasure vault cavern, piles of gold coins, dripping green slime from cracks, a round stone platform upper right and a closer platform lower left, torchlight and green glow"
+},
+{
+"id": "arena_night",
+"kind": "scene",
+"w": 400,
+"h": 500,
+"desc": "pixel art JRPG battle background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, moonlit city rooftop at night, neon signs far away, two round battle pads glowing faintly, one far upper right and one near lower left, fireflies, dramatic sky"
+},
+{
+"id": "vs_scene_me",
+"kind": "scene",
+"w": 400,
+"h": 300,
+"desc": "pixel art night sky full of stars over dark purple hills, deep violet gradient, calm, no characters, no text, 16-bit"
+},
+{
+"id": "ui_dialog",
+"kind": "panel",
+"w": 400,
+"h": 200,
+"desc": "retro JRPG dialogue box, dark plum interior, ornate gold pixel border with corner gems, clean empty middle"
+},
+{
+"id": "ui_hpbox",
+"kind": "panel",
+"w": 320,
+"h": 192,
+"desc": "retro JRPG enemy status box, dark plum glass interior, thin gold pixel border, small corner rivets, empty middle"
+},
+{
+"id": "ui_btn_gold",
+"kind": "ui",
+"w": 240,
+"h": 72,
+"desc": "pixel art game button, bright gold beveled, chunky, empty label area, pressed-able look"
+},
+{
+"id": "ui_btn_dark",
+"kind": "ui",
+"w": 160,
+"h": 72,
+"desc": "pixel art game button, dark plum beveled stone with gold rim, empty label area"
+},
+{
+"id": "ui_hpbar",
+"kind": "ui",
+"w": 256,
+"h": 40,
+"desc": "pixel art health bar frame, empty long horizontal bar with ornate gold end caps, dark inside"
+},
+{
+"id": "card_C",
+"kind": "ui",
+"w": 128,
+"h": 192,
+"desc": "pixel art trading card template, grey stone frame, top-left gem slot for a number, square art window, name banner below the art, small text box at the bottom, empty, no text"
+},
+{
+"id": "card_R",
+"kind": "ui",
+"w": 128,
+"h": 192,
+"desc": "pixel art trading card template, glowing blue crystal frame, top-left gem slot for a number, square art window, name banner, small text box at the bottom, empty, no text"
+},
+{
+"id": "card_E",
+"kind": "ui",
+"w": 128,
+"h": 192,
+"desc": "pixel art trading card template, purple amethyst ornate frame with runes, top-left gem slot, square art window, name banner, small text box at the bottom, empty, no text"
+},
+{
+"id": "card_L",
+"kind": "ui",
+"w": 128,
+"h": 192,
+"desc": "pixel art trading card template, shining gold legendary frame with wings and jewels, top-left gem slot, square art window, name banner, small text box, empty, no text"
+},
+{
+"id": "cart_gym",
+"kind": "art",
+"desc": "pixel art illustration, a muscular arm curling a heavy dumbbell in a gritty gym, dramatic lighting, card art"
+},
+{
+"id": "cart_post",
+"kind": "art",
+"desc": "pixel art illustration, a phone on a tripod filming under a ring light, glowing screen, card art"
+},
+{
+"id": "cart_bench",
+"kind": "art",
+"desc": "pixel art illustration, a jeweler's workbench with a glowing gold ring and tools, card art"
+},
+{
+"id": "cart_paid",
+"kind": "art",
+"desc": "pixel art illustration, a shower of gold coins and cash bursting from an envelope, card art"
+},
+{
+"id": "cart_main",
+"kind": "art",
+"desc": "pixel art illustration, a golden sword planted in a mountain peak at sunrise, heroic, card art"
+},
+{
+"id": "cart_checkin",
+"kind": "art",
+"desc": "pixel art illustration, sunrise over a calm lake, morning, card art"
+},
+{
+"id": "cart_stretch",
+"kind": "art",
+"desc": "pixel art illustration, a person stretching in yoga pose at night with stars, calm, card art"
+},
+{
+"id": "vfx_impact",
+"kind": "image",
+"w": 96,
+"h": 96,
+"desc": "pixel art impact explosion burst, white core, orange and gold flames, game VFX, transparent background"
+},
+{
+"id": "vfx_impact_a",
+"kind": "anim",
+"from": "vfx_impact",
+"action": "exploding outward then fading to sparks",
+"frames": 8
+},
+{
+"id": "vfx_coins",
+"kind": "image",
+"w": 96,
+"h": 96,
+"desc": "pixel art burst of gold coins flying outward, game VFX, transparent background"
+},
+{
+"id": "vfx_coins_a",
+"kind": "anim",
+"from": "vfx_coins",
+"action": "coins scattering outward and falling",
+"frames": 8
+},
+{
+"id": "vfx_slash2",
+"kind": "image",
+"w": 96,
+"h": 96,
+"desc": "pixel art bright diagonal sword slash arc, white and gold, game VFX, transparent background"
+},
+{
+"id": "vfx_slash2_a",
+"kind": "anim",
+"from": "vfx_slash2",
+"action": "slash sweeping across quickly then fading",
+"frames": 6
+},
+{
+"id": "leak_attack",
+"kind": "anim",
+"from": "leak",
+"action": "lunging forward attacking, spitting coins, then returning",
+"frames": 8
+}
+]
