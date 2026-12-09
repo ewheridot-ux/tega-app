@@ -32,3 +32,4 @@ Agreed with the user. Newest last. If a design breaks one of these, fix it befor
 - Intro: Z3 without the banner, N1 nameplates (skewed fighting-game plates, Bungee + Press Start 2P). Keep all battle animations (R1–R3).
 - Versus intro plays only (a) once when a new weekly villain appears and (b) as the swoosh after tapping FIGHT; otherwise Today shows it settled (idle bob, rays, leaves).
 - b351 built: Today = collector card → Top 3 / This week tabs (dailies + wins inside Top 3) → versus intro (N1) → the rest. Weekly villain fights open the full-screen battle; season/year keep their sheets for now. Arena adapts: Leak → vault, after 7pm → rooftop, else forest.
+- Planning tabs follow Week B (road + map): Week = road to Sunday's villain; Quarter = 13-week road to the season boss; Year = world map of four seasons around the Old Year; 5-Year = campaign of worlds, one per year.
