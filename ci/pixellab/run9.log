@@ -1,0 +1,12 @@
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":2677.5,"total":2719.5}}
+style leak 4 options (96, 96)
+style gate 4 options (96, 96)
+style oldyear 4 options (96, 96)
+style reaper 4 options (96, 96)
+anim leak_idle 9 frames 96 96
+anim gate_idle 9 frames 96 96
+anim oldyear_idle 9 frames 96 96
+anim reaper_idle 9 frames 96 96
+image trophy {'type': 'generations', 'generations': 1.0}
+image cardback {'type': 'generations', 'generations': 1.0}
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":2627.3,"total":2719.5}}
