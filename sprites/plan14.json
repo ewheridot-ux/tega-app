@@ -1,0 +1,194 @@
+[
+{
+"id": "gear_head_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single helmet, plain worn leather and iron, dull colors, centered, clean outline, no text"
+},
+{
+"id": "gear_head_R",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single helmet, polished steel with a small blue gem, blue trim, centered, clean outline, no text"
+},
+{
+"id": "gear_head_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single helmet, enchanted purple metal with glowing violet runes, centered, clean outline, no text"
+},
+{
+"id": "gear_head_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single helmet, ornate gold with radiant glow and a red jewel, legendary, centered, clean outline, no text"
+},
+{
+"id": "gear_body_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single chest armor, plain worn leather and iron, dull colors, centered, clean outline, no text"
+},
+{
+"id": "gear_body_R",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single chest armor, polished steel with a small blue gem, blue trim, centered, clean outline, no text"
+},
+{
+"id": "gear_body_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single chest armor, enchanted purple metal with glowing violet runes, centered, clean outline, no text"
+},
+{
+"id": "gear_body_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single chest armor, ornate gold with radiant glow and a red jewel, legendary, centered, clean outline, no text"
+},
+{
+"id": "gear_hands_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single gauntlets, plain worn leather and iron, dull colors, centered, clean outline, no text"
+},
+{
+"id": "gear_hands_R",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single gauntlets, polished steel with a small blue gem, blue trim, centered, clean outline, no text"
+},
+{
+"id": "gear_hands_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single gauntlets, enchanted purple metal with glowing violet runes, centered, clean outline, no text"
+},
+{
+"id": "gear_hands_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single gauntlets, ornate gold with radiant glow and a red jewel, legendary, centered, clean outline, no text"
+},
+{
+"id": "gear_feet_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single boots, plain worn leather and iron, dull colors, centered, clean outline, no text"
+},
+{
+"id": "gear_feet_R",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single boots, polished steel with a small blue gem, blue trim, centered, clean outline, no text"
+},
+{
+"id": "gear_feet_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single boots, enchanted purple metal with glowing violet runes, centered, clean outline, no text"
+},
+{
+"id": "gear_feet_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single boots, ornate gold with radiant glow and a red jewel, legendary, centered, clean outline, no text"
+},
+{
+"id": "gear_weapon_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single sword, plain worn leather and iron, dull colors, centered, clean outline, no text"
+},
+{
+"id": "gear_weapon_R",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single sword, polished steel with a small blue gem, blue trim, centered, clean outline, no text"
+},
+{
+"id": "gear_weapon_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single sword, enchanted purple metal with glowing violet runes, centered, clean outline, no text"
+},
+{
+"id": "gear_weapon_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single sword, ornate gold with radiant glow and a red jewel, legendary, centered, clean outline, no text"
+},
+{
+"id": "gear_trinket_C",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single amulet necklace, plain worn leather and iron, dull colors, centered, clean outline, no text"
+},
+{
+"id": "gear_trinket_R",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single amulet necklace, polished steel with a small blue gem, blue trim, centered, clean outline, no text"
+},
+{
+"id": "gear_trinket_E",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single amulet necklace, enchanted purple metal with glowing violet runes, centered, clean outline, no text"
+},
+{
+"id": "gear_trinket_L",
+"kind": "image",
+"w": 48,
+"h": 48,
+"nobg": true,
+"desc": "pixel art RPG inventory item icon, 16-bit SNES style, single amulet necklace, ornate gold with radiant glow and a red jewel, legendary, centered, clean outline, no text"
+}
+]
