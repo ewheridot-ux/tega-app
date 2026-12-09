@@ -16,3 +16,7 @@ Agreed with the user. Newest last. If a design breaks one of these, fix it befor
 
 ## Today (in progress)
 - Chosen direction: collector-card profile on top, then the Arena as the intro into the boss battle; Versus layout (option V3) is closest.
+- Today's boss area is a versus INTRO only (fighting-game style, closest to VS-A) — no cards spread on Today. Cards spread only inside the battle.
+- Tapping FIGHT opens a full-screen battle arena, like a video-game battle screen.
+- Top 3 and weekly quests must say plainly what they are (named headers + one short line saying what they are).
+- After Today + Battle are settled: map the other screens (Week, Quarter, Year, 5-Year, quests, bosses) the same way.
