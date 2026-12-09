@@ -1,0 +1,26 @@
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1978.3,"total":2719.5}}
+image gear_head_C (48, 48) 1
+image gear_head_R (48, 48) 1
+image gear_head_E (48, 48) 1
+image gear_head_L (48, 48) 1
+image gear_body_C (48, 48) 1
+image gear_body_R (48, 48) 1
+image gear_body_E (48, 48) 1
+image gear_body_L (48, 48) 1
+image gear_hands_C (48, 48) 1
+image gear_hands_R (48, 48) 1
+image gear_hands_E (48, 48) 1
+image gear_hands_L (48, 48) 1
+image gear_feet_C (48, 48) 1
+image gear_feet_R (48, 48) 1
+image gear_feet_E (48, 48) 1
+image gear_feet_L (48, 48) 1
+image gear_weapon_C (48, 48) 1
+image gear_weapon_R (48, 48) 1
+image gear_weapon_E (48, 48) 1
+image gear_weapon_L (48, 48) 1
+image gear_trinket_C (48, 48) 1
+image gear_trinket_R (48, 48) 1
+image gear_trinket_E (48, 48) 1
+image gear_trinket_L (48, 48) 1
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1954.3,"total":2719.5}}
