@@ -36,3 +36,4 @@ Agreed with the user. Newest last. If a design breaks one of these, fix it befor
 - Area pages (Body, Money, Datum, Model, Content, Life): header = Zone A district banner (district building at its tier, N1 plate with rank + LV, stat bar to next rank, gold zone-quest card, villain sign when this week's villain is that stat). Page content below unchanged.
 - World page = A: full-bleed city map, N1 city plate, villain pin on its district, pixel place buttons, bosses side by side in pixel boxes.
 - Fonts standard: Bungee titles, Press Start 2P small labels, VT323 game messages, Pixelify Sans / Jersey 25 HUD.
+- Rewards = G2 card table (green felt, gold frame, chunky PixelLab card frames that flip and jiggle; level-up reprints your player card in the legendary frame; chest card + collection slots; Sunday pick = 3 cards, chosen one raised, detail box, TAKE). Pixel-only — no holo/glass/beams.
