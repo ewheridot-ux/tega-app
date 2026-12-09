@@ -26,3 +26,5 @@ Agreed with the user. Newest last. If a design breaks one of these, fix it befor
 - Today = U2's tabbed Top 3 / This week card + U1's intro, cleaned up: ONE clean diagonal strike between you (your own sky) and the villain (its scene). No clutter: no speed lines, taunts or extra badges on the intro.
 - Battle must read as a real game screen: pixel HUD panels (framed boxes, pixel font for numbers), one clear layout, a ground shadow under each fighter, real card faces in the hand. No decoration piled on.
 - Before showing any design: render it, look at it, fix alignment (seams, overlaps, unreadable text) first.
+- Picked: Today intro X1 (low strike, split-colour VS with sparks). Battle Y2 (G2 layout: Leak top-right on a platform, you bottom-left, framed HP boxes, message box, real cards, PLAY ALL / BAG / RUN; hits fly, slash, shake, damage rises).
+- Type: different faces and sizes by role (display for VS/damage, pixel for names/buttons, a readable pixel face for the message box, small caps for labels). Options F1 Arcade / F2 RPG classic / F3 Neo-retro on the canvas.
