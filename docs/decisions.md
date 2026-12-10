@@ -64,3 +64,11 @@ list every screen it touches (see "Where each rule shows up") and update them al
 - Bounty = base + 10 per heal (from this week on, past weeks unchanged).
 - Single card play is timed: tap card, tap on gold — PERFECT ×1.5, GOOD ×1.2, MISS ×1 (never below normal).
 - BLOCK halves that night's heal.
+
+## b359 rewards (canvas G2) + rituals (R2)
+- Every drop reveals on one full screen framed in its rarity colour: the card, where it came from, the set it fills (6 slots × 4 rarities). Rarity said once (the title).
+- Level up = your portrait on the gold card, title + level + top stat; unlocks as chips.
+- Sunday Review draft = CHOOSE 1: three cards, the picked one raised, details below, TAKE.
+- Morning check-in = one loadout screen: status (energy/sleep bars), today's Top 3, DEPLOY. Same data.
+- Close the day = DAY CLEAR: rows that add up to today's +XP, boss damage, items obtained, 4-star rating (same 0–3 feel), party, one win.
+- Hit pops wait until a level-up screen is closed.

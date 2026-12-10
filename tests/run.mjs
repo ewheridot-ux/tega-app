@@ -72,7 +72,7 @@ const gm = await page.evaluate(async () => {
   for (let i = 0; i < 7; i++) { const k = addDays(TODAY, -i); const d = ensureDay(k); d.checkin = d.checkin || { feel: 2 }; d.top3 = [0, 1, 2].map(j => ({ text: 'task ' + j, track: '', done: false })); d.habits = { gym: true, content: true, datum: true }; }
   commit({ skipXp: true }); await w(100);
   document.querySelectorAll('.hp-i').forEach(e => e.remove());
-  const d = ensureDay(TODAY); d.top3.forEach(t => t.done = true); commit();
+  const d = ensureDay(TODAY); const lsK = window.levelScene; window.levelScene = () => {}; d.top3.forEach(t => t.done = true); commit(); await w(700); window.levelScene = lsK;   /* b359: hits wait behind a level-up screen (tested on its own), so keep it out of the way here */
   r.pop = [...document.querySelectorAll('.hp-i')].map(e => e.textContent).join(' | ');
   r.dailyChest = !!R_().chests['day:' + TODAY];
   for (const it of weekInits(THIS_WEEK)) ensureWeek(THIS_WEEK).inits[it.id] = true; const mq = weekQ(THIS_WEEK); if (mq) mq.done = TODAY; commit();
@@ -958,7 +958,7 @@ const b348 = await page.evaluate(async () => { const r = {}, keepCS = CARD_START
   profileOpen(); const pf = document.querySelector('#g-sheet .pf'); r.profile = !!pf && pf.querySelectorAll('.pf-st polygon').length === 3 && pf.querySelectorAll('.pf-sl > div').length === 6 && !!pf.querySelector('.pf-grid .tro');
   r.fit = pf && pf.scrollWidth <= pf.clientWidth + 1; gSheetClose();
   const R = R_(); R.chests['rv:test'] = { d: TODAY, src: 'Sunday Review', min: 0, open: false }; const L0 = R.loot.length; chestOpen('rv:test');
-  r.draft = document.querySelectorAll('#g-sheet .hcard').length === 3 && R.loot.length === L0; draftPick('rv:test', 1); r.pick = R.loot.length === L0 + 1 && !!R.chests['rv:test'].open;
+  r.draft = document.querySelectorAll('#rw .rw-pk').length === 3 && R.loot.length === L0; draftPick('rv:test', 1); r.pick = R.loot.length === L0 + 1 && !!R.chests['rv:test'].open;
   R.loot.splice(L0); delete R.chests['rv:test']; bossPeek('ab_mind'); r.city = !!document.querySelector('#g-sheet .cf'); gSheetClose(); commit({ skipXp: true }); return r; });
 ok('card fights: new hits wait in your hand, playing lands them, old hits stay landed (no boss heals up), Profile hexagon + collection, Review draft picks one, city opens the fight', Object.values(b348).every(Boolean), JSON.stringify(b348));
 // b349: the ladder — actions become cards for this week's villain (from the most neglected area, ×2 on its area), it heals on quiet days,
@@ -1069,6 +1069,22 @@ const b351 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   fightEnd(); fightStart(); r.strikeOnce = !document.querySelector('#bt .bt').classList.contains('atk'); document.querySelector('#bt .bt-b:last-child').click(); r.run = !document.getElementById('bt');
   window.__noIntro = false; R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; day.checkin = hadCi; WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); return r; });
 ok('Today: collector card → Top 3 / This week tabs → versus intro with nameplates; intro plays once then stays settled; FIGHT opens the battle — real card faces, a hit flashes and pops, a skipped day shows the strike back once, RUN leaves', Object.values(b351).every(Boolean), JSON.stringify(b351));
+// b359: rewards (G2) + rituals (R2) — a drop reveals on one screen in its rarity colour (card, where from, the set it fills, rarity never said twice); level up = your portrait on the gold card; morning loadout (status, Top 3, DEPLOY) and evening DAY CLEAR (rows add up to the day's +XP); same data as before, nothing overlaps
+const b359 = await page.evaluate(async () => { const r = {}, R = R_(), G = GR_(), x0 = computeXP(), keep = JSON.stringify({ c: R.chests, l: R.loot, b: G.bag }), d = ensureDay(TODAY), had = JSON.stringify({ ci: d.checkin || null, cl: d.close || null, t: d.top3 });
+  const noOv = sel => { const root = document.querySelector(sel); if (!root) return false; const k = [...root.children].filter(e => e.offsetParent !== null && getComputedStyle(e).position !== 'absolute'), B = k.map(e => e.getBoundingClientRect()); return k.every((a, i) => k.every((b, j) => j <= i || Math.min(B[i].right, B[j].right) - Math.max(B[i].left, B[j].left) <= 1 || Math.min(B[i].bottom, B[j].bottom) - Math.max(B[i].top, B[j].top) <= 1)) && [...root.querySelectorAll('*')].every(e => { const q = e.getBoundingClientRect(); return !q.width || (q.left >= -1 && q.right <= innerWidth + 1); }); };
+  R.chests['sb:t359'] = { d: TODAY, src: 'Test chest', min: 1, open: false }; const n0 = G.bag.length; chestOpen('sb:t359'); await new Promise(z => setTimeout(z, 700)); const m = document.getElementById('chestm');
+  r.drop = !!m && m.classList.contains('rw') && !!m.querySelector('.rw-h') && !!m.querySelector('.rw-c .btc') && (G.bag.length === n0 + 1 ? !!m.querySelector('.rw-grid') && m.querySelectorAll('.rw-grid i').length === 24 && !!m.querySelector('.rw-grid i.new') : true);
+  r.once = !m || (m.textContent.match(new RegExp(LOOT_R[G.bag.length > n0 ? G.bag[G.bag.length - 1].r : 0][0], 'gi')) || []).length <= 1;   /* the rarity is said once: the title */
+  r.dropFit = noOv('#chestm .rw-in'); m?.remove();
+  levelScene(levelFor(computeXP())); await new Promise(z => setTimeout(z, 700)); const L = document.getElementById('lvs'); r.lvl = !!L && !!L.querySelector('.btc.r-L .rw-me') && /LV/.test(L.querySelector('.btc-d').textContent) && noOv('#lvs .rw-in');
+  const td = L.querySelector('.btc-d'), tb = td.getBoundingClientRect(), kids = [...td.children].map(e => e.getBoundingClientRect()); r.lvlText = kids.every(k => k.top >= tb.top - .5 && k.bottom <= tb.bottom + .5 && k.width <= tb.width + 1); L.remove();
+  openCheckin(); ciFeel = 3; ciSleep = 2; renderCheckin(); const C = document.getElementById('ci'); r.morning = !!C.querySelector('.rt-hd .rt-pic') && C.querySelectorAll('.rt-bar').length === 2 && C.querySelectorAll('.rt-q').length === 3 && !C.querySelector('.rt-go').disabled && noOv('#ci .rt-c');
+  C.querySelector('.rt-seg button').click(); r.seg = ciFeel === 0; ciFeel = 3; renderCheckin(); finishCheckin(); r.saved = !!d.checkin && d.checkin.feel === 3 && d.checkin.sleep === 2 && !document.getElementById('ci');
+  closeDayOpen(); const E = document.getElementById('cday'), rows = [...E.querySelectorAll('.rt-r:not(.hp) b')].reduce((s, b) => s + +b.textContent.replace(/[^\d-]/g, ''), 0);
+  r.evening = rows === dayXpFor(TODAY) && +E.querySelector('.rt-xp').textContent.replace(/\D/g, '') === dayXpFor(TODAY) && E.querySelectorAll('.rt-stars button').length === 4 && noOv('#cday .rt-c');
+  E.querySelectorAll('.rt-stars button')[2].click(); r.rate = d.close.feel === 2 && E.querySelectorAll('.rt-stars button.on').length === 3; E.remove();
+  const K = JSON.parse(keep); R.chests = K.c; R.loot = K.l; G.bag = K.b; const H = JSON.parse(had); if (H.ci) d.checkin = H.ci; else delete d.checkin; if (H.cl) d.close = H.cl; else delete d.close; d.top3 = H.t; _mVer++; commit({ skipXp: true }); r.neverDrops = computeXP() >= x0 - 0; return r; });
+ok('rewards + rituals: drop reveal in its colour with the set it fills, rarity said once, level-up card, morning loadout saves the same check-in, DAY CLEAR rows add up to the day, no overlaps', Object.values(b359).every(x => x === true), JSON.stringify(b359));
 // b358: weekly fight (canvas CleanW1–W3) — intent says what it does tonight + how to stop it, bounty grows +10 a heal (from this week), a timed single play multiplies (PERFECT ×1.5), BLOCK halves a night's heal, next moves listed on its turn; nothing overlaps on the arena
 const b358 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSON.stringify({ p: R.played || {}, b: R.blocks || null }), x0 = computeXP(), ws = WEEKLY_START; WEEKLY_START = addDays(TODAY, -21); _mVer++; const day = ensureDay(TODAY), hadG = day.habits.gym; day.habits.gym = true; _mVer++; const B = wkBoss();
   if (B.none || !B.live || B.dead) { WEEKLY_START = ws; day.habits.gym = hadG; _mVer++; return { live: false }; }

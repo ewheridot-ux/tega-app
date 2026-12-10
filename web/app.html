@@ -1549,6 +1549,144 @@ html body:not(#z) .bt-blk{all:unset;position:absolute;z-index:3;left:30%;bottom:
 html body:not(#z) .bt-nx>b{display:block;margin-bottom:8px;font:7px/1 'Press Start 2P',monospace;color:#ffd36b}
 .bt-nx>div{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:6px;padding:5px 0}
 html body:not(#z) .bt-nx em{font:18px/1 VT323,monospace;font-style:normal;color:#f3e9ff}html body:not(#z) .bt-nx small{font:16px/1 VT323,monospace;color:#ffd36b;text-align:right}
+/* b359: rewards (G2) — one reveal screen per drop, framed in the rarity's colour */
+html body:not(#z) .rw{position:fixed;inset:0;z-index:9000;display:block;overflow:auto;background:#140d1c;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 14px);color:#fff;text-align:center;cursor:default;animation:none}
+html body:not(#z) .rw::before{content:'';position:fixed;inset:calc(env(safe-area-inset-top) + 6px) 6px calc(env(safe-area-inset-bottom) + 6px);box-shadow:inset 0 0 0 3px var(--rc),inset 0 0 0 6px #07040a;pointer-events:none;z-index:1}
+html body:not(#z) .rw-in{position:relative;z-index:2;max-width:360px;margin:0 auto;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center}
+html body:not(#z) .rw-h{font:34px/1 Bungee,sans-serif!important;color:var(--rc);text-shadow:0 3px 0 #07040a,0 0 18px color-mix(in srgb,var(--rc) 45%,transparent);margin:14px 0 18px;letter-spacing:.02em}
+html body:not(#z) .rw-c{width:min(56vw,220px);animation:rwIn .55s steps(6) both}
+@keyframes rwIn{0%{transform:translateY(24px) scale(.6);opacity:0}60%{transform:translateY(-6px) scale(1.04);opacity:1}100%{transform:none}}
+html body:not(#z) .rw-tap{all:unset;display:block;width:100%;cursor:pointer}
+html body:not(#z) .rw-em{display:grid;place-items:center;font-size:24cqw;line-height:1;background:#1c1426}
+html body:not(#z) .rw-em img{width:62%;height:auto;image-rendering:pixelated}
+html body:not(#z) .rw-box{width:100%;box-sizing:border-box;margin-top:14px;padding:10px 12px;background:#1d1528;box-shadow:inset 0 0 0 2px #2e2340,0 3px 0 #07040a;text-align:left}
+html body:not(#z) .rw-src{display:flex;align-items:center;gap:12px}
+html body:not(#z) .rw-src .rw-ci{width:42px;height:42px;image-rendering:pixelated;flex:none}
+html body:not(#z) .rw-src b{display:block;font:9px/1.5 'Press Start 2P',monospace;color:#fff}
+html body:not(#z) .rw-src small{display:block;font:8px/1.6 'Press Start 2P',monospace;color:var(--rc);margin-top:2px}
+html body:not(#z) .rw-bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font:8px/1 'Press Start 2P',monospace;color:#cdbbe6}
+html body:not(#z) .rw-bh b{font-weight:400}
+html body:not(#z) .rw-bh .num{font:18px/1 'Jersey 25',monospace;color:#fff}
+html body:not(#z) .rw-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+html body:not(#z) .rw-grid i{aspect-ratio:1;box-shadow:inset 0 0 0 2px #3a2d4c}
+html body:not(#z) .rw-grid i.f{background:var(--c);box-shadow:inset 0 -3px 0 #0006}
+html body:not(#z) .rw-grid i.new{animation:rwNew .8s steps(2) infinite}
+@keyframes rwNew{50%{background:#fff}}
+html body:not(#z) .rw-also{display:flex;flex-direction:column;gap:6px}
+html body:not(#z) .rw-also span{display:flex;align-items:center;gap:8px;font:18px/1 VT323,monospace;color:#e9d9ff}
+html body:not(#z) .rw-also i{font-style:normal;font-size:18px;width:22px;text-align:center}
+html body:not(#z) .rw-also em{flex:1;font-style:normal;color:var(--c);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body:not(#z) .rw-also b{font:18px/1 'Jersey 25',monospace;color:#ffd36b;font-weight:400}
+html body:not(#z) .rw-row{display:flex;gap:8px;width:100%;margin-top:18px}
+html body:not(#z) .rw-go{all:unset;flex:1;box-sizing:border-box;height:50px;display:grid;place-items:center;font:20px/1 Bungee,sans-serif!important;color:#ffd36b;background:#1d1528;box-shadow:inset 0 0 0 3px #ffd36b,0 4px 0 #07040a;cursor:pointer}
+html body:not(#z) .rw-go.y{background:#ffd36b;color:#2a1c00;font:14px/1 'Press Start 2P',monospace!important;box-shadow:inset 0 -4px 0 #c99a2a,0 4px 0 #07040a}
+html body:not(#z) .rw-go.dk{flex:.6;font:11px/1 'Press Start 2P',monospace!important;color:#e9d9ff;box-shadow:inset 0 0 0 2px #5a4a6e,0 4px 0 #07040a}
+html body:not(#z) .rw-go:active{transform:translateY(3px);box-shadow:inset 0 0 0 3px #ffd36b}
+html body:not(#z) .rw-q{font:19px/1.15 VT323,monospace;color:#cdbbe6;margin:14px 6px 0}
+html body:not(#z) .rw-un{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+html body:not(#z) .rw-un .chip{font:8px/1.4 'Press Start 2P',monospace!important;background:#2a1f38;color:#ffd36b;border-radius:0;padding:6px 8px;box-shadow:inset 0 0 0 2px #5a4a6e}
+html body:not(#z) .rw-lvc{width:min(60vw,236px)}
+html body:not(#z) .rw-lv .btc-a.rw-me{overflow:hidden;background:#33244a}
+html body:not(#z) .rw-lv .rw-me>*,html body:not(#z) .rw-lv .rw-me img,html body:not(#z) .rw-lv .rw-me video,html body:not(#z) .rw-lv .rw-me svg{width:100%!important;height:100%!important;object-fit:cover;display:block}
+html body:not(#z) .rw-lv .btc-n{font:7cqw/10cqw 'Press Start 2P',monospace!important}
+html body:not(#z) .rw-lv .btc-d{white-space:normal!important;gap:2.5cqw}
+html body:not(#z) .rw-lv .rw-tt{font:9.5cqw/1 Bungee,sans-serif!important;color:#fff;display:block}
+html body:not(#z) .rw-lv .btc-d small{font:4.4cqw/1.3 'Press Start 2P',monospace!important;color:#ffd36b}
+html body:not(#z) .rw-lv .btc-d small .num{font:inherit!important}
+html body:not(#z) .rw-hand{display:flex;justify-content:center;align-items:flex-end;gap:6px;width:100%;margin-top:6px;min-height:200px}
+html body:not(#z) .rw-pk{all:unset;width:30%;cursor:pointer;transition:transform .15s steps(3)}
+html body:not(#z) .rw-pk.on{width:34%;transform:translateY(-16px)}
+html body:not(#z) .rw-pk:not(.on){filter:brightness(.7)}
+html body:not(#z) .rw-pk .btc-n{font-size:7cqw}
+html body:not(#z) .rw-det b{display:block;font:20px/1.1 Bungee,sans-serif!important;color:#fff;margin:6px 0 8px}
+html body:not(#z) .rw-det small{display:block;font:8px/1.4 'Press Start 2P',monospace;color:#8f7ca8}
+html body:not(#z) .rw-det small .num{font:inherit}
+html body:not(#z) .rw-det p{font:19px/1.1 VT323,monospace;color:#e9d9ff;margin:0 0 8px}
+html body:not(#z) .rw-ft{font:8px/1.4 'Press Start 2P',monospace;color:#8f7ca8;margin:16px 0 0}
+/* b359: rituals (R2) — the morning loadout and the evening DAY CLEAR, full-screen */
+html body:not(#z) .modal.rt{place-items:stretch;background:#140d1c}
+html body:not(#z) .modal.rt .rt-c{position:relative;display:block;max-width:520px;width:100%;margin:0 auto;max-height:none;height:100%;box-sizing:border-box;border-radius:0;background:#140d1c;padding:0 14px calc(env(safe-area-inset-bottom) + 18px);overflow:auto;border:0;box-shadow:none;color:#fff;animation:none}
+html body:not(#z) .rt-hd{position:relative;margin:0 -14px;padding:calc(env(safe-area-inset-top) + 18px) 16px 16px;min-height:150px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;background:linear-gradient(#140d1c00 30%,#140d1c),var(--bg) center 60%/cover;image-rendering:pixelated}
+html body:not(#z) .rt-x{all:unset;position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 8px);width:32px;height:32px;display:grid;place-items:center;font:14px/1 'Press Start 2P',monospace;color:#fff;background:#07040a99;cursor:pointer;z-index:2}
+html body:not(#z) .rt-id{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+html body:not(#z) .rt-id.r{align-items:flex-end;text-align:right;flex:1}
+html body:not(#z) .rt-nm{font:28px/1 Bungee,sans-serif!important;color:#fff;background:#ffd36b;color:#2a1c00;padding:4px 10px 2px;transform:skewX(-8deg);box-shadow:0 3px 0 #07040a}
+html body:not(#z) .rt-tl{font:8px/1.4 'Press Start 2P',monospace;color:#ffd36b;background:#07040acc;padding:4px 6px}
+html body:not(#z) .rt-tl .num{font:inherit}
+html body:not(#z) .rt-st{display:inline-flex;align-items:center;gap:6px;font:9px/1 'Press Start 2P',monospace;color:#ffd36b;background:#2a1c00e6;padding:6px 8px;box-shadow:inset 0 0 0 2px #ffd36b}
+html body:not(#z) .rt-st .num{font:inherit}
+html body:not(#z) .rt-st .px-i{width:14px;height:14px}
+html body:not(#z) .rt-id small{font:8px/1.4 'Press Start 2P',monospace;color:#cdbbe6;background:#07040acc;padding:3px 5px}
+html body:not(#z) .rt-clr{font:32px/.95 Bungee,sans-serif!important;color:#ffd36b;text-shadow:0 3px 0 #b23a2a,0 6px 0 #07040a}
+html body:not(#z) .rt-pic{flex:none;width:92px;height:110px;overflow:hidden;background:#33244a;box-shadow:0 0 0 3px #ffd36b,0 0 0 6px #07040a}
+html body:not(#z) .rt-pic>*{width:100%!important;height:100%!important;object-fit:cover}
+html body:not(#z) .rt-box{margin-top:14px;padding:12px;background:#1d1528;box-shadow:inset 0 0 0 2px #ffd36b,0 4px 0 #07040a}
+html body:not(#z) .rt-bh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+html body:not(#z) .rt-bh b{font:18px/1 Bungee,sans-serif!important;color:#7dffa8}
+html body:not(#z) .rt-bh small{font:15px/1 VT323,monospace;color:#8f7ca8}
+html body:not(#z) .rt-bh .rt-xp{font:30px/1 'Jersey 25',monospace!important;color:#7dffa8}
+html body:not(#z) .rt-bar{display:grid;grid-template-columns:28px 1fr 74px;align-items:center;gap:8px;margin-top:8px}
+html body:not(#z) .rt-bar em{font:15px/1 Bungee,sans-serif;font-style:normal;color:#cdbbe6}
+html body:not(#z) .rt-bar>b{font:9px/1 'Press Start 2P',monospace;color:#fff;text-align:right;font-weight:400}
+html body:not(#z) .rt-seg{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+html body:not(#z) .rt-seg button{all:unset;height:20px;background:#0b0710;box-shadow:inset 0 0 0 2px #3a2d4c;cursor:pointer}
+html body:not(#z) .rt-seg button.f{background:var(--c);box-shadow:inset 0 -4px 0 #0005}
+html body:not(#z) .rt-buff{margin-top:12px;padding:8px;font:8px/1.4 'Press Start 2P',monospace;color:#7dffa8;box-shadow:inset 0 0 0 2px #2f6b4a;background:#0f2418}
+html body:not(#z) .rt-lbl{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px}
+html body:not(#z) .rt-lbl b{font:9px/1 'Press Start 2P',monospace;color:#ffd36b;font-weight:400}
+html body:not(#z) .rt-lbl>button{all:unset;font:8px/1 'Press Start 2P',monospace;color:#cdbbe6;padding:6px 8px;box-shadow:inset 0 0 0 2px #5a4a6e;cursor:pointer}
+html body:not(#z) .rt-q{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;background:#1d1528;box-shadow:inset 0 0 0 2px #3a2d4c}
+html body:not(#z) .rt-q.on{box-shadow:inset 0 0 0 2px #ffd36b,0 3px 0 #07040a}
+html body:not(#z) .rt-q .rt-qa{width:36px;height:36px;font-size:20px;background:#2a1f38;box-shadow:inset 0 0 0 2px #5a4a6e;flex:none}
+html body:not(#z) .rt-qm{flex:1;min-width:0}
+html body:not(#z) .rt-qm small{display:block;font:7px/1 'Press Start 2P',monospace;color:#ffd36b;margin-bottom:5px}
+html body:not(#z) .rt-qm input{all:unset;display:block;width:100%;font:20px/1.1 VT323,monospace;color:#fff}
+html body:not(#z) .rt-qm input::placeholder{color:#6f5d86}
+html body:not(#z) .rt-q>b{font:22px/1 'Jersey 25',monospace;color:#7dffa8;font-weight:400}
+html body:not(#z) .rt-go{all:unset;display:grid;place-items:center;box-sizing:border-box;width:100%;height:54px;margin-top:20px;font:22px/1 Bungee,sans-serif!important;color:#ffd36b;background:#1d1528;box-shadow:inset 0 0 0 3px #ffd36b,0 4px 0 #07040a;cursor:pointer}
+html body:not(#z) .rt-go:disabled{opacity:.45;cursor:default}
+html body:not(#z) .rt-go:active:not(:disabled){transform:translateY(3px)}
+html body:not(#z) .rt-ft{font:15px/1.2 VT323,monospace;color:#8f7ca8;text-align:center;margin:10px 0 0}
+html body:not(#z) .rt-lv{margin-bottom:10px}
+html body:not(#z) .rt-lv i{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;height:12px}
+html body:not(#z) .rt-lv u{background:#0b0710;box-shadow:inset 0 0 0 1px #3a2d4c}
+html body:not(#z) .rt-lv u.f{background:#6cc6ff;box-shadow:none}
+html body:not(#z) .rt-lv u.n{background:#7dffa8;box-shadow:none}
+html body:not(#z) .rt-lv small{display:block;text-align:right;font:15px/1 VT323,monospace;color:#8f7ca8;margin-top:4px}
+html body:not(#z) .rt-r{display:flex;align-items:center;gap:10px;padding:5px 0;font:19px/1 VT323,monospace;color:#fff}
+html body:not(#z) .rt-r .px-i{width:20px;height:20px;flex:none}
+html body:not(#z) .rt-r span{flex:1;min-width:0}
+html body:not(#z) .rt-r b{font:22px/1 'Jersey 25',monospace;color:#7dffa8;font-weight:400}
+html body:not(#z) .rt-r.hp b{color:#ff6b6b}
+html body:not(#z) .rt-sub{font:7px/1 'Press Start 2P',monospace;color:#ffd36b;margin:10px 0 6px}
+html body:not(#z) .rt-items{display:flex;flex-wrap:wrap;gap:6px}
+html body:not(#z) .rt-items button{all:unset;display:flex;align-items:center;gap:6px;padding:5px 8px;background:#140d1c;box-shadow:inset 0 0 0 2px var(--c,#3a2d4c);font:16px/1 VT323,monospace;color:#e9d9ff;cursor:pointer;max-width:100%}
+html body:not(#z) .rt-items button.new{box-shadow:inset 0 0 0 2px #ffd36b;color:#ffd36b}
+html body:not(#z) .rt-items .px-i{width:20px;height:20px}
+html body:not(#z) .rt-items span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body:not(#z) .rt-stars{display:flex;gap:4px}
+html body:not(#z) .rt-stars button{all:unset;font:24px/1 'Press Start 2P',monospace;color:#3a2d4c;cursor:pointer;padding:2px}
+html body:not(#z) .rt-stars button.on{color:#ffd36b;text-shadow:0 2px 0 #07040a}
+html body:not(#z) .rt-party{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+html body:not(#z) .rt-party>button,html body:not(#z) .rt-add{all:unset;display:flex;flex-direction:column;align-items:center;gap:4px;width:48px;cursor:pointer}
+html body:not(#z) .rt-party>button b{width:44px;height:44px;display:grid;place-items:center;font:18px/1 Bungee,sans-serif;color:#8f7ca8;background:#1d1528;box-shadow:inset 0 0 0 2px #3a2d4c}
+html body:not(#z) .rt-party>button.on b{color:#2a1c00;background:#ffd36b;box-shadow:inset 0 -4px 0 #c99a2a}
+html body:not(#z) .rt-party small{font:6px/1 'Press Start 2P',monospace;color:#8f7ca8;max-width:48px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body:not(#z) .rt-add input{all:unset;width:44px;height:44px;box-sizing:border-box;text-align:center;font:18px/1 VT323,monospace;color:#fff;background:#140d1c;box-shadow:inset 0 0 0 2px #3a2d4c}
+html body:not(#z) .rt-win{all:unset;display:block;box-sizing:border-box;width:100%;margin-top:16px;padding:12px;font:20px/1 VT323,monospace;color:#fff;background:#1d1528;box-shadow:inset 0 0 0 2px #ffd36b}
+html body:not(#z) .rt-win::placeholder{color:#8f7ca8}
+html body:not(#z) .modal.rt .rt-c::before{display:none}
+html body:not(#z) .rt-hd:not(.ev) .rt-x{right:auto;left:12px}
+html body:not(#z) .rt-hd:not(.ev){padding-top:calc(env(safe-area-inset-top) + 50px)}
+html body:not(#z) .rt-q .rt-qa select{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+html body:not(#z) .rt-qm input{background:none!important;border:0!important;padding:0!important;height:auto;min-height:0;box-shadow:none!important}
+html body:not(#z) .rt-items em{font:20px/1 'Jersey 25',monospace;font-style:normal;color:#8f7ca8;align-self:center;padding:0 4px}
+html body:not(#z) .rw-lv .rw-tt{font-size:7.6cqw!important;white-space:nowrap}
+html body:not(#z) .rw-lv .btc-d small{font:10cqw/1 VT323,monospace!important;color:#ffd36b}
+html body:not(#z) .rw-lv .btc-d small .num{font:inherit!important}
+html body:not(#z) .rw-pk{width:31%}
+html body:not(#z) .rw-pk.on{width:37%}
+html body:not(#z) .rw-cd .btc-n{font-family:'Press Start 2P',monospace!important;font-size:6cqw!important;font-weight:400!important}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -3134,7 +3272,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b358';
+const BUILD='b359';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -4649,18 +4787,25 @@ function petAvatar(){ const d=ensureDay(curDay); if(curDay===TODAY && !d.checkin
 /* morning check-in */
 let ciStep=0, ciFeel=null;
 function openCheckin(){ ciStep=0; ciFeel=null; ciSleep=null; renderCheckin(); }
+/* b359: morning ritual, canvas R2a — a loadout before the day: status (energy, sleep), today's Top 3 equipped, DEPLOY. Same data as the old 3-step check-in. */
+const CI_EN=['EMPTY','MEH','OK','READY','LOCKED IN'];
 function renderCheckin(){
   let m=document.getElementById('ci'); if(!m){ m=document.createElement('div'); m.id='ci'; document.body.appendChild(m); }
-  const d=ensureDay(TODAY), hr=new Date().getHours(), greet = hr<12?'Morning':hr<17?'Afternoon':'Evening';
-  const y=S.days[addDays(TODAY,-1)]; const carry = y? y.top3.filter(t=>t.text.trim()&&!t.done) : [];
-  const lvl=levelFor(computeXP());
-  const steps=[
-    `<h2 style="font-size:22px">${greet}, Tega.</h2><div class="sub" style="margin-bottom:12px">${esc(pick(QUOTES.morning,hr))}</div><div class="tag" style="margin-bottom:8px">How's the energy?</div><div class="feel">${[['😴','Running on empty'],['😐','Meh'],['🙂','Alright'],['💪','Ready'],['🔥','Locked in']].map(([e,l],i)=>`<button class="${ciFeel===i?'on':''}" onclick="ciFeel=${i};renderCheckin()"><span>${e}</span><small>${l}</small></button>`).join('')}</div><div class="tag" style="margin:14px 0 8px">Sleep last night</div><div class="feel sleep">${SLEEP.map((l,i)=>`<button class="${ciSleep===i?'on':''}" onclick="ciSleep=${i};renderCheckin()"><small>${l}</small></button>`).join('')}</div>${ciFeel!==null?`<div class="quip" style="margin-top:10px">“${esc(['Low battery is fine. Pick the smallest Top 3 you\'ve ever written.','Meh days are where streaks are made. Keep it light.','Alright is enough. Three real things.','Then let\'s make it count — money one first.','Don\'t waste it. Big swing today.'][ciFeel])}”</div>`:''}`,
-    `<h2 style="font-size:22px">Today's Top 3</h2><div class="sub" style="margin-bottom:10px">Each one pushes a track. If none touch money (📸 ⚙️ 🔥), rewrite one.</div><div class="stack">${d.top3.map((t,i)=>`<div class="t3"><div class="n">${i+1}</div><input type="text" placeholder="${['The money one','The build one','The life one'][i]}" value="${esc(t.text)}" onchange="S.days[TODAY].top3[${i}].text=this.value;commit({skipXp:true})">${trackSelect(t.track,`S.days[TODAY].top3[${i}].track=this.value;commit({skipXp:true})`)}</div>`).join('')}</div>`,
-    `<h2 style="font-size:22px">Lock it in.</h2><div class="sub" style="margin-bottom:10px">One tap. +25 vibe, +15 XP, and he's yours for the day.</div><div class="row" style="gap:12px;align-items:center"><div class="avatar" style="cursor:default">${avatarSVG(stageOf(lvl),'hype',110,S.evo||{})}</div><div><div class="quip">“${esc(pick(QUOTES.checkin,hr))}”</div><div class="sub" style="margin-top:6px">${d.top3.filter(t=>t.text.trim()).length}/3 written · energy ${ciFeel!==null?['😴','😐','🙂','💪','🔥'][ciFeel]:'—'}</div></div></div>`,
-  ];
-  m.className='modal'; m.innerHTML=`<div class="card ci-card"><div class="row between" style="margin-bottom:8px"><span class="tag" style="color:var(--accent2)">Daily check-in · ${ciStep+1}/3</span><button class="x" onclick="closeCheckin()">✕</button></div>${steps[ciStep]}
-    <div class="row between" style="margin-top:14px">${ciStep>0?`<button class="btn ghost sm" onclick="ciStep--;renderCheckin()">‹ Back</button>`:'<span></span>'}${ciStep<2?`<button class="btn" onclick="ciStep++;renderCheckin()" ${ciStep===0&&ciFeel===null?'disabled':''}>Next ›</button>`:`<button class="btn good" onclick="finishCheckin()">☀️ Start the day</button>`}</div></div>`;
+  const d=ensureDay(TODAY), now=new Date(), y=S.days[addDays(TODAY,-1)], carry=y?y.top3.filter(t=>t.text.trim()&&!t.done):[], lvl=levelFor(computeXP()), st=streaks().daily, rest=TODAY>=WL_().from?Math.min(3,wlGap(TODAY)):0;
+  const seg=(v,col,set,lab)=>`<span class="rt-seg">${[0,1,2,3,4].map(i=>`<button class="${v!=null&&i<=v?'f':''}" style="--c:${col}" onclick="${set}=${i};renderCheckin()" aria-label="${lab[i]}"></button>`).join('')}</span>`;
+  m.className='modal rt'; m.innerHTML=`<div class="rt-c td1">
+    <div class="rt-hd" style="--bg:url(${(PXW.arena_forest||{}).src||''})"><button class="rt-x" onclick="closeCheckin()" aria-label="Close">✕</button>
+      <div class="rt-id"><b class="rt-nm">${esc((ME.name||'Tega').toUpperCase())}</b><span class="rt-tl">${esc(String(titleNow()||titleOf(lvl)).toUpperCase())} · LV <span class="num">${lvl}</span></span>${st>1?`<span class="rt-st">${pxImg('ck_daily','px-i')}${st}-DAY STREAK</span>`:''}<small>${now.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase()} · ${now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toUpperCase()}</small></div>
+      <div class="rt-pic">${meArt(92)}</div></div>
+    <div class="rt-box"><div class="rt-bh"><b>STATUS</b><small>tap to set</small></div>
+      <div class="rt-bar"><em>EN</em>${seg(ciFeel,'#7dffa8','ciFeel',CI_EN)}<b>${ciFeel!=null?CI_EN[ciFeel]:'—'}</b></div>
+      <div class="rt-bar"><em>SL</em>${seg(ciSleep,'#6cc6ff','ciSleep',SLEEP)}<b>${ciSleep!=null?SLEEP[ciSleep]:'—'}</b></div>
+      ${rest?`<div class="rt-buff">✦ WELL RESTED · +${rest*15}% XP TODAY</div>`:''}</div>
+    <div class="rt-lbl"><b>EQUIP · TODAY’S TOP 3</b>${carry.length&&d.top3.some(t=>!t.text.trim())?`<button onclick="ciCarry()">↺ YESTERDAY</button>`:''}</div>
+    ${d.top3.map((t,i)=>`<div class="rt-q ${t.text.trim()?'on':''}"><label class="mq-tr rt-qa" aria-label="Area">${T[t.track]?T[t.track].icon:'＋'}${trackSelect(t.track,`S.days[TODAY].top3[${i}].track=this.value;commit({skipXp:true});renderCheckin()`)}</label>
+      <div class="rt-qm"><small>${['I · MONEY MOVE','II · BUILD','III · LIFE'][i]}</small><input type="text" placeholder="tap to equip" value="${esc(t.text)}" onchange="S.days[TODAY].top3[${i}].text=this.value;commit({skipXp:true})"></div><b class="num">+${RULES.mainP}</b></div>`).join('')}
+    <button class="rt-go" onclick="finishCheckin()" ${ciFeel==null?'disabled':''}>▶ DEPLOY</button>
+    <p class="rt-ft">${ciFeel==null?'set your energy first':`+${XP.checkin} XP for checking in · each Top 3 done = a card`}</p></div>`;
 }
 function ciCarry(){ const d=ensureDay(TODAY); const y=S.days[addDays(TODAY,-1)]; const carry=y.top3.filter(t=>t.text.trim()&&!t.done); let i=0; for(const t of d.top3){ if(!t.text.trim() && carry[i]){ t.text=carry[i].text; t.track=carry[i].track; i++; } } commit({skipXp:true}); renderCheckin(); }
 function closeCheckin(){ const m=document.getElementById('ci'); if(m) m.remove(); }
@@ -4922,16 +5067,13 @@ function levelScene(lvl){ sprPlay('levelup'); try { SFX.play('level'); } catch(e
   const evo=lvl%5===0 && lvl<MAXLVL, ri=ringIdxAt(lvl), bi=bgIdxAt(lvl), stage=stageOf(lvl), un=[];
   if (ri>=0) un.push(`<span class="chip"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${RINGS[ri].css};margin-right:6px;vertical-align:-1px"></i>${esc(RINGS[ri].name)} ring</span>`);
   if (bi>=0) un.push(`<span class="chip">🖼️ ${esc(BGS[bi].name)} background</span>`);
-  if (evo) un.push(`<span class="chip" style="background:var(--gold);color:#1a1200">⚡ Evolution</span>`);
-  m.className='lvs'; m.onclick=null; m.dataset.at=Date.now();
-  m.innerHTML=`<div class="lvs-rays"></div><div class="lvs-in"><div class="tag" style="letter-spacing:.3em;color:#fff;opacity:.8">${lvl>=MAXLVL?'MAX LEVEL':evo?'EVOLUTION':'LEVEL UP'}</div>
-    <div class="lvs-n num">${lvl}</div>
-    <div class="avatar ringed lvs-av" style="cursor:default;--ringc:${ringCss(lvl)}">${lvsAvatar(stage)}</div>
-    <h2 style="font-size:24px;color:#fff;margin-top:14px">${esc(titleOf(lvl))}</h2>
-    ${un.length?`<div class="row" style="gap:6px;justify-content:center;margin-top:12px">${un.join('')}</div>`:''}
-    <div class="quip" style="color:#fff;opacity:.85;margin-top:14px">${esc(pick(lvl>=MAXLVL?['there is no next level. you finished the game. log off.']:evo?['new form unlocked. don’t make it weird.','he evolved. the group chat is not ready.','character development. literally.']:['number went up. that’s the whole plot.','level '+lvl+'. act like you’ve been here before.','ok ok ok. we see you.','he’s him. slightly more than yesterday.'],lvl))}</div>
-    ${evo&&!(S.evo||{})[stage]?`<button class="btn" style="margin-top:18px" onclick="document.getElementById('lvs').remove();openEvo(${stage})">Choose your evolution</button>`:''}
-    <button class="btn lvs-go" style="margin-top:22px" onclick="lvsClose()">Continue</button></div>`;
+  const top=STATS.map(([k])=>[k,Math.round(+statNow(k)||0)]).sort((a,b)=>b[1]-a[1]);
+  m.className='lvs rw td1'; m.onclick=null; m.dataset.at=Date.now(); m.style.setProperty('--rc','#f5c542');
+  m.innerHTML=`<div class="rw-in"><h2 class="rw-h">${lvl>=MAXLVL?'MAX LEVEL!':evo?'EVOLVED!':'LEVEL UP!'}</h2>
+    <div class="rw-c rw-lvc">${rwCard(3, `<span class="btc-a rw-me">${lvsAvatar(stage)}</span>`, (ME.name||'Tega').toUpperCase(), `<b class="rw-tt">${esc(String(titleOf(lvl)).toUpperCase())}</b><small>LV <span class="num">${lvl}</span> · ${top[0][0]} <span class="num">${top[0][1]}</span></small>`, '', 'rw-lv')}</div>
+    ${un.length?`<div class="rw-box rw-un">${un.join('')}</div>`:''}
+    <p class="rw-q">${esc(pick(lvl>=MAXLVL?['there is no next level. you finished the game. log off.']:evo?['new form unlocked. don’t make it weird.','he evolved. the group chat is not ready.','character development. literally.']:['number went up. that’s the whole plot.','level '+lvl+'. act like you’ve been here before.','ok ok ok. we see you.','he’s him. slightly more than yesterday.'],lvl))}</p>
+    <div class="rw-row">${evo&&!(S.evo||{})[stage]?`<button class="rw-go dk" onclick="document.getElementById('lvs').remove();openEvo(${stage})">EVOLVE</button>`:''}<button class="rw-go lvs-go" onclick="lvsClose()">CONTINUE ▶</button></div></div>`;
   confetti(); setTimeout(confetti,500);
 }
 /* ---------- idle: small movements so he feels alive ---------- */
@@ -7517,18 +7659,27 @@ function dFromKR(k,on){ try { const D=ensureDatum(), w=new Set(krWords(k.text));
 
 
 /* ===================== Phase 5 · polish: close the day, post links, travel, speed ===================== */
-function closeDayOpen(){ let m=document.getElementById('cday'); if(!m){ m=document.createElement('div'); m.id='cday'; m.addEventListener('click',e=>{ if(e.target===m) m.remove(); }); document.body.appendChild(m); }
-  const d=ensureDay(TODAY), win=S.wins.find(w=>w.d===TODAY);
-  m.className='modal'; m.innerHTML=`<div class="card"><div class="row between"><h2 style="font-size:20px">🌙 Close the day</h2><button class="x" onclick="document.getElementById('cday').remove()">✕</button></div>
-    ${(()=>{ const H=hitsToday(), xp=dayXpFor(TODAY); return `<div class="cd-hits"><div class="row between"><span class="tag">Today you hit</span><b class="num" style="color:var(--good)">+${xp} XP</b></div>${H.length?`<div class="cd-hl">${H.map(h=>`<span class="hp-${h.k}">${h.ic} ${esc(h.t)}</span>`).join('')}</div>`:'<div class="sub" style="font-size:12px">No hits yet.</div>'}</div>`; })()}
-    <div class="tag" style="margin:12px 0 6px">How did today feel?</div>
-    <div class="mm-vibe">${['😩','😐','🙂','🔥'].map((v,i)=>`<button class="${d.close?.feel===i?'on':''}" onclick="closeDaySet(${i})">${v}</button>`).join('')}</div>
-    <div class="tag" style="margin:14px 0 6px">Saw anyone today?</div>
-    <div class="cd-saw" id="cdSaw">${(()=>{ const seen=((S.circle||{}).saw||{})[TODAY]||[]; return socTop(8).map(p=>`<button type="button" class="${seen.includes(p.name)?'on':''}" data-n="${esc(p.name)}" onclick="this.classList.toggle('on')">${esc(p.name)}</button>`).join('')+`<input class="inp" id="cdSawNew" placeholder="＋ someone" autocomplete="off">`; })()}</div>
-    <div class="tag" style="margin:14px 0 6px">One win</div>
-    <input id="cdWin" class="inp" style="width:100%;box-sizing:border-box" placeholder="small counts" value="${esc(win?win.text:'')}">
-    <button class="btn good" style="width:100%;justify-content:center;margin-top:12px" onclick="closeDaySave()">Close it out</button></div>`; }
-function closeDaySet(i){ const d=ensureDay(TODAY); d.close={...(d.close||{}), feel:i}; document.querySelectorAll('#cday .mm-vibe button').forEach((b,j)=>b.classList.toggle('on',j===i)); }
+/* b359: evening ritual, canvas R2b — DAY CLEAR: what today earned (adds up to the +XP), what dropped, rate it, who you saw, one win. */
+function closeDayOpen(){ let m=document.getElementById('cday'); if(!m){ m=document.createElement('div'); m.id='cday'; document.body.appendChild(m); }
+  const k=TODAY, d=ensureDay(k), win=S.wins.find(w=>w.d===k), now=new Date(), xp=dayXpFor(k), tot=computeXP(), lvl=levelFor(tot), mx=lvl>=MAXLVL, lo=xpForLevel(lvl), hi=xpForLevel(lvl+1), segs=mx?20:Math.round(clamp((tot-lo)/Math.max(1,hi-lo),0,1)*20), segT=mx?0:Math.min(segs,Math.round(clamp(xp/Math.max(1,hi-lo),0,1)*20));
+  const t=d.top3.filter(x=>x.done).length, h=Object.values(d.habits||{}).filter(Boolean).length, hb=S.habits.length&&h>=habitNeed(d)?XP.dayBonus:0, base=t*XP.top3+h*XP.habit+hb+(d.checkin?XP.checkin:0), q=questsDoneOn(k), qx=q.reduce((s,x)=>s+(QSIZE[x.size]?.xp||0),0), wn=S.wins.filter(w=>w.d===k).length;
+  const rows=[['ck_main','Top 3',`${t} done`,t*XP.top3],['ck_daily','Dailies',`${h} of ${S.habits.length}`,h*XP.habit+hb],['ck_checkin','Check-in','',d.checkin?XP.checkin:0],['ck_side','Quests',`${q.length} done`,qx],['ck_win','Wins',`${wn}`,wn*XP.win],['fx_charge','Bonuses','',rareXp(k,base)+rpgAdj(k,base)]].filter(r=>r[3]);
+  const W=(()=>{ try { const B=wkBoss(); return B.none?null:{n:vilShort(B), dmg:(B.plays||[]).filter(p=>p.on===k).reduce((s,p)=>s+p.dmg,0)}; } catch(e){ return null; } })();
+  const R=R_(), chests=Object.entries(R.chests||{}).filter(([,c])=>c.d===k), gear=GR_().bag.filter(x=>x.got===k), seen=((S.circle||{}).saw||{})[k]||[], feel=d.close?.feel;
+  m.className='modal rt'; m.innerHTML=`<div class="rt-c td1">
+    <div class="rt-hd ev" style="--bg:url(${(PXW.arena_night||{}).src||''})"><button class="rt-x" onclick="document.getElementById('cday').remove()" aria-label="Close">✕</button>
+      <div class="rt-pic">${meArt(92)}</div><div class="rt-id r"><b class="rt-clr">DAY<br>CLEAR!</b><small>${now.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase()} · ${now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toUpperCase()}</small></div></div>
+    <div class="rt-box"><div class="rt-bh"><b>EXP</b><b class="num rt-xp">+${xp}</b></div>
+      <div class="rt-lv"><i>${[...Array(20)].map((_,i)=>`<u class="${i<segs-segT?'f':i<segs?'n':''}"></u>`).join('')}</i><small class="num">${mx?'MAX LEVEL':`${Math.max(0,hi-tot).toLocaleString()} XP TO LV ${lvl+1}`}</small></div>
+      ${rows.map(r=>`<div class="rt-r">${pxImg(r[0],'px-i')}<span>${r[1]}${r[2]?` · ${r[2]}`:''}</span><b class="num">+${r[3]}</b></div>`).join('')||'<div class="rt-r"><span>Nothing yet — still time.</span></div>'}
+      ${W&&W.dmg?`<div class="rt-r hp">${pxImg('fx_slash_a','px-i')}<span>${esc(W.n)} took a hit</span><b class="num">−${W.dmg} HP</b></div>`:''}
+      ${chests.length||gear.length?`<div class="rt-sub">ITEMS OBTAINED</div><div class="rt-items">${chests.sort((a,b)=>!!a[1].open-!!b[1].open).slice(0,4).map(([ck,c])=>`<button class="${c.open?'':'new'}" onclick="${c.open?'':`document.getElementById('cday').remove();chestOpen('${ck}')`}">${pxImg('chest_'+'CREL'[Math.min(3,c.min||0)],'px-i')}<span>${esc(c.src)}</span></button>`).join('')}${gear.map(g=>`<button onclick="document.getElementById('cday').remove();gItemOpen('${g.id}')" style="--c:${RW_C[g.r]}">${gIcon(g,'px-i')}<span>${esc(grName(g))}</span></button>`).slice(0,2).join('')}${chests.length+gear.length>6||chests.length>4||gear.length>2?`<em class="num">+${Math.max(0,chests.length-4)+Math.max(0,gear.length-2)}</em>`:''}</div>`:''}</div>
+    <div class="rt-lbl"><b>RATE THE DAY</b><span class="rt-stars">${[0,1,2,3].map(i=>`<button class="${feel!=null&&i<=feel?'on':''}" onclick="closeDaySet(${i})" aria-label="${i+1} of 4">★</button>`).join('')}</span></div>
+    <div class="rt-lbl"><b>PARTY TODAY</b></div>
+    <div class="cd-saw rt-party" id="cdSaw">${socTop(6).map(p=>`<button type="button" class="${seen.includes(p.name)?'on':''}" data-n="${esc(p.name)}" onclick="this.classList.toggle('on')"><b>${esc(p.name.slice(0,1).toUpperCase())}</b><small>${esc(p.name.split(' ')[0])}</small></button>`).join('')}<label class="rt-add"><input class="inp" id="cdSawNew" placeholder="＋" autocomplete="off" aria-label="Add someone"><small>ADD</small></label></div>
+    <input id="cdWin" class="inp rt-win" placeholder="One win today…" value="${esc(win?win.text:'')}" maxlength="140">
+    <button class="rt-go" onclick="closeDaySave()">CONTINUE ▶</button></div>`; }
+function closeDaySet(i){ const d=ensureDay(TODAY); d.close={...(d.close||{}), feel:i}; document.querySelectorAll('#cday .rt-stars button').forEach((b,j)=>b.classList.toggle('on',j<=i)); }
 function closeDaySave(){ const d=ensureDay(TODAY), t=(document.getElementById('cdWin')?.value||'').trim(); d.close={...(d.close||{}), at:new Date().toTimeString().slice(0,5)};
   if (t){ const w=S.wins.find(w=>w.d===TODAY); if (w) w.text=t; else S.wins.push({id:uid(), d:TODAY, text:t}); }
   try { const names=[...document.querySelectorAll('#cdSaw button.on')].map(b=>b.dataset.n), nw=(document.getElementById('cdSawNew')?.value||'').split(',').map(x=>x.trim()).filter(Boolean); socSawToday(names.concat(nw)); } catch(e){}
@@ -8369,14 +8520,33 @@ function chestRoll(key, i){ const c=R_().chests[key], P=perks(); const r=hashN(k
 function chestsWaiting(){ return Object.entries(R_().chests).filter(([k,c])=>!c.open); }
 function chestOpen(key){ const R=R_(), c=R.chests[key]; if (!c || c.open) return; if (/^rv:/.test(key)) return draftOpen(key); const N=perks().lucky?2:1, got=[]; for (let i=0;i<N;i++){ const it=chestRoll(key,i); got.push(it); R.loot.push({...it, d:TODAY, src:c.src, k:key}); } let gi=null; try { gi=gChestDrop(key); } catch(e){} c.open=TODAY; window.__quietPop=1; commit({skipXp:true});
   let m=document.getElementById('chestm'); if (!m){ m=document.createElement('div'); m.id='chestm'; document.body.appendChild(m); }
-  m.className='chestm'; m.innerHTML=`<div class="chest-in"><div class="tag" style="color:#fff;opacity:.7">${esc(c.src)}</div><div class="chest-box">${pxImg('chest_'+'CREL'[Math.max(...got.map(g=>g.r))],'chest-px')||'🎁'}</div><div class="chest-items">${got.map((it,i)=>`<div class="chest-it" style="--rc:${LOOT_R[it.r][1]};animation-delay:${.9+i*.35}s"><span>${it.ic}</span><b>${esc(it.n)}</b><small>${LOOT_R[it.r][0]} · +${LOOT_GOLD[it.r]} 💰</small></div>`).join('')}${gi?`<div class="chest-it gr-drop" style="--rc:${LOOT_R[gi.r][1]};animation-delay:${.9+got.length*.35}s" onclick="document.getElementById('chestm').remove();gItemOpen('${gi.id}')">${gIcon(gi,'gr-ci')}<b>${esc(grName(gi))}</b><small>${LOOT_R[gi.r][0]} · ${esc(gearSet(gi.a).set)} gear</small></div>`:''}</div><button class="btn" style="margin-top:20px" onclick="document.getElementById('chestm').remove();render()">Nice</button></div>`;
-  setTimeout(()=>{ if (got.some(g=>g.r>=2)) confetti(); }, 1000); }
+  const best=got.reduce((a,b)=>b.r>a.r?b:a), r=gi?gi.r:best.r, rest=gi?got:got.filter(x=>x!==best), close=`document.getElementById('chestm').remove();render()`;
+  const card=gi?`<button class="rw-tap" onclick="document.getElementById('chestm').remove();gItemOpen('${gi.id}')" aria-label="Open ${esc(grName(gi))}">${rwCard(gi.r, gIcon(gi,'btc-a'), grName(gi), `${esc(gearSet(gi.a).set)} set<br>+${Math.round(GEAR_R[gi.r].xp*100)}% XP`, String((GEAR_SLOTS.find(x=>x[0]===gi.s)||[,''])[1]).toUpperCase())}</button>`
+    :rwCard(best.r, `<span class="btc-a rw-em">${best.ic}</span>`, best.n, `+${LOOT_GOLD[best.r]} gold`, 'LOOT');
+  m.className='chestm rw td1'; m.style.setProperty('--rc',RW_C[r]); m.innerHTML=`<div class="rw-in"><h2 class="rw-h">${['LOOT!','RARE!','EPIC!','LEGENDARY!'][r]}</h2><div class="rw-c">${card}</div>
+    <div class="rw-box rw-src">${pxImg('chest_'+'CREL'[r],'rw-ci')}<div><b>FROM ${esc(String(c.src||'').toUpperCase())}</b><small>${esc(nice(TODAY).toUpperCase())}</small></div></div>
+    ${rest.length?`<div class="rw-box rw-also">${rest.map(it=>`<span style="--c:${RW_C[it.r]}"><i>${it.ic}</i><em>${esc(it.n)}</em><b class="num">+${LOOT_GOLD[it.r]}</b></span>`).join('')}</div>`:''}
+    ${gi?rwColHtml(gi.a, gi.s+':'+gi.r):''}
+    <div class="rw-row">${gi&&!gWorn().some(x=>x.id===gi.id)?`<button class="rw-go dk" onclick="gEquip('${gi.id}');${close}">EQUIP</button>`:''}<button class="rw-go" onclick="${close}">CONTINUE ▶</button></div></div>`;
+  setTimeout(()=>{ if (r>=2) confetti(); }, 500); }
+/* b359: rewards, canvas G2 — one reveal screen in the rarity's colour: the card, where it came from, the set it fills. Level up = your portrait on the gold card. Drafts = choose 1. */
+const RW_C=['#b8bcc6','#4aa3ff','#b46cff','#f5c542'];
+function rwCard(r, art, name, txt, plate, cls){ const L='CREL'[r]; return `<span class="btc rw-cd r-${L} ${cls||''} ${pxc('card2_'+L)}">${art}<span class="btc-n">${esc(name)}</span>${txt!=null?`<span class="btc-d">${txt}</span>`:''}${plate?`<span class="btc-s">${plate}</span>`:''}</span>`; }
+function rwSetCol(a){ const set=gearArt(a), own=new Set(GR_().bag.filter(x=>gearArt(x.a)===set).map(x=>x.s+':'+x.r)); return {own, n:own.size}; }
+function rwColHtml(a, hl){ const C=rwSetCol(a); return `<div class="rw-box"><div class="rw-bh"><b>${esc(gearSet(a).set.toUpperCase())} SET</b><span class="num">${C.n} / ${GEAR_SLOTS.length*GEAR_R.length}</span></div>
+  <div class="rw-grid">${GEAR_R.map((R0,r)=>GEAR_SLOTS.map(([s0])=>`<i class="${C.own.has(s0+':'+r)?'f':''} ${hl===s0+':'+r?'new':''}" style="--c:${RW_C[r]}"></i>`).join('')).join('')}</div></div>`; }
 /* b348: the Sunday Review chest is a draft — three cards face up, you keep one */
 function draftPicks(key){ const out=[]; for (let i=0;out.length<3&&i<12;i++){ const it=chestRoll(key,i); if (!out.some(o=>o.n===it.n)) out.push(it); } return out; }
-function draftOpen(key){ const c=R_().chests[key]; if (!c||c.open) return; const P=draftPicks(key), F=['C','R','E','L'];
-  gSheet(`<div class="cf"><div class="pf-hd"><b>${esc(c.src)} · pick one</b><span>${P.length} face up</span></div>${pxImg('chest_E','chest-px dr-chest')}
-    <div class="cf-hand dr-hand">${P.map((it,i)=>`<button class="hcard r-${F[it.r]}" onclick="draftPick('${key}',${i})"><span class="tc-in"><span class="tc-r">${LOOT_R[it.r][0]}</span><b class="dr-ic">${it.ic}</b><span class="tc-l">${esc(it.n)}</span><small>+${LOOT_GOLD[it.r]} gold</small></span></button>`).join('')}</div></div>`); }
-function draftPick(key,i){ const R=R_(), c=R.chests[key], it=draftPicks(key)[i]; if (!c||c.open||!it) return; R.loot.push({...it, d:TODAY, src:c.src, k:key}); c.open=TODAY; commit({skipXp:true}); gSheetClose(); toast(`${it.ic} ${it.n} · ${LOOT_R[it.r][0]}`); if (it.r>=2) try { confetti(); } catch(e){} }
+let rwSel=1;
+function draftOpen(key){ const c=R_().chests[key]; if (!c||c.open) return; rwSel=1; rwDraft(key); }
+function rwDraft(key){ const c=R_().chests[key], P=draftPicks(key); if (!c||!P.length) return; rwSel=Math.min(rwSel,P.length-1); const it=P[rwSel], own=new Set(R_().loot.map(l=>l.n)), n=own.size;
+  let m=document.getElementById('rw'); if (!m){ m=document.createElement('div'); m.id='rw'; document.body.appendChild(m); }
+  m.className='rw td1'; m.style.setProperty('--rc','#b46cff'); m.innerHTML=`<div class="rw-in"><h2 class="rw-h">CHOOSE 1</h2>
+    <div class="rw-hand">${P.map((x,i)=>`<button class="rw-pk ${i===rwSel?'on':''}" onclick="rwSel=${i};rwDraft('${key}')" aria-label="${esc(x.n)}">${rwCard(x.r,`<span class="btc-a rw-em">${x.ic}</span>`,x.n,null,LOOT_R[x.r][0].toUpperCase())}</button>`).join('')}</div>
+    <div class="rw-box rw-det"><small style="color:${RW_C[it.r]}">${LOOT_R[it.r][0].toUpperCase()} · ${esc(String(c.src||'').toUpperCase())}</small><b>${esc(it.n.toUpperCase())}</b><p>Goes in your collection. +${LOOT_GOLD[it.r]} gold.</p><small>COLLECTION <span class="num">${n}/${LOOT.length}${own.has(it.n)?'':` → ${n+1}/${LOOT.length}`}</span></small></div>
+    <p class="rw-ft">THE OTHER ${P.length-1===2?'TWO':P.length-1} GO BACK IN THE DECK</p>
+    <div class="rw-row"><button class="rw-go y" onclick="draftPick('${key}',rwSel)">TAKE</button></div></div>`; }
+function draftPick(key,i){ const R=R_(), c=R.chests[key], it=draftPicks(key)[i]; if (!c||c.open||!it) return; R.loot.push({...it, d:TODAY, src:c.src, k:key}); c.open=TODAY; commit({skipXp:true}); document.getElementById('rw')?.remove(); gSheetClose(); toast(`${it.ic} ${it.n} · ${LOOT_R[it.r][0]}`); if (it.r>=2) try { confetti(); } catch(e){} }
 function chestNext(){ const w=chestsWaiting(); if (w.length) chestOpen(w[0][0]); }
 function titlesAll(){ const R=R_(), W=world(), F=factions().list, T=[['Rookie','Where everyone starts',1]]; for (const y of Object.keys(R.yboss||{})) T.push([`${y} Conqueror`,`Beat ${YEAR_BOSS.n} of ${y}`,1]);
   T.push(['Broke the Bank','Defeat The Vault',!!R.chests.vaultkill], ['Wyrmslayer','Slay the Tax Wyrm',!!R.chests.wyrmkill]);
