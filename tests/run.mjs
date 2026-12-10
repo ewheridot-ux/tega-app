@@ -487,7 +487,7 @@ const md = await page.evaluate(async () => { const keep = JSON.stringify({ w: S.
   const k = JSON.parse(keep); S.wins = k.w; S.holdTrash = k.h; commit({ skipXp: true }); document.querySelectorAll('#toast-act').forEach(m => m.remove()); return r; });
 ok('mass delete: hold one, tap others, delete them all, one Undo brings all back', md.bar && md.count && md.untoggle && md.gone && md.noBar && md.back, JSON.stringify(md));
 // Selecting is minimal: no badges floating over rows, selected rows don't grow or overlap their neighbours
-const so = await page.evaluate(async () => { const keep = JSON.stringify(S.wins); curDay = TODAY; view = 'today'; for (const n of [1, 2, 3]) S.wins.push({ id: 'SO' + n, d: TODAY, text: 'row ' + n }); commit({ skipXp: true }); render();
+const so = await page.evaluate(async () => { const keep = JSON.stringify(S.wins); curDay = TODAY; view = 'today'; for (const n of [1, 2, 3]) S.wins.push({ id: 'SO' + n, d: TODAY, text: 'row ' + n }); commit({ skipXp: true }); render(); await document.fonts.ready; await new Promise(r => setTimeout(r, 400));   /* CI loads web fonts mid-test: measure after they settle */
   const q = n => document.querySelector(`[data-hold="win:SO${n}"]`), before = [1, 2, 3].map(n => q(n).getBoundingClientRect());
   holdOpen('win:SO1', q(1)); q(2).click(); q(3).click(); await new Promise(r => setTimeout(r, 350)); const after = [1, 2, 3].map(n => q(n).getBoundingClientRect());
   const gap = A => [A[1].top - A[0].bottom, A[2].top - A[1].bottom], same = before.every((b, i) => Math.abs(b.height - after[i].height) < 1 && Math.abs(b.width - after[i].width) < 1 && Math.abs(b.top - after[i].top) < 1 && Math.abs(b.left - after[i].left) < 1);   /* b350: wins are chips — nothing moves */
