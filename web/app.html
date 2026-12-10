@@ -1531,6 +1531,24 @@ html body:not(#z) .btc.btc .btc-s{position:absolute}
 html body:not(#z) .btc.btc .btc-s img{position:absolute;left:5cqw;top:50%;transform:translateY(-50%);margin:0}
 html body:not(#z) .btc.btc.r-L .btc-s{padding:.8cqw 10cqw 0}
 html body:not(#z) .btc.btc.r-L .btc-s img{left:2.2cqw}
+/* b358: weekly fight — bounty, intent, timing ring, block, next moves (canvas CleanW1–W3) */
+.bt-bty{position:absolute;z-index:2;left:8px;top:calc(env(safe-area-inset-top) + 98px);width:150px;display:flex;align-items:center;gap:6px;padding:2px;border-style:solid;border-width:10px;border-image:var(--px) 14 fill stretch;image-rendering:pixelated}
+.bt-bi{width:22px;height:22px;image-rendering:pixelated;flex:none}
+.bt-bty span{display:flex;flex-direction:column;gap:3px;min-width:0}html body:not(#z) .bt-bty small{font:6px/1 'Press Start 2P',monospace;color:#ffd36b;white-space:nowrap}html body:not(#z) .bt-bty b{font:15px/1 VT323,monospace;color:#f3e9ff;white-space:nowrap}
+.bt-int{position:absolute;z-index:2;left:8px;top:calc(env(safe-area-inset-top) + 146px);width:170px;padding:6px 8px;background:#2a0f18e6;box-shadow:inset 0 0 0 2px #ff5f8a,0 3px 0 #07040a}
+html body:not(#z) .bt-int b{display:block;font:6px/1.3 'Press Start 2P',monospace;color:#ff8aa8}html body:not(#z) .bt-int span{display:block;margin-top:4px;font:15px/1 VT323,monospace;color:#f3e9ff}
+.bt-ring{position:absolute;inset:-10%;z-index:3;cursor:pointer}
+.bt-ring i{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+.bt-ring .g{box-shadow:0 0 0 4px #ffd36b,0 0 14px #ffd36b}
+.bt-ring .o{box-shadow:0 0 0 3px #fff;animation:btRing 1.2s linear infinite}
+@keyframes btRing{0%{transform:translate(-50%,-50%) scale(2.6);opacity:.3}85%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(.9);opacity:1}}
+.bt.aim .bt-c:not(.sel){opacity:.45}.bt-c.sel{transform:translateY(-22px)!important}
+html body:not(#z) .bt-blk{all:unset;position:absolute;z-index:3;left:30%;bottom:2%;transform:translateX(-50%);width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font:16px/1 Bungee,sans-serif;color:#7fd0ff;background:#0b0710;box-shadow:0 0 0 3px #0b0710,0 0 0 6px #7fd0ff;animation:btBlk 1s steps(2) infinite;cursor:pointer}
+@keyframes btBlk{50%{box-shadow:0 0 0 3px #0b0710,0 0 0 6px #fff,0 0 26px #7fd0ff}}
+.bt-nx{flex:1;margin:6px 10px;padding:10px 12px;background:#0b0710;box-shadow:inset 0 0 0 2px #3a2a48;align-self:stretch}
+html body:not(#z) .bt-nx>b{display:block;margin-bottom:8px;font:7px/1 'Press Start 2P',monospace;color:#ffd36b}
+.bt-nx>div{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:6px;padding:5px 0}
+html body:not(#z) .bt-nx em{font:18px/1 VT323,monospace;font-style:normal;color:#f3e9ff}html body:not(#z) .bt-nx small{font:16px/1 VT323,monospace;color:#ffd36b;text-align:right}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -3116,7 +3134,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b357';
+const BUILD='b358';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -13044,24 +13062,25 @@ function wkBoss(w){ w=w||THIS_WEEK; return rpgC('wk:'+w,()=>{ const m=weekMonday
   const P=R_().played||{}, seen={}, cards=[], plays=[];
   for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, p=P[key], c={...e, key, rar:cardRar(e)};
     if (p) plays.push({on:p.on, dmg:Math.round(e.dmg*(+p.x||1)), c}); else cards.push(c); }
-  let hp=max, killedOn=''; const last=TODAY<end?TODAY:end;
-  for (let d=m; d<=last; d=addDays(d,1)){ const T=plays.filter(p=>p.on===d); for (const p of T){ hp=Math.max(0,hp-p.dmg); if (hp<=0){ killedOn=d; break; } } if (killedOn) break; if (d<TODAY && !T.length && !(S.days[d]||{}).gentle && !plays.some(p=>p.on===addDays(d,-1)&&(cardKw(p.c)||[])[2]==='stretch')) hp=Math.min(max, hp+Math.round(max*RULES.healPct));   /* b356: on a gentle day the boss rests too */ }
+  let hp=max, killedOn='', heals=0; const last=TODAY<end?TODAY:end;
+  for (let d=m; d<=last; d=addDays(d,1)){ const T=plays.filter(p=>p.on===d); for (const p of T){ hp=Math.max(0,hp-p.dmg); if (hp<=0){ killedOn=d; break; } } if (killedOn) break; if (d<TODAY && !T.length && !(S.days[d]||{}).gentle && !plays.some(p=>p.on===addDays(d,-1)&&(cardKw(p.c)||[])[2]==='stretch')){ const h0=hp, bl=(R_().blocks||{})[d]; hp=Math.min(max, hp+Math.round(max*RULES.healPct*(bl?.5:1))); if (hp>h0) heals++; }   /* b356: on a gentle day the boss rests too */ }
   const live=m<=TODAY&&TODAY<=end, dead=!!killedOn;
-  return {...V, w, m, end, esc, max, hp, pct:hp/max, dead, killedOn, cards:dead||!live?[]:cards, plays, live, gone:!live&&!dead&&end<TODAY, left:daysBetween(TODAY,end)}; }); }
+  const bf=(R_().bountyFrom ||= THIS_WEEK), bounty=RULES.wkXP+(w>=bf?10*heals:0);   /* b358: the bounty grows 10 XP every night it heals; you lose it if it escapes */
+  return {...V, w, m, end, esc, max, hp, pct:hp/max, dead, killedOn, heals, bounty, cards:dead||!live?[]:cards, plays, live, gone:!live&&!dead&&end<TODAY, left:daysBetween(TODAY,end)}; }); }
 function handMax(){ return RULES.hand+Math.floor(levelFor(computeXP())/5)*RULES.handPer5; }
 function wkHand(B){ return (B.cards||[]).slice(0,handMax()); }
 function critRoll(c){ const L=Math.max(0,+statNow('LUCK')||0)+((cardKw(c)||[])[0]==='CRIT+'?15:0); return hashN(c.key)%100 < L || gLegCrit(c); }
 function playX(c, weakSt, ctx){ let x=cardFade(c.d)*chargeX()*cardKwX(c,{B:wkBoss(),...(ctx||{})}); if (c.st===weakSt) x*=RULES.weak; const st=c.st||areaStat(c.area); if (st) x*=(1+Math.max(0,+statNow(st)||0)/100)*gCardX(st); if (titleNow()) x*=1+RULES.titleX; x*=wlCardX(); if (critRoll(c)) x*=2; return Math.round(Math.min(RULES.cap,x)*100)/100; }
 function weeksFrom(a,b){ const L=[]; for (let w=isoWeek(a), i=0; weekMonday(w)<=b && i<600; w=weekShift(w,1), i++) L.push(w); return L; }
 function wkKills(a,b){ return rpgC('wkk:'+a+b,()=>weeksFrom(a,b).map(w=>wkBoss(w)).filter(B=>!B.none&&B.dead)); }
-function wkBossXP(){ return wkKills(WEEKLY_START, TODAY).length*RULES.wkXP; }
-function wkPlay(i){ const B=wkBoss(), c=wkHand(B)[i]; if (!c||B.dead||!B.live) return; const R=R_(), sc=R.scout===TODAY; let x=playX(c,B.st); if (sc){ x=Math.round(Math.min(RULES.cap,x*1.2)*100)/100; delete R.scout; } if ((cardKw(c)||[])[2]==='lesson') R.scout=TODAY; (R.played ||= {})[c.key]={on:TODAY, x}; commit(); wkAfter(B,[c]); }
+function wkBossXP(){ return wkKills(WEEKLY_START, TODAY).reduce((s,B)=>s+(B.bounty||RULES.wkXP),0); }
+function wkPlay(i, tm){ const B=wkBoss(), c=wkHand(B)[i]; if (!c||B.dead||!B.live) return; const R=R_(), sc=R.scout===TODAY; let x=playX(c,B.st); if (tm>1) x=Math.round(Math.min(RULES.cap,x*tm)*100)/100; if (sc){ x=Math.round(Math.min(RULES.cap,x*1.2)*100)/100; delete R.scout; } if ((cardKw(c)||[])[2]==='lesson') R.scout=TODAY; (R.played ||= {})[c.key]={on:TODAY, x}; commit(); wkAfter(B,[c]); }
 function wkPlayAll(){ const B=wkBoss(); if (B.dead||!B.live) return; const RR=R_(), R=(RR.played ||= {}); const H=wkHand(B); let combo=0, scout=RR.scout===TODAY; delete RR.scout;
   for (const c of H){ const k=(cardKw(c)||[])[2]; let x=playX(c,B.st,{combo:k==='gym'?combo:0}); if (scout){ x=Math.round(Math.min(RULES.cap,x*1.2)*100)/100; scout=false; } combo=k==='gym'?combo+1:0; if (k==='lesson') scout=true; R[c.key]={on:TODAY, x}; }   /* b357: COMBO chains gym cards, SCOUT boosts the next card */
   if (scout) RR.scout=TODAY; commit(); wkAfter(B,H); }
 function wkAfter(B,P){ P=P||[]; const A=wkBoss(); try { navigator.vibrate?.(25); } catch(e){}
-  if (A.dead && !B.dead){ chestGive('wb:'+A.w, A.n); commit({skipXp:true}); sprPlay('hype'); toast(`💀 ${A.n.replace(/^The /,'')} is down · +${RULES.wkXP} XP, chest, trophy`); }
-  fightStart({dmg:Math.round(B.hp-A.hp), from:B.pct, c:P.length===1?P[0]:null, n:P.length, crit:P.some(critRoll), weak:P.some(c=>c.st===B.st), luck:P.some(c=>c.st==='LUCK'||c.kind==='paid'), killed:A.dead&&!B.dead}); }
+  if (A.dead && !B.dead){ chestGive('wb:'+A.w, A.n); commit({skipXp:true}); sprPlay('hype'); toast(`💀 ${A.n.replace(/^The /,'')} is down · +${A.bounty||RULES.wkXP} XP, chest, trophy`); }
+  fightStart({dmg:Math.round(B.hp-A.hp), from:B.pct, tm:window._tmLast||0, c:P.length===1?P[0]:null, n:P.length, crit:P.some(critRoll), weak:P.some(c=>c.st===B.st), luck:P.some(c=>c.st==='LUCK'||c.kind==='paid'), killed:A.dead&&!B.dead}); }
 function cardFace(c, act, x, weak){ const f=cardFade(c.d), A=areaOf(c.area), dm=Math.round(c.dmg*Math.min(RULES.cap,f*(x||1)*(c.st===weak?RULES.weak:1)));
   return `<button class="hcard r-${c.rar} ${f<1?'faded':''} ${PXW['frame_'+c.rar]?'framed':''}" onclick="${act}"><span class="tc-in"><span class="tc-r">${RAR[c.rar]}${c.st===weak?' · ×2':''}</span><span class="tc-top"><b class="tc-d num">−${dm}</b>${pxImg('ck_'+(c.kind||'daily'),'tc-ic')}</span><span class="tc-l">${esc(c.l)}</span><small>${pxImg('st_'+String(c.st||'').toLowerCase(),'tc-st')||`<i class="tc-a" style="--ac:${A.c}"></i>`}${c.st||''} · ${c.d===TODAY?'today':nice(c.d)}${f<1?' · fading':''}</small></span></button>`; }
 function fightShell(o){ return `<div class="cf ${o.last?'hit':''}" style="--c:${o.c}">
@@ -13095,29 +13114,48 @@ function btBoss(B, mode){ const sp=BOSS_SPR[B.k]||B.k, idle=PXW[sp+'_idle']?sp+'
   return pxSheet(idle,'bt-bs'); }
 function btCard(c, i, x, B){ const r=c.rar||'C', f=cardFade(c.d), weak=c.st===B.st, dm=Math.round(c.dmg*Math.min(RULES.cap,f*(x||1)*gCardX(c.st)*wlCardX()*(weak?RULES.weak:1)));
   return `<span class="btc r-${r} ${f<1?'faded':''} ${cardFoil(c)?'foil':''} ${pxc('card2_'+r)}"><img class="btc-a" src="${(PXW['cart_'+cartOf(c)]||{}).src||''}" alt="">${(()=>{ const t=cardTier(c); return t>1?`<span class="btc-t tr${t}" aria-label="Habit ${TIER_N[t]}"><b>${['','','II','III','★'][t]}</b><small>+${(t-1)*10}%</small></span>`:''; })()}<b class="btc-p num">${dm}</b><span class="btc-n">${esc(String(c.l||'').replace(/^(Top 3|Main): ?/,''))}</span>${(()=>{ const kw=cardKw(c); return `<span class="btc-d ${kw&&!weak?'kw':''}">${weak?'×2 vs '+esc(vilShort(B)):kw?`<b>${kw[0]}</b>${kw[1].split('|').map(esc).join('<br>')}`:(c.d===TODAY?'today':nice(c.d))}${f<1&&!kw?' · fading':''}</span>`; })()}<span class="btc-s">${pxImg('st_'+String(c.st||'').toLowerCase(),'')}${c.st||''}</span>${cardFoil(c)?'<i class="btc-sp a"></i><i class="btc-sp b"></i><i class="btc-sp c"></i><i class="btc-sp d"></i><i class="btc-gl"></i>':''}</span>`; }
+
+/* b358: weekly fight, canvas CleanW1–W3. Intent (what it does tonight + how to stop it), bounty (grows when it heals, lost if it escapes),
+   a timing ring on every single play (PERFECT ×1.5 · GOOD ×1.2 · MISS ×1), its turn after a heal (BLOCK halves that heal) and its next moves. */
+function btIntent(B){ if (!B||B.dead||!B.live) return null; const playedToday=(B.plays||[]).some(p=>p.on===TODAY);
+  if (B.left<=0) return {ic:'🏃',t:'ESCAPE',stop:'Beat it before midnight'};
+  if (playedToday||wlGentle()) return null; return {ic:'🩸',t:`HEAL +${Math.round(RULES.healPct*100)}%`,stop:'Play a card today'}; }
+function btNext(B){ const L=[]; for (let i=0;i<=Math.min(B.left,6);i++){ const d=addDays(TODAY,i), last=d===B.end; L.push([d,last?'🏃':'🩸',last?'ESCAPE':`HEAL +${Math.round(RULES.healPct*100)}%`,last?'beat it first':'play a card that day']); }
+  return `<div class="bt-nx"><b>NEXT MOVES · HOW TO STOP THEM</b>${L.slice(0,4).map(([d,ic,t,s])=>`<div><span>${ic}</span><em>${parseD(d).toLocaleDateString('en-US',{weekday:'short'})} · ${t}</em><small>${s}</small></div>`).join('')}</div>`; }
+function btBlock(){ const R=R_(); (R.blocks ||= {})[addDays(TODAY,-1)]=1; commit({skipXp:true}); const B=wkBoss(); btSeen(B); try { sprPlay('hype'); navigator.vibrate?.(30); } catch(e){} toast('🛡️ Blocked — the heal is halved'); fightStart(); }
+const BT_T=1200;
+function btAim(i){ const m=document.getElementById('bt'); if (!m) return; window._aim={i, t0:performance.now()}; m.classList.add('aim');
+  m.querySelectorAll('.bt-c').forEach((b,j)=>b.classList.toggle('sel',j===i)); const f=m.querySelector('.bt-foe'); f.querySelector('.bt-ring')?.remove();
+  f.insertAdjacentHTML('beforeend','<div class="bt-ring" onclick="event.stopPropagation();btHit()"><i class="o"></i><i class="g"></i></div>');
+  const d=m.querySelector('.bt-dlg'); if (d) d.innerHTML='<y>PERFECT</y> ×1.5 · <g>GOOD</g> ×1.2 · MISS ×1<i>▼</i>';
+  m.querySelector('.bt-ar').onclick=()=>btHit(); }
+function btHit(){ const a=window._aim; if (!a) return; window._aim=null; const ph=((performance.now()-a.t0)%BT_T)/BT_T, e=Math.abs(ph-.85), tm=e<.05?1.5:e<.13?1.2:1;
+  window._tmLast=tm; try { navigator.vibrate?.(tm>1.4?40:15); } catch(e){} wkPlay(a.i, tm); window._tmLast=0; }
 function btSeen(B){ try { localStorage.setItem('tg.bt', JSON.stringify({w:B.w, hp:Math.round(B.hp)})); } catch(e){} }
 function btHealed(B){ try { const o=JSON.parse(localStorage.getItem('tg.bt')||'null'); return o&&o.w===B.w&&!B.dead&&B.hp>o.hp+.5?Math.round(B.hp-o.hp):0; } catch(e){ return 0; } }
 function fightStart(last){ const B=wkBoss(); if (B.none) return wkFightOpen();
   const H=wkHand(B), x=chargeX(), d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, hN=(S.habits||[]).length||1, lv=levelFor(computeXP());
   const L=last&&typeof last==='object'?last:null, heal=L?0:btHealed(B), vn=esc(vilShort(B)), me=esc(ME.name||'Tega'), all=H.reduce((a,c)=>a+Math.round(c.dmg*Math.min(RULES.cap,cardFade(c.d)*x*gCardX(c.st)*wlCardX()*(c.st===B.st?RULES.weak:1))),0);
-  const msg=L&&L.killed?`${vn} is down! <g>+${RULES.wkXP} XP</g>, a chest and a trophy.`
-    :L?`${me.toUpperCase()} played <y>${L.n>1?L.n+' cards':esc(String(L.c.l||'').slice(0,26))}</y>!${L.weak?'<br><g>It’s super effective!</g>':L.crit?`<br><y>${(()=>{ try { return L.c&&gLegCrit(L.c)?'★ '+esc(gearSet(L.c.area).leg.n)+'! ':''; } catch(e){ return ''; } })()}Critical hit!</y>`:''}`
+  const msg=L&&L.killed?`${vn} is down! <g>+${B.bounty||RULES.wkXP} XP</g>, a chest and a trophy.`
+    :L?`${L.tm?`<y>${L.tm>=1.5?'PERFECT':L.tm>=1.2?'GOOD':'MISS'}</y> · `:''}${me.toUpperCase()} played <y>${L.n>1?L.n+' cards':esc(String(L.c.l||'').slice(0,26))}</y>!${L.weak?'<br><g>It’s super effective!</g>':L.crit?`<br><y>${(()=>{ try { return L.c&&gLegCrit(L.c)?'★ '+esc(gearSet(L.c.area).leg.n)+'! ':''; } catch(e){ return ''; } })()}Critical hit!</y>`:''}`
     :B.dead?`${vn} is beaten. Next villain Monday.`
-    :heal?`You skipped a day. <r>${vn} heals +${heal} HP.</r>`
-    :H.length?`Your turn. ${vn} hates <g>${esc(B.st)}</g> cards.`:`No cards yet. <g>${esc(B.st)}</g> cards (${esc(B.sn)}) hit ${vn} ×2.`;
+    :heal?`${vn} uses <r>HEAL</r>! Block to halve it.`
+    :H.length?`Your turn. Tap a card, then tap on <y>gold</y>.`:`No cards yet. <g>${esc(B.st)}</g> cards (${esc(B.sn)}) hit ${vn} ×2.`;
   const go0=AREAS.find(a=>a.k===B.area)?.go?.match(/go\('(\w+)'\)/)?.[1]||'today', fly=L&&L.c?L.c:null, luck=L&&(L.luck||L.c&&(L.c.st==='LUCK'||L.c.kind==='paid'));
   const html=`<div class="bt ${L?'hit':''} ${heal?'atk':''}" style="--c:${B.c}">
     <div class="bt-ar ${pxc(arenaKey(B))}"><div class="bt-stage">
       <span class="bt-sh foe"></span><div class="bt-foe">${btBoss(B, heal?'atk':'')}${L&&!B.dead||L&&L.killed?pxSheet('vfx_slash2_a','bt-fx s',1,.3)+pxSheet('vfx_impact_a','bt-fx i',1,.42)+(luck?pxSheet('vfx_coins_a','bt-fx c',1,.5):''):''}${L&&L.dmg?`<b class="bt-pop num">−${L.dmg}${L.crit?'<small>CRIT ×2</small>':''}</b>`:''}${heal?`<b class="bt-pop heal num">+${heal}</b>`:''}</div>
       <span class="bt-sh me"></span><div class="bt-me ${H.length&&!B.dead?'turn':''}">${meArt(100)}</div>
-      ${heal?'<i class="bt-red"></i>':''}${PXW.arena_forest&&arenaKey(B)==='arena_forest'?[12,34,58,80].map((l,i)=>`<i class="bt-leaf" style="left:${l}%;animation-delay:${i*1.3}s"></i>`).join(''):''}</div>
+      ${heal?'<i class="bt-red"></i>':''}${heal&&!B.dead&&!(R_().blocks||{})[addDays(TODAY,-1)]?`<button class="bt-blk" onclick="btBlock()">BLOCK</button>`:''}${PXW.arena_forest&&arenaKey(B)==='arena_forest'?[12,34,58,80].map((l,i)=>`<i class="bt-leaf" style="left:${l}%;animation-delay:${i*1.3}s"></i>`).join(''):''}</div>
       <div class="bt-box foe ${pxc('ui_hpbox')}"><div class="bt-bh"><b>${vn}</b><span>${esc(B.st)}</span><button class="bt-cx" onclick="codexOpen('${B.st}')" aria-label="Codex">📖</button></div><div class="bt-bar"><em>HP</em><i><u style="--from:${Math.round((L?L.from:B.pct)*100)}%;width:${Math.max(B.dead?0:1,Math.round(B.pct*100))}%"></u></i></div><div class="bt-bf"><span>${B.dead?'BEATEN':heal?'HEALED':B.esc?'ESCAPED +20%':`${B.left}D LEFT`}</span><b class="num">${Math.round(B.hp)}/${B.max}</b></div></div>
+      ${B.dead||!B.live?'':`<div class="bt-bty ${pxc('ui_btn_dark')}">${pxImg('chest_E','bt-bi')}<span><small>${B.heals&&B.w>=(R_().bountyFrom||'')?`BOUNTY +${10*B.heals} · IT GREW`:'BOUNTY'}</small><b>+${B.bounty} XP + chest</b></span></div>`}
+      ${(()=>{ const I=btIntent(B); return I&&!heal?`<div class="bt-int"><b>${I.ic} TONIGHT: ${I.t}</b><span>${I.stop}</span></div>`:''; })()}
       <div class="bt-box me ${pxc('ui_hpbox')}"><div class="bt-bh"><b>${me}</b><span>Lv${lv}</span></div><div class="bt-bar ch"><em>CH</em><i><u style="width:${Math.round(hn/hN*100)}%"></u></i></div><div class="bt-bf"><span>${hn}/${hN} DAILIES</span><b class="num">×${x.toFixed(1)}</b></div></div>
     </div>
     <div class="bt-dlg ${pxc('ui_dialog')}" aria-live="polite">${msg}<i>▼</i></div>
-    <div class="bt-hand" style="--n:${Math.max(1,H.length)}">${B.dead?'':H.map((c,i)=>`<button class="bt-c" style="--i:${Math.max(-3,Math.min(3,i-(H.length-1)/2))};--y:${Math.min(4,Math.abs(i-(H.length-1)/2))*5}px" onclick="wkPlay(${i})" aria-label="Play ${esc(c.l)}">${btCard(c,i,x,B)}</button>`).join('')}</div>
+    ${heal&&!B.dead?btNext(B):`<div class="bt-hand" style="--n:${Math.max(1,H.length)}">${B.dead?'':H.map((c,i)=>`<button class="bt-c" style="--i:${Math.max(-3,Math.min(3,i-(H.length-1)/2))};--y:${Math.min(4,Math.abs(i-(H.length-1)/2))*5}px" onclick="btAim(${i})" aria-label="Play ${esc(c.l)}">${btCard(c,i,x,B)}</button>`).join('')}</div>`}
     ${fly?`<div class="bt-fly">${btCard(fly,0,1,B)}</div>`:''}
-    <div class="bt-btns">${B.dead?`<button class="bt-b ${pxc('ui_btn_dark')} y" onclick="fightEnd();go('city')">TROPHY</button>`:H.length?`<button class="bt-b ${pxc('ui_btn_dark')} y" onclick="wkPlayAll()">PLAY ALL${H.length>1?` <small class="num">−${all}</small>`:''}</button>`:`<button class="bt-b ${pxc('ui_btn_dark')} y" onclick="fightEnd();go('${go0}')">EARN CARDS</button>`}<button class="bt-b ${pxc('ui_btn_dark')}" onclick="shopOpen()">BAG</button><button class="bt-b ${pxc('ui_btn_dark')}" onclick="fightEnd()">RUN</button></div></div>`;
+    <div class="bt-btns">${heal&&!B.dead&&!(R_().blocks||{})[addDays(TODAY,-1)]?`<button class="bt-b ${pxc('ui_btn_dark')} y" onclick="btBlock()">BLOCK</button>`:B.dead?`<button class="bt-b ${pxc('ui_btn_dark')} y" onclick="fightEnd();go('city')">TROPHY</button>`:H.length?`<button class="bt-b ${pxc('ui_btn_dark')} y" onclick="wkPlayAll()">PLAY ALL${H.length>1?` <small class="num">−${all}</small>`:''}</button>`:`<button class="bt-b ${pxc('ui_btn_dark')} y" onclick="fightEnd();go('${go0}')">EARN CARDS</button>`}<button class="bt-b ${pxc('ui_btn_dark')}" onclick="shopOpen()">BAG</button><button class="bt-b ${pxc('ui_btn_dark')}" onclick="fightEnd()">RUN</button></div></div>`;
   let m=document.getElementById('bt'); if (!m){ m=document.createElement('div'); m.id='bt'; m.className='modal bt-m'; document.body.appendChild(m); }
   m.innerHTML=html; btSeen(B); }
 function fightEnd(){ document.getElementById('bt')?.remove(); try { render(); } catch(e){} }
