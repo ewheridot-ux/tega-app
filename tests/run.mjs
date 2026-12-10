@@ -684,7 +684,7 @@ const chs = await page.evaluate(async () => { const w = ms => new Promise(r => s
   charGo('overview'); await w(300); const rows = [...document.querySelectorAll('.ch-row')];
   r.rows = rows.length === 7 && rows.every(x => /LV \d/.test(x.textContent) && x.querySelector('.ch-bar u'));
   const ems = [...document.querySelectorAll('.ch-row em')].map(e => e.textContent.trim()); r.stats = ['STR', 'CHA', 'DEX', 'INT', 'WIS', 'LUCK'].every(k => ems.some(t => new RegExp('^' + k + ' \\d+$').test(t))); r.statList = ems.length === 7;
-  r.head = /XP to Lv|Max level/.test(document.querySelector('.ch-hd')?.textContent || '') && !document.querySelector('.ch-chips');   // streak/shields/gold/season stay in the pills only
+  r.head = /LV \d/.test(document.querySelector('#view .gr .gr-head')?.textContent || '') && !document.querySelector('.ch-chips');   /* b353: the equipment screen heads Character */   // streak/shields/gold/season stay in the pills only
   chTab = 'look'; render(); await w(300); r.look = document.querySelectorAll('#view .lk-s').length === 9 && !document.querySelector('#view .evo-row');   // b331: Build + Style are one screen
   chTab = 'collection'; render(); await w(300); r.coll = chTab === 'world' && !!document.querySelector('#view .cy-wrap');
   stMode = 'settings'; setTab = 'trophies'; render(); await w(300); r.oldCards = chTab === 'world' && stMode === 'progress';
@@ -982,6 +982,21 @@ const b349 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   profileOpen(); r.profile = !!document.querySelector('#g-sheet .pf-btns'); gSheetClose();
   R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); r.noDrop = computeXP() >= x0 - 1; return r; });
 ok('the ladder: every log is a card with an area, the weekly villain is your weakest stat’s (×2 on cards of that stat, capped), kills pay and feed the season deck, yearly boss, money quests not bosses, How to play, deck builder', Object.values(b349).every(Boolean), JSON.stringify(b349));
+// b353: gear — six slots, every area its own set; XP bonus on that area's days and never lowers today on a swap; chests drop gear with an Epic at least every 10; the skill tree gates forging; Legendary turns its area's cards into crits; salvage gives shards
+const b353 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSON.stringify(R.gear || null), keepCh = JSON.stringify(R.chests), keepL = JSON.stringify(R.loot);
+  R.gear = { seeded: TODAY }; const G = GR_(); const x0 = computeXP();
+  const a = gNew('BODY', 'hands', 1, 't'), b = gNew('BODY', 'feet', 2, 't'); gEquip(a.id); gEquip(b.id); _mVer++; const x1 = computeXP();
+  r.slots = Object.keys(G.worn).length === 2 && gSetCount().BODY === 2 && gLoadout().BODY > .1;
+  r.cards = gCardX('STR') > 1.2 && gCardX('INT') === 1;
+  gUnequip('hands'); gUnequip('feet'); _mVer++; r.neverDrops = computeXP() >= x1 && x1 >= x0;
+  const P0 = G.pity; let epic = 0; for (let i = 0; i < 10; i++){ const it = gRoll('pity-test-' + i, 0); if (it.r >= 2) epic++; } r.pity = epic >= 1 && G.bag.length >= 12;
+  R.chests['wb:' + THIS_WEEK] = { d: TODAY, src: 'test', min: 1, open: false }; const n0 = G.bag.length; chestOpen('wb:' + THIS_WEEK); document.getElementById('chestm')?.remove(); r.chest = G.bag.length === n0 + 1 && G.bag[G.bag.length - 1].r >= 1;
+  r.gate = gMaxR('MODEL') <= 3 && (() => { G.shards = 999; gfA = 'MODEL'; gfS = 'head'; gfR = 3; const n = G.bag.length; gCraft(); gSheetClose(); return gMaxR('MODEL') >= 3 ? G.bag.length === n + 1 : G.bag.length === n; })();
+  const L = gNew('DATUM', 'tool', 3, 't'); gEquip(L.id); r.leg = gLegCrit({ area: 'DATUM', kind: 'bench', l: 'Bench 2h' }) && !gLegCrit({ area: 'DATUM', kind: 'daily', l: 'x' });
+  const sh = G.shards; gSalvage(L.id); r.salvage = G.shards === sh + 20 && !G.worn.tool;
+  chTab = 'overview'; stMode = 'progress'; go('evolve'); render(); await new Promise(z => setTimeout(z, 100)); r.screen = document.querySelectorAll('#view .gr .gr-s').length === 6 && !!document.querySelector('#view .gr-bag') && !document.querySelector('#view .ch-hd');
+  gfA = null; gfS = 'tool'; gfR = 0; R.gear = JSON.parse(keep); R.chests = JSON.parse(keepCh); R.loot = JSON.parse(keepL); if (!R.gear) delete R.gear; commit({ skipXp: true }); go('today'); return r; });
+ok('gear: six slots with sets, XP on that area’s days that never drops on a swap, card damage by stat, an Epic at least every 10 drops, boss chests drop gear, the tree gates forging, Legendary crits, salvage gives shards, Evolve shows the equipment screen', Object.values(b353).every(x => x === true), JSON.stringify(b353));
 // b352: Today = HUD (buffs inside) → quest log → dailies → versus. Nothing in the top half overlaps or spills, the top bar drops its Lv, a landed check shows once, VS plates are Press Start
 const b352 = await page.evaluate(async () => { const r = {}; curDay = TODAY; homeOpen.qtab = 't3'; go('today'); await new Promise(z => setTimeout(z, 200)); const v = document.getElementById('view');
   const leaf = [...v.querySelectorAll('.hud *, .tq *, .td-daily *')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !e.closest('select') && !e.closest('svg *') && !e.closest('.fx-scroll') && (e.matches('img,svg,textarea') || [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())));

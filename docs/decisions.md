@@ -41,3 +41,16 @@ list every screen it touches (see "Where each rule shows up") and update them al
 - Avatar rule → Today card, VS intro, battles, rituals, rewards level-up, Evolve, Profile.
 - District tiers → area header, World map, Evolve skills, boss rewards.
 - Card design → battles, rewards, Today (wins), Hall collection, deck builder, rituals.
+
+## Gear + skill tree + the connected loop (b353, user-approved 2026-12-09)
+- Gear = what you wear (swap any time). Skill tree = who you've become (permanent, earned by deeds). Points stay skill points.
+- 6 slots: head, body, hands, feet, tool, accessory. Every area has its own set of real things from that part of your life (Bench: loupes, lab coat, nitrile gloves, clogs, handpiece, gold grill · Runway · Creator · Iron · Ledger · Circle · Scholar). Names/art come from the area's type so other users get their own; personal set names live in the seed when they're personal.
+- Rarity = same item, better material: Common +3% XP · Rare +5% & that stat's cards +10% · Epic +8% & +20% · Legendary +12% & +30% + a power tied to real life (its area's cards of one kind crit: bench, paid, gym, post, hangout, lesson, booked job).
+- Sets: 2 = +10% that area's XP · 4 = that stat's cards +20% · 6 = its class (Icon, Artisan, Creator, Titan, Tycoon, Connector, Sage). Classes come from gear now.
+- XP bonus only on days you did that area; counted from the day you wore it; the best loadout of the day counts, so a swap never lowers XP.
+- Getting it: every chest drops a piece from the areas you worked this week; weekly boss chest = its (weakest) area, Rare+; season Epic+; year Legendary. An Epic at least every 10 drops. Salvage → shards (1/3/8/20). Forge: craft or upgrade for shards (3/8/20/50); the area's skill tree decides the top rarity (3 pts Rare, 8 Epic, top node Legendary).
+- Items level from doing their area (150 per level), capped at your level.
+- Starter pieces on first run for every area you'd put tree points into (rarer the more points). Nothing earned is lost.
+- Evolve Overview = the equipment screen (portrait in the middle, slots both sides, gear score, totals, set progress, bag, chests, forge).
+- Next, in order: tree branches become Craft / Power / Spirit with Legendary recipes at the top · wellness (rested XP, Gentle Day, comeback bonus, HP = how you're doing) · card depth (habit cards level at 7/21/66, deck of 12 + keywords, foils) · CBT counter cards + Boss Codex · hooks (iPhone widget/lock screen, season track, NPC notifications max 2/day, shareable recap).
+- The loop everything hangs on: real action → card + XP + item XP + tree deeds → boss fights (gear/tree make cards hit harder) → chests/gear/trophies → City places (Forge, Hall, Shop, Guild, Library) → stronger you → more real action. Buffs/debuffs come from real behaviour; the real action is the cure.
