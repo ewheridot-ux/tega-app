@@ -1,0 +1,96 @@
+[
+{
+"id": "tf_minor",
+"kind": "ui",
+"w": 48,
+"h": 48,
+"nobg": true,
+"pal": "dark iron, aged gold, deep plum",
+"desc": "small round pixel art skill tree socket, carved dark stone ring with thin aged gold rim, empty hollow dark center, 16-bit RPG talent tree node"
+},
+{
+"id": "tf_notable",
+"kind": "ui",
+"w": 64,
+"h": 64,
+"nobg": true,
+"pal": "dark iron, aged gold, deep plum",
+"desc": "ornate square pixel art talent frame, dark iron with aged gold corners and rivets, empty hollow center, 16-bit RPG skill tree notable node"
+},
+{
+"id": "tf_key",
+"kind": "ui",
+"w": 80,
+"h": 80,
+"nobg": true,
+"pal": "dark iron, aged gold, deep plum",
+"desc": "large ornate pixel art keystone frame, octagonal, dark iron with gold filigree and four small red gems, empty hollow center, 16-bit RPG skill tree"
+},
+{
+"id": "tf_cap",
+"kind": "ui",
+"w": 96,
+"h": 96,
+"nobg": true,
+"pal": "dark iron, aged gold, deep plum",
+"desc": "majestic pixel art capstone frame shaped like a crown medallion, gold with jewels and laurels, empty hollow round center, 16-bit RPG skill tree"
+},
+{
+"id": "tf_plate",
+"kind": "ui",
+"w": 128,
+"h": 24,
+"nobg": true,
+"pal": "dark iron, aged gold, deep plum",
+"desc": "pixel art horizontal name plate, dark iron bar with aged gold trim and small end caps, empty center for text, 16-bit RPG UI"
+},
+{
+"id": "tbg_body",
+"kind": "scene",
+"w": 300,
+"h": 400,
+"desc": "pixel art 16-bit era, vertical background, ancient dark stone tablet wall with faint glowing runes and constellation lines, theme of an iron dungeon gym, faint chains and barbells carved in the stone, very dark and low contrast so icons read on top, vignette edges, no text, no UI, no people"
+},
+{
+"id": "tbg_money",
+"kind": "scene",
+"w": 300,
+"h": 400,
+"desc": "pixel art 16-bit era, vertical background, ancient dark stone tablet wall with faint glowing runes and constellation lines, theme of a treasure vault, faint coins and vault door carved in the stone, very dark and low contrast so icons read on top, vignette edges, no text, no UI, no people"
+},
+{
+"id": "tbg_model",
+"kind": "scene",
+"w": 300,
+"h": 400,
+"desc": "pixel art 16-bit era, vertical background, ancient dark stone tablet wall with faint glowing runes and constellation lines, theme of a velvet theater stage, faint spotlights and curtains carved in the stone, very dark and low contrast so icons read on top, vignette edges, no text, no UI, no people"
+},
+{
+"id": "tbg_datum",
+"kind": "scene",
+"w": 300,
+"h": 400,
+"desc": "pixel art 16-bit era, vertical background, ancient dark stone tablet wall with faint glowing runes and constellation lines, theme of a jeweler workshop, faint gems and tools carved in the stone, very dark and low contrast so icons read on top, vignette edges, no text, no UI, no people"
+},
+{
+"id": "tbg_content",
+"kind": "scene",
+"w": 300,
+"h": 400,
+"desc": "pixel art 16-bit era, vertical background, ancient dark stone tablet wall with faint glowing runes and constellation lines, theme of a creator studio, faint screens and film reels carved in the stone, very dark and low contrast so icons read on top, vignette edges, no text, no UI, no people"
+},
+{
+"id": "tbg_social",
+"kind": "scene",
+"w": 300,
+"h": 400,
+"desc": "pixel art 16-bit era, vertical background, ancient dark stone tablet wall with faint glowing runes and constellation lines, theme of a cozy tavern, faint lanterns and mugs carved in the stone, very dark and low contrast so icons read on top, vignette edges, no text, no UI, no people"
+},
+{
+"id": "tbg_mind",
+"kind": "scene",
+"w": 300,
+"h": 400,
+"desc": "pixel art 16-bit era, vertical background, ancient dark stone tablet wall with faint glowing runes and constellation lines, theme of a starry observatory, faint constellations and books carved in the stone, very dark and low contrast so icons read on top, vignette edges, no text, no UI, no people"
+}
+]
