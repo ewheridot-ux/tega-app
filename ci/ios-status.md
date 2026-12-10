@@ -1,126 +1,126 @@
-# iPhone build #203 — failure
+# iPhone build #204 — failure
 
-Thu Dec 10 05:34:50 UTC 2026
+Thu Dec 10 05:46:18 UTC 2026
 
 ```
-✓ the city has no Workshop any more — Studio|Forge|Tower|Gym|Bank|Plaza|Library
-✓ Circle leads with coming up, birthdays and who to reach out to — {"order":true,"saw":true,"personHold":true,"hidden":true}
-✓ Close the day: tap who you saw → a hangout that counts, people updated — {"order":true,"saw":true,"personHold":true,"hidden":true}
-✓ Circle: hold a person for birthday; deleted events stay gone — {"order":true,"saw":true,"personHold":true,"hidden":true}
-✓ Grow: add a Skill, Book, Language, Hobby or Project — {"types":true,"kinds":true,"readTick":true,"finished":true,"hobbyPage":true,"fog":true}
-✓ Grow: a book session ticks reading; finishing a book = win + bonus XP; lessons hit the Fog — {"types":true,"kinds":true,"readTick":true,"finished":true,"hobbyPage":true,"fog":true}
-✓ Grow: hobbies log practice (no ship/income), projects keep both — {"types":true,"kinds":true,"readTick":true,"finished":true,"hobbyPage":true,"fog":true}
-✓ Top 3 is never filled in for you — [{"cleared":true,"kept":true,"notFilled":true},{"head":1,"quip":0,"sug":0}]
-✓ one Ask Tega button (next to your picture) — {"head":1,"quip":0,"sug":0}
-✓ Lululemon self-tape is on the calendar
-✓ a photo on the wrong piece can be moved — {"ui":true,"moved":true,"notYet":true,"gone":true,"keptSession":true,"back":true}
-✓ photos delete on a second tap, keep the session, and Undo restores them — {"ui":true,"moved":true,"notYet":true,"gone":true,"keptSession":true,"back":true}
-✓ FI plan matches Mom’s PDF ($142,850 at 30, $1,529,615 at 55) — {"a30":142850,"a55":1529615,"ms":5,"ms2":5,"months":1}
-✓ FI milestones are in the 5-year plan once — {"a30":142850,"a55":1529615,"ms":5,"ms2":5,"months":1}
-✓ investing on plan counts as a month for goals — {"a30":142850,"a55":1529615,"ms":5,"ms2":5,"months":1}
-✓ subscriptions are found from the bank (monthly, not bills) — {"nf":"monthly","nfBill":false,"rentBill":true,"subsRows":4,"fixedRows":2,"merch":4}
-✓ transactions filter by any category, bucket or merchant across all months — {"nf":"monthly","nfBill":false,"rentBill":true,"subsRows":4,"fixedRows":2,"merch":4}
-✓ each bucket shows its real account vs the plan (ahead / behind) — {"linked":true,"v":500,"plan":1000,"st":"behind","diff":-500}
-✓ Datum: bank charges that look like supplies are suggested and count once — {"sug":true,"rows":1,"logged":true,"ret":true}
-✓ Datum: logged purchases become write-offs — {"sug":true,"rows":1,"logged":true,"ret":true}
-✓ money plan invests the FI plan amount once it starts — {"sug":true,"rows":1,"logged":true,"ret":true}
-✓ Datum shopping suggestions add to the list and disappear once added — {"n":6,"added":true,"gone":true}
-✓ every KR source returns a number
-✓ a lesson done earns XP and moves the Lessons KR — {"bad":[],"lesson":true,"inspo":true,"kr":true,"area":true,"back":true}
-✓ saving inspo earns XP — {"bad":[],"lesson":true,"inspo":true,"kr":true,"area":true,"back":true}
-✓ undoing a lesson takes today’s XP back — {"bad":[],"lesson":true,"inspo":true,"kr":true,"area":true,"back":true}
-✓ old tax bills: amounts add up
-✓ old tax bills: checks pay them after the cards, investing waits
-✓ old tax bills: a payment plan counts as a bill — {"total":true,"rows":21,"paysOld":true,"investWaits":true,"planIsBill":true,"calendar":true,"oldestFirst":true,"xp":true,"kr":true,"undo":true,"card":true}
-✓ old tax bills: filing + plan dates show on the calendar — {"total":true,"rows":21,"paysOld":true,"investWaits":true,"planIsBill":true,"calendar":true,"oldestFirst":true,"xp":true,"kr":true,"undo":true,"card":true}
-✓ old tax bills: paid oldest first, earn XP, count for KRs, undo cleanly — {"total":true,"rows":21,"paysOld":true,"investWaits":true,"planIsBill":true,"calendar":true,"oldestFirst":true,"xp":true,"kr":true,"undo":true,"card":true}
-✓ old tax bills: card shows on Money → Taxes — {"total":true,"rows":21,"paysOld":true,"investWaits":true,"planIsBill":true,"calendar":true,"oldestFirst":true,"xp":true,"kr":true,"undo":true,"card":true}
-✓ piece board: reference and your photo side by side — {"kr":true,"side":true,"slide":true,"cut":true,"armed":true,"removed":true}
-✓ piece board: slide mode compares on one picture — {"kr":true,"side":true,"slide":true,"cut":true,"armed":true,"removed":true}
-✓ piece board: remove takes two taps and keeps a copy — {"kr":true,"side":true,"slide":true,"cut":true,"armed":true,"removed":true}
-✓ piece board: references count for the "References pinned" KR — {"kr":true,"side":true,"slide":true,"cut":true,"armed":true,"removed":true}
-✓ piece design: unattached sketches no longer repeat on every piece — {"noRepeat":true,"design":true,"clear":true,"attach":true,"detach":true,"picker":true,"fromDatum":true}
-✓ piece design: change or clear the design after creating a piece — {"noRepeat":true,"design":true,"clear":true,"attach":true,"detach":true,"picker":true,"fromDatum":true}
-✓ piece design: attach and detach a sketch — {"noRepeat":true,"design":true,"clear":true,"attach":true,"detach":true,"picker":true,"fromDatum":true}
-✓ piece design: add a new sketch from Datum, already on the piece — {"noRepeat":true,"design":true,"clear":true,"attach":true,"detach":true,"picker":true,"fromDatum":true}
-✓ Life long-press menu uses the Life look — {"hl":"street"}
-✓ pictures: Art and Datum pictures respond to press and hold — {"tagged":true,"sheet":true,"gone":true,"kept":true,"fold":true,"back":true,"xp":true}
-✓ pictures: delete moves to Recently deleted, nothing wiped — {"tagged":true,"sheet":true,"gone":true,"kept":true,"fold":true,"back":true,"xp":true}
-✓ pictures: Restore puts every kind back — {"tagged":true,"sheet":true,"gone":true,"kept":true,"fold":true,"back":true,"xp":true}
-✓ no function is defined twice
-✓ add art: picking photos works and Post saves it — {"noKinds":true,"picked":true,"saved":true,"wall":true}
-✓ add art: one wall, no Procreate / Paper split — {"noKinds":true,"picked":true,"saved":true,"wall":true}
-✓ hold menus: wins, ideas, quests, transactions, Top 3 — {"menus":true,"gone":true,"card":true,"back":true,"txn":true,"t3":true,"moved":true}
-✓ hold delete is soft: Recently deleted + restore in the same spot — {"menus":true,"gone":true,"card":true,"back":true,"txn":true,"t3":true,"moved":true}
-✓ hold: move a Top 3 to tomorrow — {"menus":true,"gone":true,"card":true,"back":true,"txn":true,"t3":true,"moved":true}
-✓ deleted transactions stay deleted after bank syncs and imports — {"in":true,"stayGone":true,"importGone":true,"undo":true,"migrated":true}
-✓ undo a deleted transaction lets it back in; ones that came back before the fix are removed — {"in":true,"stayGone":true,"importGone":true,"undo":true,"migrated":true}
-✓ the quote waits behind the character (tap him): it has its author; tap for the next one — {"hiddenFirst":true,"quote":true,"next":true,"menu":true,"saved":true,"hidden":true}
-✓ hold a quote: save it (Settings) or never see it again — {"hiddenFirst":true,"quote":true,"next":true,"menu":true,"saved":true,"hidden":true}
-✓ YouTube on the phone plays through the https video page; web keeps the direct player — {"web":true,"phone":true,"sheet":true}
-✓ home shows Quests again (side quests, this week, season), once — {"quests":true,"noMore":true,"oneQuests":true,"win":true,"log":true}
-✓ the More fold is gone; wins stay on Today; the log moved to Content — {"quests":true,"noMore":true,"oneQuests":true,"win":true,"log":true}
-✓ hold: the row is selected, a bar offers Delete; tap elsewhere cancels; Delete has Undo — {"badge":true,"cancel":true,"deleted":true,"undo":true,"subTile":true,"subMore":true,"subGone":true,"subBack":true}
-✓ hold a Learning subject: Delete removes it (restorable), ⋯ has Archive — {"badge":true,"cancel":true,"deleted":true,"undo":true,"subTile":true,"subMore":true,"subGone":true,"subBack":true}
-✓ hold → ⋯ opens the full menu, no error — {"err":null,"sheet":true,"errbar":false}
-✓ mass delete: hold one, tap others, delete them all, one Undo brings all back — {"bar":true,"count":true,"untoggle":true,"gone":true,"noBar":true,"back":true}
-✗ selecting is minimal: no floating badges, rows keep their size and place — {"badges":0,"same":false,"three":true}
-✓ tape vault: Modeling → Tapes; move from Photos, sorted (tape / selfie), iOS asked to remove originals — {"webNote":true,"added":true,"photos":true,"grid":true,"sent":true,"soft":true,"purged":true}
-✓ tape vault: send a self-tape = +10 XP + goal source; delete is soft, files purged after 30 days — {"webNote":true,"added":true,"photos":true,"grid":true,"sent":true,"soft":true,"purged":true}
-✓ stretch flows change nightly: no pose from last night, openers and closers rotate, no pose twice in a flow — {"wind":{"ok":true,"shared":0,"firsts":5,"lasts":3,"same":true},"hips":{"ok":true,"shared":0,"firsts":4,"lasts":3,"same":true},"upper":{"ok":true,"shared":0,"firsts":3,"lasts":3,"same":true},"legs":{"ok":true,"shared":0,"firsts":3,"lasts":3,"same":true},"quick":{"ok":true,"shared":0,"firsts":4,"lasts":4,"same":true}}
-✓ wishlist: rarity by price, wants cool off, one ★ target, shows in Money — {"rar":true,"target":true,"cool":true,"card":true,"notYet":true,"blocked":true,"claimed":true,"nextTarget":false,"del":true,"back":true}
-✓ wishlist: stash, claim only when fully saved → XP + a win; hold to delete, restorable — {"rar":true,"target":true,"cool":true,"card":true,"notYet":true,"blocked":true,"claimed":true,"nextTarget":false,"del":true,"back":true}
-✓ goals: key result rows stay inside the card, long hints wrap — {"bad":0}
-✓ night stretch ticks the gym daily quest, a stretch habit and a stretch Top 3 (untick sticks) — {"before":true,"quest":true,"habit":true,"top3":true,"untickSticks":true,"habitBack":true}
-✓ a goal counting a switched-off habit switches it back on — {"before":true,"quest":true,"habit":true,"top3":true,"untickSticks":true,"habitBack":true}
-✓ Life “Next up” opens the subject you were last on, straight to its next step — even from the Learning page — {"points":true,"opened":true}
-✓ keyboard open: the New quest sheet and its text box stay above the keyboard — {"sheet":true,"input":true}
-✓ pose demo: tap the circle to see the whole pose (uncropped), tap to close — {"open":true,"whole":true,"closed":true}
-✓ a tap on a paused clip plays it instead of closing the view; a tap while it plays opens/closes — {"startsIt":true,"staysOpen":true,"passesWhenPlaying":true}
-✓ video page builds the YouTube player, starts it by itself (muted), a tap plays it too, and ignores bad links — {"src":"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&enablejsapi=1&origin=https%3A%2F%2Fewheridot-ux.github.io&start=9&loop=1&playlist=dQw4w9WgXcQ&autoplay=1&mute=1&controls=0","plays":1,"muted":1,"tap":true} bad=0
-✓ phone clip taps: tap the circle opens the whole pose, tap closes it (only from our video page) — {"open":true,"closed":true,"ignoresOthers":true}
-✓ phone finger tap on a held-back clip plays it (▶ shows until it plays) and never closes; a tap while playing opens the whole pose — {"frame":true,"playBadge":true,"tapPlays":true,"noBigView":true,"badgeHides":true,"playingTapOpens":true}
-✓ web copy: pose demos never show as black boxes (drawing stays, ▶ opens YouTube); the phone still plays them in place — {"noFrame":true,"opens":true,"noSheet":true,"phoneFrame":true}
-✓ Learning skill tree: steps, NEXT, proof-of-skill boss every 5; ranks; quiz → cards; spaced review; teach-back; proof; Daily 10 → goals, habits, Fog, Home; Next up opens the step — {"tree":true,"rank":true,"quiz":true,"review":true,"teach":true,"teachOnce":true,"proofAI":true,"proof":true,"d10":true,"habit":true,"fog":true,"home":true,"rankWin":true,"rankOnce":true,"cont":true,"xpUp":true}
-✓ talent trees: points only from feats, gated by points + tier + node above + a real deed; counts from the day taken; abilities recharge; reset refunds without taking XP back; old perks kept — {"points":true,"needsPoints":true,"needsDeed":true,"needsTier":true,"learned":true,"todayOnly":true,"maxed":true,"tierOpens":true,"ability":true,"respec":true,"xpKept":true,"gifts":true,"bossDated":true}
-✓ Character screen: area chip → its tree on the page; 7 area tabs; feats a tap away; one row per area (level + stat + 30 days); Look, Collection, Settings and old links all land there — {"chipToTree":true,"areaTabs":true,"switch":true,"feats":true,"nodeBack":true,"rows":true,"stats":true,"statList":true,"head":true,"look":true,"coll":true,"oldCards":true,"settings":true,"lvPill":true}
-✓ skill trees: every area the same game tree shape (start, three roots, minors to notables, keystones, 4 cross-links, capstone) on its own carved board, nothing overlaps, season branch under it — {"MODEL":true,"DATUM":true,"CONTENT":true,"BODY":true,"MONEY":true,"SOCIAL":true,"MIND":true}
-✓ season branch: KRs become nodes, all hit → one relic (+1 point, +5% XP from that day only), never twice — {"nodes":true,"relic":true,"once":true,"fx":true,"panel":true}
-✓ 5-year trees paced from your history (year 1 → 5, locked); search jumps to any place; Learning coach + chapter path, no duplicate Up next; settings one tap from Character — {"locked":true,"climbs":true,"years":true,"fixed":true,"jump":true,"find":true,"coach":true,"path":true,"noDupNext":true,"gear":true}
-✓ every page: area chip → tabs → page; XP shows once, as "+N XP · Area" — {"model":true,"content":true,"datum":true,"money":true,"learn":true,"chip":true,"once":true}
-✓ no "Connected to" rows; timeline from every page; page-aware coach; no World row on Today — {"noXl":true,"timeline":true,"coach":true,"todayOnly":true}
-✓ every page stays inside #view — []
-✓ long explanations fold into ⓘ and open on tap; short notes stay — {"folded":true,"short":true,"opens":true,"howtoGone":true}
-✓ read a text: sorts bookings, plans, bills, appointments; a confirmation upgrades the option; AI items filed; empty email search is not a failure — {"kinds":[true,true,true,true,true,true],"dates":true,"upgrade":true,"review":true,"agenda":true,"empty":true}
-✓ shorthand: client initials + your corrections are read; any booking can be edited and the edit survives the next sync — {"initials":true,"learned":true,"editBtn":true,"editSticks":true}
-✓ World tab: every boss icon and row opens its boss, every place opens, quest board opens, All bosses lists them all — {"boss":[true,true],"place":[true,true,true,true],"quest":true,"all":true}
-✓ test shoot price → write-off (taxes, goal, calendar), follows edits, waits for the day, gone if cancelled, no bank duplicate — {"noPriceNoRow":true,"label":true,"row":true,"tax":true,"goal":true,"rnNotRate":true,"agenda":true,"noDup":true,"follows":true,"futureWaits":true,"nobookStillPaid":true,"cancelGone":true,"xp":true}
-✓ estimated-tax dates generated; Roth/SEP restart each Jan 1 with last year kept; no agency name in code — {"dues":true,"roll":true,"metric":true,"noName":true}
-✓ hydraulic arm trainer: owned, goes in travel profiles, exercises available — {"owned":true,"travel":true,"exs":true,"chip":true,"off":true,"back":true}
-✓ hydraulic exercises link to their own how-to videos — {"all":true,"link":true,"old":true}
-✓ Tega edits/deletes quests and manages the wishlist; deletes wait for Confirm; done quests and claimed loot stay — {"ctx":true,"pendTwo":true,"notYet":true,"edited":true,"added":true,"wishEdit":true,"doneSafe":true,"removed":true,"xp":true}
-✓ Tega: long reports kept whole; web search on the phone (not the web copy); wishlist keeps price + where (https links only) — {"webOff":true,"selfReport":true,"webOn":true,"tracked":true,"capped":true,"card":true,"noDeadGo":true,"full":true,"where":true,"noBadLink":true,"shown":true}
-✓ bottom bar stays on the visible screen after the keyboard closes (iOS frame shift) — {"kbNoShift":true,"follows":true,"back":true}
-✓ home plays like a game: XP bar, boss fight, rewards up front; a tap flies +XP, plays a sound, pops the row; sounds can be muted — {"xpbar":true,"boss":true,"words":true,"noTiles":true,"order":true,"fly":true,"sound":true,"pop":true,"mute":true}
-✓ every area page: one HUD (level, boss, quests here) in its color; tabs share one shape — {"model":true,"content":true,"datum":true,"gym":true,"money":true,"learn":true,"social":true,"sameTabs":true,"bossSomewhere":true}
-✓ Today in clean type (pixel only for accents); viewfinder corner is a corner; post gaps never read "1y 12mo" — {"clean":true,"corner":true,"gap":true}
-✓ Circle counts itself: bank nights out + real dinners (never takeout, coffee, work or twice), names make calendar events social, one-tap who, a week meter — {"auto":true,"counts":true,"cal":true,"ask":true,"who":true,"asked":true,"meter":true}
-✓ goals fit your life: agency outreach → castings (weekly = what’s booked, quarterly = your pace), trees follow, Undo sticks, your own outreach stays, impossible goals come down — {"week":true,"dueTarget":true,"kr":true,"tree":true,"down":true,"restored":true,"card":true,"undo":true,"mine":true}
-✓ card fights: new hits wait in your hand, playing lands them, old hits stay landed (no boss heals up), Profile hexagon + collection, Review draft picks one, city opens the fight — {"noJump":true,"hand":true,"played":true,"sheet":true,"fade":true,"rar":true,"profile":true,"fit":true,"draft":true,"pick":true,"city":true}
-✓ the ladder: every log is a card with an area, the weekly villain is your weakest stat’s (×2 on cards of that stat, capped), kills pay and feed the season deck, yearly boss, money quests not bosses, How to play, deck builder — {"actions":true,"boss":"The Hermit King","hand":true,"hit":true,"sheet":true,"cap":true,"kill":true,"ladder":true,"year":true,"money":true,"rules":true,"deck":true,"profile":true,"noDrop":true}
-✓ card depth: habit tiers, keywords with rules that fit the card, COMBO, counter cards ×2 vs their boss, Codex + counter sheets, card text never runs over the art or the plate — {"tiers":true,"kw":true,"rulesShort":true,"counter":true,"combo":true,"codex":true,"ctrSheet":true,"cardsFit":true,"neverDrops":true}
-✓ wellness: Rested XP after days off (counted from the day it shipped), one welcome-back chest after 3+ days off, gentle day keeps the streak and shows one quest, HP 0–100 with a small bonus when high, XP never drops — {"rested":true,"oldDays":true,"comeback":true,"once":true,"gentleActive":true,"hp":true,"oneQuest":true,"neverDrops":true}
-✓ skill tree pixel board: area board art, forged frames sized to each node, name plates on notables, tap → details panel in place, nothing off the edge — {"board":true,"frames":true,"plates":true,"panel":true,"inside":true}
-✓ skill tree ↔ gear: Forge row under every tree, Legendary recipe on the capstone, the tree sets the forge rarity — {"strip":true,"recipe":true,"gate":true}
-✓ gear: six slots with sets, XP on that area’s days that never drops on a swap, card damage by stat, an Epic at least every 10 drops, boss chests drop gear, the tree gates forging, Legendary crits, salvage gives shards, Evolve shows the equipment screen — {"slots":true,"cards":true,"neverDrops":true,"pity":true,"chest":true,"gate":true,"leg":true,"salvage":true,"screen":true}
-✓ Today HUD: buffs sit inside the status card, quest log and dailies come before the fight, nothing overlaps, no Lv in the top bar, a landed check shows once, VS plates in Press Start — {"noOverlap":true,"inside":true,"noTopLv":true,"order":true,"onceMoney":true,"plate":true}
-✓ Today: collector card → Top 3 / This week tabs → versus intro with nameplates; intro plays once then stays settled; FIGHT opens the battle — real card faces, a hit flashes and pops, a skipped day shows the strike back once, RUN leaves — {"order":true,"stats":true,"plates":true,"playsOnce":true,"settled":true,"tabWk":true,"tabT3":true,"battle":true,"cards":true,"hit":true,"strike":true,"strikeOnce":true,"run":true}
-✓ quest tiers look different by colour alone: Main gold, Dailies green, Weekly purple with progress, Side blue — no XP or tier words — {"tiers":true,"gold":true,"mainRow":true,"weekBar":true,"labels":true}
-✓ fun, not words: review loot, short money quests, quiet zone HUDs — {"reviewChest":true,"mq":true,"hud":true}
-✓ whole app: folded forms stay folded, Sort game (yes / no / undo / finish), readable tabs on light themes — {"formHidden":true,"formOpens":true,"yearFold":true,"sugg":true,"yes":true,"undo":true,"no":true,"end":true,"lightTabs":true}
-✓ every tab opens on its own content, one reading font, buttons on a ledge — {"ringsWeek":true,"noRingsQ":true,"noRingsY":true,"mHero":true,"mNoHero":true,"dHero":true,"dNoHero":true,"noBanner":true,"font":true,"ledge":true}
-✓ one app: same sheet from every page, one bottom bar and tab shape, every tab fits; Gym shows the workout first, its tabs fit, the hold button scrolls — {"fits":true,"sheetSame":true,"navSame":true,"tabsSame":true,"workoutFirst":true,"noRingDup":true,"planTab":true,"holdScrolls":true,"recRows":true}
-✓ no errors anywhere
-
-1 check(s) failed
+✓ swipe today: one #view — 1
+✓ swipe today: no transform left on #view
+✓ swipe today: moved to next tab
+✓ swipe today: header and tab bar hold still — 0 px
+✓ swipe today: the tab's content slides — 390 px
+✓ swipe money: page never blank — min opacity 1.00 over 51 frames
+✓ swipe money: one #view — 1
+✓ swipe money: no transform left on #view
+✓ swipe money: moved to next tab
+✓ swipe money: header and tab bar hold still — 0 px
+✓ swipe money: the tab's content slides — 390 px
+✓ swipe gym: page never blank — min opacity 1.00 over 40 frames
+✓ swipe gym: one #view — 1
+✓ swipe gym: no transform left on #view
+✓ swipe gym: moved to next tab
+✓ swipe gym: header and tab bar hold still — 0 px
+✓ swipe gym: the tab's content slides — 390 px
+✓ swipe social: next tab keeps your scroll — was 500 → 500
+✓ swipe today: next tab keeps your scroll — was 500 → 501
+✓ swipe money: next tab keeps your scroll — was 500 → 500
+✓ swipe: past the last tab (or on a page with no tabs) it goes to the next page; short drags spring back; the ends stay put — {"lastTab":true,"spring":true,"next":true,"end":true,"prev":true}
+✓ drag social (scrolled 300): next tab shows beside your finger, no gap
+✓ drag social: scroll holds while dragging
+✓ drag social: let go early → back on the same tab
+✓ drag social: long drag → next tab, same height
+✓ drag social: nothing left transformed
+✓ drag today (scrolled 300): next tab shows beside your finger, no gap
+✓ drag today: scroll holds while dragging
+✓ drag today: let go early → back on the same tab
+✓ drag today: long drag → next tab, same height
+✓ drag today: nothing left transformed
+✓ drag money (scrolled 300): next tab shows beside your finger, no gap
+✓ drag money: scroll holds while dragging
+✓ drag money: let go early → back on the same tab
+✓ drag money: long drag → next tab, same height
+✓ drag money: nothing left transformed
+✓ swipe to a seen tab (social): its copy is right beside your finger
+✓ swipe to a seen tab (social): no redraw while dragging — 0 redraws
+✓ swipe to a seen tab (social): let go early → nothing redrawn, same tab — 0 redraws
+✓ swipe to a seen tab (social): lands with one redraw, same height — 1 redraws
+✓ swipe to a seen tab (money): its copy is right beside your finger
+✓ swipe to a seen tab (money): no redraw while dragging — 0 redraws
+✓ swipe to a seen tab (money): let go early → nothing redrawn, same tab — 0 redraws
+✓ swipe to a seen tab (money): lands with one redraw, same height — 1 redraws
+✓ lost finger-lift: a new touch settles the half-way swipe
+✓ lost finger-lift: redraws are not held afterwards
+✓ lost finger-lift: with no new touch, it settles by itself (past a quarter → next tab)
+✓ tab highlight slides to the new tab
+✓ tab highlight cleans up after the slide
+✓ changing section: the old page dissolves over the new one
+✓ changing section: nothing left behind
+✓ start: the avatar-style library is not loaded (your pixel avatar doesn't need it)
+✓ Ask Tega: finger drag scrolls the chat up, sheet stays open — {"st0":1356,"open":true,"st":1171}
+✓ Ask Tega: at the top of the chat, pulling down still closes the sheet
+✓ finger pass: every page/tab and 24 sheets scroll both ways under a finger, no sheet drags closed
+✓ no page errors
+all perf checks passed
+testing app.html · engine webkit
+fixture {"days":60,"txns":2183,"gym":24}
+✓ avatar gets baked and saved on the phone
+✓ avatar is a real picture on the first render (not a placeholder), cloud still loading
+✗ avatar painted within 300 ms of the app's first frame — 385 ms (best of 3: 468, 385, 485)
+page-change render ms today:22 week:9 quests:11 model:27 content:18 datum:22 gym:24 money:28 social:13 learn:22 city:24 evolve:36
+after-data-change render ms today:54 week:44 quests:53 model:71 content:54 datum:64 gym:79 money:89 social:70 learn:90 city:74 evolve:114
+✓ render today < 100 ms — 22 ms
+✓ render week < 100 ms — 9 ms
+✓ render quests < 100 ms — 11 ms
+✓ render model < 100 ms — 27 ms
+✓ render content < 100 ms — 18 ms
+✓ render datum < 100 ms — 22 ms
+✓ render gym < 100 ms — 24 ms
+✓ render money < 100 ms — 28 ms
+✓ render social < 100 ms — 13 ms
+✓ render learn < 100 ms — 22 ms
+✓ render city < 100 ms — 24 ms
+✓ render evolve < 100 ms — 36 ms
+✗ a tap that saves data (commit) on Today < 200 ms — 208 ms
+✓ Life look via #life — study/street
+✓ Life look via #social — study/street
+✓ Life look via #learn — study/street
+✓ swipe social: page never blank — min opacity 1.00 over 44 frames
+✓ swipe social: one #view — 1
+✓ swipe social: no transform left on #view
+✓ swipe social: moved to next tab
+✓ swipe social: header and tab bar hold still — 0 px
+✓ swipe social: the tab's content slides — 390 px
+✓ swipe week: page never blank — min opacity 1.00 over 44 frames
+✓ swipe week: one #view — 1
+✓ swipe week: no transform left on #view
+✓ swipe week: moved to next tab
+✓ swipe week: header and tab bar hold still — 0 px
+✓ swipe week: the tab's content slides — 390 px
+✓ swipe today: page never blank — min opacity 1.00 over 40 frames
+✓ swipe today: one #view — 1
+✓ swipe today: no transform left on #view
+✓ swipe today: moved to next tab
+✓ swipe today: header and tab bar hold still — 0 px
+✓ swipe today: the tab's content slides — 390 px
+✓ swipe money: page never blank — min opacity 1.00 over 39 frames
+✓ swipe money: one #view — 1
+✓ swipe money: no transform left on #view
+✓ swipe money: moved to next tab
+✓ swipe money: header and tab bar hold still — 0 px
+✓ swipe money: the tab's content slides — 390 px
+✓ swipe gym: page never blank — min opacity 1.00 over 38 frames
+✓ swipe gym: one #view — 1
+✓ swipe gym: no transform left on #view
+✓ swipe gym: moved to next tab
+✓ swipe gym: header and tab bar hold still — 0 px
+✓ swipe gym: the tab's content slides — 390 px
+✓ swipe social: next tab keeps your scroll — was 500 → 500
+✓ swipe today: next tab keeps your scroll — was 500 → 500
+✓ swipe money: next tab keeps your scroll — was 500 → 500
+✓ tab highlight slides to the new tab
+✓ tab highlight cleans up after the slide
+✓ changing section: the old page dissolves over the new one
+✓ changing section: nothing left behind
+✓ start: the avatar-style library is not loaded (your pixel avatar doesn't need it)
+✓ no page errors
+2 check(s) failed
 ```
