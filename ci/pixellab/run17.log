@@ -1,0 +1,14 @@
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1782.3,"total":2719.5}}
+ui tf_minor (48, 48) 16
+ui tf_notable (64, 64) 16
+ui tf_key (80, 80) 16
+ui tf_cap (96, 96) 4
+ui tf_plate (128, 24) 4
+scene tbg_body (300, 400) 1
+scene tbg_money (300, 400) 1
+scene tbg_model (300, 400) 1
+scene tbg_datum (300, 400) 1
+scene tbg_content (300, 400) 1
+scene tbg_social (300, 400) 1
+scene tbg_mind (300, 400) 1
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1552.3,"total":2719.5}}
