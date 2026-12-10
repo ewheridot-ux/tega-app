@@ -887,7 +887,7 @@ ok('bottom bar stays on the visible screen after the keyboard closes (iOS frame 
 const gm338 = await page.evaluate(async () => { const r = {}, d = ensureDay(TODAY), keep = JSON.stringify(d.top3); curDay = TODAY; view = 'today'; d.checkin = d.checkin || { at: 'x' }; render();
   const v = document.getElementById('view').innerHTML;
   r.xpbar = /class="tdc-xp"/.test(v) && /XP to LV|MAX LEVEL/i.test(v); r.boss = (/class="vs /.test(v) && /aria-label="Fight /.test(v)) || (/class="hboss/.test(v) && (/ HP/.test(v) || /Every boss is down/.test(v)));   /* b351: collector card XP bar + the versus intro */
-  r.words = /TODAY <span/.test(v) && /DAILIES/.test(v) && !/XP each|\+\d+ XP/.test(v.replace(/<span class="hxp[\s\S]*?<\/button>/,''));   /* b344: counts, not XP labels — XP shows when you earn it */ r.noTiles = !/class="home3"/.test(v);
+  r.words = /TODAY <span/.test(v) && /DAILIES/.test(v) && !/XP each|\+\d+ XP/.test(v.replace(/<span class="hxp[\s\S]*?<\/button>/,'').replace(/Rare challenge[^<]*/g,''));   /* the date-picked rare challenge states its own reward */   /* b344: counts, not XP labels — XP shows when you earn it */ r.noTiles = !/class="home3"/.test(v);
   r.order = v.indexOf('class="vs ') < v.indexOf('class="mm-day"') || !/class="mm-day"/.test(v);   /* b352: V1 order — fight, then loot, calendar, bounties */
   d.top3[0].text = 'Send invoice'; d.top3[0].done = false; commit({ skipXp: true }); render();
   const n = document.querySelector('.t3 .n'), b = n.getBoundingClientRect(); n.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: b.x + 5, clientY: b.y + 5 })); n.click();
