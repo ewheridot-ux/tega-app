@@ -80,3 +80,12 @@ list every screen it touches (see "Where each rule shows up") and update them al
 - Area pages: zone header with its building (grows with level), its boss, one zone quest. World: city card + places with their buildings + "On the board" (weekly, season, year).
 - NPC phone nudges: villain / strategist / shopkeep, only when true, two a day at most. DAY CLEAR can be shared as plain text.
 - Not done: iOS lock-screen widget (needs native Swift extension).
+
+## b361 phone pass (from the user's screenshot)
+- Weekly villains start this week (WEEKLY_START = 2026-12-07): Today shows the arena + intro, never the old area-boss card. Screenshots must never override game constants.
+- The fight intro also plays with Reduce Motion on (it just doesn't move).
+- Sprite sheets step whole frames (steps(n, jump-none)) — before, every animated sprite slid between frames (the "two bosses").
+- The hand always fits on screen above the buttons (card size from the room it has).
+- Status bar has a black cover when you scroll. Calendar shows exactly a week. Loot/challenge stacked, not a peeking carousel.
+- Game look carried to: page tabs, bottom bar, toasts, hit pops, calendar/deadline rows, side-quest header, Evolve overview + Look tab. Quest tier colours kept.
+- This week's villain shows on its own area page.

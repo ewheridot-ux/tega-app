@@ -900,7 +900,7 @@ ok('home plays like a game: XP bar, boss fight, rewards up front; a tap flies +X
 const zh = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
   for (const [v, k] of [['model', 'MODEL'], ['content', 'CONTENT'], ['datum', 'DATUM'], ['gym', 'BODY'], ['money', 'MONEY'], ['learn', 'MIND'], ['social', 'SOCIAL']]) { go(v); await w(120); const h = document.querySelector('#view .zhud'); r[v] = !!h && h.dataset.zone === k && !!h.querySelector('.zh-bar u') && !!h.querySelector('.zh-q'); }
   const radii = new Set(); for (const v of ['today', 'model', 'content', 'datum', 'money', 'learn']) { go(v); await w(100); const b = document.querySelector('#view .seg button'); if (b) radii.add(getComputedStyle(b).borderRadius + '|' + getComputedStyle(b).textTransform); }   /* b342: font size may step down so 5 tabs fit */
-  r.sameTabs = radii.size === 1; r.bossSomewhere = ['datum', 'content', 'learn', 'social'].some(v => { go(v); return !!document.querySelector('#view .zh-boss'); });
+  r.sameTabs = radii.size === 1; r.bossSomewhere = false; for (const v of ['datum', 'content', 'learn', 'social', 'money', 'gym', 'model']) { go(v); await w(150); if (document.querySelector('#view .zh-boss')) { r.bossSomewhere = true; break; } }
   go('today'); return r; });
 ok('every area page: one HUD (level, boss, quests here) in its color; tabs share one shape', Object.values(zh).every(Boolean), JSON.stringify(zh));
 // b340: Today reads like a game menu, not a terminal — clean type everywhere except pixel accents; the viewfinder corner draws as a corner; "1y 12mo" can't happen
@@ -947,6 +947,7 @@ ok('goals fit your life: agency outreach → castings (weekly = what’s booked,
 // b348: card fights — hits after CARD_START land in your hand instead of the boss; playing one lands it (with the day's charge); older hits stay landed;
 // Profile opens with the hexagon and the collection; the Sunday Review chest is a pick-one draft; city boss markers open the fight
 const b348 = await page.evaluate(async () => { const r = {}, keepCS = CARD_START, keepP = JSON.stringify(R_().played || {}), m = TODAY.slice(0, 7);
+  const wsCF = WEEKLY_START; WEEKLY_START = addDays(TODAY, 60); _mVer++;   /* b361: area card fights are the pre-weekly system — test them with no villain live */
   const before = aBossState('mind'); CARD_START = '2000-01-01'; _mVer++; r.noJump = aBossState('mind').hp >= before.hp; CARD_START = keepCS; _mVer++;
   CARD_START = TODAY; _mVer++; const day = ensureDay(TODAY); const hadCi = day.checkin; day.checkin = day.checkin || { mood: 3 }; _mVer++;
   const A = aBossState('mind'); r.hand = A.hand.length > 0 && A.hand.every(c => c.key && c.rar);
@@ -954,7 +955,7 @@ const b348 = await page.evaluate(async () => { const r = {}, keepCS = CARD_START
   r.sheet = !!document.querySelector('#g-sheet .cf .cf-hp'); gSheetClose();
   r.fade = cardFade(addDays(TODAY, -3)) === .5 && cardFade(TODAY) === 1 && chargeX() >= 1 && chargeX() <= 1.5;
   r.rar = cardRar({ dmg: 3 }) === 'C' && cardRar({ dmg: 20 }) === 'E' && cardRar({ dmg: 5, crit: 1 }) === 'L';
-  R_().played = JSON.parse(keepP); if (!hadCi) delete day.checkin; CARD_START = keepCS; _mVer++;
+  R_().played = JSON.parse(keepP); if (!hadCi) delete day.checkin; CARD_START = keepCS; WEEKLY_START = wsCF; _mVer++;
   profileOpen(); const pf = document.querySelector('#g-sheet .pf'); r.profile = !!pf && pf.querySelectorAll('.pf-st polygon').length === 3 && pf.querySelectorAll('.pf-sl > div').length === 6 && !!pf.querySelector('.pf-grid .tro');
   r.fit = pf && pf.scrollWidth <= pf.clientWidth + 1; gSheetClose();
   const R = R_(); R.chests['rv:test'] = { d: TODAY, src: 'Sunday Review', min: 0, open: false }; const L0 = R.loot.length; chestOpen('rv:test');
@@ -1069,6 +1070,17 @@ const b351 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   fightEnd(); fightStart(); r.strikeOnce = !document.querySelector('#bt .bt').classList.contains('atk'); document.querySelector('#bt .bt-b:last-child').click(); r.run = !document.getElementById('bt');
   window.__noIntro = false; R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; day.checkin = hadCi; WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); return r; });
 ok('Today: collector card → Top 3 / This week tabs → versus intro with nameplates; intro plays once then stays settled; FIGHT opens the battle — real card faces, a hit flashes and pops, a skipped day shows the strike back once, RUN leaves', Object.values(b351).every(Boolean), JSON.stringify(b351));
+// b361: what the phone showed — Today has this week's villain in the arena (not the old area card); sprite sheets stop on whole frames; the hand fits on screen above the buttons; the calendar shows a whole week; the status bar has a cover
+const b361 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
+  r.weeklyLive = WEEKLY_START <= weekMonday(THIS_WEEK) && !wkBoss().none; go('today'); await w(300); r.vsOnToday = !!document.querySelector('#view .vs') && !document.querySelector('#view .hboss');
+  const k = Object.keys(PXW).find(x => (PXW[x].n || 1) > 2), h = document.createElement('div'); h.innerHTML = pxSheet(k, ''); r.steps = new RegExp(`steps\\(${PXW[k].n},jump-none\\)`).test(h.innerHTML);
+  fightStart(); await w(300); const bt = document.getElementById('bt'), cs = [...bt.querySelectorAll('.bt-hand .bt-c')].map(c => c.getBoundingClientRect()), bb = bt.querySelector('.bt-btns')?.getBoundingClientRect();
+  r.handFits = !cs.length || (cs.every(c => c.left >= -1 && c.right <= innerWidth + 1) && (!bb || Math.max(...cs.map(c => c.bottom)) <= bb.top + 2)); fightEnd();
+  go('today'); await w(200); const st = document.querySelector('#view .mm-strip'); if (st) { const b = [...st.children].map(x => x.getBoundingClientRect()), sr = st.getBoundingClientRect(), pl = parseFloat(getComputedStyle(st).paddingLeft), L = sr.left + pl, Rr = sr.right - pl; r.week7 = b.filter(x => x.left >= L - 1 && x.right <= Rr + 1).length === 7 && /inset/.test(getComputedStyle(st).clipPath); } else r.week7 = true;
+  r.cover = getComputedStyle(document.documentElement, '::before').position === 'fixed';
+  r.rare = !document.querySelector('#view .td-loot .strips') || getComputedStyle(document.querySelector('#view .td-loot .strips')).flexDirection === 'column';
+  return r; });
+ok('phone fixes: villain arena on Today, sprite frames whole, hand fits above the buttons, calendar shows a whole week, status bar cover, loot stacked', Object.values(b361).every(x => x === true), JSON.stringify(b361));
 // b360: season + year finales in the arena (segmented HP, intent, allies, real-goal cards, nothing overlaps); planning boards (road, 13-week map, 4 seasons, 5 worlds); places are rooms with an NPC line; World board; NPC nudges ≤ 2 a day
 const b360 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), x0 = computeXP();
   const noOv = sel => { const els = [...document.querySelectorAll(sel)].filter(e => e.offsetParent !== null), R = els.map(e => e.getBoundingClientRect()); return els.every((a, i) => els.every((b, j) => j <= i || Math.min(R[i].right, R[j].right) - Math.max(R[i].left, R[j].left) <= 1 || Math.min(R[i].bottom, R[j].bottom) - Math.max(R[i].top, R[j].top) <= 1)); };

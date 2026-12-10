@@ -1108,7 +1108,7 @@ html .g-sheet .hcard.hcard{border-radius:14px!important}html .g-sheet .pf-ti but
 .tc-top{display:flex;align-items:center;justify-content:space-between;margin-top:4px}.tc-top .tc-d{margin-top:0}.tc-ic{width:32px;height:32px;image-rendering:pixelated}
 .tc-st{width:14px;height:14px;image-rendering:pixelated;vertical-align:-3px;margin-right:3px}.px-i{width:18px;height:18px;image-rendering:pixelated;vertical-align:-4px}
 .cf-art[style*="--arena"]{background:var(--arena);background-size:cover;background-position:center;image-rendering:pixelated;border-radius:12px}
-.cf-slash{position:absolute;inset:10% 20%;background:var(--fx) 0 0/calc(var(--n)*100%) 100% no-repeat;image-rendering:pixelated;animation:cfslash .5s steps(var(--n)) forwards;pointer-events:none}
+.cf-slash{position:absolute;inset:10% 20%;background:var(--fx) 0 0/calc(var(--n)*100%) 100% no-repeat;image-rendering:pixelated;animation:cfslash .5s steps(var(--n),jump-none) forwards;pointer-events:none}
 @keyframes cfslash{to{background-position:100% 0;opacity:.2}}
 .hb-px{width:44px;height:44px;image-rendering:pixelated}.chest-px{width:96px;height:96px;image-rendering:pixelated}.dr-chest{display:block;margin:4px auto 0;width:64px;height:64px}
 @media (prefers-reduced-motion:reduce){.cf-slash{display:none}}
@@ -1874,6 +1874,81 @@ html body:not(#z) .wa-b em{font:6px/1.3 'Press Start 2P',monospace;font-style:no
 html body:not(#z) .rt-row{display:flex;gap:8px}
 html body:not(#z) .rt-row .rt-go{flex:1}
 html body:not(#z) .rt-row .rt-go.sh{flex:.45;font:10px/1 'Press Start 2P',monospace!important;color:#cdbbe6;box-shadow:inset 0 0 0 2px #5a4a6e,0 4px 0 #07040a}
+/* b361: polish pass — status bar cover, Today loot stack, calendar fits a week, agenda rows in the game fonts */
+html::before{content:'';position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#000;z-index:9990;pointer-events:none}
+html body #app:not(#z) #view .td-loot .strips{display:flex;flex-direction:column;overflow:visible;scroll-snap-type:none;gap:8px}
+html body #app:not(#z) #view .td-loot .strips>*{width:100%!important;flex:none}
+html body #app:not(#z) #view .td-loot .rare{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0;background:#2a1f12;border:0;border-radius:0;box-shadow:inset 0 0 0 2px #ffd36b,0 3px 0 #07040a}
+html body #app:not(#z) #view .td-loot .rare>span:first-child{font-size:22px;flex:none}
+html body #app:not(#z) #view .td-loot .rare b{display:block;font:18px/1.1 VT323,monospace;color:#fff;font-weight:400}
+html body #app:not(#z) #view .td-loot .rare small{display:block;margin-top:4px;font:7px/1.4 'Press Start 2P',monospace;color:#ffd36b}
+html body #app:not(#z) #view .td-loot .rare .krbox{flex:none;margin-left:auto;width:26px;height:26px;border-radius:0;box-shadow:inset 0 0 0 2px #ffd36b;background:#140d1c}
+html body #app:not(#z) #view .td-loot .rare .krbox.on{background:#ffd36b;color:#2a1c00}
+html body #app:not(#z) #view .td1.mm-cal .mm-strip{scroll-padding:0 12px;scroll-snap-type:x mandatory}
+html body #app:not(#z) #view .td1.mm-cal .mm-strip button{width:auto;flex:0 0 calc((100% - 24px)/7);border-radius:0;scroll-snap-align:start}
+html body #app:not(#z) #view .td1.mm-cal .mm-strip button:nth-child(7n+1){scroll-snap-align:start}
+html body #app:not(#z) #view .td1.mm-cal .ag-r{gap:8px;padding:9px 4px;border-bottom:1px dashed #3a2d4c}
+html body #app:not(#z) #view .td1.mm-cal .mm-b{font:7px/1.3 'Press Start 2P',monospace;letter-spacing:0;border-radius:0;padding:5px 6px;color:var(--c);background:color-mix(in srgb,var(--c) 18%,#140d1c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
+html body #app:not(#z) #view .td1.mm-cal .ag-t{flex:1;min-width:0;font:18px/1.1 VT323,monospace;color:#f3e9ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #app:not(#z) #view .td1.mm-cal .ag-d{font:16px/1 'Jersey 25',monospace;color:#9b8fb0;flex:none}
+html body #app:not(#z) #view .td1.mm-cal .ag-r i{color:#6f5d86}
+html body #app:not(#z) #view .td1.mm-cal .ag-dl .krbox{border-radius:0;box-shadow:inset 0 0 0 2px #5a4a6e;background:#140d1c}
+html body #app:not(#z) #view .td1.mm-cal .mm-day .tag{font:7px/1 'Press Start 2P',monospace;color:#ffd36b}
+html body #app:not(#z) #view .td1.mm-cal .mm-day .sub{font:16px/1.1 VT323,monospace;color:#9b8fb0}
+html body #app:not(#z) #view .td1 .qh-pill{font:8px/1 'Press Start 2P',monospace!important;border-radius:0!important;padding:6px 8px!important;letter-spacing:.04em;text-transform:uppercase}
+html body #app:not(#z) #view .td1 .qt-side .iconbtn{width:40px;height:40px;border-radius:0!important;background:#140d1c!important;color:#7dffa8!important;box-shadow:inset 0 0 0 2px #2f6b4a,0 3px 0 #07040a!important;font:16px/1 'Press Start 2P',monospace!important}
+html body #app:not(#z) #view .td1 .qt-boss{border-radius:0!important;background:#1d1528!important;box-shadow:inset 0 0 0 2px #7a2a40,0 3px 0 #07040a!important;border:0!important}
+html body #app:not(#z) #view .td1 .qt-boss b{font:14px/1.1 'Pixelify Sans',sans-serif!important;color:#fff}
+html body #app:not(#z) #view .td1 .qt-boss span:not(:first-child){font:15px/1 VT323,monospace!important;color:#ff8aa8}
+html body #app:not(#z) #view .td-foot>*{font:17px/1.1 VT323,monospace!important}
+html body:not(#z) .bt-hand{--w:min(84px,calc((100vw - 44px) / 4));min-height:0;display:grid!important;justify-content:center;align-items:start;overflow:visible!important;padding:6px 22px 10px;scroll-snap-type:none}
+html body:not(#z) .bt-hand>.bt-c{margin:0!important;width:var(--w);position:relative;transform:translateY(var(--y)) rotate(calc(var(--i) * 3deg))}
+html body:not(#z) .bt-hand>.bt-c.sel{z-index:3;transform:translateY(-22px)!important}
+html body:not(#z) .bt-hand>.bt-c:active{z-index:3}
+html body:not(#z) .bt-btns{position:relative;z-index:4}
+html body:not(#z) .bt-hand>.bt-empty,html body:not(#z) .bt-hand>.bt-nx{grid-column:1/-1}
+html body #app:not(#z) #view .mm-strip{scroll-padding:0 12px;scroll-snap-type:x mandatory;clip-path:inset(0 12px 0 12px)}
+html body #app:not(#z) #view .mm-strip>button{width:auto;flex:0 0 calc((100% - 24px)/7);scroll-snap-align:start}
+/* b361: Evolve overview below the gear panel in the same game look — framed cards, Bungee titles, Press Start labels, VT323 lines */
+html body #app:not(#z) #view .evp>.card{border-radius:0!important;background:#140d1c!important;border:0!important;box-shadow:inset 0 0 0 2px #3a2d4c,0 4px 0 #07040a!important}
+html body #app:not(#z) #view .evp>.card>.hdr h2{font:18px/1 Bungee,sans-serif!important;color:#fff;letter-spacing:0;text-transform:uppercase}
+html body #app:not(#z) #view .evp>.card>.hdr .sub{font:16px/1 VT323,monospace!important;color:#9b8fb0}
+html body #app:not(#z) #view .evp .ch-row{border-radius:0!important;background:#1d1528!important}
+html body #app:not(#z) #view .evp .ch-r1 b{font:16px/1.1 'Pixelify Sans',sans-serif!important;color:#fff}
+html body #app:not(#z) #view .evp .ch-r1 .num{font:8px/1 'Press Start 2P',monospace!important}
+html body #app:not(#z) #view .evp .ch-r1 small{font:15px/1 VT323,monospace!important;color:#9b8fb0}
+html body #app:not(#z) #view .evp .ch-r1 em{font:7px/1 'Press Start 2P',monospace!important;border-radius:0!important;padding:5px 6px!important}
+html body #app:not(#z) #view .evp .ch-bar,html body #app:not(#z) #view .evp .ch-bar *{border-radius:0!important}
+html body #app:not(#z) #view .evp .act-h{font:7px/1.4 'Press Start 2P',monospace!important;color:#ffd36b!important;letter-spacing:.04em}
+html body #app:not(#z) #view .evp .act-h small{font:14px/1 'Jersey 25',monospace!important;color:#6f5d86}
+html body #app:not(#z) #view .evp .act-i span{font:18px/1.1 VT323,monospace!important;color:#f3e9ff}
+html body #app:not(#z) #view .evp .act-i em{font:15px/1 VT323,monospace!important}
+html body #app:not(#z) #view .evp .act-i>i{border-radius:0!important}
+html body #app:not(#z) #view .evp .infold summary span:first-child{font:14px/1.1 'Pixelify Sans',sans-serif!important;color:#fff}
+html body #app:not(#z) #view .evp .infold summary .sub{font:16px/1 VT323,monospace!important;color:#9b8fb0}
+html body #app:not(#z) #view .evp .btn{border-radius:0!important;font:8px/1 'Press Start 2P',monospace!important}
+html body #app:not(#z) #view .evl .card h2,html body #app:not(#z) #view .evl .hdr h2,html body #app:not(#z) #view .evl .tag{font:16px/1 Bungee,sans-serif!important;color:#fff;text-transform:uppercase;letter-spacing:0}
+html body #app:not(#z) #view .evl .card{border-radius:0!important;background:#140d1c!important;border:0!important;box-shadow:inset 0 0 0 2px #3a2d4c,0 4px 0 #07040a!important}
+html body #app:not(#z) #view .evl .sub,html body #app:not(#z) #view .evl small{font-family:VT323,monospace!important}
+html body #app:not(#z) #view .evl button{border-radius:0!important}
+/* b361: the game's own tabs — square, framed, Press Start labels (Today/Week/… and Overview/Skills/Look/World) */
+html body #app:not(#z):not(#zz):not(#zzz) .seg.gtabs,html body #app:not(#z):not(#zz):not(#zzz) .seg.ch-tabs,html body #app:not(#z):not(#zz):not(#zzz) #view > .seg{background:#140d1c!important;border-radius:0!important;box-shadow:inset 0 0 0 2px #3a2d4c,0 3px 0 #07040a!important;padding:4px!important}
+html body #app:not(#z):not(#zz):not(#zzz) .seg.gtabs button,html body #app:not(#z):not(#zz):not(#zzz) .seg.ch-tabs button,html body #app:not(#z):not(#zz):not(#zzz) #view > .seg button{border-radius:0!important;font:8px/1.2 'Press Start 2P',monospace!important;letter-spacing:0!important;text-transform:uppercase!important;color:#9b8fb0!important}
+html body #app:not(#z):not(#zz):not(#zzz) .seg.gtabs button.on,html body #app:not(#z):not(#zz):not(#zzz) .seg.ch-tabs button.on{background:#7dffa8!important;color:#07040a!important;box-shadow:inset 0 -3px 0 #2f9a5e!important}
+html body #app:not(#z):not(#zz):not(#zzz) .seg.ch-tabs .ch-tp{font:12px/1 'Jersey 25',monospace!important;border-radius:0!important}
+html body #app:not(#z):not(#zz):not(#zzz) > .nav{border-radius:0!important;background:#140d1ce6!important;box-shadow:inset 0 0 0 2px #3a2d4c,0 4px 0 #07040a!important;border:0!important}
+html body #app:not(#z):not(#zz):not(#zzz) > .nav button{border-radius:0!important}
+html body #app:not(#z):not(#zz):not(#zzz) > .nav button.on{box-shadow:inset 0 -4px 0 #2f9a5e!important}
+html body:not(#z):not(#zz) #toast{border-radius:0!important;background:#140d1c!important;color:#f3e9ff!important;box-shadow:inset 0 0 0 2px #ffd36b,0 4px 0 #07040a!important;border:0!important;font:18px/1.1 VT323,monospace!important}
+html body:not(#z):not(#zz) #toast *{font-family:VT323,monospace!important}
+html body #app:not(#z):not(#zz):not(#zzz) #view > .seg button.on{color:#07040a!important;box-shadow:inset 0 -3px 0 #0006!important}
+html body:not(#z):not(#zz) .hp-i{border-radius:0!important;background:#140d1c!important;box-shadow:inset 0 0 0 2px #ffd36b,0 4px 0 #07040a!important}
+html body:not(#z):not(#zz) .hp-i b{font:8px/1.3 'Press Start 2P',monospace!important;color:#ffd36b;font-weight:400}
+html body:not(#z):not(#zz) .hp-i.hp-hit{box-shadow:inset 0 0 0 2px #ff6b8a,0 4px 0 #07040a!important}
+html body:not(#z):not(#zz) .hp-i.hp-xp{box-shadow:inset 0 0 0 2px #7dffa8,0 4px 0 #07040a!important}
+html body:not(#z) #app .za .zh-bi{flex:none;width:28px;height:28px;display:grid;place-items:center;overflow:hidden;line-height:1}
+html body:not(#z) #app .za .zh-bi img{width:24px;height:24px;image-rendering:pixelated}
+html body:not(#z) #app .za-boss{min-height:52px;box-sizing:border-box}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -3459,7 +3534,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b360';
+const BUILD='b361';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -3487,7 +3562,7 @@ function syncInfo(){ toast(BUILD+' · '+(dbStatus==='cloud'?'cloud on':dbStatus=
 /* ===================== helpers ===================== */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad = n => String(n).padStart(2,'0');
-let CARD_START='2026-12-09', WEEKLY_START='2026-12-14'; const SEASON_CARDS='2026-Q4';   /* b348: boss hits become cards from this day; season bosses are fought from this quarter */
+let CARD_START='2026-12-09', WEEKLY_START='2026-12-07'; const SEASON_CARDS='2026-Q4';   /* b348: boss hits become cards from this day; season bosses are fought from this quarter */
 const dkey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parseD = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d); };
 const addDays = (k,n) => { const d = parseD(k); d.setDate(d.getDate()+n); return dkey(d); };
@@ -4777,7 +4852,7 @@ function pageSkeleton(){ const v=document.getElementById('view'); if (!v) return
   const at=chip||K.find(e=>e.classList.contains('lf-hero')); if (at && at.nextElementSibling!==tabs) at.after(tabs); }
 /* b346: the LIFE RN banner is gone — it stacked a second hero under the zone card and repeated Circle/Learning numbers; each tab opens on its own content */
 const lifeTabs = () => `<div class="seg sec" style="display:flex;width:100%;overflow:hidden">${LIFE.map(([k,l])=>`<button class="${view===k?'on':''}" style="flex:${l.length+2} 1 0;min-width:0;padding:9px 0;font-size:clamp(11px,3.4vw,12.5px);letter-spacing:0" onclick="go('${k}')">${l}</button>`).join('')}</div>`;
-const goalsTabs = () => `<div class="seg sec" style="display:flex;width:100%;overflow:hidden">${[['today','Today'],...GOALS].map(([k,l])=>`<button class="${view===k?'on':''}" style="flex:${l.length+2} 1 0;min-width:0;padding:9px 0;font-size:clamp(11px,3.4vw,12.5px);letter-spacing:0" onclick="go('${k}')">${l}</button>`).join('')}</div>`;
+const goalsTabs = () => `<div class="seg sec gtabs" style="display:flex;width:100%;overflow:hidden">${[['today','Today'],...GOALS].map(([k,l])=>`<button class="${view===k?'on':''}" style="flex:${l.length+2} 1 0;min-width:0;padding:9px 0;font-size:clamp(11px,3.4vw,12.5px);letter-spacing:0" onclick="go('${k}')">${l}</button>`).join('')}</div>`;
 const go = v => { if (v!=='today') pxNeed(); if (v==='city'||v==='bosses'){ chTab='world'; stMode='progress'; v='evolve'; if (view==='evolve'){ render(); window.scrollTo(0,0); return; } }   // b331: City + Bosses live in Character → World
   if (v === view && location.hash.slice(1) === v) { window.scrollTo({top:0, behavior:'smooth'}); return; } location.hash = v; };
 
@@ -8828,6 +8903,9 @@ function seasonDeck(q){ const SB=seasonBoss(q), P=(R_().splay||{})[q]||{}; retur
 /* b360: season + year finales in the arena (canvas CleanS1 / CleanY1): segmented HP (3 phases / 4 seals), what it's doing, who fights with you, a deck of real goals. */
 const SEASON_SK={1:'frost',2:'thorn',3:'sun',4:'reaper'}, SEASON_AR={1:'bg_frost',2:'bg_bloom',3:'bg_heat',4:'bg_harvest'};
 function bigStill(k){ const sp=BOSS_SPR[k]||k, P=PXW[sp+'_still']; return P?P.src:''; }
+/* b361: the hand always fits between the dialog and the buttons — card size comes from the room it has */
+window.addEventListener('resize',()=>{ try { btFit(); } catch(e){} });
+function btFit(){ const h=document.querySelector('#bt .bt-hand'); if (!h) return; h.style.removeProperty('--w'); const H=h.getBoundingClientRect().height, w=Math.max(52,Math.min(84,(innerWidth-44)/4,(H-32)/1.5)); h.style.setProperty('--w',w.toFixed(1)+'px'); }
 function bigArena(o){ pxNeed(); const d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, hN=(S.habits||[]).length||1, x=chargeX(), lv=levelFor(computeXP()), me=esc(ME.name||'Tega'), F=o.foe;
   const card=c=>{ const L='CREL'[c.r]; return `<span class="btc r-${L} ${pxc('card2_'+L)}">${c.art?`<img class="btc-a" src="${c.art}" alt="">`:''}<b class="btc-p num">${c.p}</b><span class="btc-n">${esc(c.name)}</span><span class="btc-d">${c.txt}</span><span class="btc-s">${c.plate}</span></span>`; };
   const H=o.cards||[], html=`<div class="bt big ${o.last?'hit':''}" style="--c:${o.c}">
@@ -8841,10 +8919,10 @@ function bigArena(o){ pxNeed(); const d=S.days[TODAY]||{}, hn=(S.habits||[]).fil
       <div class="bt-box me ${pxc('ui_hpbox')}"><div class="bt-bh"><b>${me}</b><span>Lv${lv}</span></div><div class="bt-bar ch"><em>CH</em><i><u style="width:${Math.round(hn/hN*100)}%"></u></i></div><div class="bt-bf"><span>${hn}/${hN} DAILIES</span><b class="num">×${x.toFixed(1)}</b></div></div>
     </div>
     <div class="bt-dlg ${pxc('ui_dialog')}" aria-live="polite">${o.msg}<i>▼</i></div>
-    <div class="bt-hand" style="--n:${Math.max(1,H.length)}">${!H.length&&!F.dead?`<div class="bt-empty"><b>NO CARDS YET</b><span>${esc(o.empty||'')}</span></div>`:''}${F.dead?'':H.map((c,i)=>`<button class="bt-c ${o.open?'':'faded'}" style="--i:${Math.max(-3,Math.min(3,i-(H.length-1)/2))};--y:${Math.min(4,Math.abs(i-(H.length-1)/2))*5}px" ${o.open?`onclick="${c.act}"`:'disabled'} aria-label="${o.open?'Play ':''}${esc(c.name)}">${card(c)}</button>`).join('')}</div>
+    <div class="bt-hand" style="--n:${Math.max(1,H.length)};grid-template-columns:${H.length>1?`repeat(${H.length-1},minmax(0,1fr)) `:''}var(--w)">${!H.length&&!F.dead?`<div class="bt-empty"><b>NO CARDS YET</b><span>${esc(o.empty||'')}</span></div>`:''}${F.dead?'':H.map((c,i)=>`<button class="bt-c ${o.open?'':'faded'}" style="--i:${Math.max(-3,Math.min(3,i-(H.length-1)/2))};--y:${Math.min(4,Math.abs(i-(H.length-1)/2))*5}px" ${o.open?`onclick="${c.act}"`:'disabled'} aria-label="${o.open?'Play ':''}${esc(c.name)}">${card(c)}</button>`).join('')}</div>
     <div class="bt-btns">${o.btns.map(b=>`<button class="bt-b ${pxc('ui_btn_dark')} ${b[2]?'y':''}" onclick="${b[1]}">${b[0]}</button>`).join('')}</div></div>`;
   let m=document.getElementById('bt'); if (!m){ m=document.createElement('div'); m.id='bt'; m.className='modal bt-m'; document.body.appendChild(m); }
-  gSheetClose(); m.innerHTML=html; }
+  gSheetClose(); m.innerHTML=html; btFit(); }
 function seasonFight(q, last){ q=q||(()=>{ const pq=quarterOf(addDays(TODAY,-14)); return pq<THIS_Q && seasonBoss(pq).fight && !seasonBoss(pq).dead ? pq : THIS_Q; })();
   const SB=seasonBoss(q), n=+q.slice(-1), D=seasonDeck(q), used=D.filter(c=>c.played).length, need=Math.max(1,SB.need), hp=SB.dead?0:Math.max(0,need-used), H=D.filter(c=>!c.played), [,end]=qBounds(q);
   const ph=Math.min(3,1+Math.floor(used/need*3)), vn=esc(String(SB.n).replace(/^The /,'')), next=SB.krs.filter(k=>!krHit(k)).sort((a,b)=>(b.current/b.target)-(a.current/a.target))[0];
@@ -12297,8 +12375,9 @@ function areaChipOld(k){ try { const A=areaInfo(k); if(!A) return ''; const span
 /* b339: one HUD on every area page, in that page's color — the area's level (feats to the next LV), its boss, and the quests waiting here.
    Every page keeps its own world; this part never moves, so your eye always knows where the game is. */
 function zoneBoss(k){ try { const W=wkBoss();
+  if (!W.none&&(W.area===k||areaOf(k).st===W.st)) return {ic:W.dead?'💀':W.ic, n:W.n.replace(/^The /,''), hp:W.hp, max:W.max, dead:W.dead, txt:W.dead?'beaten':`${Math.round(W.hp)} / ${W.max} HP · weekly`, go:'vsFight()'};   /* b361: this week's villain stands on its own area first */
   if (k==='MONEY'||k==='MODEL'){ const Q=moneyQuests().filter(q=>!q.done&&(k==='MODEL'?/owed/.test(q.n):!/owed/.test(q.n)))[0]; if (Q) return {ic:'💰', n:Q.n, hp:Q.of-Q.have, max:Q.of, dead:false, txt:`${money0(Q.have)} / ${money0(Q.of)}`, go:"go('money')"}; }
-  if (!W.none){ if (W.area===k||areaOf(k).st===W.st) return {ic:W.dead?'💀':W.ic, n:W.n.replace(/^The /,''), hp:W.hp, max:W.max, dead:W.dead, txt:W.dead?'beaten':`${Math.round(W.hp)} / ${W.max} HP · weekly`, go:'wkFightOpen()'};
+  if (!W.none){ if (W.area===k||areaOf(k).st===W.st) return {ic:W.dead?'💀':W.ic, n:W.n.replace(/^The /,''), hp:W.hp, max:W.max, dead:W.dead, txt:W.dead?'beaten':`${Math.round(W.hp)} / ${W.max} HP · weekly`, go:'vsFight()'};
     const t=cityTrophies()[k]; return t?{ic:'🏆', n:`${t} trophy${t===1?'':'s'}`, hp:0, max:1, dead:true, txt:'this quarter', go:'wkFightOpen()'}:null; }
   if (k==='MONEY'||k==='MODEL') return null;
   const ab=x=>{ const B=aBossState(x); return {ic:B.dead?'💀':B.ic, n:B.name.replace(/^The /,''), hp:B.hp, max:B.max, dead:B.dead, txt:B.dead?'defeated':`${Math.round(B.hp)} / ${B.max} HP`, go:`bossSheet('${x}')`}; };
@@ -13533,7 +13612,7 @@ function wkFightOpen(last){ const B=wkBoss(); if (B.none) return fightOpen(homeB
 /* b351: the battle screen — full screen, painted arena, pixel HUD, illustrated cards, hit effects. Weekly villain only; season/year keep their sheets.
    Opens from FIGHT on Today (after the versus intro), the city and the ladder. Everything is drawn from wkBoss(), so it adapts to whoever the villain is. */
 const _pxc={}; function pxc(k){ if (!_pxc[k] && PXW[k]){ _pxc[k]=1; let st=document.getElementById('pxc-st'); if (!st){ st=document.createElement('style'); st.id='pxc-st'; document.head.appendChild(st); } st.appendChild(document.createTextNode(`.pxc-${k}{--px:url(${PXW[k].src})}`)); } return 'pxc-'+k; }
-function pxSheet(k, cls, once, delay){ const P=PXW[k]; if (!P) return ''; const n=P.n||1; return `<span class="pxs ${cls||''}"${delay!=null?` style="animation:btfx ${(n*.1).toFixed(2)}s ${delay}s forwards"`:''}><img src="${P.src}" alt="" style="width:${n*100}%;--n:${n};animation:pxs ${(n*.1).toFixed(2)}s steps(${Math.max(1,n-1)},jump-none) ${delay||0}s ${once?'1 both':'infinite'}"></span>`; }
+function pxSheet(k, cls, once, delay){ const P=PXW[k]; if (!P) return ''; const n=P.n||1; return `<span class="pxs ${cls||''}"${delay!=null?` style="animation:btfx ${(n*.1).toFixed(2)}s ${delay}s forwards"`:''}><img src="${P.src}" alt="" style="width:${n*100}%;--n:${n};animation:pxs ${(n*.1).toFixed(2)}s steps(${Math.max(2,n)},jump-none) ${delay||0}s ${once?'1 both':'infinite'}"></span>`; }
 const CART={gym:'gym',post:'post',bench:'bench',paid:'paid',bomb:'paid',weekly:'main',lesson:'main',hangout:'checkin',daily:'checkin'};
 function cartOf(c){ const l=String(c.l||''); return /stretch|yoga/i.test(l)?'stretch':/^(Top 3|Main|I{1,3}\b)/.test(l)?'main':CART[c.kind]||'checkin'; }
 function arenaKey(B){ const h=new Date().getHours(); return B&&B.st==='LUCK'&&PXW.arena_vault?'arena_vault':(h>=19||h<6)&&PXW.arena_night?'arena_night':'arena_forest'; }
@@ -13586,11 +13665,11 @@ function fightStart(last){ pxNeed(); const B=wkBoss(); if (B.none) return wkFigh
       <div class="bt-box me ${pxc('ui_hpbox')}"><div class="bt-bh"><b>${me}</b><span>Lv${lv}</span></div><div class="bt-bar ch"><em>CH</em><i><u style="width:${Math.round(hn/hN*100)}%"></u></i></div><div class="bt-bf"><span>${hn}/${hN} DAILIES</span><b class="num">×${x.toFixed(1)}</b></div></div>
     </div>
     <div class="bt-dlg ${pxc('ui_dialog')}" aria-live="polite">${msg}<i>▼</i></div>
-    ${heal&&!B.dead?btNext(B):`<div class="bt-hand" style="--n:${Math.max(1,H.length)}">${B.dead?'':H.map((c,i)=>`<button class="bt-c" style="--i:${Math.max(-3,Math.min(3,i-(H.length-1)/2))};--y:${Math.min(4,Math.abs(i-(H.length-1)/2))*5}px" onclick="btAim(${i})" aria-label="Play ${esc(c.l)}">${btCard(c,i,x,B)}</button>`).join('')}</div>`}
+    ${heal&&!B.dead?btNext(B):`<div class="bt-hand" style="--n:${Math.max(1,H.length)};grid-template-columns:${H.length>1?`repeat(${H.length-1},minmax(0,1fr)) `:''}var(--w)">${B.dead?'':H.map((c,i)=>`<button class="bt-c" style="--i:${Math.max(-3,Math.min(3,i-(H.length-1)/2))};--y:${Math.min(4,Math.abs(i-(H.length-1)/2))*5}px" onclick="btAim(${i})" aria-label="Play ${esc(c.l)}">${btCard(c,i,x,B)}</button>`).join('')}</div>`}
     ${fly?`<div class="bt-fly">${btCard(fly,0,1,B)}</div>`:''}
     <div class="bt-btns">${heal&&!B.dead&&!(R_().blocks||{})[addDays(TODAY,-1)]?`<button class="bt-b ${pxc('ui_btn_dark')} y" onclick="btBlock()">BLOCK</button>`:B.dead?`<button class="bt-b ${pxc('ui_btn_dark')} y" onclick="fightEnd();go('city')">TROPHY</button>`:H.length?`<button class="bt-b ${pxc('ui_btn_dark')} y" onclick="wkPlayAll()">PLAY ALL${H.length>1?` <small class="num">−${all}</small>`:''}</button>`:`<button class="bt-b ${pxc('ui_btn_dark')} y" onclick="fightEnd();go('${go0}')">EARN CARDS</button>`}<button class="bt-b ${pxc('ui_btn_dark')}" onclick="shopOpen()">BAG</button><button class="bt-b ${pxc('ui_btn_dark')}" onclick="fightEnd()">RUN</button></div></div>`;
   let m=document.getElementById('bt'); if (!m){ m=document.createElement('div'); m.id='bt'; m.className='modal bt-m'; document.body.appendChild(m); }
-  m.innerHTML=html; btSeen(B); }
+  m.innerHTML=html; btFit(); btSeen(B); }
 function fightEnd(){ document.getElementById('bt')?.remove(); try { render(); } catch(e){} }
 /* the versus intro on Today — settled most of the time; it plays once when a new villain shows up (Monday) and as the swoosh into the fight */
 function vsHtml(B, play){ const lv=levelFor(computeXP()), sky=meSky(), n=wkHand(B).length, ar=arenaKey(B);
@@ -13604,7 +13683,7 @@ function vsHtml(B, play){ const lv=levelFor(computeXP()), sky=meSky(), n=wkHand(
     <div class="vs-np foe"><b>${esc(String(B.n||'').toUpperCase())}</b><span>${esc(String(B.t||'').toUpperCase())}</span><i class="vs-hp"><u style="width:${Math.max(B.dead?0:1,Math.round(B.pct*100))}%"></u></i></div>
     <span class="vs-go">${B.dead?'BEATEN ✓':`FIGHT ▶${n?` · ${n}`:''}`}</span></div>`; }
 function vsReveal(B){ try { if (localStorage.getItem('tg.vs')===B.w) return false; localStorage.setItem('tg.vs',B.w); return !(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){ return false; } }
-function vsFight(){ const B=wkBoss(); if (B.none) return wkFightOpen(); if (window.__noIntro || (window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) return fightStart();
+function vsFight(){ const B=wkBoss(); if (B.none) return wkFightOpen(); if (window.__noIntro) return fightStart();   /* b361: the intro shows with Reduce Motion too (it just doesn't move) */
   const m=document.createElement('div'); m.id='vs-full'; m.className='modal vs-full'; m.innerHTML=vsHtml(B,true); document.body.appendChild(m); try { navigator.vibrate?.(15); } catch(e){}
   setTimeout(()=>{ fightStart(); setTimeout(()=>m.remove(),60); }, 1500); }
 /* season: your key results plus every weekly villain beaten this quarter */
@@ -15035,8 +15114,8 @@ function vEvolve(){
   if (chTab==='collection') chTab='world'; if (!['overview','skills','look','world'].includes(chTab)) chTab='overview';
   const pts=ptsFree(), T=[['overview','Overview'],['skills',`Skills${pts?` <i class="ch-tp">${pts}</i>`:''}`],['look','Look'],['world','World']]; if (chTab==='collection') chTab='world';
   const seg=`<div class="seg sec ch-tabs" role="tablist" style="display:flex;width:100%;overflow:hidden">${T.map(([k,l])=>`<button role="tab" aria-selected="${chTab===k}" class="${chTab===k?'on':''}" style="flex:1 1 auto;min-width:0;padding:9px 4px;font-size:12px" onclick="chTab='${k}';render();window.scrollTo(0,0)">${l}</button>`).join('')}</div>`;
-  const body = chTab==='skills'?charSkillsTab():chTab==='look'?charLookTab():chTab==='world'?vCity():
-    gearPanel()+charAreas()+actFeed()+foldCards(statDrop(vStats(),['Furthest behind','Money','Bench time'])+tellsCard()+rivalCard(), ['Consistency','XP per week','Shadow','Your tells','Records'], '', {Consistency:`${[...Array(30)].filter((_,i)=>dayActive(addDays(TODAY,-i))).length} of the last 30 days`, Records:`best streak ${bestDailyStreak()}`})
+  const body = chTab==='skills'?charSkillsTab():chTab==='look'?'<div class="evp evl">'+charLookTab()+'</div>':chTab==='world'?vCity():
+    gearPanel()+'<div class="evp">'+charAreas()+actFeed()+foldCards(statDrop(vStats(),['Furthest behind','Money','Bench time'])+tellsCard()+rivalCard(), ['Consistency','XP per week','Shadow','Your tells','Records'], '', {Consistency:`${[...Array(30)].filter((_,i)=>dayActive(addDays(TODAY,-i))).length} of the last 30 days`, Records:`best streak ${bestDailyStreak()}`})+'</div>'
     +`<button class="btn ghost sm sec" style="width:100%;justify-content:center;margin-top:4px" onclick="stMode='settings';setTab='app';render();window.scrollTo(0,0)">⚙️ Settings</button>`;
   return seg+body;
 }
