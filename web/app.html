@@ -1403,6 +1403,16 @@ html body:not(#z) .gr-pick button.on{background:var(--c,#ffd36b);color:#120b17}h
 html body:not(#z) .gr-lock{margin-top:8px;font:16px/1.2 VT323,monospace;color:#8d7aa3}
 html body:not(#z):not(#y):not(#x):not(#w) .gr-forge .btn.gr-go{width:100%;justify-content:center;margin-top:12px;background:#ffd36b!important;color:#2a1c00!important;font:10px/1 'Press Start 2P',monospace!important;box-shadow:inset 0 -4px 0 #c98a1a!important;border-radius:4px!important;padding:14px!important}
 .gr-ci{width:40px;height:40px;image-rendering:pixelated}
+/* b354: forge row under each skill tree + the Legendary recipe on the top node */
+html body:not(#z) #view .gr-strip.td1{padding:12px;margin-bottom:12px;background:#1a1020;border-radius:12px;box-shadow:inset 0 0 0 2px #2e1f38,0 3px 0 #07040a}
+.gr-tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+html body:not(#z) .gr-tier{all:unset;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:6px;background:#0b0710;box-shadow:inset 0 0 0 2px #2a1c35;cursor:pointer;text-align:center;min-width:0}
+html body:not(#z) .gr-tier.on{box-shadow:inset 0 0 0 2px var(--t)}.gr-tier i{width:44px;height:44px;display:grid;place-items:center}.gr-tier .gr-i{width:40px;height:40px}.gr-tier:not(.on) .gr-i{filter:grayscale(1) brightness(.45)}
+html body:not(#z) .gr-tier b{font:5px/1 'Press Start 2P',monospace;color:var(--t)}html body:not(#z) .gr-tier:not(.on) b{color:#5a4470}html body:not(#z) .gr-tier small{font:13px/1 VT323,monospace;color:#8d7aa3;padding:0 2px}
+.gr-set6{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:10px}.gr-set6 span{height:40px;display:grid;place-items:center;background:#0b0710;border-radius:4px}.gr-set6 .gr-i{width:32px;height:32px}.gr-set6 span:not(.on) .gr-i{filter:brightness(0) invert(.2);opacity:.6}
+html body:not(#z) .gr-note{margin-top:8px;font:15px/1.2 VT323,monospace;color:#8d7aa3}
+.tt-leg{display:flex;gap:10px;align-items:center;margin:12px 0 4px;padding:10px;border-radius:8px;background:#ffd36b14;box-shadow:inset 0 0 0 2px #ffd36b88}.tt-leg .gr-i{width:44px;height:44px;flex:none}.tt-leg span{display:flex;flex-direction:column;gap:5px}
+html body:not(#z) .tt-leg b{font:7px/1 'Press Start 2P',monospace;color:#ffd36b}html body:not(#z) .tt-leg small{font:16px/1.15 VT323,monospace;color:#ffe9a8}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -2988,7 +2998,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b353';
+const BUILD='b354';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -7870,7 +7880,7 @@ function tOpen(id){ const s0=tState(id), n=s0.n, A=AREAS.find(x=>x.k===n.a), T=T
   gSheet(`<div class="tt-sh" style="--c:${A.c}"><button class="linkbtn" onclick="areaOpen('${n.a}')">‹ ${esc(A.n)} tree</button>
     <div class="tt-big ${s0.cls} ${n.fx.ab?'ab':''}"><span>${n.ic}</span></div><span class="tag" style="display:block;text-align:center">${br[1]} ${esc(br[0])} · ${TT_KIND[n.k]||'tier '+n.t} · year ${tYear(n)}${n.fx.ab?' · ability':''}</span>
     <h2 class="g-sh-t" style="text-align:center;margin-top:4px">${esc(n.n)}</h2>${n.r>1?`<div class="tt-pips big">${Array.from({length:n.r},(_,i)=>`<u class="${i<s0.r?'on':''}"></u>`).join('')}</div>`:''}
-    <div class="tt-eff">${esc(tDesc(n,Math.max(1,s0.r)))}${n.r>1&&s0.r<n.r&&s0.r>0?`<div class="sub">Next rank: ${esc(tDesc(n,s0.r+1))}</div>`:''}${tGift(id)?'<div class="sub">Kept from your old perks — free</div>':''}</div>
+    ${n.k==='cap'?(()=>{ const S0=gearSet(n.a); return `<div class="tt-leg td1">${gIcon({a:n.a,s:'tool',r:3},'gr-i')}<span><b>★ LEGENDARY RECIPE</b><small>Learn this to forge Legendary ${esc(S0.set)} gear · ${esc(S0.leg.n)}: ${esc(S0.leg.t)}</small></span></div>`; })():''}<div class="tt-eff">${esc(tDesc(n,Math.max(1,s0.r)))}${n.r>1&&s0.r<n.r&&s0.r>0?`<div class="sub">Next rank: ${esc(tDesc(n,s0.r+1))}</div>`:''}${tGift(id)?'<div class="sub">Kept from your old perks — free</div>':''}</div>
     ${reqs?`<div class="tag" style="margin:14px 0 6px">${s0.r?'Next rank needs':'Needs'}</div>${reqs}`:''}
     ${s0.r<n.r?`<button class="btn" style="width:100%;justify-content:center;margin-top:14px" ${s0.can?`onclick="tLearn('${id}')"`:'disabled'}>${s0.can?`Learn${s0.r?' next rank':''} · 1 point`:s0.deed?'Not yet':'Do the work first'}</button>`:`<div class="tt-maxed">${s0.r?'MAXED':''}</div>`}${ab}</div>`); }
 function tHub(){ const rows=AREAS.map(A=>{ const I=areaInfo(A.k), f=tFree(A.k), sp=tSpec(A.k), own=TTREES[A.k].nodes.filter(n=>tRank(n.id)).length;
@@ -8052,7 +8062,7 @@ function gFx(k){ try { const B=gBonusOn(k), A=new Set(actionsIn(k,k).map(e=>e.ar
 function gCardX(st){ let x=1; const sc=gSetCount(); for (const it of gWorn()) if (areaStat(it.a)===st) x+=GEAR_R[it.r].cd; for (const [a,n] of Object.entries(sc)) if (n>=4 && areaStat(a)===st) x+=.2; return x; }
 function gLegCrit(c){ for (const it of gWorn()) if (it.r===3 && it.a===c.area){ const L=gearSet(it.a).leg; if ((L.kind&&c.kind===L.kind)||(L.k&&L.k.test(c.l||''))) return true; } return false; }
 function gClass(){ const sc=gSetCount(), a=Object.keys(sc).find(k=>sc[k]>=6); return a?gearSet(a).cls:''; }
-function gMaxR(a){ try { const inv=tInvested(a), top=TTREES[a].nodes.some(n=>n.t>=5&&tRank(n.id)>0); return top?3:inv>=8?2:inv>=3?1:0; } catch(e){ return 0; } }   // the tree decides what you can forge
+function gMaxR(a){ try { const inv=tInvested(a), top=TTREES[a].nodes.some(n=>n.k==='cap'&&tRank(n.id)>0); return top?3:inv>=8?2:inv>=3?1:0; } catch(e){ return 0; } }   // the tree decides what you can forge
 function gNew(a,s,r,src){ const G=GR_(), it={id:'g'+uid(), a, s, r, got:TODAY, src:src||''}; G.bag.push(it); return it; }
 function gWeights(){ const n={}; for (const e of actionsIn(addDays(TODAY,-6),TODAY)) n[e.area]=(n[e.area]||0)+e.dmg; const L=AREAS.map(A=>[A.k, (n[A.k]||0)+1]); return L; }
 function gRoll(key, minR, area){ const G=GR_(), h=hashN(key+':gear'), W=gWeights(), tot=W.reduce((s,x)=>s+x[1],0); let a=area;
@@ -8099,6 +8109,13 @@ function gearPanel(){ gSeed(); const G=GR_(), xp=computeXP(), lv=levelFor(xp), T
   <div class="gr-h td1 sec"><b>BAG</b><span class="num">${bag.length} · ${G.shards} ◆</span></div>
   <div class="gr-bag td1 sec" id="gr-bag">${bag.map(it=>`<button class="gr-b r${GEAR_R[it.r].l}" data-s="${it.s}" onclick="gItemOpen('${it.id}')" aria-label="${esc(grName(it))}">${gIcon(it)}<b class="num">LV ${gLv(it)}</b></button>`).join('')||'<span class="gr-none">Open chests and win fights for gear</span>'}</div>
   <div class="gr-src td1 sec"><button onclick="${ch?`chestOpen('${chestsWaiting()[0][0]}')`:"toast('Beat bosses and level up for chests')"}">${pxImg('chest_C','gr-si')}<span><b>${ch} CHEST${ch===1?'':'S'}</b><small>${ch?'open for gear':'none waiting'}</small></span><u>›</u></button><button onclick="gForgeOpen()">${pxImg('ck_bench','gr-si')||'⚒️'}<span><b>FORGE</b><small>${G.shards} shards</small></span><u>›</u></button></div>`; }
+
+/* b354: every skill tree's Forge row — what the tree has unlocked for this area's gear, and how much of the set you own */
+function gForgeStrip(a){ const S0=gearSet(a), mx=gMaxR(a), inv=tInvested(a), own=new Set(GR_().bag.filter(it=>it.a===a).map(it=>it.s)), need=['','3 points in this tree','8 points in this tree','the capstone'];
+  return `<div class="gr-strip td1 sec"><div class="gr-h"><b>FORGE · ${esc(S0.set.toUpperCase())} SET</b><span class="num">${own.size}/6 owned</span></div>
+    <div class="gr-tiers">${GEAR_R.map((R,i)=>`<button class="gr-tier r${R.l} ${i<=mx?'on':''}" onclick="gfA='${a}';gfR=${Math.min(i,mx)};gForgeOpen()" aria-label="${R.n} ${i<=mx?'unlocked':'locked'}"><i>${gIcon({a,s:'tool',r:i},'gr-i')}</i><b>${R.n.toUpperCase()}</b><small>${i<=mx?'unlocked':esc(need[i])}</small></button>`).join('')}</div>
+    <div class="gr-set6">${GEAR_SLOTS.map(([s,l])=>`<span class="${own.has(s)?'on':''}" title="${l}">${gIcon({a,s,r:own.has(s)?1:0},'gr-i')}</span>`).join('')}</div>
+    <div class="gr-note">${mx<3?`Points you spend here also unlock rarer ${esc(S0.set)} gear · ${inv} in so far`:`Every ${esc(S0.set)} piece is forgeable`} · all 6 = ${esc(S0.cls)} class</div></div>`; }
 function gBagFocus(s){ const b=document.getElementById('gr-bag'); if (!b) return; b.scrollIntoView({behavior:'smooth',block:'center'}); b.querySelectorAll('.gr-b').forEach(x=>x.classList.toggle('hl',x.dataset.s===s)); if (!b.querySelector(`.gr-b[data-s="${s}"]`)) toast('No '+s+' in your bag yet — chests and the Forge'); }
 
 function rpgSync(){ if (!richness(S)) return 0; const R=R_(); let n=0; try { gSeed(); if (gWorn().length||Object.keys(GR_().hist).length) gStamp(); } catch(e){} if (R.lvl0==null) R.lvl0=levelFor(computeXP());
@@ -12864,7 +12881,7 @@ function fightStart(last){ const B=wkBoss(); if (B.none) return wkFightOpen();
   const H=wkHand(B), x=chargeX(), d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, hN=(S.habits||[]).length||1, lv=levelFor(computeXP());
   const L=last&&typeof last==='object'?last:null, heal=L?0:btHealed(B), vn=esc(vilShort(B)), me=esc(ME.name||'Tega'), all=H.reduce((a,c)=>a+Math.round(c.dmg*Math.min(RULES.cap,cardFade(c.d)*x*gCardX(c.st)*(c.st===B.st?RULES.weak:1))),0);
   const msg=L&&L.killed?`${vn} is down! <g>+${RULES.wkXP} XP</g>, a chest and a trophy.`
-    :L?`${me.toUpperCase()} played <y>${L.n>1?L.n+' cards':esc(String(L.c.l||'').slice(0,26))}</y>!${L.weak?'<br><g>It’s super effective!</g>':L.crit?'<br><y>Critical hit!</y>':''}`
+    :L?`${me.toUpperCase()} played <y>${L.n>1?L.n+' cards':esc(String(L.c.l||'').slice(0,26))}</y>!${L.weak?'<br><g>It’s super effective!</g>':L.crit?`<br><y>${(()=>{ try { return L.c&&gLegCrit(L.c)?'★ '+esc(gearSet(L.c.area).leg.n)+'! ':''; } catch(e){ return ''; } })()}Critical hit!</y>`:''}`
     :B.dead?`${vn} is beaten. Next villain Monday.`
     :heal?`You skipped a day. <r>${vn} heals +${heal} HP.</r>`
     :H.length?`Your turn. ${vn} hates <g>${esc(B.st)}</g> cards.`:`No cards yet. <g>${esc(B.st)}</g> cards (${esc(B.sn)}) hit ${vn} ×2.`;
@@ -14294,9 +14311,9 @@ function charSkillsTab(){ const a=AREAS.some(x=>x.k===skArea)?skArea:AREAS[0].k;
   const go=(AREA_VIEW&&Object.entries(AREA_VIEW).find(([v,k])=>k===a)||[])[0], cls=classFor(THIS_Q), cq=classQuest(THIS_Q);
   return `<div class="ch-ats sec" role="tablist">${AREAS.map(x=>`<button role="tab" aria-selected="${x.k===a}" class="${x.k===a?'on':''}" style="--c:${x.c}" onclick="skArea='${x.k}';render()">${esc(x.n.split(' ')[0])}${tFree(x.k)?`<i>${tFree(x.k)}</i>`:''}</button>`).join('')}</div>
     <div class="card sec ch-sk"><div class="row between" style="align-items:baseline;margin-bottom:10px"><div><b style="font-size:17px">${esc(A.n)}</b> <span class="sub">LV ${A.lvl} · ${esc(A.rank||'')}</span></div>${go?`<button class="linkbtn" onclick="go('${go}')">Go to ${esc(A.n==='Social'?'Circle':A.n.split(' ')[0])} ›</button>`:''}</div>
-      ${featBar(a)}${tTree(a)}</div>
+      ${featBar(a)}${tTree(a)}</div>${gForgeStrip(a)}
     ${areaExtra(a)}
-    ${cls?`<div class="card sec"><div class="hdr"><h2>Class · ${THIS_Q}</h2><span class="chip">${cls.ic} ${cls.name}</span></div><div class="sub">${esc(cls.sig)}</div>${cq?`<div class="row between" style="font-size:13px;margin-top:8px"><span>🗡️ Class quest · ${esc(cq.label)}</span><b class="num">${cq.n}/${cq.target}</b></div>`:''}<div class="help" style="margin-top:6px">From next quarter your specializations above do this job.</div></div>`:''}`; }
+    ${cls?`<div class="card sec"><div class="hdr"><h2>Class · ${THIS_Q}</h2><span class="chip">${cls.ic} ${cls.name}</span></div><div class="sub">${esc(cls.sig)}</div>${cq?`<div class="row between" style="font-size:13px;margin-top:8px"><span>🗡️ Class quest · ${esc(cq.label)}</span><b class="num">${cq.n}/${cq.target}</b></div>`:''}<div class="help" style="margin-top:6px">From next quarter your gear sets do this job — wear all 6 of one set for its class.</div></div>`:''}`; }
 /* b331: Look is one screen — your evolutions as a row of nine (picked ones show, the next one glows; tap any to see its three looks),
    then rings and backgrounds. The old Build/Style split and the route builder are gone. */
 function charLookTab(){ chMode='custom'; ME_MERGED=true; try { return lookEvo()+vCharacter(); } finally { ME_MERGED=false; } }

@@ -982,6 +982,13 @@ const b349 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   profileOpen(); r.profile = !!document.querySelector('#g-sheet .pf-btns'); gSheetClose();
   R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); r.noDrop = computeXP() >= x0 - 1; return r; });
 ok('the ladder: every log is a card with an area, the weekly villain is your weakest stat’s (×2 on cards of that stat, capped), kills pay and feed the season deck, yearly boss, money quests not bosses, How to play, deck builder', Object.values(b349).every(Boolean), JSON.stringify(b349));
+// b354: the skill tree unlocks gear — each tree page has a Forge row (4 rarities, set pieces owned), the capstone shows the Legendary recipe, a gear crit names its power
+const b354 = await page.evaluate(async () => { const r = {}; chTab = 'skills'; skArea = 'DATUM'; go('evolve'); render(); await new Promise(z => setTimeout(z, 100));
+  const st = document.querySelector('#view .gr-strip'); r.strip = !!st && st.querySelectorAll('.gr-tier').length === 4 && st.querySelectorAll('.gr-set6 span').length === 6 && st.querySelector('.gr-tier.on') !== null;
+  const cap = TTREES.DATUM.nodes.find(n => n.k === 'cap'); tOpen(cap.id); await new Promise(z => setTimeout(z, 100)); r.recipe = /LEGENDARY RECIPE/.test(document.querySelector('#g-sheet .tt-leg')?.textContent || ''); gSheetClose();
+  r.gate = gMaxR('DATUM') === (tRank(cap.id) > 0 ? 3 : tInvested('DATUM') >= 8 ? 2 : tInvested('DATUM') >= 3 ? 1 : 0);
+  go('today'); return r; });
+ok('skill tree ↔ gear: Forge row under every tree, Legendary recipe on the capstone, the tree sets the forge rarity', Object.values(b354).every(x => x === true), JSON.stringify(b354));
 // b353: gear — six slots, every area its own set; XP bonus on that area's days and never lowers today on a swap; chests drop gear with an Epic at least every 10; the skill tree gates forging; Legendary turns its area's cards into crits; salvage gives shards
 const b353 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSON.stringify(R.gear || null), keepCh = JSON.stringify(R.chests), keepL = JSON.stringify(R.loot);
   R.gear = { seeded: TODAY }; const G = GR_(); const x0 = computeXP();
