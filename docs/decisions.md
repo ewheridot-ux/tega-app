@@ -72,3 +72,11 @@ list every screen it touches (see "Where each rule shows up") and update them al
 - Morning check-in = one loadout screen: status (energy/sleep bars), today's Top 3, DEPLOY. Same data.
 - Close the day = DAY CLEAR: rows that add up to today's +XP, boss damage, items obtained, 4-star rating (same 0–3 feel), party, one win.
 - Hit pops wait until a level-up screen is closed.
+
+## b360 season/year finales, planning boards, places, zone + world, hooks
+- Season and year bosses fight in the same arena as the weekly one: segmented HP (3 phases / 4 seals), what it's doing, allies (weekly kills / season kills), real-goal cards.
+- Week/Quarter/Year/5-Year open on a map: the road to Sunday, the season's weeks to its boss, 4 seasons around the Old Year, one world per year. The week rings are gone (the road shows the %s).
+- Shop, Hall, War Room, Quest Log, How to Play are rooms with an NPC (still, never looping) who says the one thing that matters now. Hall links the Codex.
+- Area pages: zone header with its building (grows with level), its boss, one zone quest. World: city card + places with their buildings + "On the board" (weekly, season, year).
+- NPC phone nudges: villain / strategist / shopkeep, only when true, two a day at most. DAY CLEAR can be shared as plain text.
+- Not done: iOS lock-screen widget (needs native Swift extension).
