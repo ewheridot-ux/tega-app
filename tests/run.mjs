@@ -675,11 +675,11 @@ ok('talent trees: points only from feats, gated by points + tier + node above + 
 const chs = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {};
   document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove());
   go('gym'); await w(300); document.querySelector('.zhud .zh-top')?.click(); await w(500);
-  r.chipToTree = view === 'evolve' && chTab === 'skills' && skArea === 'BODY' && !!document.querySelector('#view .tt-map') && !document.getElementById('g-sheet');
+  r.chipToTree = view === 'evolve' && chTab === 'skills' && skArea === 'BODY' && !!document.querySelector('#view .pg-bd') && !document.getElementById('g-sheet');
   r.areaTabs = document.querySelectorAll('.ch-ats button').length === 7;
-  document.querySelectorAll('.ch-ats button')[4].click(); await w(300); r.switch = skArea === AREAS[4].k && !!document.querySelector('#view .tt-map');
+  document.querySelectorAll('.ch-ats button')[4].click(); await w(300); r.switch = skArea === AREAS[4].k && !!document.querySelector('#view .pg-bd');
   r.feats = !!document.querySelector('#view .fb') && !document.querySelector('#view .tt-seg') && (() => { document.querySelector('#view .fb').click(); const ok = document.querySelectorAll('#g-sheet .fs-r').length > 0; gSheetClose(); return ok; })();   // b331: one tree; feats = the next-point bar + a list
-  document.querySelector('#view .tt-n')?.click(); await w(300); const back = [...document.querySelectorAll('#g-sheet .linkbtn')].find(b => /tree/.test(b.textContent)); back?.click(); await w(400);
+  document.querySelector('#view .pg-n')?.click(); await w(300); const back = [...document.querySelectorAll('#g-sheet .linkbtn')].find(b => /tree/.test(b.textContent)); back?.click(); await w(400);
   r.nodeBack = !document.getElementById('g-sheet') && chTab === 'skills';
   charGo('overview'); await w(300); const rows = [...document.querySelectorAll('.ch-row')];
   r.rows = rows.length === 7 && rows.every(x => /LV \d/.test(x.textContent) && x.querySelector('.ch-bar u'));
@@ -695,18 +695,16 @@ const chs = await page.evaluate(async () => { const w = ms => new Promise(r => s
 ok('Character screen: area chip → its tree on the page; 7 area tabs; feats a tap away; one row per area (level + stat + 30 days); Look, Collection, Settings and old links all land there', Object.values(chs).every(Boolean), JSON.stringify(chs));
 // b329: every area's talent tree is a real game skill tree (START → 3 roots → 2 minors → notable → 2 minors → hexagon keystone, dashed
 // cross-links, capstone above) in its own page's look; nothing overlaps; the skin can't frame the nodes; a season branch from this quarter's KRs
-const tbr = await page.evaluate(async () => { const r = {}, want = { MONEY: 'money', BODY: 'body', MODEL: 'holo', DATUM: 'chrome', CONTENT: 'vf', SOCIAL: 'street', MIND: 'ink' };
-  for (const a of Object.keys(want)) { tAreaTab = 'tree'; charGo('skills', a); await new Promise(z => setTimeout(z, 150)); const t = document.querySelector('#view .tt');
-    const B = [...t.querySelectorAll('.tt-map .tt-n')].flatMap((n, i) => [[i, n.querySelector('.sh').getBoundingClientRect()], ...(n.querySelector('small') ? [[i, n.querySelector('small').getBoundingClientRect()]] : [])]);
-    let hits = 0; for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) { if (B[i][0] === B[j][0]) continue; const x = B[i][1], y = B[j][1]; if (x.left < y.right - 2 && y.left < x.right - 2 && x.top < y.bottom - 2 && y.top < x.bottom - 2) hits++; }
-    const n0 = t.querySelector('.tt-n'), cs = getComputedStyle(n0), T = TTREES[a];
-    const shape = T.nodes.length === 22 && ['root', 'm1', 'm2', 'nt', 'm3', 'm4', 'ks'].every(k => T.nodes.filter(n => n.k === k).length === 3) && T.x.length === 4
-      && T.nodes.filter(n => n.k === 'nt').every(n => n.p.length === 2) && T.nodes.filter(n => n.k === 'ks').every(n => n.p.length === 2);
-    const hex = getComputedStyle(t.querySelector('.tt-n.k-ks .sh')).clipPath.startsWith('polygon');
-    r[a] = t.dataset.th === want[a] && shape && hex && !!t.querySelector('.tt-n.k-st') && t.querySelectorAll('.tt-n.k-cap').length === 1 && t.querySelectorAll('.tt-map path').length >= 31 && t.querySelectorAll('.tt-map path.x').length === 4
-      && !!t.querySelector('.tt-sea') && hits === 0 && cs.borderTopWidth === '0px' && cs.backgroundColor === 'rgba(0, 0, 0, 0)' ? true : { th: t.dataset.th, shape, hex, hits, border: cs.borderTopWidth }; }
+const tbr = await page.evaluate(async () => { const r = {};   /* b355: the board replaced the b329 look-per-page tree; same shape, one pixel look, each area its own carved board */
+  for (const A of AREAS) { const a = A.k; tAreaTab = 'tree'; charGo('skills', a); await new Promise(z => setTimeout(z, 150)); const t = document.querySelector('#view .pg');
+    const B = [...t.querySelectorAll('.pg-n, .pg-pl, .pg-st')].map(e => e.getBoundingClientRect()); let hits = 0;
+    const own = [...t.querySelectorAll('.pg-n')].map(n => [n.getBoundingClientRect(), n.nextElementSibling?.classList.contains('pg-pl') ? n.nextElementSibling.getBoundingClientRect() : null]);
+    for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) { const x = B[i], y = B[j]; if (own.some(([p, q]) => q && ((p === x && q === y) || (sameR(p, x) && sameR(q, y))))) continue; if (x.left < y.right - 2 && y.left < x.right - 2 && x.top < y.bottom - 2 && y.top < x.bottom - 2) hits++; }
+    function sameR(p, q) { return p.left === q.left && p.top === q.top && p.width === q.width; }
+    const T = TTREES[a], shape = T.nodes.length === 22 && ['root', 'm1', 'm2', 'nt', 'm3', 'm4', 'ks'].every(k => T.nodes.filter(n => n.k === k).length === 3) && T.x.length === 4;
+    r[a] = shape && t.querySelectorAll('.pg-n').length === 22 && t.querySelectorAll('.pg-n.k-cap').length === 1 && !!t.querySelector('.pg-st') && t.querySelectorAll('.pg-l.x').length === 4 && !!t.querySelector('.tt-sea') && hits === 0 && /url\(/.test(getComputedStyle(t.querySelector('.pg-bd')).backgroundImage) ? true : { shape, hits }; }
   go('today'); return r; });
-ok('skill trees: every area a real game skill tree — start, three roots, minors that meet at notables, hexagon keystones, dashed cross-links, capstone — in its own look, no overlaps, season branch under it', Object.values(tbr).every(v => v === true), JSON.stringify(tbr));
+ok('skill trees: every area the same game tree shape (start, three roots, minors to notables, keystones, 4 cross-links, capstone) on its own carved board, nothing overlaps, season branch under it', Object.values(tbr).every(v => v === true), JSON.stringify(tbr));
 // b329: season branch — nodes are this quarter's KRs for the area; hitting all of them grafts a relic once (+1 point, +5% XP on that area's days from the day it's granted); XP never drops
 const sea = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ rpg: S.rpg, q: S.quarters[THIS_Q], wins: S.wins.length });
   const Q = S.quarters[THIS_Q] ||= { objectives: [] }; Q.objectives ||= []; const o = { id: 'tsea', track: 'fitness', text: 'test', krs: [{ id: 'k1', text: 'Gym 10', target: 10, current: 3, unit: '' }, { id: 'k2', text: 'Stretch 5', target: 5, current: 5, unit: '' }] };
@@ -982,6 +980,15 @@ const b349 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   profileOpen(); r.profile = !!document.querySelector('#g-sheet .pf-btns'); gSheetClose();
   R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); r.noDrop = computeXP() >= x0 - 1; return r; });
 ok('the ladder: every log is a card with an area, the weekly villain is your weakest stat’s (×2 on cards of that stat, capped), kills pay and feed the season deck, yearly boss, money quests not bosses, How to play, deck builder', Object.values(b349).every(Boolean), JSON.stringify(b349));
+// b355: the skill tree is a pixel board — each area's own carved board, forged frames by node kind, stepped paths, plates on notables, a details panel under the board (tap a node → panel, Learn in place)
+const b355 = await page.evaluate(async () => { const r = {}; chTab = 'skills'; skArea = 'BODY'; pgSel = null; go('evolve'); render(); await new Promise(z => setTimeout(z, 150)); const v = document.getElementById('view');
+  const bd = v.querySelector('.pg-bd'); r.board = !!bd && /url\(/.test(getComputedStyle(bd).backgroundImage) && v.querySelectorAll('.pg-n').length === TTREES.BODY.nodes.length;
+  r.frames = [...v.querySelectorAll('.pg-n')].every(b => { const f = b.querySelector('.pg-f'), q = b.getBoundingClientRect(), g = f.getBoundingClientRect(); return f.naturalWidth > 0 && Math.abs(q.width - g.width) < 1 && q.width >= 40; });
+  r.plates = v.querySelectorAll('.pg-pl').length === TTREES.BODY.nodes.filter(n => ['root', 'nt', 'ks', 'cap'].includes(n.k)).length;
+  const n = v.querySelectorAll('.pg-n')[3]; n.click(); await new Promise(z => setTimeout(z, 150)); const id = TTREES.BODY.nodes[3].id; r.panel = pgSel === id && /\S/.test(document.querySelector('#view .pg-dt .pg-dh b')?.textContent || '') && !document.getElementById('g-sheet');
+  const W = innerWidth; r.inside = [...document.querySelectorAll('#view .pg-n, #view .pg-pl')].every(e => { const q = e.getBoundingClientRect(); return q.left >= 0 && q.right <= W; });
+  pgSel = null; go('today'); return r; });
+ok('skill tree pixel board: area board art, forged frames sized to each node, name plates on notables, tap → details panel in place, nothing off the edge', Object.values(b355).every(x => x === true), JSON.stringify(b355));
 // b354: the skill tree unlocks gear — each tree page has a Forge row (4 rarities, set pieces owned), the capstone shows the Legendary recipe, a gear crit names its power
 const b354 = await page.evaluate(async () => { const r = {}; chTab = 'skills'; skArea = 'DATUM'; go('evolve'); render(); await new Promise(z => setTimeout(z, 100));
   const st = document.querySelector('#view .gr-strip'); r.strip = !!st && st.querySelectorAll('.gr-tier').length === 4 && st.querySelectorAll('.gr-set6 span').length === 6 && st.querySelector('.gr-tier.on') !== null;
