@@ -1467,6 +1467,19 @@ html body:not(#z) .pg-need em{flex-basis:100%;font:15px/1 VT323,monospace;font-s
 html body:not(#z) .pg-go{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:12px;padding:13px;text-align:center;font:9px/1 'Press Start 2P',monospace;background:#2a1c35;color:#8d7aa3;box-shadow:inset 0 -3px 0 #120b17;cursor:pointer}
 html body:not(#z) .pg-go.y{background:#ffd36b;color:#2a1c00;box-shadow:inset 0 -3px 0 #c98a1a}html body:not(#z) .pg-go.done{color:#7dffa8}
 html body:not(#z) .pg-gift{margin-top:6px;font:15px/1 VT323,monospace;color:#8d7aa3;text-align:center}
+/* b356: HP bar in the HUD, gentle day sheet */
+html body:not(#z) #view .wl-hp{all:unset;display:flex;align-items:center;gap:6px;cursor:pointer}
+html body:not(#z) #view .wl-hp em{font:16px/1 'Jersey 25',sans-serif;font-style:normal;color:#ff6b8a;flex:none;width:21px}
+html body:not(#z) #view .wl-hp i{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:1px;height:8px;padding:1px;background:#0b0710}
+html body:not(#z) #view .wl-hp u{background:#2a1c35}html body:not(#z) #view .wl-hp u.f{background:#ff6b8a}html body:not(#z) #view .wl-hp.lo u.f{background:#ffb547}
+html body:not(#z) #view .wl-hp b{font:15px/1 'Jersey 25',sans-serif;color:#ffb3c4;flex:none;min-width:20px;text-align:right}
+html body:not(#z) #view .wl-note{font:17px/1.2 VT323,monospace;color:#b98cff;padding:6px 2px 2px}
+.wl{color:#f3e9ff}.wl-hd{margin-bottom:12px}html body:not(#z) .wl-hd b{display:block;font:22px/1 Bungee,sans-serif;color:#ff6b8a}html body:not(#z) .wl-hd small{display:block;margin-top:6px;font:7px/1 'Press Start 2P',monospace;color:#8d7aa3}
+.wl-r{display:grid;grid-template-columns:24px 92px 1fr;align-items:center;gap:8px;margin:8px 0}html body:not(#z) .wl-r b{font:7px/1 'Press Start 2P',monospace;color:#bfa9d6}
+.wl-r i{height:8px;background:#0b0710;box-shadow:0 0 0 1px #2a1c35}.wl-r u{display:block;height:100%;background:#ff6b8a}
+html body:not(#z) .wl-p{margin:12px 0 0;font:19px/1.2 VT323,monospace;color:#7dffa8}html body:not(#z) .wl-s{margin:8px 0 0;font:16px/1.2 VT323,monospace;color:#8d7aa3}
+html body:not(#z) .wl-go{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:14px;padding:13px;text-align:center;font:9px/1 'Press Start 2P',monospace;background:#2a1c35;color:#bfa9d6;box-shadow:inset 0 -3px 0 #120b17;cursor:pointer}
+html body:not(#z) .wl-go.y{background:#b98cff;color:#1a0b2a;box-shadow:inset 0 -3px 0 #7a4fd0}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -3052,7 +3065,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b355';
+const BUILD='b356';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -3325,7 +3338,7 @@ const day = k => S.days[k] || {top3:[{text:'',track:'',done:false},{text:'',trac
 const ensureDay = k => { if (!S.days[k]) S.days[k] = day(k); return S.days[k]; };
 const week = w => S.weeks[w] || {inits:{},extra:[],review:{done:false,tracks:{},blocker:'',oneThing:'',notes:''}};
 const ensureWeek = w => { if (!S.weeks[w]) S.weeks[w] = week(w); if(!S.weeks[w].review) S.weeks[w].review={done:false,tracks:{}}; if(!S.weeks[w].extra) S.weeks[w].extra=[]; return S.weeks[w]; };
-const dayActive = k => { const d = S.days[k]; if (!d) return false; return !!d.checkin || d.top3.some(t=>t.done) || Object.values(d.habits).filter(Boolean).length >= 3 || !!(d.win||'').trim(); };
+const dayActive = k => { const d = S.days[k]; if (!d) return false; return !!d.gentle || !!d.checkin || d.top3.some(t=>t.done) || Object.values(d.habits).filter(Boolean).length >= 3 || !!(d.win||'').trim(); };
 const habitDays = (w,h) => weekDays(w).filter(k => S.days[k]?.habits?.[h]).length;
 const krPct = kr => kr.target ? clamp(kr.current/kr.target,0,1) : 0;
 const objPct = o => o.krs.length ? o.krs.reduce((s,k)=>s+krPct(k),0)/o.krs.length : 0;
@@ -4582,7 +4595,7 @@ function renderCheckin(){
 }
 function ciCarry(){ const d=ensureDay(TODAY); const y=S.days[addDays(TODAY,-1)]; const carry=y.top3.filter(t=>t.text.trim()&&!t.done); let i=0; for(const t of d.top3){ if(!t.text.trim() && carry[i]){ t.text=carry[i].text; t.track=carry[i].track; i++; } } commit({skipXp:true}); renderCheckin(); }
 function closeCheckin(){ const m=document.getElementById('ci'); if(m) m.remove(); }
-function finishCheckin(){ const d=ensureDay(TODAY); d.checkin={at:new Date().toTimeString().slice(0,5),feel:ciFeel}; if (ciSleep!==null) d.checkin.sleep=ciSleep; else { const h=(S.health||{}).sleep?.[TODAY]; if (h) d.checkin.sleep=h<5?0:h<6?1:h<7?2:h<8?3:4; } closeCheckin(); commit(); confetti(); toast('☀️ Checked in. +15 XP');  if (false && S.voiceAuto && sampleLib && !(S.voice&&S.voice.d===TODAY)) voiceGen(true); }
+function finishCheckin(){ const d=ensureDay(TODAY); d.checkin={at:new Date().toTimeString().slice(0,5),feel:ciFeel}; if (ciSleep!==null) d.checkin.sleep=ciSleep; else { const h=(S.health||{}).sleep?.[TODAY]; if (h) d.checkin.sleep=h<5?0:h<6?1:h<7?2:h<8?3:4; } closeCheckin(); commit(); confetti(); toast('☀️ Checked in. +15 XP'); if (ciFeel<=1 && !wlGentle()) setTimeout(wlHPOpen,700);   /* b356: a low-energy morning offers a gentle day */  if (false && S.voiceAuto && sampleLib && !(S.voice&&S.voice.d===TODAY)) voiceGen(true); }
 
 /* ---------- evolution choice ---------- */
 let evoSnooze = false;
@@ -5959,7 +5972,7 @@ function vToday(){
   const tr=t=>{ const T0=T[t]; return T0?`${T0.icon} ${esc(T0.name.split(' ')[0])}`:'＋ area'; }, xc=chargeX(), hn=S.habits.filter(h=>d.habits[h.id]).length;
   const Q=questLogData(), tab=isToday?(homeOpen.qtab||'t3'):'t3', W=isToday?wkBoss():{none:1}, xpT=dayXpFor(curDay), mx=lvl>=MAXLVL;
   const t3Body=`${isToday?autoToday():""}
-    <div class="top3 ql-rows">${d.top3.map((t,i)=>`
+    ${wlGentle(curDay)?'<div class="wl-note">🌙 Gentle day — one thing is enough.</div>':''}<div class="top3 ql-rows">${(wlGentle(curDay)?d.top3.slice(0,1):d.top3).map((t,i)=>`
       <div class="t3 ${t.done?'on':''}">
         <button class="n" data-hold="t3:${i}" onclick="toggleTop3(${i})" aria-label="${t.done?'Undo':'Done'}">${t.done?'✓':''}</button><em>${['I','II','III'][i]}</em>
         <textarea class="t3in" rows="1" placeholder="${['Money move','Build','Life'][i]}" onchange="setTop3(${i},this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">${esc(t.text)}</textarea>
@@ -5976,6 +5989,7 @@ function vToday(){
       <div class="hud-n"><button class="tdc-h" onclick="profileOpen()" aria-label="Your profile"><b>${esc((ME.name||'Tega').toUpperCase())}</b><span>${isToday?esc(String(titleNow()||titleOf(lvl)).toUpperCase()):niceLong(curDay)}</span></button>${sh?`<button class="hud-sh ${sh.diff>=0?'up':'dn'}" onclick="stMode='progress';go('evolve')" aria-label="Your Shadow is level ${sh.lvl}, ${sh.diff>=0?`${sh.diff} XP behind you`:`${-sh.diff} XP ahead of you`}"><small>SHADOW</small><b class="num">${sh.diff>=0?'+':'−'}${shk(Math.abs(sh.diff))}</b></button>`:''}</div>
       <button class="tdc-xp" onclick="go('evolve')" aria-label="${mx?'Max level':`${Math.max(0,need-xp)} XP to level ${lvl+1}`}"><em class="num">LV${lvl}</em><i>${[...Array(20)].map((_,k)=>`<u class="${k<segs?'f':''}"></u>`).join('')}</i></button>
       <div class="hud-xt"><span class="num">${mx?'MAX LEVEL':`${Math.max(0,need-xp).toLocaleString()} XP TO LV ${lvl+1}`}</span>${xpT?`<b class="num">+${xpT} TODAY</b>`:''}</div>
+      ${isToday?wlHud():''}
     </div>
     ${isToday?rpgStrip():''}
     <div class="tdc-st">${STATS.map(([k])=>`<span title="${k}">${pxImg('st_'+k.toLowerCase(),'px-i')}<small>${k}</small><b class="num">${Math.round(+statNow(k)||0)}</b></span>`).join('')}</div>
@@ -8006,6 +8020,7 @@ function rpgFx(k){ return rpgC('fx:'+k,()=>{ const F=[], P=perksOn(k), d=S.days[
   if (partyOn(k)) add({id:'party',ic:'🎉',n:'Party',b:1,m:.1,t:'Out with a Close friend'});
   const cl=classOn(k); if (cl) add({id:'cls',ic:cl.ic,n:cl.name,b:1,m:.5,t:cl.sig});
   const gf=gFx(k); if (gf) add(gf);
+  const wf=wlFx(k); if (wf) add(wf);
   if (hcOn(k)) add({id:'hc',ic:'💀',n:'Hardcore',b:1,m:1,t:'Double XP while the week stays clean'});
   if (P.titan && h.gym) add({id:'titan',ic:'🗿',n:'Titan',b:1,m:.05,t:'Gym day'});
   if (P.steady && h.datum) add({id:'steady',ic:'🖐️',n:'Steady Hands',b:1,m:.1,t:'Datum day'});
@@ -8196,9 +8211,35 @@ function gForgeStrip(a){ const S0=gearSet(a), mx=gMaxR(a), inv=tInvested(a), own
     <div class="gr-tiers">${GEAR_R.map((R,i)=>`<button class="gr-tier r${R.l} ${i<=mx?'on':''}" onclick="gfA='${a}';gfR=${Math.min(i,mx)};gForgeOpen()" aria-label="${R.n} ${i<=mx?'unlocked':'locked'}"><i>${gIcon({a,s:'tool',r:i},'gr-i')}</i><b>${R.n.toUpperCase()}</b><small>${i<=mx?'unlocked':esc(need[i])}</small></button>`).join('')}</div>
     <div class="gr-set6">${GEAR_SLOTS.map(([s,l])=>`<span class="${own.has(s)?'on':''}" title="${l}">${gIcon({a,s,r:own.has(s)?1:0},'gr-i')}</span>`).join('')}</div>
     <div class="gr-note">${mx<3?`Points you spend here also unlock rarer ${esc(S0.set)} gear · ${inv} in so far`:`Every ${esc(S0.set)} piece is forgeable`} · all 6 = ${esc(S0.cls)} class</div></div>`; }
+/* ===================== b356: wellness mechanics — rest is rewarded, a rough day is allowed, coming back pays, HP is how you're doing.
+   Nothing here ever takes XP away. Rested/comeback count only from the day this shipped (R.well.from), so past days never change. ===================== */
+function WL_(){ const R=R_(); return (R.well ||= {from:TODAY}); }
+function wlGap(k){ const f=WL_().from; let n=0, d=addDays(k,-1); while (n<14 && d>=f && !dayActive(d)){ n++; d=addDays(d,-1); } return n; }   // days off right before k
+function wlRested(k){ if (!dayActive(k) || k<WL_().from) return 0; return Math.min(3, wlGap(k)); }
+function wlFx(k){ const r=wlRested(k); if (!r) return null; return {id:'rest',ic:'💤',n:r>=3?'Welcome back':'Rested',b:1,m:Math.round(r*.15*100)/100,t:r>=3?'Back after a break — rest paid off, plus a chest':`${r} day${r===1?'':'s'} off — rest pays`}; }
+function wlComeback(){ try { if (wlRested(TODAY)>=3) return chestGive('cb:'+TODAY, 'Welcome back', 1); } catch(e){} return 0; }
+/* Gentle Day: a low-energy check-in (or a tap) turns today down: one quest is enough, the boss rests (no heal), your streak is safe */
+function wlGentle(k=TODAY){ return !!(S.days[k]||{}).gentle; }
+function wlGentleSet(on){ const d=day(TODAY); if (on) d.gentle=1; else delete d.gentle; commit({skipXp:true}); gSheetClose(); toast(on?'🌙 Gentle day — one thing is enough':'Gentle day off'); }
+/* HP = how you're doing over the last 3 days: sleep, energy, looking after your body, showing up. Never a penalty — high HP adds a little power. */
+function wlHP(k=TODAY){ return rpgC('hp:'+k,()=>{ const D=[0,1,2].map(i=>addDays(k,-i)), ci=D.map(x=>(S.days[x]||{}).checkin).filter(Boolean);
+  const sl=ci.filter(c=>c.sleep!=null), sleep=sl.length?sl.reduce((s,c)=>s+c.sleep,0)/sl.length/4:.6, energy=ci.length?ci.reduce((s,c)=>s+(+c.feel||0),0)/ci.length/4:.6;
+  const care=D.slice(0,2).some(x=>{ const h=(S.days[x]||{}).habits||{}; return Object.keys(h).some(id=>h[id]&&/gym|yoga|stretch|walk|move|run/i.test(id)) || actionsIn(x,x).some(e=>e.area==='BODY'); })?1:.5;
+  const show=D.filter(x=>dayActive(x)).length/3;
+  const v=Math.round(100*(.35*sleep+.3*energy+.2*care+.15*show)); return {v, sleep, energy, care, show}; }); }
+function wlCardX(){ const h=wlHP().v; return h>=75?1.05:1; }
+function wlHPOpen(){ const H=wlHP(), g=wlGentle(), row=(ic,l,p)=>`<div class="wl-r"><span>${ic}</span><b>${l}</b><i><u style="width:${Math.round(p*100)}%"></u></i></div>`;
+  gSheet(`<div class="wl td1"><div class="wl-hd"><b>HP <span class="num">${H.v}</span>/100</b><small>how you’re doing · last 3 days</small></div>
+    ${row('😴','SLEEP',H.sleep)}${row('⚡','ENERGY',H.energy)}${row('🧘','BODY CARE',H.care)}${row('☀️','SHOWING UP',H.show)}
+    <p class="wl-p">${H.v>=75?'Well — your cards hit 5% harder today.':H.v>=40?'Steady. Sleep and a stretch are the fastest heals.':'Running low. That’s allowed — take a gentle day.'}</p>
+    <p class="wl-s">HP never costs you XP. Days off build Rested XP for when you’re back.</p>
+    <button class="wl-go ${g?'':'y'}" onclick="wlGentleSet(${!g})">${g?'END GENTLE DAY':'🌙 TAKE A GENTLE DAY'}</button>
+    <p class="wl-s">Gentle day: one quest is enough, the boss rests, your streak is safe.</p></div>`); }
+function wlHud(){ const H=wlHP(), seg=Math.round(H.v/10), g=wlGentle();
+  return `<button class="wl-hp ${H.v<40?'lo':''}" onclick="wlHPOpen()" aria-label="HP ${H.v} of 100${g?', gentle day':''}"><em>HP</em><i>${[...Array(10)].map((_,k)=>`<u class="${k<seg?'f':''}"></u>`).join('')}</i><b class="num">${g?'🌙':H.v}</b></button>`; }
 function gBagFocus(s){ const b=document.getElementById('gr-bag'); if (!b) return; b.scrollIntoView({behavior:'smooth',block:'center'}); b.querySelectorAll('.gr-b').forEach(x=>x.classList.toggle('hl',x.dataset.s===s)); if (!b.querySelector(`.gr-b[data-s="${s}"]`)) toast('No '+s+' in your bag yet — chests and the Forge'); }
 
-function rpgSync(){ if (!richness(S)) return 0; const R=R_(); let n=0; try { gSeed(); if (gWorn().length||Object.keys(GR_().hist).length) gStamp(); } catch(e){} if (R.lvl0==null) R.lvl0=levelFor(computeXP());
+function rpgSync(){ if (!richness(S)) return 0; const R=R_(); let n=0; try { gSeed(); if (gWorn().length||Object.keys(GR_().hist).length) gStamp(); } catch(e){} n+=wlComeback(); if (R.lvl0==null) R.lvl0=levelFor(computeXP());
   const lv=levelFor(computeXP()); for (let l=R.lvl0+1; l<=lv; l++) n+=chestGive('lvl:'+l, `Reached level ${l}`);
   const V=vault(); if (V.max){ [[.75,'vault75','The Vault · cracked'],[.5,'vault50','The Vault · breached'],[.25,'vault25','The Vault · wide open'],[0,'vaultkill','The Vault · broken']].forEach(([p,k,s])=>{ if (V.pct<=p && V.hits.length) n+=chestGive(k,s,k==='vaultkill'?3:1); }); }
   const Wy=wyrm(); if (Wy.need>1){ if (Wy.pct<=.5) n+=chestGive('wyrm50','Tax Wyrm · wounded',1); if (Wy.hp<=0) n+=chestGive('wyrmkill','Tax Wyrm · slain',2); }
@@ -12909,13 +12950,13 @@ function wkBoss(w){ w=w||THIS_WEEK; return rpgC('wk:'+w,()=>{ const m=weekMonday
   for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, p=P[key], c={...e, key, rar:cardRar(e)};
     if (p) plays.push({on:p.on, dmg:Math.round(e.dmg*(+p.x||1)), c}); else cards.push(c); }
   let hp=max, killedOn=''; const last=TODAY<end?TODAY:end;
-  for (let d=m; d<=last; d=addDays(d,1)){ const T=plays.filter(p=>p.on===d); for (const p of T){ hp=Math.max(0,hp-p.dmg); if (hp<=0){ killedOn=d; break; } } if (killedOn) break; if (d<TODAY && !T.length) hp=Math.min(max, hp+Math.round(max*RULES.healPct)); }
+  for (let d=m; d<=last; d=addDays(d,1)){ const T=plays.filter(p=>p.on===d); for (const p of T){ hp=Math.max(0,hp-p.dmg); if (hp<=0){ killedOn=d; break; } } if (killedOn) break; if (d<TODAY && !T.length && !(S.days[d]||{}).gentle) hp=Math.min(max, hp+Math.round(max*RULES.healPct));   /* b356: on a gentle day the boss rests too */ }
   const live=m<=TODAY&&TODAY<=end, dead=!!killedOn;
   return {...V, w, m, end, esc, max, hp, pct:hp/max, dead, killedOn, cards:dead||!live?[]:cards, plays, live, gone:!live&&!dead&&end<TODAY, left:daysBetween(TODAY,end)}; }); }
 function handMax(){ return RULES.hand+Math.floor(levelFor(computeXP())/5)*RULES.handPer5; }
 function wkHand(B){ return (B.cards||[]).slice(0,handMax()); }
 function critRoll(c){ const L=Math.max(0,+statNow('LUCK')||0); return hashN(c.key)%100 < L || gLegCrit(c); }
-function playX(c, weakSt){ let x=cardFade(c.d)*chargeX(); if (c.st===weakSt) x*=RULES.weak; const st=c.st||areaStat(c.area); if (st) x*=(1+Math.max(0,+statNow(st)||0)/100)*gCardX(st); if (titleNow()) x*=1+RULES.titleX; if (critRoll(c)) x*=2; return Math.round(Math.min(RULES.cap,x)*100)/100; }
+function playX(c, weakSt){ let x=cardFade(c.d)*chargeX(); if (c.st===weakSt) x*=RULES.weak; const st=c.st||areaStat(c.area); if (st) x*=(1+Math.max(0,+statNow(st)||0)/100)*gCardX(st); if (titleNow()) x*=1+RULES.titleX; x*=wlCardX(); if (critRoll(c)) x*=2; return Math.round(Math.min(RULES.cap,x)*100)/100; }
 function weeksFrom(a,b){ const L=[]; for (let w=isoWeek(a), i=0; weekMonday(w)<=b && i<600; w=weekShift(w,1), i++) L.push(w); return L; }
 function wkKills(a,b){ return rpgC('wkk:'+a+b,()=>weeksFrom(a,b).map(w=>wkBoss(w)).filter(B=>!B.none&&B.dead)); }
 function wkBossXP(){ return wkKills(WEEKLY_START, TODAY).length*RULES.wkXP; }
@@ -12955,13 +12996,13 @@ function btBoss(B, mode){ const sp=BOSS_SPR[B.k]||B.k, idle=PXW[sp+'_idle']?sp+'
   if (B.dead) return pxSheet(PXW[sp+'_dead']?sp+'_dead':idle,'bt-bs dead',1);
   if (mode==='atk' && PXW[sp+'_attack']) return pxSheet(sp+'_attack','bt-bs atk',1)+pxSheet(idle,'bt-bs after');
   return pxSheet(idle,'bt-bs'); }
-function btCard(c, i, x, B){ const r=c.rar||'C', f=cardFade(c.d), weak=c.st===B.st, dm=Math.round(c.dmg*Math.min(RULES.cap,f*(x||1)*gCardX(c.st)*(weak?RULES.weak:1)));
+function btCard(c, i, x, B){ const r=c.rar||'C', f=cardFade(c.d), weak=c.st===B.st, dm=Math.round(c.dmg*Math.min(RULES.cap,f*(x||1)*gCardX(c.st)*wlCardX()*(weak?RULES.weak:1)));
   return `<span class="btc r-${r} ${f<1?'faded':''} ${pxc('card2_'+r)}"><img class="btc-a" src="${(PXW['cart_'+cartOf(c)]||{}).src||''}" alt=""><b class="btc-p num">${dm}</b><span class="btc-n">${esc(String(c.l||'').replace(/^(Top 3|Main): ?/,''))}</span><span class="btc-d">${weak?'×2 vs '+esc(vilShort(B)):c.d===TODAY?'today':nice(c.d)}${f<1?' · fading':''}</span><span class="btc-s">${pxImg('st_'+String(c.st||'').toLowerCase(),'')}${c.st||''}</span></span>`; }
 function btSeen(B){ try { localStorage.setItem('tg.bt', JSON.stringify({w:B.w, hp:Math.round(B.hp)})); } catch(e){} }
 function btHealed(B){ try { const o=JSON.parse(localStorage.getItem('tg.bt')||'null'); return o&&o.w===B.w&&!B.dead&&B.hp>o.hp+.5?Math.round(B.hp-o.hp):0; } catch(e){ return 0; } }
 function fightStart(last){ const B=wkBoss(); if (B.none) return wkFightOpen();
   const H=wkHand(B), x=chargeX(), d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, hN=(S.habits||[]).length||1, lv=levelFor(computeXP());
-  const L=last&&typeof last==='object'?last:null, heal=L?0:btHealed(B), vn=esc(vilShort(B)), me=esc(ME.name||'Tega'), all=H.reduce((a,c)=>a+Math.round(c.dmg*Math.min(RULES.cap,cardFade(c.d)*x*gCardX(c.st)*(c.st===B.st?RULES.weak:1))),0);
+  const L=last&&typeof last==='object'?last:null, heal=L?0:btHealed(B), vn=esc(vilShort(B)), me=esc(ME.name||'Tega'), all=H.reduce((a,c)=>a+Math.round(c.dmg*Math.min(RULES.cap,cardFade(c.d)*x*gCardX(c.st)*wlCardX()*(c.st===B.st?RULES.weak:1))),0);
   const msg=L&&L.killed?`${vn} is down! <g>+${RULES.wkXP} XP</g>, a chest and a trophy.`
     :L?`${me.toUpperCase()} played <y>${L.n>1?L.n+' cards':esc(String(L.c.l||'').slice(0,26))}</y>!${L.weak?'<br><g>It’s super effective!</g>':L.crit?`<br><y>${(()=>{ try { return L.c&&gLegCrit(L.c)?'★ '+esc(gearSet(L.c.area).leg.n)+'! ':''; } catch(e){ return ''; } })()}Critical hit!</y>`:''}`
     :B.dead?`${vn} is beaten. Next villain Monday.`

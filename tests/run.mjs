@@ -980,6 +980,18 @@ const b349 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   profileOpen(); r.profile = !!document.querySelector('#g-sheet .pf-btns'); gSheetClose();
   R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); r.noDrop = computeXP() >= x0 - 1; return r; });
 ok('the ladder: every log is a card with an area, the weekly villain is your weakest stat’s (×2 on cards of that stat, capped), kills pay and feed the season deck, yearly boss, money quests not bosses, How to play, deck builder', Object.values(b349).every(Boolean), JSON.stringify(b349));
+// b356: wellness — days off build Rested XP for the next active day (+15% a day, max 3), 3+ days off = welcome-back chest; gentle day = streak-safe, boss rests, one quest shown; HP 0–100 from sleep/energy/care/showing up, high HP adds 5% card power, never costs XP
+const b356 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSON.stringify({ well: R.well || null, days: [1, 2, 3].map(i => [addDays(TODAY, -i), S.days[addDays(TODAY, -i)] || null]), t: S.days[TODAY] || null, ch: R.chests });
+  const x0 = computeXP(); R.well = { from: addDays(TODAY, -4) }; for (const i of [1, 2, 3]) delete S.days[addDays(TODAY, -i)]; day(TODAY).checkin = day(TODAY).checkin || { at: '08:00', feel: 2 }; _mVer++;
+  r.rested = wlRested(TODAY) === 3 && rpgFx(TODAY).some(f => f.id === 'rest' && Math.abs(f.m - .45) < .001);
+  r.oldDays = wlRested(addDays(TODAY, -10)) === 0;
+  const n0 = Object.keys(R.chests).length; wlComeback(); r.comeback = !!R.chests['cb:' + TODAY] && Object.keys(R.chests).length === n0 + 1; wlComeback(); r.once = Object.keys(R.chests).length === n0 + 1;
+  const k = addDays(TODAY, -2); S.days[k] = { top3: [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }], habits: {}, gentle: 1 }; _mVer++; r.gentleActive = dayActive(k);
+  const H = wlHP(); r.hp = H.v >= 0 && H.v <= 100 && (H.v >= 75 ? wlCardX() === 1.05 : wlCardX() === 1);
+  curDay = TODAY; homeOpen.qtab = 't3'; day(TODAY).gentle = 1; _mVer++; go('today'); render(); await new Promise(z => setTimeout(z, 100)); r.oneQuest = document.querySelectorAll('#view .ql-rows .t3').length === 1 && !!document.querySelector('#view .wl-note') && !!document.querySelector('#view .hud .wl-hp');
+  delete day(TODAY).gentle; const K = JSON.parse(keep); R.well = K.well; if (!R.well) delete R.well; for (const [d, v] of K.days) { if (v) S.days[d] = v; else delete S.days[d]; } if (K.t) S.days[TODAY] = K.t; R.chests = K.ch; _mVer++; commit({ skipXp: true }); render();
+  r.neverDrops = computeXP() >= x0; return r; });
+ok('wellness: Rested XP after days off (counted from the day it shipped), one welcome-back chest after 3+ days off, gentle day keeps the streak and shows one quest, HP 0–100 with a small bonus when high, XP never drops', Object.values(b356).every(x => x === true), JSON.stringify(b356));
 // b355: the skill tree is a pixel board — each area's own carved board, forged frames by node kind, stepped paths, plates on notables, a details panel under the board (tap a node → panel, Learn in place)
 const b355 = await page.evaluate(async () => { const r = {}; chTab = 'skills'; skArea = 'BODY'; pgSel = null; go('evolve'); render(); await new Promise(z => setTimeout(z, 150)); const v = document.getElementById('view');
   const bd = v.querySelector('.pg-bd'); r.board = !!bd && /url\(/.test(getComputedStyle(bd).backgroundImage) && v.querySelectorAll('.pg-n').length === TTREES.BODY.nodes.length;
