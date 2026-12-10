@@ -93,3 +93,9 @@ list every screen it touches (see "Where each rule shows up") and update them al
 ## b362 check-in fix + sweep
 - Check-in: the invisible area pickers were covering the whole screen (every tap opened a picker). Now they sit inside their icons. Status taps update only their bar (no redraw, typing kept).
 - Sweep: tapped every button on every page and every sheet/fight/ritual — no errors (one share-copy error fixed); no hidden layer covering taps anywhere else.
+
+## b363 real-phone pass
+- Root cause of misses: checks ran in a desktop browser where the iPhone status bar/home bar are 0 px, and some checks only read CSS instead of looking at pixels. Now every full-screen layer is also tested at real iPhone size (47 px status bar, 34 px home bar).
+- Bosses stand below the status bar in every fight. Big decks show 6 cards + "+N in deck". Empty hands say so in a full-width box.
+- Status-bar cover is a real element (the old pseudo-element never painted).
+- Reward buttons stay on screen (sticky); Shop prices/empty states in the game look; villain list shows villain art and real HP; five-year map doesn't repeat the year cards.
