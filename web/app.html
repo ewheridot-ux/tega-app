@@ -1637,7 +1637,7 @@ html body:not(#z) .rt-lbl b{font:9px/1 'Press Start 2P',monospace;color:#ffd36b;
 html body:not(#z) .rt-lbl>button{all:unset;font:8px/1 'Press Start 2P',monospace;color:#cdbbe6;padding:6px 8px;box-shadow:inset 0 0 0 2px #5a4a6e;cursor:pointer}
 html body:not(#z) .rt-q{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;background:#1d1528;box-shadow:inset 0 0 0 2px #3a2d4c}
 html body:not(#z) .rt-q.on{box-shadow:inset 0 0 0 2px #ffd36b,0 3px 0 #07040a}
-html body:not(#z) .rt-q .rt-qa{width:36px;height:36px;font-size:20px;background:#2a1f38;box-shadow:inset 0 0 0 2px #5a4a6e;flex:none}
+html body:not(#z) .rt-q .rt-qa{position:relative;overflow:hidden;display:grid;place-items:center;width:36px;height:36px;font-size:20px;background:#2a1f38;box-shadow:inset 0 0 0 2px #5a4a6e;flex:none}
 html body:not(#z) .rt-qm{flex:1;min-width:0}
 html body:not(#z) .rt-qm small{display:block;font:7px/1 'Press Start 2P',monospace;color:#ffd36b;margin-bottom:5px}
 html body:not(#z) .rt-qm input{all:unset;display:block;width:100%;font:20px/1.1 VT323,monospace;color:#fff}
@@ -1678,7 +1678,7 @@ html body:not(#z) .rt-win::placeholder{color:#8f7ca8}
 html body:not(#z) .modal.rt .rt-c::before{display:none}
 html body:not(#z) .rt-hd:not(.ev) .rt-x{right:auto;left:12px}
 html body:not(#z) .rt-hd:not(.ev){padding-top:calc(env(safe-area-inset-top) + 50px)}
-html body:not(#z) .rt-q .rt-qa select{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+html body:not(#z) .rt-q .rt-qa select{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-width:0;max-width:100%;margin:0;padding:0;font-size:16px}
 html body:not(#z) .rt-qm input{background:none!important;border:0!important;padding:0!important;height:auto;min-height:0;box-shadow:none!important}
 html body:not(#z) .rt-items em{font:20px/1 'Jersey 25',monospace;font-style:normal;color:#8f7ca8;align-self:center;padding:0 4px}
 html body:not(#z) .rw-lv .rw-tt{font-size:7.6cqw!important;white-space:nowrap}
@@ -3534,7 +3534,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b361';
+const BUILD='b362';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -5049,12 +5049,16 @@ function petAvatar(){ const d=ensureDay(curDay); if(curDay===TODAY && !d.checkin
 /* morning check-in */
 let ciStep=0, ciFeel=null;
 function openCheckin(){ ciStep=0; ciFeel=null; ciSleep=null; renderCheckin(); }
+/* b362: a status tap changes only that bar (no redraw: nothing jumps, typing isn't lost) */
+function ciSet(k,i){ if (k==='ciFeel') ciFeel=i; else ciSleep=i; const m=document.getElementById('ci'); if (!m) return; const seg=m.querySelector(`.rt-seg[data-k="${k}"]`); if (!seg) return renderCheckin();
+  seg.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('f',j<=i)); const lab=seg.parentElement.querySelector(':scope > b'); if (lab) lab.textContent=(k==='ciFeel'?CI_EN:SLEEP)[i];
+  const go=m.querySelector('.rt-go'); if (go) go.disabled=ciFeel==null; const ft=m.querySelector('.rt-ft'); if (ft) ft.textContent=ciFeel==null?'set your energy first':`+${XP.checkin} XP for checking in · each Top 3 done = a card`; }
 /* b359: morning ritual, canvas R2a — a loadout before the day: status (energy, sleep), today's Top 3 equipped, DEPLOY. Same data as the old 3-step check-in. */
 const CI_EN=['EMPTY','MEH','OK','READY','LOCKED IN'];
 function renderCheckin(){
   let m=document.getElementById('ci'); if(!m){ m=document.createElement('div'); m.id='ci'; document.body.appendChild(m); }
   const d=ensureDay(TODAY), now=new Date(), y=S.days[addDays(TODAY,-1)], carry=y?y.top3.filter(t=>t.text.trim()&&!t.done):[], lvl=levelFor(computeXP()), st=streaks().daily, rest=TODAY>=WL_().from?Math.min(3,wlGap(TODAY)):0;
-  const seg=(v,col,set,lab)=>`<span class="rt-seg">${[0,1,2,3,4].map(i=>`<button class="${v!=null&&i<=v?'f':''}" style="--c:${col}" onclick="${set}=${i};renderCheckin()" aria-label="${lab[i]}"></button>`).join('')}</span>`;
+  const seg=(v,col,set,lab)=>`<span class="rt-seg" data-k="${set}">${[0,1,2,3,4].map(i=>`<button class="${v!=null&&i<=v?'f':''}" style="--c:${col}" onclick="ciSet('${set}',${i})" aria-label="${lab[i]}"></button>`).join('')}</span>`;
   m.className='modal rt'; m.innerHTML=`<div class="rt-c td1">
     <div class="rt-hd" style="--bg:url(${(PXW.arena_forest||{}).src||''})"><button class="rt-x" onclick="closeCheckin()" aria-label="Close">✕</button>
       <div class="rt-id"><b class="rt-nm">${esc((ME.name||'Tega').toUpperCase())}</b><span class="rt-tl">${esc(String(titleNow()||titleOf(lvl)).toUpperCase())} · LV <span class="num">${lvl}</span></span>${st>1?`<span class="rt-st">${pxImg('ck_daily','px-i')}${st}-DAY STREAK</span>`:''}<small>${now.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase()} · ${now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toUpperCase()}</small></div>
@@ -11044,7 +11048,7 @@ function npcNudges(){ const out=[], [y,m,d]=TODAY.split('-').map(Number), at=(h,
   return out.slice(0,2); }
 /* a day you can share: plain text, no private numbers beyond XP */
 function dayShare(){ const d=S.days[TODAY]||{}, t=(d.top3||[]).filter(x=>x.done).length, h=Object.values(d.habits||{}).filter(Boolean).length, txt=`Tega.exe · ${nice(TODAY)} · DAY CLEAR\n+${dayXpFor(TODAY)} XP · Top 3 ${t}/3 · dailies ${h}/${S.habits.length} · Lv ${levelFor(computeXP())}`;
-  try { if (navigator.share) return navigator.share({text:txt}).catch(()=>{}); } catch(e){} try { navigator.clipboard.writeText(txt); toast('Copied'); } catch(e){ toast(txt); } }
+  try { if (navigator.share) return navigator.share({text:txt}).catch(()=>{}); } catch(e){} try { navigator.clipboard.writeText(txt).then(()=>toast('Copied'),()=>toast(txt)); } catch(e){ toast(txt); } }
 window.tegaReminders = function(){ const out=[]; prepUpcoming(14).forEach((e,i)=>{ const [y,m,d]=addDays(e.start,-1).split('-').map(Number), at=new Date(y,m-1,d,20,0,0); if (at>new Date()) out.push({id:5000+i, title:`Tomorrow: ${e.c}`, body:`${((MT[e.t]||[e.t])[0]||e.t)}${e.loc?' · '+e.loc:''} · open your prep checklist`, at}); }); 
   // b185: smarter nudges, each only when it's still true
   const now=new Date(), mk=(k,h,mi)=>{ const [y,m,d]=k.split('-').map(Number); return new Date(y,m-1,d,h,mi||0,0); }, add=(id,title,body,at)=>{ if (at>now) out.push({id,title,body,at}); };

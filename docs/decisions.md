@@ -89,3 +89,7 @@ list every screen it touches (see "Where each rule shows up") and update them al
 - Status bar has a black cover when you scroll. Calendar shows exactly a week. Loot/challenge stacked, not a peeking carousel.
 - Game look carried to: page tabs, bottom bar, toasts, hit pops, calendar/deadline rows, side-quest header, Evolve overview + Look tab. Quest tier colours kept.
 - This week's villain shows on its own area page.
+
+## b362 check-in fix + sweep
+- Check-in: the invisible area pickers were covering the whole screen (every tap opened a picker). Now they sit inside their icons. Status taps update only their bar (no redraw, typing kept).
+- Sweep: tapped every button on every page and every sheet/fight/ritual — no errors (one share-copy error fixed); no hidden layer covering taps anywhere else.

@@ -1070,6 +1070,14 @@ const b351 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   fightEnd(); fightStart(); r.strikeOnce = !document.querySelector('#bt .bt').classList.contains('atk'); document.querySelector('#bt .bt-b:last-child').click(); r.run = !document.getElementById('bt');
   window.__noIntro = false; R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; day.checkin = hadCi; WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); return r; });
 ok('Today: collector card → Top 3 / This week tabs → versus intro with nameplates; intro plays once then stays settled; FIGHT opens the battle — real card faces, a hit flashes and pops, a skipped day shows the strike back once, RUN leaves', Object.values(b351).every(Boolean), JSON.stringify(b351));
+// b362: check-in — the hidden area pickers stay inside their icons (they used to cover the whole screen, so every tap opened a picker); a status tap changes only its bar (typing kept, no jump)
+const b362 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), d = ensureDay(TODAY), keep = JSON.stringify({ ci: d.checkin || null, t: d.top3 });
+  delete d.checkin; _mVer++; openCheckin(); await w(200); const m = document.getElementById('ci');
+  r.pickers = [...m.querySelectorAll('.rt-qa')].every(l => { const a = l.getBoundingClientRect(), b = l.querySelector('select').getBoundingClientRect(); return b.left >= a.left - 1 && b.right <= a.right + 1 && b.top >= a.top - 1 && b.bottom <= a.bottom + 1; });
+  const seg = m.querySelectorAll('.rt-seg')[0].querySelectorAll('button')[3], at = document.elementFromPoint(...(q => [q.left + q.width / 2, q.top + q.height / 2])(seg.getBoundingClientRect())); r.tapLands = at === seg;
+  const inp = m.querySelector('.rt-q input'); inp.value = 'typed'; seg.click(); r.noRedraw = m.querySelector('.rt-q input') === inp && inp.value === 'typed' && ciFeel === 3 && !m.querySelector('.rt-go').disabled;
+  m.remove(); const K = JSON.parse(keep); if (K.ci) d.checkin = K.ci; d.top3 = K.t; _mVer++; return r; });
+ok('check-in: area pickers stay inside their icons, a status tap lands on the bar and keeps what you typed', Object.values(b362).every(x => x === true), JSON.stringify(b362));
 // b361: what the phone showed — Today has this week's villain in the arena (not the old area card); sprite sheets stop on whole frames; the hand fits on screen above the buttons; the calendar shows a whole week; the status bar has a cover
 const b361 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
   r.weeklyLive = WEEKLY_START <= weekMonday(THIS_WEEK) && !wkBoss().none; go('today'); await w(300); r.vsOnToday = !!document.querySelector('#view .vs') && !document.querySelector('#view .hboss');
