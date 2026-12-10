@@ -1480,8 +1480,19 @@ html body:not(#z) #view .wl-note{font:17px/1.2 VT323,monospace;color:#b98cff;pad
 html body:not(#z) .wl-p{margin:12px 0 0;font:19px/1.2 VT323,monospace;color:#7dffa8}html body:not(#z) .wl-s{margin:8px 0 0;font:16px/1.2 VT323,monospace;color:#8d7aa3}
 html body:not(#z) .wl-go{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:14px;padding:13px;text-align:center;font:9px/1 'Press Start 2P',monospace;background:#2a1c35;color:#bfa9d6;box-shadow:inset 0 -3px 0 #120b17;cursor:pointer}
 html body:not(#z) .wl-go.y{background:#b98cff;color:#1a0b2a;box-shadow:inset 0 -3px 0 #7a4fd0}
+/* b357b: card text centred in the frame's own windows, measured from the card2 art (128×192): text window y113–147, plate y152–166; Legendary text y130–161, plate y170–182 */
+html body:not(#z) .btc .btc-d{max-height:none;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+html body:not(#z) .btc:not(.r-L) .btc-d,html body:not(#z) .btc:not(.r-L) .btc-d.kw{top:58.9%;height:26.6cqw}
+html body:not(#z) .btc.r-L .btc-d,html body:not(#z) .btc.r-L .btc-d.kw{top:68.6%;height:23.4cqw}
+html body:not(#z) .btc.btc .btc-d.kw{font-size:7.4cqw;line-height:.95}html body:not(#z) .btc.btc .btc-d.kw b{font-size:5.2cqw;margin-bottom:2cqw}html body:not(#z) .btc.btc.r-L .btc-d.kw{font-size:7cqw}
+html body:not(#z) .btc .btc-s{display:flex;align-items:center;justify-content:center}
+html body:not(#z) .btc:not(.r-L) .btc-s{top:79.2%;height:10.9cqw}
+html body:not(#z) .btc.r-L .btc-s{top:86.8%;left:50%;right:auto;transform:translateX(-50%);height:10cqw;padding:0 3cqw;gap:1.5cqw;background:#2a1c35;box-shadow:inset 0 0 0 .8cqw #ffd36b,0 .8cqw 0 #07040a;color:#ffd36b!important}
+html body:not(#z) .btc.r-L .btc-s>img{position:static;transform:none}html body:not(#z) .btc.r-L .btc-pp{position:static;transform:none;margin-left:1cqw}
+html body:not(#z) .btc .btc-pp{position:absolute;right:5cqw;top:50%;transform:translateY(-50%);margin:0}
+html body:not(#z) .btc .btc-s>img{position:absolute;left:5cqw;top:50%;transform:translateY(-50%)}
 /* b357: battle card keyword rules text, mastery pips, foil sparkles; counter card sheet; Codex field guide */
-html body:not(#z) .btc .btc-d.kw{top:61.8%;height:23cqw;max-height:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:visible;white-space:nowrap;font:8.2cqw/.95 VT323,monospace;color:#d8ffe5}html body:not(#z) .btc .btc-d.kw b{display:block;margin-bottom:1.6cqw;font:6cqw/1 'Press Start 2P',monospace;color:#7dffa8}
+html body:not(#z) .btc .btc-d.kw{color:#d8ffe5;font-family:VT323,monospace}html body:not(#z) .btc .btc-d.kw b{display:block;margin-bottom:1.6cqw;font:6cqw/1 'Press Start 2P',monospace;color:#7dffa8}
 .btc-pp{display:inline-flex;gap:1cqw;margin-left:2.5cqw}.btc-pp u{width:3.4cqw;height:3.4cqw;background:#8a7a5a;box-shadow:inset 0 0 0 .6cqw #5a4a2a}.btc-pp u.on{background:#ffd36b;box-shadow:0 0 0 1px #2a1c00}
 .btc.foil{filter:drop-shadow(0 8px 8px #000c) drop-shadow(0 0 4px #ffd36b88)}
 .btc .btc-sp{width:4cqw;height:4cqw;background:#fff;box-shadow:0 0 0 1px #ffd36b;animation:btcSp 1.4s steps(2) infinite}.btc .btc-sp.a{top:6%;right:10%}.btc .btc-sp.b{bottom:22%;left:8%;animation-delay:.35s}.btc .btc-sp.c{top:45%;right:8%;animation-delay:.7s}.btc .btc-sp.d{bottom:8%;right:30%;animation-delay:1.05s}
