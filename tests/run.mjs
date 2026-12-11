@@ -453,7 +453,7 @@ const hq = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ q: 
   r.oneQuests = (v.match(/>Side quests</g) || []).length === 1; r.win = v.includes('homeOpen.win') || /winInput/.test(v);
   ctTab = 'plan'; view = 'content'; render(); r.log = /📝 Log/.test(document.getElementById('view').innerHTML);
   const k = JSON.parse(keep); S.quests = k.q; S.wins = k.w; view = 'today'; commit({ skipXp: true }); return r; });
-ok('home shows Quests again (side quests, this week, season), once', hq.quests && hq.oneQuests, JSON.stringify(hq));
+ok('b364: Today is just the day — no side quests, stretch, playlist or bank notice below the fight', !hq.quests && hq.oneQuests === false && !/qh-side|td-foot|nextup/.test(await page.evaluate(() => { go('today'); return document.getElementById('view').innerHTML; })), JSON.stringify(hq));
 ok('the More fold is gone; wins stay on Today; the log moved to Content', hq.noMore && hq.win && hq.log, JSON.stringify(hq));
 // Hold anything deletable → red ✕ in its corner deletes it (Undo/restore as always); ⋯ opens the full menu; tap elsewhere cancels
 const hx = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ w: S.wins, h: S.holdTrash, l: S.learn }); curDay = TODAY; view = 'today';
@@ -637,7 +637,7 @@ const lt = await page.evaluate(async () => { const r = {}, keepAI = sampleLib, k
   r.d10 = lrActDays().has(TODAY) && lrStreak() >= 1 && KSRC.find(k => k[1] === 'lrd10')[5](TODAY, TODAY) === 1 && KSRC.find(k => k[1] === 'lrproof')[5](TODAY, TODAY) === 1 && KSRC.find(k => k[1] === 'lrcards')[5](TODAY, TODAY) >= 3;
   r.habit = actDoneOn('Study Spanish', TODAY) && actDoneOn('Daily 10', TODAY);
   r.fog = aBossEvents('mind', TODAY.slice(0, 7)).some(e => /Proof of skill/.test(e.l)) && aBossEvents('mind', TODAY.slice(0, 7)).some(e => /Quiz/.test(e.l));
-  go('today'); await new Promise(z => setTimeout(z, 100)); r.home = /Daily 10/.test(document.querySelector('.lt-home')?.textContent || '');
+  go('today'); await new Promise(z => setTimeout(z, 100)); r.home = !document.querySelector('#view .lt-home');   /* b364: the playlist lives on Learning, not Today */
   x.rankSeen = 0; lrRankCheck(true); r.rankWin = S.wins.some(w => /Test Spanish: \w+ rank/.test(w.text)) && x.rankSeen === lrRank(x).i; lrRankCheck(true); r.rankOnce = S.wins.filter(w => /Test Spanish: \w+ rank/.test(w.text)).length === 1;
   // Life “Next up” goes straight to the step card of whatever you were last on
   lifeNext().go === 'lrContinueGo()' && lrContinueGo(); await new Promise(z => setTimeout(z, 300)); r.cont = /Lesson 5/.test(document.getElementById('g-sheet')?.textContent || '');
@@ -898,11 +898,11 @@ const gm338 = await page.evaluate(async () => { const r = {}, d = ensureDay(TODA
 ok('home plays like a game: XP bar, boss fight, rewards up front; a tap flies +XP, plays a sound, pops the row; sounds can be muted', Object.values(gm338).every(Boolean), JSON.stringify(gm338));
 // b339: every area page carries the same HUD (area level + feats bar, its boss, quests waiting here) in its own color; tabs share one shape everywhere
 const zh = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
-  for (const [v, k] of [['model', 'MODEL'], ['content', 'CONTENT'], ['datum', 'DATUM'], ['gym', 'BODY'], ['money', 'MONEY'], ['learn', 'MIND'], ['social', 'SOCIAL']]) { go(v); await w(120); const h = document.querySelector('#view .zhud'); r[v] = !!h && h.dataset.zone === k && !!h.querySelector('.zh-bar u') && !!h.querySelector('.zh-q'); }
+  for (const [v, k] of [['model', 'MODEL'], ['content', 'CONTENT'], ['datum', 'DATUM'], ['gym', 'BODY'], ['money', 'MONEY'], ['learn', 'MIND'], ['social', 'SOCIAL']]) { go(v); await w(120); const h = document.querySelector('#view .zhud'); r[v] = !!h && h.dataset.zone === k && !!h.querySelector('.zh-bar u') && !h.querySelector('.zh-q'); }
   const radii = new Set(); for (const v of ['today', 'model', 'content', 'datum', 'money', 'learn']) { go(v); await w(100); const b = document.querySelector('#view .seg button'); if (b) radii.add(getComputedStyle(b).borderRadius + '|' + getComputedStyle(b).textTransform); }   /* b342: font size may step down so 5 tabs fit */
   r.sameTabs = radii.size === 1; r.bossSomewhere = false; for (const v of ['datum', 'content', 'learn', 'social', 'money', 'gym', 'model']) { go(v); await w(150); if (document.querySelector('#view .zh-boss')) { r.bossSomewhere = true; break; } }
   go('today'); return r; });
-ok('every area page: one HUD (level, boss, quests here) in its color; tabs share one shape', Object.values(zh).every(Boolean), JSON.stringify(zh));
+ok('every area page: one HUD (level, boss) in its color, no zone quest; tabs share one shape', Object.values(zh).every(Boolean), JSON.stringify(zh));
 // b340: Today reads like a game menu, not a terminal — clean type everywhere except pixel accents; the viewfinder corner draws as a corner; "1y 12mo" can't happen
 const b340 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); go('today'); await w(150);
   const f = el => el ? getComputedStyle(el).fontFamily : ''; r.clean = /Bungee/.test(f(document.querySelector('#view .hud .tdc-h b'))) && /Press Start/.test(f(document.querySelector('#view .tq-tabs button'))) && /VT323/.test(f(document.querySelector('#view .hud-xt span')));   /* b352: Today uses the role fonts */
@@ -956,7 +956,7 @@ const b348 = await page.evaluate(async () => { const r = {}, keepCS = CARD_START
   r.fade = cardFade(addDays(TODAY, -3)) === .5 && cardFade(TODAY) === 1 && chargeX() >= 1 && chargeX() <= 1.5;
   r.rar = cardRar({ dmg: 3 }) === 'C' && cardRar({ dmg: 20 }) === 'E' && cardRar({ dmg: 5, crit: 1 }) === 'L';
   R_().played = JSON.parse(keepP); if (!hadCi) delete day.checkin; CARD_START = keepCS; WEEKLY_START = wsCF; _mVer++;
-  profileOpen(); const pf = document.querySelector('#g-sheet .pf'); r.profile = !!pf && pf.querySelectorAll('.pf-st polygon').length === 3 && pf.querySelectorAll('.pf-sl > div').length === 6 && !!pf.querySelector('.pf-grid .tro');
+  profileOpen(); const pf = document.querySelector('#g-sheet .pf'); r.profile = !!pf && !pf.querySelector('.pf-st, .tc-st') && !!pf.querySelector('.pf-grid .tro');   /* b364: stats leave the profile card (they get their own screen) */
   r.fit = pf && pf.scrollWidth <= pf.clientWidth + 1; gSheetClose();
   const R = R_(); R.chests['rv:test'] = { d: TODAY, src: 'Sunday Review', min: 0, open: false }; const L0 = R.loot.length; chestOpen('rv:test');
   r.draft = document.querySelectorAll('#rw .rw-pk').length === 3 && R.loot.length === L0; draftPick('rv:test', 1); r.pick = R.loot.length === L0 + 1 && !!R.chests['rv:test'].open;
@@ -1058,7 +1058,7 @@ const b351 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   const day = ensureDay(TODAY); const hadG = day.habits.gym, hadCi = day.checkin; day.habits.gym = true; day.checkin = day.checkin || { at: 'x' }; _mVer++; curDay = TODAY; localStorage.removeItem('tg.vs'); localStorage.removeItem('tg.bt'); go('today'); await new Promise(z => setTimeout(z, 150)); render();
   const v = () => document.getElementById('view'), B = wkBoss();
   r.order = (() => { const a = v().querySelector('.hud'), b = v().querySelector('.tq'), d = v().querySelector('.td-daily'), c = v().querySelector('.vs'); return !!(a && b && c && d) && (a.compareDocumentPosition(b) & 4) && (b.compareDocumentPosition(d) & 4) && (d.compareDocumentPosition(c) & 4) && !!a.querySelector('.fx-row'); })();
-  r.stats = v().querySelectorAll('.tdc-st span').length === STATS.length;
+  r.stats = !v().querySelector('.tdc-st');   /* b364: no stat icons on the Today card */
   r.plates = !!v().querySelector('.vs-np.me b') && v().querySelector('.vs-np.foe b').textContent === B.n.toUpperCase() && !!v().querySelector('.vs-np.foe span').textContent;
   if (!v().querySelector('.vs')) return { novs: false, why: (() => { try { vsHtml(wkBoss(), false); return 'ok ' + curDay + ' ' + TODAY + ' ' + view + ' ' + !!v().querySelector('.hud'); } catch (e) { return String(e); } })() };
   r.playsOnce = v().querySelector('.vs').classList.contains('play'); render(); r.settled = !v().querySelector('.vs').classList.contains('play');
@@ -1109,7 +1109,7 @@ const b360 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   go('quarter'); await w(100); r.qWeeks = document.querySelectorAll('.pb-map .pb-n, .pb-map .pb-me').length === qWeeks(curQ).length;
   for (const [f, k] of [[shopOpen, 'SHOPKEEP'], [() => gSheetLive(trophiesBody), 'CURATOR'], [deckBuildOpen, 'STRATEGIST'], [questLogOpen, 'GUILD'], [rulesOpen, 'PROFESSOR']]) { f(); await w(60); const g = document.getElementById('g-sheet'); r['room_' + k] = !!g && !!g.querySelector('.pl-sc') && g.querySelector('.pl-say b').textContent.startsWith(k) && !!g.querySelector('.pl-b'); gSheetClose(); }
   go('city'); await w(200); r.world = document.querySelectorAll('.wa-bd .wa-b').length >= 2 && document.querySelectorAll('.wa-pls .cy-pi').length === 4;
-  go('gym'); await w(150); const z = document.querySelector('.zhud.za'); r.zone = !!z && !!z.querySelector('.za-n') && !!z.querySelector('.za-q') && noOv('.zhud.za .za-tags, .zhud.za .za-b, .zhud.za .za-st, .zhud.za .zh-bar, .zhud.za .za-q, .zhud.za .za-boss');
+  go('gym'); await w(150); const z = document.querySelector('.zhud.za'); r.zone = !!z && !!z.querySelector('.za-n') && !z.querySelector('.za-q') && noOv('.zhud.za .za-tags, .zhud.za .za-b, .zhud.za .za-st, .zhud.za .zh-bar, .zhud.za .za-q, .zhud.za .za-boss');
   r.npc = npcNudges().length <= 2 && npcNudges().every(n => n.id >= 5700 && n.body); r.share = typeof dayShare === 'function';
   go('today'); r.neverDrops = computeXP() >= x0; return r; });
 ok('season + year finales in the arena, planning boards, places as rooms with an NPC line, World board, zone header, NPC nudges ≤ 2 a day, nothing overlaps', Object.values(b360).every(x => x === true), JSON.stringify(b360));
@@ -1143,7 +1143,7 @@ const b358 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JS
 ok('weekly fight: intent + how to stop it, bounty grows when it heals, timed plays (PERFECT ×1.5), next moves, nothing overlaps on the arena', Object.values(b358).every(x => x === true), JSON.stringify(b358));
 // b343: quest tiers you can see — Main gold, Dailies green, Weekly purple with progress bars, Side blue; four different pill colours, the same on every skin
 const b343q = await page.evaluate(async () => { const r = {}; go('today'); await new Promise(z => setTimeout(z, 150)); const wkC = (homeOpen.qtab = 'wk', render(), getComputedStyle(document.querySelector('#view .qh-week .qh-pill') || document.body).backgroundColor); homeOpen.qtab = 't3'; render(); const v = document.getElementById('view'), bg = c => { const e = v.querySelector('.qh-' + c + ' .qh-pill'); return e ? getComputedStyle(e).backgroundColor : null; };
-  const cols = [wkC, bg('side')]; r.tiers = cols.every(Boolean) && new Set(cols).size === 2 && !!v.querySelector('.td-daily .hdot'); r.gold = /gradient/.test(getComputedStyle(v.querySelector('.ql-rows .t3')).backgroundImage);   /* b350: Main = gold cards, Dailies = the charge row */
+  const cols = [wkC]; r.tiers = cols.every(Boolean) && !!v.querySelector('.td-daily .hdot');   /* b364: side quests left Today */ r.gold = /gradient/.test(getComputedStyle(v.querySelector('.ql-rows .t3')).backgroundImage);   /* b350: Main = gold cards, Dailies = the charge row */
   const t3 = v.querySelector('.ql-rows .t3'); r.mainRow = !!t3 && /gradient/.test(getComputedStyle(t3).backgroundImage);   /* b350: main quests are gold cards */
   r.weekBar = !v.querySelector('.qt-week .check') || !!v.querySelector('.qt-week .qpg') || !weekInits(THIS_WEEK).some(i => i.src);
   r.labels = !/Legendary|Epic|XP each/.test(v.textContent); return r; });   /* b344: colour says the tier — no tier words */

@@ -1969,6 +1969,8 @@ html body:not(#z) .rw-row{position:sticky;bottom:0;z-index:3;background:linear-g
 html body:not(#z) .rw-go{white-space:nowrap;font-size:18px!important}
 html body:not(#z) .rw-go.dk{flex:0 0 auto;padding:0 14px}
 html body:not(#z) .modal.bt-m{background:#07040a!important;backdrop-filter:none!important}
+/* b364: the app starts below the iPhone status bar (it used to sit under the clock, so the black cover hid your picture) */
+html body:not(#z) #app.app,html body:not(#z) .app#app{padding-top:calc(4px + env(safe-area-inset-top,0px))!important}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -3555,7 +3557,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b363';
+const BUILD='b364';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -5335,7 +5337,7 @@ const PLAN_DAYS=1826;
 function rival(){ const start=Object.keys(S.days).sort()[0]||TODAY, el=Math.max(0,daysBetween(start,TODAY)), top=xpForLevel(MAXLVL), rx=Math.min(top,Math.round(top*el/PLAN_DAYS)), xp=computeXP(), perDay=top/PLAN_DAYS; return {start, xp:rx, lvl:levelFor(rx), mine:xp, diff:xp-rx, days:Math.round(Math.abs(xp-rx)/perDay), perDay:Math.round(perDay)}; }
 function shadowPeek(){ const r=rival(), ahead=r.diff>=0, k=n=>n>=1000?(Math.round(n/100)/10)+'k':n, sz=ahead?58:66;
   return `<button class="shpeek ${ahead?'ahead':'behind'}" onclick="event.stopPropagation();stMode='progress';go('evolve')" aria-label="Your Shadow is level ${r.lvl}, ${ahead?`${r.diff} XP behind you`:`${-r.diff} XP ahead of you`}">${avatarSVG(stageOf(r.lvl),'neutral',sz,S.evo||{},null,{locked:true})}<b style="background:${ahead?'var(--good)':'var(--bad)'}">${ahead?'+':'−'}${k(Math.abs(r.diff))}</b></button>`; }
-function homeStrips(){ const parts=[rareBanner(),annBanner(),nextUp()].filter(x=>x&&x.trim()); if(!parts.length) return ''; return `<div class="strips ${parts.length>1?'multi':''}">${parts.join('')}</div>`; }
+function homeStrips(){ const parts=[rareBanner(),annBanner()].filter(x=>x&&x.trim());   /* b364: the bank 'landed' notice left Today (Money has it) */ if(!parts.length) return ''; return `<div class="strips ${parts.length>1?'multi':''}">${parts.join('')}</div>`; }
 function rivalCard(slim){ const r=rival(), my=levelFor(r.mine), ahead=r.diff>=0, mx=Math.max(r.mine,r.xp,1);
   if (slim) return `<button class="nextup sec" onclick="stMode='progress';go('evolve')" style="box-shadow:inset 3px 0 0 ${ahead?'var(--good)':'var(--bad)'}"><span class="nu-ic">👤</span><span class="nu-t"><b>Shadow · Lv ${r.lvl}</b><small>${ahead?`You’re ${r.diff.toLocaleString('en-US')} XP ahead of your 5-year pace`:`He’s ${(-r.diff).toLocaleString('en-US')} XP ahead · ${r.days} day${r.days===1?'':'s'} to catch up`}</small></span><span class="nu-go">›</span></button>`;
   const line = ahead ? `You’re ${r.diff.toLocaleString('en-US')} XP ahead · about ${r.days} day${r.days===1?'':'s'} of his pace` : `He’s ${(-r.diff).toLocaleString('en-US')} XP ahead · about ${r.days} day${r.days===1?'':'s'} to catch up`;
@@ -6491,7 +6493,6 @@ function vToday(){
       ${isToday?wlHud():''}
     </div>
     ${isToday?rpgStrip():''}
-    <div class="tdc-st">${STATS.map(([k])=>`<span title="${k}">${pxImg('st_'+k.toLowerCase(),'px-i')}<small>${k}</small><b class="num">${Math.round(+statNow(k)||0)}</b></span>`).join('')}</div>
     <div class="wkdots" aria-label="This week">${dots.map(k=>`<button class="${dayActive(k)?'on':''} ${k===curDay?'cur':''}" ${k>TODAY?'disabled':''} onclick="curDay='${k}';render()" aria-label="${nice(k)}${dayActive(k)?', active':''}">${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</button>`).join('')}${isToday?'':`<button class="td-back" onclick="curDay=TODAY;render()">Today ›</button>`}</div>
   </div>
   ${quoteOn?`<div class="quip say" id="quip" role="button" tabindex="0" data-hold="sage:${SAGE.indexOf(sageNow())}" style="cursor:pointer;transition:opacity .12s" onclick="sageNext()" title="Tap for another quote · hold to save">${sageHtml()}</div>`:''}
@@ -6503,7 +6504,7 @@ function vToday(){
   </div>
   ${dailies}
   ${isToday?(W.none?homeBoss():vsHtml(W, vsReveal(W))):''}
-  ${isToday?(()=>{ const ms=homeStrips(); return (ms?`<div class="td1 td-loot ${pxc('ui_btn_dark')}">${ms}</div>`:'')+homeAgenda().replace('class="card sec mm-cal','class="td1 card sec mm-cal')+homeQuests(1).replace('class="card sec','class="td1 card sec')+`<div class="td1 td-foot">${yogaToday()}${learnToday()}</div>`; })():''}${S.datum&&S.datum.session?benchCard():''}`;
+  ${isToday?(()=>{ const ms=homeStrips(); return (ms?`<div class="td1 td-loot ${pxc('ui_btn_dark')}">${ms}</div>`:'')+homeAgenda().replace('class="card sec mm-cal','class="td1 card sec mm-cal'); })():''}${S.datum&&S.datum.session?benchCard():''}`;
 }
 /* b338: the hero shows the climb (XP bar to the next level, today's gain) and the fight (the boss closest to falling this month) */
 function homeXpBar(xp, lvl, base, need, pct){ const today=dayXpFor(curDay), left=Math.max(0,need-xp), max=lvl>=MAXLVL;
@@ -12427,7 +12428,7 @@ function zoneHud(k){ try { const A=areaInfo(k); if (!A) return ''; const span=A.
       <div class="zh-bar"><u style="width:${Math.round(got/span*100)}%"></u></div>
     </button>
     ${B?`<button class="zh-boss za-boss ${B.dead?'dead':''}" onclick="${B.go}" aria-label="Boss ${esc(B.n)}: ${esc(B.txt)}"><span class="zh-bi">${B.ic}</span><span class="zh-bm"><b>${esc(String(B.n).toUpperCase())}${B.dead?' · BEATEN':''}</b><span class="zh-hp"><u style="width:${bp}%"></u></span><small>${esc(B.txt)}</small></span></button>`:''}
-    <button class="zh-q za-q" onclick="${Q.length?'questLogOpen()':'openQuick()'}" aria-label="${Q.length} quests here"><small>ZONE QUEST</small><b>${Q.length?esc(Q[0].text):'＋ add one'}</b><em class="num">${Q.length>1?`+${Q.length-1}`:''}</em></button></div>`; } catch(e){ return areaChipOld(k); } }
+    </div>`; } catch(e){ return areaChipOld(k); } }
 function statPick(html, titles){ const t=document.createElement('template'); t.innerHTML=html; return [...t.content.children].filter(e=>titles.includes((e.querySelector('h2')?.textContent||'').trim())).map(e=>e.outerHTML).join(''); }
 function statDrop(html, titles){ const t=document.createElement('template'); t.innerHTML=html; return [...t.content.children].filter(e=>!titles.includes((e.querySelector('h2')?.textContent||'').trim())).map(e=>e.outerHTML).join(''); }
 // stats that belong to one area live in that area's sheet, not on Character
@@ -13529,9 +13530,6 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
       <div class="pf-av">${av}</div>
       <div class="pf-sub"><span>${esc(cur||titleOf(lv))}</span><span class="num">${lv>=MAXLVL?'max level':(hi-xp).toLocaleString()+' XP to '+(lv+1)}</span></div>
       <div class="pf-xp"><i style="width:${Math.round(pct*100)}%"></i></div>
-      <div class="pf-st"><svg viewBox="-62 -62 124 124" aria-hidden="true"><polygon points="${hexPts(6,R,[1,1,1,1,1,1])}" class="h0"/><polygon points="${hexPts(6,R,[.5,.5,.5,.5,.5,.5])}" class="h0"/>
-        <polygon points="${hexPts(6,R,V.map(v=>Math.max(.06,v[1]/mx)))}" class="h1"/>${V.map(([k],i)=>{ const a=-Math.PI/2+i*Math.PI/3; return `<text x="${(Math.cos(a)*56).toFixed(1)}" y="${(Math.sin(a)*56).toFixed(1)}">${k}</text>`; }).join('')}</svg>
-        <div class="pf-sl">${V.map(([k,v])=>`<div class="${v===top&&v?'top':''}"><span>${pxImg('st_'+k.toLowerCase(),'tc-st')}${k}</span><b class="num">${v}</b><i><u style="width:${Math.round(v/mx*100)}%"></u></i></div>`).join('')}</div></div>
     </div></div>
     <div class="pf-rec"><div><b class="num">${dailyStreak()}</b><span>day streak</span></div><div><b class="num">${se.no||se.n}</b><span>season</span></div><div><b class="num">${killed}</b><span>bosses slain</span></div></div>
     <div class="pf-hd"><b>Collection</b><span class="num">${TC.got.length} cards</span></div>
