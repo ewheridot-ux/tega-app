@@ -17,7 +17,7 @@ const css = fs.readFileSync(path.join(root, 'src/native.css'), 'utf8');
 const head = `<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="format-detection" content="telephone=no">
-<style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,sans-serif;background:#000;color:#fff;-webkit-tap-highlight-color:transparent}img{max-width:100%}[hidden]{display:none!important}${css}</style>
+<style>@layer override, legacy;@layer legacy{:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,sans-serif;background:#000;color:#fff;-webkit-tap-highlight-color:transparent}img{max-width:100%}[hidden]{display:none!important}${css}}</style>
 <script>window.TEGA_CONFIG=${JSON.stringify(cfg)};</script>
 <script src="native.js"></script>
 </head><body>`;

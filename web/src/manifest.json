@@ -34,6 +34,10 @@
    "anchor": "/* ===================== skin: Night CRT (pixel arcade) ===================== */"
   },
   {
+   "file": "css/70-new.css",
+   "anchor": "/* b367: NEW RULES GO HERE"
+  },
+  {
    "file": "body.html",
    "anchor": "</style>\n"
   },

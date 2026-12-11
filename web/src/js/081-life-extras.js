@@ -1,4 +1,4 @@
-(()=>{ const st=document.createElement('style'); st.textContent='.dlg{display:inline-block;background:currentColor;flex:none;vertical-align:middle}'+Object.entries(DLOGO).map(([k,v])=>`.dl-${k}{aspect-ratio:${v.r};-webkit-mask:url(${v.u}) center/contain no-repeat;mask:url(${v.u}) center/contain no-repeat}`).join(''); document.head.appendChild(st); })();
+(()=>{ const st=document.createElement('style'); st.textContent='@layer legacy{.dlg{display:inline-block;background:currentColor;flex:none;vertical-align:middle}'+Object.entries(DLOGO).map(([k,v])=>`.dl-${k}{aspect-ratio:${v.r};-webkit-mask:url(${v.u}) center/contain no-repeat;mask:url(${v.u}) center/contain no-repeat}`).join('')+'}'; document.head.appendChild(st); })();
 const dlogo=(k,css)=>`<span class="dlg dl-${k}" role="img" aria-label="Datum" style="${css}"></span>`;
 /* ---------- seasons: each quarter has a theme and one limited background ---------- */
 const SEASON_T=[null,{name:'Frost',ic:'❄️',c:'#7fd0ff'},{name:'Bloom',ic:'🌸',c:'#ff8fc7'},{name:'Heat',ic:'☀️',c:'#ff9a3c'},{name:'Harvest',ic:'🍂',c:'#e8a23a'}];
