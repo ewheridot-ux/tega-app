@@ -277,31 +277,25 @@ function vToday(){
         <textarea class="t3in" rows="1" placeholder="${['Money move','Build','Life'][i]}" onchange="setTop3(${i},this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">${esc(t.text)}</textarea>
         <label class="mq-tr" aria-label="Area">${T[t.track]?T[t.track].icon:'＋'}${trackSelect(t.track,`setTop3Track(${i},this.value)`)}</label><span class="mq-p num">+${RULES.mainP}</span>
       </div>`).join('')}</div>`;
-  const dailies=`<div class="td1 td-daily sec"><div class="td-h"><b>DAILIES <span class="num">${hdone}/${S.habits.length}</span></b><span class="td-chg num">${pxImg('fx_charge','px-i')||'⚡'}×${xc.toFixed(1)}</span></div>
+  const dailies=`<div class="td1 td-daily sec"><div class="td-h"><b>ENERGY · DAILIES <span class="num">${hdone}/${S.habits.length}</span></b></div>
     <div class="hrow">${S.habits.filter(h=>!travelPaused(d).includes(h.id)).map(h=>{ const road=h.id==='datum'&&awayOn(curDay); return `<button class="hdot ${d.habits[h.id]?'on':''}" onclick="${road&&!d.habits[h.id]?'roadOpen()':`toggleHabit('${h.id}')`}" aria-pressed="${!!d.habits[h.id]}" aria-label="${esc(h.name)}"><i>${road?'✈️':h.icon}</i><small>${road?'Road':esc(hShort(h))}</small></button>`; }).join('')}</div>
     ${homeWins(isToday)}${isToday && hr>=17 ? `<button class="btn ${d.close?.at?'ghost':''} td-close" onclick="closeDayOpen()">${d.close?.at?'🌙 Day closed · edit':'🌙 Close the day'}</button>` : ''}</div>`;
-  const segs=Math.round(pctLvl*20), sh=isToday?rival():null, shk=n=>n>=1000?(Math.round(n/100)/10)+'k':n;
+  const segs=Math.round(pctLvl*20), streak=(typeof curStreak==='function'?curStreak():0);
+  /* b370: Today = the fight first (tap → the intro → the fight), one line on what matters, then your hand of three battle cards and your energy */
   return `${rescueCard()}
-  <div class="hud td1 sec ${pxc('ui_hpbox')} ${isToday&&!d.checkin?'wants':''}">
-    <div class="hud-pic" onclick="statSheetOpen()" role="button" aria-label="Your stats" title="${isToday&&!d.checkin?'Start the day':`${Math.round(pctLvl*100)}% to Lv ${lvl+1}`}">${charAnim(72)||avWait(72)||avatarSVG(stg, mood, 72, S.evo||{})}${idleEmote(mood,isToday,d)}</div>
-    <div class="hud-m">
-      <div class="hud-n"><button class="tdc-h" onclick="statSheetOpen()" aria-label="Your character sheet"><b>${esc((ME.name||'Tega').toUpperCase())}</b><span>${isToday?esc(String(titleNow()||titleOf(lvl)).toUpperCase()):niceLong(curDay)}</span></button>${sh?`<button class="hud-sh ${sh.diff>=0?'up':'dn'}" onclick="stMode='progress';go('evolve')" aria-label="Your Shadow is level ${sh.lvl}, ${sh.diff>=0?`${sh.diff} XP behind you`:`${-sh.diff} XP ahead of you`}"><small>SHADOW</small><b class="num">${sh.diff>=0?'+':'−'}${shk(Math.abs(sh.diff))}</b></button>`:''}</div>
-      <button class="tdc-xp" onclick="go('evolve')" aria-label="${mx?'Max level':`${Math.max(0,need-xp)} XP to level ${lvl+1}`}"><em class="num">LV${lvl}</em><i>${[...Array(20)].map((_,k)=>`<u class="${k<segs?'f':''}"></u>`).join('')}</i></button>
-      <div class="hud-xt"><span class="num">${mx?'MAX LEVEL':`${Math.max(0,need-xp).toLocaleString()} XP TO LV ${lvl+1}`}</span>${xpT?`<b class="num">+${xpT} TODAY</b>`:''}</div>
-      ${isToday?wlHud():''}
-    </div>
-    ${isToday?rpgStrip():''}
-    <div class="wkdots" aria-label="This week">${dots.map(k=>`<button class="${dayActive(k)?'on':''} ${k===curDay?'cur':''}" ${k>TODAY?'disabled':''} onclick="curDay='${k}';render()" aria-label="${nice(k)}${dayActive(k)?', active':''}">${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</button>`).join('')}${isToday?'':`<button class="td-back" onclick="curDay=TODAY;render()">Today ›</button>`}</div>
-  </div>
-  ${quoteOn?`<div class="quip say" id="quip" role="button" tabindex="0" data-hold="sage:${SAGE.indexOf(sageNow())}" style="cursor:pointer;transition:opacity .12s" onclick="sageNext()" title="Tap for another quote · hold to save">${sageHtml()}</div>`:''}
+  ${isToday?tdBoss(W):''}
+  ${isToday?(quoteOn?`<div class="td-say td1 td-q" id="quip" data-hold="sage:0" onclick="petAvatar()">${sageHtml()}</div>`:`<div class="td-say td1" role="note" onclick="petAvatar()">${esc(tdLine(W,d,t3done))}</div>`):''}
   ${isToday && !d.checkin ? `<button class="btn pulse td-start" onclick="openCheckin()">☀️ Start the day</button>` : ''}
-
-  <div class="tq td1 sec ${pxc('ui_dialog')}">
-    ${isToday?`<div class="tq-tabs" role="tablist"><button role="tab" class="${tab==='t3'?'on':''}" aria-selected="${tab==='t3'}" onclick="homeOpen.qtab='t3';render()">TODAY <span class="num">${t3done}/3</span></button><button role="tab" class="wk ${tab==='wk'?'on':''}" aria-selected="${tab==='wk'}" onclick="homeOpen.qtab='wk';render()">WEEK <span class="num">${Q.wDone}/${Q.wTot}</span> <span class="num">⏳${Math.max(0,daysBetween(TODAY,wRange(THIS_WEEK)[1]))}D</span></button></div>`:`<div class="tq-tabs"><button class="on">TOP 3 <span class="num">${t3done}/3</span></button></div>`}
-    <div class="tq-b">${tab==='wk'?homeWeek():t3Body}</div>
+  <div class="td-me td1">
+    <button class="td-pf hud-pic" onclick="statSheetOpen()" aria-label="Your stats">${charAnim(48)||avWait(48)||avatarSVG(stg, mood, 48, S.evo||{})}</button>
+    <button class="td-lv" onclick="go('evolve')" aria-label="${mx?'Max level':`${Math.max(0,need-xp)} XP to level ${lvl+1}`}"><b>${esc((ME.name||'Tega').toUpperCase())} <span class="num">LV ${lvl}</span></b><i>${[...Array(20)].map((_,k)=>`<u class="${k<segs?'f':''}"></u>`).join('')}</i></button>
+    <div class="wkdots td-dots" aria-label="This week">${dots.map(k=>`<button class="${dayActive(k)?'on':''} ${k===curDay?'cur':''}" ${k>TODAY?'disabled':''} onclick="curDay='${k}';render()" aria-label="${nice(k)}${dayActive(k)?', active':''}">${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</button>`).join('')}</div>
   </div>
+  ${isToday?rpgStatus():''}
+  ${wlGentle(curDay)?'<div class="wl-note">🌙 Gentle day — one card is enough.</div>':''}
+  <div class="td-hh"><b>YOUR HAND <span class="num">${t3done}/3</span></b><span>tap a card to play it · ✎ to edit</span></div>
+  <div class="td-hand">${(wlGentle(curDay)?d.top3.slice(0,1):d.top3).map((t,i)=>tdCard(t,i,W,w)).join('')}</div>
   ${dailies}
-  ${isToday?(W.none?homeBoss():vsHtml(W, vsReveal(W))):''}
   ${isToday?(()=>{ const ms=homeStrips(); return (ms?`<div class="td1 td-loot ${pxc('ui_btn_dark')}">${ms}</div>`:'')+bountyChip(); })():''}${S.datum&&S.datum.session?benchCard():''}`;
 }
 /* b338: the hero shows the climb (XP bar to the next level, today's gain) and the fight (the boss closest to falling this month) */
@@ -354,3 +348,37 @@ function addWin(e){ e.preventDefault(); sprPlay('hype'); const inp=document.getE
 function delWin(id){ S.wins=S.wins.filter(w=>w.id!==id); commit({skipXp:true}); }
 function toggleInit(w,id){ const wk=ensureWeek(w); wk.inits[id]=!wk.inits[id]; (wk.initAt ||= {})[id]=wk.inits[id]?TODAY:''; const it=weekInits(w).find(i=>i.id===id); if (it) krCredit('in:'+w+':'+id, it.text, it.track, wk.inits[id]); commit(); }
 
+
+/* b370: Today's pieces — the boss banner, the line, the battle cards */
+const VTAG={leak:'Drain of the small purchases',fog:'Thinks for you so you don\u2019t',hermit:'Keeps you home',warden:'All or nothing',golem:'Tomorrow, always tomorrow',spider:'Spins every thought twice'};
+const T3_ART={modeling:'post',content:'post',grillz:'bench',financial:'paid',fitness:'gym',personal:'checkin',relationships:'checkin',learning:'main',hustle:'main'};
+function tdBoss(W){ if (!W || W.none) return homeBoss(); const max=W.max||W.full||Math.max(1,W.hp), pct=W.dead?0:Math.max(0,Math.min(1,W.hp/max)), it=btIntent(W);
+  return `<button class="tb td1" onclick="vsFight()" aria-label="Fight ${esc(W.n)}"><img src="${bigStill(W.k)||''}" alt=""><span class="tb-t"><small>${W.dead?'BEATEN THIS WEEK':'THIS WEEK’S VILLAIN · TAP TO FIGHT'}</small><b>${esc(String(W.n).toUpperCase())}</b>${VTAG&&VTAG[W.k]?`<em>${esc(VTAG[W.k])}</em>`:''}</span>
+    ${it?`<span class="tb-in">NEXT MOVE: ${esc(it.t)} · ${esc(it.stop).toUpperCase()}</span>`:''}<span class="tb-hp"><i style="width:${Math.round(pct*100)}%"></i><b class="num">${W.dead?'0':Math.round(W.hp)} HP</b></span></button>`; }
+function tdLine(W,d,t3done){ const it=W&&!W.none?btIntent(W):null, v=W&&!W.none?vilShort(W):'';
+  if (!d.checkin) return 'Check in first — 30 seconds, and it sets today’s board.';
+  if (W&&W.dead) return `${v} is down. Anything you play now is bonus XP.`;
+  if (t3done===3) return 'Hand cleared. Everything else today is extra damage.';
+  if (it && /HEAL/.test(it.t)) return `${v} heals tonight unless you play a card. One is enough.`;
+  if (it && /ESCAPE/.test(it.t)) return `${v} escapes at midnight. Play your hand to finish it.`;
+  if (!d.top3.some(t=>t.text.trim())) return 'Deal your hand: three things that move the week.';
+  return `${3-t3done} card${3-t3done===1?'':'s'} left to play. ${v} is watching.`; }
+function t3Quest(t, w){ const L=weekInits(w); if (t.q) return L.find(q=>q.id===t.q)||null; if (!t.text.trim()) return null;
+  const words=t.text.toLowerCase().match(/[a-z]{4,}/g)||[]; return L.find(q=>{ const qt=String(q.text||'').toLowerCase(); return words.some(x=>qt.includes(x.slice(0,5))); })||(t.track?L.find(q=>q.track===t.track):null)||null; }
+function tdCard(t,i,W,w){ const filled=!!t.text.trim(), q=filled?t3Quest(t,w):null, r=!filled?'C':t.done&&day(curDay).top3.every(x=>x.done)?'L':q?'E':'R', art=(PXW['cart_'+(T3_ART[t.track]||'main')]||{}).src||'';
+  const area=T[t.track]?T[t.track].name.split(' ')[0].toUpperCase():['MONEY','BUILD','LIFE'][i];
+  return `<div class="tc r-${r} ${pxc('card2_'+r)} ${t.done?'done':''} ${filled?'':'empty'}" data-hold="t3:${i}" role="button" tabindex="0" onclick="${filled?`toggleTop3(${i})`:`t3Edit(${i})`}" aria-label="${filled?(t.done?'Undo ':'Play ')+esc(t.text):'Write card '+(i+1)}">
+    <span class="tc-g num">${t.done?'✓':RULES.mainP}</span><span class="tc-n">${area}</span>
+    <span class="tc-a">${art?`<img src="${art}" alt="">`:''}</span>${t.done?'<b class="tc-st">PLAYED</b>':''}
+    <span class="tc-x ${t.when?'w':''}"><span>${filled?esc(t.text):`<i>${['Money move','Build','Life'][i]}</i>`}</span>${t.when?`<small>⏱ ${esc(t.when)}</small>`:''}</span>
+    <span class="tc-p">${q?'→ '+esc(String(q.text).replace(/\s*\(.*\)$/,'')):filled?'+ link a quest':'tap to write'}</span>
+    <button class="tc-e" onclick="event.stopPropagation();t3Edit(${i})" aria-label="Edit card ${i+1}">✎</button></div>`; }
+function t3Edit(i){ const d=ensureDay(curDay), t=d.top3[i], w=isoWeek(curDay), L=weekInits(w), cur=t3Quest(t,w);
+  gSheet(`<div class="te"><h2 class="g-sh-t">Card ${['I','II','III'][i]}</h2>
+    <textarea class="inp te-t" id="te-t" rows="2" maxlength="80" placeholder="${['Money move','Build','Life'][i]}">${esc(t.text)}</textarea>
+    <div class="te-l">AREA</div><div class="te-ch">${Object.values(T).filter(x=>TRACKS.some(k=>k.key===x.key)).map(x=>`<button class="${t.track===x.key?'on':''}" onclick="t3Set(${i},'track','${x.key}',this)">${x.icon} ${esc(x.name.split(' ')[0])}</button>`).join('')}</div>
+    <div class="te-l">HITS WHICH QUEST</div><div class="te-ch">${L.map(q=>`<button class="${cur&&cur.id===q.id?'on':''}" onclick="t3Set(${i},'q','${q.id}',this)">${esc(String(q.text).slice(0,34))}</button>`).join('')||'<span class="sub">No weekly quests yet</span>'}</div>
+    <div class="te-l">WHEN (OPTIONAL)</div><input class="inp" id="te-w" maxlength="40" placeholder="after coffee" value="${esc(t.when||'')}">
+    <button class="btn good te-ok" onclick="t3Save(${i})">Save card</button></div>`); }
+function t3Set(i,k,v,el){ const d=ensureDay(curDay); d.top3[i][k]=d.top3[i][k]===v?'':v; el.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on')); if (d.top3[i][k]) el.classList.add('on'); commit({skipXp:true}); }
+function t3Save(i){ const d=ensureDay(curDay); d.top3[i].text=((document.getElementById('te-t')||{}).value||'').trim(); d.top3[i].when=((document.getElementById('te-w')||{}).value||'').trim(); commit({skipXp:true}); gSheetClose(); render(); }

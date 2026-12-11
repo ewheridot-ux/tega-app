@@ -163,7 +163,7 @@ function vsHtml(B, play){ const lv=levelFor(computeXP()), sky=meSky(), n=wkHand(
 function vsReveal(B){ try { if (localStorage.getItem('tg.vs')===B.w) return false; localStorage.setItem('tg.vs',B.w); return !(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){ return false; } }
 function vsFight(){ const B=wkBoss(); if (B.none) return wkFightOpen(); if (window.__noIntro) return fightStart();   /* b361: the intro shows with Reduce Motion too (it just doesn't move) */
   const m=document.createElement('div'); m.id='vs-full'; m.className='modal vs-full'; m.innerHTML=vsHtml(B,true); document.body.appendChild(m); try { navigator.vibrate?.(15); } catch(e){}
-  setTimeout(()=>{ fightStart(); setTimeout(()=>m.remove(),60); }, 1500); }
+  setTimeout(()=>{ fightStart(); setTimeout(()=>m.remove(),60); }, 2800); }   /* b370: ~3 s intro from the Today villain banner */
 /* season: your key results plus every weekly villain beaten this quarter */
 function wkKillCards(q){ const [a,b]=qBounds(q); return wkKills(a<WEEKLY_START?WEEKLY_START:a, b).map(B=>({id:'wb-'+B.w, text:B.n.replace(/^The /,'')+' beaten'})); }
 /* yearly boss: quarterly kills (3 cards each) + yearly key results hit + vision milestones done that year */
