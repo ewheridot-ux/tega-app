@@ -4,6 +4,13 @@
 - Every push to main builds a new iPhone app the user has to reinstall. Commit locally, show the change, and **ask before pushing or publishing the web copy**. Batch changes into one update.
 - Whenever you ship (push / publish), end that reply with a short "Shipping in this update" summary of everything in it. Only when shipping.
 
+## Source lives in web/src (b366)
+`web/app.html` is BUILT from the parts in `web/src/` (listed in order in `web/src/manifest.json`: css/, js/ by area, art/ for the big sprite blobs).
+- Edit the part, then `node scripts/app-src.mjs pack` (rebuilds web/app.html byte for byte). Commit both.
+- If a tool edits web/app.html directly (seed.py split, a one-off script): `node scripts/app-src.mjs unpack` afterwards.
+- `node scripts/app-src.mjs check` runs in ios.yml before the seed goes in; the build refuses if they disagree.
+- Find code with grep in web/src/js and web/src/css (never read web/src/art). New CSS still goes right above the `/* @css-insert` marker (css/40-latest.css).
+
 ## Private data is NOT in web/app.html
 The repo is public. Everything personal (modeling history, agents, ONE statement, bank seeds, bills, events) sits between
 `/*SEED:BEGIN*/` and `/*SEED:END*/`. In the repo that block is a **stub** (`SEED_STUB=1`); the real block is sealed in `ci/seed.bin`.
@@ -13,7 +20,7 @@ The repo is public. Everything personal (modeling history, agents, ONE statement
   (Artifact read → saved file), then:
   `python3 scripts/seed.py take <saved-live.html> web/app.html /tmp/publish.html` and publish `/tmp/publish.html`.
   If you changed the seed data itself, edit it in that full copy, then `cp` it over web/app.html and run
-  `python3 scripts/seed.py split web/app.html` (re-seals ci/seed.bin and puts the stub back). Commit both.
+  `python3 scripts/seed.py split web/app.html` (re-seals ci/seed.bin and puts the stub back), then `node scripts/app-src.mjs unpack`. Commit all.
 - The app shows a warning toast if it ever runs with the stub.
 
 ## Checks
