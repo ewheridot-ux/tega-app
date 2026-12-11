@@ -25,7 +25,7 @@ await page.goto('https://tega.test/app.html');
 await page.waitForFunction(() => typeof S !== 'undefined' && S && document.getElementById('view'), null, { timeout: 30000 }); await page.waitForTimeout(1500);
 await page.addScriptTag({ url: 'https://tega.test/fixture.js' }); await page.evaluate(() => tegaFixture());
 for (let i = 0; i < 4; i++) { try { await page.getByText('CONTINUE').first().click({ timeout: 800 }); await page.waitForTimeout(250); } catch { break; } }
-await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important} .hp-i,#bootq,#toast,.toast{display:none!important}' });
+await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important} .hp-i,#bootq,#toast,.toast{display:none!important} #g-sheet .rp-h small{visibility:hidden!important}' });
 const views = await page.evaluate(() => (typeof NAV_ORDER !== 'undefined' ? NAV_ORDER.slice() : []).concat(['week', 'quarter', 'year', 'vision', 'evolve']).filter((v, i, a) => a.indexOf(v) === i));
 const sheets = [['sheet-stats', 'statSheetOpen()'], ['sheet-quests', 'questLogOpen()'], ['sheet-bestiary', 'bossAll()'], ['sheet-season', 'seasonOpen()'], ['sheet-vault', 'worldVault()'], ['sheet-hall', 'gSheetLive(trophiesBody)'], ['sheet-report', 'reportOpen()']];
 const names = [];
