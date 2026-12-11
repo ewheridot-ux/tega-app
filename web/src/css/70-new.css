@@ -78,4 +78,36 @@
 }
 @layer override{ #app .tc.justdone{animation:tcSlam .45s steps(5) both!important} }
 @keyframes tcSlam{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-10px) scale(1.08) rotate(-2deg)}100%{transform:none}}
+/* b371: buffs that read as buffs, a chest you can't miss, the quote back on the character */
+@layer override{
+#app .fx-row,#app #view .td1 .fx-row{max-height:none!important;display:flex!important;align-items:flex-start!important;gap:8px!important;height:auto!important;padding:8px 0 2px!important}
+#app .fx-scroll,#app #view .td1 .fx-scroll{height:auto!important;max-height:none!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;overflow:visible!important;padding:4px 2px!important;flex:1!important;min-width:0!important}
+#app .fx-lab{flex:none!important;font:7px/1 var(--f-label)!important;padding:4px 5px!important;color:var(--c-ink)!important;background:var(--c-good)!important;letter-spacing:.5px!important}
+#app .fx-lab.dn{background:var(--c-hurt)!important;margin-left:4px!important}
+#app .fxi,#app #view .td1 .fxi{all:unset!important;box-sizing:border-box!important;position:relative!important;flex:none!important;display:inline-flex!important;align-items:center!important;gap:4px!important;height:30px!important;padding:0 8px 0 5px!important;cursor:pointer!important;background:#0f2a1c!important;box-shadow:inset 0 0 0 2px var(--c-good),0 2px 0 var(--c-ink)!important;animation:none!important}
+#app .fxi i,#app #view .td1 .fxi i{all:unset!important;font-size:16px!important;line-height:1!important}
+#app .fxi b{font:15px/1 var(--f-msg)!important;color:var(--c-text)!important;white-space:nowrap!important}
+#app .fxi u{text-decoration:none!important;font:9px/1 var(--f-label)!important;color:var(--c-good)!important}
+#app .fxi.debuff,#app #view .td1 .fxi.debuff{background:#2e0f18!important;box-shadow:inset 0 0 0 2px var(--c-hurt),0 2px 0 var(--c-ink)!important}
+#app .fxi.debuff u{color:var(--c-hurt)!important}
+#app .fxi.perk,#app #view .td1 .fxi.perk{background:#221433!important;box-shadow:inset 0 0 0 2px var(--c-magic),0 2px 0 var(--c-ink)!important}
+#app .fx-x,#app #view .td1 .fx-x{all:unset!important;cursor:pointer!important;margin-top:6px!important;flex:none!important;display:flex!important;align-items:baseline!important;gap:2px!important;font:24px/1 var(--f-num)!important;color:var(--c-good)!important}
+#app .fx-x.down{color:var(--c-hurt)!important} #app .fx-x small{font:7px/1 var(--f-label)!important;color:var(--c-muted)!important}
+#app .fx-chest{all:unset!important;box-sizing:border-box!important;grid-column:1/-1!important;display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;margin:8px 0 2px!important;padding:6px 10px 6px 6px!important;cursor:pointer!important;position:relative!important;overflow:hidden!important;background:linear-gradient(180deg,#5a3a08,#2a1a04)!important;box-shadow:inset 0 0 0 2px var(--c-gold),0 0 0 2px var(--c-ink),0 0 18px #ffd36b66!important;animation:fcGlow 1.6s steps(4) 4!important}
+#app .fx-chest::after{content:""!important;position:absolute!important;top:0!important;bottom:0!important;width:30px!important;left:-40px!important;background:#fff4!important;transform:skewX(-20deg)!important;animation:fcShine 2.4s steps(12) 3 .4s!important}
+#app .fc-i{flex:none!important;width:44px!important;height:44px!important;display:grid!important;place-items:center!important;font-size:30px!important;animation:fcHop .9s steps(3) 4!important}
+#app .fc-i img{width:44px!important;height:44px!important;image-rendering:pixelated!important}
+#app .fc-t{flex:1!important;display:flex!important;flex-direction:column!important;gap:4px!important}
+#app .fc-t b{font:9px/1 var(--f-label)!important;color:var(--c-gold)!important}
+#app .fc-t small{font:15px/1 var(--f-msg)!important;color:#ffe9b8!important}
+#app .fc-go{flex:none!important;font:9px/1 var(--f-label)!important;color:var(--c-ink)!important;background:var(--c-gold)!important;padding:8px 10px!important;box-shadow:0 3px 0 #8a5a10!important}
+#app .td-quip{position:relative!important;margin:10px 0 4px 14px!important;padding:9px 12px!important;background:var(--c-text)!important;color:var(--c-ink)!important;font:18px/1.15 var(--f-msg)!important;border:0!important;border-radius:0!important;box-shadow:0 0 0 2px var(--c-ink),3px 3px 0 var(--c-ink)!important}
+#app .td-quip::before{content:""!important;position:absolute!important;left:22px!important;top:-12px!important;width:16px!important;height:12px!important;border:0!important;transform:none!important;background:var(--c-text)!important;clip-path:polygon(0 100%,100% 100%,15% 0)!important;box-shadow:none!important}
+#app .td-quip::after{content:none!important;display:none!important}
+#app .td-quip .sage-by{color:#5a4a70!important;font:15px/1 var(--f-msg)!important}
+}
+@keyframes fcGlow{50%{box-shadow:inset 0 0 0 2px #fff3c4,0 0 0 2px var(--c-ink),0 0 26px #ffd36baa}}
+@keyframes fcShine{to{left:110%}}
+@keyframes fcHop{50%{transform:translateY(-4px) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){#app .fx-chest,#app .fx-chest::after,#app .fc-i{animation:none!important}}
 /* @css-insert: new style blocks go right above this line */

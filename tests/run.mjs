@@ -77,7 +77,7 @@ const gm = await page.evaluate(async () => {
   r.dailyChest = !!R_().chests['day:' + TODAY];
   for (const it of weekInits(THIS_WEEK)) ensureWeek(THIS_WEEK).inits[it.id] = true; const mq = weekQ(THIS_WEEK); if (mq) mq.done = TODAY; commit();
   r.weekChest = !!R_().chests['wk:' + THIS_WEEK] || !weekInits(THIS_WEEK).length;
-  r.row = !!document.querySelector('.fx-row') && [...document.querySelectorAll('.fx-row .fxi')].every(b => [...b.children].every(c => c.tagName === 'I'));
+  r.row = !!document.querySelector('.fx-row') && [...document.querySelectorAll('.fx-row .fxi.buff, .fx-row .fxi.debuff')].every(b => !!b.querySelector('i') && !!b.querySelector('b').textContent && /[▲▼]/.test(b.textContent)) && (!document.querySelector('.fxi.buff') || !!document.querySelector('.fx-lab.up')) && (!chestsWaiting().length || /CHEST/.test(document.querySelector('.fx-chest')?.textContent || ''));   /* b371: tagged buffs/debuffs with names, chests get a gold OPEN button */
   const fx = document.querySelector('.fxi'); if (fx) { fx.click(); await w(80); r.popLine = (document.getElementById('fxpop')?.innerText || '').length > 0; fxPopClose(); } else r.popLine = true;
   questLogOpen(); r.ql = !!document.querySelector('#g-sheet .ql-s') && document.querySelectorAll('#g-sheet .ql-s').length === 3 && !!document.querySelector('#g-sheet .bty .bty-post'); gSheetClose();   /* b364: Side = the bounty board */
   r.qlDup = !document.querySelector('#view .card h2')?.textContent.includes('⚔️ Quests');
@@ -101,7 +101,7 @@ const gm = await page.evaluate(async () => {
 });
 ok('pop shows after finishing Top 3', /XP/.test(gm.pop), gm.pop);
 ok('daily clear gives a chest', gm.dailyChest); ok('weekly clear gives a chest', gm.weekChest);
-ok('buff row is icons only', gm.row); ok('tapping a buff shows its line', gm.popLine);
+ok('buffs read as buffs (tag, name, ▲/▼); chests have their own OPEN button', gm.row); ok('tapping a buff shows its line', gm.popLine);
 ok('quest log has Daily, Weekly, Season + the bounty board', gm.ql); ok('no duplicate quest card on Today', gm.qlDup);
 ok('gold earned and whole', gm.goldPos && gm.goldInt); ok('shop: shield costs 150 and adds a shield', gm.shop); ok('shields cap at 3, gold never negative', gm.cap); ok('spend log kept', gm.spentKept);
 ok('season tier within 1–13', gm.tier); ok('season boss falls at 70% and gives 300 XP', gm.sboss); ok('season sheet shows 13 tiers', gm.seasonSheet);
@@ -432,13 +432,13 @@ const tg = await page.evaluate(async () => { const B = S.money.budget, keep = JS
 ok('deleted transactions stay deleted after bank syncs and imports', tg.in && tg.stayGone && tg.importGone, JSON.stringify(tg));
 ok('undo a deleted transaction lets it back in; ones that came back before the fix are removed', tg.undo && tg.migrated, JSON.stringify(tg));
 // The line under the character is a quote with who said it; tap → next; hold → save / never again
-const sg = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ a: S.sageSaved, n: S.sageNo }); curDay = TODAY; view = 'today'; ensureDay(TODAY).checkin = ensureDay(TODAY).checkin || { at: 'x' }; quoteOn = false; render(); r.hiddenFirst = !document.getElementById('quip'); petAvatar();
+const sg = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ a: S.sageSaved, n: S.sageNo }); curDay = TODAY; view = 'today'; ensureDay(TODAY).checkin = ensureDay(TODAY).checkin || { at: 'x' }; quoteOn = false; render(); r.hiddenFirst = !!document.querySelector('#view .hud + .td-quip');   /* b371: the quote is the character's speech bubble, right under you */
   const el = document.getElementById('quip'); r.quote = !!el && /—/.test(el.textContent) && SAGE.some(q => el.textContent.includes(q[1]));
   const t0 = el.textContent; sageNext(); r.next = sageHtml() !== '' && sageNow() !== SAGE[-1] && t0 !== `“${sageNow()[0]}” — ${sageNow()[1]}`;
   const q = sageNow(), k = sageKey(q), h = holdInfo('sage', '0'); r.menu = !!h && h.acts.length === 2;
   sageSave(k); r.saved = sageCard().includes(q[1]); sageHide(k); r.hidden = !sageList().includes(q);
   const k2 = JSON.parse(keep); S.sageSaved = k2.a; S.sageNo = k2.n; commit({ skipXp: true }); document.querySelectorAll('#toast-act').forEach(m => m.remove()); return r; });
-ok('the quote waits behind the character line (tap it): it has its author; tap for the next one', sg.hiddenFirst && sg.quote && sg.next, JSON.stringify(sg));
+ok('the quote is your character\'s speech bubble: it has its author; tap for the next one', sg.hiddenFirst && sg.quote && sg.next, JSON.stringify(sg));
 ok('hold a quote: save it (Settings) or never see it again', sg.menu && sg.saved && sg.hidden, JSON.stringify(sg));
 // iPhone app: YouTube refuses embeds from capacitor:// (error 153) → the phone plays through our https page (docs/yt.html); web embeds directly
 const yt = await page.evaluate(() => { const keepV = YVID, id = Object.keys(YP)[0]; YVID = { [id]: { v: 'dQw4w9WgXcQ', start: 12 } }; const r = {};
@@ -887,7 +887,7 @@ ok('bottom bar stays on the visible screen after the keyboard closes (iOS frame 
 // b338: home plays like a game — XP bar to the next level, the boss closest to falling, rewards shown before you act, game words; a real tap on a main quest flies "+XP" from your finger, plays a sound and pops the row
 const gm338 = await page.evaluate(async () => { const r = {}, d = ensureDay(TODAY), keep = JSON.stringify(d.top3); curDay = TODAY; view = 'today'; d.checkin = d.checkin || { at: 'x' }; render();
   const v = document.getElementById('view').innerHTML;
-  r.xpbar = /class="td-lv"/.test(v) && /XP to level|Max level/i.test(v); r.boss = /class="tb td1"/.test(v) && /onclick="vsFight\(\)"/.test(v);   /* b370: villain banner → the fight intro */
+  r.xpbar = /class="tdc-xp"/.test(v) && /XP TO LV|MAX LEVEL/i.test(v); r.boss = /class="tb td1"/.test(v) && /onclick="vsFight\(\)"/.test(v);   /* b370: villain banner → the fight intro */
   r.words = /YOUR HAND/.test(v) && /DAILIES/.test(v); r.noTiles = !/class="home3"/.test(v);
   r.order = v.indexOf('class="tb td1"') < v.indexOf('class="td-hand"');
   d.top3[0].text = 'Send invoice'; d.top3[0].done = false; commit({ skipXp: true }); render();
@@ -1043,7 +1043,7 @@ const b353 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JS
 ok('gear: six slots with sets, XP on that area’s days that never drops on a swap, card damage by stat, an Epic at least every 10 drops, boss chests drop gear, the tree gates forging, Legendary crits, salvage gives shards, Evolve shows the equipment screen', Object.values(b353).every(x => x === true), JSON.stringify(b353));
 // b352: Today = HUD (buffs inside) → quest log → dailies → versus. Nothing in the top half overlaps or spills, the top bar drops its Lv, a landed check shows once, VS plates are Press Start
 const b352 = await page.evaluate(async () => { const r = {}; curDay = TODAY; homeOpen.qtab = 't3'; go('today'); await new Promise(z => setTimeout(z, 200)); const v = document.getElementById('view');
-  const leaf = [...v.querySelectorAll('.tb > *, .td-say, .td-me *, .fx-row *, .td-hh *, .td-daily *')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !e.closest('select') && !e.closest('svg *') && !e.closest('.fx-scroll') && !e.matches('.tb > img') && !e.closest('.td-pf > *') && (e.matches('img,svg,textarea') || [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())));
+  const leaf = [...v.querySelectorAll('.tb > *, .td-say, .hud *, .td-quip, .td-hh *, .td-daily *')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !e.closest('select') && !e.closest('svg *') && !e.closest('.fx-scroll') && !e.matches('.tb > img') && !e.closest('.hud-pic') && !e.closest('.fx-chest') && (e.matches('img,svg,textarea') || [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())));
   const R = leaf.map(e => e.getBoundingClientRect()), bad = [];
   leaf.forEach((a, i) => { for (let j = i + 1; j < leaf.length; j++) { const b = leaf[j]; if (a.contains(b) || b.contains(a)) continue; const ix = Math.min(R[i].right, R[j].right) - Math.max(R[i].left, R[j].left), iy = Math.min(R[i].bottom, R[j].bottom) - Math.max(R[i].top, R[j].top); if (ix > 1 && iy > 1) bad.push((a.className || a.tagName) + '×' + (b.className || b.tagName)); } });
   r.noOverlap = bad.length === 0 || bad.slice(0, 3).join(',');
@@ -1104,7 +1104,7 @@ const b364 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   go('today'); await w(150); r.noBankNote = !document.querySelector('#view .sync-warn, #view .auto-l');   /* b365: bank/sync notices left Today */
   { const R = R_(), key = 'sr:t365'; R.chests[key] = { src: 'Sunday review', r: 2, d: TODAY }; rwSel = 0; rwDraft(key); await w(200); const P = [...document.querySelectorAll('#rw .rw-pk')].map(e => e.getBoundingClientRect()), D = document.querySelector('#rw .rw-det')?.getBoundingClientRect();
     r.draftCards = P.length === 3 && getComputedStyle(document.querySelector('#rw .rw-hand')).display === 'grid' && P.every(q => q.height > 120 && D && q.bottom <= D.top + 1); document.getElementById('rw')?.remove(); delete R.chests[key]; }   /* b365: Choose 1 — three cards side by side, none under the details box (WebKit) */
-  go('today'); await w(200); r.portraitFrame = (e => !!e && /url\(/.test(getComputedStyle(e, '::after').borderImageSource) && (q => q.width >= 70 && q.height >= 100)(e.getBoundingClientRect()))(document.querySelector('#view .hud-pic'));   /* b365: card frame around the Today portrait */ r.portraitFrame = !!document.querySelector('#view .td-pf.hud-pic');   /* b370: gold-framed portrait in the you-row */
+  go('today'); await w(200); r.portraitFrame = (e => !!e && /url\(/.test(getComputedStyle(e, '::after').borderImageSource) && (q => q.width >= 70 && q.height >= 100)(e.getBoundingClientRect()))(document.querySelector('#view .hud-pic'));   /* b365: card frame around the Today portrait */ 
   return r; });
 ok('b364: Today lean · calendar on Week · plan plaques open sheets that fit · bounty chip + board · character sheet from your picture · outreach → castings (week + year) · bestiary/camp/vault rooms · Hall pedestals', Object.values(b364).every(x => x === true), JSON.stringify(b364));
 // long-press: only the click that ends the hold is eaten (iOS often sends none, and the next real tap used to vanish)

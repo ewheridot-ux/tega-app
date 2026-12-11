@@ -3801,6 +3801,38 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 }
 @layer override{ #app .tc.justdone{animation:tcSlam .45s steps(5) both!important} }
 @keyframes tcSlam{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-10px) scale(1.08) rotate(-2deg)}100%{transform:none}}
+/* b371: buffs that read as buffs, a chest you can't miss, the quote back on the character */
+@layer override{
+#app .fx-row,#app #view .td1 .fx-row{max-height:none!important;display:flex!important;align-items:flex-start!important;gap:8px!important;height:auto!important;padding:8px 0 2px!important}
+#app .fx-scroll,#app #view .td1 .fx-scroll{height:auto!important;max-height:none!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;overflow:visible!important;padding:4px 2px!important;flex:1!important;min-width:0!important}
+#app .fx-lab{flex:none!important;font:7px/1 var(--f-label)!important;padding:4px 5px!important;color:var(--c-ink)!important;background:var(--c-good)!important;letter-spacing:.5px!important}
+#app .fx-lab.dn{background:var(--c-hurt)!important;margin-left:4px!important}
+#app .fxi,#app #view .td1 .fxi{all:unset!important;box-sizing:border-box!important;position:relative!important;flex:none!important;display:inline-flex!important;align-items:center!important;gap:4px!important;height:30px!important;padding:0 8px 0 5px!important;cursor:pointer!important;background:#0f2a1c!important;box-shadow:inset 0 0 0 2px var(--c-good),0 2px 0 var(--c-ink)!important;animation:none!important}
+#app .fxi i,#app #view .td1 .fxi i{all:unset!important;font-size:16px!important;line-height:1!important}
+#app .fxi b{font:15px/1 var(--f-msg)!important;color:var(--c-text)!important;white-space:nowrap!important}
+#app .fxi u{text-decoration:none!important;font:9px/1 var(--f-label)!important;color:var(--c-good)!important}
+#app .fxi.debuff,#app #view .td1 .fxi.debuff{background:#2e0f18!important;box-shadow:inset 0 0 0 2px var(--c-hurt),0 2px 0 var(--c-ink)!important}
+#app .fxi.debuff u{color:var(--c-hurt)!important}
+#app .fxi.perk,#app #view .td1 .fxi.perk{background:#221433!important;box-shadow:inset 0 0 0 2px var(--c-magic),0 2px 0 var(--c-ink)!important}
+#app .fx-x,#app #view .td1 .fx-x{all:unset!important;cursor:pointer!important;margin-top:6px!important;flex:none!important;display:flex!important;align-items:baseline!important;gap:2px!important;font:24px/1 var(--f-num)!important;color:var(--c-good)!important}
+#app .fx-x.down{color:var(--c-hurt)!important} #app .fx-x small{font:7px/1 var(--f-label)!important;color:var(--c-muted)!important}
+#app .fx-chest{all:unset!important;box-sizing:border-box!important;grid-column:1/-1!important;display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;margin:8px 0 2px!important;padding:6px 10px 6px 6px!important;cursor:pointer!important;position:relative!important;overflow:hidden!important;background:linear-gradient(180deg,#5a3a08,#2a1a04)!important;box-shadow:inset 0 0 0 2px var(--c-gold),0 0 0 2px var(--c-ink),0 0 18px #ffd36b66!important;animation:fcGlow 1.6s steps(4) 4!important}
+#app .fx-chest::after{content:""!important;position:absolute!important;top:0!important;bottom:0!important;width:30px!important;left:-40px!important;background:#fff4!important;transform:skewX(-20deg)!important;animation:fcShine 2.4s steps(12) 3 .4s!important}
+#app .fc-i{flex:none!important;width:44px!important;height:44px!important;display:grid!important;place-items:center!important;font-size:30px!important;animation:fcHop .9s steps(3) 4!important}
+#app .fc-i img{width:44px!important;height:44px!important;image-rendering:pixelated!important}
+#app .fc-t{flex:1!important;display:flex!important;flex-direction:column!important;gap:4px!important}
+#app .fc-t b{font:9px/1 var(--f-label)!important;color:var(--c-gold)!important}
+#app .fc-t small{font:15px/1 var(--f-msg)!important;color:#ffe9b8!important}
+#app .fc-go{flex:none!important;font:9px/1 var(--f-label)!important;color:var(--c-ink)!important;background:var(--c-gold)!important;padding:8px 10px!important;box-shadow:0 3px 0 #8a5a10!important}
+#app .td-quip{position:relative!important;margin:10px 0 4px 14px!important;padding:9px 12px!important;background:var(--c-text)!important;color:var(--c-ink)!important;font:18px/1.15 var(--f-msg)!important;border:0!important;border-radius:0!important;box-shadow:0 0 0 2px var(--c-ink),3px 3px 0 var(--c-ink)!important}
+#app .td-quip::before{content:""!important;position:absolute!important;left:22px!important;top:-12px!important;width:16px!important;height:12px!important;border:0!important;transform:none!important;background:var(--c-text)!important;clip-path:polygon(0 100%,100% 100%,15% 0)!important;box-shadow:none!important}
+#app .td-quip::after{content:none!important;display:none!important}
+#app .td-quip .sage-by{color:#5a4a70!important;font:15px/1 var(--f-msg)!important}
+}
+@keyframes fcGlow{50%{box-shadow:inset 0 0 0 2px #fff3c4,0 0 0 2px var(--c-ink),0 0 26px #ffd36baa}}
+@keyframes fcShine{to{left:110%}}
+@keyframes fcHop{50%{transform:translateY(-4px) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){#app .fx-chest,#app .fx-chest::after,#app .fc-i{animation:none!important}}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -3815,7 +3847,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b370';
+const BUILD='b371';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -6751,18 +6783,25 @@ function vToday(){
   const dailies=`<div class="td1 td-daily sec"><div class="td-h"><b>ENERGY · DAILIES <span class="num">${hdone}/${S.habits.length}</span></b></div>
     <div class="hrow">${S.habits.filter(h=>!travelPaused(d).includes(h.id)).map(h=>{ const road=h.id==='datum'&&awayOn(curDay); return `<button class="hdot ${d.habits[h.id]?'on':''}" onclick="${road&&!d.habits[h.id]?'roadOpen()':`toggleHabit('${h.id}')`}" aria-pressed="${!!d.habits[h.id]}" aria-label="${esc(h.name)}"><i>${road?'✈️':h.icon}</i><small>${road?'Road':esc(hShort(h))}</small></button>`; }).join('')}</div>
     ${homeWins(isToday)}${isToday && hr>=17 ? `<button class="btn ${d.close?.at?'ghost':''} td-close" onclick="closeDayOpen()">${d.close?.at?'🌙 Day closed · edit':'🌙 Close the day'}</button>` : ''}</div>`;
+  const sh=isToday?rival():null, shk=n=>n>=1000?(Math.round(n/100)/10)+'k':n;
   const segs=Math.round(pctLvl*20), streak=(typeof curStreak==='function'?curStreak():0);
   /* b370: Today = the fight first (tap → the intro → the fight), one line on what matters, then your hand of three battle cards and your energy */
   return `${rescueCard()}
   ${isToday?tdBoss(W):''}
-  ${isToday?(quoteOn?`<div class="td-say td1 td-q" id="quip" data-hold="sage:0" onclick="petAvatar()">${sageHtml()}</div>`:`<div class="td-say td1" role="note" onclick="petAvatar()">${esc(tdLine(W,d,t3done))}</div>`):''}
+  ${isToday?`<div class="td-say td1" role="note">${esc(tdLine(W,d,t3done))}</div>`:''}
   ${isToday && !d.checkin ? `<button class="btn pulse td-start" onclick="openCheckin()">☀️ Start the day</button>` : ''}
-  <div class="td-me td1">
-    <button class="td-pf hud-pic" onclick="statSheetOpen()" aria-label="Your stats">${charAnim(48)||avWait(48)||avatarSVG(stg, mood, 48, S.evo||{})}</button>
-    <button class="td-lv" onclick="go('evolve')" aria-label="${mx?'Max level':`${Math.max(0,need-xp)} XP to level ${lvl+1}`}"><b>${esc((ME.name||'Tega').toUpperCase())} <span class="num">LV ${lvl}</span></b><i>${[...Array(20)].map((_,k)=>`<u class="${k<segs?'f':''}"></u>`).join('')}</i></button>
-    <div class="wkdots td-dots" aria-label="This week">${dots.map(k=>`<button class="${dayActive(k)?'on':''} ${k===curDay?'cur':''}" ${k>TODAY?'disabled':''} onclick="curDay='${k}';render()" aria-label="${nice(k)}${dayActive(k)?', active':''}">${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</button>`).join('')}</div>
+  <div class="hud td1 sec ${pxc('ui_hpbox')} ${isToday&&!d.checkin?'wants':''}">
+    <div class="hud-pic" onclick="statSheetOpen()" role="button" aria-label="Your stats" title="${isToday&&!d.checkin?'Start the day':`${Math.round(pctLvl*100)}% to Lv ${lvl+1}`}">${charAnim(72)||avWait(72)||avatarSVG(stg, mood, 72, S.evo||{})}${idleEmote(mood,isToday,d)}</div>
+    <div class="hud-m">
+      <div class="hud-n"><button class="tdc-h" onclick="statSheetOpen()" aria-label="Your character sheet"><b>${esc((ME.name||'Tega').toUpperCase())}</b><span>${isToday?esc(String(titleNow()||titleOf(lvl)).toUpperCase()):niceLong(curDay)}</span></button>${sh?`<button class="hud-sh ${sh.diff>=0?'up':'dn'}" onclick="stMode='progress';go('evolve')" aria-label="Your Shadow is level ${sh.lvl}, ${sh.diff>=0?`${sh.diff} XP behind you`:`${-sh.diff} XP ahead of you`}"><small>SHADOW</small><b class="num">${sh.diff>=0?'+':'−'}${shk(Math.abs(sh.diff))}</b></button>`:''}</div>
+      <button class="tdc-xp" onclick="go('evolve')" aria-label="${mx?'Max level':`${Math.max(0,need-xp)} XP to level ${lvl+1}`}"><em class="num">LV${lvl}</em><i>${[...Array(20)].map((_,k)=>`<u class="${k<segs?'f':''}"></u>`).join('')}</i></button>
+      <div class="hud-xt"><span class="num">${mx?'MAX LEVEL':`${Math.max(0,need-xp).toLocaleString()} XP TO LV ${lvl+1}`}</span>${xpT?`<b class="num">+${xpT} TODAY</b>`:''}</div>
+      ${isToday?wlHud():''}
+    </div>
+    ${isToday?rpgStrip():''}
+    <div class="wkdots" aria-label="This week">${dots.map(k=>`<button class="${dayActive(k)?'on':''} ${k===curDay?'cur':''}" ${k>TODAY?'disabled':''} onclick="curDay='${k}';render()" aria-label="${nice(k)}${dayActive(k)?', active':''}">${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</button>`).join('')}${isToday?'':`<button class="td-back" onclick="curDay=TODAY;render()">Today ›</button>`}</div>
   </div>
-  ${isToday?rpgStatus():''}
+  ${isToday?`<div class="quip say td-quip" id="quip" role="button" tabindex="0" data-hold="sage:${SAGE.indexOf(sageNow())}" style="cursor:pointer;transition:opacity .12s" onclick="sageNext()" title="Tap for another quote · hold to save">${sageHtml()}</div>`:''}
   ${wlGentle(curDay)?'<div class="wl-note">🌙 Gentle day — one card is enough.</div>':''}
   <div class="td-hh"><b>YOUR HAND <span class="num">${t3done}/3</span></b><span>tap a card to play it · ✎ to edit</span></div>
   <div class="td-hand">${(wlGentle(curDay)?d.top3.slice(0,1):d.top3).map((t,i)=>tdCard(t,i,W,w)).join('')}</div>
@@ -9186,10 +9225,13 @@ const FX_PERK=new Set(['titan','steady','strat','poly','sage']);
 const FX_FIX={rusty:["go('gym')",'Go train'],cob:["go('datum')",'Open the bench'],hermit:["go('social')",'Log a hangout'],over:["moneyTab='spending';go('money')",'See spending'],curse:["moneyTab='now';go('money')",'Feed the Wyrm']};
 function fxAll(){ const F=rpgFx(TODAY).slice(), rd=rareDay(TODAY); if (rd&&rd.type==='double') F.unshift({id:'double',ic:'⚡',n:'2× XP day',b:1,m:1,t:'Random double-XP day — everything counts twice'}); return F; }
 const fxEff=f=>[f.m?`${f.m>0?'+':'−'}${Math.round(Math.abs(f.m)*100)}% XP`:'', ...Object.entries(f.st||{}).map(([k,v])=>`${k} ${v>0?'+':'−'}${Math.abs(v)}`)].filter(Boolean).join(' · ');
-function rpgStrip(){ try { const F=fxAll(), perk=F.filter(f=>FX_PERK.has(f.id)), rest=F.filter(f=>!FX_PERK.has(f.id)), up=rest.filter(f=>f.b), down=rest.filter(f=>!f.b), ch=chestsWaiting().length, X=xpMult(TODAY);
-  const chip=(f,cls)=>`<button class="fxi ${cls}" onclick="fxPop(event,'${f.id}')" aria-label="${esc(f.n)}">${f.ic}</button>`;
-  return `<div class="fx-row sec" role="group" aria-label="Buffs and debuffs"><div class="fx-scroll">${up.map(f=>chip(f,'buff')).join('')}${perk.length?`<button class="fxi perk" onclick="fxPop(event,'perks')" aria-label="${perk.length} perks active">⚙️<i>${perk.length}</i></button>`:''}${up.length&&down.length?'<span class="fx-sep"></span>':''}${down.map(f=>chip(f,'debuff')).join('')}${ch?`<button class="fxi chest" onclick="fxPop(event,'chest')" aria-label="${ch} chests waiting">🎁<i>${ch}</i></button>`:''}${!F.length&&!ch?'<span class="fx-none">no buffs today</span>':''}</div>
-    <button class="fx-x num ${X.total>=1?'up':'down'}" onclick="xpSheet()" aria-label="XP multiplier today">×${X.total.toFixed(2).replace(/\.?0+$/,'')}</button></div>`; } catch(e){ return ''; } }
+function rpgStrip(){ try { const F=fxAll(), perk=F.filter(f=>FX_PERK.has(f.id)), rest=F.filter(f=>!FX_PERK.has(f.id)), up=rest.filter(f=>f.b), down=rest.filter(f=>!f.b), cw=chestsWaiting(), ch=cw.length, X=xpMult(TODAY);
+  /* b371: buffs read as buffs — a BUFF / DEBUFF tag, the name, ▲/▼; chests get their own gold button */
+  const nm=f=>esc(String(f.n||'').split(/[\s·:—-]+/)[0].slice(0,9));
+  const chip=(f,cls)=>`<button class="fxi ${cls}" onclick="fxPop(event,'${f.id}')" aria-label="${esc(f.n)}"><i>${f.ic}</i><b>${nm(f)}</b><u>${cls==='buff'?'▲':'▼'}</u></button>`;
+  const top=cw.reduce((m,c)=>Math.max(m,+(c[1]?.r??c[1]?.min??0)||0),0);
+  return `<div class="fx-row sec" role="group" aria-label="Buffs and debuffs"><div class="fx-scroll">${up.length||perk.length?'<span class="fx-lab up">BUFFS</span>':''}${up.map(f=>chip(f,'buff')).join('')}${perk.length?`<button class="fxi perk" onclick="fxPop(event,'perks')" aria-label="${perk.length} perks active"><i>⚙️</i><b>Perks ${perk.length}</b></button>`:''}${down.length?'<span class="fx-lab dn">DEBUFFS</span>':''}${down.map(f=>chip(f,'debuff')).join('')}${!F.length?'<span class="fx-none">no buffs today</span>':''}</div>
+    <button class="fx-x num ${X.total>=1?'up':'down'}" onclick="xpSheet()" aria-label="XP multiplier today">×${X.total.toFixed(2).replace(/\.?0+$/,'')}<small>XP</small></button></div>${ch?`<button class="fx-chest" onclick="chestNext()" aria-label="${ch} chests waiting — open"><span class="fc-i">${pxImg('chest_'+'CREL'[Math.min(3,top)],'fc-img')||'🎁'}</span><span class="fc-t"><b>${ch} CHEST${ch===1?'':'S'} READY</b><small>loot inside · tap to open</small></span><span class="fc-go">OPEN</span></button>`:''}`; } catch(e){ return ''; } }
 function fxPopClose(){ document.getElementById('fxpop')?.remove(); }
 function fxPop(ev, id){ ev.stopPropagation(); const was=document.getElementById('fxpop'); if (was && was.dataset.id===id){ fxPopClose(); return; } fxPopClose();
   const F=fxAll(); let html='';

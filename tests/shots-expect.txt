@@ -1,3 +1,4 @@
 # Pages each build is EXPECTED to change (tests/shots.mjs). One line per build: "bNNN: page-x, sheet-y" (or "bNNN: *").
 b368: sheet-report
 b370: page-today, sheet-stats, sheet-quests, sheet-bestiary, sheet-season, sheet-vault, sheet-hall, sheet-report
+b371: page-today, sheet-stats, sheet-quests, sheet-bestiary, sheet-season, sheet-vault, sheet-hall, sheet-report
