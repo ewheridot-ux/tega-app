@@ -26,3 +26,17 @@ async function reportSend(){ const r={kind:'shake',at:new Date().toISOString(),b
   catch(e){ try { const q=JSON.parse(localStorage.getItem('tega-rp-q')||'[]'); q.push([id,r]); localStorage.setItem('tega-rp-q', JSON.stringify(q.slice(-5))); } catch(_){} toast('Saved — it sends when you’re back online.'); } }
 setTimeout(async function rpFlush(){ try { const q=JSON.parse(localStorage.getItem('tega-rp-q')||'[]'); if (!q.length || typeof dbHandle==='undefined' || !dbHandle) return; for (const [id,r] of q) await dbHandle.doc(id).set(r); localStorage.removeItem('tega-rp-q'); } catch(e){} }, 8000);
 function reportCard(){ return `<div class="card sec"><div class="hdr"><h2>Report a glitch</h2><span class="sub">or shake your phone</span></div><button class="btn" style="width:100%;justify-content:center" onclick="reportOpen()">📸 Report a glitch</button></div>`; }
+
+/* b369 · #54: Your data — one place to see it's safe, undo today, pick an older copy, or take everything with you.
+   Offline already works (every change is saved on the phone first and syncs when you're back); this card just shows it. */
+function dataAgo(t){ if (!t) return 'not yet'; const m=Math.round((Date.now()-t)/60000); return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'; }
+function dataUndoPick(){ const dayStart=new Date(); dayStart.setHours(0,0,0,0); return (_hist||[]).filter(h=>h.days>0 && new Date(h.archived_at)<dayStart)[0]||null; }
+function dataCard(){ const on=navigator.onLine, cloud=typeof dbHandle!=='undefined'&&!!dbHandle, st=!on?['off','OFFLINE','Saved on this phone · syncs when you’re back']:dbStatus==='error'?['err','SYNC TROUBLE','Saved on this phone · retrying']:cloud?['ok','SAFE',`Synced ${dataAgo(lastCloudSave)}`]:['off','THIS PHONE ONLY','Sign in to keep a cloud copy'];
+  if (cloud && dbHandle.history && _hist===null && !_histBusy){ _histBusy=true; dbHandle.history('okr/state').then(h=>{ _hist=Array.isArray(h)?h:[]; }).catch(()=>{ _hist=[]; }).finally(()=>{ _histBusy=false; if (view==='evolve') render(); }); }
+  const H=(_hist||[]).filter(h=>h.days>0), u=dataUndoPick();
+  return `<div class="card sec dc"><div class="dc-top"><span class="dc-pill dc-${st[0]}">${st[1]}</span><b>Your data</b><small>${st[2]}</small></div>
+    <div class="dc-tiles"><div><b class="num">${Object.keys(S.days||{}).length}</b><small>DAYS KEPT</small></div><div><b class="num">${cloud?(_hist===null?'…':H.length):'—'}</b><small>CLOUD COPIES</small></div><div><b class="num">${S.lastBackup?nice(S.lastBackup):'—'}</b><small>LAST FILE</small></div></div>
+    <div class="dc-btns"><button class="dc-undo" ${u?`onclick="cloudRestore('${u.id}',${u.days})"`:'disabled'}>⟲ UNDO TODAY<small>${u?`back to ${new Date(u.archived_at).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})}`:cloud?'no copy from before today yet':'needs the cloud'}</small></button>
+      <button onclick="dataPickOpen()">PICK A DAY<small>${cloud?'30 days of copies':'needs the cloud'}</small></button>
+      <button onclick="backupSave()">EXPORT ALL<small>one file you own</small></button></div></div>`; }
+function dataPickOpen(){ gSheetLive(()=>`<h2 class="g-sh-t">Pick a day</h2><div class="help keep">Every copy below is your whole app at that moment. Restoring keeps today's version in the list too, so you can come back.</div>${cloudHist().replace('<details class="pc-edit"','<details class="pc-edit" open')}`); }

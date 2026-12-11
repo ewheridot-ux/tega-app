@@ -1258,6 +1258,10 @@ const NATIVE_HEAD = (() => { const m = fs.readFileSync(path.join(path.dirname(AP
   for (const [k, v] of Object.entries(res)) ok(`real phone size: ${k} clear of the status bar`, v === true, v === true ? '' : String(v));
   ok('real phone size: no errors', perr.length === 0, perr[0]); await ph.close(); }
 ok('no errors anywhere', errors.length === 0, errors[0]);
+// b369: Your data — shows where your data is (cloud / offline / this phone only), Undo today only when a copy from before today exists, Pick a day opens the copies
+{ const dc = await page.evaluate(async () => { const w = ms => new Promise(z => setTimeout(z, ms)); const html = dataCard(); const r = { card: /Your data/.test(html), undoOff: /dc-undo" disabled/.test(html) || /cloudRestore/.test(html), three: (html.match(/<button/g) || []).length === 3 };
+    dataPickOpen(); await w(150); r.pick = !!document.querySelector('#g-sheet') && /Pick a day/.test(document.querySelector('#g-sheet').innerText); gSheetClose(); return r; });
+  ok('b369: Your data card (status, copies, Undo today, Pick a day, Export all)', Object.values(dc).every(Boolean), JSON.stringify(dc)); }
 // b368: glitch reports — errors are logged, taps are kept, the report card opens (no-argument opener) and a send with no connection waits in the queue
 { const rp = await page.evaluate(async () => { const w = ms => new Promise(z => setTimeout(z, ms)); const n0 = ERR_LOG.length; errPush('error', 'Test glitch', 'at nowhere'); document.body.click();
     window.tegaSnapshot = async () => null; await reportOpen(); await w(200); const card = document.querySelector('#g-sheet .rp'), btns = card ? [...card.querySelectorAll('.rp-btns button')].map(b => b.innerText.trim()) : [];

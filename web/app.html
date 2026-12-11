@@ -3739,6 +3739,26 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 #g-sheet .rp-btns button.rp-x{color:var(--c-text-soft)!important;background:var(--c-card)!important;box-shadow:inset 0 0 0 2px var(--c-line),0 4px 0 var(--c-ink)!important}
 #g-sheet .rp-btns button.rp-go{color:var(--c-ink)!important;background:var(--c-gold)!important;box-shadow:inset 0 -4px 0 #c8901e,0 4px 0 var(--c-ink)!important}
 }
+/* b369: Your data */
+@layer override{
+#app .dc{background:var(--c-card)!important;box-shadow:inset 0 0 0 2px var(--c-line),0 4px 0 var(--c-ink)!important;border:0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;gap:12px!important}
+#app .dc-top{display:grid!important;grid-template-columns:auto 1fr!important;align-items:center!important;gap:4px 10px!important}
+#app .dc-top b{font:16px/1 var(--f-title)!important;color:var(--c-text)!important}
+#app .dc-top small{grid-column:1/-1!important;font:17px/1.1 var(--f-msg)!important;color:var(--c-text-soft)!important}
+#app .dc-pill{font:7px/1 var(--f-label)!important;padding:5px 6px!important;color:var(--c-ink)!important}
+#app .dc-ok{background:var(--c-good)!important} #app .dc-off{background:var(--c-muted)!important} #app .dc-err{background:var(--c-hurt)!important}
+#app .dc-tiles{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+#app .dc-tiles div{background:var(--c-panel)!important;box-shadow:inset 0 0 0 2px var(--c-line)!important;padding:9px 4px!important;text-align:center!important;display:flex!important;flex-direction:column!important;gap:5px!important}
+#app .dc-tiles b{font:22px/1 var(--f-num)!important;color:var(--c-gold)!important}
+#app .dc-tiles small{font:6px/1.2 var(--f-label)!important;color:var(--c-muted)!important}
+#app .dc-btns{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+#app .dc-btns button{all:unset!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;padding:11px 6px!important;text-align:center!important;cursor:pointer!important;font:9px/1 var(--f-label)!important;color:var(--c-text)!important;background:var(--c-panel)!important;box-shadow:inset 0 0 0 2px var(--c-line),0 4px 0 var(--c-ink)!important}
+#app .dc-btns button small{font:15px/1 var(--f-msg)!important;color:var(--c-muted)!important}
+#app .dc-btns button.dc-undo{grid-column:1/-1!important;color:var(--c-ink)!important;background:var(--c-gold)!important;box-shadow:inset 0 -4px 0 #c8901e,0 4px 0 var(--c-ink)!important}
+#app .dc-btns button.dc-undo small{color:#5a3c05!important}
+#app .dc-btns button.dc-undo[disabled]{background:var(--c-panel)!important;color:var(--c-muted)!important;box-shadow:inset 0 0 0 2px var(--c-line)!important;cursor:default!important}
+#app .dc-btns button.dc-undo[disabled] small{color:var(--c-muted)!important}
+}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -3753,7 +3773,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b368';
+const BUILD='b369';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -15266,7 +15286,7 @@ function vSettings(){ const sk=document.documentElement.getAttribute('data-skin'
     <button class="check ${lockOn()?'on':''}" style="width:100%" onclick="lockSet(${!lockOn()})"><div class="box">${lockOn()?'✓':''}</div><div class="txt">Face ID to open the app</div></button>
     <button class="check ${hwOn()?'on':''}" style="width:100%;margin-top:8px" onclick="hwSet(${!hwOn()})"><div class="box">${hwOn()?'✓':''}</div><div class="txt">Save workouts to Apple Health</div></button>
     <button class="check ${(()=>{ try { return localStorage.getItem('tega-cal')!=='off'; } catch(e){ return true; } })()?'on':''}" style="width:100%;margin-top:8px" onclick="calSet(${(()=>{ try { return localStorage.getItem('tega-cal')==='off'; } catch(e){ return false; } })()})"><div class="box">${(()=>{ try { return localStorage.getItem('tega-cal')!=='off'; } catch(e){ return true; } })()?'✓':''}</div><div class="txt">Put bookings and deadlines in my iPhone calendar</div></button></div>` : '';
-  return `${syncCard()}${reportCard()}${sfxCard()}${aiCard()}${fixCard()}${holdTrashCard()}${sageCard()}<div class="card sec"><div class="hdr"><h2>Appearance</h2></div><div class="seg" style="display:flex">${[['crt','Night CRT'],['classic','Classic'],['auto','Match iPhone']].map(([k,l])=>`<button class="${ap===k?'on':''}" style="flex:1" onclick="apprSet('${k}')">${l}</button>`).join('')}</div>
+  return `${dataCard()}${syncCard()}${reportCard()}${sfxCard()}${aiCard()}${fixCard()}${holdTrashCard()}${sageCard()}<div class="card sec"><div class="hdr"><h2>Appearance</h2></div><div class="seg" style="display:flex">${[['crt','Night CRT'],['classic','Classic'],['auto','Match iPhone']].map(([k,l])=>`<button class="${ap===k?'on':''}" style="flex:1" onclick="apprSet('${k}')">${l}</button>`).join('')}</div>
     <div class="tag" style="margin:12px 0 6px">Text size</div><div class="seg" style="display:flex">${[[.9,'S'],[1,'M'],[1.1,'L'],[1.2,'XL']].map(([z,l])=>`<button class="${Math.abs(zm-z)<.01?'on':''}" style="flex:1" onclick="zoomSet(${z})">${l}</button>`).join('')}</div>${sk==='crt'?`<div class="tag" style="margin:12px 0 6px">Character</div>`:''}${sk==='crt'?`<button class="check ${S.pxChar!==false?'on':''}" style="margin-top:10px;width:100%" onclick="pxToggle()"><div class="box">${S.pxChar!==false?'✓':''}</div><div class="txt">Pixel character</div></button>${S.pxChar!==false?`<button class="check ${S.sprite!==false?'on':''}" style="margin-top:8px;width:100%" onclick="sprToggle()"><div class="box">${S.sprite!==false?'✓':''}</div><div class="txt">Animated character</div></button>`:''}`:''}</div>${phone}<div class="card sec"><div class="hdr"><h2>Habits on Today</h2><span class="sub">${S.habits.length} shown</span></div>
     <div class="stack" style="gap:6px">${[...S.habits.map(h=>[h,1]),...(S.habitsOff||[]).map(h=>[h,0])].map(([h,on])=>`<div class="check ${on?'on':''}" onclick="habitRestore('${h.id}',${on?0:1})"><div class="box">${on?'✓':''}</div><div class="txt" style="text-decoration:none;color:var(--fg)">${h.icon} ${esc(h.name)}</div></div>`).join('')}</div>
     <div class="help" style="margin-top:8px">Hidden habits keep all their history.</div></div>${vBackup()}<div class="help sec keep" style="text-align:center">Tega.exe · build ${BUILD}</div>`; }
@@ -15534,6 +15554,20 @@ async function reportSend(){ const r={kind:'shake',at:new Date().toISOString(),b
   catch(e){ try { const q=JSON.parse(localStorage.getItem('tega-rp-q')||'[]'); q.push([id,r]); localStorage.setItem('tega-rp-q', JSON.stringify(q.slice(-5))); } catch(_){} toast('Saved — it sends when you’re back online.'); } }
 setTimeout(async function rpFlush(){ try { const q=JSON.parse(localStorage.getItem('tega-rp-q')||'[]'); if (!q.length || typeof dbHandle==='undefined' || !dbHandle) return; for (const [id,r] of q) await dbHandle.doc(id).set(r); localStorage.removeItem('tega-rp-q'); } catch(e){} }, 8000);
 function reportCard(){ return `<div class="card sec"><div class="hdr"><h2>Report a glitch</h2><span class="sub">or shake your phone</span></div><button class="btn" style="width:100%;justify-content:center" onclick="reportOpen()">📸 Report a glitch</button></div>`; }
+
+/* b369 · #54: Your data — one place to see it's safe, undo today, pick an older copy, or take everything with you.
+   Offline already works (every change is saved on the phone first and syncs when you're back); this card just shows it. */
+function dataAgo(t){ if (!t) return 'not yet'; const m=Math.round((Date.now()-t)/60000); return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'; }
+function dataUndoPick(){ const dayStart=new Date(); dayStart.setHours(0,0,0,0); return (_hist||[]).filter(h=>h.days>0 && new Date(h.archived_at)<dayStart)[0]||null; }
+function dataCard(){ const on=navigator.onLine, cloud=typeof dbHandle!=='undefined'&&!!dbHandle, st=!on?['off','OFFLINE','Saved on this phone · syncs when you’re back']:dbStatus==='error'?['err','SYNC TROUBLE','Saved on this phone · retrying']:cloud?['ok','SAFE',`Synced ${dataAgo(lastCloudSave)}`]:['off','THIS PHONE ONLY','Sign in to keep a cloud copy'];
+  if (cloud && dbHandle.history && _hist===null && !_histBusy){ _histBusy=true; dbHandle.history('okr/state').then(h=>{ _hist=Array.isArray(h)?h:[]; }).catch(()=>{ _hist=[]; }).finally(()=>{ _histBusy=false; if (view==='evolve') render(); }); }
+  const H=(_hist||[]).filter(h=>h.days>0), u=dataUndoPick();
+  return `<div class="card sec dc"><div class="dc-top"><span class="dc-pill dc-${st[0]}">${st[1]}</span><b>Your data</b><small>${st[2]}</small></div>
+    <div class="dc-tiles"><div><b class="num">${Object.keys(S.days||{}).length}</b><small>DAYS KEPT</small></div><div><b class="num">${cloud?(_hist===null?'…':H.length):'—'}</b><small>CLOUD COPIES</small></div><div><b class="num">${S.lastBackup?nice(S.lastBackup):'—'}</b><small>LAST FILE</small></div></div>
+    <div class="dc-btns"><button class="dc-undo" ${u?`onclick="cloudRestore('${u.id}',${u.days})"`:'disabled'}>⟲ UNDO TODAY<small>${u?`back to ${new Date(u.archived_at).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})}`:cloud?'no copy from before today yet':'needs the cloud'}</small></button>
+      <button onclick="dataPickOpen()">PICK A DAY<small>${cloud?'30 days of copies':'needs the cloud'}</small></button>
+      <button onclick="backupSave()">EXPORT ALL<small>one file you own</small></button></div></div>`; }
+function dataPickOpen(){ gSheetLive(()=>`<h2 class="g-sh-t">Pick a day</h2><div class="help keep">Every copy below is your whole app at that moment. Restoring keeps today's version in the list too, so you can come back.</div>${cloudHist().replace('<details class="pc-edit"','<details class="pc-edit" open')}`); }
 (function(){ let RX=null; const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','CANVAS','svg','text','NOSCRIPT','CODE','PRE']);
   const build=()=>{ const keys=Object.keys(PXE); if (!keys.length) return null; keys.sort((a,b)=>b.length-a.length); return new RegExp(keys.map(k=>[...k].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\uFE0F?')+'\\uFE0F?').join('|'),'gu'); };
   const fix=root=>{ if (!RX) RX=build(); if (!RX) return; const w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode:n=>{ const p=n.parentNode; if (!p||SKIP.has(p.nodeName)||p.closest&&p.closest('svg,[contenteditable],.no-pxe')) return NodeFilter.FILTER_REJECT; RX.lastIndex=0; return RX.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP; } });

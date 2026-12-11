@@ -16,4 +16,24 @@
 #g-sheet .rp-btns button.rp-x{color:var(--c-text-soft)!important;background:var(--c-card)!important;box-shadow:inset 0 0 0 2px var(--c-line),0 4px 0 var(--c-ink)!important}
 #g-sheet .rp-btns button.rp-go{color:var(--c-ink)!important;background:var(--c-gold)!important;box-shadow:inset 0 -4px 0 #c8901e,0 4px 0 var(--c-ink)!important}
 }
+/* b369: Your data */
+@layer override{
+#app .dc{background:var(--c-card)!important;box-shadow:inset 0 0 0 2px var(--c-line),0 4px 0 var(--c-ink)!important;border:0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;gap:12px!important}
+#app .dc-top{display:grid!important;grid-template-columns:auto 1fr!important;align-items:center!important;gap:4px 10px!important}
+#app .dc-top b{font:16px/1 var(--f-title)!important;color:var(--c-text)!important}
+#app .dc-top small{grid-column:1/-1!important;font:17px/1.1 var(--f-msg)!important;color:var(--c-text-soft)!important}
+#app .dc-pill{font:7px/1 var(--f-label)!important;padding:5px 6px!important;color:var(--c-ink)!important}
+#app .dc-ok{background:var(--c-good)!important} #app .dc-off{background:var(--c-muted)!important} #app .dc-err{background:var(--c-hurt)!important}
+#app .dc-tiles{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+#app .dc-tiles div{background:var(--c-panel)!important;box-shadow:inset 0 0 0 2px var(--c-line)!important;padding:9px 4px!important;text-align:center!important;display:flex!important;flex-direction:column!important;gap:5px!important}
+#app .dc-tiles b{font:22px/1 var(--f-num)!important;color:var(--c-gold)!important}
+#app .dc-tiles small{font:6px/1.2 var(--f-label)!important;color:var(--c-muted)!important}
+#app .dc-btns{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+#app .dc-btns button{all:unset!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;padding:11px 6px!important;text-align:center!important;cursor:pointer!important;font:9px/1 var(--f-label)!important;color:var(--c-text)!important;background:var(--c-panel)!important;box-shadow:inset 0 0 0 2px var(--c-line),0 4px 0 var(--c-ink)!important}
+#app .dc-btns button small{font:15px/1 var(--f-msg)!important;color:var(--c-muted)!important}
+#app .dc-btns button.dc-undo{grid-column:1/-1!important;color:var(--c-ink)!important;background:var(--c-gold)!important;box-shadow:inset 0 -4px 0 #c8901e,0 4px 0 var(--c-ink)!important}
+#app .dc-btns button.dc-undo small{color:#5a3c05!important}
+#app .dc-btns button.dc-undo[disabled]{background:var(--c-panel)!important;color:var(--c-muted)!important;box-shadow:inset 0 0 0 2px var(--c-line)!important;cursor:default!important}
+#app .dc-btns button.dc-undo[disabled] small{color:var(--c-muted)!important}
+}
 /* @css-insert: new style blocks go right above this line */
