@@ -1,0 +1,269 @@
+{
+ "note": "web/app.html is built from these parts, in this order. Edit a part, then: node scripts/app-src.mjs pack",
+ "parts": [
+  {
+   "file": "head.html",
+   "anchor": "<title>Tega.exe</title>\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght"
+  },
+  {
+   "file": "css/00-base.css",
+   "anchor": "<style>\n"
+  },
+  {
+   "file": "css/10-hero.css",
+   "anchor": "/* ===== hero ===== */\n.hero{background:var(--card);border:0;border-radius:var(--r);padding:20px;display:grid;gap:14px;grid-template-columns:1f"
+  },
+  {
+   "file": "css/20-sheets-skins.css",
+   "anchor": "/* b290/b291: Learning skin — every color is a variable so each look is just a palette + a few touches */"
+  },
+  {
+   "file": "css/30-game.css",
+   "anchor": "/* b349: ladder, area dot on cards, money quests, trophies, profile buttons, rules, deck builder */"
+  },
+  {
+   "file": "css/40-latest.css",
+   "anchor": "/* b359: rewards (G2) — one reveal screen per drop, framed in the rarity's colour */"
+  },
+  {
+   "file": "css/50-components.css",
+   "anchor": "/* ===== progress ===== */\n.bar{height:8px;border-radius:999px;background:var(--card2);overflow:hidden}"
+  },
+  {
+   "file": "css/60-skins.css",
+   "anchor": "/* ===================== skin: Night CRT (pixel arcade) ===================== */"
+  },
+  {
+   "file": "body.html",
+   "anchor": "</style>\n"
+  },
+  {
+   "file": "js/000-seed.js",
+   "anchor": "<script>\n/*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agenc"
+  },
+  {
+   "file": "js/010-core.js",
+   "anchor": "/* ===================== helpers ===================== */"
+  },
+  {
+   "file": "js/020-derived.js",
+   "anchor": "/* ===================== derived data ===================== */"
+  },
+  {
+   "file": "js/030-money-engine.js",
+   "anchor": "/* ===================== money engine ===================== */"
+  },
+  {
+   "file": "js/040-character.js",
+   "anchor": "/* ===================== character ===================== */"
+  },
+  {
+   "file": "art/pxb.js",
+   "anchor": "window.PXB={\"sale\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEZklEQVR42u2Xf0zUZRzHX1/u+BXflCNYoKNdtVuZnMH9QYpBTCewBX+Ec3ntls5C8NdyNC"
+  },
+  {
+   "file": "js/041-character-px.js",
+   "anchor": "Object.assign(window.PXB, {\"shop_reroll\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACDElEQVR4Xu1VzytEURQ+DGZmRZpY2owfJbKUhew0G81CaVZq"
+  },
+  {
+   "file": "art/pxa.js",
+   "anchor": "window.PXA={\"L2M\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYAAAAGACAYAAACkx7W/AAAH4ElEQVR42u3dX2zV5RkH8FLbaxMjLYJOqInGGEwouGwyKNMoiIAT2RDtIBqnWApMRZ1ziYy"
+  },
+  {
+   "file": "js/042-character-px.js",
+   "anchor": "const PXA_ORDER=['torso','neck','pendant','ears','eyes','mouth','head','crown','fx'];"
+  },
+  {
+   "file": "js/050-datum.js",
+   "anchor": "/* ===================== DATUM ===================== */"
+  },
+  {
+   "file": "js/060-areas.js",
+   "anchor": "/* ===================== Side hustle (b255): a whole area waiting for you to decide what it is ===================== */"
+  },
+  {
+   "file": "js/070-render.js",
+   "anchor": "/* ===================== rendering ===================== */"
+  },
+  {
+   "file": "js/080-today.js",
+   "anchor": "/* ---------- TODAY ---------- */\n/* ---------- home: one-job top card, next-up strip, collapsed extras ---------- */"
+  },
+  {
+   "file": "art/dlogo.js",
+   "anchor": "const DLOGO={\"full\": {\"u\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAGJCAQAAABF8QMIAABpyklEQVR42u2ddYAbZfrHPzOT3bp7S4VCsQLFrUCLHFbscDkOt/vRw+Fwd3cO18"
+  },
+  {
+   "file": "js/081-life-extras.js",
+   "anchor": "(()=>{ const st=document.createElement('style'); st.textContent='.dlg{display:inline-block;background:currentColor;flex:none;vertical-align:middle}'+Object.entr"
+  },
+  {
+   "file": "js/082-learning.js",
+   "anchor": "/* ---- b290: Learning — its own page and its own look (a study notebook). Datum craft lessons, the drawing path, and your Learning goals in one place ---- */"
+  },
+  {
+   "file": "js/083-memory-reset-voice.js",
+   "anchor": "/* ---------- memory: what he remembers from earlier days ---------- */"
+  },
+  {
+   "file": "js/090-plan-pages.js",
+   "anchor": "/* ---------- WEEK ---------- */\nlet wkMode=null, wkTrack=null, wkModeFor=null;"
+  },
+  {
+   "file": "js/100-money.js",
+   "anchor": "/* ---------- MONEY ---------- */\n/* ===================== BUDGET + DEDUCTIBLES ===================== */"
+  },
+  {
+   "file": "js/110-modeling.js",
+   "anchor": "/* ===================== modeling (pulled from Gmail, Oct 2026) ===================== */"
+  },
+  {
+   "file": "js/120-agenda-review-okr.js",
+   "anchor": "/* ===================== home agenda: everything scheduled, one calendar ===================== */"
+  },
+  {
+   "file": "js/130-content-okr-ig.js",
+   "anchor": "/* ===================== Content: plan · pipeline · ideas from everything else · stats ===================== */"
+  },
+  {
+   "file": "js/140-phases.js",
+   "anchor": "/* ===================== Phase 1 · daily loop: away days, road sessions, suggested Top 3 ===================== */"
+  },
+  {
+   "file": "js/150-circle-close-chat.js",
+   "anchor": "/* ===================== Circle: social life from Posh / Partiful / by hand ===================== */"
+  },
+  {
+   "file": "js/160-rpg-trees.js",
+   "anchor": "/* ===================== RPG layer · b126 ===================== */"
+  },
+  {
+   "file": "js/170-gear-wellness-cards.js",
+   "anchor": "/* ===================== b353: Gear. Six slots; every growth area has its own set (what you actually use to grow). Rarity = the same item in better material."
+  },
+  {
+   "file": "js/180-quests-gold-shop.js",
+   "anchor": "/* ===================== b247: quest log · gold · shop · seasons — one game ===================== */"
+  },
+  {
+   "file": "js/190-city.js",
+   "anchor": "/* ===================== b248: the city — the game's home base (opened from your picture, top left) ===================== */"
+  },
+  {
+   "file": "js/200-bossart-room-map.js",
+   "anchor": "/* ===================== Boss art: The Vault & The Tax Wyrm ===================== */"
+  },
+  {
+   "file": "js/210-bench-datum-casters.js",
+   "anchor": "/* ===================== Bench photos + session editing · b131 ===================== */"
+  },
+  {
+   "file": "js/220-hold-avatar-forms.js",
+   "anchor": "/* ===================== Press-and-hold · b143 ===================== */"
+  },
+  {
+   "file": "js/230-gym.js",
+   "anchor": "/* ===================== GYM · Fitbod copy · b157 ===================== */"
+  },
+  {
+   "file": "js/240-extras-agent.js",
+   "anchor": "/* ===================== App extras · b159: coach, comp card, orders, capture, travel, prep, receipts, sleep, buddy ===================== */"
+  },
+  {
+   "file": "js/250-goals-arise.js",
+   "anchor": "/* ===================== Goals that fill themselves: every KR and weekly goal can point at a real source in the app ===================== */"
+  },
+  {
+   "file": "js/260-pixel-char.js",
+   "anchor": "/* ===================== pixel character: redraws the avatar / room media at low resolution, scaled up with hard pixels ===================== */"
+  },
+  {
+   "file": "art/pxl.js",
+   "anchor": "const PXL={\"idle\": {\"src\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcAAAABACAYAAACN4qcfAAAqXElEQVR4nO19e3Qc1Znnr6uru9XdeliWLSvIlgE7cWyM8EAGCI6TwO4MO2GdQB"
+  },
+  {
+   "file": "js/261-pixel-moods.js",
+   "anchor": "PXL.idleHD={src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAkBklEQVR4nO19f3Ac1Z3np3/NtDRjS0gy1oBsR17HEBCHAFf4mRSxl3AkrhAgySW5FJfbDVwtb"
+  },
+  {
+   "file": "art/pxw-me.js",
+   "anchor": "window.PXW={\"me_side\":{\"src\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADd0lEQVR4nO1bXUhTYRh+piLDoHUxi7AYwWDMmdRFI6QfTnThTZRl2sVEErpR"
+  },
+  {
+   "file": "js/262-pxw.js",
+   "anchor": "/* ===================== PixelLab world sprites: room walker, Vault, Tax Wyrm ===================== */"
+  },
+  {
+   "file": "art/pxw-world.js",
+   "anchor": "const PXW = window.PXW || {}; Object.assign(PXW, {\"leak_idle\":{\"src\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA2AAAABgCAYAAAB7ehE5AACh1ElEQVR4Xu1dCXhU5dU+"
+  },
+  {
+   "file": "js/263-pxw.js",
+   "anchor": "/* b357: gear icons + skill-board art (~1 MB) ride in a JSON block that is parsed after the first frame, so they don't slow the app's first paint */"
+  },
+  {
+   "file": "art/pxw-arena.js",
+   "anchor": "Object.assign(PXW, {\"arena_forest\":{\"src\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAH0CAMAAAAkBIuyAAAAtFBMVEX6zRj2p0yklXOqnDvyhy7fbSZ+bD6jaTbJVBlkVUW"
+  },
+  {
+   "file": "js/270-sprites-twins-sheets.js",
+   "anchor": "try { for (const r of 'CREL') if (PXW['frame_'+r]) document.documentElement.style.setProperty('--fr-'+r, `url(${PXW['frame_'+r].src})`); } catch(e){}"
+  },
+  {
+   "file": "js/280-hq-town.js",
+   "anchor": "/* ===== HQ · isometric pixel town (b184). Software-rasterized so every edge stays crisp. ===== */"
+  },
+  {
+   "file": "art/pxt.js",
+   "anchor": "window.PXT={\"hd_bench\":{\"src\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC0AAAAuCAYAAAC8jpA0AAAIh0lEQVR42s2Za1BU5x3Gf8ueRoSVuywGWbcJ2xQc0hHtWqIxYG2RBuFDSDT"
+  },
+  {
+   "file": "art/pxt2.js",
+   "anchor": "Object.assign(window.PXT, {\"hd_modeling_4\":{\"src\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAABiCAYAAACxmeaAAAATv0lEQVR4XuWdCXgV1RXHLxAICAiKWIpSbVllkUX"
+  },
+  {
+   "file": "js/281-hq-town.js",
+   "anchor": "// b272: PixelLab buildings — each one upgrades with its category level (1–2 starter · 3–4 upgraded · 5 landmark)"
+  },
+  {
+   "file": "js/290-system-auto-sync.js",
+   "anchor": "/* ===================== one system (b185): 7 areas, one level each, shown the same everywhere ===================== */"
+  },
+  {
+   "file": "js/300-app-basics.js",
+   "anchor": "/* ===================== b196: the things every app does ===================== */"
+  },
+  {
+   "file": "js/310-money-pages.js",
+   "anchor": "/* ===================== b205: Money = all your money · Overview · Income · Spending · Plan · Taxes ===================== */"
+  },
+  {
+   "file": "js/320-money-bosses.js",
+   "anchor": "/* ===================== b223: money, gamified — card bosses · clean-check combo · coins · ranks · payday drop · weekly quest ===================== */"
+  },
+  {
+   "file": "js/330-game-rules.js",
+   "anchor": "/* ===================== b349: the game — one rules table, an action stream, the weekly / season / yearly ladder ====================="
+  },
+  {
+   "file": "js/340-yoga-body.js",
+   "anchor": "/* ===================== b230: night yoga · body weight trend · weekly sets per muscle · ARISE weekly dungeon ===================== */"
+  },
+  {
+   "file": "js/350-quests.js",
+   "anchor": "/* ===================== QUESTS ===================== */"
+  },
+  {
+   "file": "art/pxe.js",
+   "anchor": "window.PXE={\"🧨\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAC/UlEQVR42r2VTWhUVxiGn3PvmZmbZJJBnbZTjQmNCdESqwHroiUu4qKioKhUQUg0RMEiiOBPN"
+  },
+  {
+   "file": "js/360-boot.js",
+   "anchor": "(function(){ let RX=null; const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','CANVAS','svg','text','NOSCRIPT','CODE','PRE']);"
+  },
+  {
+   "file": "art/px-late.html",
+   "anchor": "</script><script type=\"application/json\" id=\"px-late\">{\"tf_minor\":{\"src\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAKrklEQVR4nO2ZW2wc"
+  }
+ ]
+}

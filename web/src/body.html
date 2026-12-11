@@ -1,0 +1,8 @@
+</style>
+
+<div class="app" id="app"></div>
+<div class="toast" id="toast"></div>
+<div class="confetti" id="confetti"></div>
+
+<script>/* b363: a real element covers the status bar (a pseudo-element on <html> doesn't paint) */document.addEventListener('DOMContentLoaded',()=>{ if(!document.getElementById('sbc')){ const d=document.createElement('div'); d.id='sbc'; d.setAttribute('aria-hidden','true'); document.body.appendChild(d); } });</script>
+<script>/* b302: start decoding your saved avatar before the big script is even read, so it's ready for the first frame */try{var _pc=JSON.parse(localStorage.getItem('tega-pfp'));if(_pc&&_pc.url){window.__pfpPre=new Image();__pfpPre.decoding='sync';__pfpPre.src=_pc.url;}}catch(e){}</script>

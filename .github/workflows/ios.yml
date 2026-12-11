@@ -30,6 +30,8 @@ jobs:
           missing=""; for v in A:APPLE_TEAM_ID B:ASC_KEY_ID C:ASC_ISSUER_ID D:ASC_KEY_P8; do k=${v%%:*}; n=${v#*:}; [ -z "${!k}" ] && missing="$missing $n"; done
           if [ -n "$missing" ]; then echo "Missing GitHub secrets:$missing" | tee -a "$RUNNER_TEMP/log.txt"; exit 1; fi
       - run: npm install --no-audit --no-fund 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+      - name: The app file matches its source parts (web/src)
+        run: node scripts/app-src.mjs check 2>&1 | tee -a "$RUNNER_TEMP/log.txt"; exit ${PIPESTATUS[0]}
       - name: Put your private data into the build (sealed in ci/seed.bin, never in the public code)
         env: { SUPA_SERVICE: '${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}' }
         run: |
