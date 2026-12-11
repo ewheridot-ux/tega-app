@@ -1,5 +1,5 @@
 {
- "note": "web/app.html is built from these parts, in this order. Edit a part, then: node scripts/app-src.mjs pack",
+ "note": "web/app.html is built from the parts without \"out\", in order; parts with \"out\" are written to web/<out>. Edit a part, then: node scripts/app-src.mjs pack",
  "parts": [
   {
    "file": "head.html",
@@ -38,8 +38,16 @@
    "anchor": "</style>\n"
   },
   {
+   "file": "art-tags.html",
+   "anchor": "<!-- b366: sprite sheets live in web/art/"
+  },
+  {
    "file": "js/000-seed.js",
    "anchor": "<script>\n/*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agenc"
+  },
+  {
+   "file": "js/001-art.js",
+   "anchor": "/* b366: the sprite sheets load from web/art/*.js before this script. A copy without them (an old build, a test page) gets empty art, never a crash. */"
   },
   {
    "file": "js/010-core.js",
@@ -58,16 +66,8 @@
    "anchor": "/* ===================== character ===================== */"
   },
   {
-   "file": "art/pxb.js",
-   "anchor": "window.PXB={\"sale\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEZklEQVR42u2Xf0zUZRzHX1/u+BXflCNYoKNdtVuZnMH9QYpBTCewBX+Ec3ntls5C8NdyNC"
-  },
-  {
    "file": "js/041-character-px.js",
    "anchor": "Object.assign(window.PXB, {\"shop_reroll\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACDElEQVR4Xu1VzytEURQ+DGZmRZpY2owfJbKUhew0G81CaVZq"
-  },
-  {
-   "file": "art/pxa.js",
-   "anchor": "window.PXA={\"L2M\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYAAAAGACAYAAACkx7W/AAAH4ElEQVR42u3dX2zV5RkH8FLbaxMjLYJOqInGGEwouGwyKNMoiIAT2RDtIBqnWApMRZ1ziYy"
   },
   {
    "file": "js/042-character-px.js",
@@ -88,10 +88,6 @@
   {
    "file": "js/080-today.js",
    "anchor": "/* ---------- TODAY ---------- */\n/* ---------- home: one-job top card, next-up strip, collapsed extras ---------- */"
-  },
-  {
-   "file": "art/dlogo.js",
-   "anchor": "const DLOGO={\"full\": {\"u\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAGJCAQAAABF8QMIAABpyklEQVR42u2ddYAbZfrHPzOT3bp7S4VCsQLFrUCLHFbscDkOt/vRw+Fwd3cO18"
   },
   {
    "file": "js/081-life-extras.js",
@@ -178,32 +174,16 @@
    "anchor": "/* ===================== pixel character: redraws the avatar / room media at low resolution, scaled up with hard pixels ===================== */"
   },
   {
-   "file": "art/pxl.js",
-   "anchor": "const PXL={\"idle\": {\"src\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcAAAABACAYAAACN4qcfAAAqXElEQVR4nO19e3Qc1Znnr6uru9XdeliWLSvIlgE7cWyM8EAGCI6TwO4MO2GdQB"
-  },
-  {
    "file": "js/261-pixel-moods.js",
    "anchor": "PXL.idleHD={src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAkBklEQVR4nO19f3Ac1Z3np3/NtDRjS0gy1oBsR17HEBCHAFf4mRSxl3AkrhAgySW5FJfbDVwtb"
-  },
-  {
-   "file": "art/pxw-me.js",
-   "anchor": "window.PXW={\"me_side\":{\"src\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADd0lEQVR4nO1bXUhTYRh+piLDoHUxi7AYwWDMmdRFI6QfTnThTZRl2sVEErpR"
   },
   {
    "file": "js/262-pxw.js",
    "anchor": "/* ===================== PixelLab world sprites: room walker, Vault, Tax Wyrm ===================== */"
   },
   {
-   "file": "art/pxw-world.js",
-   "anchor": "const PXW = window.PXW || {}; Object.assign(PXW, {\"leak_idle\":{\"src\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA2AAAABgCAYAAAB7ehE5AACh1ElEQVR4Xu1dCXhU5dU+"
-  },
-  {
    "file": "js/263-pxw.js",
    "anchor": "/* b357: gear icons + skill-board art (~1 MB) ride in a JSON block that is parsed after the first frame, so they don't slow the app's first paint */"
-  },
-  {
-   "file": "art/pxw-arena.js",
-   "anchor": "Object.assign(PXW, {\"arena_forest\":{\"src\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAH0CAMAAAAkBIuyAAAAtFBMVEX6zRj2p0yklXOqnDvyhy7fbSZ+bD6jaTbJVBlkVUW"
   },
   {
    "file": "js/270-sprites-twins-sheets.js",
@@ -212,14 +192,6 @@
   {
    "file": "js/280-hq-town.js",
    "anchor": "/* ===== HQ · isometric pixel town (b184). Software-rasterized so every edge stays crisp. ===== */"
-  },
-  {
-   "file": "art/pxt.js",
-   "anchor": "window.PXT={\"hd_bench\":{\"src\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC0AAAAuCAYAAAC8jpA0AAAIh0lEQVR42s2Za1BU5x3Gf8ueRoSVuywGWbcJ2xQc0hHtWqIxYG2RBuFDSDT"
-  },
-  {
-   "file": "art/pxt2.js",
-   "anchor": "Object.assign(window.PXT, {\"hd_modeling_4\":{\"src\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAABiCAYAAACxmeaAAAATv0lEQVR4XuWdCXgV1RXHLxAICAiKWIpSbVllkUX"
   },
   {
    "file": "js/281-hq-town.js",
@@ -254,16 +226,56 @@
    "anchor": "/* ===================== QUESTS ===================== */"
   },
   {
-   "file": "art/pxe.js",
-   "anchor": "window.PXE={\"🧨\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAC/UlEQVR42r2VTWhUVxiGn3PvmZmbZJJBnbZTjQmNCdESqwHroiUu4qKioKhUQUg0RMEiiOBPN"
-  },
-  {
    "file": "js/360-boot.js",
    "anchor": "(function(){ let RX=null; const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','CANVAS','svg','text','NOSCRIPT','CODE','PRE']);"
   },
   {
    "file": "art/px-late.html",
    "anchor": "</script><script type=\"application/json\" id=\"px-late\">{\"tf_minor\":{\"src\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAKrklEQVR4nO2ZW2wc"
+  },
+  {
+   "file": "art/me.js",
+   "out": "art/me.js"
+  },
+  {
+   "file": "art/pxw-base.js",
+   "out": "art/pxw-base.js"
+  },
+  {
+   "file": "art/pxw-world.js",
+   "out": "art/pxw-world.js"
+  },
+  {
+   "file": "art/pxw-arena.js",
+   "out": "art/pxw-arena.js"
+  },
+  {
+   "file": "art/pxb.js",
+   "out": "art/pxb.js"
+  },
+  {
+   "file": "art/pxa.js",
+   "out": "art/pxa.js"
+  },
+  {
+   "file": "art/dlogo.js",
+   "out": "art/dlogo.js"
+  },
+  {
+   "file": "art/pxl.js",
+   "out": "art/pxl.js"
+  },
+  {
+   "file": "art/pxt.js",
+   "out": "art/pxt.js"
+  },
+  {
+   "file": "art/pxt2.js",
+   "out": "art/pxt2.js"
+  },
+  {
+   "file": "art/pxe.js",
+   "out": "art/pxe.js"
   }
  ]
 }

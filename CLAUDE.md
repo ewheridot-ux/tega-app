@@ -9,7 +9,9 @@
 - Edit the part, then `node scripts/app-src.mjs pack` (rebuilds web/app.html byte for byte). Commit both.
 - If a tool edits web/app.html directly (seed.py split, a one-off script): `node scripts/app-src.mjs unpack` afterwards.
 - `node scripts/app-src.mjs check` runs in ios.yml before the seed goes in; the build refuses if they disagree.
-- Find code with grep in web/src/js and web/src/css (never read web/src/art). New CSS still goes right above the `/* @css-insert` marker (css/40-latest.css).
+- The sprite sheets are parts with `out`: pack writes them to `web/art/*.js`, loaded by `<script src>` before the app script (build-www copies web/art). Never read web/src/art.
+- Your own walking sprites (`me_*`) are private: sealed in `ci/me.bin`, put into `web/art/me.js` by ios.yml (`seed.py inject-me`). The public me.js is a stub; without it a townsperson walks instead.
+- Find code with grep in web/src/js and web/src/css. New CSS still goes right above the `/* @css-insert` marker (css/40-latest.css).
 
 ## Private data is NOT in web/app.html
 The repo is public. Everything personal (modeling history, agents, ONE statement, bank seeds, bills, events) sits between
@@ -18,7 +20,8 @@ The repo is public. Everything personal (modeling history, agents, ONE statement
 - iPhone build (ios.yml) injects the real block with the Supabase key before building, and refuses to build without it.
 - **Publishing the web copy (artifact TvPMmYZGiDdFeLaHdWBNVs):** never publish the stub. Read the live artifact first
   (Artifact read → saved file), then:
-  `python3 scripts/seed.py take <saved-live.html> web/app.html /tmp/publish.html` and publish `/tmp/publish.html`.
+  `python3 scripts/seed.py take <saved-live.html> web/app.html /tmp/publish.html` and publish `/tmp/publish.html` as index.html
+  together with every web/art/*.js as art/*.js (publish_files). For art/me.js use `python3 scripts/seed.py take-me <saved-live.html or its art/me.js> /tmp/me.js`.
   If you changed the seed data itself, edit it in that full copy, then `cp` it over web/app.html and run
   `python3 scripts/seed.py split web/app.html` (re-seals ci/seed.bin and puts the stub back), then `node scripts/app-src.mjs unpack`. Commit all.
 - The app shows a warning toast if it ever runs with the stub.

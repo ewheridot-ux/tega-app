@@ -5,6 +5,8 @@
 #   python3 scripts/seed.py inject web/app.html OUT     CI only: opens ci/seed.bin with SUPA_SERVICE and writes OUT with the real block
 #   python3 scripts/seed.py take LIVE.html web/app.html OUT   Claude sessions (no secret): copy the real block out of the live
 #                                                       web copy (Artifact read) into OUT, to publish the artifact without losing data
+#   python3 scripts/seed.py inject-me web/art/me.js     CI only: your walking sprites from ci/me.bin into the build
+#   python3 scripts/seed.py take-me LIVE OUT.js          Claude sessions: the walker out of the live web copy, for publishing
 # Never prints the data.
 import sys, os, re, base64, hashlib, subprocess
 B, E = '/*SEED:BEGIN*/', '/*SEED:END*/'
@@ -51,5 +53,17 @@ elif cmd == 'take':
     live, f, out = sys.argv[2], sys.argv[3], sys.argv[4]; blk = block(open(live).read())
     if 'SEED_STUB=0' not in blk: sys.exit('the live copy has no real seed block — do not publish')
     open(out, 'w').write(put(open(f).read(), blk)); print('seed copied from the live web copy')
+elif cmd == 'inject-me':   # b366: your own walking sprites (made from your picture) — sealed in ci/me.bin, put into the build's art file
+    f = sys.argv[2]; blk = open_sealed('ci/me.bin')
+    assert blk.startswith('/*ME:BEGIN*/') and 'me_walk' in blk
+    open(f, 'w').write(blk); print('walker injected')
+elif cmd == 'take-me':     # Claude sessions publishing the web copy: copy the walker out of the live copy (art/me.js, or the old inline PXW)
+    live, out = sys.argv[2], sys.argv[3]; s = open(live).read(); i = s.find('/*ME:BEGIN*/')
+    if i >= 0: blk = s[i:s.index('/*ME:END*/', i) + 10]
+    else:
+        import json; j = s.find('window.PXW={'); d = json.JSONDecoder().raw_decode(s[j + 11:])[0]
+        blk = '/*ME:BEGIN*/window.PXW_ME=' + json.dumps({k: v for k, v in d.items() if k.startswith('me_')}, separators=(',', ':')) + ';/*ME:END*/'
+    if 'me_walk' not in blk: sys.exit('the live copy has no walker — publish without it (a townsperson stands in)')
+    open(out, 'w').write(blk + '\n'); print('walker copied from the live web copy')
 else:
-    print(__doc__ or 'usage: split | inject | take')
+    print(__doc__ or 'usage: split | inject | take | inject-me | take-me')

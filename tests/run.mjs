@@ -1258,6 +1258,16 @@ const NATIVE_HEAD = (() => { const m = fs.readFileSync(path.join(path.dirname(AP
   for (const [k, v] of Object.entries(res)) ok(`real phone size: ${k} clear of the status bar`, v === true, v === true ? '' : String(v));
   ok('real phone size: no errors', perr.length === 0, perr[0]); await ph.close(); }
 ok('no errors anywhere', errors.length === 0, errors[0]);
+// b366: sprite sheets are their own files (web/art). They load before the app; a copy without them still boots (empty art), and a build without your private walker gets a townsperson.
+{ const art = await page.evaluate(() => ({ frames: !!(PXW.frame_E && PXW.frame_E.src), boss: !!(PXW.fog_idle || PXW.fog_still), logo: !!(DLOGO && Object.keys(DLOGO).length), pxl: !!PXL.idle, walker: !!(PXW.me_walk && PXW.me_walk.src), emoji: Object.keys(window.PXE || {}).length > 10, town: Object.keys(window.PXT || {}).length > 5 }));
+  ok('b366: art files load (frames, bosses, logo, avatar sprite, walker, pixel emoji, town)', Object.values(art).every(Boolean), JSON.stringify(art));
+  const bare = await browser.newPage({ viewport: { width: 390, height: 844 } }), be = []; bare.on('pageerror', e => be.push(String(e).slice(0, 120)));
+  await bare.route('https://tega.test/**', async r => { const p = r.request().url().split('tega.test/')[1].split('?')[0] || 'app.html'; if (p.startsWith('art/')) return r.fulfill({ status: 404, body: '' }); const f = p === 'app.html' ? APP : path.join(WEB, p); if (fs.existsSync(f)) await r.fulfill({ body: fs.readFileSync(f), contentType: p.endsWith('.html') ? 'text/html; charset=utf-8' : undefined }); else await r.fulfill({ status: 404, body: '' }); });
+  await bare.route(/^https:\/\/(?!tega\.test)/, r => r.abort());
+  await bare.goto('https://tega.test/app.html'); await bare.waitForTimeout(2500);
+  const shown = await bare.evaluate(() => (document.getElementById('view')?.children.length || 0) > 0);
+  ok('b366: without the art files the app still boots (no crash)', shown && !be.length, be.join(' | '));
+  await bare.close(); }
 await browser.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');
 process.exit(fails ? 1 : 0);
