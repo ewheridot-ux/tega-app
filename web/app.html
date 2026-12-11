@@ -1970,7 +1970,6 @@ html body:not(#z) .rw-go{white-space:nowrap;font-size:18px!important}
 html body:not(#z) .rw-go.dk{flex:0 0 auto;padding:0 14px}
 html body:not(#z) .modal.bt-m{background:#07040a!important;backdrop-filter:none!important}
 /* b364: the app starts below the iPhone status bar (it used to sit under the clock, so the black cover hid your picture) */
-html body:not(#z) #app.app,html body:not(#z) .app#app{padding-top:calc(4px + env(safe-area-inset-top,0px))!important}
 /* b364: plan tabs — plaques open each period's goals */
 html body:not(#z) .pb-pls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
 html body:not(#z) .pb-pq{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:12px 14px;margin:0 0 14px;background:#1d1528;box-shadow:inset 0 0 0 2px #ffd36b,0 4px 0 #07040a;cursor:pointer}
@@ -2118,6 +2117,17 @@ html body:not(#z):not(#zz):not(#zzz) .pl-b .ttl em{position:absolute;top:4px;rig
 html body:not(#z):not(#zz):not(#zzz) .pl-b .tr-t{gap:14px 10px!important}
 html body:not(#z):not(#zz):not(#zzz) #g-sheet .pl-b *{font-family:'Pixelify Sans',sans-serif}   /* b364: room bodies in pixel type (role fonts above use !important and still win) */
 html body:not(#z){font-variant-ligatures:none}   /* b364: pixel fonts have no fi/fl ligature glyph — 'fitting' showed as 'Atting' */
+html body:not(#z):not(#zz):not(#zzz) .bs-fg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+html body:not(#z):not(#zz):not(#zzz) .bs-f{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;background:#140d1c;box-shadow:inset 0 0 0 2px #3a2d4c,0 3px 0 #07040a;cursor:pointer;min-width:0;text-align:center}
+html body:not(#z):not(#zz):not(#zzz) .bs-f img{width:56px;height:56px;object-fit:contain;image-rendering:pixelated}
+html body:not(#z):not(#zz):not(#zzz) .bs-f span{font-size:30px;line-height:56px}
+html body:not(#z):not(#zz):not(#zzz) .bs-f.unk img{filter:brightness(0) drop-shadow(0 0 1px #6f5d86)}
+html body:not(#z):not(#zz):not(#zzz) .bs-f b{font:11px/1.1 Bungee,sans-serif!important;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body:not(#z):not(#zz):not(#zzz) .bs-f.unk b{color:#5a4a6e}
+html body:not(#z):not(#zz):not(#zzz) .bs-f small{font:6px/1.2 'Press Start 2P',monospace!important;color:#9b8fb0}
+html body:not(#z):not(#zz):not(#zzz) .pb-chap:placeholder-shown,html body:not(#z):not(#zz):not(#zzz) .pb-vt:placeholder-shown{outline:2px dashed #5a4a6e;outline-offset:2px;padding:8px 10px!important}
+html body:not(#z):not(#zz):not(#zzz) .pb-chap::placeholder,html body:not(#z):not(#zz):not(#zzz) .pb-vt::placeholder{color:#9b8fb0;font:16px/1.2 VT323,monospace}
+html body:not(#z):not(#zz):not(#zzz) .pb-vt{margin-bottom:10px!important}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -3704,7 +3714,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b364';
+const BUILD='b365';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -5058,7 +5068,7 @@ function render(){
   const _oldV=document.getElementById('view'), _oldR=(_oldV && _pgLast && _pgLast!==view && !_swAnim && secOf(_pgLast)!==secOf(view)) ? _oldV.getBoundingClientRect() : null;   // b302: for the section dissolve
   app.innerHTML = `
     <div class="topbar">
-      <div class="brand"><button class="pfp-sm ${view==='city'||view==='evolve'?'on':''}" style="--ringc:${ringCss(lvl)}" onclick="statSheetOpen()" aria-label="Your character sheet">${pfpMini(stg)}</button><button class="iconbtn tg-ask" onclick="coachOpen()" title="Ask Tega" aria-label="Ask Tega"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="3"/></svg></button></div>
+      <div class="brand"><button class="pfp-sm ${view==='city'||view==='evolve'?'on':''}" style="--ringc:${ringCss(lvl)}" onclick="charGo('overview')" aria-label="Your character">${pfpMini(stg)}</button><button class="iconbtn tg-ask" onclick="coachOpen()" title="Ask Tega" aria-label="Ask Tega"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="3"/></svg></button></div>
       <div class="wordmark logo" role="button" tabindex="0" aria-label="Home" style="cursor:pointer" onclick="go('today');scrollTo({top:0,behavior:'smooth'})">${logoSVG(24)}</div>
       <div class="right"><span class="sync ${dbStatus==='cloud'?'on':''}" id="sync" onclick="syncInfo()" style="padding:10px 6px;cursor:pointer"><i></i></span><button class="iconbtn" onclick="searchOpen()" title="Search" aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><button class="iconbtn" onclick="capOpen()" title="Quick capture" aria-label="Quick capture">＋</button></div>
     </div>
@@ -6643,7 +6653,7 @@ function vToday(){
   const segs=Math.round(pctLvl*20), sh=isToday?rival():null, shk=n=>n>=1000?(Math.round(n/100)/10)+'k':n;
   return `${rescueCard()}
   <div class="hud td1 sec ${pxc('ui_hpbox')} ${isToday&&!d.checkin?'wants':''}">
-    <div class="hud-pic" onclick="petAvatar()" title="${isToday&&!d.checkin?'Start the day':`${Math.round(pctLvl*100)}% to Lv ${lvl+1}`}">${charAnim(72)||avWait(72)||avatarSVG(stg, mood, 72, S.evo||{})}${idleEmote(mood,isToday,d)}</div>
+    <div class="hud-pic" onclick="statSheetOpen()" role="button" aria-label="Your stats" title="${isToday&&!d.checkin?'Start the day':`${Math.round(pctLvl*100)}% to Lv ${lvl+1}`}">${charAnim(72)||avWait(72)||avatarSVG(stg, mood, 72, S.evo||{})}${idleEmote(mood,isToday,d)}</div>
     <div class="hud-m">
       <div class="hud-n"><button class="tdc-h" onclick="statSheetOpen()" aria-label="Your character sheet"><b>${esc((ME.name||'Tega').toUpperCase())}</b><span>${isToday?esc(String(titleNow()||titleOf(lvl)).toUpperCase()):niceLong(curDay)}</span></button>${sh?`<button class="hud-sh ${sh.diff>=0?'up':'dn'}" onclick="stMode='progress';go('evolve')" aria-label="Your Shadow is level ${sh.lvl}, ${sh.diff>=0?`${sh.diff} XP behind you`:`${-sh.diff} XP ahead of you`}"><small>SHADOW</small><b class="num">${sh.diff>=0?'+':'−'}${shk(Math.abs(sh.diff))}</b></button>`:''}</div>
       <button class="tdc-xp" onclick="go('evolve')" aria-label="${mx?'Max level':`${Math.max(0,need-xp)} XP to level ${lvl+1}`}"><em class="num">LV${lvl}</em><i>${[...Array(20)].map((_,k)=>`<u class="${k<segs?'f':''}"></u>`).join('')}</i></button>
@@ -6815,7 +6825,7 @@ const krHit = k => k.target && k.current>=k.target;
 function vQuarter(){
   const q=curQ, Q=S.quarters[q], [qs,qe]=qRange(q);
   const chN=Object.keys(S.quarters||{}).sort().indexOf(q)+1;
-  const nav=`${pbHead(`SEASON ${+q.slice(-1)} · ${['FROST','BLOOM','HEAT','HARVEST'][+q.slice(-1)-1]} · ${q.slice(0,4)}`,Q?`CHAPTER ${chN}`:q,'',`<button onclick="curQ=qShift(curQ,-1);qOpen=null;render()" aria-label="Previous quarter">‹</button><button onclick="curQ=qShift(curQ,1);qOpen=null;render()" aria-label="Next quarter">›</button>`)}${Q?`<input class="chap pb-chap" value="${esc(Q.chapter?.title||'')}" placeholder="Name this chapter" onchange="setChapter('${q}','title',this.value)" aria-label="Chapter title">`:''}`;
+  const nav=`${pbHead(`SEASON ${+q.slice(-1)} · ${['FROST','BLOOM','HEAT','HARVEST'][+q.slice(-1)-1]} · ${q.slice(0,4)}`,Q?`CHAPTER ${chN}`:q,'',`<button onclick="curQ=qShift(curQ,-1);qOpen=null;render()" aria-label="Previous quarter">‹</button><button onclick="curQ=qShift(curQ,1);qOpen=null;render()" aria-label="Next quarter">›</button>`)}${Q?`<input class="chap pb-chap" value="${esc(Q.chapter?.title||'')}" placeholder="✎ Tap to name this chapter" onchange="setChapter('${q}','title',this.value)" aria-label="Chapter title">`:''}`;
   if(!Q) return (window.__pbSheet==='q'?'':nav+pbQuarter(q))+`<div class="card"><div class="empty">No goals yet for this quarter.</div><button class="btn good" style="width:100%;justify-content:center;margin-bottom:8px" onclick="openOkrSug('${q}')">💡 See suggested goals for ${q}</button><button class="btn ghost" onclick="newQuarter('${q}')">Write ${q} goals (copies the structure from last quarter)</button></div>`;
   const elapsed = clamp(daysBetween(qs,TODAY)/Math.max(1,daysBetween(qs,qe)),0,1), rv=Q.review||{}, gsTop = q===THIS_Q ? gsCard() : '';
   const rows = Q.objectives.map(o=>{ const p=objPct(o), gap=p-elapsed; return {o, p, gap, st: p>=1?'done':gap>=-.05?'on pace':gap>=-.2?'behind':'well behind'}; }).sort((a,b)=>(a.st==='done')-(b.st==='done') || a.gap-b.gap);
@@ -6880,7 +6890,7 @@ function vYear(){
   const qs = Object.keys(S.quarters).filter(q=>q.startsWith(y)).sort();
   if (window.__pbSheet!=='y') return `${pbHead('THE YEAR',y,`Old Year deck: ${yearBoss(y).deck.length} cards · need ${yearBoss(y).need} to win`,`<button onclick="curY=String(+curY-1);render()" aria-label="Previous year">‹</button><button onclick="curY=String(+curY+1);render()" aria-label="Next year">›</button>`)}${pbYear(y)}${pbPlaque(`${y} GOALS · ${Y.objectives.length}`, `${Math.round(total*100)}% done`, `plOpen('y','${y}')`)}`;   /* b364: map is the page */
   return `
-  ${y===THIS_Y&&TODAY.slice(5,7)>='10'&&!S.years[String(+y+1)]?`<button class="btn sec" style="width:100%;justify-content:center" onclick="openOkrSug('${+y+1}')">✨ Plan ${+y+1} with Tega</button>`:''}
+  ${!Y.objectives.length?`<div class="card"><div class="empty">No goals for ${y} yet.</div><button class="btn good" style="width:100%;justify-content:center" onclick="openOkrSug('${y}')">💡 Suggested goals for ${y}</button></div>`:''}${y===THIS_Y&&TODAY.slice(5,7)>='10'&&!S.years[String(+y+1)]?`<button class="btn sec" style="width:100%;justify-content:center" onclick="openOkrSug('${+y+1}')">✨ Plan ${+y+1} with Tega</button>`:''}
   <div class="grid g2">
     ${Y.objectives.map(o=>{ const p=objPct(o); return `<div class="card obj" style="--tc:${tColor(o.track)}">
       <div class="row between" style="margin-bottom:6px">${trackChip(o.track)}<span class="row"><span class="chip">${p>=1?'✅ done':p>=.6?'🟢 on track':p>=.3?'🟡 at risk':'⚪ early'}</span><button class="x" onclick="delObj('y','${y}','${o.id}')">✕</button></span></div>
@@ -6910,7 +6920,7 @@ function vVision(){
   return `${pbHead('THE CAMPAIGN','2026 → 2031','one world per year · beat its milestones to open the next')}
   <div class="card sec pb-vis">
     <div class="tag">THE VISION · 2031</div>
-    <textarea class="inp" style="font-size:18px;font-weight:600;background:transparent;border:0;padding:6px 0;min-height:80px" onchange="S.vision.statement=this.value;commit({skipXp:true})">${esc(S.vision.statement)}</textarea>
+    <textarea class="inp pb-vt" rows="2" placeholder="✎ Tap to write where you'll be in 2031" style="font-size:18px;font-weight:600;background:transparent;border:0;padding:6px 0;min-height:56px" onchange="S.vision.statement=this.value;commit({skipXp:true})">${esc(S.vision.statement)}</textarea>
     <div class="row between"><span class="sub num">${done}/${ms.length} milestones · ${Math.round(done/Math.max(1,ms.length)*100)}%</span></div>
     ${bar(done/Math.max(1,ms.length),'var(--gold)')}
   </div>
@@ -14124,7 +14134,8 @@ function bossCardHtml(b){ const pi=b.dead?b.phases.length-1:Math.max(0,b.phases.
 // b332: every boss, one sheet — awake ones first
 function bossAll(){ const L=ladder(), W=(()=>{ try { return wkBoss(); } catch(e){ return {none:1}; } })(), up=L.filter(b=>!b.dead), n=+THIS_Q.slice(-1);   /* b364: the Bestiary — one light screen, the villains' own art */
   const key=b=>b.k||(b.id==='year'?'oldyear':b.id==='season'?SEASON_SK[n]:''), line=!W.none&&!W.dead?`<y>${esc(vilShort(W))}</y> ${esc(W.sn?('— '+String(W.sn).toLowerCase()+'.'):'')} ${Math.round(W.hp)} HP left. It heals when you go quiet.`:up.length?`${up.length} still awake. Start with <y>${esc(up[0].n.replace(/^The /,''))}</y>.`:'Every page in this book is crossed out. Good.';
-  gSheet(plHead('bestiary',`${up.length} AWAKE · ${L.length-up.length} BEATEN`, line)+`<div class="pl-b td1"><div class="bs-g">${L.map(b=>{ const src=bigStill(key(b)); return `<button class="bs-c ${b.dead?'dead':''}" style="--c:${b.c||'#ff6b8a'}" onclick="gSheetClose();${b.open}">${src?`<img src="${src}" alt="" loading="lazy">`:`<span class="bs-e">${b.ic}</span>`}<b>${esc(b.n.replace(/^The /,''))}</b><small>${esc(b.sub)}</small><i><u style="width:${Math.round((b.dead?0:b.pct)*100)}%"></u></i><em>${b.dead?'BEATEN':'FIGHT ›'}</em></button>`; }).join('')}</div></div>`); }
+  gSheet(plHead('bestiary',`${up.length} AWAKE · ${L.length-up.length} BEATEN`, line)+`<div class="pl-b td1"><div class="bs-g">${L.map(b=>{ const src=bigStill(key(b)); return `<button class="bs-c ${b.dead?'dead':''}" style="--c:${b.c||'#ff6b8a'}" onclick="gSheetClose();${b.open}">${src?`<img src="${src}" alt="" loading="lazy">`:`<span class="bs-e">${b.ic}</span>`}<b>${esc(b.n.replace(/^The /,''))}</b><small>${esc(b.sub)}</small><i><u style="width:${Math.round((b.dead?0:b.pct)*100)}%"></u></i><em>${b.dead?'BEATEN':'FIGHT ›'}</em></button>`; }).join('')}</div>
+    <div class="tag" style="margin:16px 0 8px">FIELD GUIDE · ${CODEX_ORDER.filter(st=>codexMet(st)).length}/${CODEX_ORDER.length} MET</div><div class="bs-fg">${CODEX_ORDER.map((st,i)=>{ const V=villain(st), met=codexMet(st), bt=codexBeaten(st), src=bigStill(V.k); return `<button class="bs-f ${met?'':'unk'}" onclick="gSheetClose();codexOpen('${st}')" aria-label="${met?esc(V.n):'Unknown villain'}">${src?`<img src="${src}" alt="" loading="lazy">`:`<span>${met?V.ic:'?'}</span>`}<b>${met?esc(vilShort(V)):'???'}</b><small>${String(i+1).padStart(2,'0')} · ${st}${bt?` · ✕${bt}`:''}</small></button>`; }).join('')}</div></div>`); }   /* b364: the field guide — every villain, unmet ones as shadows */
 function bossPeek(id){ if (id==='wk') return vsFight(); if (id==='season') return seasonFight(); if (id==='year') return yearFight(); const ak=String(id).replace(/^ab_/,''); if (ABOSS[ak]) return fightOpen(ak); const L=bossList(), b=L.find(x=>x.id===id)||L.find(x=>x.id===String(id).replace(/^ab_/,'')); if (!b) return; /* the city calls area bosses ab_<area> */ bossFocus=b.id; gSheet(bossCardHtml(b).replace('card sec bp-card','bp-card bp-in')); }
 
 /* b228: new places you've eaten — every restaurant charge in the bank + Resy/OpenTable bookings; a place counts once, the first time it shows up */

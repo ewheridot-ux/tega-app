@@ -122,8 +122,8 @@ ok('undo takes the hits back', rv.undo); ok('pops wait while a sheet is open', s
 const cy = await page.evaluate(async () => {
   const w = ms => new Promise(r => setTimeout(r, ms)), r = {};
   document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove()); const wsKeep = WEEKLY_START; WEEKLY_START = addDays(TODAY, -7); _mVer++;   /* b349: the weekly villain is the boss on the map */
-  document.querySelector('.pfp-sm')?.click(); await w(500); r.sheet0 = !!document.querySelector('#g-sheet .cs .cs-s') && document.querySelectorAll('#g-sheet .cs .cs-s').length === STATS.length;   /* b364: your picture → your character sheet */
-  gSheetClose(); charGo('overview'); await w(700);
+  go('today'); await w(300); document.querySelector('#view .hud-pic')?.click(); await w(400); r.sheet0 = !!document.querySelector('#g-sheet .cs .cs-s') && document.querySelectorAll('#g-sheet .cs .cs-s').length === STATS.length;   /* b365: the Today portrait → your stats */
+  gSheetClose(); await w(100); document.querySelector('.pfp-sm')?.click(); await w(700);   /* the top-left icon → Character (gear, look, world) */
   r.char = r.sheet0 && view === 'evolve' && chTab === 'overview' && document.querySelectorAll('.ch-tabs button').length === 4 && document.querySelectorAll('.ch-row').length === 7;
   chTab = 'world'; render(); await w(700);
   r.view = view === 'evolve' && chTab === 'world' ? 'world' : view; r.markers = document.querySelectorAll('#cy-mk .cy-m:not(.cy-mp)').length; r.quest = !!document.querySelector('#cy-mk .cy-qm');
@@ -133,7 +133,7 @@ const cy = await page.evaluate(async () => {
   charGo('overview'); await w(300); r.noDup = !document.querySelector('#view .hq-iso') && !/BOSSES/i.test(document.querySelector('#view')?.innerText.slice(0, 4000) || '');
   go('city'); await w(300); r.cityRoute = view === 'evolve' && chTab === 'world'; go('bosses'); await w(200); r.bossRoute = view === 'evolve' && chTab === 'world'; WEEKLY_START = wsKeep; _mVer++; return r;
 });
-ok('your picture opens your character sheet; the Character screen has 4 tabs; City + Bosses + Collection are its World tab (old links land there)', cy.char && cy.view === 'world' && cy.cityRoute && cy.bossRoute, JSON.stringify({ char: cy.char, view: cy.view, city: cy.cityRoute, bosses: cy.bossRoute })); ok('the weekly villain stands on its district', cy.markers >= 1, String(cy.markers));
+ok('Today portrait opens your stats; the top-left icon opens the Character screen (4 tabs); City + Bosses + Collection are its World tab (old links land there)', cy.char && cy.view === 'world' && cy.cityRoute && cy.bossRoute, JSON.stringify({ char: cy.char, view: cy.view, city: cy.cityRoute, bosses: cy.bossRoute })); ok('the weekly villain stands on its district', cy.markers >= 1, String(cy.markers));
 ok('quest board marker on the fountain opens the quest log', cy.quest && cy.qlog); ok('World: places are buildings on the map (shop, vault, titles, season gate + the quest board); a boss opens as a card', cy.places && cy.bossSheet, JSON.stringify({ places: cy.places, sheet: cy.bossSheet }));
 ok('World map: no two markers overlap (quest board, bosses)', cy.noOverlap, String(cy.nMk));
 ok('town and bosses not repeated on the Character page', cy.noDup);
@@ -1093,7 +1093,7 @@ const b364 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   plOpen('v', String(+THIS_Q.slice(0, 4) + 1)); await w(250); r.vSheet = /WORLD [1-6]/.test(document.querySelector('#g-sheet')?.innerText || ''); gSheetClose(); await w(100);
   const qk = JSON.stringify(S.quests || []); S.quests = [...(S.quests || []), { id: 'bty-t', text: 'Test bounty', xp: 5 }]; go('today'); await w(200); r.chip = !!v().querySelector('.bty-chip');
   v().querySelector('.bty-chip')?.click(); await w(300); r.board = !!document.querySelector('#g-sheet .bty .bty-post') && /Test bounty/.test(document.querySelector('#g-sheet .bty').innerText); gSheetClose(); S.quests = JSON.parse(qk); await w(100);
-  document.querySelector('.pfp-sm')?.click(); await w(300); const cs = document.querySelector('#g-sheet .cs'); r.charSheet = !!cs && cs.querySelectorAll('.cs-s').length === STATS.length && !!cs.querySelector('.cs-hex') && !!cs.querySelector('.cs-top [style*="ring"], .cs-top .cs-pf, .cs-top img'); gSheetClose(); await w(100);
+  document.querySelector('#view .hud-pic')?.click(); await w(300); const cs = document.querySelector('#g-sheet .cs'); r.charSheet = !!cs && cs.querySelectorAll('.cs-s').length === STATS.length && !!cs.querySelector('.cs-hex') && !!cs.querySelector('.cs-top [style*="ring"], .cs-top .cs-pf, .cs-top img'); gSheetClose(); await w(100);
   const wk = THIS_WEEK, Wk = (S.weeks[wk] ||= {}), keepX = JSON.stringify(Wk.extra || null), keepFix = JSON.stringify(S.goalFix || []), Yk = THIS_Q.slice(0, 4), keepY = JSON.stringify(S.years[Yk] || null);
   Wk.extra = [...(Wk.extra || []), { id: 'gx1', text: 'Modeling outreach to 5 agencies', track: 'modeling', target: 5 }];
   S.years[Yk] = S.years[Yk] || { objectives: [] }; S.years[Yk].objectives.push({ id: 'oy1', track: 'modeling', title: 'Model', krs: [{ id: 'ky1', text: 'Reach out to 40 brands', target: 40, current: 0 }] });
@@ -1232,10 +1232,12 @@ ok('one app: same sheet from every page, one bottom bar and tab shape, every tab
 
 // b363: a real iPhone — 47 px status bar, 34 px home bar (a desktop browser reports 0 for both, which is how the boss hid under the clock).
 // Every full-screen layer is opened at that size: no boss, text or button may sit under the status bar, and everything that matters must be on screen.
+// the iPhone build wraps the page like scripts/build-www.mjs: :root is padded by the status bar and home bar (b364: the app's own padding doubled it — pages started too low)
+const NATIVE_HEAD = (() => { const m = fs.readFileSync(path.join(path.dirname(APP), '..', 'scripts/build-www.mjs'), 'utf8').match(/<style>(:root\{[^}]*\})/); if (!m) throw new Error('build-www head changed'); return '<style>' + m[1].replace(/env\(\s*safe-area-inset-top\s*(,[^)]*)?\)/g, '47px').replace(/env\(\s*safe-area-inset-bottom\s*(,[^)]*)?\)/g, '34px') + '</style>'; })();
 { const safe = h => h.replace(/env\(\s*safe-area-inset-top\s*(,[^)]*)?\)/g, '47px').replace(/env\(\s*safe-area-inset-bottom\s*(,[^)]*)?\)/g, '34px').replace(/env\(\s*safe-area-inset-(left|right)\s*(,[^)]*)?\)/g, '0px');
   const ph = await browser.newPage({ viewport: { width: 390, height: 844 } }); const perr = []; ph.on('pageerror', e => perr.push(String(e).slice(0, 120)));
   await ph.route('https://tega.test/**', async r => { const p = r.request().url().split('tega.test/')[1].split('?')[0] || 'app.html'; const f = p === 'app.html' ? APP : path.join(WEB, p);
-    if (fs.existsSync(f)) await r.fulfill({ body: p.endsWith('.html') ? safe(fs.readFileSync(f, 'utf8')) : fs.readFileSync(f), contentType: p.endsWith('.html') ? 'text/html; charset=utf-8' : undefined }); else await r.fulfill({ status: 404, body: '' }); });
+    if (fs.existsSync(f)) await r.fulfill({ body: p.endsWith('.html') ? NATIVE_HEAD + safe(fs.readFileSync(f, 'utf8')) : fs.readFileSync(f), contentType: p.endsWith('.html') ? 'text/html; charset=utf-8' : undefined }); else await r.fulfill({ status: 404, body: '' }); });
   await ph.goto('https://tega.test/app.html'); await ph.waitForTimeout(2500);
   for (let i = 0; i < 3; i++) { try { await ph.getByText('CONTINUE').first().click({ timeout: 1000 }); await ph.waitForTimeout(300); } catch { break; } }
   const res = await ph.evaluate(async () => { const w = ms => new Promise(z => setTimeout(z, ms)), out = {}; window.__noIntro = true; document.querySelectorAll('.modal').forEach(e => e.remove());
@@ -1246,6 +1248,7 @@ ok('one app: same sheet from every page, one bottom bar and tab shape, every tab
     for (const [n, f, sel] of L) { document.querySelectorAll('#bt,#ci,#cday,#lvs,#chestm,#rw').forEach(e => e.remove()); f(); await w(400); const root = document.querySelector(sel); if (!root) { out[n] = 'missing'; continue; }
       const u = under(root); const fo = root.querySelector('.bt-foe'); const foeOk = !fo || (fo.getBoundingClientRect().top >= 46 && fo.getBoundingClientRect().bottom <= innerHeight); out[n] = u.length ? 'under status bar: ' + u.slice(0, 3).join(',') : !foeOk ? 'boss off screen' : true; }
     document.querySelectorAll('#bt,#ci,#cday,#lvs,#chestm,#rw').forEach(e => e.remove()); delete R_().chests['sb:ph']; delete R_().chests['rv:ph'];
+    for (const v of ['today', 'week', 'money', 'gym']) { go(v); scrollTo(0, 0); await w(150); const tb = document.querySelector('#app .topbar').getBoundingClientRect().top; out['top_' + v] = tb >= 47 && tb <= 58 ? true : 'topbar at ' + Math.round(tb); }   /* right under the status bar — not under it, not a second gap below it */
     const sb = document.getElementById('sbc'), r = sb && sb.getBoundingClientRect(); out.cover = !!sb && Math.round(r.height) === 47 && r.top === 0 && getComputedStyle(sb).backgroundColor === 'rgb(0, 0, 0)' && +getComputedStyle(sb).zIndex >= 9990;
     return out; });
   for (const [k, v] of Object.entries(res)) ok(`real phone size: ${k} clear of the status bar`, v === true, v === true ? '' : String(v));
