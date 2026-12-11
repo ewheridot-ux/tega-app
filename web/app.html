@@ -2132,6 +2132,11 @@ html body:not(#z):not(#zz):not(#zzz) .pb-vt{margin-bottom:10px!important}
 html body #app:not(#z):not(#zz):not(#zzz) #view .hud-pic{width:76px!important;height:104px!important;padding:8px;box-sizing:border-box;border-radius:0!important;box-shadow:none!important;background:#1d1528;flex:none}
 html body #app:not(#z):not(#zz):not(#zzz) #view .hud-pic::after{content:'';position:absolute;inset:0;border:10px solid transparent;border-image:var(--fr-E) 16 / 10px stretch;image-rendering:pixelated;pointer-events:none}
 html body #app:not(#z):not(#zz):not(#zzz) #view .hud-pic > svg{width:100%!important;height:100%!important}
+/* b365: Choose 1 on iPhone — WebKit gave the side cards no height inside the flex row (aspect-ratio + container query), so they slid under the details box. A grid with width-based card height works everywhere. */
+html body:not(#z):not(#zz):not(#zzz) .rw-hand{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:14px;min-height:0;padding:22px 10px 0}
+html body:not(#z):not(#zz):not(#zzz) .rw-pk{display:block;width:auto!important;min-width:0}
+html body:not(#z):not(#zz):not(#zzz) .rw-pk.on{transform:translateY(-14px) scale(1.14);transform-origin:50% 100%}
+html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc{aspect-ratio:auto;height:0;padding-bottom:150%}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
@@ -6644,7 +6649,7 @@ function vToday(){
       <div class="hrow">${S.habits.filter(h=>!travelPaused(d).includes(h.id)).map(h=>{ const road=h.id==='datum'&&awayOn(curDay); return `<button class="hdot ${d.habits[h.id]?'on':''}" onclick="${road&&!d.habits[h.id]?'roadOpen()':`toggleHabit('${h.id}')`}" aria-pressed="${!!d.habits[h.id]}" aria-label="${esc(h.name)}"><i>${road?'✈️':h.icon}</i><small>${road?'Road':esc(hShort(h))}</small></button>`; }).join('')}</div>`;
   const tr=t=>{ const T0=T[t]; return T0?`${T0.icon} ${esc(T0.name.split(' ')[0])}`:'＋ area'; }, xc=chargeX(), hn=S.habits.filter(h=>d.habits[h.id]).length;
   const Q=questLogData(), tab=isToday?(homeOpen.qtab||'t3'):'t3', W=isToday?wkBoss():{none:1}, xpT=dayXpFor(curDay), mx=lvl>=MAXLVL;
-  const t3Body=`${isToday?autoToday():""}
+  const t3Body=`
     ${wlGentle(curDay)?'<div class="wl-note">🌙 Gentle day — one thing is enough.</div>':''}<div class="top3 ql-rows">${(wlGentle(curDay)?d.top3.slice(0,1):d.top3).map((t,i)=>`
       <div class="t3 ${t.done?'on':''}">
         <button class="n" data-hold="t3:${i}" onclick="toggleTop3(${i})" aria-label="${t.done?'Undo':'Done'}">${t.done?'✓':''}</button><em>${['I','II','III'][i]}</em>
@@ -6669,7 +6674,7 @@ function vToday(){
   </div>
   ${quoteOn?`<div class="quip say" id="quip" role="button" tabindex="0" data-hold="sage:${SAGE.indexOf(sageNow())}" style="cursor:pointer;transition:opacity .12s" onclick="sageNext()" title="Tap for another quote · hold to save">${sageHtml()}</div>`:''}
   ${isToday && !d.checkin ? `<button class="btn pulse td-start" onclick="openCheckin()">☀️ Start the day</button>` : ''}
-  ${isToday?syncWarn():''}
+
   <div class="tq td1 sec ${pxc('ui_dialog')}">
     ${isToday?`<div class="tq-tabs" role="tablist"><button role="tab" class="${tab==='t3'?'on':''}" aria-selected="${tab==='t3'}" onclick="homeOpen.qtab='t3';render()">TODAY <span class="num">${t3done}/3</span></button><button role="tab" class="wk ${tab==='wk'?'on':''}" aria-selected="${tab==='wk'}" onclick="homeOpen.qtab='wk';render()">WEEK <span class="num">${Q.wDone}/${Q.wTot}</span> <span class="num">⏳${Math.max(0,daysBetween(TODAY,wRange(THIS_WEEK)[1]))}D</span></button></div>`:`<div class="tq-tabs"><button class="on">TOP 3 <span class="num">${t3done}/3</span></button></div>`}
     <div class="tq-b">${tab==='wk'?homeWeek():t3Body}</div>
