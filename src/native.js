@@ -45,6 +45,9 @@ const safe = (where, fn) => function () { try { const r = fn.apply(this, argumen
 (function guardBridge() { const C = window.Capacitor; if (!C) return setTimeout(guardBridge, 50);
   for (const k of ['fromNative', 'triggerEvent']) if (typeof C[k] === 'function' && !C[k]._g) { const f = C[k]; C[k] = function (r) { try { return f.apply(this, arguments); } catch (e) { report('bridge ' + k + ' ' + ((r && (r.pluginId + '.' + r.methodName)) || (typeof r === 'string' ? r : '')), e); } }; C[k]._g = 1; } })();
 const tn = async (m, o) => { try { return await TegaNative[m](o || {}); } catch (e) { return null; } };
+// b368: glitch reports — a picture of the screen, and shake → Report a glitch
+window.tegaSnapshot = async () => { const r = await tn('snapshot'); return r && r.ok ? r.jpeg : null; };
+try { TegaNative.addListener('shake', () => { if (typeof window.reportOpen === 'function') window.reportOpen(); }); } catch (e) {}
 import { Share } from '@capacitor/share';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { App } from '@capacitor/app';

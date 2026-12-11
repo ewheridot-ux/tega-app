@@ -1258,6 +1258,12 @@ const NATIVE_HEAD = (() => { const m = fs.readFileSync(path.join(path.dirname(AP
   for (const [k, v] of Object.entries(res)) ok(`real phone size: ${k} clear of the status bar`, v === true, v === true ? '' : String(v));
   ok('real phone size: no errors', perr.length === 0, perr[0]); await ph.close(); }
 ok('no errors anywhere', errors.length === 0, errors[0]);
+// b368: glitch reports — errors are logged, taps are kept, the report card opens (no-argument opener) and a send with no connection waits in the queue
+{ const rp = await page.evaluate(async () => { const w = ms => new Promise(z => setTimeout(z, ms)); const n0 = ERR_LOG.length; errPush('error', 'Test glitch', 'at nowhere'); document.body.click();
+    window.tegaSnapshot = async () => null; await reportOpen(); await w(200); const card = document.querySelector('#g-sheet .rp'), btns = card ? [...card.querySelectorAll('.rp-btns button')].map(b => b.innerText.trim()) : [];
+    const go = card && getComputedStyle(card.querySelector('.rp-go')); const r = { logged: ERR_LOG.length === n0 + 1, taps: TAP_LOG.length > 0, card: !!card, buttons: btns.join('|') === 'CANCEL|SEND', gold: !!go && go.backgroundColor === 'rgb(255, 211, 107)' };
+    localStorage.removeItem('tega-rp-q'); await reportSend(); await w(100); const q = JSON.parse(localStorage.getItem('tega-rp-q') || '[]'); r.sent = !document.querySelector('#g-sheet .rp') && (q.length === 1 || (typeof dbHandle !== 'undefined' && !!dbHandle)); localStorage.removeItem('tega-rp-q'); ERR_LOG.length = n0; return r; });
+  ok('b368: errors are logged, taps kept, Report a glitch opens with CANCEL / SEND and sends (or queues offline)', Object.values(rp).every(Boolean), JSON.stringify(rp)); }
 // b367: design tokens + layers — new rules (unlayered) beat old ones with plain selectors; a rule in @layer override beats an old !important
 { const lay = await page.evaluate(() => { const cs = getComputedStyle(document.documentElement), tok = ['ink','panel','card','line','text','gold','good','hurt'].every(k => cs.getPropertyValue('--c-' + k).trim().startsWith('#')) && ['title','label','msg','num','body'].every(k => cs.getPropertyValue('--f-' + k).trim());
     const st = document.createElement('style'); st.textContent = '#zz9 .tdc-x{color:rgb(1,2,3)} @layer legacy{ html body:not(#a):not(#b) #zz9 .tdc-x{color:rgb(9,9,9)} html body #zz9 .tdc-y{color:rgb(9,9,9)!important} } @layer override{ #zz9 .tdc-y{color:rgb(4,5,6)!important} }'; document.head.appendChild(st);
