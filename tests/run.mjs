@@ -79,7 +79,7 @@ const gm = await page.evaluate(async () => {
   r.weekChest = !!R_().chests['wk:' + THIS_WEEK] || !weekInits(THIS_WEEK).length;
   r.row = !!document.querySelector('.fx-row') && [...document.querySelectorAll('.fx-row .fxi')].every(b => [...b.children].every(c => c.tagName === 'I'));
   const fx = document.querySelector('.fxi'); if (fx) { fx.click(); await w(80); r.popLine = (document.getElementById('fxpop')?.innerText || '').length > 0; fxPopClose(); } else r.popLine = true;
-  questLogOpen(); r.ql = !!document.querySelector('#g-sheet .ql-s') && document.querySelectorAll('#g-sheet .ql-s').length === 4; gSheetClose();
+  questLogOpen(); r.ql = !!document.querySelector('#g-sheet .ql-s') && document.querySelectorAll('#g-sheet .ql-s').length === 3 && !!document.querySelector('#g-sheet .bty .bty-post'); gSheetClose();   /* b364: Side = the bounty board */
   r.qlDup = !document.querySelector('#view .card h2')?.textContent.includes('⚔️ Quests');
   // gold + shop + shields
   const g0 = goldNow(); r.goldPos = g0 > 0; r.goldInt = Number.isInteger(g0);
@@ -102,7 +102,7 @@ const gm = await page.evaluate(async () => {
 ok('pop shows after finishing Top 3', /XP/.test(gm.pop), gm.pop);
 ok('daily clear gives a chest', gm.dailyChest); ok('weekly clear gives a chest', gm.weekChest);
 ok('buff row is icons only', gm.row); ok('tapping a buff shows its line', gm.popLine);
-ok('quest log has Daily, Weekly, Season, Side', gm.ql); ok('no duplicate quest card on Today', gm.qlDup);
+ok('quest log has Daily, Weekly, Season + the bounty board', gm.ql); ok('no duplicate quest card on Today', gm.qlDup);
 ok('gold earned and whole', gm.goldPos && gm.goldInt); ok('shop: shield costs 150 and adds a shield', gm.shop); ok('shields cap at 3, gold never negative', gm.cap); ok('spend log kept', gm.spentKept);
 ok('season tier within 1–13', gm.tier); ok('season boss falls at 70% and gives 300 XP', gm.sboss); ok('season sheet shows 13 tiers', gm.seasonSheet);
 ok('top bar shows streak+shields, level, gold, season', /🛡️\d\/3/.test(gm.pills) && /💰/.test(gm.pills) && /\/13/.test(gm.pills), gm.pills);
@@ -122,8 +122,9 @@ ok('undo takes the hits back', rv.undo); ok('pops wait while a sheet is open', s
 const cy = await page.evaluate(async () => {
   const w = ms => new Promise(r => setTimeout(r, ms)), r = {};
   document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove()); const wsKeep = WEEKLY_START; WEEKLY_START = addDays(TODAY, -7); _mVer++;   /* b349: the weekly villain is the boss on the map */
-  document.querySelector('.pfp-sm')?.click(); await w(700);
-  r.char = view === 'evolve' && chTab === 'overview' && document.querySelectorAll('.ch-tabs button').length === 4 && document.querySelectorAll('.ch-row').length === 7;
+  document.querySelector('.pfp-sm')?.click(); await w(500); r.sheet0 = !!document.querySelector('#g-sheet .cs .cs-s') && document.querySelectorAll('#g-sheet .cs .cs-s').length === STATS.length;   /* b364: your picture → your character sheet */
+  gSheetClose(); charGo('overview'); await w(700);
+  r.char = r.sheet0 && view === 'evolve' && chTab === 'overview' && document.querySelectorAll('.ch-tabs button').length === 4 && document.querySelectorAll('.ch-row').length === 7;
   chTab = 'world'; render(); await w(700);
   r.view = view === 'evolve' && chTab === 'world' ? 'world' : view; r.markers = document.querySelectorAll('#cy-mk .cy-m:not(.cy-mp)').length; r.quest = !!document.querySelector('#cy-mk .cy-qm');
   r.places = hqPlaceSpr().length === 4 && document.querySelectorAll('#view .cy-pi').length === 4 && !document.querySelector('#view .cy-mp');
@@ -132,7 +133,7 @@ const cy = await page.evaluate(async () => {
   charGo('overview'); await w(300); r.noDup = !document.querySelector('#view .hq-iso') && !/BOSSES/i.test(document.querySelector('#view')?.innerText.slice(0, 4000) || '');
   go('city'); await w(300); r.cityRoute = view === 'evolve' && chTab === 'world'; go('bosses'); await w(200); r.bossRoute = view === 'evolve' && chTab === 'world'; WEEKLY_START = wsKeep; _mVer++; return r;
 });
-ok('your picture opens the Character screen; City + Bosses + Collection are its World tab (old links land there)', cy.char && cy.view === 'world' && cy.cityRoute && cy.bossRoute, JSON.stringify({ char: cy.char, view: cy.view, city: cy.cityRoute, bosses: cy.bossRoute })); ok('the weekly villain stands on its district', cy.markers >= 1, String(cy.markers));
+ok('your picture opens your character sheet; the Character screen has 4 tabs; City + Bosses + Collection are its World tab (old links land there)', cy.char && cy.view === 'world' && cy.cityRoute && cy.bossRoute, JSON.stringify({ char: cy.char, view: cy.view, city: cy.cityRoute, bosses: cy.bossRoute })); ok('the weekly villain stands on its district', cy.markers >= 1, String(cy.markers));
 ok('quest board marker on the fountain opens the quest log', cy.quest && cy.qlog); ok('World: places are buildings on the map (shop, vault, titles, season gate + the quest board); a boss opens as a card', cy.places && cy.bossSheet, JSON.stringify({ places: cy.places, sheet: cy.bossSheet }));
 ok('World map: no two markers overlap (quest board, bosses)', cy.noOverlap, String(cy.nMk));
 ok('town and bosses not repeated on the Character page', cy.noDup);
@@ -790,7 +791,7 @@ const wt = await page.evaluate(async () => { go('city'); await new Promise(z => 
   const nB = document.querySelectorAll('.cy-b, .lad-r, #cy-mk .cy-m, .wa-b').length, nP = document.querySelectorAll('.cy-pi').length;   // re-find after each tap: the page re-renders
   for (let i = 0; i < nB; i++) { const b = document.querySelectorAll('.cy-b, .lad-r, #cy-mk .cy-m, .wa-b')[i]; b && b.click(); const bt = document.getElementById('bt') || document.getElementById('vs-full'); bt && bt.remove(); r.boss.push(!!bt || opened('.bp-card, #g-sheet .cf')); go('city'); await new Promise(z => setTimeout(z, 150)); }
   for (let i = 0; i < nP; i++) { const b = document.querySelectorAll('.cy-pi')[i]; b && b.click(); r.place.push(opened()); go('city'); await new Promise(z => setTimeout(z, 150)); }
-  const q = document.querySelector('.cy-qm'); q && q.click(); r.quest = opened(); bossAll(); r.all = document.querySelectorAll('#g-sheet .bp-card').length === bossList().length; gSheetClose();
+  const q = document.querySelector('.cy-qm'); q && q.click(); r.quest = opened(); bossAll(); r.all = document.querySelectorAll('#g-sheet .bs-c').length === ladder().length; gSheetClose();
   return r; });
 ok('World tab: every boss icon and row opens its boss, every place opens, quest board opens, All bosses lists them all', wt.boss.length > 0 && wt.boss.every(Boolean) && wt.place.length === 4 && wt.place.every(Boolean) && wt.quest && wt.all, JSON.stringify(wt));
 // b333: a priced test shoot becomes a Modeling write-off (taxes, Wyrm, write-off goal) via the editor; follows edits, cancel and future dates; no bank duplicate
@@ -1077,8 +1078,38 @@ const b363 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   for (const [n, f] of [['wk', () => fightStart()], ['season', () => seasonFight()], ['year', () => yearFight()]]) { f(); await w(250); const bt = document.getElementById('bt'), fo = bt.querySelector('.bt-foe').getBoundingClientRect(), dl = bt.querySelector('.bt-dlg').getBoundingClientRect(); r['onScreen_' + n] = fo.top >= 0 && fo.bottom <= dl.top && fo.left >= 0 && fo.right <= innerWidth; fightEnd(); }
   const sd = window.seasonDeck; window.seasonDeck = q => [...Array(18)].map((_, i) => ({ k: { id: 'k' + i, text: 'KR ' + i, current: 1, target: 2 }, played: false })); seasonFight(); await w(250); const H = document.querySelectorAll('#bt .bt-hand > *'); r.bigDeck = H.length === 7 && /\+12/.test(document.querySelector('#bt .bt-more')?.textContent || ''); window.seasonDeck = sd; fightEnd();
   go('vision'); await w(150); r.fiveNoRepeat = [...document.querySelectorAll('.pb-w span')].every(x => !/\$|Portfolio/.test(x.textContent));
-  bossAll(); await w(150); r.bossArt = !!document.querySelector('#g-sheet img.bp-art'); gSheetClose(); go('today'); return r; });
+  bossAll(); await w(150); r.bossArt = !!document.querySelector('#g-sheet .bs-c img') && !!document.querySelector('#g-sheet .pl-say'); gSheetClose(); go('today'); return r; });
 ok('fights: the boss is below the status bar and on screen, big decks show 6 + "+N in deck", five-year map doesn\'t repeat the year cards, villain list shows the art', Object.values(b363).every(x => x === true), JSON.stringify(b363));
+// b364: Today is lean (no calendar, bank note, learning, side quests, zone quest); calendar lives on Week; plan pages are maps whose plaques open sheets; bounty board; character sheet; outreach → castings everywhere; rooms with keepers; a long-press never eats a later tap
+const b364 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove());
+  go('today'); await w(200); const v = () => document.getElementById('view');
+  r.todayLean = !v().querySelector('.mm-cal, .nextup, .lt-home, .qh-side, .zh-q, .tdc-st');
+  go('week'); await w(200); r.calOnWeek = !!v().querySelector('.mm-cal') && v().querySelectorAll('.pb-pls button').length === 2 && !v().querySelector('.wk-grid, .day-grid');
+  v().querySelector('.pb-pls button').click(); await w(300); r.wqSheet = !!document.querySelector('#g-sheet .pb-body .pb-sh'); gSheetClose(); await w(100);
+  go('quarter'); await w(200); r.qMap = !v().querySelector('.kr-src') && !!v().querySelector('.pb-pl, .pb-pls button, [onclick*="plOpen"]');
+  plOpen('q'); await w(250); const gs = document.querySelector('#g-sheet .pb-body'); r.qSheet = !!gs && (gs.querySelectorAll('.card').length >= 3 || /No goals yet/.test(gs.innerText));
+  r.sheetFits = document.querySelector('#g-sheet .card').scrollWidth <= innerWidth + 1; gSheetClose(); await w(100);
+  go('year'); await w(200); plOpen('y'); await w(250); r.yNoRepeat = !document.querySelector('#g-sheet .pb-body .yr-flow, #g-sheet .pb-body .stat'); gSheetClose(); await w(100);
+  plOpen('v', String(+THIS_Q.slice(0, 4) + 1)); await w(250); r.vSheet = /WORLD [1-6]/.test(document.querySelector('#g-sheet')?.innerText || ''); gSheetClose(); await w(100);
+  const qk = JSON.stringify(S.quests || []); S.quests = [...(S.quests || []), { id: 'bty-t', text: 'Test bounty', xp: 5 }]; go('today'); await w(200); r.chip = !!v().querySelector('.bty-chip');
+  v().querySelector('.bty-chip')?.click(); await w(300); r.board = !!document.querySelector('#g-sheet .bty .bty-post') && /Test bounty/.test(document.querySelector('#g-sheet .bty').innerText); gSheetClose(); S.quests = JSON.parse(qk); await w(100);
+  document.querySelector('.pfp-sm')?.click(); await w(300); const cs = document.querySelector('#g-sheet .cs'); r.charSheet = !!cs && cs.querySelectorAll('.cs-s').length === STATS.length && !!cs.querySelector('.cs-hex') && !!cs.querySelector('.cs-top [style*="ring"], .cs-top .cs-pf, .cs-top img'); gSheetClose(); await w(100);
+  const wk = THIS_WEEK, Wk = (S.weeks[wk] ||= {}), keepX = JSON.stringify(Wk.extra || null), keepFix = JSON.stringify(S.goalFix || []), Yk = THIS_Q.slice(0, 4), keepY = JSON.stringify(S.years[Yk] || null);
+  Wk.extra = [...(Wk.extra || []), { id: 'gx1', text: 'Modeling outreach to 5 agencies', track: 'modeling', target: 5 }];
+  S.years[Yk] = S.years[Yk] || { objectives: [] }; S.years[Yk].objectives.push({ id: 'oy1', track: 'modeling', title: 'Model', krs: [{ id: 'ky1', text: 'Reach out to 40 brands', target: 40, current: 0 }] });
+  const own = window.mOutreachMine; window.mOutreachMine = () => false; try { goalSense(); } finally { window.mOutreachMine = own; }
+  r.outWeek = Wk.extra.find(i => i.id === 'gx1').src === 'castings'; r.outYear = S.years[Yk].objectives.find(o => o.id === 'oy1').krs[0].text === 'Castings attended';
+  if (keepX === 'null') delete Wk.extra; else Wk.extra = JSON.parse(keepX); S.goalFix = JSON.parse(keepFix); if (keepY === 'null') delete S.years[Yk]; else S.years[Yk] = JSON.parse(keepY);
+  for (const [f, room] of [['bossAll', 'bestiary'], ['seasonOpen', 'camp'], ['worldVault', 'vault']]) { window[f](); await w(250); const g = document.querySelector('#g-sheet'); r['room_' + room] = !!g?.querySelector('.pl-sc') && !!g.querySelector('.pl-say') && g.querySelector('.card').scrollWidth <= innerWidth + 1; gSheetClose(); await w(100); }
+  r.hallPedestals = (() => { gSheetLive(trophiesBody); const ok = !!document.querySelector('#g-sheet .ttl .ttl-p'); gSheetClose(); return ok; })();
+  r.bootQuote = typeof QUOTES === 'object' && !document.getElementById('bootq');
+  return r; });
+ok('b364: Today lean · calendar on Week · plan plaques open sheets that fit · bounty chip + board · character sheet from your picture · outreach → castings (week + year) · bestiary/camp/vault rooms · Hall pedestals', Object.values(b364).every(x => x === true), JSON.stringify(b364));
+// long-press: only the click that ends the hold is eaten (iOS often sends none, and the next real tap used to vanish)
+const hold = await page.evaluate(async () => { const w = ms => new Promise(z => setTimeout(z, ms)); go('today'); await w(200); const t = document.querySelector('[data-hold]'); if (!t) return 'no hold target';
+  const r0 = t.getBoundingClientRect(), o = { bubbles: true, clientX: r0.left + 5, clientY: r0.top + 5, button: 0, pointerId: 1 }; t.dispatchEvent(new PointerEvent('pointerdown', o)); await w(700); document.dispatchEvent(new PointerEvent('pointerup', o));
+  document.querySelectorAll('.modal, #g-sheet, .hold-x').forEach(e => e.remove()); try { selClear && selClear(); } catch (e) {} await w(1000); let hit = 0; const b = document.createElement('button'); b.onclick = () => hit++; document.body.appendChild(b); b.click(); b.remove(); return hit === 1; });
+ok('a long-press never eats a later tap', hold === true, String(hold));
 // b362: check-in — the hidden area pickers stay inside their icons (they used to cover the whole screen, so every tap opened a picker); a status tap changes only its bar (typing kept, no jump)
 const b362 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), d = ensureDay(TODAY), keep = JSON.stringify({ ci: d.checkin || null, t: d.top3 });
   delete d.checkin; _mVer++; openCheckin(); await w(200); const m = document.getElementById('ci');
@@ -1159,7 +1190,7 @@ ok('fun, not words: review loot, short money quests, quiet zone HUDs', Object.va
 // light themes keep tabs readable, gym history shows 8 then "All N"
 const b345 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
   mTab = 'now'; go('model'); await w(120); const f = document.getElementById('mmadd'); r.formHidden = !!f && getComputedStyle(f).display === 'none'; mAddOpen(); r.formOpens = getComputedStyle(f).display !== 'none'; mAddOpen();
-  quarterView = 'year'; go('year'); await w(120); const yv = document.getElementById('view'); r.yearFold = !!yv.querySelector('details.addf') && !yv.querySelector('details.addf[open]');
+  quarterView = 'year'; go('year'); await w(120); plOpen('y'); await w(200); const yv = document.getElementById('g-sheet'); r.yearFold = !!yv && !!yv.querySelector('details.addf') && !yv.querySelector('details.addf[open]'); gSheetClose(); await w(100);   /* b364: year goals live in the YEAR GOALS sheet */
   const keepT = JSON.stringify(S.money.budget.txns), keepD = JSON.stringify(ensureDatum()), keepDed = JSON.stringify(S.money.budget.deductibles);
   S.money.budget.txns.push({ id: 'sg1', d: addDays(TODAY, -3), amt: -40, desc: 'RIO GRANDE JEWELRY SUPPLY', acct: 'BofA' }, { id: 'sg2', d: addDays(TODAY, -4), amt: -25, desc: 'OTTO FROSCH WAX', acct: 'BofA' });
   const L = dDedSugg().map(x => x.t.id); r.sugg = L.includes('sg1') && L.includes('sg2');

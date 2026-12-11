@@ -99,3 +99,13 @@ list every screen it touches (see "Where each rule shows up") and update them al
 - Bosses stand below the status bar in every fight. Big decks show 6 cards + "+N in deck". Empty hands say so in a full-width box.
 - Status-bar cover is a real element (the old pseudo-element never painted).
 - Reward buttons stay on screen (sticky); Shop prices/empty states in the game look; villain list shows villain art and real HP; five-year map doesn't repeat the year cards.
+
+## b364
+- Today is lean: no calendar, bank "landed" note, learning, side quests, zone quest or stat icons. Open bounties show as one chip.
+- Calendar moved under the Week road. Week/Quarter/Year/5-Year pages are the map only; plaques and tiles open sheets with that period's goals (plOpen).
+- Side quests → a Bounty board in the quest log. Zone quest removed.
+- Tapping your picture opens a Character sheet (portrait in its frame, 6 stats with bars and sources, radar). Stat icons left the profile card.
+- Outreach goals in this/future weeks' added quests and year modeling goals now become castings too (agency does outreach).
+- Rooms with keepers: Bestiary (scholar, light grid, 28 ms vs 132 ms), Season war camp (marshal), Vault treasury (goblin banker); the Hall titles stand on pedestals.
+- A quote shows for 1.5 s when the app opens (never blocks taps).
+- Fixes: top bar sat under the status bar (the real "cut-off profile pic"); sheets no longer stretch off screen when a scroller is wide; a long-press no longer eats the next tap; pixel fonts lose the fi ligature ("Atting").
