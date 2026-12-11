@@ -11,7 +11,8 @@
 - `node scripts/app-src.mjs check` runs in ios.yml before the seed goes in; the build refuses if they disagree.
 - The sprite sheets are parts with `out`: pack writes them to `web/art/*.js`, loaded by `<script src>` before the app script (build-www copies web/art). Never read web/src/art.
 - Your own walking sprites (`me_*`) are private: sealed in `ci/me.bin`, put into `web/art/me.js` by ios.yml (`seed.py inject-me`). The public me.js is a stub; without it a townsperson walks instead.
-- Find code with grep in web/src/js and web/src/css. New CSS still goes right above the `/* @css-insert` marker (css/40-latest.css).
+- Find code with grep in web/src/js and web/src/css.
+- **CSS (b367):** everything up to b366 is inside `@layer legacy`. New CSS goes in `css/70-new.css` above the `/* @css-insert` marker, unlayered: plain selectors win, no `:not(#z)` tricks. To beat an old `!important`, use `@layer override{ … !important }`. Use the tokens: `var(--c-ink|panel|card|line|text|text-soft|muted|gold|good|hurt|fire|cyan|blue|magic)` and `var(--f-title|label|msg|num|body)` (Bungee, Press Start 2P, VT323, Jersey 25, Pixelify Sans). Canvas code can't use var().
 
 ## Private data is NOT in web/app.html
 The repo is public. Everything personal (modeling history, agents, ONE statement, bank seeds, bills, events) sits between

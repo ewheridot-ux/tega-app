@@ -1,4 +1,9 @@
 <style>
+/* b367: two layers end the specificity war. Everything up to b366 sits in `legacy`; new rules go in css/70-new.css, unlayered, and beat any legacy rule without :not(#z) tricks. To beat a legacy !important, put the rule in `@layer override` with !important. */
+@layer override, legacy;
+@layer legacy{
+/* b367: design tokens — the 14 colours and 5 font roles. Use var(--c-…) and var(--f-…) in new rules. */
+:root{--c-ink:#07040a;--c-panel:#140d1c;--c-card:#1d1528;--c-line:#3a2d4c;--c-text:#f3e9ff;--c-text-soft:#cdbbe6;--c-muted:#9b8fb0;--c-gold:#ffd36b;--c-good:#7dffa8;--c-hurt:#ff6b8a;--c-fire:#ff9a3d;--c-cyan:#4dd8ff;--c-blue:#6cc6ff;--c-magic:#b46cff;--f-title:Bungee,sans-serif;--f-label:'Press Start 2P',monospace;--f-msg:VT323,monospace;--f-num:'Jersey 25',monospace;--f-body:'Pixelify Sans',sans-serif;}
 
 /* ===== tokens: dark-first (the brief: Threads / Cash App / Instagram) ===== */
 :root{
