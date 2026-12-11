@@ -22,6 +22,7 @@ const head = `<!doctype html><html><head><meta charset="utf-8">
 <script src="native.js"></script>
 </head><body>`;
 fs.writeFileSync(path.join(www, 'index.html'), head + app + '</body></html>');
+fs.cpSync(path.join(root, 'web/art'), path.join(www, 'art'), { recursive: true });   // b366: sprite sheets load as their own files
 if (fs.existsSync(path.join(root, 'web/ex'))) fs.cpSync(path.join(root, 'web/ex'), path.join(www, 'ex'), { recursive: true });
 if (fs.existsSync(path.join(root, 'web/rescue'))) fs.cpSync(path.join(root, 'web/rescue'), path.join(www, 'rescue'), { recursive: true });
 fs.cpSync(path.join(root, 'fonts'), path.join(www, 'fonts'), { recursive: true });

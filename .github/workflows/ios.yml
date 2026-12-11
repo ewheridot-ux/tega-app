@@ -38,6 +38,8 @@ jobs:
           python3 -m pip install -q cryptography --break-system-packages 2>/dev/null || python3 -m pip install -q cryptography
           python3 scripts/seed.py inject web/app.html web/app.html 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
           grep -q "SEED_STUB=0" web/app.html || { echo "Seed missing — refusing to build without your data" | tee -a "$RUNNER_TEMP/log.txt"; exit 1; }
+          python3 scripts/seed.py inject-me web/art/me.js 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+          grep -q "me_walk" web/art/me.js || { echo "Walker missing" | tee -a "$RUNNER_TEMP/log.txt"; exit 1; }
       - name: Automatic checks (XP never drops, bookings parse, yoga timer)
         run: |
           set -o pipefail
