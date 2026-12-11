@@ -230,6 +230,10 @@
    "anchor": "/* ===================== QUESTS ===================== */"
   },
   {
+   "file": "js/365-reports.js",
+   "anchor": "/* b368: glitch reports. Every error is logged quietly; shaking the phone (or Settings → Report a glitch) sends a snapshot of the screen, your last taps and the"
+  },
+  {
    "file": "js/360-boot.js",
    "anchor": "(function(){ let RX=null; const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','CANVAS','svg','text','NOSCRIPT','CODE','PRE']);"
   },

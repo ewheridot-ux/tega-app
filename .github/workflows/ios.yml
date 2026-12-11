@@ -32,6 +32,16 @@ jobs:
       - run: npm install --no-audit --no-fund 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
       - name: The app file matches its source parts (web/src)
         run: node scripts/app-src.mjs check 2>&1 | tee -a "$RUNNER_TEMP/log.txt"; exit ${PIPESTATUS[0]}
+      - uses: actions/cache/restore@v4
+        with: { path: ci/shots/base, key: 'shots-${{ github.run_id }}', restore-keys: 'shots-' }
+      - name: Visual check — every page and sheet vs the last build (made-up data, before your data goes in)
+        run: |
+          set -o pipefail
+          npm i --no-save --no-audit --no-fund playwright@1.48.2 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1
+          node tests/shots.mjs --out ci/shots/new --base ci/shots/base 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'shots-${{ github.run_number }}', path: ci/shots/new, retention-days: 14 }
       - name: Put your private data into the build (sealed in ci/seed.bin, never in the public code)
         env: { SUPA_SERVICE: '${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}' }
         run: |
@@ -114,6 +124,10 @@ jobs:
         run: |
           xcrun altool --upload-app -f "$RUNNER_TEMP/out/App.ipa" -t ios --apiKey "$KID" --apiIssuer "$ISS" 2>&1 | tee "$RUNNER_TEMP/up.txt" | tee -a "$RUNNER_TEMP/log.txt"
           if grep -q "UPLOAD FAILED\|ERROR:" "$RUNNER_TEMP/up.txt"; then exit 1; fi
+      - name: These screenshots become the reference for the next build
+        run: rm -rf ci/shots/base && mv ci/shots/new ci/shots/base
+      - uses: actions/cache/save@v4
+        with: { path: ci/shots/base, key: 'shots-${{ github.run_id }}' }
       - name: Report status to the repo
         if: always()
         run: |

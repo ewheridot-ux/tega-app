@@ -1,0 +1,23 @@
+name: Glitch reports (locked to the Claude session's key)
+on:
+  workflow_dispatch:
+  push:
+    branches: [reports]
+    paths: ['ci/reports/claude.pub']
+permissions: { contents: write }
+concurrency: { group: reports, cancel-in-progress: false }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: reports }
+      - run: pip install -q requests cryptography
+      - env:
+          SUPA_SERVICE: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPA_URL: https://rlgoetbrlrsdijtlwnsb.supabase.co
+        run: python scripts/reports.py pull
+      - run: |
+          git config user.name "tega-ci"; git config user.email "ci@users.noreply.github.com"
+          git add ci/reports/out; git commit -qm "ci: reports (locked) [skip ci]" || true; git push -q origin HEAD:reports || true

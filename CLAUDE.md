@@ -27,7 +27,15 @@ The repo is public. Everything personal (modeling history, agents, ONE statement
   `python3 scripts/seed.py split web/app.html` (re-seals ci/seed.bin and puts the stub back), then `node scripts/app-src.mjs unpack`. Commit all.
 - The app shows a warning toast if it ever runs with the stub.
 
+## Glitch reports (b368) — check these at the start of every session
+The phone logs every error and sends "Report a glitch" (shake, or Settings) into its own private data (`reports/…`). To read them:
+`python3 scripts/reports.py keygen` → commit ONLY `ci/reports/claude.pub` to the `reports` branch and push that branch (never main) →
+the Reports workflow locks every report to that key and commits `ci/reports/out/*.bin` → `git fetch origin reports && git checkout origin/reports -- ci/reports/out`
+→ `python3 scripts/reports.py open` (json + screenshot in /tmp/reports). The private key stays in /tmp; never commit it.
+
 ## Checks
+`node tests/shots.mjs --out DIR [--base DIR]` — #45 visual regression (made-up data, fixed date). ios.yml compares every page and sheet with the last build's;
+a page that changed and is not listed for this build in `tests/shots-expect.txt` ("bNNN: page-x, sheet-y") stops the build. List the pages you meant to change.
 `node tests/run.mjs [file]` — boots the app, renders every page, XP never drops, booking parser, yoga timer. Runs in ios.yml before every build.
 `node tests/perf.mjs [file] [--shots DIR]` — phone feel on a real-sized made-up state (tests/fixture.js), iPhone 13 profile: swipe never blank, one #view, no transform left on #view, Life pages get `data-look="street"`, avatar on the first render, render() < 100 ms per page, finger drags (next tab beside the finger, spring-back, a seen tab drags with no redraw), tab highlight slide, section dissolve. Drag checks need Touch, so they run in Chromium only. `PW_ENGINE=webkit` for WebKit; ios.yml runs both.
 

@@ -1,0 +1,2 @@
+# Pages each build is EXPECTED to change (tests/shots.mjs). One line per build: "bNNN: page-x, sheet-y" (or "bNNN: *").
+b368: sheet-report

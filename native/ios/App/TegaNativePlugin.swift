@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import WebKit
 import Capacitor
 import LocalAuthentication
 import UserNotifications
@@ -47,11 +48,29 @@ public class TegaNativePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "vaultPick", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "vaultDelete", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "vaultRemove", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "snapshot", returnType: CAPPluginReturnPromise),
     ]
 
     override public func load() {
         NotificationCenter.default.addObserver(forName: TegaPending.note, object: nil, queue: .main) { [weak self] _ in
             for id in TegaPending.take() { self?.notifyListeners("shortcut", data: ["id": id], retainUntilConsumed: true) }
+        }
+        // b368: shake the phone → the app opens "Report a glitch"
+        NotificationCenter.default.addObserver(forName: TegaShake.note, object: nil, queue: .main) { [weak self] _ in
+            self?.notifyListeners("shake", data: [:])
+        }
+    }
+
+    // b368: a picture of the app screen for a glitch report (stays in the user's own data)
+    @objc func snapshot(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard let wv = self.bridge?.webView else { call.resolve(["ok": false]); return }
+            let cfg = WKSnapshotConfiguration()
+            cfg.snapshotWidth = NSNumber(value: Double(min(wv.bounds.width, 430)))
+            wv.takeSnapshot(with: cfg) { img, _ in
+                guard let img = img, let d = img.jpegData(compressionQuality: 0.55) else { call.resolve(["ok": false]); return }
+                call.resolve(["ok": true, "jpeg": d.base64EncodedString()])
+            }
         }
     }
 
