@@ -1103,6 +1103,7 @@ const b364 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   for (const [f, room] of [['bossAll', 'bestiary'], ['seasonOpen', 'camp'], ['worldVault', 'vault']]) { window[f](); await w(250); const g = document.querySelector('#g-sheet'); r['room_' + room] = !!g?.querySelector('.pl-sc') && !!g.querySelector('.pl-say') && g.querySelector('.card').scrollWidth <= innerWidth + 1; gSheetClose(); await w(100); }
   r.hallPedestals = (() => { gSheetLive(trophiesBody); const ok = !!document.querySelector('#g-sheet .ttl .ttl-p'); gSheetClose(); return ok; })();
   r.bootQuote = typeof QUOTES === 'object' && !document.getElementById('bootq');
+  go('today'); await w(200); r.portraitFrame = (e => !!e && /url\(/.test(getComputedStyle(e, '::after').borderImageSource) && (q => q.width >= 70 && q.height >= 100)(e.getBoundingClientRect()))(document.querySelector('#view .hud-pic'));   /* b365: card frame around the Today portrait */
   return r; });
 ok('b364: Today lean · calendar on Week · plan plaques open sheets that fit · bounty chip + board · character sheet from your picture · outreach → castings (week + year) · bestiary/camp/vault rooms · Hall pedestals', Object.values(b364).every(x => x === true), JSON.stringify(b364));
 // long-press: only the click that ends the hold is eaten (iOS often sends none, and the next real tap used to vanish)

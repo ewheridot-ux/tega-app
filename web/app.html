@@ -2128,6 +2128,10 @@ html body:not(#z):not(#zz):not(#zzz) .bs-f small{font:6px/1.2 'Press Start 2P',m
 html body:not(#z):not(#zz):not(#zzz) .pb-chap:placeholder-shown,html body:not(#z):not(#zz):not(#zzz) .pb-vt:placeholder-shown{outline:2px dashed #5a4a6e;outline-offset:2px;padding:8px 10px!important}
 html body:not(#z):not(#zz):not(#zzz) .pb-chap::placeholder,html body:not(#z):not(#zz):not(#zzz) .pb-vt::placeholder{color:#9b8fb0;font:16px/1.2 VT323,monospace}
 html body:not(#z):not(#zz):not(#zzz) .pb-vt{margin-bottom:10px!important}
+/* b365: the Today portrait sits in the collector-card frame (picked C) */
+html body #app:not(#z):not(#zz):not(#zzz) #view .hud-pic{width:76px!important;height:104px!important;padding:8px;box-sizing:border-box;border-radius:0!important;box-shadow:none!important;background:#1d1528;flex:none}
+html body #app:not(#z):not(#zz):not(#zzz) #view .hud-pic::after{content:'';position:absolute;inset:0;border:10px solid transparent;border-image:var(--fr-E) 16 / 10px stretch;image-rendering:pixelated;pointer-events:none}
+html body #app:not(#z):not(#zz):not(#zzz) #view .hud-pic > svg{width:100%!important;height:100%!important}
 /* @css-insert: new style blocks go right above this line, always between whole rules */
 .linkbtn.ph-undo{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.ph-next{font-size:12.5px;color:var(--muted);margin-top:10px}
 .pxe{width:1.2em;height:1.2em;image-rendering:pixelated;vertical-align:-.22em;display:inline-block;object-fit:contain}
