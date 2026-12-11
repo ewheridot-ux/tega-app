@@ -1,0 +1,47 @@
+[
+ {
+  "id": "int_bestiary",
+  "kind": "scene",
+  "w": 400,
+  "h": 300,
+  "desc": "pixel art JRPG interior, 16-bit era, detailed, moody candle lighting, no text, no UI, monster bestiary study, glass specimen jars, mounted monster skulls and claws, a huge open book of creature drawings on a lectern, wanted posters of monsters on the wall, no people"
+ },
+ {
+  "id": "int_camp",
+  "kind": "scene",
+  "w": 400,
+  "h": 300,
+  "desc": "pixel art JRPG scene, 16-bit era, detailed, dusk lighting, no text, no UI, army war camp tent interior opening onto an autumn battlefield, campaign map with season markers on a crate table, torches, banners, a scarecrow silhouette in the far field, no people"
+ },
+ {
+  "id": "int_treasury",
+  "kind": "scene",
+  "w": 400,
+  "h": 300,
+  "desc": "pixel art JRPG interior, 16-bit era, detailed, warm gold lighting, no text, no UI, underground bank vault treasury, a giant round vault door, piles of gold coins, locked treasure chests of different rarities on shelves, a counting desk with scales, no people"
+ },
+ {
+  "id": "npc_scholar",
+  "kind": "image",
+  "w": 64,
+  "h": 64,
+  "nobg": true,
+  "desc": "pixel art fantasy monster scholar, hooded robe, round spectacles, holding a big creature book and a quill, curious, front view, 16-bit RPG NPC"
+ },
+ {
+  "id": "npc_marshal",
+  "kind": "image",
+  "w": 64,
+  "h": 64,
+  "nobg": true,
+  "desc": "pixel art fantasy field marshal, autumn colored armor and cape, holding a rolled campaign map, stern, front view, 16-bit RPG NPC"
+ },
+ {
+  "id": "npc_banker",
+  "kind": "image",
+  "w": 64,
+  "h": 64,
+  "nobg": true,
+  "desc": "pixel art fantasy goblin banker, tiny green goblin in a waistcoat and monocle, holding a big brass key and a coin, mischievous grin, front view, 16-bit RPG NPC"
+ }
+]
