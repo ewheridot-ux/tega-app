@@ -432,13 +432,13 @@ const tg = await page.evaluate(async () => { const B = S.money.budget, keep = JS
 ok('deleted transactions stay deleted after bank syncs and imports', tg.in && tg.stayGone && tg.importGone, JSON.stringify(tg));
 ok('undo a deleted transaction lets it back in; ones that came back before the fix are removed', tg.undo && tg.migrated, JSON.stringify(tg));
 // The line under the character is a quote with who said it; tap → next; hold → save / never again
-const sg = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ a: S.sageSaved, n: S.sageNo }); curDay = TODAY; view = 'today'; ensureDay(TODAY).checkin = ensureDay(TODAY).checkin || { at: 'x' }; quoteOn = false; render(); r.hiddenFirst = !document.querySelector('#view .td-quip, #view .td-say') && !!document.querySelector('#view .hud-pic .hud-q'); document.querySelector('#view .hud-q').click();   /* b372: no wording on the page; the quote waits behind 💬 on your picture */
-  const el = document.getElementById('qpop'); r.quote = !!el && /—/.test(el.textContent) && SAGE.some(q => el.textContent.includes(q[1]));
+const sg = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ a: S.sageSaved, n: S.sageNo }); curDay = TODAY; view = 'today'; ensureDay(TODAY).checkin = ensureDay(TODAY).checkin || { at: 'x' }; quoteOn = false; render(); r.hiddenFirst = !document.querySelector('#view .td-quip, #view .td-say, #view .hud-q, #view #quip'); statSheetOpen();   /* b373: no quote on Today; your character says it on the stat screen */
+  const el = document.querySelector('#g-sheet .cs-say #quip'); r.quote = !!el && /—/.test(el.textContent) && SAGE.some(q => el.textContent.includes(q[1]));
   const t0 = el.textContent; sageNext(); r.next = sageHtml() !== '' && sageNow() !== SAGE[-1] && t0 !== `“${sageNow()[0]}” — ${sageNow()[1]}`;
   const q = sageNow(), k = sageKey(q), h = holdInfo('sage', '0'); r.menu = !!h && h.acts.length === 2;
-  sageSave(k); r.saved = sageCard().includes(q[1]); sageHide(k); r.hidden = !sageList().includes(q); document.getElementById('qpop')?.remove();
+  sageSave(k); r.saved = sageCard().includes(q[1]); sageHide(k); r.hidden = !sageList().includes(q); gSheetClose();
   const k2 = JSON.parse(keep); S.sageSaved = k2.a; S.sageNo = k2.n; commit({ skipXp: true }); document.querySelectorAll('#toast-act').forEach(m => m.remove()); return r; });
-ok('the quote waits behind 💬 on your picture (no text on the page): it has its author; tap for the next one', sg.hiddenFirst && sg.quote && sg.next, JSON.stringify(sg));
+ok('the quote lives on your stat screen (TEGA SAYS), not on Today: it has its author; tap for the next one', sg.hiddenFirst && sg.quote && sg.next, JSON.stringify(sg));
 ok('hold a quote: save it (Settings) or never see it again', sg.menu && sg.saved && sg.hidden, JSON.stringify(sg));
 // iPhone app: YouTube refuses embeds from capacitor:// (error 153) → the phone plays through our https page (docs/yt.html); web embeds directly
 const yt = await page.evaluate(() => { const keepV = YVID, id = Object.keys(YP)[0]; YVID = { [id]: { v: 'dQw4w9WgXcQ', start: 12 } }; const r = {};
@@ -1091,7 +1091,7 @@ const b364 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   plOpen('v', String(+THIS_Q.slice(0, 4) + 1)); await w(250); r.vSheet = /WORLD [1-6]/.test(document.querySelector('#g-sheet')?.innerText || ''); gSheetClose(); await w(100);
   const qk = JSON.stringify(S.quests || []); S.quests = [...(S.quests || []), { id: 'bty-t', text: 'Test bounty', xp: 5 }]; go('today'); await w(200); r.chip = !!v().querySelector('.bty-chip');
   v().querySelector('.bty-chip')?.click(); await w(300); r.board = !!document.querySelector('#g-sheet .bty .bty-post') && /Test bounty/.test(document.querySelector('#g-sheet .bty').innerText); gSheetClose(); S.quests = JSON.parse(qk); await w(100);
-  document.querySelector('#view .hud-pic')?.click(); await w(300); const cs = document.querySelector('#g-sheet .cs'); r.charSheet = !!cs && cs.querySelectorAll('.cs-s').length === STATS.length && !!cs.querySelector('.cs-hex') && !!cs.querySelector('.cs-top [style*="ring"], .cs-top .cs-pf, .cs-top img'); gSheetClose(); await w(100);
+  document.querySelector('#view .hud-pic')?.click(); await w(300); const cs = document.querySelector('#g-sheet .cs'); r.charSheet = !!cs && cs.querySelectorAll('.cs-s').length === STATS.length && !!cs.querySelector('.cs-hex') && !!cs.querySelector('.cs-hero .cs-pic, .cs-top img'); gSheetClose(); await w(100);
   const wk = THIS_WEEK, Wk = (S.weeks[wk] ||= {}), keepX = JSON.stringify(Wk.extra || null), keepFix = JSON.stringify(S.goalFix || []), Yk = THIS_Q.slice(0, 4), keepY = JSON.stringify(S.years[Yk] || null);
   Wk.extra = [...(Wk.extra || []), { id: 'gx1', text: 'Modeling outreach to 5 agencies', track: 'modeling', target: 5 }];
   S.years[Yk] = S.years[Yk] || { objectives: [] }; S.years[Yk].objectives.push({ id: 'oy1', track: 'modeling', title: 'Model', krs: [{ id: 'ky1', text: 'Reach out to 40 brands', target: 40, current: 0 }] });

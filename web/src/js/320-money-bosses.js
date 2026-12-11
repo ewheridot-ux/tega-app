@@ -151,14 +151,18 @@ function hexPts(n, r, vals){ return vals.map((v,i)=>{ const a=-Math.PI/2+i*2*Mat
 function statSheetOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:clamp((xp-lo)/Math.max(1,hi-lo),0,1);
   const V=STATS.map(([k,,n,src])=>({k,n,src,v:Math.round(+statNow(k)||0)})), mx=Math.max(10,...V.map(x=>x.v)), top=V.reduce((a,b)=>b.v>a.v?b:a,V[0]), low=V.reduce((a,b)=>b.v<a.v?b:a,V[0]);
   const av=(()=>{ try { return charAnim(120)||avatarSVG(stg, moodFor(TODAY), 120, S.evo||{}); } catch(e){ return ''; } })(), R=48;
-  gSheet(`<div class="cs cs2 td1">
-    <div class="cs-top"><div class="cs-pic hud-pic fr-${frTier(lv)}" style="--ringc:${ringCss(lv)}">${av}</div>
-      <div class="cs-id"><b class="cs-n">${esc((ME.name||'Tega').toUpperCase())}</b><span class="cs-t">${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</span><span class="cs-lv">LV <span class="num">${lv}</span></span>
-        <i class="cs-xp"><u style="width:${Math.round(pct*100)}%"></u></i><small class="num">${lv>=MAXLVL?'MAX LEVEL':`${(hi-xp).toLocaleString()} XP TO LV ${lv+1}`}</small></div></div>
-    <div class="cs-hex"><svg viewBox="-82 -74 164 148" aria-label="Class stats"><polygon points="${hexPts(6,R,[1,1,1,1,1,1])}" class="h0"/><polygon points="${hexPts(6,R,[.5,.5,.5,.5,.5,.5])}" class="h0"/>
-      <polygon points="${hexPts(6,R,V.map(x=>Math.max(.06,x.v/mx)))}" class="h1"/>${V.map((x,i)=>{ const a=-Math.PI/2+i*Math.PI/3, cx=Math.cos(a)*64, cy=Math.sin(a)*60; return `<text x="${cx.toFixed(1)}" y="${(cy-1).toFixed(1)}" class="${x===top&&x.v?'tp':''}">${x.k}</text><text x="${cx.toFixed(1)}" y="${(cy+10).toFixed(1)}" class="v ${x===top&&x.v?'tp':''}">${x.v}</text>`; }).join('')}</svg>
+  const rk=v=>v>=18?'S':v>=12?'A':v>=8?'B':v>=5?'C':v>=3?'D':v>=1?'E':'–', ARCH={STR:'THE BRUISER',CHA:'THE CHARMER',DEX:'THE ARTISAN',INT:'THE SCHOLAR',WIS:'THE SAGE',LUCK:'THE GAMBLER'};
+  const bg=(()=>{ try { const b=PXW[SEASON_AR[+THIS_Q.slice(-1)]]; return b?`background-image:linear-gradient(90deg,#07040acc 30%,#07040a66),url(${b.src})`:''; } catch(e){ return ''; } })(), q=sageNow();
+  /* b373: a character screen — season backdrop, class archetype, your quote in a dialogue box, diagram with ranks, ranked stat tiles */
+  gSheet(`<div class="cs cs2 cs3 td1">
+    <div class="cs-hero" style="${bg}"><div class="cs-pic hud-pic fr-${frTier(lv)}">${av}</div>
+      <div class="cs-id"><b class="cs-n">${esc((ME.name||'Tega').toUpperCase())}</b><span class="cs-ar">${top.v?ARCH[top.k]||'':'THE ROOKIE'}</span><span class="cs-t">${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</span>
+        <div class="cs-lvr"><span class="cs-gem"><small>LV</small><b class="num">${lv}</b></span><span class="cs-xpw"><i class="cs-xp"><u style="width:${Math.round(pct*100)}%"></u></i><small class="num">${lv>=MAXLVL?'MAX LEVEL':`${(hi-xp).toLocaleString()} XP TO LV ${lv+1}`}</small></span></div></div></div>
+    <div class="cs-say ${pxc('ui_dialog')}" role="button" onclick="sageNext()" data-hold="sage:${SAGE.indexOf(q)}"><small>${esc((ME.name||'Tega').toUpperCase())} SAYS</small><p id="quip">${sageHtml(q)}</p><i>▼</i></div>
+    <div class="cs-hex"><svg viewBox="-84 -72 168 144" aria-label="Class stats"><polygon points="${hexPts(6,R,[1,1,1,1,1,1])}" class="h0"/><polygon points="${hexPts(6,R,[.66,.66,.66,.66,.66,.66])}" class="h0"/><polygon points="${hexPts(6,R,[.33,.33,.33,.33,.33,.33])}" class="h0"/>
+      <polygon points="${hexPts(6,R,V.map(x=>Math.max(.06,x.v/mx)))}" class="h1"/>${V.map((x,i)=>{ const a=-Math.PI/2+i*Math.PI/3, cx=Math.cos(a)*66, cy=Math.sin(a)*58; return `<text x="${cx.toFixed(1)}" y="${(cy-2).toFixed(1)}" class="${x===top&&x.v?'tp':''}">${x.k}</text><text x="${cx.toFixed(1)}" y="${(cy+10).toFixed(1)}" class="v ${x===top&&x.v?'tp':''}">${x.v} · ${rk(x.v)}</text>`; }).join('')}</svg>
       <p>Built on <y>${top.k}</y>.${low.v<top.v?` Weak side: <y>${low.k}</y>.`:''}</p></div>
-    <div class="cs-sts">${V.map(x=>`<div class="cs-s ${x===top&&x.v?'top':''}" title="${esc(x.src)}">${pxImg('st_'+x.k.toLowerCase(),'cs-ic')}<b>${x.k}</b><span class="num">${x.v}</span><i><u style="width:${Math.round(x.v/mx*100)}%"></u></i></div>`).join('')}</div>
+    <div class="cs-sts">${V.map(x=>`<div class="cs-s ${x===top&&x.v?'top':''}" title="${esc(x.src)}">${pxImg('st_'+x.k.toLowerCase(),'cs-ic')}<b>${x.k}</b><span class="num">${x.v}</span><em class="rk rk-${rk(x.v).replace('–','x')}">${rk(x.v)}</em><i><u style="width:${Math.round(x.v/mx*100)}%"></u></i></div>`).join('')}</div>
     <div class="cs-btns"><button onclick="profileOpen()">CARD &amp; COLLECTION ›</button><button onclick="gSheetClose();charGo('skills')">SKILLS ›</button></div></div>`); }
 function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:clamp((xp-lo)/Math.max(1,hi-lo),0,1);
   const V=STATS.map(([k])=>[k,statNow(k)]), mx=Math.max(10,...V.map(v=>v[1])), top=Math.max(...V.map(v=>v[1])), R=44, cur=titleNow(), T=titlesAll().filter(t=>t[2]), TC=trophyCards(), se=season();
