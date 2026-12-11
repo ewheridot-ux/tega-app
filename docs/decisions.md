@@ -109,3 +109,12 @@ list every screen it touches (see "Where each rule shows up") and update them al
 - Rooms with keepers: Bestiary (scholar, light grid, 28 ms vs 132 ms), Season war camp (marshal), Vault treasury (goblin banker); the Hall titles stand on pedestals.
 - A quote shows for 1.5 s when the app opens (never blocks taps).
 - Fixes: top bar sat under the status bar (the real "cut-off profile pic"); sheets no longer stretch off screen when a scroller is wide; a long-press no longer eats the next tap; pixel fonts lose the fi ligature ("Atting").
+
+## b365
+- Top-left icon → Character screen (gear, look, world) again. Today portrait → stats sheet, in the collector-card frame (picked C from screenshots).
+- The iPhone build already pads :root for the status bar (scripts/build-www.mjs); b364's extra #app padding doubled it. Removed; tests now wrap the page the same way.
+- Week/Quarter/Year/5-Year = map + 3 tiles + the goals on the page (picked B from screenshots). Tiles never repeat a number on the map/header. Week keeps calendar + Review plaque.
+- Choose 1: cards in a grid with width-based height (WebKit gave flex items with aspect-ratio + container query no height).
+- Bank/sync warning chip and the auto-log line left Today.
+- Bestiary field guide (all 6 villains, unmet as silhouettes); tap-to-name chapter / tap-to-write vision; empty Year goals offers suggestions.
+- Options are shown as real screenshots, never text descriptions.

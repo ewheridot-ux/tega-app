@@ -1084,9 +1084,9 @@ ok('fights: the boss is below the status bar and on screen, big decks show 6 + "
 const b364 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove());
   go('today'); await w(200); const v = () => document.getElementById('view');
   r.todayLean = !v().querySelector('.mm-cal, .nextup, .lt-home, .qh-side, .zh-q, .tdc-st');
-  go('week'); await w(200); r.calOnWeek = !!v().querySelector('.mm-cal') && v().querySelectorAll('.pb-pls button').length === 2 && !v().querySelector('.wk-grid, .day-grid');
+  go('week'); await w(200); r.calOnWeek = !!v().querySelector('.mm-cal') && v().querySelectorAll('.pb-pls button').length === 1 && !v().querySelector('.wk-grid, .day-grid') && v().querySelectorAll('.pb-tiles > div').length === 3 && !!v().querySelector('.pb-in .qh, .pb-in .check, .pb-in [class*="qh"]');   /* b365: tiles + the quests on the page */
   v().querySelector('.pb-pls button').click(); await w(300); r.wqSheet = !!document.querySelector('#g-sheet .pb-body .pb-sh'); gSheetClose(); await w(100);
-  go('quarter'); await w(200); r.qMap = !v().querySelector('.kr-src') && !!v().querySelector('.pb-pl, .pb-pls button, [onclick*="plOpen"]');
+  go('quarter'); await w(200); r.qMap = v().querySelectorAll('.pb-tiles > div').length === 3 && !!v().querySelector('.pb-in');
   plOpen('q'); await w(250); const gs = document.querySelector('#g-sheet .pb-body'); r.qSheet = !!gs && (gs.querySelectorAll('.card').length >= 3 || /No goals yet/.test(gs.innerText));
   r.sheetFits = document.querySelector('#g-sheet .card').scrollWidth <= innerWidth + 1; gSheetClose(); await w(100);
   go('year'); await w(200); plOpen('y'); await w(250); r.yNoRepeat = !document.querySelector('#g-sheet .pb-body .yr-flow, #g-sheet .pb-body .stat'); gSheetClose(); await w(100);
