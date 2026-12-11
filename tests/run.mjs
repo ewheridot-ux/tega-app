@@ -122,9 +122,9 @@ ok('undo takes the hits back', rv.undo); ok('pops wait while a sheet is open', s
 const cy = await page.evaluate(async () => {
   const w = ms => new Promise(r => setTimeout(r, ms)), r = {};
   document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove()); const wsKeep = WEEKLY_START; WEEKLY_START = addDays(TODAY, -7); _mVer++;   /* b349: the weekly villain is the boss on the map */
-  go('today'); await w(300); document.querySelector('#view .hud-pic')?.click(); await w(400); r.sheet0 = !!document.querySelector('#g-sheet .cs .cs-s') && document.querySelectorAll('#g-sheet .cs .cs-s').length === STATS.length;   /* b365: the Today portrait → your stats */
+  go('today'); await w(300); document.querySelector('#view .hud-pic')?.click(); await w(400); r.sheet0 = !!document.querySelector('#g-sheet .cs .cs-s') && document.querySelectorAll('#g-sheet .cs .cs-s').length === STATS.length; { const sh = document.querySelector('#g-sheet'), hx = sh.querySelector('.cs-hex'), st = sh.querySelector('.cs-sts'), bt = sh.querySelector('.cs-btns'); r.diagramFirst = !!hx && (hx.compareDocumentPosition(st) & 4) > 0; r.fitsOneScreen = !!bt && bt.getBoundingClientRect().bottom <= innerHeight; r.frameByLevel = /fr-[CREL]/.test(sh.querySelector('.cs-pic').className) && /fr-[CREL]/.test(document.querySelector('#view .hud-pic').className) && frTier(4) === 'C' && frTier(5) === 'R' && frTier(15) === 'E' && frTier(30) === 'L'; }   /* b372: diagram first, the whole sheet on one screen, frame upgrades with level */
   gSheetClose(); await w(100); document.querySelector('.pfp-sm')?.click(); await w(700);   /* the top-left icon → Character (gear, look, world) */
-  r.char = r.sheet0 && view === 'evolve' && chTab === 'overview' && document.querySelectorAll('.ch-tabs button').length === 4 && document.querySelectorAll('.ch-row').length === 7;
+  r.char = r.sheet0 && r.diagramFirst && r.fitsOneScreen && r.frameByLevel && view === 'evolve' && chTab === 'overview' && document.querySelectorAll('.ch-tabs button').length === 4 && document.querySelectorAll('.ch-row').length === 7;
   chTab = 'world'; render(); await w(700);
   r.view = view === 'evolve' && chTab === 'world' ? 'world' : view; r.markers = document.querySelectorAll('#cy-mk .cy-m:not(.cy-mp)').length; r.quest = !!document.querySelector('#cy-mk .cy-qm');
   r.places = hqPlaceSpr().length === 4 && document.querySelectorAll('#view .cy-pi').length === 4 && !document.querySelector('#view .cy-mp');
@@ -133,7 +133,7 @@ const cy = await page.evaluate(async () => {
   charGo('overview'); await w(300); r.noDup = !document.querySelector('#view .hq-iso') && !/BOSSES/i.test(document.querySelector('#view')?.innerText.slice(0, 4000) || '');
   go('city'); await w(300); r.cityRoute = view === 'evolve' && chTab === 'world'; go('bosses'); await w(200); r.bossRoute = view === 'evolve' && chTab === 'world'; WEEKLY_START = wsKeep; _mVer++; return r;
 });
-ok('Today portrait opens your stats; the top-left icon opens the Character screen (4 tabs); City + Bosses + Collection are its World tab (old links land there)', cy.char && cy.view === 'world' && cy.cityRoute && cy.bossRoute, JSON.stringify({ char: cy.char, view: cy.view, city: cy.cityRoute, bosses: cy.bossRoute })); ok('the weekly villain stands on its district', cy.markers >= 1, String(cy.markers));
+ok('Today portrait opens your stats; the top-left icon opens the Character screen (4 tabs); City + Bosses + Collection are its World tab (old links land there)', cy.char && cy.view === 'world' && cy.cityRoute && cy.bossRoute, JSON.stringify({ d1: cy.diagramFirst, fit: cy.fitsOneScreen, fr: cy.frameByLevel, char: cy.char, view: cy.view, city: cy.cityRoute, bosses: cy.bossRoute })); ok('the weekly villain stands on its district', cy.markers >= 1, String(cy.markers));
 ok('quest board marker on the fountain opens the quest log', cy.quest && cy.qlog); ok('World: places are buildings on the map (shop, vault, titles, season gate + the quest board); a boss opens as a card', cy.places && cy.bossSheet, JSON.stringify({ places: cy.places, sheet: cy.bossSheet }));
 ok('World map: no two markers overlap (quest board, bosses)', cy.noOverlap, String(cy.nMk));
 ok('town and bosses not repeated on the Character page', cy.noDup);
@@ -432,13 +432,13 @@ const tg = await page.evaluate(async () => { const B = S.money.budget, keep = JS
 ok('deleted transactions stay deleted after bank syncs and imports', tg.in && tg.stayGone && tg.importGone, JSON.stringify(tg));
 ok('undo a deleted transaction lets it back in; ones that came back before the fix are removed', tg.undo && tg.migrated, JSON.stringify(tg));
 // The line under the character is a quote with who said it; tap → next; hold → save / never again
-const sg = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ a: S.sageSaved, n: S.sageNo }); curDay = TODAY; view = 'today'; ensureDay(TODAY).checkin = ensureDay(TODAY).checkin || { at: 'x' }; quoteOn = false; render(); r.hiddenFirst = !!document.querySelector('#view .hud + .td-quip');   /* b371: the quote is the character's speech bubble, right under you */
-  const el = document.getElementById('quip'); r.quote = !!el && /—/.test(el.textContent) && SAGE.some(q => el.textContent.includes(q[1]));
+const sg = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ a: S.sageSaved, n: S.sageNo }); curDay = TODAY; view = 'today'; ensureDay(TODAY).checkin = ensureDay(TODAY).checkin || { at: 'x' }; quoteOn = false; render(); r.hiddenFirst = !document.querySelector('#view .td-quip, #view .td-say') && !!document.querySelector('#view .hud-pic .hud-q'); document.querySelector('#view .hud-q').click();   /* b372: no wording on the page; the quote waits behind 💬 on your picture */
+  const el = document.getElementById('qpop'); r.quote = !!el && /—/.test(el.textContent) && SAGE.some(q => el.textContent.includes(q[1]));
   const t0 = el.textContent; sageNext(); r.next = sageHtml() !== '' && sageNow() !== SAGE[-1] && t0 !== `“${sageNow()[0]}” — ${sageNow()[1]}`;
   const q = sageNow(), k = sageKey(q), h = holdInfo('sage', '0'); r.menu = !!h && h.acts.length === 2;
-  sageSave(k); r.saved = sageCard().includes(q[1]); sageHide(k); r.hidden = !sageList().includes(q);
+  sageSave(k); r.saved = sageCard().includes(q[1]); sageHide(k); r.hidden = !sageList().includes(q); document.getElementById('qpop')?.remove();
   const k2 = JSON.parse(keep); S.sageSaved = k2.a; S.sageNo = k2.n; commit({ skipXp: true }); document.querySelectorAll('#toast-act').forEach(m => m.remove()); return r; });
-ok('the quote is your character\'s speech bubble: it has its author; tap for the next one', sg.hiddenFirst && sg.quote && sg.next, JSON.stringify(sg));
+ok('the quote waits behind 💬 on your picture (no text on the page): it has its author; tap for the next one', sg.hiddenFirst && sg.quote && sg.next, JSON.stringify(sg));
 ok('hold a quote: save it (Settings) or never see it again', sg.menu && sg.saved && sg.hidden, JSON.stringify(sg));
 // iPhone app: YouTube refuses embeds from capacitor:// (error 153) → the phone plays through our https page (docs/yt.html); web embeds directly
 const yt = await page.evaluate(() => { const keepV = YVID, id = Object.keys(YP)[0]; YVID = { [id]: { v: 'dQw4w9WgXcQ', start: 12 } }; const r = {};
@@ -906,7 +906,7 @@ const zh = await page.evaluate(async () => { const r = {}, w = ms => new Promise
 ok('every area page: one HUD (level, boss) in its color, no zone quest; tabs share one shape', Object.values(zh).every(Boolean), JSON.stringify(zh));
 // b340: Today reads like a game menu, not a terminal — clean type everywhere except pixel accents; the viewfinder corner draws as a corner; "1y 12mo" can't happen
 const b340 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); go('today'); await w(150);
-  const f = el => el ? getComputedStyle(el).fontFamily : ''; r.clean = /Bungee/.test(f(document.querySelector('#view .tb-t b'))) && /Press Start/.test(f(document.querySelector('#view .td-hh b'))) && /VT323/.test(f(document.querySelector('#view .td-say')));   /* b370: Today uses the role fonts */
+  const f = el => el ? getComputedStyle(el).fontFamily : ''; r.clean = /Bungee/.test(f(document.querySelector('#view .tb-t b'))) && /Press Start/.test(f(document.querySelector('#view .td-hh b'))) && /VT323/.test(f(document.querySelector('#view .hud-xt span')));   /* b370: Today uses the role fonts */
   go('content'); await w(200); const c = document.querySelector('.vf-frame .c.tl'); r.corner = !c || (getComputedStyle(c).backgroundColor === 'rgba(0, 0, 0, 0)' && parseFloat(getComputedStyle(c).paddingTop) === 0);
   r.gap = [365, 729, 760].map(gapTxt).join('|') === '1y|2y|2y 1mo'; go('today'); return r; });
 ok('Today in clean type (pixel only for accents); viewfinder corner is a corner; post gaps never read "1y 12mo"', Object.values(b340).every(Boolean), JSON.stringify(b340));
@@ -1043,7 +1043,7 @@ const b353 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JS
 ok('gear: six slots with sets, XP on that area’s days that never drops on a swap, card damage by stat, an Epic at least every 10 drops, boss chests drop gear, the tree gates forging, Legendary crits, salvage gives shards, Evolve shows the equipment screen', Object.values(b353).every(x => x === true), JSON.stringify(b353));
 // b352: Today = HUD (buffs inside) → quest log → dailies → versus. Nothing in the top half overlaps or spills, the top bar drops its Lv, a landed check shows once, VS plates are Press Start
 const b352 = await page.evaluate(async () => { const r = {}; curDay = TODAY; homeOpen.qtab = 't3'; go('today'); await new Promise(z => setTimeout(z, 200)); const v = document.getElementById('view');
-  const leaf = [...v.querySelectorAll('.tb > *, .td-say, .hud *, .td-quip, .td-hh *, .td-daily *')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !e.closest('select') && !e.closest('svg *') && !e.closest('.fx-scroll') && !e.matches('.tb > img') && !e.closest('.hud-pic') && !e.closest('.fx-chest') && (e.matches('img,svg,textarea') || [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())));
+  const leaf = [...v.querySelectorAll('.tb > *, .hud *, .td-hh *, .td-daily *')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !e.closest('select') && !e.closest('svg *') && !e.closest('.fx-scroll') && !e.matches('.tb > img') && !e.closest('.hud-pic') && !e.closest('.fx-chest') && (e.matches('img,svg,textarea') || [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())));
   const R = leaf.map(e => e.getBoundingClientRect()), bad = [];
   leaf.forEach((a, i) => { for (let j = i + 1; j < leaf.length; j++) { const b = leaf[j]; if (a.contains(b) || b.contains(a)) continue; const ix = Math.min(R[i].right, R[j].right) - Math.max(R[i].left, R[j].left), iy = Math.min(R[i].bottom, R[j].bottom) - Math.max(R[i].top, R[j].top); if (ix > 1 && iy > 1) bad.push((a.className || a.tagName) + '×' + (b.className || b.tagName)); } });
   r.noOverlap = bad.length === 0 || bad.slice(0, 3).join(',');

@@ -285,10 +285,9 @@ function vToday(){
   /* b370: Today = the fight first (tap → the intro → the fight), one line on what matters, then your hand of three battle cards and your energy */
   return `${rescueCard()}
   ${isToday?tdBoss(W):''}
-  ${isToday?`<div class="td-say td1" role="note">${esc(tdLine(W,d,t3done))}</div>`:''}
   ${isToday && !d.checkin ? `<button class="btn pulse td-start" onclick="openCheckin()">☀️ Start the day</button>` : ''}
   <div class="hud td1 sec ${pxc('ui_hpbox')} ${isToday&&!d.checkin?'wants':''}">
-    <div class="hud-pic" onclick="statSheetOpen()" role="button" aria-label="Your stats" title="${isToday&&!d.checkin?'Start the day':`${Math.round(pctLvl*100)}% to Lv ${lvl+1}`}">${charAnim(72)||avWait(72)||avatarSVG(stg, mood, 72, S.evo||{})}${idleEmote(mood,isToday,d)}</div>
+    <div class="hud-pic fr-${frTier(lvl)}" onclick="statSheetOpen()" role="button" aria-label="Your stats" title="${isToday&&!d.checkin?'Start the day':`${Math.round(pctLvl*100)}% to Lv ${lvl+1}`}">${charAnim(72)||avWait(72)||avatarSVG(stg, mood, 72, S.evo||{})}${idleEmote(mood,isToday,d)}${isToday?`<button class="hud-q" onclick="event.stopPropagation();quotePop(this)" data-hold="sage:${SAGE.indexOf(sageNow())}" aria-label="Today's quote">💬</button>`:''}</div>
     <div class="hud-m">
       <div class="hud-n"><button class="tdc-h" onclick="statSheetOpen()" aria-label="Your character sheet"><b>${esc((ME.name||'Tega').toUpperCase())}</b><span>${isToday?esc(String(titleNow()||titleOf(lvl)).toUpperCase()):niceLong(curDay)}</span></button>${sh?`<button class="hud-sh ${sh.diff>=0?'up':'dn'}" onclick="stMode='progress';go('evolve')" aria-label="Your Shadow is level ${sh.lvl}, ${sh.diff>=0?`${sh.diff} XP behind you`:`${-sh.diff} XP ahead of you`}"><small>SHADOW</small><b class="num">${sh.diff>=0?'+':'−'}${shk(Math.abs(sh.diff))}</b></button>`:''}</div>
       <button class="tdc-xp" onclick="go('evolve')" aria-label="${mx?'Max level':`${Math.max(0,need-xp)} XP to level ${lvl+1}`}"><em class="num">LV${lvl}</em><i>${[...Array(20)].map((_,k)=>`<u class="${k<segs?'f':''}"></u>`).join('')}</i></button>
@@ -298,7 +297,6 @@ function vToday(){
     ${isToday?rpgStrip():''}
     <div class="wkdots" aria-label="This week">${dots.map(k=>`<button class="${dayActive(k)?'on':''} ${k===curDay?'cur':''}" ${k>TODAY?'disabled':''} onclick="curDay='${k}';render()" aria-label="${nice(k)}${dayActive(k)?', active':''}">${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</button>`).join('')}${isToday?'':`<button class="td-back" onclick="curDay=TODAY;render()">Today ›</button>`}</div>
   </div>
-  ${isToday?`<div class="quip say td-quip" id="quip" role="button" tabindex="0" data-hold="sage:${SAGE.indexOf(sageNow())}" style="cursor:pointer;transition:opacity .12s" onclick="sageNext()" title="Tap for another quote · hold to save">${sageHtml()}</div>`:''}
   ${wlGentle(curDay)?'<div class="wl-note">🌙 Gentle day — one card is enough.</div>':''}
   <div class="td-hh"><b>YOUR HAND <span class="num">${t3done}/3</span></b><span>tap a card to play it · ✎ to edit</span></div>
   <div class="td-hand">${(wlGentle(curDay)?d.top3.slice(0,1):d.top3).map((t,i)=>tdCard(t,i,W,w)).join('')}</div>
@@ -389,3 +387,10 @@ function t3Edit(i){ const d=ensureDay(curDay), t=d.top3[i], w=isoWeek(curDay), L
     <button class="btn good te-ok" onclick="t3Save(${i})">Save card</button></div>`); }
 function t3Set(i,k,v,el){ const d=ensureDay(curDay); d.top3[i][k]=d.top3[i][k]===v?'':v; el.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on')); if (d.top3[i][k]) el.classList.add('on'); commit({skipXp:true}); }
 function t3Save(i){ const d=ensureDay(curDay); d.top3[i].text=((document.getElementById('te-t')||{}).value||'').trim(); d.top3[i].when=((document.getElementById('te-w')||{}).value||'').trim(); commit({skipXp:true}); gSheetClose(); render(); }
+
+/* b372: the portrait frame upgrades with your level; the quote lives behind a 💬 on your picture */
+function frTier(l){ return l>=30?'L':l>=15?'E':l>=5?'R':'C'; }
+function quotePop(el){ const was=document.getElementById('qpop'); if (was){ was.remove(); if (was.dataset.k===String(SAGE.indexOf(sageNow()))) { sageNext(); } }
+  const q=sageNow(), r=el.getBoundingClientRect(), m=document.createElement('div'); m.id='qpop'; m.dataset.k=String(SAGE.indexOf(q)); m.className='qpop'; m.setAttribute('data-hold','sage:'+SAGE.indexOf(q));
+  m.innerHTML=sageHtml(); m.style.left=Math.max(10,Math.min(innerWidth-290,r.left-8))+'px'; m.style.top=(r.bottom+8)+'px'; m.onclick=()=>m.remove(); document.body.appendChild(m);
+  clearTimeout(quotePop.t); quotePop.t=setTimeout(()=>m.remove(),7000); }

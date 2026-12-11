@@ -151,14 +151,14 @@ function hexPts(n, r, vals){ return vals.map((v,i)=>{ const a=-Math.PI/2+i*2*Mat
 function statSheetOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:clamp((xp-lo)/Math.max(1,hi-lo),0,1);
   const V=STATS.map(([k,,n,src])=>({k,n,src,v:Math.round(+statNow(k)||0)})), mx=Math.max(10,...V.map(x=>x.v)), top=V.reduce((a,b)=>b.v>a.v?b:a,V[0]), low=V.reduce((a,b)=>b.v<a.v?b:a,V[0]);
   const av=(()=>{ try { return charAnim(120)||avatarSVG(stg, moodFor(TODAY), 120, S.evo||{}); } catch(e){ return ''; } })(), R=48;
-  gSheet(`<div class="cs td1">
-    <div class="cs-top"><div class="cs-pic" style="--ringc:${ringCss(lv)}">${av}</div>
+  gSheet(`<div class="cs cs2 td1">
+    <div class="cs-top"><div class="cs-pic hud-pic fr-${frTier(lv)}" style="--ringc:${ringCss(lv)}">${av}</div>
       <div class="cs-id"><b class="cs-n">${esc((ME.name||'Tega').toUpperCase())}</b><span class="cs-t">${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</span><span class="cs-lv">LV <span class="num">${lv}</span></span>
         <i class="cs-xp"><u style="width:${Math.round(pct*100)}%"></u></i><small class="num">${lv>=MAXLVL?'MAX LEVEL':`${(hi-xp).toLocaleString()} XP TO LV ${lv+1}`}</small></div></div>
-    <div class="cs-sts">${V.map(x=>`<div class="cs-s ${x===top&&x.v?'top':''}">${pxImg('st_'+x.k.toLowerCase(),'cs-ic')}<div class="cs-sm"><b>${x.k}<small>${esc(x.n)}</small></b><i><u style="width:${Math.round(x.v/mx*100)}%"></u></i><em>${esc(x.src)}</em></div><span class="num">${x.v}</span></div>`).join('')}</div>
-    <div class="cs-hex"><svg viewBox="-70 -70 140 140" aria-hidden="true"><polygon points="${hexPts(6,R,[1,1,1,1,1,1])}" class="h0"/><polygon points="${hexPts(6,R,[.5,.5,.5,.5,.5,.5])}" class="h0"/>
-      <polygon points="${hexPts(6,R,V.map(x=>Math.max(.06,x.v/mx)))}" class="h1"/>${V.map((x,i)=>{ const a=-Math.PI/2+i*Math.PI/3; return `<text x="${(Math.cos(a)*62).toFixed(1)}" y="${(Math.sin(a)*62+3).toFixed(1)}">${x.k}</text>`; }).join('')}</svg>
-      <p>Built on <y>${top.k}</y>. ${low.v<top.v?`<y>${low.k}</y> is your weak side — ${esc(low.src.toLowerCase())}.`:'Evenly built.'}</p></div>
+    <div class="cs-hex"><svg viewBox="-82 -74 164 148" aria-label="Class stats"><polygon points="${hexPts(6,R,[1,1,1,1,1,1])}" class="h0"/><polygon points="${hexPts(6,R,[.5,.5,.5,.5,.5,.5])}" class="h0"/>
+      <polygon points="${hexPts(6,R,V.map(x=>Math.max(.06,x.v/mx)))}" class="h1"/>${V.map((x,i)=>{ const a=-Math.PI/2+i*Math.PI/3, cx=Math.cos(a)*64, cy=Math.sin(a)*60; return `<text x="${cx.toFixed(1)}" y="${(cy-1).toFixed(1)}" class="${x===top&&x.v?'tp':''}">${x.k}</text><text x="${cx.toFixed(1)}" y="${(cy+10).toFixed(1)}" class="v ${x===top&&x.v?'tp':''}">${x.v}</text>`; }).join('')}</svg>
+      <p>Built on <y>${top.k}</y>.${low.v<top.v?` Weak side: <y>${low.k}</y>.`:''}</p></div>
+    <div class="cs-sts">${V.map(x=>`<div class="cs-s ${x===top&&x.v?'top':''}" title="${esc(x.src)}">${pxImg('st_'+x.k.toLowerCase(),'cs-ic')}<b>${x.k}</b><span class="num">${x.v}</span><i><u style="width:${Math.round(x.v/mx*100)}%"></u></i></div>`).join('')}</div>
     <div class="cs-btns"><button onclick="profileOpen()">CARD &amp; COLLECTION ›</button><button onclick="gSheetClose();charGo('skills')">SKILLS ›</button></div></div>`); }
 function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:clamp((xp-lo)/Math.max(1,hi-lo),0,1);
   const V=STATS.map(([k])=>[k,statNow(k)]), mx=Math.max(10,...V.map(v=>v[1])), top=Math.max(...V.map(v=>v[1])), R=44, cur=titleNow(), T=titlesAll().filter(t=>t[2]), TC=trophyCards(), se=season();
