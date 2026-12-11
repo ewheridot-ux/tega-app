@@ -1,0 +1,8 @@
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1552.3,"total":2719.5}}
+scene int_bestiary (400, 300) 1
+scene int_camp (400, 300) 1
+scene int_treasury (400, 300) 1
+image npc_scholar (64, 64) 1
+image npc_marshal (64, 64) 1
+image npc_banker (64, 64) 1
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1474.3,"total":2719.5}}
