@@ -311,4 +311,22 @@
 #app .yr-s.now{box-shadow:inset 0 0 0 3px var(--c-gold),0 0 12px #ffd36b88,0 3px 0 var(--c-ink)!important} #app .yr-s.now em{background:var(--c-gold)!important}
 #app .yr-s.fut{filter:saturate(.4) brightness(.75)!important}
 }
+/* b379: 5-Year */
+@layer override{
+#app .vs-hero{position:relative!important;display:grid!important;grid-template-columns:56px 1fr!important;gap:12px!important;align-items:center!important;margin:6px 0 4px!important;padding:12px!important;background:linear-gradient(90deg,#07040af0 30%,#07040a99),var(--bg) center/cover!important;image-rendering:pixelated!important;box-shadow:inset 0 0 0 2px var(--c-gold),inset 0 0 0 4px var(--c-ink),0 4px 0 var(--c-ink),0 0 16px #ffd36b44!important}
+#app .vs-cr{font-size:40px!important;line-height:1!important;text-align:center!important;filter:drop-shadow(0 0 8px #ffd36b)!important}
+#app .vs-bt{display:flex!important;flex-direction:column!important;gap:6px!important;min-width:0!important}
+#app .vs-bt small{font:7px/1 var(--f-label)!important;color:var(--c-gold)!important}
+#app textarea.vs-st{all:unset!important;box-sizing:border-box!important;width:100%!important;min-height:52px!important;field-sizing:content!important;font:14px/1.2 var(--f-title)!important;color:#fff!important;text-shadow:2px 2px 0 var(--c-ink)!important;white-space:pre-wrap!important}
+#app textarea.vs-st::placeholder{color:var(--c-muted)!important;font:16px/1.1 var(--f-msg)!important;text-shadow:none!important}
+#app .vs-seg u{background:#2a2038!important} #app .vs-seg u.g{background:var(--c-gold)!important}
+#app .vs-bt em{font:14px/1 var(--f-msg)!important;font-style:normal!important;color:var(--c-text-soft)!important}
+#app .vs-w{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
+#app .vs-t{height:96px!important}
+#app .vs-ic{position:absolute!important;left:0!important;right:0!important;top:10px!important;display:flex!important;justify-content:center!important;font:26px/1 var(--f-title)!important;color:var(--c-good)!important}
+#app .vs-ic svg,#app .vs-ic img{width:44px!important;height:44px!important}
+#app .vs-t.lock .vs-ic{font-size:22px!important}
+#app .vs-m .sb-ft span{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#app .vs-m{min-height:78px!important} #app .vs-m .sb-art{min-height:78px!important}
+}
 /* @css-insert: new style blocks go right above this line */

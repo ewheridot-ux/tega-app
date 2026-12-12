@@ -9,3 +9,4 @@ b375: page-week
 b376: page-week, page-quarter, page-today, page-year, page-vision
 b377: page-quarter
 b378: page-year
+b379: page-vision

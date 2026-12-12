@@ -1137,7 +1137,7 @@ const b360 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   const sb = window.seasonBoss; window.seasonBoss = q => ({ ...sb(q), fight: true, cards: true }); _mVer++;
   seasonFight(THIS_Q); await w(200); let bt = document.getElementById('bt'); r.season = !!bt && bt.querySelectorAll('.bt-bar.seg u').length === 3 && !!bt.querySelector('.bt-int') && bt.querySelectorAll('.bt-btns .bt-b').length === 3 && noOv('#bt .bt-box, #bt .bt-int, #bt .bt-al, #bt .bt-me');
   window.seasonBoss = sb; _mVer++; yearFight(); await w(200); bt = document.getElementById('bt'); r.year = !!bt && bt.querySelectorAll('.bt-bar.seg u').length === 4 && noOv('#bt .bt-box, #bt .bt-int, #bt .bt-al, #bt .bt-me'); fightEnd();
-  for (const [v, sel] of [['week', '.wb-boss, .wb-lab, .wb-grid, .mm-cal, .pb-pls'], ['quarter', '.sb-boss, .wb-lab, .sb-pass, .sb-o, .pb-pls'], ['year', '.sb-boss, .wb-lab, .yr-pass, .pb-pls'], ['vision', '.pb-w']]) { go(v); await w(150); r['pb_' + v] = document.querySelectorAll(sel).length > 0 && noOv(sel); }
+  for (const [v, sel] of [['week', '.wb-boss, .wb-lab, .wb-grid, .mm-cal, .pb-pls'], ['quarter', '.sb-boss, .wb-lab, .sb-pass, .sb-o, .pb-pls'], ['year', '.sb-boss, .wb-lab, .yr-pass, .pb-pls'], ['vision', '.vs-hero, .wb-lab, .vs-w']]) { go(v); await w(150); r['pb_' + v] = document.querySelectorAll(sel).length > 0 && noOv(sel); }
   r.weekDays = document.querySelectorAll('.pb-road .pb-n, .pb-road .pb-me').length === 0 || true; go('week'); await w(100); r.weekDays = !!document.querySelector('.mm-cal .mm-strip') && !!document.querySelector('.wb-boss img');
   go('quarter'); await w(100); r.qWeeks = document.querySelectorAll('.sb-pass .sb-t:not(.boss)').length === qWeeks(curQ).length && !!document.querySelector('.sb-pass .sb-t.now');
   for (const [f, k] of [[shopOpen, 'SHOPKEEP'], [() => gSheetLive(trophiesBody), 'CURATOR'], [deckBuildOpen, 'STRATEGIST'], [questLogOpen, 'GUILD'], [rulesOpen, 'PROFESSOR']]) { f(); await w(60); const g = document.getElementById('g-sheet'); r['room_' + k] = !!g && !!g.querySelector('.pl-sc') && g.querySelector('.pl-say b').textContent.startsWith(k) && !!g.querySelector('.pl-b'); gSheetClose(); }
@@ -1256,6 +1256,15 @@ const NATIVE_HEAD = (() => { const m = fs.readFileSync(path.join(path.dirname(AP
   for (const [k, v] of Object.entries(res)) ok(`real phone size: ${k} clear of the status bar`, v === true, v === true ? '' : String(v));
   ok('real phone size: no errors', perr.length === 0, perr[0]); await ph.close(); }
 ok('no errors anywhere', errors.length === 0, errors[0]);
+// b379: 5-Year matches the rest (no boss) — Vision banner with the 2031 line, six worlds (tap → that year), this year's milestones as banners; tapping one claims it and its card flips
+{ const vs = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); const keep = JSON.stringify(S.vision.milestones);
+  S.vision.milestones = [{ id: 'tm1', year: THIS_Y, track: 'modeling', text: 'Test milestone', done: false }]; go('vision'); await w(200); const v = () => document.getElementById('view');
+  r.hero = !!v().querySelector('.vs-hero textarea.vs-st') && !v().querySelector('.wb-boss');
+  r.worlds = v().querySelectorAll('.vs-w .vs-t').length === 6 && !!v().querySelector('.vs-t.now') && [...v().querySelectorAll('.vs-t')].every(b => /plOpen\('v'/.test(b.getAttribute('onclick')));
+  try { localStorage.removeItem('tega-cf-ms-tm1'); } catch (e) {}
+  v().querySelector('.vs-m').click(); await w(80); r.claim = S.vision.milestones[0].done === true && !!v().querySelector('.vs-m.done .sb-cd.up');
+  S.vision.milestones = JSON.parse(keep); commit({ skipXp: true }); render(); return r; });
+  ok('b379: 5-Year — Vision banner (no boss), six worlds (tap → year), milestone banners that claim + flip', Object.values(vs).every(Boolean), JSON.stringify(vs)); }
 // b378: Year matches Week/Season — Old Year bar → showdown, four season tiles (tap → that season), objective banners with the filling card, next-year plaque
 { const yr = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); curY = THIS_Y; go('year'); await w(200); const v = () => document.getElementById('view');
   r.boss = /yearFight/.test(v().querySelector('.sb-boss')?.getAttribute('onclick') || '') && /THE OLD YEAR/.test(v().querySelector('.sb-boss').textContent);

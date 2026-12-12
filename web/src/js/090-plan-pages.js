@@ -197,13 +197,7 @@ function vVision(){
       ${addFold('ms'+y,'Milestone',`<form class="inline" onsubmit="return addMilestone(event,'${y}')" data-vy="1"><select class="inp" style="width:auto">${TRACKS.map(t=>`<option value="${t.key}">${t.icon}</option>`).join('')}</select><input class="inp" placeholder="milestone for ${y}" required><button class="btn ghost sm">+</button></form>`)}
     </details>`).join('')}
   </div>`;
-  return `${pbHead('THE CAMPAIGN','2026 → 2031','one world per year · beat its milestones to open the next')}
-  <div class="card sec pb-vis">
-    <div class="tag">THE VISION · 2031</div>
-    <textarea class="inp pb-vt" rows="2" placeholder="✎ Tap to write where you'll be in 2031" style="font-size:18px;font-weight:600;background:transparent;border:0;padding:6px 0;min-height:56px" onchange="S.vision.statement=this.value;commit({skipXp:true})">${esc(S.vision.statement)}</textarea>
-    ${bar(done/Math.max(1,ms.length),'var(--gold)')}
-  </div>
-  ${pbFive()}${(()=>{ const yi=years.indexOf(THIS_Y), yo=years.filter((y,i)=>i<=Math.max(0,yi)).length; window.__pbY=THIS_Y; return pbTiles([[`${done}/${ms.length}`,'MILESTONES','#ffd36b'],[`${yo}/${years.length}`,'WORLDS OPEN','#7dffa8'],[String(Math.max(0,+years[years.length-1]-+THIS_Y)),'YEARS LEFT','#6cc6ff']])+pbInline('v',()=>vVision()); })()}`;   /* b365: map · tiles · this year's milestones */
+  return vsPage(ms,years,done);   /* b379: Vision — the 2031 banner · six worlds · this year's milestones as banners */
 }
 function toggleMilestone(id){ const m=S.vision.milestones.find(m=>m.id===id); m.done=!m.done; commit(); if(m.done){ toast('🗺️ Milestone done. +200 XP'); confetti(); } }
 function delMilestone(id){ S.vision.milestones=S.vision.milestones.filter(m=>m.id!==id); commit({skipXp:true}); }
@@ -262,3 +256,21 @@ function yrPage(y,Y){ const YB=yearBoss(y), N=['FROST','BLOOM','HEAT','HARVEST']
   const obj=rows.length?rows.map(r=>sbObj(r,el,`plOpen('y','${y}')`)).join(''):`<button class="wb-empty td1" onclick="openOkrSug('${y}')">No yearly objectives yet — see suggestions ›</button>`;
   return `${nav}${boss}${seas}<div class="wb-lab td1"><b>YEAR OBJECTIVES</b><span>${nB?`${nB} behind`:rows.length?'all on pace':''}</span><button class="wb-ed" onclick="plOpen('y','${y}')">EDIT</button></div>${obj}
     <div class="pb-pls">${pbPlaque('NEXT YEAR', String(+y+1), `openOkrSug('${+y+1}')`)}</div>`; }
+
+/* b379: 5-Year, same game as the other pages but no boss: the Vision banner (your 2031 line, milestones won), six worlds (cleared / now / open / locked),
+   this year's milestones as banners — tap one to claim it and its card flips. */
+function vsPage(ms,years,done){ const BG=['bg_harvest','bg_frost','bg_bloom','bg_heat','arena_night','arena_forest'], yi=Math.max(0,years.indexOf(THIS_Y));
+  const open=i=>years[i]<=THIS_Y||years.slice(0,i).every(z=>{ const l=ms.filter(m=>m.year===z); return !l.length||l.every(m=>m.done); });
+  const tot=Math.max(1,ms.length), seg=Math.min(12,tot), stmt=S.vision.statement||'';
+  const hero=`<div class="vs-hero td1" style="${PXW.arena_forest?`--bg:url(${PXW.arena_forest.src})`:''}"><span class="vs-cr">👑</span><span class="vs-bt"><small>THE VISION · 2031</small>
+    <textarea class="vs-st" rows="3" placeholder="✎ Tap to write where you’ll be in 2031" onchange="S.vision.statement=this.value;commit({skipXp:true})">${esc(stmt)}</textarea>
+    <i class="sb-seg vs-seg">${[...Array(seg)].map((_,k)=>`<u class="${k<Math.round(done/tot*seg)?'g':''}"></u>`).join('')}</i><em>${done}/${ms.length} milestone${ms.length===1?'':'s'} won · ${Math.max(0,2031-+THIS_Y)} years to go</em></span></div>`;
+  const worlds=`<div class="wb-lab td1"><b>SIX WORLDS</b><span>clear a year’s milestones to open the next</span></div><div class="vs-w td1">${years.map((y,i)=>{ const L=ms.filter(m=>m.year===y), d=L.filter(m=>m.done).length, op=open(i), now=y===THIS_Y, last=i===years.length-1, clr=L.length&&d===L.length&&y<THIS_Y, bg=(PXW[BG[i]]||{}).src||'';
+      return `<button class="yr-s vs-t ${now?'now':clr?'won':op?'':'fut lock'}" onclick="plOpen('v','${y}')" aria-label="${y} milestones" style="${bg?`--bg:url(${bg})`:''}"><span class="vs-ic">${now?meArt(44):last?'👑':!op?'🔒':clr?'✓':''}</span><b>${last?'VISION ':'WORLD '+(i+1)+' · '}${y}</b><em>${now?'NOW':!op?'LOCKED':clr?'CLEARED':L.length?`${d}/${L.length}`:'OPEN'}</em></button>`; }).join('')}</div>`;
+  const L=ms.filter(m=>m.year===THIS_Y);
+  const row=m=>{ const ic=(PXW['cart_'+(T3_ART[m.track]||'main')]||{}).src||'', area=(TRACKS.find(t=>t.key===m.track)||{}).name||m.track||'', fl=m.done&&sbFlipOnce('ms-'+m.id), o=!m.done&&(S.quarters[THIS_Q]?.objectives||[]).find(o=>o.track===m.track);
+    return `<button class="sb-o vs-m td1 ${m.done?'done':''}" onclick="toggleMilestone('${m.id}')" aria-label="${esc(m.text)}">${ic?`<img class="sb-art" src="${ic}" alt="">`:'<i class="sb-art"></i>'}<span class="sb-bd"><span class="sb-ar">${esc(String(area).toUpperCase())}</span><span class="sb-tl">${esc(String(m.text).toUpperCase())}</span><span class="sb-ft"><span>${m.done?'card earned':o?`fed by ${THIS_Q}: ${esc(o.title)} · ${Math.round(objPct(o)*100)}%`:'tap when it’s done'}</span></span></span>
+      <span class="sb-cd ${m.done?'up':''} ${fl?'flip':''}" style="--p:${m.done?100:0}%" aria-hidden="true"><span class="sb-cb"><i class="sb-fill"></i><i class="sb-gem">${m.done?'':'?'}</i></span>${m.done?`<span class="sb-cf">${ic?`<img src="${ic}" alt="">`:''}<i>★</i></span>`:''}</span></button>`; };
+  return `${pbHead('THE CAMPAIGN','2026 → 2031','one world per year')}${hero}${worlds}
+    <div class="wb-lab td1"><b>${THIS_Y} MILESTONES</b><span class="num">${L.filter(m=>m.done).length}/${L.length}</span><button class="wb-ed" onclick="plOpen('v','${THIS_Y}')">EDIT</button></div>
+    ${L.length?L.map(row).join(''):`<button class="wb-empty td1" onclick="plOpen('v','${THIS_Y}')">No milestones for ${THIS_Y} yet — add one ›</button>`}`; }
