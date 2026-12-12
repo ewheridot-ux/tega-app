@@ -319,7 +319,7 @@ function charSkillsTab(){ const a=AREAS.some(x=>x.k===skArea)?skArea:AREAS[0].k;
     <div class="card sec ch-sk"><div class="row between" style="align-items:baseline;margin-bottom:10px"><div><b style="font-size:17px">${esc(A.n)}</b> <span class="sub">LV ${A.lvl} · ${esc(A.rank||'')}</span></div>${go?`<button class="linkbtn" onclick="go('${go}')">Go to ${esc(A.n==='Social'?'Circle':A.n.split(' ')[0])} ›</button>`:''}</div>
       ${featBar(a)}${tTree(a)}</div>${gForgeStrip(a)}
     ${areaExtra(a)}
-    ${cls?`<div class="card sec"><div class="hdr"><h2>Class · ${THIS_Q}</h2><span class="chip">${cls.ic} ${cls.name}</span></div><div class="sub">${esc(cls.sig)}</div>${cq?`<div class="row between" style="font-size:13px;margin-top:8px"><span>🗡️ Class quest · ${esc(cq.label)}</span><b class="num">${cq.n}/${cq.target}</b></div>`:''}<div class="help" style="margin-top:6px">From next quarter your gear sets do this job — wear all 6 of one set for its class.</div></div>`:''}`; }
+    ${cls?`<div class="card sec"><div class="hdr"><h2>Class · ${THIS_Q}</h2><span class="chip">${cls.ic} ${cls.name}</span></div><div class="sub">${esc(cls.sig)}</div>${cq?`<div class="row between" style="font-size:13px;margin-top:8px"><span>🗡️ Class quest · ${esc(cq.label)}</span><b class="num">${cq.n}/${cq.target}</b></div>`:''}<div class="help" style="margin-top:6px">From next season your gear sets do this job — wear all 6 of one set for its class.</div></div>`:''}`; }
 /* b331: Look is one screen — your evolutions as a row of nine (picked ones show, the next one glows; tap any to see its three looks),
    then rings and backgrounds. The old Build/Style split and the route builder are gone. */
 function charLookTab(){ chMode='custom'; ME_MERGED=true; try { return lookEvo()+vCharacter(); } finally { ME_MERGED=false; } }
@@ -373,7 +373,7 @@ function backupCard(){
     <div class="row" style="gap:6px"><button class="btn sm" onclick="backupSave()">Save backup file</button><label class="btn ghost sm" style="cursor:pointer">Restore from file<input type="file" accept=".json,application/json" style="display:none" onchange="backupPick(this)"></label><button class="btn ghost sm" onclick="exportJson()">Copy</button></div></div>`;
 }
 
-/* ---------- activity log: posts, proposals, outreach → feed the quarter's goals ---------- */
+/* ---------- activity log: posts, proposals, outreach → feed the season's goals ---------- */
 const safeUrl = u => { u=(u||'').trim(); return /^https?:\/\//i.test(u) ? u : ''; };
 const LOGK = {
   post:{label:'Post', icon:'📱', a:'Platform', opts:['TikTok','Instagram','Instagram collab','YouTube','Other'], b:'Link (optional)'},

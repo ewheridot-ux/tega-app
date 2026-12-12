@@ -4238,7 +4238,7 @@ html body #app .topbar button.iconbtn{color:var(--c-text)!important} html body #
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b382';
+const BUILD='b383';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -4269,7 +4269,7 @@ if (!PXW.me_walk && PXW.town0_se_walk){ PXW.me_walk=PXW.town0_se_walk; PXW.me_si
 /* ===================== helpers ===================== */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad = n => String(n).padStart(2,'0');
-let CARD_START='2026-12-09', WEEKLY_START='2026-12-07'; const SEASON_CARDS='2026-Q4';   /* b348: boss hits become cards from this day; season bosses are fought from this quarter */
+let CARD_START='2026-12-09', WEEKLY_START='2026-12-07'; const SEASON_CARDS='2026-Q4';   /* b348: boss hits become cards from this day; season bosses are fought from this season */
 const dkey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parseD = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d); };
 const addDays = (k,n) => { const d = parseD(k); d.setDate(d.getDate()+n); return dkey(d); };
@@ -4491,7 +4491,7 @@ function deriveAll(){
   try { sbossSync(); } catch(e){}
   _mVer++;   // b298: deriveAll changes data, so numbers cached while it ran start fresh
 }
-// the season boss falls once 70% of the quarter's key results are hit — checked after every goal sync, recorded for good
+// the season boss falls once 70% of the season's key results are hit — checked after every goal sync, recorded for good
 function sbossSync(){ if (!richness(S)) return; const R=R_(); for (const q of seasonsSeen()){ if (q>=SEASON_CARDS) continue; const SB=seasonBoss(q); if (SB.hp>0 && SB.hits>=SB.need){ R.sboss ||= {}; if (!R.sboss[q]){ R.sboss[q]=TODAY; setTimeout(()=>{ confetti(); toast(`💀 ${SB.n} defeated — season trophy + 300 XP`); },500); } chestGive('sb:'+q, `${SB.n} defeated`, 3); } } }
 function commit(opts={}){
   _mVer++; try { undoCapture(opts); } catch(e){}
@@ -4668,7 +4668,7 @@ const BADGES = [
   {key:'rolled',name:'Rolled Over',icon:'🏦',hint:(ME.employer+" 401(k) lands at "+ME.broker),manual:true},
   {key:'pro',name:'Hired a Pro',icon:'🤝',hint:'CPA engaged before Jan 31',manual:true},
   {key:'friend',name:'Friend Builder',icon:'🫂',hint:'3 people hung out with twice',manual:true},
-  {key:'closer',name:'Quarter Closer',icon:'🏁',hint:'Quarterly review done on time',auto:()=>Object.values(S.quarters).some(q=>q.review?.closed)},
+  {key:'closer',name:'Season Closer',icon:'🏁',hint:'Season review done on time',auto:()=>Object.values(S.quarters).some(q=>q.review?.closed)},
   {key:'milestone',name:'Future Proof',icon:'🗺️',hint:'First 5-year milestone done',auto:()=>S.vision.milestones.some(m=>m.done)},
   {key:'boss1',name:'Boss Slayer',icon:'👹',hint:'Clear your first Boss quest',auto:()=>(S.quests||[]).some(q=>q.done&&q.size==='B')},
   {key:'quests50',name:'Quest Grinder',icon:'🗡️',hint:'50 quests cleared',auto:()=>(S.quests||[]).filter(q=>q.done).length>=50,prog:()=>[(S.quests||[]).filter(q=>q.done).length,50]},
@@ -4678,7 +4678,7 @@ const BADGES = [
   {key:'s_fish',name:'Big Fish',icon:'🐋',hint:'A single check of $10,000 or more landed',secret:true,auto:()=>S.money.checks.some(c=>c.got&&c.amt>=10000&&(c.gotOn||c.d)>='2026-10-05')},
   {key:'s_long',name:'Marathon',icon:'⏳',hint:'One bench session over three hours',secret:true,auto:()=>(S.datum?.prototypes||[]).some(p=>(p.log||[]).some(l=>l.kind==='session'&&(+l.mins||0)>=180))},
 ];
-const BADGE_MYST = {first:'Show up once.',streak7:'Seven sunrises, none skipped.',streak30:'A month without blinking.',review4:'Four Sundays, phone on the table.',gym4:'Iron. Three times. Four weeks.',post4:'Be seen twice a week for a month.',fullstack:'One Sunday where nothing is starving.',wins25:'Twenty-five receipts.',kr1:'Finish one thing you promised the quarter.',ef:'Six months of breathing room.',tax:'Pay the man in January.',closer:'End a chapter on time.',milestone:'Touch the five-year line.',boss1:'Kill something big.',quests50:'Fifty small fights.'};
+const BADGE_MYST = {first:'Show up once.',streak7:'Seven sunrises, none skipped.',streak30:'A month without blinking.',review4:'Four Sundays, phone on the table.',gym4:'Iron. Three times. Four weeks.',post4:'Be seen twice a week for a month.',fullstack:'One Sunday where nothing is starving.',wins25:'Twenty-five receipts.',kr1:'Finish one thing you promised the season.',ef:'Six months of breathing room.',tax:'Pay the man in January.',closer:'End a chapter on time.',milestone:'Touch the five-year line.',boss1:'Kill something big.',quests50:'Fifty small fights.'};
 function evalBadges(){ const newly=[]; for(const b of BADGES){ if(!b.auto) continue; const ok=b.auto(); if(!S.badges[b.key] && ok){ S.badges[b.key]=TODAY; newly.push(b);} } return newly; }
 
 /* ===================== celebration ===================== */
@@ -5137,7 +5137,7 @@ function syncDatumKRs(){ // Datum numbers → quarter KRs
 
 /* ===================== Side hustle (b255): a whole area waiting for you to decide what it is ===================== */
 function ensureHustle(){ if (!S.hustle) S.hustle={name:'Side Hustle', icon:'🚀', log:[], ships:[], income:[], since:TODAY}; const H=S.hustle; H.log ||= []; H.ships ||= []; H.income ||= []; return H; }
-// first time only: one starter goal this quarter + a weekly goal, so it has goals like every other area (both editable / deletable)
+// first time only: one starter goal this season + a weekly goal, so it has goals like every other area (both editable / deletable)
 function hustleSeed(){ if (S.hustleOff) return; const H=ensureHustle(); if (H.seeded) return; H.seeded=TODAY;
   const Q=S.quarters?.[THIS_Q]; if (Q && !Q.objectives.some(o=>o.track==='hustle')) Q.objectives.push({id:uid(), track:'hustle', title:'Pick my side hustle and get it moving', why:'An extra income stream that isn’t modeling or Datum — try it before committing.', done:'Decided what it is, put real hours in, shipped something.', krs:[
     {id:uid(), text:'Side hustle hours', target:20, current:0, unit:'', src:'hustlehrs', base:0},
@@ -5157,7 +5157,7 @@ function vHustle(){ const H=ensureHustle(); hustleSeed(); const [qs]=qRange(THIS
   const feed=[...H.log.map(x=>({d:x.d, k:'log', id:x.id, t:`${fmtMins(+x.mins||0)}${x.note?' · '+x.note:''}`, ic:'🛠️'})), ...H.ships.map(x=>({d:x.d, k:'ships', id:x.id, t:`Shipped: ${x.text}`, ic:'📦'})), ...H.income.map(x=>({d:x.d, k:'income', id:x.id, t:`${money0(+x.amt||0)}${x.note?' · '+x.note:''}`, ic:'💸'}))].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,12);
   return `<div class="card sec hz-hero" style="box-shadow:inset 0 3px 0 var(--hustle)"><div class="row between" style="align-items:flex-start;flex-wrap:wrap;gap:8px"><div style="min-width:0"><div class="tag" style="color:var(--hustle)">Side hustle</div><h2 style="margin:2px 0 0">${esc(H.icon)} ${esc(H.name)}</h2><div class="sub" style="font-size:12.5px">${last?`last session ${nice(last.d)}`:'not started yet'}${H.name==='Side Hustle'?' · rename it once you decide':''}</div></div>
       <details class="hz-ren"><summary class="btn ghost sm">Rename</summary><form class="row" style="gap:6px;margin-top:8px;flex-wrap:nowrap" onsubmit="event.preventDefault();return hzName(this)"><input class="inp" name="ic" style="width:48px;flex:none;padding-left:4px;padding-right:4px;text-align:center" value="${esc(H.icon)}" aria-label="Icon"><input class="inp" name="n" value="${esc(H.name)}" style="flex:1 1 0;width:0;min-width:0" aria-label="Name"><button class="btn sm" style="flex:none">Save</button></form></details></div>
-    <div class="hz-st">${[[hQ,'h this quarter'],[sh,'shipped'],[money0(inc),'earned '+THIS_Y]].map(([v,l])=>`<div><b class="num">${v}</b><small>${l}</small></div>`).join('')}</div></div>
+    <div class="hz-st">${[[hQ,'h this season'],[sh,'shipped'],[money0(inc),'earned '+THIS_Y]].map(([v,l])=>`<div><b class="num">${v}</b><small>${l}</small></div>`).join('')}</div></div>
   <div class="card sec"><div class="hdr"><h2>Log a session</h2></div><form class="hz-f" onsubmit="return hzLog(event)"><div class="seg" style="display:flex">${[30,60,90,120].map(m=>`<button type="button" class="${hzMins===m?'on':''}" style="flex:1" onclick="hzMins=${m};this.form.mins.value=${m};[...this.parentNode.children].forEach(b=>b.classList.toggle('on',b===this))">${fmtMins(m)}</button>`).join('')}</div>
       <div class="row" style="gap:6px;flex-wrap:nowrap"><input class="inp num" name="mins" type="number" min="5" max="720" value="${hzMins}" style="width:76px" aria-label="Minutes"><input class="inp" name="note" placeholder="what you worked on" style="flex:1;min-width:0"><input type="hidden" name="d" value="${TODAY}"><button class="btn sm">Log</button></div></form>
     <form class="row" style="gap:6px;margin-top:10px;flex-wrap:nowrap" onsubmit="return hzShip(event)"><input class="inp" name="t" placeholder="📦 shipped something?" style="flex:1;min-width:0"><button class="btn ghost sm">Ship</button></form>
@@ -5178,7 +5178,7 @@ function vProject(x){ const P=projStore(x), [qs]=qRange(THIS_Q), ys=THIS_Y+'-01-
   const feed=[...P.log.map(e=>({d:e.d, k:'log', id:e.id, t:`${fmtMins(+e.mins||0)}${e.note?' · '+e.note:''}`, ic:'🛠️'})), ...P.ships.map(e=>({d:e.d, k:'ships', id:e.id, t:`Shipped: ${e.text}`, ic:'📦'})), ...P.income.map(e=>({d:e.d, k:'income', id:e.id, t:`${money0(+e.amt||0)}${e.note?' · '+e.note:''}`, ic:'💸'}))].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,12);
   const hk=x.link==='hustle';
   return `<div class="card sec"><div class="hdr"><h2>${esc(x.icon||'🛠️')} ${esc(x.name)}</h2><span class="sub">${x.hobby?'Hobby':'Project'}${last?` · last ${nice(last.d)}`:''}</span></div>
-    <div class="hz-st">${(x.hobby?[[hQ+'h','this quarter'],[P.log.filter(e=>e.d>=weekMonday(THIS_WEEK)).length,'sessions this week']]:[[hQ+'h','this quarter'],[sh,'shipped'],[money0(inc),'earned '+THIS_Y]]).map(([v,l])=>`<div><b class="num">${v}</b><small>${l}</small></div>`).join('')}</div>
+    <div class="hz-st">${(x.hobby?[[hQ+'h','this season'],[P.log.filter(e=>e.d>=weekMonday(THIS_WEEK)).length,'sessions this week']]:[[hQ+'h','this season'],[sh,'shipped'],[money0(inc),'earned '+THIS_Y]]).map(([v,l])=>`<div><b class="num">${v}</b><small>${l}</small></div>`).join('')}</div>
     <form class="hz-f" style="margin-top:12px" onsubmit="return projLog(event,'${x.id}')"><div class="seg" style="display:flex">${[30,60,90,120].map(m=>`<button type="button" class="${projMins===m?'on':''}" style="flex:1" onclick="projMins=${m};this.form.mins.value=${m};[...this.parentNode.children].forEach(b=>b.classList.toggle('on',b===this))">${fmtMins(m)}</button>`).join('')}</div>
       <div class="row" style="gap:6px;flex-wrap:nowrap"><input class="inp num" name="mins" type="number" min="5" max="720" value="${projMins}" style="width:76px" aria-label="Minutes"><input class="inp" name="note" placeholder="what you worked on" style="flex:1;min-width:0"><button class="btn sm">Log</button></div></form>
     ${x.hobby?'':`<form class="row" style="gap:6px;margin-top:10px;flex-wrap:nowrap" onsubmit="return projShip(event,'${x.id}')"><input class="inp" name="t" placeholder="📦 shipped something?" style="flex:1;min-width:0"><button class="btn ghost sm">Ship</button></form>
@@ -5998,7 +5998,7 @@ function vCreate(){ if (crMode==='learn'){ crMode='art'; lrTab='draw'; setTimeou
 /* ---------- datum logo (Tega's own mark), used as a mask so it takes the text colour ---------- */
 (()=>{ const st=document.createElement('style'); st.textContent='@layer legacy{.dlg{display:inline-block;background:currentColor;flex:none;vertical-align:middle}'+Object.entries(DLOGO).map(([k,v])=>`.dl-${k}{aspect-ratio:${v.r};-webkit-mask:url(${v.u}) center/contain no-repeat;mask:url(${v.u}) center/contain no-repeat}`).join('')+'}'; document.head.appendChild(st); })();
 const dlogo=(k,css)=>`<span class="dlg dl-${k}" role="img" aria-label="Datum" style="${css}"></span>`;
-/* ---------- seasons: each quarter has a theme and one limited background ---------- */
+/* ---------- seasons: each season has a theme and one limited background ---------- */
 const SEASON_T=[null,{name:'Frost',ic:'❄️',c:'#7fd0ff'},{name:'Bloom',ic:'🌸',c:'#ff8fc7'},{name:'Heat',ic:'☀️',c:'#ff9a3c'},{name:'Harvest',ic:'🍂',c:'#e8a23a'}];
 const SEASON_GOAL=1000;
 const SEASON_BG={
@@ -6266,7 +6266,7 @@ const SK_TREES={
   disc:{name:'Discipline',ic:'🔥',c:'#22c55e',ranks:['NPC','Showed Up','Locked In','Relentless','Machine','Him'],cap:['👑','Him','active',1500],lanes:[
     [['👟','Showed Up','active',1],['📆','Week Straight','streak',7],['🗓️','Thirty Days','active',30],['🌕','Month Straight','streak',30],['💯','Hundred Days','active',100],['⛓️','Sixty Straight','streak',60],['🏃','','active',200],['🔥','Hundred Straight','streak',100],['🎂','A Full Year','active',365],['🧱','','streak',200],['🗻','Two Years','active',730],['♾️','Year Straight','streak',365]],
     [['🌅','Early Bird','early',3],['🎯','Perfect Day','perfect',1],['☀️','','early',20],['🏹','Ten Perfect','perfect',10],['🏅','Perfect Week','pWeeks',1],['⚔️','Quest Runner','quests',10],['🎖️','','perfect',50],['🥇','','pWeeks',5],['🗡️','','quests',50],['💠','','perfect',150],['🏆','','pWeeks',15],['🛡️','','quests',150]],
-    [['🔁','First Reset','resets',1],['⏰','On Time','dls',3],['🧭','Reviewer','resets',4],['📌','','dls',10],['🗂️','Quarter Reviewed','resets',12],['🏁','','wins',25],['🌗','','resets',26],['📎','','dls',30],['🎂','Year Reviewed','resets',52],['🎉','','wins',150],['⏳','','resets',104],['📜','','resets',200]]]},
+    [['🔁','First Reset','resets',1],['⏰','On Time','dls',3],['🧭','Reviewer','resets',4],['📌','','dls',10],['🗂️','Season Reviewed','resets',12],['🏁','','wins',25],['🌗','','resets',26],['📎','','dls',30],['🎂','Year Reviewed','resets',52],['🎉','','wins',150],['⏳','','resets',104],['📜','','resets',200]]]},
   money:{name:'Money',ic:'💰',c:'#f5c542',ranks:['Broke','Paid','Buffered','Stable','Funded','Free'],cap:['👑','Free','net',250000],lanes:[
     [['💵','First Check','landed',1],['🧾','$5K In','income',5000],['📬','Five Checks','landed',5],['💸','$20K In','income',20000],['🗓️','Twelve Checks','landed',12],['💰','$50K In','income',50000],['📮','','landed',24],['🏦','$100K In','income',100000],['📫','','landed',40],['💎','$200K In','income',200000],['🗄️','','landed',60],['🏛️','$350K In','income',350000]],
     [['🪣','Split It','split',1],['📊','Tax Ready','tax',1000],['✂️','','split',3],['🛟','Cushion','ef',1000],['🧮','','tax',5000],['🛡️','','ef',5000],['🔪','Twelve Split','split',12],['🏛️','','tax',15000],['🏰','Six Months Safe','ef',15000],['⚖️','','split',30],['🧱','','ef',30000],['🗡️','','split',60]],
@@ -6864,7 +6864,7 @@ function vLearning(){ lrNewsLoad(); const SUB=lrSubs(), live=SUB.filter(x=>!x.ar
   const look=(LR_LOOKS.find(([k])=>k===(S.learnLook||'zine'))||LR_LOOKS[0])[1];
   const tile=(k,ic,l,v,f,w)=>`<button role="tab" aria-selected="${lrTab===k}" class="${lrTab===k?'on':''} ${w||''}" onclick="lrTab='${k}';render()"><i>${esc(ic)}</i><b class="num">${v}</b><span>${esc(l)}</span>${f==null?'':`<em><u style="width:${Math.round(Math.min(1,f)*100)}%"></u></em>`}</button>`;
   const subT=live.map(x=>{ const [n,t]=lrProg(x); return tile(x.id,x.icon||'✦',x.name,`${n}<small>/${t}</small>`,t?n/t:0).replace('<button ',`<button data-hold="lrsub:${x.id}" `); }).join('');
-  const goals=`<div class="card sec"><div class="hdr"><h2>Learning goals · ${THIS_Q}</h2><button class="btn ghost sm" onclick="curQ=THIS_Q;qAdd=true;qAddTrack='learning';go('quarter')">＋ Goal</button></div>${objs.length?objs.map(o=>`<button class="hz-o" onclick="curQ='${THIS_Q}';qOpen='${o.id}';go('quarter')"><span><b>${esc(o.title)}</b><small>${(o.krs||[]).map(k=>`${esc(k.text)} ${k.target===1?(krHit(k)?'✓':'—'):`${k.current||0}/${k.target}`}`).join(' · ')}</small></span><em class="num">${Math.round(objPct(o)*100)}%</em></button>`).join(''):'<div class="empty">No Learning goals this quarter.</div>'}</div>`;
+  const goals=`<div class="card sec"><div class="hdr"><h2>Learning goals · ${THIS_Q}</h2><button class="btn ghost sm" onclick="curQ=THIS_Q;qAdd=true;qAddTrack='learning';go('quarter')">＋ Goal</button></div>${objs.length?objs.map(o=>`<button class="hz-o" onclick="curQ='${THIS_Q}';qOpen='${o.id}';go('quarter')"><span><b>${esc(o.title)}</b><small>${(o.krs||[]).map(k=>`${esc(k.text)} ${k.target===1?(krHit(k)?'✓':'—'):`${k.current||0}/${k.target}`}`).join(' · ')}</small></span><em class="num">${Math.round(objPct(o)*100)}%</em></button>`).join(''):'<div class="empty">No Learning goals this season.</div>'}</div>`;
   const cur=live.find(x=>x.id===lrTab);
   setTimeout(()=>{ try { if (lrRankCheck()) commit({skipXp:true}); } catch(e){} },0);
   const body=lrTab==='goals'?goals:lrTab==='news'?lrNewsHtml():lrTab==='foryou'?lrForYouHtml():!cur?'':lrTree(cur)+lrInspo(cur)+(cur.kind==='datum'?dLearn(true):cur.kind==='draw'?vLearn():cur.kind==='project'?vProject(cur):lrCustom(cur));
@@ -7391,8 +7391,8 @@ const krHit = k => k.target && k.current>=k.target;
 function vQuarter(){
   const q=curQ, Q=S.quarters[q], [qs,qe]=qRange(q);
   const chN=Object.keys(S.quarters||{}).sort().indexOf(q)+1;
-  const nav=`${pbHead(`SEASON ${+q.slice(-1)} · ${['FROST','BLOOM','HEAT','HARVEST'][+q.slice(-1)-1]} · ${q.slice(0,4)}`,Q?`CHAPTER ${chN}`:q,'',`<button onclick="curQ=qShift(curQ,-1);qOpen=null;render()" aria-label="Previous quarter">‹</button><button onclick="curQ=qShift(curQ,1);qOpen=null;render()" aria-label="Next quarter">›</button>`)}${Q?`<input class="chap pb-chap" value="${esc(Q.chapter?.title||'')}" placeholder="✎ Tap to name this chapter" onchange="setChapter('${q}','title',this.value)" aria-label="Chapter title">`:''}`;
-  if(!Q) return (window.__pbSheet==='q'?'':nav+pbQuarter(q))+`<div class="card"><div class="empty">No goals yet for this quarter.</div><button class="btn good" style="width:100%;justify-content:center;margin-bottom:8px" onclick="openOkrSug('${q}')">💡 See suggested goals for ${q}</button><button class="btn ghost" onclick="newQuarter('${q}')">Write ${q} goals (copies the structure from last quarter)</button></div>`;
+  const nav=`${pbHead(`SEASON ${+q.slice(-1)} · ${['FROST','BLOOM','HEAT','HARVEST'][+q.slice(-1)-1]} · ${q.slice(0,4)}`,Q?`CHAPTER ${chN}`:q,'',`<button onclick="curQ=qShift(curQ,-1);qOpen=null;render()" aria-label="Previous season">‹</button><button onclick="curQ=qShift(curQ,1);qOpen=null;render()" aria-label="Next season">›</button>`)}${Q?`<input class="chap pb-chap" value="${esc(Q.chapter?.title||'')}" placeholder="✎ Tap to name this chapter" onchange="setChapter('${q}','title',this.value)" aria-label="Chapter title">`:''}`;
+  if(!Q) return (window.__pbSheet==='q'?'':nav+pbQuarter(q))+`<div class="card"><div class="empty">No goals yet for this season.</div><button class="btn good" style="width:100%;justify-content:center;margin-bottom:8px" onclick="openOkrSug('${q}')">💡 See suggested goals for ${q}</button><button class="btn ghost" onclick="newQuarter('${q}')">Write ${q} goals (copies the structure from last season)</button></div>`;
   const elapsed = clamp(daysBetween(qs,TODAY)/Math.max(1,daysBetween(qs,qe)),0,1), rv=Q.review||{}, gsTop = q===THIS_Q ? gsCard() : '';
   const rows = Q.objectives.map(o=>{ const p=objPct(o), gap=p-elapsed; return {o, p, gap, st: p>=1?'done':gap>=-.05?'on pace':gap>=-.2?'behind':'well behind'}; }).sort((a,b)=>(a.st==='done')-(b.st==='done') || a.gap-b.gap);
   const total = rows.length ? rows.reduce((s,r)=>s+r.p,0)/rows.length : 0;
@@ -7412,7 +7412,7 @@ function vQuarter(){
     return sbPage(q,Q,rows,elapsed,lastWeek); }   /* b376: Season pass — boss bar · a chest per week · objectives · plan + close */
   return gsTop + okrBanner(q,Q) + `
   <div class="card sec">
-    ${Q.theme?`<div class="tag" style="margin-bottom:4px">${esc(Q.theme)}</div>`:''}<div class="row between" style="align-items:baseline"><h2 class="num">${Math.round(total*100)}%</h2><span class="sub">${Math.round(elapsed*100)}% of the quarter gone</span></div>
+    ${Q.theme?`<div class="tag" style="margin-bottom:4px">${esc(Q.theme)}</div>`:''}<div class="row between" style="align-items:baseline"><h2 class="num">${Math.round(total*100)}%</h2><span class="sub">${Math.round(elapsed*100)}% of the season gone</span></div>
     <div class="pace" style="margin-top:8px"><div class="bar" style="height:8px"><b style="width:${Math.round(total*100)}%"></b></div><i style="left:${Math.round(elapsed*100)}%;height:14px"></i></div>
     <div class="row" style="gap:6px;margin-top:12px"><span class="chip">${cnt('on pace')} on pace</span><span class="chip" style="${nBehind?'color:var(--warn)':''}">${nBehind} behind</span><span class="chip">${cnt('done')} done</span></div>
   </div>
@@ -7429,12 +7429,12 @@ function vQuarter(){
         ${qEdit?`<form class="kr-add" onsubmit="return addKr(event,'q','${q}','${o.id}')"><div class="row" style="gap:6px;flex-wrap:nowrap"><input class="inp" style="flex:1;min-width:0" placeholder="new key result" required><input class="inp num" type="number" placeholder="target" style="width:76px" value="1" min="1"></div><div class="row" style="gap:6px;flex-wrap:nowrap"><select class="inp" style="flex:1;min-width:0">${srcOpts('')}</select><button class="btn sm">Add</button></div></form>`:''}
       </div>`:''}</div>`; }).join('') || `<div class="card sec"><div class="empty">${qBehind?'Nothing behind pace. Keep the load.':'No objectives yet.'}</div></div>`}
   ${qAdd?`<div class="card sec"><div class="row between" style="margin-bottom:8px"><h3>Add an objective</h3><button class="x" onclick="qAdd=false;render()">✕</button></div><form class="stack" onsubmit="qAdd=false;return addObj(event,'q','${q}')"><select class="inp" name="track">${TRACKS.map(t=>`<option value="${t.key}" ${qAddTrack===t.key?'selected':''}>${t.icon} ${t.name}</option>`).join('')}</select><input class="inp" name="title" placeholder="objective — the outcome, not the task" required><button class="btn">Add objective</button></form></div>`:`<button class="btn ghost sm sec" style="width:100%;justify-content:center" onclick="qAdd=true;render()">＋ Add an objective</button>`}
-  <button class="card sec qc-ban ${rv.closed?'done':''}" onclick="openQClose('${q}')"><span>🏁</span><span><b>${rv.closed?'Chapter closed · relive it':'Quarter Close'}</b><small>${rv.closed?nice(rv.closed):lastWeek?'🔓':'🔒'}</small></span><i>›</i></button>
-  <details class="card sec fold" ${revOpen?'open':''} ontoggle="qRev=this.open" style="${rv.closed?'box-shadow:inset 0 0 0 1.5px var(--good)':''}"><summary><span>Quarterly review</span><span class="sub">${rv.closed?'✅':lastWeek?'now ›':nice(addDays(qe,-3))+' ›'}</span></summary>
+  <button class="card sec qc-ban ${rv.closed?'done':''}" onclick="openQClose('${q}')"><span>🏁</span><span><b>${rv.closed?'Chapter closed · relive it':'Season Close'}</b><small>${rv.closed?nice(rv.closed):lastWeek?'🔓':'🔒'}</small></span><i>›</i></button>
+  <details class="card sec fold" ${revOpen?'open':''} ontoggle="qRev=this.open" style="${rv.closed?'box-shadow:inset 0 0 0 1.5px var(--good)':''}"><summary><span>Season review</span><span class="sub">${rv.closed?'✅':lastWeek?'now ›':nice(addDays(qe,-3))+' ›'}</span></summary>
     <div class="review-q" style="margin-top:12px"><label>How does this chapter end? One line.</label><input class="inp" value="${esc(Q.chapter?.ending||'')}" placeholder="the sentence you'd write on the last page" onchange="setChapter('${q}','ending',this.value)"></div>
     <div class="help keep" style="margin:12px 0 10px">Score every key result first. Anything under 30% either gets cut or becomes <i>the</i> focus — never carried forward as-is.</div>
-    ${[['hit','What actually moved the needle — and why?'],['miss','What did I keep not doing? What was the real reason?'],['change','Which goal was wrong (too big, too small, wrong track)?'],['next','If next quarter had one theme, what is it?']].map(([k,qq])=>`<div class="review-q"><label>${qq}</label><textarea class="inp" onchange="setQReview('${q}','${k}',this.value)">${esc(rv[k]||'')}</textarea></div>`).join('')}
-    <div class="row" style="margin-top:8px"><button class="btn ${rv.closed?'ghost':'good'}" onclick="closeQuarter('${q}')">${rv.closed?'Reopen quarter':'🏁 Close the quarter'}</button>${S.quarters[qShift(q,1)]?'':`<button class="btn ghost" onclick="newQuarter('${qShift(q,1)}')">Write ${qShift(q,1)} goals →</button>`}</div>
+    ${[['hit','What actually moved the needle — and why?'],['miss','What did I keep not doing? What was the real reason?'],['change','Which goal was wrong (too big, too small, wrong track)?'],['next','If next season had one theme, what is it?']].map(([k,qq])=>`<div class="review-q"><label>${qq}</label><textarea class="inp" onchange="setQReview('${q}','${k}',this.value)">${esc(rv[k]||'')}</textarea></div>`).join('')}
+    <div class="row" style="margin-top:8px"><button class="btn ${rv.closed?'ghost':'good'}" onclick="closeQuarter('${q}')">${rv.closed?'Reopen season':'🏁 Close the season'}</button>${S.quarters[qShift(q,1)]?'':`<button class="btn ghost" onclick="newQuarter('${qShift(q,1)}')">Write ${qShift(q,1)} goals →</button>`}</div>
   </details>`;
 }
 const objStore = (kind,key) => kind==='q' ? S.quarters[key] : S.years[key];
@@ -7447,7 +7447,7 @@ function delKr(kind,key,oid,kid){ const o=objStore(kind,key).objectives.find(o=>
 function addKr(e,kind,key,oid){ e.preventDefault(); const [t,n]=e.target.querySelectorAll('input'), sel=e.target.querySelector('select'); const o=objStore(kind,key).objectives.find(o=>o.id===oid); if(o&&t.value.trim()){ const k={id:uid(),text:t.value.trim(),target:Math.max(1,+n.value||1),current:0,unit:''}; if (sel){ if (sel.value){ k.src=sel.value; k.base=0; if (ksrc(sel.value)?.[4]==='$') k.unit='$'; } else k.srcOff=1; } o.krs.push(k); } commit({skipXp:true}); return false; }
 function setQReview(q,k,v){ S.quarters[q].review ||= {}; S.quarters[q].review[k]=v; commit({skipXp:true}); }
 function closeQuarter(q){ const r=S.quarters[q].review ||= {}; r.closed = r.closed ? '' : TODAY; commit(); }
-function newQuarter(q){ const prev=S.quarters[qShift(q,-1)]; S.quarters[q]={objectives:(prev?prev.objectives:[]).map(o=>({id:uid(),track:o.track,title:o.title,krs:o.krs.map(k=>({id:uid(),text:k.text,target:k.target,current:0,unit:k.unit}))})),review:{}}; curQ=q; commit({skipXp:true}); toast('Copied last quarter — now rewrite the ones that were wrong.'); }
+function newQuarter(q){ const prev=S.quarters[qShift(q,-1)]; S.quarters[q]={objectives:(prev?prev.objectives:[]).map(o=>({id:uid(),track:o.track,title:o.title,krs:o.krs.map(k=>({id:uid(),text:k.text,target:k.target,current:0,unit:k.unit}))})),review:{}}; curQ=q; commit({skipXp:true}); toast('Copied last season — now rewrite the ones that were wrong.'); }
 
 /* ---------- YEAR ---------- */
 function vYear(){
@@ -8292,7 +8292,7 @@ function renderReview(){
      ${L.late.length?`<div class="tag" style="margin-bottom:6px">Overdue · push a week?</div><div class="stack" style="margin-bottom:14px">${L.late.map(x=>tog(rsPush[x.id],esc(x.text),rsPush[x.id]?`→ ${nice(addDays(TODAY,7))}`:`${daysBetween(x.d,TODAY)}d late`,`rsPush['${x.id}']=!rsPush['${x.id}']`)).join('')}</div>`:''}
      ${L.stale.length?`<div class="tag" style="margin-bottom:6px">Old quests · delete?</div><div class="stack">${L.stale.map(q=>tog(rsKill[q.id],esc(q.text),rsKill[q.id]?'delete':'keep',`rsKill['${q.id}']=!rsKill['${q.id}']`)).join('')}</div>`:''}`]);
   if (monthly){ const Q=S.quarters[THIS_Q], [qs,qe]=qRange(THIS_Q), el=clamp(daysBetween(qs,TODAY)/Math.max(1,daysBetween(qs,qe)),0,1);
-    steps.push(['Month check',`<div class="sub" style="margin-bottom:10px">Last week of the month — quick look at the quarter. ${Math.round(el*100)}% of ${THIS_Q} is gone.</div>${Q?Q.objectives.map(o=>{ const p=objPct(o), behind=p<el-.15; return `<div class="sr-okr"><div class="row between"><span>${esc(o.title)}</span><b class="num" style="color:${behind?'var(--bad)':'var(--fg)'}">${Math.round(p*100)}%</b></div>${bar(p, behind?'var(--bad)':'var(--good)')}</div>`; }).join(''):'<div class="empty">No goals this quarter.</div>'}<button class="btn ghost sm" style="margin-top:10px" onclick="closeReview();go('quarter')">Open quarterly goals</button>`]); }
+    steps.push(['Month check',`<div class="sub" style="margin-bottom:10px">Last week of the month — quick look at the season. ${Math.round(el*100)}% of ${THIS_Q} is gone.</div>${Q?Q.objectives.map(o=>{ const p=objPct(o), behind=p<el-.15; return `<div class="sr-okr"><div class="row between"><span>${esc(o.title)}</span><b class="num" style="color:${behind?'var(--bad)':'var(--fg)'}">${Math.round(p*100)}%</b></div>${bar(p, behind?'var(--bad)':'var(--good)')}</div>`; }).join(''):'<div class="empty">No goals this season.</div>'}<button class="btn ghost sm" style="margin-top:10px" onclick="closeReview();go('quarter')">Open season goals</button>`]); }
   const pl=srPlan(P);
   steps.push(['Build next week',`${srBuild(R,P)}<div class="tag sr-sub2">NEXT WEEK AT A GLANCE</div><div class="sr-week">${pl.days.map(k=>{ const it=pl.byDay[k]||[], aw=pl.away.has(k), b=k===pl.bench; return `<div class="sr-day ${aw?'away':''} ${b?'bench':''}"><small>${parseD(k).toLocaleDateString('en-US',{weekday:'short'})}</small><b class="num">${+k.slice(8)}</b><span>${aw?'✈️':b?'◆':''}</span>${it.slice(0,3).map(x=>`<i style="background:${x.c}" title="${esc(x.text)}"></i>`).join('')}</div>`; }).join('')}</div>
     <div class="stack" style="gap:4px;font-size:13px;margin:10px 0">${[...pl.dues,...pl.checks,...pl.bills].slice(0,6).map(x=>`<div class="row between" style="flex-wrap:nowrap;gap:8px"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><span class="mm-b" style="--c:${x.c}">${x.tag}</span> ${esc(x.text)}</span><span class="sub">${nice(x.d)}</span></div>`).join('')||'<div class="sub">Nothing due next week.</div>'}</div>
@@ -8592,7 +8592,7 @@ function openOkrSug(q){ if (okrSugQ!==q) okrChat=[]; okrSugQ=q; okrSug=okrSugFor
 function closeOkrSug(){ const m=document.getElementById('okrs'); if(m) m.remove(); }
 async function okrAsk(){
   if (!sampleLib||okrSugBusy) return; okrSugBusy=true; renderOkrSug();
-  const prompt=`You are a goals coach for Tega (call them quarterly goals / yearly goals, never "OKRs"), a 20-something full-time fashion model (${ME.client} regular) who is also starting a handmade grillz business (Datum Grillz), posting content, and getting his finances in order.${mOutreachMine()?'':`\n\nHis agency (${ME.ag}) finds his modeling work — never suggest outreach, pitching or contacting clients for modeling. Modeling goals are things he controls: castings and fittings attended, test shoots, self-tapes, days on set, income.`}\n\nWhere he is right now:\n${okrContext(okrSugQ)}\n\n${isYr(okrSugQ)?`Write his YEARLY goals for ${okrSugQ}: 6–8 objectives, each with 3–5 measurable key results for the whole year. Ambitious but believable — the app splits them into quarterly goals automatically, so use cumulative yearly targets. Ladder up to the 5-year milestones.`:`Write his quarterly goals for ${okrSugQ}: 5–7 objectives, each with 3–6 specific, measurable key results. Be concrete and realistic for one quarter given travel.`} Each objective gets a one-line "why" (grounded in the data above) and a one-line "done" (what success looks like). For one-off key results put the due date in the text like "(Nov 30)" and in "due" as YYYY-MM-DD. Prefer these exact key-result names when they fit, because the app counts them automatically: Days on set, Booked ($), Castings attended, Weeks under spending budget, Datum posts, Check-ins, Datum session days, Gym sessions, Journal days, Weekly reviews done, Paid orders, Revenue, Combined followers, Posts published, Weeks with 2 posts, Proposals sent, Client / agency outreach touches.\n\nReturn JSON: {"theme": string, "objectives": [{"track": one of ${TRACKS.map(t=>t.key).join('|')}, "title": string, "why": string, "done": string, "krs": [{"text": string, "target": number, "unit": "" or "$", "due": "" or "YYYY-MM-DD", "how": short note on how it is measured}]}]}`;
+  const prompt=`You are a goals coach for Tega (call them season goals / yearly goals, never "OKRs"), a 20-something full-time fashion model (${ME.client} regular) who is also starting a handmade grillz business (Datum Grillz), posting content, and getting his finances in order.${mOutreachMine()?'':`\n\nHis agency (${ME.ag}) finds his modeling work — never suggest outreach, pitching or contacting clients for modeling. Modeling goals are things he controls: castings and fittings attended, test shoots, self-tapes, days on set, income.`}\n\nWhere he is right now:\n${okrContext(okrSugQ)}\n\n${isYr(okrSugQ)?`Write his YEARLY goals for ${okrSugQ}: 6–8 objectives, each with 3–5 measurable key results for the whole year. Ambitious but believable — the app splits them into season goals automatically, so use cumulative yearly targets. Ladder up to the 5-year milestones.`:`Write his season goals for ${okrSugQ}: 5–7 objectives, each with 3–6 specific, measurable key results. Be concrete and realistic for one season (13 weeks) given travel.`} Each objective gets a one-line "why" (grounded in the data above) and a one-line "done" (what success looks like). For one-off key results put the due date in the text like "(Nov 30)" and in "due" as YYYY-MM-DD. Prefer these exact key-result names when they fit, because the app counts them automatically: Days on set, Booked ($), Castings attended, Weeks under spending budget, Datum posts, Check-ins, Datum session days, Gym sessions, Journal days, Weekly reviews done, Paid orders, Revenue, Combined followers, Posts published, Weeks with 2 posts, Proposals sent, Client / agency outreach touches.\n\nReturn JSON: {"theme": string, "objectives": [{"track": one of ${TRACKS.map(t=>t.key).join('|')}, "title": string, "why": string, "done": string, "krs": [{"text": string, "target": number, "unit": "" or "$", "due": "" or "YYYY-MM-DD", "how": short note on how it is measured}]}]}`;
   try { const r=await sampleLib.json(prompt); const o=r&&(r.objectives?r:r.value||r.data||r.result); if(!o||!Array.isArray(o.objectives)||!o.objectives.length) throw 0;
     okrSug={theme:String(o.theme||''), src:'claude', objectives:o.objectives.slice(0,8).map(x=>({track:TRACKS.some(t=>t.key===x.track)?x.track:'personal', title:String(x.title||'').slice(0,90), why:String(x.why||'').slice(0,160), done:String(x.done||'').slice(0,160), krs:(x.krs||[]).slice(0,7).map(k=>({text:String(k.text||'').slice(0,90), target:Math.max(1,+k.target||1), unit:k.unit==='$'?'$':'', due:/^\d{4}-\d{2}-\d{2}$/.test(k.due||'')?k.due:'', how:String(k.how||'').slice(0,80)})).filter(k=>k.text)}))};
     okrDefaultPick(); }
@@ -8608,7 +8608,7 @@ function renderOkrSug(){
       return `<div class="okrs-o ${pk?'on':''}" style="--tc:${tColor(o.track)}"><div class="okrs-h"><span style="flex:1;min-width:0"><b>${tIcon(o.track)} ${esc(o.title)}</b>${o.why?`<small>${esc(o.why)}</small>`:''}${mine.length?`<small class="okrs-now">Now: ${mine.map(x=>esc(x.title)).join(' · ')}</small>`:''}</span></div>
       <div class="okrs-k">${o.krs.map(k=>`<div><span>${esc(k.text)}</span><b class="num">${k.target===1?'✓':k.unit==='$'?money0(k.target):k.target}</b></div>`).join('')}${o.done?`<div class="okrs-d">Done looks like: ${esc(o.done)}</div>`:''}</div>
       <div class="okrs-c seg">${opts.map(([v,l])=>`<button class="${pk===v?'on':''}" onclick="okrPick[${i}]=${v?`'${v}'`:0};renderOkrSug()">${l}</button>`).join('')}</div></div>`; }).join('')}`
-    :'<div class="empty">No suggestions yet for this quarter.</div>'}
+    :'<div class="empty">No suggestions yet for this season.</div>'}
     <div class="okc"><div class="tag" style="margin-bottom:6px">💬 Talk it through</div><div class="okc-log">${okrChat.map(m=>`<div class="okc-m ${m.r}">${esc(m.t)}</div>`).join('')||`<div class="sub" style="font-size:12.5px">Try: “I want Datum to be the big one” · “make modeling more about new clients” · “too much — cut it to 4”</div>`}${okrChatBusy?'<div class="okc-m ai">…</div>':''}</div>
       <form class="ct-add" onsubmit="return okrSend(event)"><input id="okrMsg" class="inp" placeholder="${sampleLib?'tell Tega what to change':'Tega needs a connection'}" ${sampleLib?'':'disabled'} autocomplete="off"><button class="btn sm" ${okrChatBusy||!sampleLib?'disabled':''}>Send</button></form></div>
     ${sampleLib?`<button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px" ${okrSugBusy?'disabled':''} onclick="okrAsk()">${okrSugBusy?'Thinking…':'✨ Fresh suggestions'}</button>`:''}
@@ -9029,7 +9029,7 @@ function vCircle(){
     <div class="row" style="justify-content:center;gap:8px;margin-bottom:8px">${mcpLib?`<button class="btn ghost sm" onclick="socSync(true)" aria-label="Check email">↻</button>`:''}<button class="btn ghost sm" onclick="socLogOpen()">＋ Plan</button></div>`;
 }
 
-/* ===================== Quarter Close: a ceremony, not a form ===================== */
+/* ===================== Season Close: a ceremony, not a form ===================== */
 let qcStep=0, qcQ=null;
 function qcData(q){ const [a,b]=qRange(q), inQ=k=>k>=a&&k<=b, Q=S.quarters[q]||{objectives:[]};
   let E=[]; try{ E=mAll(); }catch(e){}
@@ -9049,7 +9049,7 @@ function qcAwards(D){ const A=[], top=D.objs[0], low=D.objs[D.objs.length-1];
   if (D.events.length) A.push(['🪩','Social butterfly', `${D.events.length} nights out`, '']);
   if (D.posts) A.push(['📱','Main character', `${D.posts} posts`, '']);
   A.push(['🔥','Showed up', `${D.active} active days`, '']);
-  if (low && low!==top && low.p<.3) A.push(['🧟','Comeback arc (next quarter)', `${tIcon(low.o.track)} ${low.o.title}`, `${Math.round(low.p*100)}%`]);
+  if (low && low!==top && low.p<.3) A.push(['🧟','Comeback arc (next season)', `${tIcon(low.o.track)} ${low.o.title}`, `${Math.round(low.p*100)}%`]);
   return A; }
 function openQClose(q){ qcQ=q||THIS_Q; qcStep=0; renderQClose(); }
 function closeQClose(){ document.getElementById('qcl')?.remove(); }
@@ -9070,7 +9070,7 @@ function renderQClose(){
       ].join('')||'<div class="empty">🏆 Wins land here</div>'}</div><div class="sub" style="text-align:center;font-size:12px;margin-top:8px">swipe</div>`],
     ['Score the chapter', `<div class="stack" style="gap:10px">${D.objs.map(({o,p})=>`<div class="qc-o" style="--tc:${tColor(o.track)}"><div class="row between"><b>${tIcon(o.track)} ${esc(o.title)}</b><span class="num">${Math.round(p*100)}%</span></div>${bar(p,tColor(o.track))}<div class="qc-f">${[['nailed','🔥 Nailed'],['solid','👍 Solid'],['partial','🤏 Partial'],['missed','💀 Missed']].map(([k,l])=>`<button class="${(R.feel||{})[o.id]===k?'on':''}" onclick="qcFeel('${o.id}','${k}')">${l}</button>`).join('')}</div></div>`).join('')}</div>`],
     ['The awards', `<div class="qc-aw">${qcAwards(D).map(([ic,t,s,v],i)=>`<div class="qc-a" style="animation-delay:${i*0.12}s"><span>${ic}</span><div><small>${t}</small><b>${s}</b></div>${v?`<em class="num">${v}</em>`:''}</div>`).join('')}</div>`],
-    ['Real talk', [['hit','What actually moved the needle?'],['miss','What kept not happening — and the real reason?'],['change','Which goal was wrong for you?'],['next','If next quarter had one theme…']].map(([k,q])=>`<div class="sr-q"><div class="quip say">${q}</div><textarea class="inp" rows="2" onchange="setQReview('${qcQ}','${k}',this.value)">${esc(R[k]||'')}</textarea></div>`).join('')+`<div class="sr-q"><div class="quip say">how does this chapter end? one line.</div><input class="inp" value="${esc(Q.chapter?.ending||'')}" onchange="setChapter('${qcQ}','ending',this.value)"></div>`],
+    ['Real talk', [['hit','What actually moved the needle?'],['miss','What kept not happening — and the real reason?'],['change','Which goal was wrong for you?'],['next','If next season had one theme…']].map(([k,q])=>`<div class="sr-q"><div class="quip say">${q}</div><textarea class="inp" rows="2" onchange="setQReview('${qcQ}','${k}',this.value)">${esc(R[k]||'')}</textarea></div>`).join('')+`<div class="sr-q"><div class="quip say">how does this chapter end? one line.</div><input class="inp" value="${esc(Q.chapter?.ending||'')}" onchange="setChapter('${qcQ}','ending',this.value)"></div>`],
     ['Next chapter', `<div class="tag" style="margin-bottom:6px">Name chapter ${ch+1}</div><input class="inp" style="width:100%;box-sizing:border-box;font-size:18px" placeholder="e.g. LA Season" value="${esc(S.quarters[nq]?.chapter?.title||R.nextTitle||'')}" onchange="setQReview('${qcQ}','nextTitle',this.value);if(S.quarters['${nq}']) setChapter('${nq}','title',this.value)">
       <button class="btn" style="width:100%;justify-content:center;margin-top:12px" onclick="openOkrSug('${nq}')">💬 Plan ${nq} with Claude</button><div class="tag" style="margin:16px 0 8px;color:#fff;opacity:.8">Class for ${nq}</div>${classPickHtml(nq)}<button class="btn ghost sm" style="color:#fff;margin-top:10px;width:100%;justify-content:center" onclick="respecOpen()">🔄 Respec stat points</button><div class="help keep note" style="margin-top:8px">${S.quarters[nq]?`${nq} goals are set.`:'Talk through the suggestions, change them, then approve.'}</div>`],
     ['', `<div class="qc-open"><div class="qc-ch">CHAPTER ${ch} · COMPLETE</div><h1>🏁</h1><div class="qc-sub">+200 XP · Chapter badge · you made it through another one.</div><button class="btn good" style="margin-top:18px;padding:14px 26px;font-size:16px" onclick="qcFinish()">Close the chapter</button></div>`]
@@ -9087,7 +9087,7 @@ let okrChat=[], okrChatBusy=false;
 async function okrSend(ev){ ev.preventDefault(); const inp=document.getElementById('okrMsg'), msg=(inp?.value||'').trim(); if(!msg||okrChatBusy) return false; if(!sampleLib){ toast('Tega needs a connection for this'); return false; }
   okrChat.push({r:'you',t:msg}); okrChatBusy=true; renderOkrSug();
   const draft=JSON.stringify({theme:okrSug?.theme, objectives:(okrSug?.objectives||[]).map((o,i)=>({...o, picked:okrPick[i]||'not picked'})), current:okrOld(okrSugQ).map(o=>({track:o.track,title:o.title}))});
-  const prompt=`You are Tega's goals coach inside his app (say "quarterly goals" and "yearly goals", never "OKRs"). Be warm, direct and brief (2–4 sentences), like a smart friend who knows his life.\n\nWhere he is:\n${okrContext(okrSugQ)}\n\nCurrent draft for ${okrSugQ}:\n${draft}\n\nConversation so far:\n${okrChat.map(m=>`${m.r==='you'?'Tega':'Coach'}: ${m.t}`).join('\n')}\n\nRespond to his latest message. If he asks for changes (or a change clearly helps), return the FULL revised draft. Keep auto-countable key result names when they fit (Days on set, Booked ($), Castings attended, Weeks under spending budget, Datum posts, Check-ins, Datum session days, Gym sessions, Journal days, Weekly reviews done, Paid orders, Revenue, Combined followers, Posts published, Weeks with 2 posts). Tracks: ${TRACKS.map(t=>t.key).join('|')}.\n\nReturn JSON: {"reply": string, "theme": string, "objectives": [{"track","title","why","done","krs":[{"text","target","unit","due","how"}]}] } — omit "objectives" if nothing changes.`;
+  const prompt=`You are Tega's goals coach inside his app (say "season goals" and "yearly goals", never "OKRs"). Be warm, direct and brief (2–4 sentences), like a smart friend who knows his life.\n\nWhere he is:\n${okrContext(okrSugQ)}\n\nCurrent draft for ${okrSugQ}:\n${draft}\n\nConversation so far:\n${okrChat.map(m=>`${m.r==='you'?'Tega':'Coach'}: ${m.t}`).join('\n')}\n\nRespond to his latest message. If he asks for changes (or a change clearly helps), return the FULL revised draft. Keep auto-countable key result names when they fit (Days on set, Booked ($), Castings attended, Weeks under spending budget, Datum posts, Check-ins, Datum session days, Gym sessions, Journal days, Weekly reviews done, Paid orders, Revenue, Combined followers, Posts published, Weeks with 2 posts). Tracks: ${TRACKS.map(t=>t.key).join('|')}.\n\nReturn JSON: {"reply": string, "theme": string, "objectives": [{"track","title","why","done","krs":[{"text","target","unit","due","how"}]}] } — omit "objectives" if nothing changes.`;
   const prevPicked=(okrSug?.objectives||[]).map((o,i)=>({title:o.title,v:okrPick[i]})).filter(x=>x.v);
   try { const r=await sampleLib.json(prompt); const o=r&&(r.reply?r:r.value||r.data||r.result)||{};
     okrChat.push({r:'ai', t:String(o.reply||'Updated.').slice(0,700)});
@@ -9131,7 +9131,7 @@ function perksLegacy(){ const P={}; for (const [k] of STATS) for (const [lv,id] 
 function perks(){ return perksOn(TODAY); }
 function ptsFree(){ try { return AREAS.reduce((s,A)=>s+tFree(A.k),0); } catch(e){ return 0; } }
 function statAdd(k,n){ charGo('skills'); }
-function respecOpen(){ const R=R_(); if ((R.respecUsed||'')===THIS_Q) return toast('Already reset this quarter'); const n=tRespec(); R.respecUsed=THIS_Q; commit({skipXp:true}); toast(n?`🔄 ${n} talent point${n===1?'':'s'} back — spend them again`:'Nothing to reset'); }
+function respecOpen(){ const R=R_(); if ((R.respecUsed||'')===THIS_Q) return toast('Already reset this season'); const n=tRespec(); R.respecUsed=THIS_Q; commit({skipXp:true}); toast(n?`🔄 ${n} talent point${n===1?'':'s'} back — spend them again`:'Nothing to reset'); }
 
 /* ===================== b325: talent trees — the real skill tree for YOU =====================
    Each of the 7 areas has a tree: 3 specializations × 4 tiers + a capstone. Points for an area come ONLY from that area's feats
@@ -9272,9 +9272,9 @@ function tEarned(a){ try { const A=areaInfo(a); if (!A||!A.tot) return 0; return
 function tCost(a){ let s=0; for (const n of TTREES[a].nodes){ const r=tRank(n.id), g=tGift(n.id)?1:0; s+=Math.max(0,r-g); } return s; }
 function tInvested(a){ return TTREES[a].nodes.reduce((s,n)=>s+tRank(n.id),0); }
 const tFree=a=>Math.max(0,tEarned(a)+tRelics(a).length-tCost(a));
-/* b329: season branches. Each quarter, every area grows a branch from that quarter's goals (its KRs). A node fills in by itself when its
+/* b329: season branches. Each season, every area grows a branch from that quarter's goals (its KRs). A node fills in by itself when its
    KR hits target. Finish the whole branch and a relic grafts onto the tree for good: +1 point there and +5% XP on that area's days, counted
-   only from the day it's granted. An unfinished branch melts when the quarter ends — XP already earned stays. */
+   only from the day it's granted. An unfinished branch melts when the season ends — XP already earned stays. */
 const TT_TRK={learning:'MIND',hustle:'MIND',cad:'DATUM'};
 const tTrackArea=t=>(AREAS.find(A=>A.track===t)||{}).k||TT_TRK[t]||null;
 const T_SEA=[['Winter','❄️'],['Spring','🌸'],['Summer','☀️'],['Fall','🍂']];
@@ -9436,7 +9436,7 @@ function classFor(q){ return CLASSES[R_().cls[q]]||null; }
 function classOn(k){ const c=classFor(qOf(k)); return c&&k>=RPG_START&&c.test(k)?c:null; }
 function qOf(k){ const [y,m]=k.split('-'); return `${y}-Q${Math.floor((+m-1)/3)+1}`; }
 function classQuest(q){ const c=classFor(q); if(!c) return null; const [a,b]=qRange(q), fn=c.quest[1]||c.test; let n=0; for (let k=a>RPG_START?a:RPG_START; k<=b && k<=TODAY; k=addDays(k,1)) if (fn(k)) n++; return {label:c.quest[0], n, target:c.quest[2]}; }
-function pickClass(q,key){ const R=R_(); if (q>qOf(TT_().mig)) return toast('Classes became specializations — shape yours in Skills'); if (R.cls[q] && q===THIS_Q && R.clsLock!==q+':open') return toast('Class is locked for this quarter'); R.cls[q]=key; if (R.clsLock===q+':open') delete R.clsLock; commit(); toast(`${CLASSES[key].ic} ${CLASSES[key].name} for ${q}`); if (typeof qcQ!=='undefined' && document.getElementById('qcl')) renderQClose(); }
+function pickClass(q,key){ const R=R_(); if (q>qOf(TT_().mig)) return toast('Classes became specializations — shape yours in Skills'); if (R.cls[q] && q===THIS_Q && R.clsLock!==q+':open') return toast('Class is locked for this season'); R.cls[q]=key; if (R.clsLock===q+':open') delete R.clsLock; commit(); toast(`${CLASSES[key].ic} ${CLASSES[key].name} for ${q}`); if (typeof qcQ!=='undefined' && document.getElementById('qcl')) renderQClose(); }
 function classMastery(key){ return Object.entries(R_().cls).filter(([q,c])=>c===key&&S.quarters[q]?.review?.closed).length; }
 
 /* ---------- hardcore ---------- */
@@ -9778,7 +9778,7 @@ function titlesAll(){ const R=R_(), W=world(), F=factions().list, T=[['Rookie','
   T.push(['Frequent Flyer','Unlock 5 cities',Object.values(W).filter(z=>z.open).length>=5]);
   for (const z of Object.values(W)) if (z.open) T.push([`Made It in ${z.n}`,`Clear every ${z.n} quest`,z.done]);
   T.push(['Hardcore','3 clean Hardcore weeks',hcClean()>=3], ['Masterwork Smith','Craft a Masterwork',ensureDatum().prototypes.some(p=>craftQ(p).mw)], ['Ride or Die','A friend at bond level 4',(S.circle?.people||[]).some(p=>bondOf(p).i===3)], ['Ghostbuster','Beat your ghost 4 weeks',ghostWins()>=4]);
-  for (const [k,c] of Object.entries(CLASSES)) T.push([`${c.name} ★`,`Finish a quarter as ${c.name}`,classMastery(k)>0]);
+  for (const [k,c] of Object.entries(CLASSES)) T.push([`${c.name} ★`,`Finish a season as ${c.name}`,classMastery(k)>0]);
   try { for (const q of seasonsSeen()){ const n=+q.split('-Q')[1], nm=SEASON_T[n].name, y=q.slice(0,4); T.push([`${nm} ${y} Legend`,`Reach tier 13 in ${nm} ${y}`,seasonTrack(q).tier>=13]); T.push([`${SEASON_BOSS[n].n.replace(/^The /,'')} Slayer`,`Defeat ${SEASON_BOSS[n].n} (${q.replace('-',' ')})`,!!R.sboss?.[q]]); } } catch(e){}
   return T; }
 function titleSet(t){ R_().title=t; commit({skipXp:true}); toast(`Title: ${t}`); }
@@ -9819,7 +9819,7 @@ function dayClear(k){ const d=S.days[k]; return !!d && d.top3.length>=3 && d.top
 function weekQ(w){ return (S.quests||[]).find(q=>q.mq===w)||null; }
 function weekClear(w){ const L=weekInits(w), wk=week(w), q=weekQ(w); return L.length>0 && L.every(i=>wk.inits[i.id]) && (!q || !!q.done); }
 function weekPlayed(w){ return weekDays(w).filter(k=>k<=TODAY && dayOn(k)).length>=5 || weekClear(w); }
-// ---- seasons: a quarter is a season; 13 tiers ----
+// ---- seasons: a season is a season; 13 tiers ----
 const SEASON_BOSS=[null,{n:'The Frost Giant',ic:'🧊'},{n:'The Thorn Queen',ic:'🌹'},{n:'The Sun Tyrant',ic:'🌞'},{n:'The Harvest Reaper',ic:'🎃'}];
 const TIERS=[null,{ic:'💰',l:'50 gold',g:50},{ic:'🎁',l:'Chest',c:0},{ic:'💰',l:'75 gold',g:75},{ic:'🛡️',l:'Streak shield',sh:1},{ic:'🎁',l:'Rare chest',c:1},{ic:'💰',l:'100 gold',g:100},{ic:'🖼️',l:'Season background',bg:1},{ic:'🎁',l:'Rare chest',c:1},{ic:'🛡️',l:'Streak shield',sh:1},{ic:'💰',l:'150 gold',g:150},{ic:'🎁',l:'Epic chest',c:2},{ic:'💰',l:'200 gold',g:200},{ic:'👑',l:'Season title + legendary chest',c:3,title:1}];
 function qWeeks(q){ const [a,b]=qBounds(q), out=[]; let w=isoWeek(a); while (weekMonday(w)<=b){ out.push(w); w=weekShift(w,1); } return out; }
@@ -9830,7 +9830,7 @@ function qBossKills(q){ const [a,b]=qBounds(q), K=[]; const inQ=d=>d&&d>=a&&d<=b
   return K; }
 function seasonBoss(q){ q=q||THIS_Q; const n=+q.split('-Q')[1], B=SEASON_BOSS[n], krs=(S.quarters?.[q]?.objectives||[]).flatMap(o=>(o.krs||[]).filter(k=>+k.target>0)), hp=krs.length, hits=krs.filter(krHit).length, need=Math.ceil(hp*.7);
   const [,end]=qBounds(q), left=daysBetween(TODAY,end); return {...B, q, hp, hits, need, krs, dead:!!R_().sboss?.[q] || (q<SEASON_CARDS && hp>0 && hits>=need), cards:q>=SEASON_CARDS, fight:q>=SEASON_CARDS && left<7 && left>=-14, left, killed:R_().sboss?.[q]||'', showdown:q===THIS_Q && left>=0 && left<7, pct:hp?Math.max(0,1-hits/need):1}; }
-/* b348: season finale — from SEASON_CARDS on, the season boss isn't beaten by the numbers alone. In the last week of the quarter
+/* b348: season finale — from SEASON_CARDS on, the season boss isn't beaten by the numbers alone. In the last week of the season
    (and two weeks after) it comes to fight; your deck is every key result you hit, and you play them to bring it down. */
 function seasonDeck(q){ const SB=seasonBoss(q), P=(R_().splay||{})[q]||{}; return [...SB.krs.filter(krHit), ...wkKillCards(q)].map(k=>({k, played:!!P[k.id]})); }
 /* b360: season + year finales in the arena (canvas CleanS1 / CleanY1): segmented HP (3 phases / 4 seals), what it's doing, who fights with you, a deck of real goals. */
@@ -9960,7 +9960,7 @@ function questLogBody(){ const Q=questLogData(), d=ensureDay(TODAY), WL=weekInit
       ${WL.map(i=>row(!!wk.inits[i.id],esc(i.text),`toggleInit('${THIS_WEEK}','${i.id}')`)).join('')}${Q.mq?row(!!Q.mq.done,esc(Q.mq.text.replace(/^💰 /,'')),Q.mq.done?`questUndo('${Q.mq.id}')`:`questDone('${Q.mq.id}')`,'Money quest'):''}
       ${!WL.length&&!Q.mq?'<div class="sub ql-e">No weekly goals set — add them on the Week page.</div>':''}<button class="btn ghost sm" style="margin-top:6px" onclick="gSheetClose();go('week')">Open the week ›</button></div>
     <div class="ql-s"><div class="ql-h"><b>Season</b><span>Tier ${T.tier}/13</span></div>
-      ${row(SB.dead, `${SB.ic} Defeat ${SB.n}`, 'seasonOpen()', SB.hp?`${SB.hits}/${SB.need} key results to win`:'Set this quarter’s goals to summon it')}
+      ${row(SB.dead, `${SB.ic} Defeat ${SB.n}`, 'seasonOpen()', SB.hp?`${SB.hits}/${SB.need} key results to win`:'Set this season’s goals to summon it')}
       ${cq?row(cq.n>=cq.target, `${cl.ic} ${esc(cq.label)}`, 'seasonOpen()', `${Math.min(cq.n,cq.target)}/${cq.target} · ${cl.name} class quest`):''}
       <button class="btn ghost sm" style="margin-top:6px" onclick="seasonOpen()">${se.ic} Season track ›</button></div>
     ${side}</div>`; }
@@ -10057,7 +10057,7 @@ function vRpgStats(){ const R=R_(), free=ptsFree(), P=perks(), F=rpgFx(TODAY), c
     <div class="stack" style="gap:12px">${rows}</div></div>
   <div class="card sec"><div class="hdr"><h2>Class · ${THIS_Q}</h2>${cls?`<span class="chip">${cls.ic} ${cls.name}</span>`:''}</div>
     ${cls?`<div class="sub" style="margin-bottom:8px">${esc(cls.sig)}</div>${cq?`<div class="row between" style="font-size:13px"><span>🗡️ Class quest · ${esc(cq.label)}</span><b class="num">${cq.n}/${cq.target}</b></div><span class="st-bar" style="margin-top:6px"><b style="width:${Math.min(100,cq.n/cq.target*100)}%"></b></span>`:''}`
-      :`<div class="help keep" style="margin-bottom:10px">Pick one for the rest of this quarter. It locks until Quarter Close.</div>${classPickHtml(THIS_Q)}`}
+      :`<div class="help keep" style="margin-bottom:10px">Pick one for the rest of this season. It locks until Season Close.</div>${classPickHtml(THIS_Q)}`}
     <div class="cls-m">${Object.entries(CLASSES).map(([k,c])=>`<span>${c.ic} ${'★'.repeat(classMastery(k))||'<i class="sub">no stars</i>'}</span>`).join('')}</div></div>
 
   <div class="card sec"><div class="hdr"><h2>Title</h2><span class="sub">${T.filter(t=>t[2]).length}/${T.length}</span></div>
@@ -10107,7 +10107,7 @@ function rpgWeekCards(w){ if (w!==THIS_WEEK) return ''; try { const G=ghost(), s
   let sight=''; if (P.sight){ try { const T=tells(); const t=(T.found||[])[hashN(THIS_WEEK)%Math.max(1,(T.found||[]).length)]; if (t) sight=`<div class="help sec keep" style="margin:-4px 4px 10px">🔮 Second Sight · ${t.ic||''} ${esc(t.t||'')}</div>`; } catch(e){} }
   return `${hc}${sight}`; } catch(e){ return ''; } }
 
-/* ---------- data fill · what's already happened this quarter ---------- */
+/* ---------- data fill · what's already happened this season ---------- */
 function fillQ4(){ const C=(S.circle ||= {ev:[],people:[]}); C.ev ||= []; C.people ||= [];
   const ev=[{id:'F1',d:'2026-10-03',name:'Teke’s birthday',where:'Teke · Chicago',src:'from your Top 3'},{id:'F2',d:'2026-10-09',name:'Hung with HS friends',where:'New York',src:'from your Top 3'},{id:'F3',d:'2026-10-11',name:'Movie night · Other Mommy',where:'Chicago',src:'ticket in your calendar'},{id:'F4',d:'2026-09-10',name:'Partiful event · J.M.',where:'J.M. Blay-Tofey · Chicago',src:'Partiful · paid via Cash App'}];
   for (const e of ev) if (!C.ev.some(x=>x.id===e.id)) C.ev.push(e);
@@ -10125,15 +10125,15 @@ function qFromYear(q){ const y=q.slice(0,4), Y=S.years[y]; if (!Y) return null; 
   const objs=Y.objectives.filter(o=>o.title&&o.krs.length).map(o=>{ const ones=o.krs.filter(k=>+k.target===1), krs=[];
     for (const k of o.krs){ if (+k.target===1){ if (krHit(k)) continue; const due=krDueY(k,y), idx=ones.indexOf(k); if (due ? (due>=a&&due<=b) : (idx%4)+1===qi) krs.push({text:k.text,target:1,unit:k.unit||'',due,how:`From your ${y} goals`}); continue; }
       const rem=Math.max(0,(+k.target||0)-(y===THIS_Y?(+k.current||0):0)), per=Math.ceil(rem/left); if (!per) continue;
-      krs.push({text:k.text,target:k.unit==='$'?Math.max(50,Math.round(per/50)*50):per,unit:k.unit||'',due:'',how:`${y} target ${k.unit==='$'?money0(k.target):k.target} ÷ ${left} quarter${left===1?'':'s'}`}); }
+      krs.push({text:k.text,target:k.unit==='$'?Math.max(50,Math.round(per/50)*50):per,unit:k.unit||'',due:'',how:`${y} target ${k.unit==='$'?money0(k.target):k.target} ÷ ${left} season${left===1?'':'s'}`}); }
     return {track:o.track,title:o.title,why:`Ladders up to ${y}: ${o.title}`,done:'',krs}; }).filter(o=>o.krs.length);
   return {theme:`${q.split('-')[1]} of “${Y.theme||y}”`, src:'year', objectives:objs}; }
 function openCascade(y){ let m=document.getElementById('casc'); if(!m){ m=document.createElement('div'); m.id='casc'; m.addEventListener('click',e=>{ if(e.target===m) m.remove(); }); document.body.appendChild(m); }
   const qs=[1,2,3,4].map(i=>`${y}-Q${i}`).filter(q=>q>=THIS_Q);
   m.className='modal'; m.innerHTML=`<div class="card ci-card"><div class="row between"><span class="tag" style="color:var(--accent2)">🎯 ${y} is set</span><button class="x" onclick="document.getElementById('casc').remove()" aria-label="Close">✕</button></div>
-    <h2 style="font-size:22px;margin:6px 0 4px">Now it flows down</h2><div class="sub" style="font-size:12.5px;margin-bottom:12px">Year → quarter → week → today. Each quarter below is pre-built from your ${y} goals. Review it, talk it through with Claude, then approve.</div>
+    <h2 style="font-size:22px;margin:6px 0 4px">Now it flows down</h2><div class="sub" style="font-size:12.5px;margin-bottom:12px">Year → quarter → week → today. Each season below is pre-built from your ${y} goals. Review it, talk it through with Claude, then approve.</div>
     <div class="casc">${qs.map(q=>{ const d=qFromYear(q), has=S.quarters[q]?.objectives?.length; return `<div class="casc-r"><div><b>${q.replace('-',' ')}</b><small class="sub">${d?`${d.objectives.length} objectives · ${d.objectives.reduce((a,o)=>a+o.krs.length,0)} key results`:''}${has?' · current plan set':''}</small></div><button class="btn sm ${has?'ghost':''}" onclick="document.getElementById('casc').remove();openOkrSug('${q}')">${has?'Rebuild':'Review'}</button></div>`; }).join('')}
-      <div class="casc-r"><div><b>Each week</b><small class="sub">From this quarter’s goals.</small></div><span>🗓️</span></div>
+      <div class="casc-r"><div><b>Each week</b><small class="sub">From this season’s goals.</small></div><span>🗓️</span></div>
       <div class="casc-r"><div><b>Each day</b><small class="sub">Top 3 suggestions follow the week, plus any ${y} deadline inside 3 weeks.</small></div><span>☀️</span></div></div></div>`; }
 function yearFlow(y){ const Y=S.years[y]; if (!Y) return ''; const qs=[1,2,3,4].map(i=>`${y}-Q${i}`);
   return `<div class="card sec"><div class="row between"><span class="tag">Flows into</span><button class="btn ghost sm" onclick="openOkrSug('${y}')">✨ Suggest / rework ${y}</button></div>
@@ -11699,12 +11699,12 @@ function C_(){ return (S.coach ||= {msgs:[]}); }
 const PAGE_NAME={today:'Today',week:'Week',quarter:'Quarterly goals',year:'Yearly goals',vision:'5-year vision',social:'Circle',learn:'Learning',model:'Modeling',content:'Content',datum:'Datum',gym:'Gym',money:'Money',evolve:'Character',city:'City',bosses:'Bosses'};
 const PAGE_SUGG={money:['How much can I spend this week?','How much should go to taxes from my next check?'],model:['When is my next shoot?','Who still owes me money?'],learn:['What should I learn today?','Quiz me on what I learned last'],
   gym:['What should I train today?','How has my training been this month?'],content:['Give me 3 post ideas for this week','What did my best post have in common?'],datum:['What’s my next step at the bench?','How do I price my next order?'],
-  social:['Who haven’t I seen in a while?','Plan a hangout for this weekend'],quarter:['Am I on track this quarter?','Which goal is furthest behind?'],week:['Plan my week','What should my one thing be?'],evolve:['What should I spend skill points on?','Which area is weakest?']};
+  social:['Who haven’t I seen in a while?','Plan a hangout for this weekend'],quarter:['Am I on track this season?','Which goal is furthest behind?'],week:['Plan my week','What should my one thing be?'],evolve:['What should I spend skill points on?','Which area is weakest?']};
 let coachFrom=null;
 function coachWhere(){ const f=coachFrom; if (!f||!PAGE_NAME[f.v]) return ''; return `He opened you from the ${PAGE_NAME[f.v]} page${f.tab?` (${f.tab} tab)`:''} — start from that if his question is vague.`; }
 function coachOpen(){ if (!document.getElementById('g-sheet')||!document.querySelector('#g-sheet .co-list')) { let tab=''; try { const I=swInfo(); if (I) tab=I.B[I.i].textContent.trim().replace(/\s+\d+$/,'').slice(0,20); } catch(e){} coachFrom={v:view, tab:tab&&tab!==(PAGE_NAME[view]||'')?tab:''}; }
   gSheet(coachHTML()); const s=document.querySelector('#g-sheet .g-sheet'); if (s) s.classList.add('co-sheet'); setTimeout(()=>{ const l=document.getElementById('co-list'); if(l) l.scrollTop=l.scrollHeight; },30); }
-function coachHTML(){ const M=C_().msgs.slice(-30), here=coachFrom&&PAGE_SUGG[coachFrom.v]||[], sugg=[...here,...['How much spending money do I have left?','When is my next shoot?','Add a quest: edit Datum photos','Add a learning goal for this quarter','Something in the app is broken'].filter(x=>!here.includes(x))].slice(0,5);
+function coachHTML(){ const M=C_().msgs.slice(-30), here=coachFrom&&PAGE_SUGG[coachFrom.v]||[], sugg=[...here,...['How much spending money do I have left?','When is my next shoot?','Add a quest: edit Datum photos','Add a learning goal for this season','Something in the app is broken'].filter(x=>!here.includes(x))].slice(0,5);
   return `<div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${pfpMini(stageOf(levelFor(computeXP())))}<div style="min-width:0"><h2 class="g-sh-t" style="margin:0">Talk to Tega</h2><small class="sub">Sees your whole app${coachFrom&&PAGE_NAME[coachFrom.v]?` · you’re on ${esc(PAGE_NAME[coachFrom.v])}${coachFrom.tab?' · '+esc(coachFrom.tab):''}`:' · can change it for you'}</small></div></div>
   <div class="co-list" id="co-list">${M.length?M.map((m,ix)=>{ const mi=C_().msgs.length-M.length+ix; return `<div class="co-m ${m.r}">${esc(m.t).replace(/\n/g,'<br>')}${m.acts&&m.acts.length?`<div class="co-acts ${m.undone?'undone':''}">${m.acts.map(x=>`<span>✓ ${esc(x)}</span>`).join('')}${m.undo&&!m.undone&&agUndo&&agUndo.i===mi?`<button onclick="agUndoRun()">↩︎ Undo</button>`:''}${m.undone?'<small>undone</small>':''}</div>`:''}${m.pend&&m.pend.length?`<div class="co-pend">${m.pend.map((p,pi)=>`<button class="${p.go?'':'danger'}" onclick="agConfirm(${mi},${pi})">${esc(p.label)}</button>`).join('')}</div>`:''}</div>`; }).join(''):`<div class="co-sugg">${sugg.map(s=>`<button onclick="coachSend(${JSON.stringify(s).replace(/"/g,'&quot;')})">${s}</button>`).join('')}</div>`}${coachBusy?'<div class="co-m a co-typing"><i></i><i></i><i></i></div>':''}</div>
   <form class="co-f" onsubmit="event.preventDefault();coachSend(document.getElementById('co-in').value)"><input id="co-in" class="inp" placeholder="Ask anything…" autocomplete="off" enterkeyhint="send"><button class="btn" aria-label="Send">↑</button></form>
@@ -11715,7 +11715,7 @@ function agPeriod(level,period){ return level==='year' ? (/^\d{4}$/.test(period|
 function agStore(level,period,make){ const k=agPeriod(level,period); if (level==='year'){ if(!S.years[k]&&make) S.years[k]={objectives:[]}; return S.years[k]; } if(!S.quarters[k]&&make) S.quarters[k]={objectives:[],review:{}}; return S.quarters[k]; }
 function agGoals(){ const L=[], kr=k=>`      · [kr ${k.id}] ${k.text} ${k.target===1?(krHit(k)?'(done)':'(not done)'):`${k.current||0}/${k.target}${k.unit==='$'?' $':''}`}${k.due?' due '+k.due:''}`;
   const per=(lab,st)=>{ if(!st||!st.objectives?.length){ L.push(`${lab}: none yet`); return; } L.push(`${lab}:`); for (const o of st.objectives){ L.push(`  - [obj ${o.id}] (${o.track}) ${o.title} — ${Math.round(objPct(o)*100)}%`); for (const k of o.krs||[]) L.push(kr(k)); } };
-  per(`Quarter ${THIS_Q}`, S.quarters[THIS_Q]); if (S.quarters[qShift(THIS_Q,1)]) per(`Quarter ${qShift(THIS_Q,1)}`, S.quarters[qShift(THIS_Q,1)]);
+  per(`Season ${THIS_Q}`, S.quarters[THIS_Q]); if (S.quarters[qShift(THIS_Q,1)]) per(`Season ${qShift(THIS_Q,1)}`, S.quarters[qShift(THIS_Q,1)]);
   per(`Year ${THIS_Y}`, S.years[THIS_Y]); if (S.years[String(+THIS_Y+1)]) per(`Year ${+THIS_Y+1}`, S.years[String(+THIS_Y+1)]);
   const W=week(THIS_WEEK); L.push(`This week's goals (${THIS_WEEK}): ${weekInits(THIS_WEEK).map(i=>`[wk ${i.id}] ${i.text}${W.inits?.[i.id]?' (done)':''}`).join('; ')||'none'}`);
   L.push(`5-year milestones: ${(S.vision?.milestones||[]).map(m=>`[ms ${m.id}] ${m.year} ${m.text}${m.done?' (done)':''}`).join('; ')||'none'}`);
@@ -11731,7 +11731,7 @@ function agMoney(){ const L=[]; const T=t=>{ try { const v=t(); if (v) L.push(v)
   T(()=>{ const O=oneComing(); return O?`${ME.agency} owes ${money0(O.owed)}; ${money0(O.booked)} more booked; hold ${money0(O.tax)} of that for tax.`:''; });
   return L.join('\n'); }
 function agSchedule(){ try { return agendaFor(TODAY, addDays(TODAY,30)).map(x=>`${x.d} ${x.tag}: ${x.text}`).slice(0,45).join('\n')||'nothing scheduled'; } catch(e){ return ''; } }
-function agCtx(){ return `TODAY ${TODAY} (${niceLong(TODAY)}). Week ${THIS_WEEK}. Quarter ${THIS_Q}.\n\n${coachData()}\n\nMONEY\n${agMoney()}\n\nSCHEDULE (next 30 days)\n${agSchedule()}\n\nGOALS (ids in brackets)\n${agGoals()}\n\nOPEN QUESTS: ${(S.quests||[]).filter(q=>!q.done).map(q=>`[q ${q.id}] ${q.text} (${q.size}${q.track?' · '+q.track:''})`).slice(0,25).join('; ')||'none'}\nWISHLIST (Money): ${(()=>{ try { return wishL().map(w=>`[w ${w.id}] ${w.name} ${money0(+w.price||0)}${w.need?' need':' want'}${w.where?' · at '+w.where:''}${w.target?' · target':''}${w.claimed?' · claimed':` · saved ${money0(wishSaved(w))}`}`).slice(0,30).join('; ')||'empty'; } catch(e){ return 'empty'; } })()}
+function agCtx(){ return `TODAY ${TODAY} (${niceLong(TODAY)}). Week ${THIS_WEEK}. Season ${THIS_Q}.\n\n${coachData()}\n\nMONEY\n${agMoney()}\n\nSCHEDULE (next 30 days)\n${agSchedule()}\n\nGOALS (ids in brackets)\n${agGoals()}\n\nOPEN QUESTS: ${(S.quests||[]).filter(q=>!q.done).map(q=>`[q ${q.id}] ${q.text} (${q.size}${q.track?' · '+q.track:''})`).slice(0,25).join('; ')||'none'}\nWISHLIST (Money): ${(()=>{ try { return wishL().map(w=>`[w ${w.id}] ${w.name} ${money0(+w.price||0)}${w.need?' need':' want'}${w.where?' · at '+w.where:''}${w.target?' · target':''}${w.claimed?' · claimed':` · saved ${money0(wishSaved(w))}`}`).slice(0,30).join('; ')||'empty'; } catch(e){ return 'empty'; } })()}
 TODAY'S TOP 3: ${ensureDay(TODAY).top3.map((t,i)=>`#${i} ${t.text||'(empty)'}${t.done?' (done)':''}`).join('; ')}\nTRACKS (categories): ${TRACKS.map(t=>`${t.key}=${t.name}`).join(', ')}\nPAGES: ${VIEWS.join(', ')}`; }
 const AG_DESTRUCT=new Set(['delete_objective','delete_kr','delete_weekly_goal','delete_quest','delete_wish']);
 let agUndo=null;
@@ -11812,7 +11812,7 @@ WHAT YOU CAN DO (actions):
 - add_milestone {year, track, text}   (5-year plan)
 - report_problem {text}   — when he says something in the app is broken/wrong; write it clearly for the developer (what he did, what happened, what he expected). Then tell him it's on his Fix list (Settings → Fix list for Claude → Copy for Claude) so he can paste it to Claude.
 - go {view}   — a button that opens a page (${VIEWS.join(', ')})
-Rules: When he asks for a change, DO it with actions in this same reply (don't just say "updated"). Call them quarterly/yearly goals, never OKRs. For new goals write specific, measurable key results; prefer auto-counted names when they fit (Days on set, Booked ($), Castings attended, Weeks under spending budget, Datum posts, Check-ins, Datum session days, Gym sessions, Journal days, Weekly reviews done, Paid orders, Revenue, Combined followers, Posts published, Weeks with 2 posts). Use the exact ids from the data. Destructive actions are shown to him as a Confirm button, so include them when he asks to replace or remove something. Your reply must describe what you actually did. If he asks for something none of these actions can do, say so in one line, do the closest thing you can, and log it with report_problem as a feature request (what he wanted, what's missing) so it gets built — never pretend it's done.
+Rules: When he asks for a change, DO it with actions in this same reply (don't just say "updated"). Call them season/yearly goals, never OKRs or quarterly. For new goals write specific, measurable key results; prefer auto-counted names when they fit (Days on set, Booked ($), Castings attended, Weeks under spending budget, Datum posts, Check-ins, Datum session days, Gym sessions, Journal days, Weekly reviews done, Paid orders, Revenue, Combined followers, Posts published, Weeks with 2 posts). Use the exact ids from the data. Destructive actions are shown to him as a Confirm button, so include them when he asks to replace or remove something. Your reply must describe what you actually did. If he asks for something none of these actions can do, say so in one line, do the closest thing you can, and log it with report_problem as a feature request (what he wanted, what's missing) so it gets built — never pretend it's done.
 
 ${agWeb()?`THE INTERNET: you can search the web. Use it whenever an answer depends on the outside world — product picks (skin care, gear, clothes), what something costs right now, where to buy it, reviews, news, places, how-tos. Search, then answer with specifics (names, prices, store) and say prices move. If he wants it, put it in the app in the same reply (add_wish / edit_wish with the price and where, a quest, a deadline). Don't search for things already in his app below.`:(agWebOn()?`THE INTERNET: search is paused — this month's Ask Tega budget (${money0(+aiUse().cap||0)}, set in Settings) is used up. Answer from what you know, say prices may be out of date, and tell him he can raise the cap in Settings.`:`THE INTERNET: not reachable from this copy of the app — answer from what you know and say prices may be out of date; the phone app can search.`)}
 
@@ -12482,7 +12482,7 @@ requestAnimationFrame(pxwLoop);
 function baseSkin(){ let k=null; try{ k=localStorage.getItem('okrquest-skin'); }catch(e){} return k||(typeof S!=='undefined'&&S&&S.skin)||'crt'; }
 
 /* ===================== twins (b179): the same to-do in two places stays in sync ===================== */
-// A deadline, a weekly goal, today's Top 3, a quest and a quarterly key result that say the same thing are one item.
+// A deadline, a weekly goal, today's Top 3, a quest and a seasonly key result that say the same thing are one item.
 // Tick it anywhere and every twin ticks; untick it and they untick.
 const twinWords=t=>[...krWords(t), ...((String(t||'').replace(/\([^)]*\)/g,' ').match(/\b[A-Z]{2,3}\b/g)||[]).map(x=>x.toLowerCase()))];
 function twinItems(){ const L=[], add=(key,kind,text,get,set)=>{ const w=twinWords(text); if (w.length) L.push({key,kind,text,w:new Set(w),get,set}); };
@@ -12573,7 +12573,7 @@ function goalRings(v){ try {
   const svg=`<svg viewBox="0 0 160 160" class="gr-svg" role="img" aria-label="Week ${Math.round(wP*100)}%, quarter ${Math.round(qP*100)}%, year ${Math.round(yP*100)}%">${arc(70,wP,C.w,v==='week')}${arc(55,qP,C.q,v==='quarter')}${arc(40,yP,C.y,v==='year'||v==='vision')}</svg>`;
   const yInc=(()=>{ const k=YO.flatMap(o=>o.krs||[]).find(k=>/income/i.test(k.text)); return k?`$${(+k.current/1000).toFixed(1)}k / $${(+k.target/1000).toFixed(0)}k`:''; })();
   const leg=[['WEEK',wP,C.w,`${wDone}/${WL.length}`,'week'],['QUARTER',qP,C.q,`⏳ ${Math.round(pace*100)}%`,'quarter'],['YEAR',yP,C.y,yInc,'year']].map(([t,p,c,s,k])=>`<button class="gr-l ${v===k?'on':''}" style="--c:${c}" onclick="go('${k}')"><small>${t}</small><b class="num">${Math.round(p*100)}%</b><span>${esc(s)}</span></button>`).join('');
-  // key results behind / on pace this quarter
+  // key results behind / on pace this season
   const krs=QO.flatMap(o=>(o.krs||[]).map(k=>({k,o}))).filter(x=>+x.k.target>0);
   const gap=x=>krPct(x.k)-pace;
   const behind=krs.filter(x=>!krHit(x.k) && gap(x)<-.05).sort((a,b)=>gap(a)-gap(b)).slice(0,4);
@@ -12589,9 +12589,9 @@ function goalRings(v){ try {
 /* ===================== b343: goals that fit your life ===================== */
 /* Tega reads what you actually do and fixes goals that can't move or no longer mean anything — then says what it changed and why (Undo puts it back, and that rule leaves it alone):
    1. Someone else's job: with an agency, finding modeling work is theirs — outreach goals become what you control (castings you go to, tests, self-tapes). Still log outreach yourself? Nothing changes.
-   2. Beaten early: a quarter goal hit with 40%+ of the quarter left moves up to where your pace ends.
-   3. Out of reach: past half the quarter, a goal that needs 3× your pace comes down to a stretch of your real pace.
-   4. Stuck at zero past half the quarter: flagged — you pick swap or keep. */
+   2. Beaten early: a season goal hit with 40%+ of the season left moves up to where your pace ends.
+   3. Out of reach: past half the season, a goal that needs 3× your pace comes down to a stretch of your real pace.
+   4. Stuck at zero past half the season: flagged — you pick swap or keep. */
 const OUT_RE=/\boutreach\b|reach(?:ing)? out to|\bpitch(?:es|ing)?\b|cold (?:email|dm)s?|\bdm \d+|contact \d+ (?:clients|brands)/i;
 function mOutreachMine(){ if (!ME.ag) return true; const since=addDays(TODAY,-120); return (S.logs||[]).some(l=>l.kind==='outreach'&&l.d>=since); }
 function castPace(){ const n=[1,2].map(i=>{ const [a,b]=qRange(qShift(THIS_Q,-i)); return fact('castings',a,b); }); return (n[0]+n[1])/2; }
@@ -12610,7 +12610,7 @@ function goalSense(){ const own=mOutreachMine();
         if (!(k.src==='outreach' || (gsModelK(o,k) && OUT_RE.test(k.text||'')))) continue;
         const was={text:k.text, src:k.src, target:k.target, current:k.current, autoN:k.autoN}, t=Math.max(3, Math.round(castPace()*1.15)), [a,b]=qRange(q);
         k.text='Castings attended'; delete k.src; k.target=t; k.current=fact('castings',a,b); k.autoN={castings:k.current};
-        gsLog({ref:'k:'+q+':'+k.id, rule:'out', was, now:`Castings attended · ${t}`, why:`${ME.ag} does the outreach. ${t} is your recent pace (${Math.round(castPace()*10)/10} a quarter) plus a bit.`}); } }
+        gsLog({ref:'k:'+q+':'+k.id, rule:'out', was, now:`Castings attended · ${t}`, why:`${ME.ag} does the outreach. ${t} is your recent pace (${Math.round(castPace()*10)/10} a season) plus a bit.`}); } }
     /* b364: also this week's added quests and the yearly modeling goals (they kept saying outreach) */
     for (const [w,W] of Object.entries(S.weeks||{})){ if (w<THIS_WEEK) continue;
       for (const i of W.extra||[]){ if ((i.gsKeep||{}).out) continue; if (!(i.src==='outreach' || ((i.track==='modeling'||/model/i.test(i.text||'')) && OUT_RE.test(i.text||'')))) continue;
@@ -13315,7 +13315,7 @@ function zoneBoss(k){ try { const W=wkBoss();
   if (!W.none&&(W.area===k||areaOf(k).st===W.st)) return {ic:W.dead?'💀':W.ic, n:W.n.replace(/^The /,''), hp:W.hp, max:W.max, dead:W.dead, txt:W.dead?'beaten':`${Math.round(W.hp)} / ${W.max} HP · weekly`, go:'vsFight()'};   /* b361: this week's villain stands on its own area first */
   if (k==='MONEY'||k==='MODEL'){ const Q=moneyQuests().filter(q=>!q.done&&(k==='MODEL'?/owed/.test(q.n):!/owed/.test(q.n)))[0]; if (Q) return {ic:'💰', n:Q.n, hp:Q.of-Q.have, max:Q.of, dead:false, txt:`${money0(Q.have)} / ${money0(Q.of)}`, go:"go('money')"}; }
   if (!W.none){ if (W.area===k||areaOf(k).st===W.st) return {ic:W.dead?'💀':W.ic, n:W.n.replace(/^The /,''), hp:W.hp, max:W.max, dead:W.dead, txt:W.dead?'beaten':`${Math.round(W.hp)} / ${W.max} HP · weekly`, go:'vsFight()'};
-    const t=cityTrophies()[k]; return t?{ic:'🏆', n:`${t} trophy${t===1?'':'s'}`, hp:0, max:1, dead:true, txt:'this quarter', go:'vsFight()'}:null; }
+    const t=cityTrophies()[k]; return t?{ic:'🏆', n:`${t} trophy${t===1?'':'s'}`, hp:0, max:1, dead:true, txt:'this season', go:'vsFight()'}:null; }
   if (k==='MONEY'||k==='MODEL') return null;
   const ab=x=>{ const B=aBossState(x); return {ic:B.dead?'💀':B.ic, n:B.name.replace(/^The /,''), hp:B.hp, max:B.max, dead:B.dead, txt:B.dead?'defeated':`${Math.round(B.hp)} / ${B.max} HP`, go:`bossSheet('${x}')`}; };
   if (k==='MIND') return ab('mind'); if (k==='SOCIAL') return ab('social'); if (k==='CONTENT') return ab('content'); if (k==='DATUM') return ab('datum');
@@ -13580,7 +13580,7 @@ function pgDissolve(o, r){ try { if (!o||!r||matchMedia('(prefers-reduced-motion
   (document.getElementById('app')||document.body).appendChild(o); requestAnimationFrame(()=>requestAnimationFrame(()=>{ o.style.opacity='0'; })); setTimeout(()=>o.remove(),280); return true; } catch(e){ return false; } }
 let _swGesture=false;
 /* b330: one swipe rule everywhere — swipe moves through the tabs under the header; past the last (or first) tab, or on a page with no
-   tabs, it carries on to the next page in the bottom bar. The page follows your finger; let go past a quarter of the screen to switch. */
+   tabs, it carries on to the next page in the bottom bar. The page follows your finger; let go past a season of the screen to switch. */
 const NAV_ORDER=['today','life','model','content','datum','gym','money'];
 const navSec=v=>v==='today'||GOALS.some(([k])=>k===v)?'today':LIFE.some(([k])=>k===v)?'life':NAV_ORDER.includes(v)?v:null;
 function swPageNext(dir){ const i=NAV_ORDER.indexOf(navSec(view)); if (i<0) return null; return NAV_ORDER[i+dir]||null; }
@@ -13662,7 +13662,7 @@ setTimeout(zoomApply, 0);
 let srQ='';
 /* b330: every place in the app, findable by name — search shows these first, and an empty search lists the main ones.
    Add a page or tab → add one line here. [name, extra words people might type, how to get there, shown when the box is empty] */
-const PLACES=[['Today','home day habits top 3 check in',"go('today')",1],['Week plan','weekly review sunday',"go('week')"],['Quarterly goals','okr okrs this quarter goals key results season goals',"go('quarter')",1],['Year goals','annual',"go('year')"],['5-year vision','vision five year',"go('vision')"],
+const PLACES=[['Today','home day habits top 3 check in',"go('today')",1],['Week plan','weekly review sunday',"go('week')"],['Quarterly goals','okr okrs this season goals key results season goals',"go('quarter')",1],['Year goals','annual',"go('year')"],['5-year vision','vision five year',"go('vision')"],
   ['Calendar','deadlines due late bills dates',"dlSheetOpen()",1],['Quests','quest log daily weekly',"questLogOpen()"],
   ['Modeling · bookings','jobs castings options model',"mTab='now';go('model')"],['Modeling · clients','client brands',"mTab='clients';go('model')"],['Modeling · statement','book owed unpaid agency',"mTab='book';go('model')"],['Modeling · rate card','card comp',"mTab='card';go('model')"],['Modeling · tapes','self tape vault',"mTab='vault';go('model')"],
   ['Content · plan','posts schedule',"ctTab='plan';go('content')"],['Content · ideas','idea bank',"ctTab='ideas';go('content')"],['Content · create','art drawing guitar',"ctTab='create';go('content')"],['Content · stats','instagram tiktok followers',"ctTab='stats';go('content')"],
@@ -13872,7 +13872,7 @@ function inboxFile(kind){ const x=_inbox.shift(); if (!x) return; const u=x.url|
 /* ===================== b198: press-and-hold a bottom tab for its quick actions ===================== */
 const TAB_GO=(v,set)=>()=>{ try { set&&set(); } catch(e){} go(v); render(); };
 const NAV_QA={
-  today:[['✓','Check in',()=>{ go('today'); setTimeout(openCheckin,250); }],['!','Add deadline',()=>{ go('today'); setTimeout(dlAddOpen,250); }],['★','New quest',()=>openQuick()],['◎','Quarter',TAB_GO('quarter')],['↻','Sunday review',()=>openReview()]],
+  today:[['✓','Check in',()=>{ go('today'); setTimeout(openCheckin,250); }],['!','Add deadline',()=>{ go('today'); setTimeout(dlAddOpen,250); }],['★','New quest',()=>openQuick()],['◎','Season',TAB_GO('quarter')],['↻','Sunday review',()=>openReview()]],
   life:[['◍','Circle',TAB_GO('social')],['✎','Learning',TAB_GO('learn')]],
   model:[['◉','Now',TAB_GO('model',()=>mTab='now')],['▤','Bookings',TAB_GO('model',()=>mTab='book')]],
   content:[['▶','Log a post',()=>{ go('content'); setTimeout(()=>openLog('post'),250); }],['◇','Ideas',TAB_GO('content',()=>ctTab='ideas')],['▦','Plan',TAB_GO('content',()=>ctTab='plan')]],
@@ -14647,7 +14647,7 @@ function vsReveal(B){ try { if (localStorage.getItem('tg.vs')===B.w) return fals
 function vsFight(){ const B=wkBoss(); if (B.none) return wkFightOpen(); if (window.__noIntro) return fightStart();   /* b361: the intro shows with Reduce Motion too (it just doesn't move) */
   const m=document.createElement('div'); m.id='vs-full'; m.className='modal vs-full'; m.innerHTML=vsHtml(B,true); document.body.appendChild(m); try { navigator.vibrate?.(15); } catch(e){}
   setTimeout(()=>{ fightStart(); setTimeout(()=>m.remove(),60); }, 2800); }   /* b370: ~3 s intro from the Today villain banner */
-/* season: your key results plus every weekly villain beaten this quarter */
+/* season: your key results plus every weekly villain beaten this season */
 function wkKillCards(q){ const [a,b]=qBounds(q); return wkKills(a<WEEKLY_START?WEEKLY_START:a, b).map(B=>({id:'wb-'+B.w, text:B.n.replace(/^The /,'')+' beaten'})); }
 /* yearly boss: quarterly kills (3 cards each) + yearly key results hit + vision milestones done that year */
 function yearOf(){ const y=+TODAY.slice(0,4); return TODAY.slice(5)<=RULES.yearWin[1]?String(y-1):String(y); }
@@ -14698,20 +14698,20 @@ function rulesOpen(){ const P=RULES;
       <li><b>Cards fade</b> to half power after ${P.fadeDays} days.</li>
       <li><b>Dailies charge you</b> up to ×1.5 for every card you play today.</li>
       <li><b>The weekly villain</b> is your weakest stat's villain (STR, DEX, INT, WIS, CHA, LUCK). Cards that feed that stat hit ×${P.weak}. It heals ${Math.round(P.healPct*100)}% each day you don't play, and returns +${Math.round((P.escape-1)*100)}% if it escapes.</li>
-      <li><b>The season boss</b> is fought in the quarter's last week with your key results and weekly kills. Need ${Math.round(P.seasonPct*100)}%.</li>
+      <li><b>The season boss</b> is fought in the season's last week with your key results and weekly kills. Need ${Math.round(P.seasonPct*100)}%.</li>
       <li><b>The yearly boss</b> is fought Dec 15–Jan 14 with season kills, yearly goals and milestones.</li>
       <li><b>Money goals are quests,</b> moved only by real money. Each payment is a Money card.</li>
       <li><b>Kills pay:</b> weekly ${P.wkXP} XP, season 300, year ${P.yrXP.toLocaleString()} · plus chests and trophies.</li>
       <li><b>Your build:</b> stats add 1% per point to their areas' cards, LUCK is crit %, a worn title adds ${Math.round(P.titleX*100)}%, talents change cards. Damage caps at ×${P.cap}.</li>
     </ol></div>`); }
-/* season deck builder — new goals come from what you actually did last quarter, scaled up a notch */
+/* season deck builder — new goals come from what you actually did last season, scaled up a notch */
 function deckSuggest(){ const [a,b]=qBounds(qShift(THIS_Q,-1)), E=actionsIn(a,b), by={};
   for (const e of E){ const k=e.area+'|'+e.l.replace(/[:·].*$/,'').trim(); (by[k] ||= {area:e.area, l:e.l.replace(/[:·].*$/,'').trim(), n:0}).n++; }
   const have=new Set((S.quarters[THIS_Q]?.objectives||[]).flatMap(o=>(o.krs||[]).map(k=>k.text.toLowerCase())));
   return AREAS.map(A=>Object.values(by).filter(x=>x.area===A.k&&x.n>=3).sort((x,y)=>y.n-x.n)[0]).filter(Boolean).map(x=>({...x, target:Math.ceil(x.n*1.1), text:`${x.l} ×${Math.ceil(x.n*1.1)}`})).filter(x=>!have.has(x.text.toLowerCase())); }
 function deckBuildOpen(){ const L=deckSuggest();
-  gSheet(plHead('war',`BUILD YOUR ${THIS_Q} DECK`, `Here’s last quarter, one notch up. Each goal you hit is a card that hurts <y>${esc(String(seasonBoss().n).replace(/^The /,''))}</y>.`)+`<div class="cf pl-b td1">
-    ${L.length?L.map((x,i)=>`<div class="db-r" style="--ac:${areaOf(x.area).c}"><i></i><span><b>${esc(x.text)}</b><small>${esc(areaOf(x.area).n)} · did ${x.n} last quarter</small></span><button class="btn sm" onclick="deckAdd(${i})">Add</button></div>`).join(''):'<div class="cf-empty"><b>Nothing to suggest yet</b><span>Suggestions come from last quarter’s actions</span></div>'}</div>`); }
+  gSheet(plHead('war',`BUILD YOUR ${THIS_Q} DECK`, `Here’s last season, one notch up. Each goal you hit is a card that hurts <y>${esc(String(seasonBoss().n).replace(/^The /,''))}</y>.`)+`<div class="cf pl-b td1">
+    ${L.length?L.map((x,i)=>`<div class="db-r" style="--ac:${areaOf(x.area).c}"><i></i><span><b>${esc(x.text)}</b><small>${esc(areaOf(x.area).n)} · did ${x.n} last season</small></span><button class="btn sm" onclick="deckAdd(${i})">Add</button></div>`).join(''):'<div class="cf-empty"><b>Nothing to suggest yet</b><span>Suggestions come from last season’s actions</span></div>'}</div>`); }
 function deckAdd(i){ const x=deckSuggest()[i]; if (!x) return; const A=areaOf(x.area), tr=(A.tracks||[A.track])[0], Q=(S.quarters[THIS_Q] ||= {objectives:[], review:{}});
   let o=Q.objectives.find(o=>o.track===tr); if (!o){ o={id:uid(), track:tr, text:A.n, krs:[]}; Q.objectives.push(o); }
   o.krs.push({id:uid(), text:x.text, target:x.target, current:0, unit:''}); commit({skipXp:true}); toast('Added to '+THIS_Q); deckBuildOpen(); }
@@ -16051,7 +16051,7 @@ function charSkillsTab(){ const a=AREAS.some(x=>x.k===skArea)?skArea:AREAS[0].k;
     <div class="card sec ch-sk"><div class="row between" style="align-items:baseline;margin-bottom:10px"><div><b style="font-size:17px">${esc(A.n)}</b> <span class="sub">LV ${A.lvl} · ${esc(A.rank||'')}</span></div>${go?`<button class="linkbtn" onclick="go('${go}')">Go to ${esc(A.n==='Social'?'Circle':A.n.split(' ')[0])} ›</button>`:''}</div>
       ${featBar(a)}${tTree(a)}</div>${gForgeStrip(a)}
     ${areaExtra(a)}
-    ${cls?`<div class="card sec"><div class="hdr"><h2>Class · ${THIS_Q}</h2><span class="chip">${cls.ic} ${cls.name}</span></div><div class="sub">${esc(cls.sig)}</div>${cq?`<div class="row between" style="font-size:13px;margin-top:8px"><span>🗡️ Class quest · ${esc(cq.label)}</span><b class="num">${cq.n}/${cq.target}</b></div>`:''}<div class="help" style="margin-top:6px">From next quarter your gear sets do this job — wear all 6 of one set for its class.</div></div>`:''}`; }
+    ${cls?`<div class="card sec"><div class="hdr"><h2>Class · ${THIS_Q}</h2><span class="chip">${cls.ic} ${cls.name}</span></div><div class="sub">${esc(cls.sig)}</div>${cq?`<div class="row between" style="font-size:13px;margin-top:8px"><span>🗡️ Class quest · ${esc(cq.label)}</span><b class="num">${cq.n}/${cq.target}</b></div>`:''}<div class="help" style="margin-top:6px">From next season your gear sets do this job — wear all 6 of one set for its class.</div></div>`:''}`; }
 /* b331: Look is one screen — your evolutions as a row of nine (picked ones show, the next one glows; tap any to see its three looks),
    then rings and backgrounds. The old Build/Style split and the route builder are gone. */
 function charLookTab(){ chMode='custom'; ME_MERGED=true; try { return lookEvo()+vCharacter(); } finally { ME_MERGED=false; } }
@@ -16105,7 +16105,7 @@ function backupCard(){
     <div class="row" style="gap:6px"><button class="btn sm" onclick="backupSave()">Save backup file</button><label class="btn ghost sm" style="cursor:pointer">Restore from file<input type="file" accept=".json,application/json" style="display:none" onchange="backupPick(this)"></label><button class="btn ghost sm" onclick="exportJson()">Copy</button></div></div>`;
 }
 
-/* ---------- activity log: posts, proposals, outreach → feed the quarter's goals ---------- */
+/* ---------- activity log: posts, proposals, outreach → feed the season's goals ---------- */
 const safeUrl = u => { u=(u||'').trim(); return /^https?:\/\//i.test(u) ? u : ''; };
 const LOGK = {
   post:{label:'Post', icon:'📱', a:'Platform', opts:['TikTok','Instagram','Instagram collab','YouTube','Other'], b:'Link (optional)'},

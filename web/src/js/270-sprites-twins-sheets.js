@@ -54,7 +54,7 @@ requestAnimationFrame(pxwLoop);
 function baseSkin(){ let k=null; try{ k=localStorage.getItem('okrquest-skin'); }catch(e){} return k||(typeof S!=='undefined'&&S&&S.skin)||'crt'; }
 
 /* ===================== twins (b179): the same to-do in two places stays in sync ===================== */
-// A deadline, a weekly goal, today's Top 3, a quest and a quarterly key result that say the same thing are one item.
+// A deadline, a weekly goal, today's Top 3, a quest and a seasonly key result that say the same thing are one item.
 // Tick it anywhere and every twin ticks; untick it and they untick.
 const twinWords=t=>[...krWords(t), ...((String(t||'').replace(/\([^)]*\)/g,' ').match(/\b[A-Z]{2,3}\b/g)||[]).map(x=>x.toLowerCase()))];
 function twinItems(){ const L=[], add=(key,kind,text,get,set)=>{ const w=twinWords(text); if (w.length) L.push({key,kind,text,w:new Set(w),get,set}); };
@@ -145,7 +145,7 @@ function goalRings(v){ try {
   const svg=`<svg viewBox="0 0 160 160" class="gr-svg" role="img" aria-label="Week ${Math.round(wP*100)}%, quarter ${Math.round(qP*100)}%, year ${Math.round(yP*100)}%">${arc(70,wP,C.w,v==='week')}${arc(55,qP,C.q,v==='quarter')}${arc(40,yP,C.y,v==='year'||v==='vision')}</svg>`;
   const yInc=(()=>{ const k=YO.flatMap(o=>o.krs||[]).find(k=>/income/i.test(k.text)); return k?`$${(+k.current/1000).toFixed(1)}k / $${(+k.target/1000).toFixed(0)}k`:''; })();
   const leg=[['WEEK',wP,C.w,`${wDone}/${WL.length}`,'week'],['QUARTER',qP,C.q,`⏳ ${Math.round(pace*100)}%`,'quarter'],['YEAR',yP,C.y,yInc,'year']].map(([t,p,c,s,k])=>`<button class="gr-l ${v===k?'on':''}" style="--c:${c}" onclick="go('${k}')"><small>${t}</small><b class="num">${Math.round(p*100)}%</b><span>${esc(s)}</span></button>`).join('');
-  // key results behind / on pace this quarter
+  // key results behind / on pace this season
   const krs=QO.flatMap(o=>(o.krs||[]).map(k=>({k,o}))).filter(x=>+x.k.target>0);
   const gap=x=>krPct(x.k)-pace;
   const behind=krs.filter(x=>!krHit(x.k) && gap(x)<-.05).sort((a,b)=>gap(a)-gap(b)).slice(0,4);
@@ -161,9 +161,9 @@ function goalRings(v){ try {
 /* ===================== b343: goals that fit your life ===================== */
 /* Tega reads what you actually do and fixes goals that can't move or no longer mean anything — then says what it changed and why (Undo puts it back, and that rule leaves it alone):
    1. Someone else's job: with an agency, finding modeling work is theirs — outreach goals become what you control (castings you go to, tests, self-tapes). Still log outreach yourself? Nothing changes.
-   2. Beaten early: a quarter goal hit with 40%+ of the quarter left moves up to where your pace ends.
-   3. Out of reach: past half the quarter, a goal that needs 3× your pace comes down to a stretch of your real pace.
-   4. Stuck at zero past half the quarter: flagged — you pick swap or keep. */
+   2. Beaten early: a season goal hit with 40%+ of the season left moves up to where your pace ends.
+   3. Out of reach: past half the season, a goal that needs 3× your pace comes down to a stretch of your real pace.
+   4. Stuck at zero past half the season: flagged — you pick swap or keep. */
 const OUT_RE=/\boutreach\b|reach(?:ing)? out to|\bpitch(?:es|ing)?\b|cold (?:email|dm)s?|\bdm \d+|contact \d+ (?:clients|brands)/i;
 function mOutreachMine(){ if (!ME.ag) return true; const since=addDays(TODAY,-120); return (S.logs||[]).some(l=>l.kind==='outreach'&&l.d>=since); }
 function castPace(){ const n=[1,2].map(i=>{ const [a,b]=qRange(qShift(THIS_Q,-i)); return fact('castings',a,b); }); return (n[0]+n[1])/2; }
@@ -182,7 +182,7 @@ function goalSense(){ const own=mOutreachMine();
         if (!(k.src==='outreach' || (gsModelK(o,k) && OUT_RE.test(k.text||'')))) continue;
         const was={text:k.text, src:k.src, target:k.target, current:k.current, autoN:k.autoN}, t=Math.max(3, Math.round(castPace()*1.15)), [a,b]=qRange(q);
         k.text='Castings attended'; delete k.src; k.target=t; k.current=fact('castings',a,b); k.autoN={castings:k.current};
-        gsLog({ref:'k:'+q+':'+k.id, rule:'out', was, now:`Castings attended · ${t}`, why:`${ME.ag} does the outreach. ${t} is your recent pace (${Math.round(castPace()*10)/10} a quarter) plus a bit.`}); } }
+        gsLog({ref:'k:'+q+':'+k.id, rule:'out', was, now:`Castings attended · ${t}`, why:`${ME.ag} does the outreach. ${t} is your recent pace (${Math.round(castPace()*10)/10} a season) plus a bit.`}); } }
     /* b364: also this week's added quests and the yearly modeling goals (they kept saying outreach) */
     for (const [w,W] of Object.entries(S.weeks||{})){ if (w<THIS_WEEK) continue;
       for (const i of W.extra||[]){ if ((i.gsKeep||{}).out) continue; if (!(i.src==='outreach' || ((i.track==='modeling'||/model/i.test(i.text||'')) && OUT_RE.test(i.text||'')))) continue;

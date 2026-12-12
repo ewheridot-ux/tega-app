@@ -6,7 +6,7 @@ function dayClear(k){ const d=S.days[k]; return !!d && d.top3.length>=3 && d.top
 function weekQ(w){ return (S.quests||[]).find(q=>q.mq===w)||null; }
 function weekClear(w){ const L=weekInits(w), wk=week(w), q=weekQ(w); return L.length>0 && L.every(i=>wk.inits[i.id]) && (!q || !!q.done); }
 function weekPlayed(w){ return weekDays(w).filter(k=>k<=TODAY && dayOn(k)).length>=5 || weekClear(w); }
-// ---- seasons: a quarter is a season; 13 tiers ----
+// ---- seasons: a season is a season; 13 tiers ----
 const SEASON_BOSS=[null,{n:'The Frost Giant',ic:'🧊'},{n:'The Thorn Queen',ic:'🌹'},{n:'The Sun Tyrant',ic:'🌞'},{n:'The Harvest Reaper',ic:'🎃'}];
 const TIERS=[null,{ic:'💰',l:'50 gold',g:50},{ic:'🎁',l:'Chest',c:0},{ic:'💰',l:'75 gold',g:75},{ic:'🛡️',l:'Streak shield',sh:1},{ic:'🎁',l:'Rare chest',c:1},{ic:'💰',l:'100 gold',g:100},{ic:'🖼️',l:'Season background',bg:1},{ic:'🎁',l:'Rare chest',c:1},{ic:'🛡️',l:'Streak shield',sh:1},{ic:'💰',l:'150 gold',g:150},{ic:'🎁',l:'Epic chest',c:2},{ic:'💰',l:'200 gold',g:200},{ic:'👑',l:'Season title + legendary chest',c:3,title:1}];
 function qWeeks(q){ const [a,b]=qBounds(q), out=[]; let w=isoWeek(a); while (weekMonday(w)<=b){ out.push(w); w=weekShift(w,1); } return out; }
@@ -17,7 +17,7 @@ function qBossKills(q){ const [a,b]=qBounds(q), K=[]; const inQ=d=>d&&d>=a&&d<=b
   return K; }
 function seasonBoss(q){ q=q||THIS_Q; const n=+q.split('-Q')[1], B=SEASON_BOSS[n], krs=(S.quarters?.[q]?.objectives||[]).flatMap(o=>(o.krs||[]).filter(k=>+k.target>0)), hp=krs.length, hits=krs.filter(krHit).length, need=Math.ceil(hp*.7);
   const [,end]=qBounds(q), left=daysBetween(TODAY,end); return {...B, q, hp, hits, need, krs, dead:!!R_().sboss?.[q] || (q<SEASON_CARDS && hp>0 && hits>=need), cards:q>=SEASON_CARDS, fight:q>=SEASON_CARDS && left<7 && left>=-14, left, killed:R_().sboss?.[q]||'', showdown:q===THIS_Q && left>=0 && left<7, pct:hp?Math.max(0,1-hits/need):1}; }
-/* b348: season finale — from SEASON_CARDS on, the season boss isn't beaten by the numbers alone. In the last week of the quarter
+/* b348: season finale — from SEASON_CARDS on, the season boss isn't beaten by the numbers alone. In the last week of the season
    (and two weeks after) it comes to fight; your deck is every key result you hit, and you play them to bring it down. */
 function seasonDeck(q){ const SB=seasonBoss(q), P=(R_().splay||{})[q]||{}; return [...SB.krs.filter(krHit), ...wkKillCards(q)].map(k=>({k, played:!!P[k.id]})); }
 /* b360: season + year finales in the arena (canvas CleanS1 / CleanY1): segmented HP (3 phases / 4 seals), what it's doing, who fights with you, a deck of real goals. */
@@ -147,7 +147,7 @@ function questLogBody(){ const Q=questLogData(), d=ensureDay(TODAY), WL=weekInit
       ${WL.map(i=>row(!!wk.inits[i.id],esc(i.text),`toggleInit('${THIS_WEEK}','${i.id}')`)).join('')}${Q.mq?row(!!Q.mq.done,esc(Q.mq.text.replace(/^💰 /,'')),Q.mq.done?`questUndo('${Q.mq.id}')`:`questDone('${Q.mq.id}')`,'Money quest'):''}
       ${!WL.length&&!Q.mq?'<div class="sub ql-e">No weekly goals set — add them on the Week page.</div>':''}<button class="btn ghost sm" style="margin-top:6px" onclick="gSheetClose();go('week')">Open the week ›</button></div>
     <div class="ql-s"><div class="ql-h"><b>Season</b><span>Tier ${T.tier}/13</span></div>
-      ${row(SB.dead, `${SB.ic} Defeat ${SB.n}`, 'seasonOpen()', SB.hp?`${SB.hits}/${SB.need} key results to win`:'Set this quarter’s goals to summon it')}
+      ${row(SB.dead, `${SB.ic} Defeat ${SB.n}`, 'seasonOpen()', SB.hp?`${SB.hits}/${SB.need} key results to win`:'Set this season’s goals to summon it')}
       ${cq?row(cq.n>=cq.target, `${cl.ic} ${esc(cq.label)}`, 'seasonOpen()', `${Math.min(cq.n,cq.target)}/${cq.target} · ${cl.name} class quest`):''}
       <button class="btn ghost sm" style="margin-top:6px" onclick="seasonOpen()">${se.ic} Season track ›</button></div>
     ${side}</div>`; }

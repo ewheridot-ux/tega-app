@@ -34,7 +34,7 @@ function perksLegacy(){ const P={}; for (const [k] of STATS) for (const [lv,id] 
 function perks(){ return perksOn(TODAY); }
 function ptsFree(){ try { return AREAS.reduce((s,A)=>s+tFree(A.k),0); } catch(e){ return 0; } }
 function statAdd(k,n){ charGo('skills'); }
-function respecOpen(){ const R=R_(); if ((R.respecUsed||'')===THIS_Q) return toast('Already reset this quarter'); const n=tRespec(); R.respecUsed=THIS_Q; commit({skipXp:true}); toast(n?`🔄 ${n} talent point${n===1?'':'s'} back — spend them again`:'Nothing to reset'); }
+function respecOpen(){ const R=R_(); if ((R.respecUsed||'')===THIS_Q) return toast('Already reset this season'); const n=tRespec(); R.respecUsed=THIS_Q; commit({skipXp:true}); toast(n?`🔄 ${n} talent point${n===1?'':'s'} back — spend them again`:'Nothing to reset'); }
 
 /* ===================== b325: talent trees — the real skill tree for YOU =====================
    Each of the 7 areas has a tree: 3 specializations × 4 tiers + a capstone. Points for an area come ONLY from that area's feats
@@ -175,9 +175,9 @@ function tEarned(a){ try { const A=areaInfo(a); if (!A||!A.tot) return 0; return
 function tCost(a){ let s=0; for (const n of TTREES[a].nodes){ const r=tRank(n.id), g=tGift(n.id)?1:0; s+=Math.max(0,r-g); } return s; }
 function tInvested(a){ return TTREES[a].nodes.reduce((s,n)=>s+tRank(n.id),0); }
 const tFree=a=>Math.max(0,tEarned(a)+tRelics(a).length-tCost(a));
-/* b329: season branches. Each quarter, every area grows a branch from that quarter's goals (its KRs). A node fills in by itself when its
+/* b329: season branches. Each season, every area grows a branch from that quarter's goals (its KRs). A node fills in by itself when its
    KR hits target. Finish the whole branch and a relic grafts onto the tree for good: +1 point there and +5% XP on that area's days, counted
-   only from the day it's granted. An unfinished branch melts when the quarter ends — XP already earned stays. */
+   only from the day it's granted. An unfinished branch melts when the season ends — XP already earned stays. */
 const TT_TRK={learning:'MIND',hustle:'MIND',cad:'DATUM'};
 const tTrackArea=t=>(AREAS.find(A=>A.track===t)||{}).k||TT_TRK[t]||null;
 const T_SEA=[['Winter','❄️'],['Spring','🌸'],['Summer','☀️'],['Fall','🍂']];
@@ -339,7 +339,7 @@ function classFor(q){ return CLASSES[R_().cls[q]]||null; }
 function classOn(k){ const c=classFor(qOf(k)); return c&&k>=RPG_START&&c.test(k)?c:null; }
 function qOf(k){ const [y,m]=k.split('-'); return `${y}-Q${Math.floor((+m-1)/3)+1}`; }
 function classQuest(q){ const c=classFor(q); if(!c) return null; const [a,b]=qRange(q), fn=c.quest[1]||c.test; let n=0; for (let k=a>RPG_START?a:RPG_START; k<=b && k<=TODAY; k=addDays(k,1)) if (fn(k)) n++; return {label:c.quest[0], n, target:c.quest[2]}; }
-function pickClass(q,key){ const R=R_(); if (q>qOf(TT_().mig)) return toast('Classes became specializations — shape yours in Skills'); if (R.cls[q] && q===THIS_Q && R.clsLock!==q+':open') return toast('Class is locked for this quarter'); R.cls[q]=key; if (R.clsLock===q+':open') delete R.clsLock; commit(); toast(`${CLASSES[key].ic} ${CLASSES[key].name} for ${q}`); if (typeof qcQ!=='undefined' && document.getElementById('qcl')) renderQClose(); }
+function pickClass(q,key){ const R=R_(); if (q>qOf(TT_().mig)) return toast('Classes became specializations — shape yours in Skills'); if (R.cls[q] && q===THIS_Q && R.clsLock!==q+':open') return toast('Class is locked for this season'); R.cls[q]=key; if (R.clsLock===q+':open') delete R.clsLock; commit(); toast(`${CLASSES[key].ic} ${CLASSES[key].name} for ${q}`); if (typeof qcQ!=='undefined' && document.getElementById('qcl')) renderQClose(); }
 function classMastery(key){ return Object.entries(R_().cls).filter(([q,c])=>c===key&&S.quarters[q]?.review?.closed).length; }
 
 /* ---------- hardcore ---------- */

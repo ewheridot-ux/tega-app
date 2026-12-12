@@ -139,7 +139,7 @@ function pgDissolve(o, r){ try { if (!o||!r||matchMedia('(prefers-reduced-motion
   (document.getElementById('app')||document.body).appendChild(o); requestAnimationFrame(()=>requestAnimationFrame(()=>{ o.style.opacity='0'; })); setTimeout(()=>o.remove(),280); return true; } catch(e){ return false; } }
 let _swGesture=false;
 /* b330: one swipe rule everywhere — swipe moves through the tabs under the header; past the last (or first) tab, or on a page with no
-   tabs, it carries on to the next page in the bottom bar. The page follows your finger; let go past a quarter of the screen to switch. */
+   tabs, it carries on to the next page in the bottom bar. The page follows your finger; let go past a season of the screen to switch. */
 const NAV_ORDER=['today','life','model','content','datum','gym','money'];
 const navSec=v=>v==='today'||GOALS.some(([k])=>k===v)?'today':LIFE.some(([k])=>k===v)?'life':NAV_ORDER.includes(v)?v:null;
 function swPageNext(dir){ const i=NAV_ORDER.indexOf(navSec(view)); if (i<0) return null; return NAV_ORDER[i+dir]||null; }
@@ -221,7 +221,7 @@ setTimeout(zoomApply, 0);
 let srQ='';
 /* b330: every place in the app, findable by name — search shows these first, and an empty search lists the main ones.
    Add a page or tab → add one line here. [name, extra words people might type, how to get there, shown when the box is empty] */
-const PLACES=[['Today','home day habits top 3 check in',"go('today')",1],['Week plan','weekly review sunday',"go('week')"],['Quarterly goals','okr okrs this quarter goals key results season goals',"go('quarter')",1],['Year goals','annual',"go('year')"],['5-year vision','vision five year',"go('vision')"],
+const PLACES=[['Today','home day habits top 3 check in',"go('today')",1],['Week plan','weekly review sunday',"go('week')"],['Quarterly goals','okr okrs this season goals key results season goals',"go('quarter')",1],['Year goals','annual',"go('year')"],['5-year vision','vision five year',"go('vision')"],
   ['Calendar','deadlines due late bills dates',"dlSheetOpen()",1],['Quests','quest log daily weekly',"questLogOpen()"],
   ['Modeling · bookings','jobs castings options model',"mTab='now';go('model')"],['Modeling · clients','client brands',"mTab='clients';go('model')"],['Modeling · statement','book owed unpaid agency',"mTab='book';go('model')"],['Modeling · rate card','card comp',"mTab='card';go('model')"],['Modeling · tapes','self tape vault',"mTab='vault';go('model')"],
   ['Content · plan','posts schedule',"ctTab='plan';go('content')"],['Content · ideas','idea bank',"ctTab='ideas';go('content')"],['Content · create','art drawing guitar',"ctTab='create';go('content')"],['Content · stats','instagram tiktok followers',"ctTab='stats';go('content')"],
@@ -431,7 +431,7 @@ function inboxFile(kind){ const x=_inbox.shift(); if (!x) return; const u=x.url|
 /* ===================== b198: press-and-hold a bottom tab for its quick actions ===================== */
 const TAB_GO=(v,set)=>()=>{ try { set&&set(); } catch(e){} go(v); render(); };
 const NAV_QA={
-  today:[['✓','Check in',()=>{ go('today'); setTimeout(openCheckin,250); }],['!','Add deadline',()=>{ go('today'); setTimeout(dlAddOpen,250); }],['★','New quest',()=>openQuick()],['◎','Quarter',TAB_GO('quarter')],['↻','Sunday review',()=>openReview()]],
+  today:[['✓','Check in',()=>{ go('today'); setTimeout(openCheckin,250); }],['!','Add deadline',()=>{ go('today'); setTimeout(dlAddOpen,250); }],['★','New quest',()=>openQuick()],['◎','Season',TAB_GO('quarter')],['↻','Sunday review',()=>openReview()]],
   life:[['◍','Circle',TAB_GO('social')],['✎','Learning',TAB_GO('learn')]],
   model:[['◉','Now',TAB_GO('model',()=>mTab='now')],['▤','Bookings',TAB_GO('model',()=>mTab='book')]],
   content:[['▶','Log a post',()=>{ go('content'); setTimeout(()=>openLog('post'),250); }],['◇','Ideas',TAB_GO('content',()=>ctTab='ideas')],['▦','Plan',TAB_GO('content',()=>ctTab='plan')]],

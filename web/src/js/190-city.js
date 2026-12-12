@@ -58,7 +58,7 @@ function vRpgStats(){ const R=R_(), free=ptsFree(), P=perks(), F=rpgFx(TODAY), c
     <div class="stack" style="gap:12px">${rows}</div></div>
   <div class="card sec"><div class="hdr"><h2>Class · ${THIS_Q}</h2>${cls?`<span class="chip">${cls.ic} ${cls.name}</span>`:''}</div>
     ${cls?`<div class="sub" style="margin-bottom:8px">${esc(cls.sig)}</div>${cq?`<div class="row between" style="font-size:13px"><span>🗡️ Class quest · ${esc(cq.label)}</span><b class="num">${cq.n}/${cq.target}</b></div><span class="st-bar" style="margin-top:6px"><b style="width:${Math.min(100,cq.n/cq.target*100)}%"></b></span>`:''}`
-      :`<div class="help keep" style="margin-bottom:10px">Pick one for the rest of this quarter. It locks until Quarter Close.</div>${classPickHtml(THIS_Q)}`}
+      :`<div class="help keep" style="margin-bottom:10px">Pick one for the rest of this season. It locks until Season Close.</div>${classPickHtml(THIS_Q)}`}
     <div class="cls-m">${Object.entries(CLASSES).map(([k,c])=>`<span>${c.ic} ${'★'.repeat(classMastery(k))||'<i class="sub">no stars</i>'}</span>`).join('')}</div></div>
 
   <div class="card sec"><div class="hdr"><h2>Title</h2><span class="sub">${T.filter(t=>t[2]).length}/${T.length}</span></div>
@@ -108,7 +108,7 @@ function rpgWeekCards(w){ if (w!==THIS_WEEK) return ''; try { const G=ghost(), s
   let sight=''; if (P.sight){ try { const T=tells(); const t=(T.found||[])[hashN(THIS_WEEK)%Math.max(1,(T.found||[]).length)]; if (t) sight=`<div class="help sec keep" style="margin:-4px 4px 10px">🔮 Second Sight · ${t.ic||''} ${esc(t.t||'')}</div>`; } catch(e){} }
   return `${hc}${sight}`; } catch(e){ return ''; } }
 
-/* ---------- data fill · what's already happened this quarter ---------- */
+/* ---------- data fill · what's already happened this season ---------- */
 function fillQ4(){ const C=(S.circle ||= {ev:[],people:[]}); C.ev ||= []; C.people ||= [];
   const ev=[{id:'F1',d:'2026-10-03',name:'Teke’s birthday',where:'Teke · Chicago',src:'from your Top 3'},{id:'F2',d:'2026-10-09',name:'Hung with HS friends',where:'New York',src:'from your Top 3'},{id:'F3',d:'2026-10-11',name:'Movie night · Other Mommy',where:'Chicago',src:'ticket in your calendar'},{id:'F4',d:'2026-09-10',name:'Partiful event · J.M.',where:'J.M. Blay-Tofey · Chicago',src:'Partiful · paid via Cash App'}];
   for (const e of ev) if (!C.ev.some(x=>x.id===e.id)) C.ev.push(e);
@@ -126,15 +126,15 @@ function qFromYear(q){ const y=q.slice(0,4), Y=S.years[y]; if (!Y) return null; 
   const objs=Y.objectives.filter(o=>o.title&&o.krs.length).map(o=>{ const ones=o.krs.filter(k=>+k.target===1), krs=[];
     for (const k of o.krs){ if (+k.target===1){ if (krHit(k)) continue; const due=krDueY(k,y), idx=ones.indexOf(k); if (due ? (due>=a&&due<=b) : (idx%4)+1===qi) krs.push({text:k.text,target:1,unit:k.unit||'',due,how:`From your ${y} goals`}); continue; }
       const rem=Math.max(0,(+k.target||0)-(y===THIS_Y?(+k.current||0):0)), per=Math.ceil(rem/left); if (!per) continue;
-      krs.push({text:k.text,target:k.unit==='$'?Math.max(50,Math.round(per/50)*50):per,unit:k.unit||'',due:'',how:`${y} target ${k.unit==='$'?money0(k.target):k.target} ÷ ${left} quarter${left===1?'':'s'}`}); }
+      krs.push({text:k.text,target:k.unit==='$'?Math.max(50,Math.round(per/50)*50):per,unit:k.unit||'',due:'',how:`${y} target ${k.unit==='$'?money0(k.target):k.target} ÷ ${left} season${left===1?'':'s'}`}); }
     return {track:o.track,title:o.title,why:`Ladders up to ${y}: ${o.title}`,done:'',krs}; }).filter(o=>o.krs.length);
   return {theme:`${q.split('-')[1]} of “${Y.theme||y}”`, src:'year', objectives:objs}; }
 function openCascade(y){ let m=document.getElementById('casc'); if(!m){ m=document.createElement('div'); m.id='casc'; m.addEventListener('click',e=>{ if(e.target===m) m.remove(); }); document.body.appendChild(m); }
   const qs=[1,2,3,4].map(i=>`${y}-Q${i}`).filter(q=>q>=THIS_Q);
   m.className='modal'; m.innerHTML=`<div class="card ci-card"><div class="row between"><span class="tag" style="color:var(--accent2)">🎯 ${y} is set</span><button class="x" onclick="document.getElementById('casc').remove()" aria-label="Close">✕</button></div>
-    <h2 style="font-size:22px;margin:6px 0 4px">Now it flows down</h2><div class="sub" style="font-size:12.5px;margin-bottom:12px">Year → quarter → week → today. Each quarter below is pre-built from your ${y} goals. Review it, talk it through with Claude, then approve.</div>
+    <h2 style="font-size:22px;margin:6px 0 4px">Now it flows down</h2><div class="sub" style="font-size:12.5px;margin-bottom:12px">Year → quarter → week → today. Each season below is pre-built from your ${y} goals. Review it, talk it through with Claude, then approve.</div>
     <div class="casc">${qs.map(q=>{ const d=qFromYear(q), has=S.quarters[q]?.objectives?.length; return `<div class="casc-r"><div><b>${q.replace('-',' ')}</b><small class="sub">${d?`${d.objectives.length} objectives · ${d.objectives.reduce((a,o)=>a+o.krs.length,0)} key results`:''}${has?' · current plan set':''}</small></div><button class="btn sm ${has?'ghost':''}" onclick="document.getElementById('casc').remove();openOkrSug('${q}')">${has?'Rebuild':'Review'}</button></div>`; }).join('')}
-      <div class="casc-r"><div><b>Each week</b><small class="sub">From this quarter’s goals.</small></div><span>🗓️</span></div>
+      <div class="casc-r"><div><b>Each week</b><small class="sub">From this season’s goals.</small></div><span>🗓️</span></div>
       <div class="casc-r"><div><b>Each day</b><small class="sub">Top 3 suggestions follow the week, plus any ${y} deadline inside 3 weeks.</small></div><span>☀️</span></div></div></div>`; }
 function yearFlow(y){ const Y=S.years[y]; if (!Y) return ''; const qs=[1,2,3,4].map(i=>`${y}-Q${i}`);
   return `<div class="card sec"><div class="row between"><span class="tag">Flows into</span><button class="btn ghost sm" onclick="openOkrSug('${y}')">✨ Suggest / rework ${y}</button></div>

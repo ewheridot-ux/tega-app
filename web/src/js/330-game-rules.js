@@ -165,7 +165,7 @@ function vsReveal(B){ try { if (localStorage.getItem('tg.vs')===B.w) return fals
 function vsFight(){ const B=wkBoss(); if (B.none) return wkFightOpen(); if (window.__noIntro) return fightStart();   /* b361: the intro shows with Reduce Motion too (it just doesn't move) */
   const m=document.createElement('div'); m.id='vs-full'; m.className='modal vs-full'; m.innerHTML=vsHtml(B,true); document.body.appendChild(m); try { navigator.vibrate?.(15); } catch(e){}
   setTimeout(()=>{ fightStart(); setTimeout(()=>m.remove(),60); }, 2800); }   /* b370: ~3 s intro from the Today villain banner */
-/* season: your key results plus every weekly villain beaten this quarter */
+/* season: your key results plus every weekly villain beaten this season */
 function wkKillCards(q){ const [a,b]=qBounds(q); return wkKills(a<WEEKLY_START?WEEKLY_START:a, b).map(B=>({id:'wb-'+B.w, text:B.n.replace(/^The /,'')+' beaten'})); }
 /* yearly boss: quarterly kills (3 cards each) + yearly key results hit + vision milestones done that year */
 function yearOf(){ const y=+TODAY.slice(0,4); return TODAY.slice(5)<=RULES.yearWin[1]?String(y-1):String(y); }
@@ -216,20 +216,20 @@ function rulesOpen(){ const P=RULES;
       <li><b>Cards fade</b> to half power after ${P.fadeDays} days.</li>
       <li><b>Dailies charge you</b> up to ×1.5 for every card you play today.</li>
       <li><b>The weekly villain</b> is your weakest stat's villain (STR, DEX, INT, WIS, CHA, LUCK). Cards that feed that stat hit ×${P.weak}. It heals ${Math.round(P.healPct*100)}% each day you don't play, and returns +${Math.round((P.escape-1)*100)}% if it escapes.</li>
-      <li><b>The season boss</b> is fought in the quarter's last week with your key results and weekly kills. Need ${Math.round(P.seasonPct*100)}%.</li>
+      <li><b>The season boss</b> is fought in the season's last week with your key results and weekly kills. Need ${Math.round(P.seasonPct*100)}%.</li>
       <li><b>The yearly boss</b> is fought Dec 15–Jan 14 with season kills, yearly goals and milestones.</li>
       <li><b>Money goals are quests,</b> moved only by real money. Each payment is a Money card.</li>
       <li><b>Kills pay:</b> weekly ${P.wkXP} XP, season 300, year ${P.yrXP.toLocaleString()} · plus chests and trophies.</li>
       <li><b>Your build:</b> stats add 1% per point to their areas' cards, LUCK is crit %, a worn title adds ${Math.round(P.titleX*100)}%, talents change cards. Damage caps at ×${P.cap}.</li>
     </ol></div>`); }
-/* season deck builder — new goals come from what you actually did last quarter, scaled up a notch */
+/* season deck builder — new goals come from what you actually did last season, scaled up a notch */
 function deckSuggest(){ const [a,b]=qBounds(qShift(THIS_Q,-1)), E=actionsIn(a,b), by={};
   for (const e of E){ const k=e.area+'|'+e.l.replace(/[:·].*$/,'').trim(); (by[k] ||= {area:e.area, l:e.l.replace(/[:·].*$/,'').trim(), n:0}).n++; }
   const have=new Set((S.quarters[THIS_Q]?.objectives||[]).flatMap(o=>(o.krs||[]).map(k=>k.text.toLowerCase())));
   return AREAS.map(A=>Object.values(by).filter(x=>x.area===A.k&&x.n>=3).sort((x,y)=>y.n-x.n)[0]).filter(Boolean).map(x=>({...x, target:Math.ceil(x.n*1.1), text:`${x.l} ×${Math.ceil(x.n*1.1)}`})).filter(x=>!have.has(x.text.toLowerCase())); }
 function deckBuildOpen(){ const L=deckSuggest();
-  gSheet(plHead('war',`BUILD YOUR ${THIS_Q} DECK`, `Here’s last quarter, one notch up. Each goal you hit is a card that hurts <y>${esc(String(seasonBoss().n).replace(/^The /,''))}</y>.`)+`<div class="cf pl-b td1">
-    ${L.length?L.map((x,i)=>`<div class="db-r" style="--ac:${areaOf(x.area).c}"><i></i><span><b>${esc(x.text)}</b><small>${esc(areaOf(x.area).n)} · did ${x.n} last quarter</small></span><button class="btn sm" onclick="deckAdd(${i})">Add</button></div>`).join(''):'<div class="cf-empty"><b>Nothing to suggest yet</b><span>Suggestions come from last quarter’s actions</span></div>'}</div>`); }
+  gSheet(plHead('war',`BUILD YOUR ${THIS_Q} DECK`, `Here’s last season, one notch up. Each goal you hit is a card that hurts <y>${esc(String(seasonBoss().n).replace(/^The /,''))}</y>.`)+`<div class="cf pl-b td1">
+    ${L.length?L.map((x,i)=>`<div class="db-r" style="--ac:${areaOf(x.area).c}"><i></i><span><b>${esc(x.text)}</b><small>${esc(areaOf(x.area).n)} · did ${x.n} last season</small></span><button class="btn sm" onclick="deckAdd(${i})">Add</button></div>`).join(''):'<div class="cf-empty"><b>Nothing to suggest yet</b><span>Suggestions come from last season’s actions</span></div>'}</div>`); }
 function deckAdd(i){ const x=deckSuggest()[i]; if (!x) return; const A=areaOf(x.area), tr=(A.tracks||[A.track])[0], Q=(S.quarters[THIS_Q] ||= {objectives:[], review:{}});
   let o=Q.objectives.find(o=>o.track===tr); if (!o){ o={id:uid(), track:tr, text:A.n, krs:[]}; Q.objectives.push(o); }
   o.krs.push({id:uid(), text:x.text, target:x.target, current:0, unit:''}); commit({skipXp:true}); toast('Added to '+THIS_Q); deckBuildOpen(); }

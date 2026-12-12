@@ -1,6 +1,6 @@
 (()=>{ const st=document.createElement('style'); st.textContent='@layer legacy{.dlg{display:inline-block;background:currentColor;flex:none;vertical-align:middle}'+Object.entries(DLOGO).map(([k,v])=>`.dl-${k}{aspect-ratio:${v.r};-webkit-mask:url(${v.u}) center/contain no-repeat;mask:url(${v.u}) center/contain no-repeat}`).join('')+'}'; document.head.appendChild(st); })();
 const dlogo=(k,css)=>`<span class="dlg dl-${k}" role="img" aria-label="Datum" style="${css}"></span>`;
-/* ---------- seasons: each quarter has a theme and one limited background ---------- */
+/* ---------- seasons: each season has a theme and one limited background ---------- */
 const SEASON_T=[null,{name:'Frost',ic:'❄️',c:'#7fd0ff'},{name:'Bloom',ic:'🌸',c:'#ff8fc7'},{name:'Heat',ic:'☀️',c:'#ff9a3c'},{name:'Harvest',ic:'🍂',c:'#e8a23a'}];
 const SEASON_GOAL=1000;
 const SEASON_BG={
@@ -268,7 +268,7 @@ const SK_TREES={
   disc:{name:'Discipline',ic:'🔥',c:'#22c55e',ranks:['NPC','Showed Up','Locked In','Relentless','Machine','Him'],cap:['👑','Him','active',1500],lanes:[
     [['👟','Showed Up','active',1],['📆','Week Straight','streak',7],['🗓️','Thirty Days','active',30],['🌕','Month Straight','streak',30],['💯','Hundred Days','active',100],['⛓️','Sixty Straight','streak',60],['🏃','','active',200],['🔥','Hundred Straight','streak',100],['🎂','A Full Year','active',365],['🧱','','streak',200],['🗻','Two Years','active',730],['♾️','Year Straight','streak',365]],
     [['🌅','Early Bird','early',3],['🎯','Perfect Day','perfect',1],['☀️','','early',20],['🏹','Ten Perfect','perfect',10],['🏅','Perfect Week','pWeeks',1],['⚔️','Quest Runner','quests',10],['🎖️','','perfect',50],['🥇','','pWeeks',5],['🗡️','','quests',50],['💠','','perfect',150],['🏆','','pWeeks',15],['🛡️','','quests',150]],
-    [['🔁','First Reset','resets',1],['⏰','On Time','dls',3],['🧭','Reviewer','resets',4],['📌','','dls',10],['🗂️','Quarter Reviewed','resets',12],['🏁','','wins',25],['🌗','','resets',26],['📎','','dls',30],['🎂','Year Reviewed','resets',52],['🎉','','wins',150],['⏳','','resets',104],['📜','','resets',200]]]},
+    [['🔁','First Reset','resets',1],['⏰','On Time','dls',3],['🧭','Reviewer','resets',4],['📌','','dls',10],['🗂️','Season Reviewed','resets',12],['🏁','','wins',25],['🌗','','resets',26],['📎','','dls',30],['🎂','Year Reviewed','resets',52],['🎉','','wins',150],['⏳','','resets',104],['📜','','resets',200]]]},
   money:{name:'Money',ic:'💰',c:'#f5c542',ranks:['Broke','Paid','Buffered','Stable','Funded','Free'],cap:['👑','Free','net',250000],lanes:[
     [['💵','First Check','landed',1],['🧾','$5K In','income',5000],['📬','Five Checks','landed',5],['💸','$20K In','income',20000],['🗓️','Twelve Checks','landed',12],['💰','$50K In','income',50000],['📮','','landed',24],['🏦','$100K In','income',100000],['📫','','landed',40],['💎','$200K In','income',200000],['🗄️','','landed',60],['🏛️','$350K In','income',350000]],
     [['🪣','Split It','split',1],['📊','Tax Ready','tax',1000],['✂️','','split',3],['🛟','Cushion','ef',1000],['🧮','','tax',5000],['🛡️','','ef',5000],['🔪','Twelve Split','split',12],['🏛️','','tax',15000],['🏰','Six Months Safe','ef',15000],['⚖️','','split',30],['🧱','','ef',30000],['🗡️','','split',60]],

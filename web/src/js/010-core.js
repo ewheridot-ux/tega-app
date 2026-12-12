@@ -1,7 +1,7 @@
 /* ===================== helpers ===================== */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad = n => String(n).padStart(2,'0');
-let CARD_START='2026-12-09', WEEKLY_START='2026-12-07'; const SEASON_CARDS='2026-Q4';   /* b348: boss hits become cards from this day; season bosses are fought from this quarter */
+let CARD_START='2026-12-09', WEEKLY_START='2026-12-07'; const SEASON_CARDS='2026-Q4';   /* b348: boss hits become cards from this day; season bosses are fought from this season */
 const dkey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parseD = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d); };
 const addDays = (k,n) => { const d = parseD(k); d.setDate(d.getDate()+n); return dkey(d); };
@@ -223,7 +223,7 @@ function deriveAll(){
   try { sbossSync(); } catch(e){}
   _mVer++;   // b298: deriveAll changes data, so numbers cached while it ran start fresh
 }
-// the season boss falls once 70% of the quarter's key results are hit — checked after every goal sync, recorded for good
+// the season boss falls once 70% of the season's key results are hit — checked after every goal sync, recorded for good
 function sbossSync(){ if (!richness(S)) return; const R=R_(); for (const q of seasonsSeen()){ if (q>=SEASON_CARDS) continue; const SB=seasonBoss(q); if (SB.hp>0 && SB.hits>=SB.need){ R.sboss ||= {}; if (!R.sboss[q]){ R.sboss[q]=TODAY; setTimeout(()=>{ confetti(); toast(`💀 ${SB.n} defeated — season trophy + 300 XP`); },500); } chestGive('sb:'+q, `${SB.n} defeated`, 3); } } }
 function commit(opts={}){
   _mVer++; try { undoCapture(opts); } catch(e){}

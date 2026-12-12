@@ -157,7 +157,7 @@ const BADGES = [
   {key:'rolled',name:'Rolled Over',icon:'🏦',hint:(ME.employer+" 401(k) lands at "+ME.broker),manual:true},
   {key:'pro',name:'Hired a Pro',icon:'🤝',hint:'CPA engaged before Jan 31',manual:true},
   {key:'friend',name:'Friend Builder',icon:'🫂',hint:'3 people hung out with twice',manual:true},
-  {key:'closer',name:'Quarter Closer',icon:'🏁',hint:'Quarterly review done on time',auto:()=>Object.values(S.quarters).some(q=>q.review?.closed)},
+  {key:'closer',name:'Season Closer',icon:'🏁',hint:'Season review done on time',auto:()=>Object.values(S.quarters).some(q=>q.review?.closed)},
   {key:'milestone',name:'Future Proof',icon:'🗺️',hint:'First 5-year milestone done',auto:()=>S.vision.milestones.some(m=>m.done)},
   {key:'boss1',name:'Boss Slayer',icon:'👹',hint:'Clear your first Boss quest',auto:()=>(S.quests||[]).some(q=>q.done&&q.size==='B')},
   {key:'quests50',name:'Quest Grinder',icon:'🗡️',hint:'50 quests cleared',auto:()=>(S.quests||[]).filter(q=>q.done).length>=50,prog:()=>[(S.quests||[]).filter(q=>q.done).length,50]},
@@ -167,7 +167,7 @@ const BADGES = [
   {key:'s_fish',name:'Big Fish',icon:'🐋',hint:'A single check of $10,000 or more landed',secret:true,auto:()=>S.money.checks.some(c=>c.got&&c.amt>=10000&&(c.gotOn||c.d)>='2026-10-05')},
   {key:'s_long',name:'Marathon',icon:'⏳',hint:'One bench session over three hours',secret:true,auto:()=>(S.datum?.prototypes||[]).some(p=>(p.log||[]).some(l=>l.kind==='session'&&(+l.mins||0)>=180))},
 ];
-const BADGE_MYST = {first:'Show up once.',streak7:'Seven sunrises, none skipped.',streak30:'A month without blinking.',review4:'Four Sundays, phone on the table.',gym4:'Iron. Three times. Four weeks.',post4:'Be seen twice a week for a month.',fullstack:'One Sunday where nothing is starving.',wins25:'Twenty-five receipts.',kr1:'Finish one thing you promised the quarter.',ef:'Six months of breathing room.',tax:'Pay the man in January.',closer:'End a chapter on time.',milestone:'Touch the five-year line.',boss1:'Kill something big.',quests50:'Fifty small fights.'};
+const BADGE_MYST = {first:'Show up once.',streak7:'Seven sunrises, none skipped.',streak30:'A month without blinking.',review4:'Four Sundays, phone on the table.',gym4:'Iron. Three times. Four weeks.',post4:'Be seen twice a week for a month.',fullstack:'One Sunday where nothing is starving.',wins25:'Twenty-five receipts.',kr1:'Finish one thing you promised the season.',ef:'Six months of breathing room.',tax:'Pay the man in January.',closer:'End a chapter on time.',milestone:'Touch the five-year line.',boss1:'Kill something big.',quests50:'Fifty small fights.'};
 function evalBadges(){ const newly=[]; for(const b of BADGES){ if(!b.auto) continue; const ok=b.auto(); if(!S.badges[b.key] && ok){ S.badges[b.key]=TODAY; newly.push(b);} } return newly; }
 
 /* ===================== celebration ===================== */

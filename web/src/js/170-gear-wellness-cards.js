@@ -207,7 +207,7 @@ function titlesAll(){ const R=R_(), W=world(), F=factions().list, T=[['Rookie','
   T.push(['Frequent Flyer','Unlock 5 cities',Object.values(W).filter(z=>z.open).length>=5]);
   for (const z of Object.values(W)) if (z.open) T.push([`Made It in ${z.n}`,`Clear every ${z.n} quest`,z.done]);
   T.push(['Hardcore','3 clean Hardcore weeks',hcClean()>=3], ['Masterwork Smith','Craft a Masterwork',ensureDatum().prototypes.some(p=>craftQ(p).mw)], ['Ride or Die','A friend at bond level 4',(S.circle?.people||[]).some(p=>bondOf(p).i===3)], ['Ghostbuster','Beat your ghost 4 weeks',ghostWins()>=4]);
-  for (const [k,c] of Object.entries(CLASSES)) T.push([`${c.name} ★`,`Finish a quarter as ${c.name}`,classMastery(k)>0]);
+  for (const [k,c] of Object.entries(CLASSES)) T.push([`${c.name} ★`,`Finish a season as ${c.name}`,classMastery(k)>0]);
   try { for (const q of seasonsSeen()){ const n=+q.split('-Q')[1], nm=SEASON_T[n].name, y=q.slice(0,4); T.push([`${nm} ${y} Legend`,`Reach tier 13 in ${nm} ${y}`,seasonTrack(q).tier>=13]); T.push([`${SEASON_BOSS[n].n.replace(/^The /,'')} Slayer`,`Defeat ${SEASON_BOSS[n].n} (${q.replace('-',' ')})`,!!R.sboss?.[q]]); } } catch(e){}
   return T; }
 function titleSet(t){ R_().title=t; commit({skipXp:true}); toast(`Title: ${t}`); }
