@@ -59,7 +59,7 @@ function vWeek(){
   const wins=S.wins.filter(x=>isoWeek(x.d)===w).sort((a,b)=>a.d.localeCompare(b.d));
   const dlLateN=(S.dl||[]).filter(x=>!x.done&&x.d<TODAY).length;
   if (!window.__pbSheet){ const B=(()=>{ try { return wkBoss(w); } catch(e){ return {none:1}; } })(), dp=dailyPct(w);
-    return `${pbWeek(w)}${pbTiles([[`${doneN}/${inits.length}`,'QUESTS','#ffd36b'],[B.none?'—':B.dead?'0':Math.round(B.hp),B.none?'NO BOSS':B.dead?'BOSS BEATEN':'BOSS HP','#ff6b8a'],[`${Math.round((dp||0)*100)}%`,'DAILIES','#7dffa8']])}${pbInline('wq',()=>vWeek())}${w===THIS_WEEK?pbBehind():''}${w===THIS_WEEK?homeAgenda().replace('class="card sec mm-cal','class="td1 card sec mm-cal'):''}<div class="pb-pls">${pbPlaque(`REVIEW${rv.done?' ✓':''}`, rv.done?'done':'Sunday', `plOpen('wr','${w}')`)}</div>`; }   /* b365: road · tiles · quests · behind · calendar · review */
+    return wbPage(w); }   /* b375: Quest board — villain bar · this week · quest cards · review */
   const head = `
   ${w===THIS_WEEK&&false?`<button class="nextup sec" onclick="openReset()"><span class="nu-ic">🔁</span><span class="nu-t"><b>Weekly reset</b><small>${week(resetWeek()).reset?'Done · run it again any time':'Recap, clean up, next week, money in one pass'}</small></span><span class="nu-go">›</span></button>`:''}
 `;
@@ -209,3 +209,21 @@ function toggleMilestone(id){ const m=S.vision.milestones.find(m=>m.id===id); m.
 function delMilestone(id){ S.vision.milestones=S.vision.milestones.filter(m=>m.id!==id); commit({skipXp:true}); }
 function addMilestone(e,y){ e.preventDefault(); const [sel,inp]=[e.target.querySelector('select'),e.target.querySelector('input')]; S.vision.milestones.push({id:uid(),year:y,track:sel.value,text:inp.value.trim(),done:false}); commit({skipXp:true}); return false; }
 
+
+/* b375: Week = Quest board. The villain bar (tap → the fight), the week's calendar, your weekly quests as cards, the Sunday review. */
+function wbPage(w){ const days=weekDays(w), left=Math.max(0,daysBetween(TODAY,days[6])), L=weekInits(w), wk=week(w), rv=wk.review||{};
+  const Q=L.map(i=>{ const t=i.src?wkTargetOf(i,w):1, n0=i.src?((wk.prog||{})[i.id]??wkProg(w,i)??0):0, done=!!wk.inits[i.id]||(i.src&&n0>=t), cue=(String(i.text).match(/\(([^)]*)\)\s*$/)||[])[1]||i.when||''; return {i,t,n:Math.min(n0,t),done,cue,txt:String(i.text).replace(/\s*\([^)]*\)\s*$/,'')}; });
+  const dn=Q.filter(x=>x.done).length;
+  return `${pbHead('THE BOARD',`WEEK ${+w.split('-W')[1]}`,`${nice(days[0])} – ${nice(days[6])}${w===THIS_WEEK?` · ${left} day${left===1?'':'s'} left`:''}`,`<button onclick="curWeek=weekShift(curWeek,-1);render()" aria-label="Previous week">‹</button><button onclick="curWeek=weekShift(curWeek,1);render()" ${w>=THIS_WEEK?'disabled':''} aria-label="Next week">›</button>`)}
+  ${wbBoss(w,Q.length-dn)}
+  ${w===THIS_WEEK?'':'<div class="wb-lab td1"><b>THAT WEEK</b></div>'}
+  ${w===THIS_WEEK?homeAgenda().replace('class="card sec mm-cal','class="td1 card sec mm-cal wb-cal'):wbDays(days)}
+  <div class="wb-lab td1"><b>QUEST BOARD</b><span class="num">${dn}/${Q.length}</span><button class="wb-ed" onclick="plOpen('wq','${w}')">EDIT</button></div>
+  ${Q.length?`<div class="wb-grid td1">${Q.map(x=>wbCard(w,x)).join('')}</div>`:`<button class="wb-empty td1" onclick="plOpen('wq','${w}')">No quests yet — set this week’s moves ›</button>`}
+  <div class="pb-pls">${pbPlaque(`SUNDAY REVIEW${rv.done?' ✓':''}`, rv.done?'done':'builds next week', `plOpen('wr','${w}')`)}</div>`; }
+function wbBoss(w,left){ const B=(()=>{ try { return wkBoss(w); } catch(e){ return {none:1}; } })(); if (B.none) return '';
+  const max=B.max||B.full||Math.max(1,B.hp), pct=B.dead?0:Math.max(0,Math.min(1,B.hp/max)), live=w===THIS_WEEK;
+  return `<button class="wb-boss td1 ${B.dead?'dead':''}" ${live?'onclick="vsFight()"':''} aria-label="${esc(B.n)}"><img src="${bigStill(B.k)||''}" alt=""><span class="wb-bt"><b>${esc(String(B.n).toUpperCase())}</b><i class="wb-hp"><u style="width:${Math.round(pct*100)}%"></u><em class="num">${B.dead?'BEATEN':Math.round(B.hp)+' HP'}</em></i><small>${B.dead?'Down this week. Everything now is bonus.':left?`${left} quest${left===1?'':'s'} left before Sunday${live?' · tap to fight':''}`:'Every quest done. Finish it.'}</small></span></button>`; }
+function wbDays(days){ return `<div class="wb-days td1">${days.map((k,j)=>{ const on=dayActive(k); return `<button class="${on?'on':''}" onclick="curDay='${k}';go('today')"><small>${'MTWTFSS'[j]}</small><b class="num">${on?'✓':parseD(k).getDate()}</b></button>`; }).join('')}</div>`; }
+function wbCard(w,x){ const r=x.done?'L':x.cue?'E':'R', art=(PXW['cart_'+(T3_ART[x.i.track]||'main')]||{}).src||'', area=(TRACKS.find(t=>t.key===x.i.track)||{}).name||x.i.track||'quest', big=x.t>8;
+  return `<div role="button" tabindex="0" class="wb-c tc r-${r} ${x.done?'done':''} ${pxc('card2_'+r)}" onclick="toggleInit('${w}','${x.i.id}')" aria-label="${esc(x.txt)}"><span class="tc-n">${esc(String(area).toUpperCase())}</span><span class="tc-a">${art?`<img src="${art}" alt="">`:''}</span>${x.done?'<b class="tc-st">CLEARED</b>':''}<span class="tc-x"><span>${esc(x.txt)}</span>${x.cue?`<small>${esc(x.cue)}</small>`:''}</span><span class="wb-pp">${big?`<em class="num">${Math.round(x.n*10)/10}/${x.t}</em>`:[...Array(Math.max(1,x.t))].map((_,k)=>`<i class="${k<x.n||x.done?'f':''}"></i>`).join('')}</span></div>`; }

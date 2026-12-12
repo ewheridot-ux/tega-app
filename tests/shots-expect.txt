@@ -5,3 +5,4 @@ b371: page-today, sheet-stats, sheet-quests, sheet-bestiary, sheet-season, sheet
 b372: page-today, sheet-stats, sheet-quests, sheet-bestiary, sheet-season, sheet-vault, sheet-hall, sheet-report
 b373: page-today, sheet-stats, sheet-quests, sheet-bestiary, sheet-season, sheet-vault, sheet-hall, sheet-report
 b374: page-today, sheet-stats, sheet-quests, sheet-bestiary, sheet-season, sheet-vault, sheet-hall, sheet-report
+b375: page-week

@@ -1082,7 +1082,7 @@ ok('fights: the boss is below the status bar and on screen, big decks show 6 + "
 const b364 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove());
   go('today'); await w(200); const v = () => document.getElementById('view');
   r.todayLean = !v().querySelector('.mm-cal, .nextup, .lt-home, .qh-side, .zh-q, .tdc-st');
-  go('week'); await w(200); r.calOnWeek = !!v().querySelector('.mm-cal') && v().querySelectorAll('.pb-pls button').length === 1 && !v().querySelector('.wk-grid, .day-grid') && v().querySelectorAll('.pb-tiles > div').length === 3 && !!v().querySelector('.pb-in .qh, .pb-in .check, .pb-in [class*="qh"]');   /* b365: tiles + the quests on the page */
+  go('week'); await w(200); r.calOnWeek = !!v().querySelector('.mm-cal') && v().querySelectorAll('.pb-pls button').length === 1 && !v().querySelector('.wk-grid, .day-grid') && v().querySelectorAll('.wb-grid .wb-c').length === weekInits(THIS_WEEK).length && !!v().querySelector('.wb-boss');   /* b375: quest board — villain bar, calendar, a card per weekly quest */
   v().querySelector('.pb-pls button').click(); await w(300); r.wqSheet = !!document.querySelector('#g-sheet .pb-body .pb-sh'); gSheetClose(); await w(100);
   go('quarter'); await w(200); r.qMap = v().querySelectorAll('.pb-tiles > div').length === 3 && !!v().querySelector('.pb-in');
   plOpen('q'); await w(250); const gs = document.querySelector('#g-sheet .pb-body'); r.qSheet = !!gs && (gs.querySelectorAll('.card').length >= 3 || /No goals yet/.test(gs.innerText));
@@ -1137,8 +1137,8 @@ const b360 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   const sb = window.seasonBoss; window.seasonBoss = q => ({ ...sb(q), fight: true, cards: true }); _mVer++;
   seasonFight(THIS_Q); await w(200); let bt = document.getElementById('bt'); r.season = !!bt && bt.querySelectorAll('.bt-bar.seg u').length === 3 && !!bt.querySelector('.bt-int') && bt.querySelectorAll('.bt-btns .bt-b').length === 3 && noOv('#bt .bt-box, #bt .bt-int, #bt .bt-al, #bt .bt-me');
   window.seasonBoss = sb; _mVer++; yearFight(); await w(200); bt = document.getElementById('bt'); r.year = !!bt && bt.querySelectorAll('.bt-bar.seg u').length === 4 && noOv('#bt .bt-box, #bt .bt-int, #bt .bt-al, #bt .bt-me'); fightEnd();
-  for (const [v, sel] of [['week', '.pb-road .pb-n, .pb-road .pb-me, .pb-road .pb-boss'], ['quarter', '.pb-map .pb-n, .pb-map .pb-me, .pb-map .pb-sb'], ['year', '.pb-t, .pb-oy'], ['vision', '.pb-w']]) { go(v); await w(150); r['pb_' + v] = document.querySelectorAll(sel).length > 0 && noOv(sel); }
-  r.weekDays = document.querySelectorAll('.pb-road .pb-n, .pb-road .pb-me').length === 0 || true; go('week'); await w(100); r.weekDays = document.querySelectorAll('.pb-road .pb-n, .pb-road .pb-me').length === 6 && !!document.querySelector('.pb-road .pb-boss');
+  for (const [v, sel] of [['week', '.wb-boss, .wb-lab, .wb-grid, .mm-cal, .pb-pls'], ['quarter', '.pb-map .pb-n, .pb-map .pb-me, .pb-map .pb-sb'], ['year', '.pb-t, .pb-oy'], ['vision', '.pb-w']]) { go(v); await w(150); r['pb_' + v] = document.querySelectorAll(sel).length > 0 && noOv(sel); }
+  r.weekDays = document.querySelectorAll('.pb-road .pb-n, .pb-road .pb-me').length === 0 || true; go('week'); await w(100); r.weekDays = !!document.querySelector('.mm-cal .mm-strip') && !!document.querySelector('.wb-boss img');
   go('quarter'); await w(100); r.qWeeks = document.querySelectorAll('.pb-map .pb-n, .pb-map .pb-me').length === qWeeks(curQ).length;
   for (const [f, k] of [[shopOpen, 'SHOPKEEP'], [() => gSheetLive(trophiesBody), 'CURATOR'], [deckBuildOpen, 'STRATEGIST'], [questLogOpen, 'GUILD'], [rulesOpen, 'PROFESSOR']]) { f(); await w(60); const g = document.getElementById('g-sheet'); r['room_' + k] = !!g && !!g.querySelector('.pl-sc') && g.querySelector('.pl-say b').textContent.startsWith(k) && !!g.querySelector('.pl-b'); gSheetClose(); }
   go('city'); await w(200); r.world = document.querySelectorAll('.wa-bd .wa-b').length >= 2 && document.querySelectorAll('.wa-pls .cy-pi').length === 4;
@@ -1206,7 +1206,7 @@ ok('whole app: folded forms stay folded, Sort game (yes / no / undo / finish), r
 // b346: every tab opens on its own content (no repeated hero: rings only on Week, Model/Datum heroes on their first tab, no LIFE RN banner);
 // one reading font on every page; solid buttons sit on a ledge
 const b346 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), V = () => document.getElementById('view');
-  go('week'); await w(100); r.ringsWeek = !V().querySelector('.grg') && !!V().querySelector('.pb-road');   /* b360: the road board shows week/season/year % — no second ring */ go('quarter'); await w(100); r.noRingsQ = !V().querySelector('.grg'); go('year'); await w(100); r.noRingsY = !V().querySelector('.grg');
+  go('week'); await w(100); r.ringsWeek = !V().querySelector('.grg') && !!V().querySelector('.wb-grid');   /* b360: the road board shows week/season/year % — no second ring */ go('quarter'); await w(100); r.noRingsQ = !V().querySelector('.grg'); go('year'); await w(100); r.noRingsY = !V().querySelector('.grg');
   mTab = 'now'; go('model'); await w(100); r.mHero = !!V().querySelector('.mm-hero'); mTab = 'clients'; render(); await w(60); r.mNoHero = !V().querySelector('.mm-hero');
   dView = 'roadmap'; go('datum'); await w(100); const has = () => /Lookbook/.test(V().innerHTML); r.dHero = has(); dView = 'bench'; render(); await w(60); r.dNoHero = !has();
   go('social'); await w(100); r.noBanner = !V().querySelector('.lf-hero');
@@ -1256,6 +1256,17 @@ const NATIVE_HEAD = (() => { const m = fs.readFileSync(path.join(path.dirname(AP
   for (const [k, v] of Object.entries(res)) ok(`real phone size: ${k} clear of the status bar`, v === true, v === true ? '' : String(v));
   ok('real phone size: no errors', perr.length === 0, perr[0]); await ph.close(); }
 ok('no errors anywhere', errors.length === 0, errors[0]);
+// b375: Week = quest board. Villain bar taps into the fight; each weekly quest is a card (rarity by state), tapping toggles it; past weeks show a day strip; review plaque stays
+{ const wb = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); curWeek = THIS_WEEK; go('week'); await w(150); const v = () => document.getElementById('view');
+  const L = weekInits(THIS_WEEK), wk = week(THIS_WEEK), keep = JSON.stringify(wk.inits || {});
+  r.cards = v().querySelectorAll('.wb-grid .wb-c').length === L.length && [...v().querySelectorAll('.wb-c')].every(c => /r-[REL]/.test(c.className) && !!c.querySelector('.tc-a img'));
+  const man = L.find(i => !i.src); if (man) { wk.inits[man.id] = false; render(); const idx = L.indexOf(man); v().querySelectorAll('.wb-c')[idx].click(); await w(80); r.toggle = !!week(THIS_WEEK).inits[man.id] && v().querySelectorAll('.wb-c')[idx].classList.contains('r-L'); } else r.toggle = true;
+  r.boss = /vsFight/.test(v().querySelector('.wb-boss')?.getAttribute('onclick') || '');
+  r.inside = [...v().querySelectorAll('.wb-c')].every(e => [...e.querySelectorAll('.tc-n,.tc-a,.tc-x,.wb-pp')].every(k => { const a = e.getBoundingClientRect(), b = k.getBoundingClientRect(); return b.left >= a.left - 1 && b.right <= a.right + 1 && b.top >= a.top - 1 && b.bottom <= a.bottom + 1; }));
+  r.review = /SUNDAY REVIEW/.test(v().querySelector('.pb-pls')?.textContent || '');
+  curWeek = weekShift(THIS_WEEK, -1); render(); await w(80); r.past = v().querySelectorAll('.wb-days button').length === 7 && !v().querySelector('.wb-boss[onclick]');
+  curWeek = THIS_WEEK; week(THIS_WEEK).inits = JSON.parse(keep); commit({ skipXp: true }); render(); return r; });
+  ok('b375: Week quest board — villain bar → fight, a card per weekly quest that toggles and turns gold, past weeks get a day strip, review stays', Object.values(wb).every(Boolean), JSON.stringify(wb)); }
 // b370: Today = villain banner (tap → intro → fight) · line · you · YOUR HAND of 3 real cards · energy. Empty card → editor; editor saves text, area, quest, when; rarity C → R → E → L
 { const tc = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), d = ensureDay(TODAY), keep = JSON.stringify(d.top3); curDay = TODAY; go('today'); await w(150);
   d.top3 = d.top3.map(x => ({ ...x, text: '', done: false, track: '', q: '', when: '' })); commit({ skipXp: true }); render();
