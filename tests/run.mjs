@@ -1137,7 +1137,7 @@ const b360 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   const sb = window.seasonBoss; window.seasonBoss = q => ({ ...sb(q), fight: true, cards: true }); _mVer++;
   seasonFight(THIS_Q); await w(200); let bt = document.getElementById('bt'); r.season = !!bt && bt.querySelectorAll('.bt-bar.seg u').length === 3 && !!bt.querySelector('.bt-int') && bt.querySelectorAll('.bt-btns .bt-b').length === 3 && noOv('#bt .bt-box, #bt .bt-int, #bt .bt-al, #bt .bt-me');
   window.seasonBoss = sb; _mVer++; yearFight(); await w(200); bt = document.getElementById('bt'); r.year = !!bt && bt.querySelectorAll('.bt-bar.seg u').length === 4 && noOv('#bt .bt-box, #bt .bt-int, #bt .bt-al, #bt .bt-me'); fightEnd();
-  for (const [v, sel] of [['week', '.wb-boss, .wb-lab, .wb-grid, .mm-cal, .pb-pls'], ['quarter', '.sb-boss, .wb-lab, .sb-pass, .sb-o, .pb-pls'], ['year', '.pb-t, .pb-oy'], ['vision', '.pb-w']]) { go(v); await w(150); r['pb_' + v] = document.querySelectorAll(sel).length > 0 && noOv(sel); }
+  for (const [v, sel] of [['week', '.wb-boss, .wb-lab, .wb-grid, .mm-cal, .pb-pls'], ['quarter', '.sb-boss, .wb-lab, .sb-pass, .sb-o, .pb-pls'], ['year', '.sb-boss, .wb-lab, .yr-pass, .pb-pls'], ['vision', '.pb-w']]) { go(v); await w(150); r['pb_' + v] = document.querySelectorAll(sel).length > 0 && noOv(sel); }
   r.weekDays = document.querySelectorAll('.pb-road .pb-n, .pb-road .pb-me').length === 0 || true; go('week'); await w(100); r.weekDays = !!document.querySelector('.mm-cal .mm-strip') && !!document.querySelector('.wb-boss img');
   go('quarter'); await w(100); r.qWeeks = document.querySelectorAll('.sb-pass .sb-t:not(.boss)').length === qWeeks(curQ).length && !!document.querySelector('.sb-pass .sb-t.now');
   for (const [f, k] of [[shopOpen, 'SHOPKEEP'], [() => gSheetLive(trophiesBody), 'CURATOR'], [deckBuildOpen, 'STRATEGIST'], [questLogOpen, 'GUILD'], [rulesOpen, 'PROFESSOR']]) { f(); await w(60); const g = document.getElementById('g-sheet'); r['room_' + k] = !!g && !!g.querySelector('.pl-sc') && g.querySelector('.pl-say b').textContent.startsWith(k) && !!g.querySelector('.pl-b'); gSheetClose(); }
@@ -1256,6 +1256,14 @@ const NATIVE_HEAD = (() => { const m = fs.readFileSync(path.join(path.dirname(AP
   for (const [k, v] of Object.entries(res)) ok(`real phone size: ${k} clear of the status bar`, v === true, v === true ? '' : String(v));
   ok('real phone size: no errors', perr.length === 0, perr[0]); await ph.close(); }
 ok('no errors anywhere', errors.length === 0, errors[0]);
+// b378: Year matches Week/Season — Old Year bar → showdown, four season tiles (tap → that season), objective banners with the filling card, next-year plaque
+{ const yr = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); curY = THIS_Y; go('year'); await w(200); const v = () => document.getElementById('view');
+  r.boss = /yearFight/.test(v().querySelector('.sb-boss')?.getAttribute('onclick') || '') && /THE OLD YEAR/.test(v().querySelector('.sb-boss').textContent);
+  r.seasons = v().querySelectorAll('.yr-pass .yr-s').length === 4 && !!v().querySelector('.yr-s.now') && [...v().querySelectorAll('.yr-s')].every(b => /plOpen\('q'/.test(b.getAttribute('onclick')));
+  const Y = S.years[THIS_Y]; r.banners = !Y || v().querySelectorAll('.sb-o').length === Y.objectives.length;
+  r.noDup = (v().textContent.match(/showdown/g) || []).length <= 1;
+  return r; });
+  ok('b378: Year — Old Year bar → showdown, four seasons (tap → season), objective banners, no repeated showdown line', Object.values(yr).every(Boolean), JSON.stringify(yr)); }
 // b376: Season = season pass. Tab says SEASON; boss bar → finale; a chest per week, scrolled to this week; objective rows (ring + pace) open the goals; plan + close plaques
 { const sb = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); curQ = THIS_Q; go('quarter'); await w(200); const v = () => document.getElementById('view');
   r.tab = [...document.querySelectorAll('.gtabs button')].some(b => /season/i.test(b.textContent) ) && ![...document.querySelectorAll('.gtabs button')].some(b => /quarter/i.test(b.textContent));
