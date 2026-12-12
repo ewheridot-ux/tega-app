@@ -206,7 +206,7 @@ function addMilestone(e,y){ e.preventDefault(); const [sel,inp]=[e.target.queryS
 
 /* b375: Week = Quest board. The villain bar (tap → the fight), the week's calendar, your weekly quests as cards, the Sunday review. */
 function wbPage(w){ const days=weekDays(w), left=Math.max(0,daysBetween(TODAY,days[6])), L=weekInits(w), wk=week(w), rv=wk.review||{};
-  const Q=L.map(i=>{ const t=i.src?wkTargetOf(i,w):1, n0=i.src?((wk.prog||{})[i.id]??wkProg(w,i)??0):0, done=!!wk.inits[i.id]||(i.src&&n0>=t), cue=(String(i.text).match(/\(([^)]*)\)\s*$/)||[])[1]||i.when||''; return {i,t,n:Math.min(n0,t),done,cue,txt:String(i.text).replace(/\s*\([^)]*\)\s*$/,'')}; });
+  const Q=L.map(i=>{ const t=i.src?wkTargetOf(i,w):1, n0=i.src?((wk.prog||{})[i.id]??wkProg(w,i)??0):0, done=!!wk.inits[i.id]||(i.src&&n0>=t), cue=(wk.when||{})[i.id]||i.when||(String(i.text).match(/\(([^)]*)\)\s*$/)||[])[1]||''; return {i,t,n:Math.min(n0,t),done,cue,txt:String(i.text).replace(/\s*\([^)]*\)\s*$/,'')}; });
   const dn=Q.filter(x=>x.done).length;
   return `${pbHead('THE BOARD',`WEEK ${+w.split('-W')[1]}`,`${nice(days[0])} – ${nice(days[6])}${w===THIS_WEEK?` · ${left} day${left===1?'':'s'} left`:''}`,`<button onclick="curWeek=weekShift(curWeek,-1);render()" aria-label="Previous week">‹</button><button onclick="curWeek=weekShift(curWeek,1);render()" ${w>=THIS_WEEK?'disabled':''} aria-label="Next week">›</button>`)}
   ${wbBoss(w,Q.length-dn)}

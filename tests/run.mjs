@@ -1256,6 +1256,16 @@ const NATIVE_HEAD = (() => { const m = fs.readFileSync(path.join(path.dirname(AP
   for (const [k, v] of Object.entries(res)) ok(`real phone size: ${k} clear of the status bar`, v === true, v === true ? '' : String(v));
   ok('real phone size: no errors', perr.length === 0, perr[0]); await ph.close(); }
 ok('no errors anywhere', errors.length === 0, errors[0]);
+// b380: the Sunday review builds next week — verdict banner, quest list with WHEN cues, season suggestions add to next week; the cue shows on next week's board card
+{ const sr = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), P = weekShift(THIS_WEEK, 1), keep = JSON.stringify(S.weeks[P] || null);
+  openReview(THIS_WEEK); await w(100); srStep = 1; renderReview(); r.verdict = !!document.querySelector('#srv .sr-vd');
+  const steps = () => [...document.querySelectorAll('#srv .sr-prog i')].length; for (let i = 0; i < steps(); i++) { srStep = i; renderReview(); if (/BUILD NEXT WEEK/i.test(document.querySelector('#srv h2').textContent)) break; }
+  r.build = /build next week/i.test(document.querySelector('#srv h2').textContent) && !!document.querySelector('#srv .sr-qs');
+  srAddQ(P, 'Test quest from review', 'modeling'); await w(50); const it = (S.weeks[P].extra || []).find(x => x.text === 'Test quest from review'); r.added = !!it;
+  srWhen(P, it.id, 'after the gym'); const tpl = weekInits(P).find(i => !(S.weeks[P].extra || []).includes(i)); if (tpl) srWhen(P, tpl.id, 'Mon morning');
+  closeReview(); curWeek = P; go('week'); await w(150); r.cue = [...document.querySelectorAll('#view .wb-c')].some(c => /after the gym/.test(c.textContent)) && (!tpl || [...document.querySelectorAll('#view .wb-c')].some(c => /Mon morning/.test(c.textContent)));
+  if (keep === 'null') delete S.weeks[P]; else S.weeks[P] = JSON.parse(keep); curWeek = THIS_WEEK; commit({ skipXp: true }); render(); return r; });
+  ok('b380: Sunday review builds next week — verdict, quest list with WHEN cues, season suggestions add, cues show on next week\'s cards', Object.values(sr).every(Boolean), JSON.stringify(sr)); }
 // b379: 5-Year matches the rest (no boss) — Vision banner with the 2031 line, six worlds (tap → that year), this year's milestones as banners; tapping one claims it and its card flips
 { const vs = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); const keep = JSON.stringify(S.vision.milestones);
   S.vision.milestones = [{ id: 'tm1', year: THIS_Y, track: 'modeling', text: 'Test milestone', done: false }]; go('vision'); await w(200); const v = () => document.getElementById('view');

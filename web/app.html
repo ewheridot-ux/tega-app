@@ -4052,6 +4052,64 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 #app .vs-m .sb-ft span{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 #app .vs-m{min-height:78px!important} #app .vs-m .sb-art{min-height:78px!important}
 }
+/* b380: Sunday review in the game look */
+@layer override{
+#srv .sr-card{border-radius:0!important;background:var(--c-panel)!important;border:0!important;box-shadow:inset 0 0 0 2px var(--c-gold),inset 0 0 0 4px var(--c-ink),inset 0 0 0 6px #8a5a10,0 0 0 2px var(--c-ink)!important;padding:16px 16px 14px!important;font-family:var(--f-body)!important}
+#srv .sr-card>.row .tag{font:7px/1.3 var(--f-label)!important;color:var(--c-gold)!important;letter-spacing:0!important}
+#srv .sr-card .x{border-radius:0!important;background:var(--c-card)!important;box-shadow:inset 0 0 0 2px var(--c-line)!important;color:var(--c-text)!important}
+#srv .sr-prog{display:flex!important;gap:3px!important;margin:10px 0 12px!important}
+#srv .sr-prog i{flex:1!important;height:8px!important;border-radius:0!important;background:#07040a!important;box-shadow:inset 0 0 0 1px var(--c-line)!important}
+#srv .sr-prog i.on{background:var(--c-good)!important;box-shadow:inset 0 -2px 0 #0003!important}
+#srv .sr-card h2{font:22px/1 var(--f-title)!important;color:#fff!important;text-shadow:2px 2px 0 var(--c-ink)!important;text-transform:uppercase!important}
+#srv .btn{border-radius:0!important;font:9px/1 var(--f-label)!important;padding:12px 14px!important;background:var(--c-gold)!important;color:var(--c-ink)!important;border:0!important;box-shadow:0 3px 0 #8a5a10,0 0 0 2px var(--c-ink)!important}
+#srv .btn.ghost{background:var(--c-card)!important;color:var(--c-text)!important;box-shadow:inset 0 0 0 2px var(--c-line),0 3px 0 var(--c-ink)!important}
+#srv .btn.good{background:var(--c-good)!important;box-shadow:0 3px 0 #2a8a50,0 0 0 2px var(--c-ink)!important}
+#srv .tag,#srv .sr-sub2{font:7px/1 var(--f-label)!important;color:var(--c-gold)!important;letter-spacing:0!important;margin:14px 0 8px!important;display:block!important}
+#srv .sub{font:15px/1.15 var(--f-msg)!important;color:var(--c-text-soft)!important}
+#srv .sr-story{border-radius:0!important;background:linear-gradient(180deg,#2a2038,#140d1c)!important;box-shadow:inset 0 0 0 2px var(--c-cyan),inset 0 0 0 4px var(--c-ink),0 3px 0 var(--c-ink)!important}
+#srv .sr-sh{font:8px/1 var(--f-label)!important}
+#srv .sr-big{font-family:var(--f-num)!important}
+#srv .sr-sub,#srv .sr-rows span{font-family:var(--f-msg)!important;font-size:16px!important}
+#srv .sr-rows b{font-family:var(--f-num)!important;font-size:18px!important}
+#srv .sr-dots i{border-radius:0!important}
+#srv .sr-grade{border-radius:0!important}
+#srv .sr-grade b{border-radius:0!important;font-family:var(--f-title)!important;box-shadow:0 0 0 2px var(--c-ink),3px 3px 0 var(--c-ink)!important}
+#srv .sr-grade span{font:9px/1.4 var(--f-label)!important;color:#fff!important}#srv .sr-grade small{font:15px/1 var(--f-msg)!important;color:var(--c-text-soft)!important}
+#srv .sr-tr{border-radius:0!important;background:var(--c-card)!important;box-shadow:inset 0 0 0 2px var(--c-line)!important}
+#srv .sr-tr>span{font:16px/1 var(--f-msg)!important;color:var(--c-text)!important}
+#srv .sr-tr .sel button{border-radius:0!important}
+#srv .chip{border-radius:0!important;font:14px/1 var(--f-msg)!important;background:var(--c-card)!important;box-shadow:inset 0 0 0 2px var(--c-line)!important}
+#srv .sr-q .quip{border-radius:0!important;background:var(--c-text)!important;color:var(--c-ink)!important;font:16px/1.1 var(--f-msg)!important;box-shadow:0 0 0 2px var(--c-ink),3px 3px 0 var(--c-ink)!important}
+#srv textarea.inp,#srv input.inp{border-radius:0!important;background:#0d0814!important;border:0!important;box-shadow:inset 0 0 0 2px var(--c-line)!important;font:17px/1.15 var(--f-msg)!important;color:var(--c-text)!important}
+#srv textarea.inp:focus,#srv input.inp:focus{box-shadow:inset 0 0 0 2px var(--c-cyan)!important;outline:none!important}
+#srv .check{border-radius:0!important;background:var(--c-card)!important;box-shadow:inset 0 0 0 2px var(--c-line)!important;font:16px/1.1 var(--f-msg)!important}
+#srv .check .box{border-radius:0!important}
+#srv .empty{font:16px/1.2 var(--f-msg)!important;color:var(--c-muted)!important}
+#srv .sr-day{border-radius:0!important;background:var(--c-card)!important;box-shadow:inset 0 0 0 2px var(--c-line)!important}
+#srv .sr-day small{font:6px/1 var(--f-label)!important}#srv .sr-day b{font-family:var(--f-num)!important}
+#srv .sr-day.bench,#srv .sr-day:first-child{box-shadow:inset 0 0 0 2px var(--c-gold)!important}
+#srv .sr-sug button{border-radius:0!important;font:15px/1.1 var(--f-msg)!important}
+#srv .sr-wc{border-radius:0!important;box-shadow:inset 0 0 0 2px var(--g),inset 0 0 0 4px var(--c-ink),0 4px 0 var(--c-ink)!important}
+#srv .sr-wcg>b{font-family:var(--f-title)!important}
+#srv .sr-wcs span{font:15px/1 var(--f-msg)!important}#srv .sr-wcs b{font-family:var(--f-num)!important}
+#srv .sr-vd{display:grid!important;grid-template-columns:60px 1fr!important;gap:12px!important;align-items:center!important;padding:8px!important;margin-bottom:12px!important;background:linear-gradient(90deg,#123a24,#0d1a12)!important;box-shadow:inset 0 0 0 2px var(--c-good),0 3px 0 var(--c-ink)!important}
+#srv .sr-vd.lose{background:linear-gradient(90deg,#3a1220,#1a0d12)!important;box-shadow:inset 0 0 0 2px var(--c-hurt),0 3px 0 var(--c-ink)!important}
+#srv .sr-vd img{width:60px!important;height:60px!important;object-fit:cover!important;object-position:50% 20%!important;image-rendering:pixelated!important}
+#srv .sr-vd.win img{filter:grayscale(1) brightness(.6)!important}
+#srv .sr-vd b{display:block!important;font:20px/1 var(--f-title)!important;color:var(--c-good)!important;text-shadow:2px 2px 0 var(--c-ink)!important}#srv .sr-vd.lose b{color:var(--c-hurt)!important}
+#srv .sr-vd small{display:block!important;margin-top:5px!important;font:15px/1.1 var(--f-msg)!important;color:var(--c-text-soft)!important}
+#srv .sr-qs{display:flex!important;flex-direction:column!important;gap:6px!important}
+#srv .sr-qi,#srv .sr-qa{all:unset!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:36px 1fr auto!important;gap:10px!important;align-items:center!important;padding:7px 8px!important;background:linear-gradient(180deg,#2a2038,#170f22)!important;box-shadow:inset 0 0 0 2px var(--c-line),0 3px 0 var(--c-ink)!important}
+#srv .sr-qa{cursor:pointer!important;box-shadow:inset 0 0 0 2px dashed var(--c-magic),0 3px 0 var(--c-ink)!important;background:#1a1226!important}
+#srv .sr-qi img,#srv .sr-qa img{width:36px!important;height:36px!important;image-rendering:pixelated!important}
+#srv .sr-qi span,#srv .sr-qa span{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
+#srv .sr-qi b,#srv .sr-qa b{font:16px/1.05 var(--f-msg)!important;color:var(--c-text)!important}
+#srv .sr-qa small{font:13px/1 var(--f-msg)!important;color:var(--c-magic)!important}
+#srv .sr-qa em{font:16px/1 var(--f-title)!important;font-style:normal!important;color:var(--c-ink)!important;background:var(--c-good)!important;width:26px!important;height:26px!important;display:grid!important;place-items:center!important}
+#srv input.sr-when{all:unset!important;box-sizing:border-box!important;width:100%!important;padding:4px 6px!important;font:14px/1 var(--f-msg)!important;color:var(--c-gold)!important;background:#0d0814!important;box-shadow:inset 0 0 0 1px #8a5a10!important}
+#srv input.sr-when::placeholder{color:#8a7a5a!important}
+#srv .sr-none{font:15px/1 var(--f-msg)!important;color:var(--c-muted)!important;padding:6px 0!important}
+}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -4066,7 +4124,7 @@ body:has(#yg-ov) #g-sheet{z-index:10001}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b379';
+const BUILD='b380';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -7325,7 +7383,7 @@ function addMilestone(e,y){ e.preventDefault(); const [sel,inp]=[e.target.queryS
 
 /* b375: Week = Quest board. The villain bar (tap → the fight), the week's calendar, your weekly quests as cards, the Sunday review. */
 function wbPage(w){ const days=weekDays(w), left=Math.max(0,daysBetween(TODAY,days[6])), L=weekInits(w), wk=week(w), rv=wk.review||{};
-  const Q=L.map(i=>{ const t=i.src?wkTargetOf(i,w):1, n0=i.src?((wk.prog||{})[i.id]??wkProg(w,i)??0):0, done=!!wk.inits[i.id]||(i.src&&n0>=t), cue=(String(i.text).match(/\(([^)]*)\)\s*$/)||[])[1]||i.when||''; return {i,t,n:Math.min(n0,t),done,cue,txt:String(i.text).replace(/\s*\([^)]*\)\s*$/,'')}; });
+  const Q=L.map(i=>{ const t=i.src?wkTargetOf(i,w):1, n0=i.src?((wk.prog||{})[i.id]??wkProg(w,i)??0):0, done=!!wk.inits[i.id]||(i.src&&n0>=t), cue=(wk.when||{})[i.id]||i.when||(String(i.text).match(/\(([^)]*)\)\s*$/)||[])[1]||''; return {i,t,n:Math.min(n0,t),done,cue,txt:String(i.text).replace(/\s*\([^)]*\)\s*$/,'')}; });
   const dn=Q.filter(x=>x.done).length;
   return `${pbHead('THE BOARD',`WEEK ${+w.split('-W')[1]}`,`${nice(days[0])} – ${nice(days[6])}${w===THIS_WEEK?` · ${left} day${left===1?'':'s'} left`:''}`,`<button onclick="curWeek=weekShift(curWeek,-1);render()" aria-label="Previous week">‹</button><button onclick="curWeek=weekShift(curWeek,1);render()" ${w>=THIS_WEEK?'disabled':''} aria-label="Next week">›</button>`)}
   ${wbBoss(w,Q.length-dn)}
@@ -8112,7 +8170,7 @@ function renderReview(){
   const steps=[];
   const stories=srStories(R);
   steps.push(['Recap',`<div class="sr-reel" id="srReel" onscroll="srStory=Math.round(this.scrollLeft/this.clientWidth);document.querySelectorAll('.sr-dots i').forEach((d,i)=>d.classList.toggle('on',i===srStory))">${stories.join('')}</div><div class="sr-dots">${stories.map((_,i)=>`<i class="${i===srStory?'on':''}"></i>`).join('')}</div><div class="sub" style="text-align:center;font-size:12px">swipe · ▲▼ vs last week</div>`]);
-  steps.push(['Scorecard',`<div class="sr-grade" style="--g:${GCOL[sc.L]}"><b>${sc.L}</b><span>week grade<br><small>+${50+sc.bonus} XP when you lock it</small></span></div>
+  steps.push(['Scorecard',`${srVerdict(R)}<div class="sr-grade" style="--g:${GCOL[sc.L]}"><b>${sc.L}</b><span>week grade<br><small>+${50+sc.bonus} XP when you lock it</small></span></div>
     <div class="stack" style="gap:6px">${TRACKS.map(t=>{ const cur=(rv.tracks||{})[t.key]||auto[t.key], mine=!!(rv.tracks||{})[t.key]; return `<div class="sr-tr"><span>${t.icon} ${t.name}${mine?'':' <small>auto</small>'}</span><div class="sel">${[['ok','🟢'],['warn','🟡'],['bad','🔴']].map(([v,ic])=>`<button class="${cur===v?'on':''}" onclick="srTrack('${t.key}','${v}')">${ic}</button>`).join('')}</div></div>`; }).join('')}</div>
     <div class="row" style="gap:6px;margin-top:12px"><span class="chip">🔁 review streak ${weekStreak(reviewDone)}w</span><span class="chip">💪 gym ${streaks().gym}w</span><span class="chip">📱 posting ${streaks().post}w</span></div>`]);
   steps.push(['Reflect',[['best','best moment of the week? small counts.',("the "+ME.clientS+" shoot · finally cleaned the bench")],['blocker','what got in the way? be honest. i remember.','travel ate my mornings'],['stop','what are we not doing again?','booking flights the night before']].map(([k,q,ph])=>`<div class="sr-q"><div class="quip say">${q}</div><textarea class="inp" rows="2" placeholder="${ph}" onchange="srSet('${k}',this.value)">${esc(rv[k]||'')}</textarea></div>`).join('')]);
@@ -8125,7 +8183,7 @@ function renderReview(){
   if (monthly){ const Q=S.quarters[THIS_Q], [qs,qe]=qRange(THIS_Q), el=clamp(daysBetween(qs,TODAY)/Math.max(1,daysBetween(qs,qe)),0,1);
     steps.push(['Month check',`<div class="sub" style="margin-bottom:10px">Last week of the month — quick look at the quarter. ${Math.round(el*100)}% of ${THIS_Q} is gone.</div>${Q?Q.objectives.map(o=>{ const p=objPct(o), behind=p<el-.15; return `<div class="sr-okr"><div class="row between"><span>${esc(o.title)}</span><b class="num" style="color:${behind?'var(--bad)':'var(--fg)'}">${Math.round(p*100)}%</b></div>${bar(p, behind?'var(--bad)':'var(--good)')}</div>`; }).join(''):'<div class="empty">No goals this quarter.</div>'}<button class="btn ghost sm" style="margin-top:10px" onclick="closeReview();go('quarter')">Open quarterly goals</button>`]); }
   const pl=srPlan(P);
-  steps.push(['Plan',`<div class="sr-week">${pl.days.map(k=>{ const it=pl.byDay[k]||[], aw=pl.away.has(k), b=k===pl.bench; return `<div class="sr-day ${aw?'away':''} ${b?'bench':''}"><small>${parseD(k).toLocaleDateString('en-US',{weekday:'short'})}</small><b class="num">${+k.slice(8)}</b><span>${aw?'✈️':b?'◆':''}</span>${it.slice(0,3).map(x=>`<i style="background:${x.c}" title="${esc(x.text)}"></i>`).join('')}</div>`; }).join('')}</div>
+  steps.push(['Build next week',`${srBuild(R,P)}<div class="tag sr-sub2">NEXT WEEK AT A GLANCE</div><div class="sr-week">${pl.days.map(k=>{ const it=pl.byDay[k]||[], aw=pl.away.has(k), b=k===pl.bench; return `<div class="sr-day ${aw?'away':''} ${b?'bench':''}"><small>${parseD(k).toLocaleDateString('en-US',{weekday:'short'})}</small><b class="num">${+k.slice(8)}</b><span>${aw?'✈️':b?'◆':''}</span>${it.slice(0,3).map(x=>`<i style="background:${x.c}" title="${esc(x.text)}"></i>`).join('')}</div>`; }).join('')}</div>
     <div class="stack" style="gap:4px;font-size:13px;margin:10px 0">${[...pl.dues,...pl.checks,...pl.bills].slice(0,6).map(x=>`<div class="row between" style="flex-wrap:nowrap;gap:8px"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><span class="mm-b" style="--c:${x.c}">${x.tag}</span> ${esc(x.text)}</span><span class="sub">${nice(x.d)}</span></div>`).join('')||'<div class="sub">Nothing due next week.</div>'}</div>
     ${pl.away.size?`<div class="sr-tip">✈️ Away ${pl.away.size} day${pl.away.size===1?'':'s'} → Datum road sessions (design, wax, outreach, admin) count those days.${pl.bench?` ◆ ${parseD(pl.bench).toLocaleDateString('en-US',{weekday:'long'})} is your bench day.`:''}</div>`:''}
     <div class="tag" style="margin:12px 0 6px">Next week's one thing</div>
@@ -8218,6 +8276,20 @@ function krCredit(src, text, track, on){
   setTimeout(()=>toast(`📈 Counted toward “${k.text.replace(/\s*\([^)]*\)\s*$/,'')}”`),2300);
 }
 
+
+/* b380: the review builds the week — the result (villain beaten or escaped), then next week's quests: what's already set, suggestions from the
+   season objectives that are behind, a WHEN cue on each (if/then). They become next week's quest board cards. */
+function srVerdict(R){ try { const B=wkBoss(R); if (B.none) return ''; return `<div class="sr-vd ${B.dead?'win':'lose'}"><img src="${bigStill(B.k)||''}" alt=""><span><b>${B.dead?'VICTORY':R===THIS_WEEK?'STILL STANDING':'ESCAPED'}</b><small>${esc(B.n)}${B.dead?' is down.':R===THIS_WEEK?` · ${Math.round(B.hp)} HP left before Sunday ends`:' got away this week.'}</small></span></div>`; } catch(e){ return ''; } }
+function srSugs(P){ const have=new Set(weekInits(P).map(i=>i.text.toLowerCase())), Q=S.quarters[THIS_Q], [qs,qe]=qRange(THIS_Q), el=clamp(daysBetween(qs,TODAY)/Math.max(1,daysBetween(qs,qe)),0,1), out=[];
+  for (const o of (Q?.objectives||[]).map(o=>({o,p:objPct(o)})).filter(x=>x.p<1).sort((a,b)=>(a.p-el)-(b.p-el))) { const k=(o.o.krs||[]).filter(k=>!krHit(k)).sort((a,b)=>((+a.current||0)/(+a.target||1))-((+b.current||0)/(+b.target||1)))[0]; if (!k) continue;
+    const t=String(k.text).replace(/\s*\(.*\)$/,''); if (have.has(t.toLowerCase())) continue; out.push({t, track:o.o.track, why:`${o.o.title} · ${Math.round(o.p*100)}%${o.p<el-.05?' · behind':''}`}); if (out.length>=4) break; }
+  return out; }
+function srBuild(R,P){ const L=weekInits(P), sug=srSugs(P), ic=t=>(PXW['cart_'+(T3_ART[t]||'main')]||{}).src||'';
+  return `<div class="tag sr-sub2">NEXT WEEK’S QUESTS · ${L.length}</div>
+    <div class="sr-qs">${L.length?L.map(i=>`<div class="sr-qi">${ic(i.track)?`<img src="${ic(i.track)}" alt="">`:''}<span><b>${esc(String(i.text).replace(/\s*\([^)]*\)\s*$/,''))}</b><input class="sr-when" placeholder="WHEN? e.g. after the gym" value="${esc((week(P).when||{})[i.id]||i.when||(String(i.text).match(/\(([^)]*)\)\s*$/)||[])[1]||'')}" onchange="srWhen('${P}','${i.id}',this.value)"></span></div>`).join(''):'<div class="sr-none">No quests yet — add from below.</div>'}</div>
+    ${sug.length?`<div class="tag sr-sub2">FROM YOUR SEASON · tap to add</div><div class="sr-qs">${sug.map(x=>`<button class="sr-qa" onclick='srAddQ("${P}",${JSON.stringify(x.t).replace(/'/g,"&#39;")},"${x.track||''}")'>${ic(x.track)?`<img src="${ic(x.track)}" alt="">`:''}<span><b>${esc(x.t)}</b><small>${esc(x.why)}</small></span><em>+</em></button>`).join('')}</div>`:''}`; }
+function srAddQ(P,text,track){ const nw=ensureWeek(P); if (!(nw.extra||=[]).some(x=>x.text===text)) nw.extra.push({id:uid(),track:track||'personal',text}); commit({skipXp:true}); renderReview(); }
+function srWhen(P,id,v){ const nw=ensureWeek(P), it=(nw.extra||[]).find(x=>x.id===id); v=String(v||'').trim(); if (it) it.when=v; else { nw.when ||= {}; nw.when[id]=v; } commit({skipXp:true}); }
 /* ===================== Content: plan · pipeline · ideas from everything else · stats ===================== */
 const CSTAGES=[['idea','Idea'],['script','Script'],['film','Film'],['edit','Edit'],['posted','Posted']];
 const PILLARS=[['model','Modeling','📸','#38bdf8'],['datum','Datum','◆','#f4c84a'],['art','Art & music','🎨','#ec4899'],['life','Life','🌀','#22c55e']];
