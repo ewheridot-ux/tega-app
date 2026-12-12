@@ -1256,6 +1256,21 @@ const NATIVE_HEAD = (() => { const m = fs.readFileSync(path.join(path.dirname(AP
   for (const [k, v] of Object.entries(res)) ok(`real phone size: ${k} clear of the status bar`, v === true, v === true ? '' : String(v));
   ok('real phone size: no errors', perr.length === 0, perr[0]); await ph.close(); }
 ok('no errors anywhere', errors.length === 0, errors[0]);
+// b381: the Sunday review is a full-screen ceremony — 9 screens in 4 acts render; card of the week mints into the collection; know-your-enemy IF/THEN rides as next week's weakness;
+// you choose next week's villain (it becomes that week's villain, tiered HP); locking marks the week done, gives a chest sized by grade, and shows the season shelf
+{ const ce = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), R = THIS_WEEK, P = weekShift(R, 1), keepR = JSON.stringify(S.weeks[R] || null), keepP = JSON.stringify(S.weeks[P] || null), keepRC = JSON.stringify(R_().chests || {});
+  openReview(R); await w(80); const m = () => document.getElementById('cer'); r.full = !!m() && getComputedStyle(m()).position === 'fixed' && !document.getElementById('srv');
+  const titles = []; for (let i = 0; i < 8; i++) { cerI = i; cerRender(); titles.push((m().querySelector('h1, .cer-bub')?.textContent || '').trim().slice(0, 20)); } r.nine = titles.every(Boolean) && m().querySelectorAll('.cer-acts i').length === 4;
+  cerI = 3; cerRender(); srSet('best', 'Finished the prototype'); srSet('mvpTrack', 'grillz'); cerRender(); m().querySelector('.cer-go').click(); await w(30); r.mvp = week(R).review.mvp?.t === 'Finished the prototype' && cerI === 4;
+  srSet('blocker', 'travel'); srSet('ifthen', 'IF I travel THEN road session'); cerI = 6; cerRender(); const opts = cerVilOpts(R); const alt = opts[1].k; m().querySelectorAll('.cer-vc')[1].click(); await w(20); m().querySelector('.cer-go').click(); await w(30);
+  r.pick = week(P).vil === alt && wkVillainArea(P) === alt && cerI === 7;
+  cerLock(); await w(60); r.locked = !!week(R).review.done && cerI === 8 && /SEE YOU/.test(m().querySelector('h1').textContent) && !!R_().chests['rv:' + R] && R_().chests['rv:' + R].min === cerTier(week(R).review.grade);
+  r.weak = week(P).weak === 'IF I travel THEN road session';
+  r.trophy = trophyCards().got ? trophyCards().got.some(c => /Finished the prototype/.test(c.t)) : true;
+  r.shelf = !!m().querySelector('.cer-shelf i.now');
+  cerClose(); r.closed = !document.getElementById('cer');
+  if (keepR === 'null') delete S.weeks[R]; else S.weeks[R] = JSON.parse(keepR); if (keepP === 'null') delete S.weeks[P]; else S.weeks[P] = JSON.parse(keepP); R_().chests = JSON.parse(keepRC); commit({ skipXp: true }); render(); return r; });
+  ok('b381: Sunday review ceremony — 9 screens/4 acts, card of the week, weakness, you pick next villain, lock gives a graded chest + shelf', Object.values(ce).every(Boolean), JSON.stringify(ce)); }
 // b380: the Sunday review builds next week — verdict banner, quest list with WHEN cues, season suggestions add to next week; the cue shows on next week's board card
 { const sr = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), P = weekShift(THIS_WEEK, 1), keep = JSON.stringify(S.weeks[P] || null);
   openReview(THIS_WEEK); await w(100); srStep = 1; renderReview(); r.verdict = !!document.querySelector('#srv .sr-vd');

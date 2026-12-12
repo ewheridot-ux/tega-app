@@ -43,12 +43,13 @@ function actionsIn(a,b){ return rpgC('act:'+a+'|'+b,()=>{ const E=[], P=RULES, a
 function cardKind(l,area){ l=String(l||''); return /bomb/i.test(l)?'bomb':/^(Lesson|Quiz|Taught|Proof)|flashcard/i.test(l)?'lesson':/^Bench|Delivered|→/.test(l)?'bench':/^(Post|Idea|Art|Guitar)/.test(l)?'post':/^(Met |Hangout|Called)/.test(l)||area==='SOCIAL'?'hangout':area==='BODY'?'gym':/review/i.test(l)?'weekly':/^(Paid|Shipped)/.test(l)?'paid':'daily'; }
 function pxImg(k, cls){ const S=PXW[k]; return S?`<img class="${cls||'px-i'}" src="${S.src}" alt="">`:''; }
 function wkPower(a,b,st){ return actionsIn(a,b).reduce((s,e)=>s+(!st||e.st===st?e.dmg:0),0); }
-function wkVillainArea(w){ return rpgC('wva:'+w,()=>{ const m=weekMonday(w); let best=null;
+function wkVillainArea(w){ return rpgC('wva:'+w,()=>{ const pick=S.weeks?.[w]?.vil; if (pick && STAT_VIL[pick]) return pick;   /* b381: you chose it in the Sunday review */
+  const m=weekMonday(w); let best=null;
   for (const [k] of STATS){ const base=wkPower(addDays(m,-56),addDays(m,-1),k)/8; if (base<=0) continue; const r=(wkPower(addDays(m,-14),addDays(m,-1),k)/2)/base; if (!best||r<best[1]) best=[k,r]; }
   return best?best[0]:'WIS'; }); }
 function wkBoss(w){ w=w||THIS_WEEK; return rpgC('wk:'+w,()=>{ const m=weekMonday(w), end=addDays(m,6); if (end<WEEKLY_START) return {none:1, w, m, end, dead:false};
   const V=villain(wkVillainArea(w)), area=V.area, prev=weekShift(w,-1), pb=addDays(weekMonday(prev),6)>=WEEKLY_START?wkBoss(prev):null, esc=!!(pb&&!pb.dead&&pb.st===V.st);
-  const max=Math.max(RULES.wkHpMin, Math.round(wkPower(addDays(m,-28),addDays(m,-1))/4*RULES.wkHpPct*(esc?RULES.escape:1)));
+  const max=Math.max(RULES.wkHpMin, Math.round(wkPower(addDays(m,-28),addDays(m,-1))/4*RULES.wkHpPct*(esc?RULES.escape:1)*({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1)));
   const P=R_().played||{}, seen={}, cards=[], plays=[];
   for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, p=P[key], c={...e, key, rar:cardRar(e)};
     if (p) plays.push({on:p.on, dmg:Math.round(e.dmg*(+p.x||1)), c}); else cards.push(c); }

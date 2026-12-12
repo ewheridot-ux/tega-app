@@ -84,7 +84,7 @@ function srPlan(P){
   if (away.size) sug.push(`Datum road sessions on ${[...away].map(k=>parseD(k).toLocaleDateString('en-US',{weekday:'short'})).join(', ')}`);
   return {days, byDay, away, bench, bills, checks, dues, sug:[...new Set(sug)].slice(0,4)};
 }
-function openReview(w){ rsW=w||resetWeek(); srStep=0; srStory=0; rsCarry={}; rsKill={}; rsPush={}; rsQuest={}; for (const i of rsLeft(rsW).ex) rsCarry[i.id]=true; renderReview(); }
+function openReview(w){ rsW=w||resetWeek(); srStep=0; srStory=0; rsCarry={}; rsKill={}; rsPush={}; rsQuest={}; for (const i of rsLeft(rsW).ex) rsCarry[i.id]=true; cerOpen(rsW); }   /* b381: the review is its own ceremony now */
 function closeReview(){ const m=document.getElementById('srv'); if (m) m.remove(); }
 function srSet(f,v){ ensureWeek(rsW).review[f]=typeof v==='string'?v.trim():v; commit({skipXp:true}); }
 function srTrack(k,v){ const wk=ensureWeek(rsW); wk.review.tracks ||= {}; wk.review.tracks[k]=v; commit({skipXp:true}); renderReview(); }
@@ -214,5 +214,98 @@ function srBuild(R,P){ const L=weekInits(P), sug=srSugs(P), ic=t=>(PXW['cart_'+(
   return `<div class="tag sr-sub2">NEXT WEEK’S QUESTS · ${L.length}</div>
     <div class="sr-qs">${L.length?L.map(i=>`<div class="sr-qi">${ic(i.track)?`<img src="${ic(i.track)}" alt="">`:''}<span><b>${esc(String(i.text).replace(/\s*\([^)]*\)\s*$/,''))}</b><input class="sr-when" placeholder="WHEN? e.g. after the gym" value="${esc((week(P).when||{})[i.id]||i.when||(String(i.text).match(/\(([^)]*)\)\s*$/)||[])[1]||'')}" onchange="srWhen('${P}','${i.id}',this.value)"></span></div>`).join(''):'<div class="sr-none">No quests yet — add from below.</div>'}</div>
     ${sug.length?`<div class="tag sr-sub2">FROM YOUR SEASON · tap to add</div><div class="sr-qs">${sug.map(x=>`<button class="sr-qa" onclick='srAddQ("${P}",${JSON.stringify(x.t).replace(/'/g,"&#39;")},"${x.track||''}")'>${ic(x.track)?`<img src="${ic(x.track)}" alt="">`:''}<span><b>${esc(x.t)}</b><small>${esc(x.why)}</small></span><em>+</em></button>`).join('')}</div>`:''}`; }
-function srAddQ(P,text,track){ const nw=ensureWeek(P); if (!(nw.extra||=[]).some(x=>x.text===text)) nw.extra.push({id:uid(),track:track||'personal',text}); commit({skipXp:true}); renderReview(); }
+function srAddQ(P,text,track){ const nw=ensureWeek(P); if (!(nw.extra||=[]).some(x=>x.text===text)) nw.extra.push({id:uid(),track:track||'personal',text}); commit({skipXp:true}); document.getElementById('cer')?cerRender():renderReview(); }
 function srWhen(P,id,v){ const nw=ensureWeek(P), it=(nw.extra||[]).find(x=>x.id===id); v=String(v||'').trim(); if (it) it.when=v; else { nw.when ||= {}; nw.when[id]=v; } commit({skipXp:true}); }
+
+/* ===================== b381: THE SUNDAY REVIEW — a full-screen end-of-week ceremony in four acts =====================
+   LOOK BACK (the result · you vs last week, records, cards played, season W/L) → ASSESS (grade · card of the week · know your enemy)
+   → PLAN (clean up · choose next week's villain · draw your hand) → LOCK (XP, a chest sized by your grade, the season shelf). */
+let cerI=0, cerV=null, cerAll=false;
+const CER_STEPS=[[0,'open'],[0,'back'],[1,'grade'],[1,'mvp'],[1,'enemy'],[2,'clean'],[2,'villain'],[2,'hand'],[3,'lock']];
+const CER_BLOCK=['travel','low energy','too much on','phone','sleep','other people'];
+function cerOpen(w){ cerI=week(w).review?.done?8:0; cerV=null; cerAll=false; cerRender(); }
+function cerClose(){ const m=document.getElementById('cer'); if (m) m.remove(); render(); }
+function cerGo(d){ cerI=Math.max(0,Math.min(CER_STEPS.length-1,cerI+d)); cerRender(); }
+function cerTier(L){ return L==='A'?2:L==='B'?1:0; }
+function cerVilOpts(R){ const P=weekShift(R,1), m=weekMonday(P), out=[];
+  for (const [k] of STATS){ const base=wkPower(addDays(m,-56),addDays(m,-1),k)/8, r=base>0?(wkPower(addDays(m,-14),addDays(m,-1),k)/2)/base:1; out.push({k,r}); }
+  out.sort((a,b)=>a.r-b.r); let B=null; try { B=wkBoss(R); } catch(e){}
+  if (B && !B.none && !B.dead){ const i=out.findIndex(x=>x.k===B.st); if (i>0) out.unshift(out.splice(i,1)[0]); if (i>=0) out[0].back=1; }
+  return out.map((x,i)=>({...x, tier:i===0?'hard':i<3?'mid':'easy'})); }
+function cerChip(L,cls){ return `<i class="${cls||''}">${L}</i>`; }
+function cerCard(text,track,r,extra=''){ const a=(PXW['cart_'+(T3_ART[track]||'main')]||{}).src||'', n=(TRACKS.find(t=>t.key===track)||{}).name||track||'';
+  return `<div class="wb-c tc r-${r} ${pxc('card2_'+r)}"><span class="tc-n">${esc(String(n).toUpperCase())}</span><span class="tc-a">${a?`<img src="${a}" alt="">`:''}</span><span class="tc-x"><span>${esc(text)}</span></span>${extra}</div>`; }
+function cerRender(){
+  let m=document.getElementById('cer'); if (!m){ m=document.createElement('div'); m.id='cer'; m.setAttribute('role','dialog'); m.setAttribute('aria-label','Sunday review'); (document.getElementById('app')||document.body).appendChild(m); }
+  const R=rsW, P=weekShift(R,1), wk=ensureWeek(R), rv=wk.review, [act,kind]=CER_STEPS[cerI], n=+R.split('-W')[1];
+  const B=(()=>{ try { return wkBoss(R); } catch(e){ return {none:1}; } })(), sc=srScore(R), d=wkData(R), pd=wkData(weekShift(R,-1));
+  const acts=`<div class="cer-acts">${['LOOK BACK','ASSESS','PLAN','LOCK'].map((a,i)=>`<i class="${i<act?'done':i===act?'on':''}">${a}</i>`).join('')}</div>`;
+  const top=`<button class="cer-x" onclick="cerClose()" aria-label="Close">✕</button>${acts}`;
+  const nav=(label,on)=>`<div class="cer-grow"></div><button class="cer-go" onclick="${on||'cerGo(1)'}">${label}</button>${cerI>0&&kind!=='lock'?`<button class="cer-back" onclick="cerGo(-1)">‹ back</button>`:''}`;
+  let h='';
+  if (kind==='open'){ const v=B.none?'':B.dead?'VICTORY':R===THIS_WEEK?'STILL STANDING':'IT ESCAPED';
+    h=`<div class="cer-kick">${parseD(addDays(weekMonday(R),6)).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}).toUpperCase()}</div><h1>WEEK ${n}<br>IS OVER</h1><div class="cer-sub">Seven days. One villain. Let’s see how it went.</div>
+      ${B.none?'':`<img class="cer-vil ${B.dead?'dead':''}" src="${bigStill(B.k)||''}" alt=""><div class="cer-verd ${B.dead?'win':''}">${v}</div><div class="cer-sub" style="margin-top:6px">${esc(B.n)}${B.dead?' is down.':R===THIS_WEEK?` · ${Math.round(B.hp)} HP left before tonight`:` got away with ${Math.round(B.hp)} HP`}</div>`}
+      ${nav('LOOK BACK ›')}<div class="cer-skip">about 3 minutes</div>`; }
+  if (kind==='back'){ const pn=+weekShift(R,-1).split('-W')[1], ar=(a,b,low)=>a===b?'<em>=</em>':((a>b)!==!!low)?`<em class="up">▲${low?money0(Math.abs(a-b)):Math.abs(a-b)}</em>`:`<em class="dn">▼${low?money0(Math.abs(a-b)):Math.abs(a-b)}</em>`;
+    const T=[[d.gym,pd.gym,'GYM'],[d.posts||0,pd.posts||0,'POSTS'],[d.mDays,pd.mDays,'ON SET'],[d.spent,pd.spent,'SPENT',1]];
+    const prev=qWeeks(THIS_Q).filter(x=>x<R).map(x=>{ try { return wkData(x); } catch(e){ return null; } }).filter(Boolean), recs=[];
+    if (prev.length){ const mx=f=>Math.max(...prev.map(x=>+x[f]||0)); if (d.gym>0&&d.gym>mx('gym')) recs.push(`${d.gym} gym days — most this season`); if ((d.posts||0)>0&&d.posts>mx('posts')) recs.push(`${d.posts} posts — most this season`); if (d.mDays>0&&d.mDays>mx('mDays')) recs.push(`${d.mDays} days on set — most this season`); const sp=prev.map(x=>+x.spent||0).filter(x=>x>0); if (d.spent>0&&sp.length&&d.spent<Math.min(...sp)) recs.push(`Lowest spend this season · ${money0(d.spent)}`); if (d.active===d.n&&d.n) recs.push('Showed up every day'); }
+    const played=weekInits(R).filter(i=>wk.inits[i.id]);
+    const wl=qWeeks(THIS_Q).map(x=>{ let b=null; try { b=wkBoss(x); } catch(e){} const c=x===R?'n':!b||b.none||x>R?'':b.dead?'w':'l'; return `<i class="${c}">${c==='w'?'W':c==='l'?'L':c==='n'?n:''}</i>`; }).join(''), W=(wl.match(/class="w"/g)||[]).length, Ls=(wl.match(/class="l"/g)||[]).length;
+    h=`<div class="cer-kick">ACT I · LOOK BACK</div><h1 class="sm">YOU VS WEEK ${pn}</h1>
+      <div class="cer-tally">${T.map(([a,b,l,low])=>`<div><b class="num">${low?money0(a):a}</b><small>${l}</small>${ar(a,b,low)}</div>`).join('')}</div>
+      ${recs.length?`<div class="cer-lab">RECORDS BROKEN<span>${recs.length}</span></div>${recs.slice(0,3).map(r=>`<div class="cer-rec"><b>NEW BEST</b><span>${esc(r)}</span></div>`).join('')}`:''}
+      <div class="cer-lab">CARDS YOU PLAYED<span>${played.length} of ${weekInits(R).length}</span></div>${played.length?`<div class="cer-row">${played.slice(0,3).map(i=>cerCard(String(i.text).replace(/\s*\([^)]*\)\s*$/,''),i.track,'L')).join('')}</div>`:'<div class="cer-none">No quests cleared this week. It happens — next week starts clean.</div>'}
+      <div class="cer-lab">SEASON RECORD<span>${W} W · ${Ls} L</span></div><div class="cer-wl">${wl}</div>${nav('ASSESS ›')}`; }
+  if (kind==='grade'){ const L=weekInits(R), dn=L.filter(i=>wk.inits[i.id]).length;
+    h=`<div class="cer-kick">ACT II · ASSESS</div><h1 class="sm">YOUR GRADE</h1><div class="cer-stamp" style="--g:${GCOL[sc.L]}">${sc.L}</div>
+      <div class="cer-why"><div><span>Quests landed</span><b class="num">${dn}/${L.length}</b></div><div><span>Days you showed up</span><b class="num">${d.active}/${d.n}</b></div><div><span>Villain</span><b class="${B.dead?'up':'dn'}">${B.none?'—':B.dead?'beaten':R===THIS_WEEK?'standing':'escaped'}</b></div></div>
+      <div class="cer-sub" style="margin-top:12px">+${50+sc.bonus} XP when you lock the week</div>${nav('NEXT ›')}`; }
+  if (kind==='mvp'){ const tr=rv.mvpTrack||'personal';
+    h=`<div class="cer-kick">ACT II · CARD OF THE WEEK</div><div class="cer-me"><div class="cer-pf">${(()=>{ try { return meArt(84); } catch(e){ return ''; } })()}</div><div class="cer-bub">What was the best moment this week? Small counts.</div></div>
+      <textarea class="cer-in" rows="2" placeholder="finally cleaned the bench…" oninput="srSet('best',this.value);const c=document.querySelector('#cer .cer-mvp .tc-x span');if(c)c.textContent=this.value||'Your best moment'">${esc(rv.best||'')}</textarea>
+      <div class="cer-chips">${TRACKS.map(t=>`<button class="${t.key===tr?'on':''}" onclick="srSet('mvpTrack','${t.key}');cerRender()">${esc(t.name)}</button>`).join('')}</div>
+      <div class="cer-mvp">${cerCard(rv.best||'Your best moment',tr,'L',`<b class="tc-st">WEEK ${n}</b>`)}</div>
+      ${nav(rv.best?'MINT THIS CARD ›':'SKIP ›',`if(ensureWeek(rsW).review.best){ensureWeek(rsW).review.mvp={t:ensureWeek(rsW).review.best,track:ensureWeek(rsW).review.mvpTrack||'personal',d:TODAY};commit({skipXp:true});} cerGo(1)`)}`; }
+  if (kind==='enemy'){ const bl=rv.blocker||'';
+    h=`<div class="cer-kick">ACT II · KNOW YOUR ENEMY</div><div class="cer-me"><div class="cer-pf">${(()=>{ try { return meArt(84); } catch(e){ return ''; } })()}</div><div class="cer-bub">What got in the way? Be honest — it becomes next week’s battle plan.</div></div>
+      <div class="cer-chips">${CER_BLOCK.map(x=>`<button class="${bl===x?'on':''}" onclick="srSet('blocker','${x}');cerRender()">${x}</button>`).join('')}</div>
+      <textarea class="cer-in" rows="2" placeholder="or in your words…" onchange="srSet('blocker',this.value);cerRender()">${CER_BLOCK.includes(bl)?'':esc(bl)}</textarea>
+      <div class="cer-lab">YOUR COUNTER-MOVE<span>if / then</span></div>
+      <textarea class="cer-in cer-if" rows="2" placeholder="IF ${bl?esc(bl):'___'} happens, THEN I…" onchange="srSet('ifthen',this.value)">${esc(rv.ifthen||'')}</textarea>
+      <div class="cer-sub" style="margin-top:8px;text-align:left">It rides with next week’s villain as its weakness.</div>${nav('PLAN FORWARD ›')}`; }
+  if (kind==='clean'){ const L=rsLeft(R), row=(on,txt,a,b,act)=>`<button class="cer-kd ${on?'keep':''}" onclick="${act};cerRender()"><span>${txt}</span><em>${on?a:b}</em></button>`;
+    const none=!L.ex.length&&!L.stale.length&&!L.late.length&&!L.t3.length;
+    h=`<div class="cer-kick">ACT III · PLAN FORWARD</div><h1 class="sm">CLEAR THE TABLE</h1><div class="cer-sub">Keep what still matters. Drop the rest.</div>
+      ${none?'<div class="cer-none" style="text-align:center;margin-top:30px">Nothing left over. Clean week.</div>':''}
+      ${L.ex.length?`<div class="cer-lab">UNFINISHED QUESTS<span>keep → next week</span></div>${L.ex.map(i=>row(rsCarry[i.id],esc(i.text),'KEEP','DROP',`rsCarry['${i.id}']=!rsCarry['${i.id}']`)).join('')}`:''}
+      ${L.t3.length?`<div class="cer-lab">TOP 3 NEVER PLAYED<span>→ quest list?</span></div>${L.t3.map((t,i)=>row(rsQuest[i],esc(t.text.trim()),'→ QUEST','LET GO',`rsQuest[${i}]=!rsQuest[${i}]`)).join('')}`:''}
+      ${L.late.length?`<div class="cer-lab">OVERDUE<span>push a week?</span></div>${L.late.map(x=>row(rsPush[x.id],esc(x.text),'PUSH','LEAVE',`rsPush['${x.id}']=!rsPush['${x.id}']`)).join('')}`:''}
+      ${L.stale.length?`<div class="cer-lab">OLD QUESTS<span>delete?</span></div>${L.stale.map(q=>row(!rsKill[q.id],esc(q.text),'KEEP','DELETE',`rsKill['${q.id}']=!rsKill['${q.id}']`)).join('')}`:''}${nav('CHOOSE YOUR VILLAIN ›')}`; }
+  if (kind==='villain'){ const O=cerVilOpts(R); if (!cerV) cerV=(week(P).vil)||O[0].k; const show=cerAll?O:O.slice(0,3);
+    const why=x=>x.back?'It escaped — it’s back, stronger':x.r<.6?'Your weakest stat lately':x.r<.95?'Slipping a little':'Going well · keep it rolling', loot={hard:'RARE CHEST',mid:'CHEST',easy:'COINS'};
+    h=`<div class="cer-kick">ACT III · PLAN FORWARD</div><h1 class="sm">CHOOSE YOUR<br>NEXT VILLAIN</h1><div class="cer-sub">Its stat counts double all week. Harder ones drop better loot.</div>
+      <div class="cer-vp">${show.map((x,i)=>{ const V=villain(x.k); return `<button class="cer-vc ${cerV===x.k?'pick':''}" onclick="cerV='${x.k}';cerRender()"><img src="${bigStill(V.k)||''}" alt="">${i===0?'<span class="cer-rc">RECOMMENDED</span>':''}<span><b>${esc(String(V.n).toUpperCase())}</b><small>${why(x)}</small><span class="cer-st"><i class="xh">${x.tier==='hard'?'HARD':x.tier==='mid'?'NORMAL':'EASY'}</i><i>${x.k} ×2</i><i class="xl">${loot[x.tier]}</i></span></span></button>`; }).join('')}</div>
+      ${cerAll?'':`<button class="cer-skip" onclick="cerAll=true;cerRender()">see all ${O.length} villains</button>`}
+      ${nav(`FIGHT ${esc(String(villain(cerV).n).toUpperCase())} ›`,`cerPickVil()`)}`; }
+  if (kind==='hand'){ const V=villain(week(P).vil||cerV||cerVilOpts(R)[0].k);
+    h=`<div class="cer-kick">ACT III · PLAN FORWARD</div><h1 class="sm">DRAW YOUR HAND</h1><div class="cer-sub">Week ${+P.split('-W')[1]} vs ${esc(V.n)} · give each card a WHEN</div>
+      <div class="cer-hand">${srBuild(R,P)}</div>
+      <div class="cer-lab">NEXT WEEK’S ONE THING<span>optional</span></div><input class="cer-in" style="min-height:0" placeholder="if you could only do one" value="${esc(rv.oneThing||'')}" onchange="srSet('oneThing',this.value)">
+      ${nav('🔒 LOCK THE WEEK',`cerLock()`)}`; }
+  if (kind==='lock'){ const tier=cerTier(rv.grade||sc.L), ch=(PXW['chest_'+'CREL'[tier]]||{}).src||'', key='rv:'+R, c=R_().chests[key], st=weekStreak(reviewDone);
+    const shelf=qWeeks(THIS_Q).map(x=>{ const g=S.weeks[x]?.review?.done?(S.weeks[x].review.grade||srScore(x).L):''; return `<i class="${x===R?'now':''}" style="${g?`background:${GCOL[g]}`:''}">${g}</i>`; }).join('');
+    h=`<div class="cer-kick">WEEK ${n} · LOCKED</div><h1>SEE YOU<br>MONDAY</h1>
+      <button class="cer-chest ${c&&!c.open?'shake':''}" onclick="${c&&!c.open?`cerClose();chestOpen('${key}')`:''}" aria-label="Open the review chest">${ch?`<img src="${ch}" alt="">`:'🎁'}<small>${c&&!c.open?'TAP TO OPEN':c?'OPENED':''}</small></button>
+      <div class="cer-tally" style="grid-template-columns:repeat(3,1fr)"><div><b class="num">+${50+(rv.bonus||0)}</b><small>XP</small></div><div><b class="num">${rv.grade||sc.L}</b><small>GRADE</small></div><div><b class="num">${st}</b><small>WEEK STREAK</small></div></div>
+      <div class="cer-lab">SEASON SHELF<span>one card per week</span></div><div class="cer-shelf">${shelf}</div>
+      ${nav(`START WEEK ${+P.split('-W')[1]} ›`,`cerClose();curWeek='${P}';go('week')`)}<button class="cer-skip" onclick="srSaveCard('${R}')">⬇ save your week card</button>`; }
+  m.innerHTML=`<div class="cer-in0 cer-k-${kind}">${top}${h}</div>`;
+  const sc0=m.querySelector('.cer-in0'); if (sc0) sc0.scrollTop=0;
+}
+function cerPickVil(){ const R=rsW, P=weekShift(R,1), O=cerVilOpts(R), x=O.find(o=>o.k===cerV)||O[0], nw=ensureWeek(P); nw.vil=x.k; nw.vilTier=x.tier; commit({skipXp:true}); cerGo(1); }
+function cerLock(){ const R=rsW, P=weekShift(R,1), rv=ensureWeek(R).review, nw=ensureWeek(P);
+  if (!nw.vil){ const O=cerVilOpts(R); nw.vil=(cerV&&O.find(o=>o.k===cerV)||O[0]).k; nw.vilTier=(O.find(o=>o.k===nw.vil)||{}).tier||'mid'; }
+  if (rv.ifthen) nw.weak=rv.ifthen;
+  srFinish(); const sc=week(R).review; chestGive('rv:'+R,'Sunday Review',cerTier(sc.grade)); commit({skipXp:true}); cerI=8; cerRender(); }

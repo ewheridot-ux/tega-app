@@ -140,6 +140,7 @@ function trophyCards(){ return rpgC('trophies',()=>{ const C=[], now=TODAY.slice
       for (const e of B.E) if (e.crit && !e.heal && e.d>=GAME_START && !/bomb/i.test(e.l)) C.push({t:e.l, d:e.d, r:'E', c:B.c});
       const d=new Date(+m.slice(0,4), +m.slice(5,7), 1); m=dkey(d).slice(0,7); } }
   try { for (const B of wkKills(WEEKLY_START, TODAY)) C.push({t:B.n.replace(/^The /,'')+' · week '+B.w.slice(-2), d:B.killedOn, r:'E', c:B.c}); } catch(e){}
+  for (const [w,x] of Object.entries(S.weeks||{})) { const v=x?.review?.mvp; if (v&&v.t) C.push({t:'★ '+v.t+' · week '+w.slice(-2), d:v.d||addDays(weekMonday(w),6), r:'E', c:'#ffd36b'}); }   /* b381: card of the week */
   const R=R_(); for (const [y,d] of Object.entries(R.yboss||{})) C.push({t:YEAR_BOSS.n.replace(/^The /,'')+' '+y, d, r:'L', c:YEAR_BOSS.c});
   for (const [q,d] of Object.entries(R.sboss||{})){ const n=+q.split('-Q')[1]; if (SEASON_BOSS[n]) C.push({t:SEASON_BOSS[n].n.replace(/^The /,'')+' · '+q, d, r:'L', c:'#ff9a3d'}); }
   for (const [k,t] of [['vaultkill','Vault broken'],['wyrmkill','Wyrm slain']]) if (R.chests[k]) C.push({t, d:R.chests[k].d||TODAY, r:'L', c:'#ffd36b'});
