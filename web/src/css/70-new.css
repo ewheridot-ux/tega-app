@@ -490,4 +490,15 @@
 @keyframes cerStamp{0%{transform:rotate(-8deg) scale(2.2);opacity:0}60%{transform:rotate(-8deg) scale(.9);opacity:1}100%{transform:rotate(-8deg)}}
 @keyframes cerShake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 @media (prefers-reduced-motion:reduce){#cer,#cer *{animation:none!important}}
+/* b382: one top bar everywhere — square pixel buttons and 4 labelled tiles on every page */
+@layer override{
+html body #app .topbar button.iconbtn{color:var(--c-text)!important} html body #app .topbar button.iconbtn,html body #app .topbar .pfp-sm{border-radius:0!important;background:var(--c-panel)!important;box-shadow:inset 0 0 0 2px var(--c-line),0 2px 0 var(--c-ink)!important}
+#app .pills.hud4{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:5px!important;padding:0!important;margin:6px 0 8px!important;overflow:visible!important;flex-wrap:nowrap!important}
+#app .pills.hud4 .p{all:unset!important;box-sizing:border-box!important;cursor:pointer!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-width:0!important;height:46px!important;background:var(--c-panel)!important;box-shadow:inset 0 0 0 2px var(--c-line),0 2px 0 var(--c-ink)!important}
+#app .pills.hud4 .p b{display:flex!important;align-items:center!important;gap:3px!important;font:18px/1 var(--f-num)!important;color:#fff!important;white-space:nowrap!important}
+#app .pills.hud4 .p b .num,#app .pills.hud4 .p b.num{font:20px/1 var(--f-num)!important;color:#fff!important;letter-spacing:0!important} #app .pills.hud4 .p small{font:5px/1 var(--f-label)!important;letter-spacing:1px!important}
+#app .pills.hud4 .st small{color:var(--c-fire)!important} #app .pills.hud4 .lv small{color:var(--c-good)!important} #app .pills.hud4 .gd small{color:var(--c-gold)!important} #app .pills.hud4 .se small{color:var(--sc,var(--c-fire))!important}
+#app .pills.hud4 .p:active{transform:translateY(2px)!important;box-shadow:inset 0 0 0 2px var(--c-line)!important}
+#app .hud4-tr{all:unset!important;display:block!important;margin:-2px 12px 8px!important;padding:5px 8px!important;cursor:pointer!important;font:14px/1 var(--f-msg)!important;color:var(--c-cyan)!important;box-shadow:inset 0 0 0 1px var(--c-cyan)!important}
+}
 /* @css-insert: new style blocks go right above this line */

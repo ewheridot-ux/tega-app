@@ -95,7 +95,7 @@ const gm = await page.evaluate(async () => {
   if (!SB0.cards) r.sboss = !!R_().sboss?.[THIS_Q] && computeXP() >= xb + 300;
   else { const auto = !!R_().sboss?.[THIS_Q], deck = seasonDeck(THIS_Q).length; if (SB0.fight) { seasonPlay(THIS_Q, '*'); gSheetClose(); document.getElementById('bt')?.remove(); } r.sboss = !auto && deck === 3 && (!SB0.fight || (!!R_().sboss?.[THIS_Q] && computeXP() >= xb + 300)); }
   seasonOpen(); r.seasonSheet = document.querySelectorAll('#g-sheet .st-t').length === 13; gSheetClose();
-  r.pills = [...document.querySelectorAll('.pills .pill')].map(p => p.textContent).join(' | ');
+  r.pills = [...document.querySelectorAll('.pills .pill, .pills.hud4 .p')].map(p => p.textContent).join(' | ');
   r.xpUp = computeXP() >= x0;
   return r;
 });
@@ -105,7 +105,7 @@ ok('buffs read as buffs (tag, name, ▲/▼); chests have their own OPEN button'
 ok('quest log has Daily, Weekly, Season + the bounty board', gm.ql); ok('no duplicate quest card on Today', gm.qlDup);
 ok('gold earned and whole', gm.goldPos && gm.goldInt); ok('shop: shield costs 150 and adds a shield', gm.shop); ok('shields cap at 3, gold never negative', gm.cap); ok('spend log kept', gm.spentKept);
 ok('season tier within 1–13', gm.tier); ok('season boss falls at 70% and gives 300 XP', gm.sboss); ok('season sheet shows 13 tiers', gm.seasonSheet);
-ok('top bar shows streak+shields, level, gold, season', /🛡️\d\/3/.test(gm.pills) && /💰/.test(gm.pills) && /\/13/.test(gm.pills), gm.pills);
+ok('top bar (b382): the same 4 tiles — streak, level, gold, season', /STREAK/.test(gm.pills) && /LEVEL/.test(gm.pills) && /💰/.test(gm.pills) && /\/13/.test(gm.pills), gm.pills);
 ok('XP only went up', gm.xpUp);
 // review fixes: undo takes hits back, pops wait behind sheets, overnight cures don't pop
 const rv = await page.evaluate(async () => {
@@ -1256,6 +1256,12 @@ const NATIVE_HEAD = (() => { const m = fs.readFileSync(path.join(path.dirname(AP
   for (const [k, v] of Object.entries(res)) ok(`real phone size: ${k} clear of the status bar`, v === true, v === true ? '' : String(v));
   ok('real phone size: no errors', perr.length === 0, perr[0]); await ph.close(); }
 ok('no errors anywhere', errors.length === 0, errors[0]);
+// b382: the same 4-tile top bar on every page (Today included), shields on the streak tile's label, travel as its own line
+{ const tb = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), sig = [];
+  for (const v of NAV_ORDER) { go(v); await w(120); const t = [...document.querySelectorAll('.pills.hud4 .p small')].map(x => x.textContent).join(','); sig.push(t); }
+  r.same = sig.every(x => x === 'STREAK,LEVEL,GOLD,SEASON'); r.shields = /shields/.test(document.querySelector('.pills.hud4 .st').getAttribute('aria-label'));
+  r.square = getComputedStyle(document.querySelector('.topbar .iconbtn')).borderRadius === '0px'; go('today'); await w(100); return r; });
+  ok('b382: same 4-tile top bar on every page, square buttons, shields on the streak tile', Object.values(tb).every(Boolean), JSON.stringify(tb)); }
 // b381: the Sunday review is a full-screen ceremony — 9 screens in 4 acts render; card of the week mints into the collection; know-your-enemy IF/THEN rides as next week's weakness;
 // you choose next week's villain (it becomes that week's villain, tiered HP); locking marks the week done, gives a chest sized by grade, and shows the season shelf
 { const ce = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), R = THIS_WEEK, P = weekShift(R, 1), keepR = JSON.stringify(S.weeks[R] || null), keepP = JSON.stringify(S.weeks[P] || null), keepRC = JSON.stringify(R_().chests || {});
