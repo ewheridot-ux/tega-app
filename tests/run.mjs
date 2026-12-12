@@ -1261,11 +1261,12 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.tab = [...document.querySelectorAll('.gtabs button')].some(b => /season/i.test(b.textContent) ) && ![...document.querySelectorAll('.gtabs button')].some(b => /quarter/i.test(b.textContent));
   r.boss = /seasonFight/.test(v().querySelector('.sb-boss')?.getAttribute('onclick') || '');
   const p = v().querySelector('.sb-pass'), now = p.querySelector('.sb-t.now'); r.scrolled = !now || (now.getBoundingClientRect().left >= p.getBoundingClientRect().left - 1 && now.getBoundingClientRect().right <= p.getBoundingClientRect().right + 1);
-  const o = v().querySelector('.sb-o'); r.rows = !o || (!!o.querySelector('.sb-r') && /plOpen\('q'/.test(o.getAttribute('onclick')));
+  const o = v().querySelector('.sb-o'); r.rows = !o || (!!o.querySelector('.sb-cd .sb-cb') && !!o.querySelector('.sb-sg') && /plOpen\('q'/.test(o.getAttribute('onclick')));
   if (o) { o.click(); await w(200); r.opens = !!document.querySelector('#g-sheet .objc, #g-sheet .pb-sh'); gSheetClose(); await w(100); } else r.opens = true;
   r.plaques = /SEASON CLOSE/.test(v().querySelector('.pb-pls')?.textContent || '');
+  { const Q = S.quarters[curQ], o0 = Q?.objectives?.[0]; if (o0) { const keep = JSON.stringify(o0.krs); try { localStorage.removeItem('tega-cf-' + o0.id); } catch (e) {} (o0.krs || []).forEach(k => { k.target = k.target || 1; k.current = k.target; }); render(); await w(60); const c = [...v().querySelectorAll('.sb-o')].find(e => e.querySelector('.sb-cd.up')); r.flips = !!c && !!c.querySelector('.sb-cd.flip .sb-cf img, .sb-cd.flip .sb-cf'); await w(1200); render(); await w(60); const c2 = v().querySelector('.sb-cd.up'); r.staysUp = !!c2 && !c2.classList.contains('flip'); o0.krs = JSON.parse(keep); render(); } else { r.flips = r.staysUp = true; } }   /* b377: the card flips once at 100%, then stays face up */
   return r; });
-  ok('b376: Season pass — SEASON tab, boss bar → finale, a chest per week scrolled to now, objective rows open the goals, Season Close', Object.values(sb).every(Boolean), JSON.stringify(sb)); }
+  ok('b376: Season pass — SEASON tab, boss bar → finale, a chest per week scrolled to now, objective banners with a card that fills and flips once at 100%, Season Close', Object.values(sb).every(Boolean), JSON.stringify(sb)); }
 // b375: Week = quest board. Villain bar taps into the fight; each weekly quest is a card (rarity by state), tapping toggles it; past weeks show a day strip; review plaque stays
 { const wb = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); curWeek = THIS_WEEK; go('week'); await w(150); const v = () => document.getElementById('view');
   const L = weekInits(THIS_WEEK), wk = week(THIS_WEEK), keep = JSON.stringify(wk.inits || {});

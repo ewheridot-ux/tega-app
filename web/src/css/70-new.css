@@ -268,4 +268,35 @@
 #app .sb-st{font:6px/1 var(--f-label)!important;font-style:normal!important;padding:4px 5px!important;color:var(--c-ink)!important;background:var(--c-good)!important}
 #app .sb-o.bad .sb-st{background:var(--c-hurt)!important} #app .sb-o.done .sb-st{background:var(--c-gold)!important}
 }
+/* b377: objectives as game banners; the card on the right fills with gold and flips over at 100% */
+@layer override{
+#app .sb-o{all:unset!important;box-sizing:border-box!important;position:relative!important;display:grid!important;grid-template-columns:78px 1fr 58px!important;width:100%!important;min-height:88px!important;margin-bottom:12px!important;cursor:pointer!important;background:linear-gradient(90deg,#2a2038,#140d1c)!important;box-shadow:inset 0 0 0 2px var(--c-magic),inset 0 0 0 4px var(--c-ink),0 4px 0 var(--c-ink),0 0 14px #b46cff40!important}
+#app .sb-o.bad{box-shadow:inset 0 0 0 2px var(--c-hurt),inset 0 0 0 4px var(--c-ink),0 4px 0 var(--c-ink),0 0 14px #ff6b8a40!important}
+#app .sb-o.done{box-shadow:inset 0 0 0 2px var(--c-gold),inset 0 0 0 4px var(--c-ink),0 4px 0 var(--c-ink),0 0 16px #ffd36b55!important}
+#app .sb-o .sb-art{display:block!important;align-self:stretch!important;width:78px!important;height:100%!important;min-height:88px!important;max-width:none!important;object-fit:cover!important;image-rendering:pixelated!important;background:#07040a!important;box-shadow:inset -2px 0 0 var(--c-ink)!important}
+#app .sb-bd{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:6px!important;padding:10px 6px 10px 12px!important;min-width:0!important}
+#app .sb-ar{font:7px/1 var(--f-label)!important;color:var(--c-magic)!important;background:none!important}#app .sb-o.bad .sb-ar{color:var(--c-hurt)!important}#app .sb-o.done .sb-ar{color:var(--c-gold)!important}
+#app .sb-tl{font:15px/1.05 var(--f-title)!important;color:#fff!important;background:none!important;padding:0!important;text-shadow:2px 2px 0 var(--c-ink)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#app .sb-sg{position:relative!important;display:grid!important;grid-template-columns:repeat(10,1fr)!important;gap:2px!important;height:11px!important}
+#app .sb-sg u{display:block!important;background:#07040a!important;box-shadow:0 0 0 1px var(--c-ink)!important}#app .sb-sg u.f{background:var(--c-good)!important;box-shadow:inset 0 -3px 0 #0003!important}
+#app .sb-o.done .sb-sg u.f{background:var(--c-gold)!important}
+#app .sb-sg i{position:absolute!important;top:-4px!important;bottom:-4px!important;width:3px!important;margin-left:-1px!important;background:#fff!important;box-shadow:0 0 0 1px var(--c-ink)!important}
+#app .sb-ft{display:flex!important;justify-content:space-between!important;align-items:baseline!important;font:14px/1 var(--f-msg)!important;color:var(--c-text-soft)!important}
+#app .sb-ft b{font:19px/1 var(--f-num)!important;color:#fff!important}
+#app .sb-rb{position:absolute!important;right:-4px!important;top:-6px!important;font:6px/1 var(--f-label)!important;font-style:normal!important;padding:4px 6px!important;color:#fff!important;background:var(--c-hurt)!important;box-shadow:2px 2px 0 var(--c-ink)!important;z-index:2!important}
+/* the card: a pixel card back that fills with gold; at 100% it shows its face */
+#app .sb-cd{align-self:center!important;justify-self:center!important;position:relative!important;width:42px!important;height:58px!important;perspective:200px!important}
+#app .sb-cb,#app .sb-cf{position:absolute!important;inset:0!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
+#app .sb-cb{overflow:hidden!important;background:repeating-linear-gradient(45deg,#2a1c3e 0 3px,#1d1528 3px 6px),repeating-linear-gradient(-45deg,#0000 0 3px,#ffffff08 3px 6px)!important;box-shadow:inset 0 0 0 2px #8a5a10,inset 0 0 0 4px var(--c-ink),0 0 0 2px var(--c-ink),2px 3px 0 var(--c-ink)!important}
+#app .sb-fill{position:absolute!important;left:4px!important;right:4px!important;bottom:4px!important;height:calc((100% - 8px) * var(--p) / 100%)!important;max-height:calc(100% - 8px)!important;background:linear-gradient(180deg,#fff3c4 0 2px,#ffd36b 2px,#e0a83a 60%,#b07a20)!important;box-shadow:0 0 8px #ffd36b88!important}
+#app .sb-gem{z-index:1!important;position:absolute!important;left:50%!important;top:50%!important;width:18px!important;height:18px!important;margin:-9px 0 0 -9px!important;display:grid!important;place-items:center!important;font:9px/1 var(--f-label)!important;font-style:normal!important;color:var(--c-ink)!important;background:var(--c-gold)!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important}
+#app .sb-cd:not(.flip) .sb-cf{transform:rotateY(180deg)!important} #app .sb-cf{background:#07040a!important;box-shadow:inset 0 0 0 2px var(--c-gold),inset 0 0 0 4px var(--c-ink),0 0 0 2px var(--c-ink),0 0 12px #ffd36b88,2px 3px 0 var(--c-ink)!important;padding:5px!important}
+#app .sb-cd .sb-cf img{max-width:none!important;width:100%!important;height:100%!important;object-fit:cover!important;image-rendering:pixelated!important;display:block!important}
+#app .sb-cf i{position:absolute!important;right:-5px!important;top:-6px!important;font:12px/1 var(--f-title)!important;font-style:normal!important;color:var(--c-gold)!important;text-shadow:1px 1px 0 var(--c-ink),-1px -1px 0 var(--c-ink)!important}
+#app .sb-cd.up:not(.flip) .sb-cb{transform:rotateY(180deg)!important} #app .sb-cd.up:not(.flip) .sb-cf{transform:rotateY(0)!important}
+#app .sb-cd.flip .sb-cb{animation:sbFlipB .7s steps(7) .3s both!important} #app .sb-cd.flip .sb-cf{animation:sbFlipF .7s steps(7) .3s both!important}
+}
+@keyframes sbFlipB{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+@keyframes sbFlipF{from{transform:rotateY(-180deg)}to{transform:rotateY(0)}}
+@media (prefers-reduced-motion:reduce){#app .sb-cd.flip .sb-cb,#app .sb-cd.flip .sb-cf{animation:none!important}}
 /* @css-insert: new style blocks go right above this line */
