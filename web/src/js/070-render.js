@@ -7,7 +7,7 @@ const _secY={}, secOf=v=>LIFE.some(([k])=>k===v)||v==='life'?'life':GOALS.some((
 window.addEventListener('hashchange', () => { const v=location.hash.slice(1); if(VIEWS.includes(v)){ const from=secOf(view), to=secOf(v); if (from!==to) _secY[from]={y:scrollY, t:Date.now()};
   view=v; _navR=true; render(); const ky=_swY!=null&&Date.now()-_swYt<1500, m=_secY[to];
   if (ky) scrollTo(0,_swY); else if (from!==to && m && Date.now()-m.t<6e5) scrollTo(0,m.y); else window.scrollTo(0,0); _swY=null; } });   // b300: a tab change keeps your scroll; a new section starts at the top
-const GOALS = [['week','Week'],['quarter','Quarter'],['year','Year'],['vision','5-Year']];
+const GOALS = [['week','Week'],['quarter','Season'],['year','Year'],['vision','5-Year']];
 // b290: Life = the real categories that aren't work: your people, the side hustle, and what you're learning
 const LIFE = [['social','Circle'],['learn','Learning']];   // b317: Hustle moved into Learning
 let lLast = 'social';
@@ -94,6 +94,7 @@ function render(){
   try { pageSkeleton(); tidyHelp(document.getElementById('view')); } catch(e){}
   dlSheetRefresh(); try { if (_swAnim) swAnimApply(); else if (_pgLast!==view){ const v=document.getElementById('view'); if (v&&_pgLast&&!pgDissolve(_oldR&&_oldV, _oldR)){ v.classList.remove('pg-in'); void v.offsetWidth; v.classList.add('pg-in'); } } _pgLast=view; } catch(e){}
   try { swRememberSoon(); } catch(e){}
+  if (view==='quarter') sbScroll();   /* b376: season pass opens on this week */
   checkEvo();
   if (_dbSettled && richness(S)>0 && !document.getElementById('lvs')?.classList.contains('show')) { if (S.lvlSeen===undefined) S.lvlSeen=Math.max(1,lvl-1); if (lvl<S.lvlSeen) S.lvlSeen=lvl; if (lvl>S.lvlSeen) { S.lvlSeen=lvl; setTimeout(()=>{ levelScene(lvl); saveLocal(); scheduleDbWrite(); },400); } }
 }

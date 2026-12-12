@@ -6,3 +6,4 @@ b372: page-today, sheet-stats, sheet-quests, sheet-bestiary, sheet-season, sheet
 b373: page-today, sheet-stats, sheet-quests, sheet-bestiary, sheet-season, sheet-vault, sheet-hall, sheet-report
 b374: page-today, sheet-stats, sheet-quests, sheet-bestiary, sheet-season, sheet-vault, sheet-hall, sheet-report
 b375: page-week
+b376: page-week, page-quarter, page-today, page-year, page-vision

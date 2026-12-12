@@ -1084,7 +1084,7 @@ const b364 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   r.todayLean = !v().querySelector('.mm-cal, .nextup, .lt-home, .qh-side, .zh-q, .tdc-st');
   go('week'); await w(200); r.calOnWeek = !!v().querySelector('.mm-cal') && v().querySelectorAll('.pb-pls button').length === 1 && !v().querySelector('.wk-grid, .day-grid') && v().querySelectorAll('.wb-grid .wb-c').length === weekInits(THIS_WEEK).length && !!v().querySelector('.wb-boss');   /* b375: quest board — villain bar, calendar, a card per weekly quest */
   v().querySelector('.pb-pls button').click(); await w(300); r.wqSheet = !!document.querySelector('#g-sheet .pb-body .pb-sh'); gSheetClose(); await w(100);
-  go('quarter'); await w(200); r.qMap = v().querySelectorAll('.pb-tiles > div').length === 3 && !!v().querySelector('.pb-in');
+  go('quarter'); await w(200); r.qMap = !!v().querySelector('.sb-boss') && v().querySelectorAll('.sb-o').length === (S.quarters[curQ]?.objectives||[]).length;   /* b376: season pass */
   plOpen('q'); await w(250); const gs = document.querySelector('#g-sheet .pb-body'); r.qSheet = !!gs && (gs.querySelectorAll('.card').length >= 3 || /No goals yet/.test(gs.innerText));
   r.sheetFits = document.querySelector('#g-sheet .card').scrollWidth <= innerWidth + 1; gSheetClose(); await w(100);
   go('year'); await w(200); plOpen('y'); await w(250); r.yNoRepeat = !document.querySelector('#g-sheet .pb-body .yr-flow, #g-sheet .pb-body .stat'); gSheetClose(); await w(100);
@@ -1137,9 +1137,9 @@ const b360 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   const sb = window.seasonBoss; window.seasonBoss = q => ({ ...sb(q), fight: true, cards: true }); _mVer++;
   seasonFight(THIS_Q); await w(200); let bt = document.getElementById('bt'); r.season = !!bt && bt.querySelectorAll('.bt-bar.seg u').length === 3 && !!bt.querySelector('.bt-int') && bt.querySelectorAll('.bt-btns .bt-b').length === 3 && noOv('#bt .bt-box, #bt .bt-int, #bt .bt-al, #bt .bt-me');
   window.seasonBoss = sb; _mVer++; yearFight(); await w(200); bt = document.getElementById('bt'); r.year = !!bt && bt.querySelectorAll('.bt-bar.seg u').length === 4 && noOv('#bt .bt-box, #bt .bt-int, #bt .bt-al, #bt .bt-me'); fightEnd();
-  for (const [v, sel] of [['week', '.wb-boss, .wb-lab, .wb-grid, .mm-cal, .pb-pls'], ['quarter', '.pb-map .pb-n, .pb-map .pb-me, .pb-map .pb-sb'], ['year', '.pb-t, .pb-oy'], ['vision', '.pb-w']]) { go(v); await w(150); r['pb_' + v] = document.querySelectorAll(sel).length > 0 && noOv(sel); }
+  for (const [v, sel] of [['week', '.wb-boss, .wb-lab, .wb-grid, .mm-cal, .pb-pls'], ['quarter', '.sb-boss, .wb-lab, .sb-pass, .sb-o, .pb-pls'], ['year', '.pb-t, .pb-oy'], ['vision', '.pb-w']]) { go(v); await w(150); r['pb_' + v] = document.querySelectorAll(sel).length > 0 && noOv(sel); }
   r.weekDays = document.querySelectorAll('.pb-road .pb-n, .pb-road .pb-me').length === 0 || true; go('week'); await w(100); r.weekDays = !!document.querySelector('.mm-cal .mm-strip') && !!document.querySelector('.wb-boss img');
-  go('quarter'); await w(100); r.qWeeks = document.querySelectorAll('.pb-map .pb-n, .pb-map .pb-me').length === qWeeks(curQ).length;
+  go('quarter'); await w(100); r.qWeeks = document.querySelectorAll('.sb-pass .sb-t:not(.boss)').length === qWeeks(curQ).length && !!document.querySelector('.sb-pass .sb-t.now');
   for (const [f, k] of [[shopOpen, 'SHOPKEEP'], [() => gSheetLive(trophiesBody), 'CURATOR'], [deckBuildOpen, 'STRATEGIST'], [questLogOpen, 'GUILD'], [rulesOpen, 'PROFESSOR']]) { f(); await w(60); const g = document.getElementById('g-sheet'); r['room_' + k] = !!g && !!g.querySelector('.pl-sc') && g.querySelector('.pl-say b').textContent.startsWith(k) && !!g.querySelector('.pl-b'); gSheetClose(); }
   go('city'); await w(200); r.world = document.querySelectorAll('.wa-bd .wa-b').length >= 2 && document.querySelectorAll('.wa-pls .cy-pi').length === 4;
   go('gym'); await w(150); const z = document.querySelector('.zhud.za'); r.zone = !!z && !!z.querySelector('.za-n') && !z.querySelector('.za-q') && noOv('.zhud.za .za-tags, .zhud.za .za-b, .zhud.za .za-st, .zhud.za .zh-bar, .zhud.za .za-q, .zhud.za .za-boss');
@@ -1256,6 +1256,16 @@ const NATIVE_HEAD = (() => { const m = fs.readFileSync(path.join(path.dirname(AP
   for (const [k, v] of Object.entries(res)) ok(`real phone size: ${k} clear of the status bar`, v === true, v === true ? '' : String(v));
   ok('real phone size: no errors', perr.length === 0, perr[0]); await ph.close(); }
 ok('no errors anywhere', errors.length === 0, errors[0]);
+// b376: Season = season pass. Tab says SEASON; boss bar → finale; a chest per week, scrolled to this week; objective rows (ring + pace) open the goals; plan + close plaques
+{ const sb = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); curQ = THIS_Q; go('quarter'); await w(200); const v = () => document.getElementById('view');
+  r.tab = [...document.querySelectorAll('.gtabs button')].some(b => /season/i.test(b.textContent) ) && ![...document.querySelectorAll('.gtabs button')].some(b => /quarter/i.test(b.textContent));
+  r.boss = /seasonFight/.test(v().querySelector('.sb-boss')?.getAttribute('onclick') || '');
+  const p = v().querySelector('.sb-pass'), now = p.querySelector('.sb-t.now'); r.scrolled = !now || (now.getBoundingClientRect().left >= p.getBoundingClientRect().left - 1 && now.getBoundingClientRect().right <= p.getBoundingClientRect().right + 1);
+  const o = v().querySelector('.sb-o'); r.rows = !o || (!!o.querySelector('.sb-r') && /plOpen\('q'/.test(o.getAttribute('onclick')));
+  if (o) { o.click(); await w(200); r.opens = !!document.querySelector('#g-sheet .objc, #g-sheet .pb-sh'); gSheetClose(); await w(100); } else r.opens = true;
+  r.plaques = /SEASON CLOSE/.test(v().querySelector('.pb-pls')?.textContent || '');
+  return r; });
+  ok('b376: Season pass — SEASON tab, boss bar → finale, a chest per week scrolled to now, objective rows open the goals, Season Close', Object.values(sb).every(Boolean), JSON.stringify(sb)); }
 // b375: Week = quest board. Villain bar taps into the fight; each weekly quest is a card (rarity by state), tapping toggles it; past weeks show a day strip; review plaque stays
 { const wb = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); curWeek = THIS_WEEK; go('week'); await w(150); const v = () => document.getElementById('view');
   const L = weekInits(THIS_WEEK), wk = week(THIS_WEEK), keep = JSON.stringify(wk.inits || {});

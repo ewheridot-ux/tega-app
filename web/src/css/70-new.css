@@ -240,4 +240,32 @@
 #app .wb-days small{font:7px/1 var(--f-label)!important;color:var(--c-muted)!important}#app .wb-days b{font:17px/1 var(--f-num)!important;color:var(--c-text)!important}#app .wb-days .on b{color:var(--c-good)!important}
 #app .wb-empty{all:unset!important;display:block!important;cursor:pointer!important;padding:16px!important;text-align:center!important;font:17px/1.1 var(--f-msg)!important;color:var(--c-gold)!important;box-shadow:inset 0 0 0 2px dashed var(--c-gold)!important}
 }
+/* b376: Season pass */
+@layer override{
+#app .sb-seg{display:flex!important;gap:3px!important;height:12px!important}
+#app .sb-seg u{flex:1!important;display:block!important;background:var(--c-hurt)!important;box-shadow:inset 0 -3px 0 #0004,0 0 0 2px var(--c-ink)!important}
+#app .sb-seg u.x{background:#2a1520!important}
+#app .sb-pass{display:flex!important;gap:8px!important;overflow-x:auto!important;padding:8px 2px 10px!important;scroll-snap-type:x mandatory!important;position:relative!important;background:linear-gradient(var(--c-line),var(--c-line)) 0 38px/100% 4px no-repeat!important}
+#app .sb-t{all:unset!important;flex:none!important;scroll-snap-align:center!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;width:60px!important;cursor:pointer!important}
+#app .sb-t[disabled]{cursor:default!important}
+#app .sb-b{position:relative!important;width:56px!important;height:56px!important;display:grid!important;place-items:center!important;background:var(--c-card)!important;box-shadow:inset 0 0 0 2px var(--c-line),0 3px 0 var(--c-ink)!important;font-size:24px!important}
+#app .sb-b img{width:40px!important;height:40px!important;image-rendering:pixelated!important}
+#app .sb-b i{position:absolute!important;right:-4px!important;bottom:-4px!important;width:18px!important;height:18px!important;display:grid!important;place-items:center!important;font:10px/1 var(--f-label)!important;font-style:normal!important;color:var(--c-ink)!important;background:var(--c-good)!important}
+#app .sb-t.esc .sb-b{opacity:.45!important} #app .sb-t.esc .sb-b i{background:var(--c-hurt)!important}
+#app .sb-t.won .sb-b{box-shadow:inset 0 0 0 2px var(--c-good),0 3px 0 var(--c-ink)!important}
+#app .sb-t.now .sb-b{box-shadow:inset 0 0 0 3px var(--c-gold),0 0 12px #ffd36b88,0 3px 0 var(--c-ink)!important}
+#app .sb-t.fut .sb-b,#app .sb-t.miss .sb-b{opacity:.6!important}
+#app .sb-t.boss .sb-b{background:#2a0f1a!important;box-shadow:inset 0 0 0 2px var(--c-hurt),0 3px 0 var(--c-ink)!important;color:var(--c-hurt)!important}
+#app .sb-t b{font:7px/1 var(--f-label)!important;color:var(--c-muted)!important} #app .sb-t.now b{color:var(--c-gold)!important} #app .sb-t.boss b{color:var(--c-hurt)!important}
+#app .sb-o{all:unset!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:46px 28px 1fr auto!important;gap:10px!important;align-items:center!important;width:100%!important;padding:9px 10px!important;margin-bottom:8px!important;cursor:pointer!important;background:linear-gradient(180deg,#2a2038,#170f22)!important;box-shadow:inset 0 0 0 2px var(--c-line),0 3px 0 var(--c-ink)!important}
+#app .sb-o.bad{box-shadow:inset 0 0 0 2px #7a2035,0 3px 0 var(--c-ink)!important} #app .sb-o.done{box-shadow:inset 0 0 0 2px var(--c-gold),0 3px 0 var(--c-ink)!important}
+#app .sb-r{width:46px!important;height:46px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:conic-gradient(var(--c) var(--p),#07040a 0)!important}
+#app .sb-r b{width:34px!important;height:34px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#1d1528!important;font:16px/1 var(--f-num)!important;color:var(--c-text)!important}
+#app .sb-o img{width:28px!important;height:28px!important;image-rendering:pixelated!important}
+#app .sb-ot{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
+#app .sb-ot b{font:17px/1 var(--f-msg)!important;color:var(--c-text)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#app .sb-ot small{font:13px/1 var(--f-msg)!important;color:var(--c-muted)!important}
+#app .sb-st{font:6px/1 var(--f-label)!important;font-style:normal!important;padding:4px 5px!important;color:var(--c-ink)!important;background:var(--c-good)!important}
+#app .sb-o.bad .sb-st{background:var(--c-hurt)!important} #app .sb-o.done .sb-st{background:var(--c-gold)!important}
+}
 /* @css-insert: new style blocks go right above this line */
