@@ -4262,6 +4262,30 @@ html body #app .topbar button.iconbtn{color:var(--c-text)!important} html body #
 #app .st-hd{display:flex!important;align-items:center!important;gap:8px!important}
 #app .pb-bld.sm{position:static!important;width:40px!important;height:40px!important;object-fit:contain!important;image-rendering:pixelated!important}
 }
+/* b388: level road */
+@layer override{
+#g-sheet .lr{display:flex!important;flex-direction:column!important;gap:10px!important}
+#g-sheet .lr-hd{display:flex!important;align-items:center!important;gap:12px!important}
+#g-sheet .lr .cs-gem{flex:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:46px!important;height:46px!important;background:var(--c-good)!important;color:var(--c-ink)!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important}
+#g-sheet .lr .cs-gem small{font:5px/1 var(--f-label)!important} #g-sheet .lr .cs-gem b{font:20px/1 var(--f-num)!important}
+#g-sheet .lr-xp{flex:1!important;display:flex!important;flex-direction:column!important;gap:5px!important}
+#g-sheet .lr-xp b{font:9px/1 var(--f-label)!important;color:var(--c-gold)!important}
+#g-sheet .lr-xp i{display:block!important;height:8px!important;background:#07040a!important;box-shadow:inset 0 0 0 1px var(--c-line)!important} #g-sheet .lr-xp u{display:block!important;height:100%!important;background:var(--c-good)!important}
+#g-sheet .lr-xp small{font:14px/1 var(--f-msg)!important;color:var(--c-text-soft)!important}
+#g-sheet .lr-n{margin:0!important;font:15px/1.15 var(--f-msg)!important;color:var(--c-muted)!important}
+#g-sheet .lr-road{position:relative!important;display:flex!important;flex-direction:column!important;gap:7px!important;padding-left:44px!important}
+#g-sheet .lr-road::before{content:""!important;position:absolute!important;left:19px!important;top:6px!important;bottom:6px!important;width:4px!important;background:var(--c-line)!important}
+#g-sheet .lr-r{position:relative!important;display:flex!important;flex-direction:column!important;gap:4px!important;padding:9px 10px!important;background:var(--c-panel)!important;box-shadow:inset 0 0 0 2px var(--c-line)!important}
+#g-sheet .lr-r span{font:16px/1.1 var(--f-msg)!important;color:var(--c-muted)!important}
+#g-sheet .lr-r em{margin-left:6px!important;font:6px/1 var(--f-label)!important;font-style:normal!important;padding:2px 4px!important;color:var(--c-ink)!important;background:var(--c-muted)!important;vertical-align:2px!important}
+#g-sheet .lr-r small{font:13px/1 var(--f-msg)!important;color:var(--c-magic)!important}
+#g-sheet .lr-r.have{box-shadow:inset 0 0 0 2px #2a6a46!important} #g-sheet .lr-r.have span{color:var(--c-text)!important}
+#g-sheet .lr-r.next{background:#1a1226!important;box-shadow:inset 0 0 0 2px var(--c-magic)!important} #g-sheet .lr-r.next span{color:#fff!important}
+#g-sheet .lr-r.me{background:#3a2a10!important;box-shadow:inset 0 0 0 2px var(--c-gold)!important} #g-sheet .lr-r.me span{color:var(--c-gold)!important}
+#g-sheet .lr-g{position:absolute!important;left:-41px!important;top:50%!important;transform:translateY(-50%)!important;width:32px!important;height:32px!important;display:grid!important;place-items:center!important;font:14px/1 var(--f-num)!important;font-style:normal!important;color:var(--c-muted)!important;background:var(--c-card)!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important}
+#g-sheet .lr-r.have .lr-g{background:var(--c-good)!important;color:var(--c-ink)!important} #g-sheet .lr-r.me .lr-g{background:var(--c-gold)!important;color:var(--c-ink)!important}
+#g-sheet .lr-c{all:unset!important;cursor:pointer!important;text-align:center!important;padding:12px!important;font:9px/1 var(--f-label)!important;color:var(--c-text)!important;box-shadow:inset 0 0 0 2px var(--c-line)!important}
+}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -4276,7 +4300,7 @@ html body #app .topbar button.iconbtn{color:var(--c-text)!important} html body #
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b387';
+const BUILD='b388';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -5637,7 +5661,7 @@ function render(){
     </div>
     <div class="pills hud4">${(()=>{ let t=0, sd=false; const se=season(); try { t=seasonTrack().tier; sd=seasonBoss().showdown&&!seasonBoss().dead; } catch(e){} const g=(()=>{ try { return goldNow().toLocaleString(); } catch(e){ return 0; } })();
       /* b382: the same 4 tiles on every page — streak, level, gold, season (shields live behind the streak tile) */
-      return `<button class="p st" onclick="shopOpen()" aria-label="${st.daily} day streak, ${shieldsLeft()} of 3 shields"><b>🔥<span class="num">${st.daily}</span></b><small>STREAK</small></button><button class="p lv" onclick="charGo('overview')" aria-label="Level ${lvl}"><b class="num">${lvl}</b><small>LEVEL</small></button><button class="p gd" onclick="shopOpen()" aria-label="Gold ${g}"><b>💰<span class="num">${g}</span></b><small>GOLD</small></button><button class="p se" style="--sc:${se.c}" onclick="seasonOpen()" aria-label="Season ${se.no} · ${se.name}, week ${t} of 13"><b>${sd?'⚔️':se.ic}<span class="num">${t}/13</span></b><small>SEASON</small></button>`; })()}</div>
+      return `<button class="p st" onclick="shopOpen()" aria-label="${st.daily} day streak, ${shieldsLeft()} of 3 shields"><b>🔥<span class="num">${st.daily}</span></b><small>STREAK</small></button><button class="p lv" onclick="levelRoadOpen()" aria-label="Level ${lvl}"><b class="num">${lvl}</b><small>LEVEL</small></button><button class="p gd" onclick="shopOpen()" aria-label="Gold ${g}"><b>💰<span class="num">${g}</span></b><small>GOLD</small></button><button class="p se" style="--sc:${se.c}" onclick="seasonOpen()" aria-label="Season ${se.no} · ${se.name}, week ${t} of 13"><b>${sd?'⚔️':se.ic}<span class="num">${t}/13</span></b><small>SEASON</small></button>`; })()}</div>
     ${S.travel&&S.travel.on?`<button class="hud4-tr" onclick="travelSheet()">✈️ ${esc(S.travel.city||'Away')}</button>`:''}
     <div class="nav" data-hl="${LIFE.some(([k])=>k===view)?'study':({model:'holo',content:'vf',datum:'chrome',gym:'arise',money:'lab'})[view]||'crt'}">${nav.map(([v,l])=>v==='add'?`<button class="add" onclick="openQuick()" aria-label="${l}">${ICONS.add}<span>${l}</span></button>`:`<button class="${view===v||(v==='today'&&GOALS.some(([k])=>k===view))||(v==='life'&&LIFE.some(([k])=>k===view))?'on':''}" data-tab="${v}" onclick="if(!navHeld())go('${v}')" aria-label="${l}">${ICONS[v]||''}<span>${l}</span></button>`).join('')}</div>
     <div id="view">${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs():LIFE.some(([k])=>k===view)?(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')+lifeTabs():(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')}${({today:vToday,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
@@ -14538,6 +14562,17 @@ function pfFrames(){ const R=R_(), F=[{k:'holo', n:'Holo', bg:'var(--holo)'}];
 function pfFrame(k){ (R_().pf ||= {pins:[]}).frame=k; commit({skipXp:true}); profileOpen(); }
 function pfPin(id){ const P=(R_().pf ||= {pins:[]}), L=(P.pins ||= []), k=c=>(c).replace(/'/g,''), i=L.findIndex(x=>k(x)===id); if (i>=0) L.splice(i,1); else { const c=trophyCards().got.find(c=>k(c.t+'|'+c.d)===id); if (!c) return; L.unshift(c.t+'|'+c.d); L.splice(3); } commit({skipXp:true}); profileOpen(); }
 function titleWear(i){ const t=(titlesAll().filter(x=>x[2])[i]||[])[0]; if (!t) return; const R=R_(); R.title=R.title===t?'':t; commit({skipXp:true}); profileOpen(); }
+
+/* b388: the level road — what each level unlocks. Nothing you already use is ever locked; features not built yet say "coming". */
+const LV_ROAD=[[1,'Today, Week, Season, Year, 5-Year and the Sunday review',1],[5,'Blue card frame',1],[5,'Hand +1 card',1],[8,'Card backs',0],[9,'Rest-day fishing',0],[10,'Hand +1 card',1],[10,'Your class, from your top two stats',0],[12,'Crafting from duplicate cards',0],[14,'A pet that grows with your streak',0],[15,'Purple card frame',1],[15,'Hand +1 card',1],[16,'Card duels against NPCs',0],[18,'Secret card slot',0],[20,'Hand +1 card',1],[20,'Gear with real effects',0],[25,'Hand +1 card',1],[30,'Gold card frame',1],[30,'Hand +1 card',1],[50,'Max level · Legend',1]];
+function levelRoadOpen(){ const xp=computeXP(), lv=levelFor(xp), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:clamp((xp-lo)/Math.max(1,hi-lo),0,1);
+  const next=LV_ROAD.find(r=>r[0]>lv), rows=[]; let me=false;
+  for (const [l,t,b] of LV_ROAD){ if (!me && l>lv){ rows.push(`<div class="lr-r me"><i class="lr-g">${lv}</i><span>★ You are here</span></div>`); me=true; }
+    const have=l<=lv, nx=next&&l===next[0]; rows.push(`<div class="lr-r ${have?'have':nx?'next':''}"><i class="lr-g">${l}</i><span>${have?'✓ ':nx?'⏭ ':'🔒 '}${esc(t)}${b?'':'<em>coming</em>'}</span>${nx&&t===next[1]?`<small>${(xpForLevel(l)-xp).toLocaleString()} XP to go</small>`:''}</div>`); }
+  if (!me) rows.push(`<div class="lr-r me"><i class="lr-g">${lv}</i><span>★ You are here</span></div>`);
+  gSheet(`<div class="lr td1"><div class="lr-hd"><span class="cs-gem"><small>LV</small><b class="num">${lv}</b></span><span class="lr-xp"><b>${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</b><i><u style="width:${Math.round(pct*100)}%"></u></i><small class="num">${lv>=MAXLVL?'MAX LEVEL':`${(hi-xp).toLocaleString()} XP to level ${lv+1}`}</small></span></div>
+    <p class="lr-n">Nothing you already use gets locked — new things wait for a level.</p><div class="lr-road">${rows.join('')}</div>
+    <button class="lr-c" onclick="gSheetClose();charGo('overview')">YOUR CHARACTER ›</button></div>`); }
 /* ===================== b349: the game — one rules table, an action stream, the weekly / season / yearly ladder =====================
    Every log in the app is an action with an area and a power (the action table below). XP is paid by the action itself (unchanged);
    the card is the action's second life: you play it against this week's villain. Money goals are money quests, not bosses. */

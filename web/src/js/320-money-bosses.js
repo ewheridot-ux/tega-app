@@ -201,3 +201,14 @@ function pfFrames(){ const R=R_(), F=[{k:'holo', n:'Holo', bg:'var(--holo)'}];
 function pfFrame(k){ (R_().pf ||= {pins:[]}).frame=k; commit({skipXp:true}); profileOpen(); }
 function pfPin(id){ const P=(R_().pf ||= {pins:[]}), L=(P.pins ||= []), k=c=>(c).replace(/'/g,''), i=L.findIndex(x=>k(x)===id); if (i>=0) L.splice(i,1); else { const c=trophyCards().got.find(c=>k(c.t+'|'+c.d)===id); if (!c) return; L.unshift(c.t+'|'+c.d); L.splice(3); } commit({skipXp:true}); profileOpen(); }
 function titleWear(i){ const t=(titlesAll().filter(x=>x[2])[i]||[])[0]; if (!t) return; const R=R_(); R.title=R.title===t?'':t; commit({skipXp:true}); profileOpen(); }
+
+/* b388: the level road — what each level unlocks. Nothing you already use is ever locked; features not built yet say "coming". */
+const LV_ROAD=[[1,'Today, Week, Season, Year, 5-Year and the Sunday review',1],[5,'Blue card frame',1],[5,'Hand +1 card',1],[8,'Card backs',0],[9,'Rest-day fishing',0],[10,'Hand +1 card',1],[10,'Your class, from your top two stats',0],[12,'Crafting from duplicate cards',0],[14,'A pet that grows with your streak',0],[15,'Purple card frame',1],[15,'Hand +1 card',1],[16,'Card duels against NPCs',0],[18,'Secret card slot',0],[20,'Hand +1 card',1],[20,'Gear with real effects',0],[25,'Hand +1 card',1],[30,'Gold card frame',1],[30,'Hand +1 card',1],[50,'Max level · Legend',1]];
+function levelRoadOpen(){ const xp=computeXP(), lv=levelFor(xp), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:clamp((xp-lo)/Math.max(1,hi-lo),0,1);
+  const next=LV_ROAD.find(r=>r[0]>lv), rows=[]; let me=false;
+  for (const [l,t,b] of LV_ROAD){ if (!me && l>lv){ rows.push(`<div class="lr-r me"><i class="lr-g">${lv}</i><span>★ You are here</span></div>`); me=true; }
+    const have=l<=lv, nx=next&&l===next[0]; rows.push(`<div class="lr-r ${have?'have':nx?'next':''}"><i class="lr-g">${l}</i><span>${have?'✓ ':nx?'⏭ ':'🔒 '}${esc(t)}${b?'':'<em>coming</em>'}</span>${nx&&t===next[1]?`<small>${(xpForLevel(l)-xp).toLocaleString()} XP to go</small>`:''}</div>`); }
+  if (!me) rows.push(`<div class="lr-r me"><i class="lr-g">${lv}</i><span>★ You are here</span></div>`);
+  gSheet(`<div class="lr td1"><div class="lr-hd"><span class="cs-gem"><small>LV</small><b class="num">${lv}</b></span><span class="lr-xp"><b>${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</b><i><u style="width:${Math.round(pct*100)}%"></u></i><small class="num">${lv>=MAXLVL?'MAX LEVEL':`${(hi-xp).toLocaleString()} XP to level ${lv+1}`}</small></span></div>
+    <p class="lr-n">Nothing you already use gets locked — new things wait for a level.</p><div class="lr-road">${rows.join('')}</div>
+    <button class="lr-c" onclick="gSheetClose();charGo('overview')">YOUR CHARACTER ›</button></div>`); }

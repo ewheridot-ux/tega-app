@@ -1267,6 +1267,11 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
   if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+// b388: LEVEL tile opens the level road — unlocked ✓, you-are-here between, next unlock with XP to go, unbuilt ones marked coming
+{ const lr = await page.evaluate(async () => { const r = {}; go('today'); await new Promise(z => setTimeout(z, 100)); document.querySelector('.pills.hud4 .lv').click(); await new Promise(z => setTimeout(z, 200));
+  const sh = document.querySelector('#g-sheet .lr'), lv = levelFor(computeXP()); r.open = !!sh; r.me = !!sh.querySelector('.lr-r.me'); r.have = sh.querySelectorAll('.lr-r.have').length === LV_ROAD.filter(x => x[0] <= lv).length;
+  r.next = !!sh.querySelector('.lr-r.next small'); r.coming = sh.querySelectorAll('.lr-r em').length === LV_ROAD.filter(x => !x[2]).length; gSheetClose(); return r; });
+  ok('b388: LEVEL opens the level road (unlocked, you are here, next with XP, coming)', Object.values(lr).every(Boolean), JSON.stringify(lr)); }
 // b387: every page is a place — its building sits in the existing header (no second name)
 { const bl = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
   for (const v of ['week', 'quarter', 'year', 'vision']) { go(v); await w(120); const h = document.querySelector('#view .pb-hd'); r[v] = !!h.querySelector('img.pb-bld') && h.querySelectorAll('h2').length === 1; }
