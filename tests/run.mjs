@@ -1267,6 +1267,14 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
   if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+// b401: rest is a real card (new-rule weeks) — 7h+ sleep deals 'Slept well', a rest day deals 'Rest day' (one a week); old weeks get neither
+{ const rc = await page.evaluate(() => { const r = {}, D = S.days[TODAY], keep = JSON.stringify({c: D.checkin || null, g: D.gentle || 0}), R = R_(), af = R.armorFrom; R.armorFrom = THIS_WEEK;
+  D.checkin = {at: '08:00', feel: 3, sleep: 3}; delete D.gentle; window._mVer = (window._mVer || 0) + 1; const A = () => actionsIn(TODAY, TODAY).map(e => e.l);
+  r.slept = A().includes('Slept well') && cardType({l: 'Slept well', kind: 'daily'}) === 'rest'; D.checkin.sleep = 1; window._mVer++; r.short = !A().includes('Slept well');
+  const m = weekMonday(THIS_WEEK), other = m < TODAY ? m : null; if (other) { (S.days[other] ||= {top3: [], habits: {}}).gentle = 1; window._mVer++; r.limit = restLeft() === 0; delete S.days[other].gentle; } else r.limit = true;
+  window._mVer++; r.left = restLeft() === 1; D.gentle = 1; window._mVer++; r.restCard = A().includes('Rest day'); R.armorFrom = weekShift(THIS_WEEK, 1); window._mVer++; r.oldWeeks = !A().includes('Rest day') && !A().includes('Slept well');
+  const k = JSON.parse(keep); if (k.c) D.checkin = k.c; else delete D.checkin; if (k.g) D.gentle = k.g; else delete D.gentle; R.armorFrom = af; window._mVer++; return r; });
+  ok('b401: rest cards — slept well (7h+), rest day once a week, old weeks untouched', Object.values(rc).every(Boolean), JSON.stringify(rc)); }
 // b400: morning energy sets the terrain (new-rule weeks) — BLAZE attacks +15%, CLEAR nothing, MIST focus +75%, RAIN no heal tonight; overlay behind the fighters, one label under the villain box (none on clear days)
 { const tr = await page.evaluate(async () => { const r = {}, D = S.days[TODAY], keep = JSON.stringify(D.checkin || null), R = R_(), af = R.armorFrom; R.armorFrom = THIS_WEEK;
   const set = f => { if (f == null) delete D.checkin; else D.checkin = {at: '08:00', feel: f}; window._mVer = (window._mVer || 0) + 1; };

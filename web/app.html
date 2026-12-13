@@ -4451,6 +4451,7 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 .bt .bt-terc b{display:block!important;font:8px/1 var(--f-label)!important;color:var(--tc)!important}
 .bt .bt-terc span{display:block!important;margin-top:4px!important;font:15px/1 var(--f-msg)!important;color:#fff!important}
 }
+@layer override{ .wl .wl-go.off{opacity:.5!important;filter:grayscale(1)!important} }
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -4465,7 +4466,7 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b400';
+const BUILD='b401';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -7390,7 +7391,7 @@ function vToday(){
   const tr=t=>{ const T0=T[t]; return T0?`${T0.icon} ${esc(T0.name.split(' ')[0])}`:'＋ area'; }, xc=chargeX(), hn=S.habits.filter(h=>d.habits[h.id]).length;
   const Q=questLogData(), tab=isToday?(homeOpen.qtab||'t3'):'t3', W=isToday?wkBoss():{none:1}, xpT=dayXpFor(curDay), mx=lvl>=MAXLVL;
   const t3Body=`
-    ${wlGentle(curDay)?'<div class="wl-note">🌙 Gentle day — one thing is enough.</div>':''}<div class="top3 ql-rows">${(wlGentle(curDay)?d.top3.slice(0,1):d.top3).map((t,i)=>`
+    ${wlGentle(curDay)?'<div class="wl-note">🌙 Rest day — one thing is enough.</div>':''}<div class="top3 ql-rows">${(wlGentle(curDay)?d.top3.slice(0,1):d.top3).map((t,i)=>`
       <div class="t3 ${t.done?'on':''}">
         <button class="n" data-hold="t3:${i}" onclick="toggleTop3(${i})" aria-label="${t.done?'Undo':'Done'}">${t.done?'✓':''}</button><em>${['I','II','III'][i]}</em>
         <textarea class="t3in" rows="1" placeholder="${['Money move','Build','Life'][i]}" onchange="setTop3(${i},this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">${esc(t.text)}</textarea>
@@ -7416,7 +7417,7 @@ function vToday(){
     ${isToday?rpgStrip():''}
     <div class="wkdots" aria-label="This week">${dots.map(k=>`<button class="${dayActive(k)?'on':''} ${k===curDay?'cur':''}" ${k>TODAY?'disabled':''} onclick="curDay='${k}';render()" aria-label="${nice(k)}${dayActive(k)?', active':''}">${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</button>`).join('')}${isToday?'':`<button class="td-back" onclick="curDay=TODAY;render()">Today ›</button>`}</div>
   </div>
-  ${wlGentle(curDay)?'<div class="wl-note">🌙 Gentle day — one card is enough.</div>':''}
+  ${wlGentle(curDay)?'<div class="wl-note">🌙 Rest day — one card is enough.</div>':''}
   <div class="td-hh"><b>YOUR HAND <span class="num">${t3done}/3</span></b><span>tap a card to play it · ✎ to edit</span></div>
   <div class="td-hand">${(wlGentle(curDay)?d.top3.slice(0,1):d.top3).map((t,i)=>tdCard(t,i,W,w)).join('')}</div>
   ${dailies}
@@ -9924,7 +9925,8 @@ function wlFx(k){ const r=wlRested(k); if (!r) return null; return {id:'rest',ic
 function wlComeback(){ try { if (wlRested(TODAY)>=3) return chestGive('cb:'+TODAY, 'Welcome back', 1); } catch(e){} return 0; }
 /* Gentle Day: a low-energy check-in (or a tap) turns today down: one quest is enough, the boss rests (no heal), your streak is safe */
 function wlGentle(k=TODAY){ return !!(S.days[k]||{}).gentle; }
-function wlGentleSet(on){ const d=day(TODAY); if (on) d.gentle=1; else delete d.gentle; commit({skipXp:true}); gSheetClose(); toast(on?'🌙 Gentle day — one thing is enough':'Gentle day off'); }
+function restLeft(){ const m=weekMonday(THIS_WEEK); let n=0; for (let k=m; k<TODAY; k=addDays(k,1)) if ((S.days[k]||{}).gentle) n++; return Math.max(0,1-n); }   /* b401: one rest day a week */
+function wlGentleSet(on){ if (on&&!wlGentle()&&!restLeft()) return toast('🌙 You’ve had your rest day this week'); const d=day(TODAY); if (on) d.gentle=1; else delete d.gentle; commit({skipXp:true}); gSheetClose(); toast(on?'🌙 Rest day — a Rest card is in your hand':'Rest day off'); }
 /* HP = how you're doing over the last 3 days: sleep, energy, looking after your body, showing up. Never a penalty — high HP adds a little power. */
 function wlHP(k=TODAY){ return rpgC('hp:'+k,()=>{ const D=[0,1,2].map(i=>addDays(k,-i)), ci=D.map(x=>(S.days[x]||{}).checkin).filter(Boolean);
   const sl=ci.filter(c=>c.sleep!=null), sleep=sl.length?sl.reduce((s,c)=>s+c.sleep,0)/sl.length/4:.6, energy=ci.length?ci.reduce((s,c)=>s+(+c.feel||0),0)/ci.length/4:.6;
@@ -9935,12 +9937,12 @@ function wlCardX(){ const h=wlHP().v; return h>=75?1.05:1; }
 function wlHPOpen(){ const H=wlHP(), g=wlGentle(), row=(ic,l,p)=>`<div class="wl-r"><span>${ic}</span><b>${l}</b><i><u style="width:${Math.round(p*100)}%"></u></i></div>`;
   gSheet(`<div class="wl td1"><div class="wl-hd"><b>HP <span class="num">${H.v}</span>/100</b><small>how you’re doing · last 3 days</small></div>
     ${row('😴','SLEEP',H.sleep)}${row('⚡','ENERGY',H.energy)}${row('🧘','BODY CARE',H.care)}${row('☀️','SHOWING UP',H.show)}
-    <p class="wl-p">${H.v>=75?'Well — your cards hit 5% harder today.':H.v>=40?'Steady. Sleep and a stretch are the fastest heals.':'Running low. That’s allowed — take a gentle day.'}</p>
+    <p class="wl-p">${H.v>=75?'Well — your cards hit 5% harder today.':H.v>=40?'Steady. Sleep and a stretch are the fastest heals.':'Running low. That’s allowed — take a rest day.'}</p>
     <p class="wl-s">HP never costs you XP. Days off build Rested XP for when you’re back.</p>
-    <button class="wl-go ${g?'':'y'}" onclick="wlGentleSet(${!g})">${g?'END GENTLE DAY':'🌙 TAKE A GENTLE DAY'}</button>
-    <p class="wl-s">Gentle day: one quest is enough, the boss rests, your streak is safe.</p></div>`); }
+    <button class="wl-go ${g?'':restLeft()?'y':'off'}" onclick="wlGentleSet(${!g})" ${!g&&!restLeft()?'aria-disabled="true"':''}>${g?'END REST DAY':restLeft()?'🌙 TAKE A REST DAY':'🌙 REST DAY USED THIS WEEK'}</button>
+    <p class="wl-s">Rest day: you get a ☾ Rest card, the villain can’t heal, your streak is safe. One a week.</p></div>`); }
 function wlHud(){ const H=wlHP(), seg=Math.round(H.v/10), g=wlGentle();
-  return `<button class="wl-hp ${H.v<40?'lo':''}" onclick="wlHPOpen()" aria-label="HP ${H.v} of 100${g?', gentle day':''}"><em>HP</em><i>${[...Array(10)].map((_,k)=>`<u class="${k<seg?'f':''}"></u>`).join('')}</i><b class="num">${g?'🌙':H.v}</b></button>`; }
+  return `<button class="wl-hp ${H.v<40?'lo':''}" onclick="wlHPOpen()" aria-label="HP ${H.v} of 100${g?', rest day':''}"><em>HP</em><i>${[...Array(10)].map((_,k)=>`<u class="${k<seg?'f':''}"></u>`).join('')}</i><b class="num">${g?'🌙':H.v}</b></button>`; }
 /* ===================== b357: card depth — habit mastery (7 / 21 / 66 uses), keywords by kind, foils for perfect weeks, CBT counter cards, Boss Codex.
    Every effect is fixed into a play's x when you play it, so past fights never change. ===================== */
 const KW={gym:['COMBO','+10% per|gym in a row'],bench:['CRIT+','+15% crit'],post:['CRIT+','+15% crit'],paid:['CRIT+','+15% crit'],booking:['CRIT+','+15% crit'],
@@ -14819,6 +14821,7 @@ function actionsIn(a,b){ return rpgC('act:'+a+'|'+b,()=>{ const E=[], P=RULES, a
   const AK={hustle:'MIND',datum:'DATUM',content:'CONTENT',social:'SOCIAL',mind:'MIND'}, months=[...new Set([a.slice(0,7), b.slice(0,7)])];
   for (const k of Object.keys(ABOSS)) for (const m of months) for (const e of aBossEvents(k,m)) if (!e.heal && !/^(Clear day|Perfect day)$/.test(e.l)){ intK=k==='hustle'||(k==='mind'&&/ \d+(h|m|min)/.test(e.l)); add(e.d, e.l, e.dmg, AK[k]||'MIND', e.crit); intK=0; }
   for (let d=a; d<=b && d<=TODAY; d=addDays(d,1)){ const D=S.days[d]; if (!D) continue;
+    if (d>=weekMonday(R_().armorFrom||'9999-W99')){ const sl=D.checkin?.sleep, hh=(S.health||{}).sleep?.[d]; if ((sl!=null&&sl>=3)||(sl==null&&hh>=7)) add(d,'Slept well',P.dailyP,'MIND',0,'daily'); if (D.gentle) add(d,'Rest day',P.dailyP,'MIND',0,'daily'); }   /* b401: rest is a real card — 7h+ sleep and a rest day each deal one */
     for (const h of S.habits||[]) if ((D.habits||{})[h.id]) add(d, h.name, P.dailyP, habitArea(h), 0, h.id==='gym'?'gym':h.id==='datum'?'bench':h.id==='content'?'post':/read/i.test(h.name)?'lesson':'daily');
     if (D.checkin) add(d, 'Check-in', P.checkinP, 'MIND', 0, 'checkin'); if (D.close?.at) add(d, 'Day closed', P.closeP, 'MIND', 0, 'close');
     for (const t of D.top3||[]) if (t.done && (t.text||'').trim()) add(d, t.text, P.mainP, areaOfTrack(t.track), 0, 'main'); }
@@ -14860,7 +14863,7 @@ function wkBoss(w){ w=w||THIS_WEEK; return rpgC('wk:'+w,()=>{ const m=weekMonday
   for (const e of actionsIn(m,end)){    /* new rules: only Top 3 (and your IF/THEN counter cards) are damage cards */
     const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, p=P[key], c={...e, key, rar:cardRar(e)}; if (NEW){ c.ty=cardType(c); if (c.ty!=='attack') c.dmg0=c.dmg, c.dmg=0; }
     if (p) plays.push({on:p.on, t:p.t||0, dmg:Math.round(c.dmg*(+p.x||1)), c}); else cards.push(c); }
-  if (NEW){ const o={focus:0,rest:1,attack:2}; cards.sort((a,b)=>(o[a.ty]??2)-(o[b.ty]??2)); const at=cards.filter(c=>c.ty==='attack'); cards.splice(0,cards.length,...at,...cards.filter(c=>c.ty!=='attack')); }
+  if (NEW){ const o={rest:0,focus:1,attack:2}; cards.sort((a,b)=>(o[a.ty]??2)-(o[b.ty]??2)); const at=cards.filter(c=>c.ty==='attack'); cards.splice(0,cards.length,...at,...cards.filter(c=>c.ty!=='attack')); }
   cards.unshift(...brk);
   let hp=max, killedOn='', heals=0, arm=A, brokeOn='', primed=0; const WT=NEW?VWEAK[V.k]:null; const last=TODAY<end?TODAY:end;
   for (let d=m; d<=last; d=addDays(d,1)){ const T=plays.filter(p=>p.on===d).sort((x,y)=>NEW?((x.t||0)-(y.t||0))||((y.c.armor||0)-(x.c.armor||0)):(y.c.armor||0)-(x.c.armor||0));

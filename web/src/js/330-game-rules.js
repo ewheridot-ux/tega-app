@@ -25,6 +25,7 @@ function actionsIn(a,b){ return rpgC('act:'+a+'|'+b,()=>{ const E=[], P=RULES, a
   const AK={hustle:'MIND',datum:'DATUM',content:'CONTENT',social:'SOCIAL',mind:'MIND'}, months=[...new Set([a.slice(0,7), b.slice(0,7)])];
   for (const k of Object.keys(ABOSS)) for (const m of months) for (const e of aBossEvents(k,m)) if (!e.heal && !/^(Clear day|Perfect day)$/.test(e.l)){ intK=k==='hustle'||(k==='mind'&&/ \d+(h|m|min)/.test(e.l)); add(e.d, e.l, e.dmg, AK[k]||'MIND', e.crit); intK=0; }
   for (let d=a; d<=b && d<=TODAY; d=addDays(d,1)){ const D=S.days[d]; if (!D) continue;
+    if (d>=weekMonday(R_().armorFrom||'9999-W99')){ const sl=D.checkin?.sleep, hh=(S.health||{}).sleep?.[d]; if ((sl!=null&&sl>=3)||(sl==null&&hh>=7)) add(d,'Slept well',P.dailyP,'MIND',0,'daily'); if (D.gentle) add(d,'Rest day',P.dailyP,'MIND',0,'daily'); }   /* b401: rest is a real card — 7h+ sleep and a rest day each deal one */
     for (const h of S.habits||[]) if ((D.habits||{})[h.id]) add(d, h.name, P.dailyP, habitArea(h), 0, h.id==='gym'?'gym':h.id==='datum'?'bench':h.id==='content'?'post':/read/i.test(h.name)?'lesson':'daily');
     if (D.checkin) add(d, 'Check-in', P.checkinP, 'MIND', 0, 'checkin'); if (D.close?.at) add(d, 'Day closed', P.closeP, 'MIND', 0, 'close');
     for (const t of D.top3||[]) if (t.done && (t.text||'').trim()) add(d, t.text, P.mainP, areaOfTrack(t.track), 0, 'main'); }
@@ -66,7 +67,7 @@ function wkBoss(w){ w=w||THIS_WEEK; return rpgC('wk:'+w,()=>{ const m=weekMonday
   for (const e of actionsIn(m,end)){    /* new rules: only Top 3 (and your IF/THEN counter cards) are damage cards */
     const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, p=P[key], c={...e, key, rar:cardRar(e)}; if (NEW){ c.ty=cardType(c); if (c.ty!=='attack') c.dmg0=c.dmg, c.dmg=0; }
     if (p) plays.push({on:p.on, t:p.t||0, dmg:Math.round(c.dmg*(+p.x||1)), c}); else cards.push(c); }
-  if (NEW){ const o={focus:0,rest:1,attack:2}; cards.sort((a,b)=>(o[a.ty]??2)-(o[b.ty]??2)); const at=cards.filter(c=>c.ty==='attack'); cards.splice(0,cards.length,...at,...cards.filter(c=>c.ty!=='attack')); }
+  if (NEW){ const o={rest:0,focus:1,attack:2}; cards.sort((a,b)=>(o[a.ty]??2)-(o[b.ty]??2)); const at=cards.filter(c=>c.ty==='attack'); cards.splice(0,cards.length,...at,...cards.filter(c=>c.ty!=='attack')); }
   cards.unshift(...brk);
   let hp=max, killedOn='', heals=0, arm=A, brokeOn='', primed=0; const WT=NEW?VWEAK[V.k]:null; const last=TODAY<end?TODAY:end;
   for (let d=m; d<=last; d=addDays(d,1)){ const T=plays.filter(p=>p.on===d).sort((x,y)=>NEW?((x.t||0)-(y.t||0))||((y.c.armor||0)-(x.c.armor||0)):(y.c.armor||0)-(x.c.armor||0));

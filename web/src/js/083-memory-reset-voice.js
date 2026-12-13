@@ -271,7 +271,7 @@ function vToday(){
   const tr=t=>{ const T0=T[t]; return T0?`${T0.icon} ${esc(T0.name.split(' ')[0])}`:'＋ area'; }, xc=chargeX(), hn=S.habits.filter(h=>d.habits[h.id]).length;
   const Q=questLogData(), tab=isToday?(homeOpen.qtab||'t3'):'t3', W=isToday?wkBoss():{none:1}, xpT=dayXpFor(curDay), mx=lvl>=MAXLVL;
   const t3Body=`
-    ${wlGentle(curDay)?'<div class="wl-note">🌙 Gentle day — one thing is enough.</div>':''}<div class="top3 ql-rows">${(wlGentle(curDay)?d.top3.slice(0,1):d.top3).map((t,i)=>`
+    ${wlGentle(curDay)?'<div class="wl-note">🌙 Rest day — one thing is enough.</div>':''}<div class="top3 ql-rows">${(wlGentle(curDay)?d.top3.slice(0,1):d.top3).map((t,i)=>`
       <div class="t3 ${t.done?'on':''}">
         <button class="n" data-hold="t3:${i}" onclick="toggleTop3(${i})" aria-label="${t.done?'Undo':'Done'}">${t.done?'✓':''}</button><em>${['I','II','III'][i]}</em>
         <textarea class="t3in" rows="1" placeholder="${['Money move','Build','Life'][i]}" onchange="setTop3(${i},this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">${esc(t.text)}</textarea>
@@ -297,7 +297,7 @@ function vToday(){
     ${isToday?rpgStrip():''}
     <div class="wkdots" aria-label="This week">${dots.map(k=>`<button class="${dayActive(k)?'on':''} ${k===curDay?'cur':''}" ${k>TODAY?'disabled':''} onclick="curDay='${k}';render()" aria-label="${nice(k)}${dayActive(k)?', active':''}">${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</button>`).join('')}${isToday?'':`<button class="td-back" onclick="curDay=TODAY;render()">Today ›</button>`}</div>
   </div>
-  ${wlGentle(curDay)?'<div class="wl-note">🌙 Gentle day — one card is enough.</div>':''}
+  ${wlGentle(curDay)?'<div class="wl-note">🌙 Rest day — one card is enough.</div>':''}
   <div class="td-hh"><b>YOUR HAND <span class="num">${t3done}/3</span></b><span>tap a card to play it · ✎ to edit</span></div>
   <div class="td-hand">${(wlGentle(curDay)?d.top3.slice(0,1):d.top3).map((t,i)=>tdCard(t,i,W,w)).join('')}</div>
   ${dailies}

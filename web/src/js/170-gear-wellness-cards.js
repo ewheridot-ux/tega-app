@@ -93,7 +93,8 @@ function wlFx(k){ const r=wlRested(k); if (!r) return null; return {id:'rest',ic
 function wlComeback(){ try { if (wlRested(TODAY)>=3) return chestGive('cb:'+TODAY, 'Welcome back', 1); } catch(e){} return 0; }
 /* Gentle Day: a low-energy check-in (or a tap) turns today down: one quest is enough, the boss rests (no heal), your streak is safe */
 function wlGentle(k=TODAY){ return !!(S.days[k]||{}).gentle; }
-function wlGentleSet(on){ const d=day(TODAY); if (on) d.gentle=1; else delete d.gentle; commit({skipXp:true}); gSheetClose(); toast(on?'🌙 Gentle day — one thing is enough':'Gentle day off'); }
+function restLeft(){ const m=weekMonday(THIS_WEEK); let n=0; for (let k=m; k<TODAY; k=addDays(k,1)) if ((S.days[k]||{}).gentle) n++; return Math.max(0,1-n); }   /* b401: one rest day a week */
+function wlGentleSet(on){ if (on&&!wlGentle()&&!restLeft()) return toast('🌙 You’ve had your rest day this week'); const d=day(TODAY); if (on) d.gentle=1; else delete d.gentle; commit({skipXp:true}); gSheetClose(); toast(on?'🌙 Rest day — a Rest card is in your hand':'Rest day off'); }
 /* HP = how you're doing over the last 3 days: sleep, energy, looking after your body, showing up. Never a penalty — high HP adds a little power. */
 function wlHP(k=TODAY){ return rpgC('hp:'+k,()=>{ const D=[0,1,2].map(i=>addDays(k,-i)), ci=D.map(x=>(S.days[x]||{}).checkin).filter(Boolean);
   const sl=ci.filter(c=>c.sleep!=null), sleep=sl.length?sl.reduce((s,c)=>s+c.sleep,0)/sl.length/4:.6, energy=ci.length?ci.reduce((s,c)=>s+(+c.feel||0),0)/ci.length/4:.6;
@@ -104,12 +105,12 @@ function wlCardX(){ const h=wlHP().v; return h>=75?1.05:1; }
 function wlHPOpen(){ const H=wlHP(), g=wlGentle(), row=(ic,l,p)=>`<div class="wl-r"><span>${ic}</span><b>${l}</b><i><u style="width:${Math.round(p*100)}%"></u></i></div>`;
   gSheet(`<div class="wl td1"><div class="wl-hd"><b>HP <span class="num">${H.v}</span>/100</b><small>how you’re doing · last 3 days</small></div>
     ${row('😴','SLEEP',H.sleep)}${row('⚡','ENERGY',H.energy)}${row('🧘','BODY CARE',H.care)}${row('☀️','SHOWING UP',H.show)}
-    <p class="wl-p">${H.v>=75?'Well — your cards hit 5% harder today.':H.v>=40?'Steady. Sleep and a stretch are the fastest heals.':'Running low. That’s allowed — take a gentle day.'}</p>
+    <p class="wl-p">${H.v>=75?'Well — your cards hit 5% harder today.':H.v>=40?'Steady. Sleep and a stretch are the fastest heals.':'Running low. That’s allowed — take a rest day.'}</p>
     <p class="wl-s">HP never costs you XP. Days off build Rested XP for when you’re back.</p>
-    <button class="wl-go ${g?'':'y'}" onclick="wlGentleSet(${!g})">${g?'END GENTLE DAY':'🌙 TAKE A GENTLE DAY'}</button>
-    <p class="wl-s">Gentle day: one quest is enough, the boss rests, your streak is safe.</p></div>`); }
+    <button class="wl-go ${g?'':restLeft()?'y':'off'}" onclick="wlGentleSet(${!g})" ${!g&&!restLeft()?'aria-disabled="true"':''}>${g?'END REST DAY':restLeft()?'🌙 TAKE A REST DAY':'🌙 REST DAY USED THIS WEEK'}</button>
+    <p class="wl-s">Rest day: you get a ☾ Rest card, the villain can’t heal, your streak is safe. One a week.</p></div>`); }
 function wlHud(){ const H=wlHP(), seg=Math.round(H.v/10), g=wlGentle();
-  return `<button class="wl-hp ${H.v<40?'lo':''}" onclick="wlHPOpen()" aria-label="HP ${H.v} of 100${g?', gentle day':''}"><em>HP</em><i>${[...Array(10)].map((_,k)=>`<u class="${k<seg?'f':''}"></u>`).join('')}</i><b class="num">${g?'🌙':H.v}</b></button>`; }
+  return `<button class="wl-hp ${H.v<40?'lo':''}" onclick="wlHPOpen()" aria-label="HP ${H.v} of 100${g?', rest day':''}"><em>HP</em><i>${[...Array(10)].map((_,k)=>`<u class="${k<seg?'f':''}"></u>`).join('')}</i><b class="num">${g?'🌙':H.v}</b></button>`; }
 /* ===================== b357: card depth — habit mastery (7 / 21 / 66 uses), keywords by kind, foils for perfect weeks, CBT counter cards, Boss Codex.
    Every effect is fixed into a play's x when you play it, so past fights never change. ===================== */
 const KW={gym:['COMBO','+10% per|gym in a row'],bench:['CRIT+','+15% crit'],post:['CRIT+','+15% crit'],paid:['CRIT+','+15% crit'],booking:['CRIT+','+15% crit'],

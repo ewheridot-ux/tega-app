@@ -728,4 +728,5 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 .bt .bt-terc b{display:block!important;font:8px/1 var(--f-label)!important;color:var(--tc)!important}
 .bt .bt-terc span{display:block!important;margin-top:4px!important;font:15px/1 var(--f-msg)!important;color:#fff!important}
 }
+@layer override{ .wl .wl-go.off{opacity:.5!important;filter:grayscale(1)!important} }
 /* @css-insert: new style blocks go right above this line */
