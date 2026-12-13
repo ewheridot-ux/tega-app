@@ -163,7 +163,7 @@ function seasonOpen(){ const se=season(), T=seasonTrack(), SB=seasonBoss(), cq=c
       <small>${SB.dead?`💀 ${SB.killed?nice(SB.killed):''}`:SB.hp?`${SB.hits}/${SB.need}`:'Set goals to summon'}</small></div></div>
     ${cq?`<div class="st-cq"><span>${cl.ic}</span><div><b>${esc(cq.label)}</b><small>${cl.name} class quest · ${Math.min(cq.n,cq.target)}/${cq.target}</small><div class="sb-bar cq"><i style="width:${Math.round(Math.min(1,cq.n/cq.target)*100)}%"></i></div></div></div>`:''}
     ${seasonHubMore()}</div>`);
-  setTimeout(()=>{ const t=document.getElementById('st-track'), on=t?.children[Math.max(0,T.tier-1)]; if (t&&on) t.scrollLeft=on.offsetLeft-t.clientWidth/2+on.clientWidth/2; },50); }
+  setTimeout(()=>{ const t=document.getElementById('st-track'), on=t?.children[Math.max(0,T.tier-1)]; if (t&&on){ t.style.scrollBehavior='auto'; t.scrollLeft=on.offsetLeft-t.clientWidth/2+on.clientWidth/2; t.style.scrollBehavior=''; } },50); }   /* b403: jump, don't glide, on open (the glide made the season screenshot flaky) */
 /* b330: the Season hub — one quarter, one screen: goals, every area's season branch and its relic, the boss, the other bosses.
    Each row is a doorway (tap → the page that owns the numbers), so nothing is tracked twice. */
 function seasonHubMore(){ try { const Q=S.quarters?.[THIS_Q]||{objectives:[]}, K=(Q.objectives||[]).flatMap(o=>o.krs||[]), hit=K.filter(k=>krPct(k)>=1).length, avg=K.length?Math.round(K.reduce((a,k)=>a+krPct(k),0)/K.length*100):0;
