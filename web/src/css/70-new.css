@@ -711,4 +711,5 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 .btc.syn .btc-d.kw b{color:#7dffa8!important}
 .bt .bt-c.vw .btc.syn{filter:drop-shadow(0 0 4px #7dffa8) drop-shadow(0 0 7px #ffe27a) drop-shadow(0 0 1px #fff)!important}
 }
+@layer override{ .btc .btc-d.se b{color:#ff8a4a!important;font-size:5.4cqw!important;line-height:1.15!important;margin-bottom:1.2cqw!important} }
 /* @css-insert: new style blocks go right above this line */
