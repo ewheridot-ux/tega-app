@@ -686,4 +686,20 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 .bt-dlg c{color:#6ff2ff!important} .bt .bt-bar.fo u{background:#6ff2ff!important}
 .btc.ty-attack .btc-d.kw b{color:#ffcf4a!important} .btc.ty-break .btc-d.kw b{color:#e8dccb!important} .btc.ty-focus .btc-d.kw b{color:#6ff2ff!important} .btc.ty-rest .btc-d.kw b{color:#dfe8ff!important}
 }
+/* b396 calmer fight: pattern + weakness under the name, glowing weak cards */
+@layer override{
+.bt .bt-sub{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:2px 4px!important;margin:1px 0 3px!important;font:15px/1 var(--f-msg)!important;color:#ff9b4a!important}
+.bt .bt-sub i.wk{display:inline-flex!important;align-items:center!important;gap:3px!important;font-style:normal!important;color:#ffe27a!important}
+.bt .bt-sub .ctg{position:static!important;width:18px!important;display:inline-flex!important}
+.bt .bt-sub .ctg svg{width:18px!important;height:18px!important;filter:none!important}
+.bt .bt-box.foe .bt-bf span{white-space:nowrap!important}
+.bt .bt-c.vw .btc{filter:drop-shadow(0 0 6px #ffe27a) drop-shadow(0 0 2px #fff)!important}
+.bt .bt-c.vw::after{content:'WEAK'!important;position:absolute!important;left:50%!important;bottom:-4px!important;transform:translateX(-50%)!important;z-index:7!important;padding:2px 4px!important;font:6px/1 var(--f-label)!important;color:#0b0710!important;background:#ffe27a!important;box-shadow:0 0 0 1px #0b0710!important;pointer-events:none!important}
+}
+@layer override{
+.cx .cxg-wk{display:flex!important;align-items:center!important;gap:8px!important;justify-content:center!important;margin:8px 0 0!important;text-align:left!important}
+.cx .cxg-wk .ctg{position:static!important;width:30px!important}.cx .cxg-wk .ctg svg{width:30px!important;height:30px!important}
+.cx .cxg-wk b{display:block!important;font:7px/1.2 var(--f-label)!important;color:#ffe27a!important}.cx .cxg-wk span{font:16px/1 var(--f-msg)!important;color:var(--c-text)!important}
+#cer .cer-st i.xw{padding:0!important;background:none!important;box-shadow:none!important;display:inline-flex!important}#cer .cer-st i.xw .ctg{position:static!important;width:26px!important}#cer .cer-st i.xw svg{width:26px!important;height:26px!important}
+}
 /* @css-insert: new style blocks go right above this line */
