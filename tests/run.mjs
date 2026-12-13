@@ -1267,6 +1267,12 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
   if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+// b397: synergies (new-rule weeks) — RESTED: Attack the day after a Rest +25%; SECOND WIND: first Attack after a hard day (energy ≤1) +50%; shown on the card, no new boxes
+{ const sy = await page.evaluate(() => { const r = {}, y = addDays(TODAY, -1), D = (S.days[y] ||= {top3: [], habits: {}}), keep = JSON.stringify(D.checkin || null);
+  const at = {on: TODAY, t: 5, c: {ty: 'attack'}}, rs = {on: y, t: 1, c: {ty: 'rest'}}; D.checkin = {at: '09:00', feel: 3};
+  r.plain = synX([at], TODAY, true).x === 1; r.rested = synX([rs, at], TODAY, true).x === 1.25; D.checkin.feel = 1; r.wind = synX([at], TODAY, true).x === 1.5 && synX([at], TODAY, false).x === 1; r.combo = synX([rs, at], TODAY, true).x === 1.875;
+  const k = JSON.parse(keep); if (k) D.checkin = k; else delete D.checkin; return r; });
+  ok('b397: synergies — rested +25%, second wind +50% first attack, combo', Object.values(sy).every(Boolean), JSON.stringify(sy)); }
 // b396: a calmer fight — no bounty or tonight boxes (bounty in the HP footer, tonight in the message, two lines max), pattern + weakness under the villain's name; each villain weak to one card type (new-rule weeks), those cards glow
 { const cf = await page.evaluate(async () => { const r = {}, R = R_(), af = R.armorFrom; R.armorFrom = THIS_WEEK; window._mVer = (window._mVer || 0) + 1; window.__noIntro = true; vsFight(); await new Promise(z => setTimeout(z, 300));
   const B = wkBoss(), m = document.querySelector('.bt'); r.calm = !m.querySelector('.bt-bty, .bt-int, .bt-foe .bt-pt'); r.sub = !!m.querySelector('.bt-box.foe .bt-sub') && (!VWEAK[B.k] || !!m.querySelector('.bt-sub .ctg'));
