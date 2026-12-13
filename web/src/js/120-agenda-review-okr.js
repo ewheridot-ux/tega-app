@@ -238,6 +238,18 @@ function cerVilOpts(R){ const P=weekShift(R,1), m=weekMonday(P), out=[];
 function cerChip(L,cls){ return `<i class="${cls||''}">${L}</i>`; }
 function cerCard(text,track,r,extra=''){ const a=(PXW['cart_'+(T3_ART[track]||'main')]||{}).src||'', n=(TRACKS.find(t=>t.key===track)||{}).name||track||'';
   return `<div class="wb-c tc r-${r} ${pxc('card2_'+r)}"><i class="tc-cb" aria-hidden="true"></i><span class="tc-n">${esc(String(n).toUpperCase())}</span><span class="tc-a">${a?`<img src="${a}" alt="">`:''}</span><span class="tc-x"><span>${esc(text)}</span></span>${extra}</div>`; }
+/* b394: lose the week, keep the lesson — an insight card from what your log shows about where it won; ×2 against it next time */
+function vInsight(B,R){ const mon=weekMonday(R), end=addDays(mon,6)<TODAY?addDays(mon,6):TODAY, on=new Set(actionsIn(mon,end).filter(e=>e.st===B.st).map(e=>e.d)), all=[], empty=[];
+  for (let d=mon; d<=end; d=addDays(d,1)){ all.push(d); if (!on.has(d)) empty.push(d); }
+  const sh=d=>parseD(d).toLocaleDateString('en-US',{weekday:'short'}), L=[];
+  if (B.st==='LUCK'){ const T=(S.money?.budget?.txns||[]).filter(t=>t.d>=mon&&t.d<=end&&t.amt<0&&t.amt>-15&&!/transfer|payment/i.test(t.desc||'')); if (T.length){ const c={}; T.forEach(t=>c[t.d]=(c[t.d]||0)+1); const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]; L.push([`${T.length} small swipes · $${Math.round(-T.reduce((x,t)=>x+t.amt,0))}`,`Most on ${parseD(top).toLocaleDateString('en-US',{weekday:'long'})}`]); } }
+  if (empty.length&&empty.length===all.length) L.push([`It had all ${all.length} days`,`No ${B.st} logged all week`]); else if (empty.length) L.push([`It fed on ${empty.slice(0,4).map(sh).join(', ')}${empty.length>4?` +${empty.length-4}`:''}`,`${empty.length} of ${all.length} days with no ${B.st}`]);
+  else L.push([`You hit ${B.st} every day`,'It got away on HP, not on gaps — hit harder, not more often']);
+  const head=B.st==='LUCK'&&L.length>1?'It lives in the small swipes':empty.length>=all.length/2?`It wins the days you skip ${B.st}`:empty.length?`It slipped in on ${empty.length} quiet day${empty.length>1?'s':''}`:'You were close';
+  return {head, L:L.slice(0,2)}; }
+function cerInsHtml(B,R){ const I=vInsight(B,R);
+  return `<div class="cin"><div class="cin-c ${pxc('card2_R')}"><span class="cin-k">INSIGHT</span><img src="${bigStill(B.k)||''}" alt=""><b>${esc(I.head)}</b><em>×2 vs ${esc(vilShort(B))}</em></div>
+    <div class="cin-t"><small>${R===THIS_WEEK?'STILL STANDING':'IT GOT AWAY'} · YOU KEEP THIS</small>${I.L.map(([t,s])=>`<p><b>${esc(t)}</b><span>${esc(s)}</span></p>`).join('')}<span class="cin-n">Goes in your deck Monday.</span></div></div>`; }
 function cerRender(){
   let m=document.getElementById('cer'); if (!m){ m=document.createElement('div'); m.id='cer'; m.setAttribute('role','dialog'); m.setAttribute('aria-label','Sunday review'); (document.getElementById('app')||document.body).appendChild(m); }
   const R=rsW, P=weekShift(R,1), wk=ensureWeek(R), rv=wk.review, [act,kind]=CER_STEPS[cerI], n=+R.split('-W')[1];
@@ -272,7 +284,7 @@ function cerRender(){
       <div class="cer-mvp">${cerCard(rv.best||'Your best moment',tr,'L',`<b class="tc-st">WEEK ${n}</b>`)}</div>
       ${nav(rv.best?'MINT THIS CARD ›':'SKIP ›',`if(ensureWeek(rsW).review.best){ensureWeek(rsW).review.mvp={t:ensureWeek(rsW).review.best,track:ensureWeek(rsW).review.mvpTrack||'personal',d:TODAY};commit({skipXp:true});} cerGo(1)`)}`; }
   if (kind==='enemy'){ const bl=rv.blocker||'';
-    h=`<div class="cer-kick">ACT II · KNOW YOUR ENEMY</div><div class="cer-me"><div class="cer-pf">${(()=>{ try { return meArt(84); } catch(e){ return ''; } })()}</div><div class="cer-bub">What got in the way? Be honest — it becomes next week’s battle plan.</div></div>
+    h=`<div class="cer-kick">ACT II · KNOW YOUR ENEMY</div>${!B.none&&!B.dead?cerInsHtml(B,R):''}<div class="cer-me"><div class="cer-pf">${(()=>{ try { return meArt(84); } catch(e){ return ''; } })()}</div><div class="cer-bub">What got in the way? Be honest — it becomes next week’s battle plan.</div></div>
       <div class="cer-chips">${CER_BLOCK.map(x=>`<button class="${bl===x?'on':''}" onclick="srSet('blocker','${x}');cerRender()">${x}</button>`).join('')}</div>
       <textarea class="cer-in" rows="2" placeholder="or in your words…" onchange="srSet('blocker',this.value);cerRender()">${CER_BLOCK.includes(bl)?'':esc(bl)}</textarea>
       <div class="cer-lab">YOUR COUNTER-MOVE<span>if / then</span></div>
@@ -311,6 +323,7 @@ function cerPickVil(){ const R=rsW, P=weekShift(R,1), O=cerVilOpts(R), x=O.find(
 function cerLock(){ const R=rsW, P=weekShift(R,1), rv=ensureWeek(R).review, nw=ensureWeek(P);
   if (!nw.vil){ const O=cerVilOpts(R); nw.vil=(cerV&&O.find(o=>o.k===cerV)||O[0]).k; nw.vilTier=(O.find(o=>o.k===nw.vil)||{}).tier||'mid'; }
   if (rv.ifthen) nw.weak=rv.ifthen;
+  try { const B=wkBoss(R); if (!B.none&&!B.dead){ const C=(R_().counters ||= []); if (!C.some(x=>x.ins===R)) C.push({id:uid(), d:weekMonday(P), k:B.k, st:B.st, text:vInsight(B,R).head, ins:R}); } } catch(e){ console.warn('insight',e); }
   srFinish(); const sc=week(R).review; chestGive('rv:'+R,'Sunday Review',cerTier(sc.grade)); commit({skipXp:true}); cerI=8; cerRender(); }
 
 /* b386: quests ↔ key results. Each weekly quest can be tagged to the season key result it moves; the Week card shows it under the card. */

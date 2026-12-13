@@ -29,7 +29,7 @@ function actionsIn(a,b){ return rpgC('act:'+a+'|'+b,()=>{ const E=[], P=RULES, a
     if (D.checkin) add(d, 'Check-in', P.checkinP, 'MIND', 0, 'checkin'); if (D.close?.at) add(d, 'Day closed', P.closeP, 'MIND', 0, 'close');
     for (const t of D.top3||[]) if (t.done && (t.text||'').trim()) add(d, t.text, P.mainP, areaOfTrack(t.track), 0, 'main'); }
   for (const x of S.wins||[]) add(x.d, x.text, P.winP, 'MIND', 0, 'win');
-  for (const x of (R_().counters||[])){ const n0=E.length; add(x.d, 'Counter · '+vilShort(villain(x.st)), 30, 'MIND', 0, 'counter'); if (E.length>n0) E[E.length-1].vs=x.k; }   /* b357: CBT counter cards */
+  for (const x of (R_().counters||[])){ const n0=E.length; add(x.d, (x.ins?'Insight · ':'Counter · ')+vilShort(villain(x.st)), 30, 'MIND', 0, 'counter'); if (E.length>n0) E[E.length-1].vs=x.k; }   /* b357: CBT counter cards */
   for (const q of S.quests||[]) if (q.done) add(q.done, q.text||'Side quest', P.sideP[q.size]||5, areaOfTrack(q.track), q.size==='B', 'side');
   for (let w=isoWeek(a), i=0; weekMonday(w)<=b && i<60; w=weekShift(w,1), i++){ const wk=S.weeks?.[w]; if (!wk) continue; const end=addDays(weekMonday(w),6);
     for (const it of weekInits(w)) if (wk.inits?.[it.id]) add((wk.initAt||{})[it.id]||(end<TODAY?end:TODAY), it.text, P.weeklyP, areaOfTrack(it.track), 0, 'weekly'); }

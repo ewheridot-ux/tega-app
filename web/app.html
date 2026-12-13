@@ -4375,6 +4375,22 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 .bt .bt-int.nx{background:#120c24e6!important;box-shadow:inset 0 0 0 2px var(--c-magic),0 3px 0 var(--c-ink)!important}
 .bt .bt-int.nx b{color:var(--c-magic)!important}
 }
+/* b394 insight card */
+@layer override{
+#cer .cin{display:grid!important;grid-template-columns:118px 1fr!important;gap:12px!important;align-items:center!important;margin:10px 0 14px!important;text-align:left!important}
+#cer .cin-c{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;padding:8px 6px 8px!important;background:linear-gradient(#2a1640,#120a1e)!important;box-shadow:inset 0 0 0 2px var(--c-magic),0 0 0 2px var(--c-ink),0 5px 0 var(--c-ink),0 0 24px #b07cff66!important;animation:cinIn .6s steps(6) both!important}
+#cer .cin-k{font:7px/1 var(--f-label)!important;color:var(--c-magic)!important;letter-spacing:1px!important}
+#cer .cin-c img{width:84px!important;height:84px!important;object-fit:cover!important;object-position:50% 20%!important;image-rendering:pixelated!important;background:#07040a!important;box-shadow:inset 0 0 0 2px #3a2d4c!important}
+#cer .cin-c b{font:15px/1 var(--f-msg)!important;color:#fff!important;text-align:center!important}
+#cer .cin-c em{font:7px/1 var(--f-label)!important;color:#1a0a04!important;background:var(--c-gold)!important;padding:3px 4px!important;font-style:normal!important}
+#cer .cin-t small{display:block!important;font:7px/1.3 var(--f-label)!important;color:var(--c-magic)!important;margin-bottom:6px!important}
+#cer .cin-t p{margin:0 0 6px!important}
+#cer .cin-t p b{display:block!important;font:18px/1 var(--f-msg)!important;color:#fff!important}
+#cer .cin-t p span{display:block!important;font:15px/1.05 var(--f-msg)!important;color:var(--c-text-soft)!important}
+#cer .cin-n{display:block!important;font:14px/1.05 var(--f-msg)!important;color:var(--c-gold)!important}
+@keyframes cinIn{0%{transform:rotateY(90deg) scale(.8);opacity:0}60%{transform:rotateY(0) scale(1.06);opacity:1}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){#cer .cin-c{animation:none!important}}
+}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -4389,7 +4405,7 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b393';
+const BUILD='b394';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -8578,6 +8594,18 @@ function cerVilOpts(R){ const P=weekShift(R,1), m=weekMonday(P), out=[];
 function cerChip(L,cls){ return `<i class="${cls||''}">${L}</i>`; }
 function cerCard(text,track,r,extra=''){ const a=(PXW['cart_'+(T3_ART[track]||'main')]||{}).src||'', n=(TRACKS.find(t=>t.key===track)||{}).name||track||'';
   return `<div class="wb-c tc r-${r} ${pxc('card2_'+r)}"><i class="tc-cb" aria-hidden="true"></i><span class="tc-n">${esc(String(n).toUpperCase())}</span><span class="tc-a">${a?`<img src="${a}" alt="">`:''}</span><span class="tc-x"><span>${esc(text)}</span></span>${extra}</div>`; }
+/* b394: lose the week, keep the lesson — an insight card from what your log shows about where it won; ×2 against it next time */
+function vInsight(B,R){ const mon=weekMonday(R), end=addDays(mon,6)<TODAY?addDays(mon,6):TODAY, on=new Set(actionsIn(mon,end).filter(e=>e.st===B.st).map(e=>e.d)), all=[], empty=[];
+  for (let d=mon; d<=end; d=addDays(d,1)){ all.push(d); if (!on.has(d)) empty.push(d); }
+  const sh=d=>parseD(d).toLocaleDateString('en-US',{weekday:'short'}), L=[];
+  if (B.st==='LUCK'){ const T=(S.money?.budget?.txns||[]).filter(t=>t.d>=mon&&t.d<=end&&t.amt<0&&t.amt>-15&&!/transfer|payment/i.test(t.desc||'')); if (T.length){ const c={}; T.forEach(t=>c[t.d]=(c[t.d]||0)+1); const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]; L.push([`${T.length} small swipes · $${Math.round(-T.reduce((x,t)=>x+t.amt,0))}`,`Most on ${parseD(top).toLocaleDateString('en-US',{weekday:'long'})}`]); } }
+  if (empty.length&&empty.length===all.length) L.push([`It had all ${all.length} days`,`No ${B.st} logged all week`]); else if (empty.length) L.push([`It fed on ${empty.slice(0,4).map(sh).join(', ')}${empty.length>4?` +${empty.length-4}`:''}`,`${empty.length} of ${all.length} days with no ${B.st}`]);
+  else L.push([`You hit ${B.st} every day`,'It got away on HP, not on gaps — hit harder, not more often']);
+  const head=B.st==='LUCK'&&L.length>1?'It lives in the small swipes':empty.length>=all.length/2?`It wins the days you skip ${B.st}`:empty.length?`It slipped in on ${empty.length} quiet day${empty.length>1?'s':''}`:'You were close';
+  return {head, L:L.slice(0,2)}; }
+function cerInsHtml(B,R){ const I=vInsight(B,R);
+  return `<div class="cin"><div class="cin-c ${pxc('card2_R')}"><span class="cin-k">INSIGHT</span><img src="${bigStill(B.k)||''}" alt=""><b>${esc(I.head)}</b><em>×2 vs ${esc(vilShort(B))}</em></div>
+    <div class="cin-t"><small>${R===THIS_WEEK?'STILL STANDING':'IT GOT AWAY'} · YOU KEEP THIS</small>${I.L.map(([t,s])=>`<p><b>${esc(t)}</b><span>${esc(s)}</span></p>`).join('')}<span class="cin-n">Goes in your deck Monday.</span></div></div>`; }
 function cerRender(){
   let m=document.getElementById('cer'); if (!m){ m=document.createElement('div'); m.id='cer'; m.setAttribute('role','dialog'); m.setAttribute('aria-label','Sunday review'); (document.getElementById('app')||document.body).appendChild(m); }
   const R=rsW, P=weekShift(R,1), wk=ensureWeek(R), rv=wk.review, [act,kind]=CER_STEPS[cerI], n=+R.split('-W')[1];
@@ -8612,7 +8640,7 @@ function cerRender(){
       <div class="cer-mvp">${cerCard(rv.best||'Your best moment',tr,'L',`<b class="tc-st">WEEK ${n}</b>`)}</div>
       ${nav(rv.best?'MINT THIS CARD ›':'SKIP ›',`if(ensureWeek(rsW).review.best){ensureWeek(rsW).review.mvp={t:ensureWeek(rsW).review.best,track:ensureWeek(rsW).review.mvpTrack||'personal',d:TODAY};commit({skipXp:true});} cerGo(1)`)}`; }
   if (kind==='enemy'){ const bl=rv.blocker||'';
-    h=`<div class="cer-kick">ACT II · KNOW YOUR ENEMY</div><div class="cer-me"><div class="cer-pf">${(()=>{ try { return meArt(84); } catch(e){ return ''; } })()}</div><div class="cer-bub">What got in the way? Be honest — it becomes next week’s battle plan.</div></div>
+    h=`<div class="cer-kick">ACT II · KNOW YOUR ENEMY</div>${!B.none&&!B.dead?cerInsHtml(B,R):''}<div class="cer-me"><div class="cer-pf">${(()=>{ try { return meArt(84); } catch(e){ return ''; } })()}</div><div class="cer-bub">What got in the way? Be honest — it becomes next week’s battle plan.</div></div>
       <div class="cer-chips">${CER_BLOCK.map(x=>`<button class="${bl===x?'on':''}" onclick="srSet('blocker','${x}');cerRender()">${x}</button>`).join('')}</div>
       <textarea class="cer-in" rows="2" placeholder="or in your words…" onchange="srSet('blocker',this.value);cerRender()">${CER_BLOCK.includes(bl)?'':esc(bl)}</textarea>
       <div class="cer-lab">YOUR COUNTER-MOVE<span>if / then</span></div>
@@ -8651,6 +8679,7 @@ function cerPickVil(){ const R=rsW, P=weekShift(R,1), O=cerVilOpts(R), x=O.find(
 function cerLock(){ const R=rsW, P=weekShift(R,1), rv=ensureWeek(R).review, nw=ensureWeek(P);
   if (!nw.vil){ const O=cerVilOpts(R); nw.vil=(cerV&&O.find(o=>o.k===cerV)||O[0]).k; nw.vilTier=(O.find(o=>o.k===nw.vil)||{}).tier||'mid'; }
   if (rv.ifthen) nw.weak=rv.ifthen;
+  try { const B=wkBoss(R); if (!B.none&&!B.dead){ const C=(R_().counters ||= []); if (!C.some(x=>x.ins===R)) C.push({id:uid(), d:weekMonday(P), k:B.k, st:B.st, text:vInsight(B,R).head, ins:R}); } } catch(e){ console.warn('insight',e); }
   srFinish(); const sc=week(R).review; chestGive('rv:'+R,'Sunday Review',cerTier(sc.grade)); commit({skipXp:true}); cerI=8; cerRender(); }
 
 /* b386: quests ↔ key results. Each weekly quest can be tagged to the season key result it moves; the Week card shows it under the card. */
@@ -14734,7 +14763,7 @@ function actionsIn(a,b){ return rpgC('act:'+a+'|'+b,()=>{ const E=[], P=RULES, a
     if (D.checkin) add(d, 'Check-in', P.checkinP, 'MIND', 0, 'checkin'); if (D.close?.at) add(d, 'Day closed', P.closeP, 'MIND', 0, 'close');
     for (const t of D.top3||[]) if (t.done && (t.text||'').trim()) add(d, t.text, P.mainP, areaOfTrack(t.track), 0, 'main'); }
   for (const x of S.wins||[]) add(x.d, x.text, P.winP, 'MIND', 0, 'win');
-  for (const x of (R_().counters||[])){ const n0=E.length; add(x.d, 'Counter · '+vilShort(villain(x.st)), 30, 'MIND', 0, 'counter'); if (E.length>n0) E[E.length-1].vs=x.k; }   /* b357: CBT counter cards */
+  for (const x of (R_().counters||[])){ const n0=E.length; add(x.d, (x.ins?'Insight · ':'Counter · ')+vilShort(villain(x.st)), 30, 'MIND', 0, 'counter'); if (E.length>n0) E[E.length-1].vs=x.k; }   /* b357: CBT counter cards */
   for (const q of S.quests||[]) if (q.done) add(q.done, q.text||'Side quest', P.sideP[q.size]||5, areaOfTrack(q.track), q.size==='B', 'side');
   for (let w=isoWeek(a), i=0; weekMonday(w)<=b && i<60; w=weekShift(w,1), i++){ const wk=S.weeks?.[w]; if (!wk) continue; const end=addDays(weekMonday(w),6);
     for (const it of weekInits(w)) if (wk.inits?.[it.id]) add((wk.initAt||{})[it.id]||(end<TODAY?end:TODAY), it.text, P.weeklyP, areaOfTrack(it.track), 0, 'weekly'); }

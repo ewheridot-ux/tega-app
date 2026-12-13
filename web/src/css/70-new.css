@@ -652,4 +652,20 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 .bt .bt-int.nx{background:#120c24e6!important;box-shadow:inset 0 0 0 2px var(--c-magic),0 3px 0 var(--c-ink)!important}
 .bt .bt-int.nx b{color:var(--c-magic)!important}
 }
+/* b394 insight card */
+@layer override{
+#cer .cin{display:grid!important;grid-template-columns:118px 1fr!important;gap:12px!important;align-items:center!important;margin:10px 0 14px!important;text-align:left!important}
+#cer .cin-c{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;padding:8px 6px 8px!important;background:linear-gradient(#2a1640,#120a1e)!important;box-shadow:inset 0 0 0 2px var(--c-magic),0 0 0 2px var(--c-ink),0 5px 0 var(--c-ink),0 0 24px #b07cff66!important;animation:cinIn .6s steps(6) both!important}
+#cer .cin-k{font:7px/1 var(--f-label)!important;color:var(--c-magic)!important;letter-spacing:1px!important}
+#cer .cin-c img{width:84px!important;height:84px!important;object-fit:cover!important;object-position:50% 20%!important;image-rendering:pixelated!important;background:#07040a!important;box-shadow:inset 0 0 0 2px #3a2d4c!important}
+#cer .cin-c b{font:15px/1 var(--f-msg)!important;color:#fff!important;text-align:center!important}
+#cer .cin-c em{font:7px/1 var(--f-label)!important;color:#1a0a04!important;background:var(--c-gold)!important;padding:3px 4px!important;font-style:normal!important}
+#cer .cin-t small{display:block!important;font:7px/1.3 var(--f-label)!important;color:var(--c-magic)!important;margin-bottom:6px!important}
+#cer .cin-t p{margin:0 0 6px!important}
+#cer .cin-t p b{display:block!important;font:18px/1 var(--f-msg)!important;color:#fff!important}
+#cer .cin-t p span{display:block!important;font:15px/1.05 var(--f-msg)!important;color:var(--c-text-soft)!important}
+#cer .cin-n{display:block!important;font:14px/1.05 var(--f-msg)!important;color:var(--c-gold)!important}
+@keyframes cinIn{0%{transform:rotateY(90deg) scale(.8);opacity:0}60%{transform:rotateY(0) scale(1.06);opacity:1}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){#cer .cin-c{animation:none!important}}
+}
 /* @css-insert: new style blocks go right above this line */
