@@ -1267,6 +1267,16 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
   if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+// b400: morning energy sets the terrain (new-rule weeks) — BLAZE attacks +15%, CLEAR nothing, MIST focus +75%, RAIN no heal tonight; overlay behind the fighters, one label under the villain box (none on clear days)
+{ const tr = await page.evaluate(async () => { const r = {}, D = S.days[TODAY], keep = JSON.stringify(D.checkin || null), R = R_(), af = R.armorFrom; R.armorFrom = THIS_WEEK;
+  const set = f => { if (f == null) delete D.checkin; else D.checkin = {at: '08:00', feel: f}; window._mVer = (window._mVer || 0) + 1; };
+  set(4); r.blaze = terrainOf(TODAY) === 'blaze'; set(3); r.clear = terrainOf(TODAY) === 'clear'; set(null); r.none = terrainOf(TODAY) === 'clear'; set(2); r.mist = terrainOf(TODAY) === 'mist' && focusStep(null, TODAY) === 1.5; set(0); r.rain = terrainOf(TODAY) === 'rain';
+  const B = wkBoss(); r.noHealIntent = !btIntent({...B, live: true, dead: false, plays: []}) || btIntent({...B, live: true, dead: false, plays: []}).t !== 'HEAL +' + Math.round(RULES.healPct * 100) + '%';
+  window.__noIntro = true; vsFight(); await new Promise(z => setTimeout(z, 300)); const m = document.querySelector('.bt'); r.ui = !!m.querySelector('.bt-stage .bt-ter.t-rain') && !!m.querySelector('.bt-box.foe .bt-terc');
+  const q = m.querySelector('.bt-terc').getBoundingClientRect(), h = m.querySelector('.bt-box.foe').getBoundingClientRect(); r.below = q.top >= h.bottom - 1; m.remove();
+  set(3); vsFight(); await new Promise(z => setTimeout(z, 200)); r.clearUi = !document.querySelector('.bt .bt-terc, .bt .bt-ter'); document.querySelector('.bt')?.remove();
+  const k = JSON.parse(keep); if (k) D.checkin = k; else delete D.checkin; R.armorFrom = af; window._mVer++; return r; });
+  ok('b400: terrain — blaze/clear/mist/rain from morning energy, label under the villain box, nothing on clear days', Object.values(tr).every(Boolean), JSON.stringify(tr)); }
 // b398: the Attack gem carries its damage (no separate badge); a powered card (synergy) gets green rays, a green number and a green rule panel — nothing covers the art
 { const pg = await page.evaluate(() => { const r = {}, R = R_(), af = R.armorFrom; R.armorFrom = THIS_WEEK; window._mVer = (window._mVer || 0) + 1; const B = wkBoss(), c = wkHand(B).find(x => x.ty === 'attack');
   if (!c) { R.armorFrom = af; window._mVer++; return {skip: true}; } const el = document.createElement('div'); el.innerHTML = btCard(c, 0, 1, {...B, syn: {x: 1}}) + btCard(c, 0, 1, {...B, syn: {x: 1.25, rested: true}});
