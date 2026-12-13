@@ -126,12 +126,15 @@ function cardKwX(c, ctx){ const kw=cardKw(c); let x=1+.1*(cardTier(c)-1); if (ca
   if (kw[2]==='hangout') x*=1.2; if (kw[2]==='counter' && ctx && ctx.B && c.vs===ctx.B.k) x*=2; if (kw[2]==='gym' && ctx && ctx.combo) x*=1+.1*ctx.combo; return x; }
 /* counter cards: answer the thought a boss feeds on */
 const CODEX={leak:{feeds:'“It’s only $5.”',weak:['Check the buffer before you tap','Log every swipe the same day','Move money the day it lands']},
-  warden:{feeds:'“I’ll start Monday.”',weak:['Do 10 minutes today, not an hour Monday','Lay out your gym bag the night before','Train with someone once a week']},
+  warden:{feeds:'“I’ll go tomorrow.”',weak:['Do 10 minutes today, not an hour Monday','Lay out your gym bag the night before','Train with someone once a week']},
   datum:{feeds:'“I’ll do it when I’m inspired.”',weak:['Sit at the bench 20 minutes, no goal','Finish one stage, not the piece','Leave the next step written down']},
   hustle:{feeds:'“Someday, when I have time.”',weak:['Put one hour on the calendar','Ship it small and ugly','Tell one person the date']},
   content:{feeds:'“Nobody wants to see this.”',weak:['Post it imperfect','Batch three ideas in one sitting','Make it for one person']},
   social:{feeds:'“They’re busy. I’ll text later.”',weak:['Text one person right now','Say yes to one plan','Call instead of scroll']},
   mind:{feeds:'“My head’s too full to start.”',weak:['Write everything down, pick one','Walk ten minutes first','Close every tab but one']}};
+const VPAT={leak:'Small spending',warden:'Skipping training',datum:'Waiting for inspiration',hustle:'Someday thinking',content:'Hiding your work',social:'Pulling away from people',mind:'Overwhelm'};
+function vPat(k){ return VPAT[k]||''; }
+function vSay(k){ return (CODEX[k]||{}).feeds||''; }
 const CODEX_ORDER=['LUCK','STR','DEX','INT','CHA','WIS'];
 function codexOf(k){ return CODEX[k]||{feeds:'“Not today.”',weak:['Do the smallest version now']}; }
 function counterCards(a,b){ return (R_().counters||[]).filter(x=>x.d>=a&&x.d<=b); }

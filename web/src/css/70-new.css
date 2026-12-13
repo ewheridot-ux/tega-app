@@ -621,4 +621,11 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 }
 @keyframes lvrFloat{50%{transform:translateY(-5px) rotate(-2deg)}}
 @media (prefers-reduced-motion:reduce){#lvr,#lvr *{animation:none!important}}
+/* b391 villain patterns */
+@layer override{
+.bt-foe .bt-pt{position:absolute!important;left:50%!important;bottom:-6px!important;transform:translateX(-50%)!important;z-index:3!important;width:max-content!important;max-width:100%!important;text-align:center!important;margin:0!important;padding:2px 5px!important;font:8px/1.2 var(--f-label)!important;color:#1a0a04!important;background:var(--c-fire)!important;box-shadow:0 2px 0 var(--c-ink)!important;letter-spacing:.5px!important}
+.bt-foe .bt-pt small{display:block!important;font:6px/1 var(--f-label)!important;color:#5a1d06!important;margin-bottom:2px!important}
+.bt-dlg o{color:var(--c-fire)!important;font-style:normal!important}
+#cer .cer-vc .cer-pt{display:block!important;margin-top:5px!important;font:15px/1.1 var(--f-msg)!important;color:var(--c-fire)!important;font-style:normal!important}
+}
 /* @css-insert: new style blocks go right above this line */

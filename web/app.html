@@ -4344,6 +4344,13 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 }
 @keyframes lvrFloat{50%{transform:translateY(-5px) rotate(-2deg)}}
 @media (prefers-reduced-motion:reduce){#lvr,#lvr *{animation:none!important}}
+/* b391 villain patterns */
+@layer override{
+.bt-foe .bt-pt{position:absolute!important;left:50%!important;bottom:-6px!important;transform:translateX(-50%)!important;z-index:3!important;width:max-content!important;max-width:100%!important;text-align:center!important;margin:0!important;padding:2px 5px!important;font:8px/1.2 var(--f-label)!important;color:#1a0a04!important;background:var(--c-fire)!important;box-shadow:0 2px 0 var(--c-ink)!important;letter-spacing:.5px!important}
+.bt-foe .bt-pt small{display:block!important;font:6px/1 var(--f-label)!important;color:#5a1d06!important;margin-bottom:2px!important}
+.bt-dlg o{color:var(--c-fire)!important;font-style:normal!important}
+#cer .cer-vc .cer-pt{display:block!important;margin-top:5px!important;font:15px/1.1 var(--f-msg)!important;color:var(--c-fire)!important;font-style:normal!important}
+}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -4358,7 +4365,7 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b390';
+const BUILD='b391';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -8598,7 +8605,7 @@ function cerRender(){
   if (kind==='villain'){ const O=cerVilOpts(R); if (!cerV) cerV=(week(P).vil)||O[0].k; const show=cerAll?O:O.slice(0,3);
     const why=x=>x.back?'It escaped — it’s back, stronger':x.r<.6?'Your weakest stat lately':x.r<.95?'Slipping a little':'Going well · keep it rolling', loot={hard:'RARE CHEST',mid:'CHEST',easy:'COINS'};
     h=`<div class="cer-kick">ACT III · PLAN FORWARD</div><h1 class="sm">CHOOSE YOUR<br>NEXT VILLAIN</h1><div class="cer-sub">Its stat counts double all week. Harder ones drop better loot.</div>
-      <div class="cer-vp">${show.map((x,i)=>{ const V=villain(x.k); return `<button class="cer-vc ${cerV===x.k?'pick':''}" onclick="cerV='${x.k}';cerRender()"><img src="${bigStill(V.k)||''}" alt="">${i===0?'<span class="cer-rc">RECOMMENDED</span>':''}<span><b>${esc(String(V.n).toUpperCase())}</b><small>${why(x)}</small><span class="cer-st"><i class="xh">${x.tier==='hard'?'HARD':x.tier==='mid'?'NORMAL':'EASY'}</i><i>${x.k} ×2</i><i class="xl">${loot[x.tier]}</i></span></span></button>`; }).join('')}</div>
+      <div class="cer-vp">${show.map((x,i)=>{ const V=villain(x.k); return `<button class="cer-vc ${cerV===x.k?'pick':''}" onclick="cerV='${x.k}';cerRender()"><img src="${bigStill(V.k)||''}" alt="">${i===0?'<span class="cer-rc">RECOMMENDED</span>':''}<span><b>${esc(String(V.n).toUpperCase())}</b>${vPat(V.k)?`<em class="cer-pt">${esc(vPat(V.k))} · ${esc(vSay(V.k))}</em>`:''}<small>${why(x)}</small><span class="cer-st"><i class="xh">${x.tier==='hard'?'HARD':x.tier==='mid'?'NORMAL':'EASY'}</i><i>${x.k} ×2</i><i class="xl">${loot[x.tier]}</i></span></span></button>`; }).join('')}</div>
       ${cerAll?'':`<button class="cer-skip" onclick="cerAll=true;cerRender()">see all ${O.length} villains</button>`}
       ${nav(`FIGHT ${esc(String(villain(cerV).n).toUpperCase())} ›`,`cerPickVil()`)}`; }
   if (kind==='hand'){ const V=villain(week(P).vil||cerV||cerVilOpts(R)[0].k);
@@ -9837,12 +9844,15 @@ function cardKwX(c, ctx){ const kw=cardKw(c); let x=1+.1*(cardTier(c)-1); if (ca
   if (kw[2]==='hangout') x*=1.2; if (kw[2]==='counter' && ctx && ctx.B && c.vs===ctx.B.k) x*=2; if (kw[2]==='gym' && ctx && ctx.combo) x*=1+.1*ctx.combo; return x; }
 /* counter cards: answer the thought a boss feeds on */
 const CODEX={leak:{feeds:'“It’s only $5.”',weak:['Check the buffer before you tap','Log every swipe the same day','Move money the day it lands']},
-  warden:{feeds:'“I’ll start Monday.”',weak:['Do 10 minutes today, not an hour Monday','Lay out your gym bag the night before','Train with someone once a week']},
+  warden:{feeds:'“I’ll go tomorrow.”',weak:['Do 10 minutes today, not an hour Monday','Lay out your gym bag the night before','Train with someone once a week']},
   datum:{feeds:'“I’ll do it when I’m inspired.”',weak:['Sit at the bench 20 minutes, no goal','Finish one stage, not the piece','Leave the next step written down']},
   hustle:{feeds:'“Someday, when I have time.”',weak:['Put one hour on the calendar','Ship it small and ugly','Tell one person the date']},
   content:{feeds:'“Nobody wants to see this.”',weak:['Post it imperfect','Batch three ideas in one sitting','Make it for one person']},
   social:{feeds:'“They’re busy. I’ll text later.”',weak:['Text one person right now','Say yes to one plan','Call instead of scroll']},
   mind:{feeds:'“My head’s too full to start.”',weak:['Write everything down, pick one','Walk ten minutes first','Close every tab but one']}};
+const VPAT={leak:'Small spending',warden:'Skipping training',datum:'Waiting for inspiration',hustle:'Someday thinking',content:'Hiding your work',social:'Pulling away from people',mind:'Overwhelm'};
+function vPat(k){ return VPAT[k]||''; }
+function vSay(k){ return (CODEX[k]||{}).feeds||''; }
 const CODEX_ORDER=['LUCK','STR','DEX','INT','CHA','WIS'];
 function codexOf(k){ return CODEX[k]||{feeds:'“Not today.”',weak:['Do the smallest version now']}; }
 function counterCards(a,b){ return (R_().counters||[]).filter(x=>x.d>=a&&x.d<=b); }
@@ -14804,11 +14814,11 @@ function fightStart(last){ pxNeed(); const B=wkBoss(); if (B.none) return wkFigh
     :L?`${L.tm?`<y>${L.tm>=1.5?'PERFECT':L.tm>=1.2?'GOOD':'MISS'}</y> · `:''}${me.toUpperCase()} played <y>${L.n>1?L.n+' cards':esc(String(L.c.l||'').slice(0,26))}</y>!${L.weak?'<br><g>It’s super effective!</g>':L.crit?`<br><y>${(()=>{ try { return L.c&&gLegCrit(L.c)?'★ '+esc(gearSet(L.c.area).leg.n)+'! ':''; } catch(e){ return ''; } })()}Critical hit!</y>`:''}`
     :B.dead?`${vn} is beaten. Next villain Monday.`
     :heal?`${vn} uses <r>HEAL</r>! Block to halve it.`
-    :H.length?`${B.armorLeft>0?`<r>ARMOR ${B.armorLeft}/${B.armor}</r> · finish quests to break it — then your Top 3 hit ×2.<br>`:B.broken?`<g>BROKEN!</g> Your Top 3 hit ×2 for the rest of the week.<br>`:''}Your turn. Tap a card, then tap on <y>gold</y>.`:`No cards yet. ${B.NEW?`Finish a <y>Top 3</y> to draw a damage card, a <y>weekly quest</y> to break armor.`:`<g>${esc(B.st)}</g> cards (${esc(B.sn)}) hit ${vn} ×2.`}`;
+    :H.length?`${vSay(B.k)?`<o>${vn}:</o> ${esc(vSay(B.k))}<br>`:''}${B.armorLeft>0?`<r>ARMOR ${B.armorLeft}/${B.armor}</r> · finish quests to break it — then your Top 3 hit ×2.<br>`:B.broken?`<g>BROKEN!</g> Your Top 3 hit ×2 for the rest of the week.<br>`:''}Your turn. Tap a card, then tap on <y>gold</y>.`:`No cards yet. ${B.NEW?`Finish a <y>Top 3</y> to draw a damage card, a <y>weekly quest</y> to break armor.`:`<g>${esc(B.st)}</g> cards (${esc(B.sn)}) hit ${vn} ×2.`}`;
   const go0=AREAS.find(a=>a.k===B.area)?.go?.match(/go\('(\w+)'\)/)?.[1]||'today', fly=L&&L.c?L.c:null, luck=L&&(L.luck||L.c&&(L.c.st==='LUCK'||L.c.kind==='paid'));
   const html=`<div class="bt ${L?'hit':''} ${heal?'atk':''}" style="--c:${B.c}">
     <div class="bt-ar ${pxc(arenaKey(B))}"><div class="bt-stage">
-      <span class="bt-sh foe"></span><div class="bt-foe">${btBoss(B, heal?'atk':'')}${L&&!B.dead||L&&L.killed?pxSheet('vfx_slash2_a','bt-fx s',1,.3)+pxSheet('vfx_impact_a','bt-fx i',1,.42)+(luck?pxSheet('vfx_coins_a','bt-fx c',1,.5):''):''}${L&&L.dmg?`<b class="bt-pop num">−${L.dmg}${L.crit?'<small>CRIT ×2</small>':''}</b>`:''}${heal?`<b class="bt-pop heal num">+${heal}</b>`:''}</div>
+      <span class="bt-sh foe"></span><div class="bt-foe">${btBoss(B, heal?'atk':'')}${vPat(B.k)?`<span class="bt-pt"><small>PATTERN</small>${esc(vPat(B.k).toUpperCase())}</span>`:''}${L&&!B.dead||L&&L.killed?pxSheet('vfx_slash2_a','bt-fx s',1,.3)+pxSheet('vfx_impact_a','bt-fx i',1,.42)+(luck?pxSheet('vfx_coins_a','bt-fx c',1,.5):''):''}${L&&L.dmg?`<b class="bt-pop num">−${L.dmg}${L.crit?'<small>CRIT ×2</small>':''}</b>`:''}${heal?`<b class="bt-pop heal num">+${heal}</b>`:''}</div>
       <span class="bt-sh me"></span><div class="bt-me ${H.length&&!B.dead?'turn':''}">${meArt(100)}</div>
       ${heal?'<i class="bt-red"></i>':''}${heal&&!B.dead&&!(R_().blocks||{})[addDays(TODAY,-1)]?`<button class="bt-blk" onclick="btBlock()">BLOCK</button>`:''}${PXW.arena_forest&&arenaKey(B)==='arena_forest'?[12,34,58,80].map((l,i)=>`<i class="bt-leaf" style="left:${l}%;animation-delay:${i*1.3}s"></i>`).join(''):''}</div>
       <div class="bt-box foe ${pxc('ui_hpbox')}"><div class="bt-bh"><b>${vn}</b><span>${esc(B.st)}</span><button class="bt-cx" onclick="codexOpen('${B.st}')" aria-label="Codex">📖</button></div>${B.armor?`<div class="bt-arm">${[...Array(B.armor)].map((_,k)=>`<i class="${k<B.armorLeft?'on':''}"></i>`).join('')}</div>`:''}<div class="bt-bar"><em>HP</em><i><u style="--from:${Math.round((L?L.from:B.pct)*100)}%;width:${Math.max(B.dead?0:1,Math.round(B.pct*100))}%"></u></i></div><div class="bt-bf"><span>${B.dead?'BEATEN':heal?'HEALED':B.esc?'ESCAPED +20%':`${B.left}D LEFT`}</span><b class="num">${Math.round(B.hp)}/${B.max}</b></div></div>
