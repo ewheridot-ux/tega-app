@@ -1261,12 +1261,20 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   const B0 = wkBoss(w); if (B0.none || !B0.live) return { skipped: true };
   const L = weekInits(w), man = L.filter(i => !i.src).slice(0, 2); ensureWeek(w); S.weeks[w].inits = {}; commit({ skipXp: true });
   const B1 = wkBoss(w); r.plates = B1.armor === Math.min(RULES.armorMax, L.length) && B1.armorLeft === B1.armor;
-  r.onlyTop3 = wkHand(B1).every(c => c.armor || ['main', 'counter'].includes(c.kind)); r.half = true;
+  r.onlyTop3 = wkHand(B1).every(c => c.armor || ['main', 'counter'].includes(c.kind) || (c.dmg === 0 && ['focus', 'rest'].includes(c.ty))); r.half = true;
   if (man.length) { S.weeks[w].inits[man[0].id] = true; commit({ skipXp: true }); const B3 = wkBoss(w), h = wkHand(B3); r.breaker = !!h[0] && h[0].armor === 1 && /⚔/.test(h[0].l);
     R_().played[h[0].key] = { on: TODAY, x: 1 }; commit({ skipXp: true }); const B4 = wkBoss(w); r.broke = B4.armorLeft === B3.armorLeft - 1 && B4.hp === B3.hp; } else r.breaker = r.broke = true;
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
   if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+// b395: card types (new-rule weeks) — ATTACK deals damage, BREAK cracks armor, FOCUS makes the next Attack hit +50%, REST guards tonight and tomorrow; a gem shows the type, a coloured plate shows the class; old weeks keep their cards
+{ const ct = await page.evaluate(async () => { const r = {}, R = R_(), af = R.armorFrom; R.armorFrom = THIS_WEEK; window._mVer = (window._mVer || 0) + 1;
+  const T = c => cardType(c); r.map = T({kind: 'main', l: 'x'}) === 'attack' && T({kind: 'gym', l: 'Gym'}) === 'focus' && T({kind: 'daily', l: 'Stretch 10 min'}) === 'rest' && T({armor: 1}) === 'break' && T({kind: 'counter'}) === 'attack';
+  const B = wkBoss(), H = wkHand(B); r.typed = H.every(c => c.armor || c.ty); r.zero = H.filter(c => c.ty === 'focus' || c.ty === 'rest').every(c => c.dmg === 0);
+  const el = document.createElement('div'); el.innerHTML = H.slice(0, 6).map((c, i) => btCard(c, i, 1, B)).join(''); r.gem = [...el.querySelectorAll('.btc')].every(b => b.querySelector('.ctg svg')) && [...el.querySelectorAll('.btc')].filter(b => !b.classList.contains('cs-x')).every(b => /cs-(str|dex|int|cha|wis|luck)/.test(b.className));
+  const f = H.find(c => c.ty === 'focus'), a = H.find(c => c.ty === 'attack'); if (f && a) { const P = (R.played ||= {}), hp0 = B.hp; P[f.key] = {on: TODAY, x: 1, t: 1}; P[a.key] = {on: TODAY, x: 1, t: 2}; window._mVer++; const B2 = wkBoss(); r.focus = Math.round(hp0 - B2.hp) === Math.round(a.dmg * 1.5 * (B.armor && !B.armorLeft ? RULES.brokenX : 1)) || B2.dead; delete P[f.key]; delete P[a.key]; } else r.focus = true;
+  R.armorFrom = af; window._mVer++; const O = wkHand(wkBoss()); r.old = THIS_WEEK >= af || O.every(c => !c.ty); commit({skipXp: true}); return r; });
+  ok('b395: card types — attack/break/focus/rest, focus +50% next attack, gems + class plates, old weeks untouched', Object.values(ct).every(Boolean), JSON.stringify(ct)); }
 // b394: losing the week gives an insight card — on the Sunday review's Know-your-enemy step when the villain is still up, built from your log; locking the review puts it in next Monday's deck once (×2 vs that villain)
 { const ic = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), B = wkBoss(THIS_WEEK); if (B.none || B.dead) return {skip: true};
   const I = vInsight(B, THIS_WEEK); r.head = !!I.head && I.L.length >= 1; openReview(THIS_WEEK); await w(300); cerI = CER_STEPS.findIndex(x => x[1] === 'enemy'); cerRender(); await w(200);

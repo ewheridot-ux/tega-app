@@ -668,4 +668,22 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 @keyframes cinIn{0%{transform:rotateY(90deg) scale(.8);opacity:0}60%{transform:rotateY(0) scale(1.06);opacity:1}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){#cer .cin-c{animation:none!important}}
 }
+/* b395 card types (gem) + class plates */
+@layer override{
+.btc .ctg{position:absolute!important;z-index:6!important;left:-10cqw!important;top:-11cqw!important;width:36cqw!important;display:flex!important;flex-direction:column!important;align-items:center!important;font-style:normal!important;pointer-events:none!important}
+.btc .ctg svg{width:36cqw!important;height:36cqw!important;display:block!important;filter:drop-shadow(0 1.6cqw 0 #0b0710)!important}
+.btc.ty-attack .ctg svg{filter:drop-shadow(0 1.6cqw 0 #0b0710) drop-shadow(0 0 3cqw #ffcf4a99)!important}
+.btc.ty-focus .ctg svg{filter:drop-shadow(0 1.6cqw 0 #0b0710) drop-shadow(0 0 3cqw #6ff2ffaa)!important}
+.btc.ty-rest .ctg svg{filter:drop-shadow(0 1.6cqw 0 #0b0710) drop-shadow(0 0 3cqw #dfe8ff88)!important}
+.btc .ctg b{margin-top:-3cqw!important;padding:1.2cqw 1.6cqw .8cqw!important;font:4.6cqw/1 var(--f-label)!important;letter-spacing:.02em!important;color:#0b0710!important;background:currentColor!important;box-shadow:0 0 0 .8cqw #0b0710!important}
+.btc .ctg.ct-attack b{background:#ffcf4a!important} .btc .ctg.ct-break b{background:#e8dccb!important} .btc .ctg.ct-focus b{background:#6ff2ff!important} .btc .ctg.ct-rest b{background:#dfe8ff!important}
+.btc[class*=" cs-"] .btc-s{color:#fff!important;text-shadow:.6cqw .6cqw 0 #0b0710!important;box-shadow:inset 0 0 0 .8cqw #0b0710!important}
+.btc.cs-str .btc-s{background:#e8434f!important} .btc.cs-dex .btc-s{background:#f08a2c!important} .btc.cs-int .btc-s{background:#3f7cf0!important}
+.btc.cs-cha .btc-s{background:#e04fb8!important} .btc.cs-wis .btc-s{background:#8a5cf0!important} .btc.cs-luck .btc-s{background:#2fb96a!important}
+.btc.cs-x .btc-s{background:#5a4a3a!important;color:#e8dccb!important;text-shadow:.6cqw .6cqw 0 #0b0710!important;box-shadow:inset 0 0 0 .8cqw #0b0710!important}
+.btc .ctg em{position:absolute!important;left:0!important;right:0!important;top:0!important;height:36cqw!important;display:grid!important;place-items:center!important;font:14cqw/1 var(--f-num)!important;color:#0b0710!important;font-style:normal!important;text-shadow:0 0 0 #000!important}
+.btc .ctg b{margin-top:-2cqw!important}
+.bt-dlg c{color:#6ff2ff!important} .bt .bt-bar.fo u{background:#6ff2ff!important}
+.btc.ty-attack .btc-d.kw b{color:#ffcf4a!important} .btc.ty-break .btc-d.kw b{color:#e8dccb!important} .btc.ty-focus .btc-d.kw b{color:#6ff2ff!important} .btc.ty-rest .btc-d.kw b{color:#dfe8ff!important}
+}
 /* @css-insert: new style blocks go right above this line */
