@@ -373,7 +373,7 @@ function t3Quest(t, w){ const L=weekInits(w); if (t.q) return L.find(q=>q.id===t
 function tdCard(t,i,W,w){ const filled=!!t.text.trim(), q=filled?t3Quest(t,w):null, r=!filled?'C':t.done&&day(curDay).top3.every(x=>x.done)?'L':q?'E':'R', art=(PXW['cart_'+(T3_ART[t.track]||'main')]||{}).src||'';
   const area=T[t.track]?T[t.track].name.split(' ')[0].toUpperCase():['MONEY','BUILD','LIFE'][i];
   return `<div class="tc r-${r} ${pxc('card2_'+r)} ${t.done?'done':''} ${filled?'':'empty'}" data-hold="t3:${i}" role="button" tabindex="0" onclick="${filled?`toggleTop3(${i})`:`t3Edit(${i})`}" aria-label="${filled?(t.done?'Undo ':'Play ')+esc(t.text):'Write card '+(i+1)}">
-    <span class="tc-g num">${t.done?'✓':RULES.mainP}</span><span class="tc-n">${area}</span>
+    <span class="tc-g num">${t.done?'✓':RULES.mainP}</span><i class="tc-cb" aria-hidden="true"></i><span class="tc-n">${area}</span>
     <span class="tc-a">${art?`<img src="${art}" alt="">`:''}</span>${t.done?'<b class="tc-st">PLAYED</b>':''}
     <span class="tc-x ${t.when?'w':''}"><span>${filled?esc(t.text):`<i>${['Money move','Build','Life'][i]}</i>`}</span>${t.when?`<small>⏱ ${esc(t.when)}</small>`:''}</span>
     <span class="tc-p">${q?'→ '+esc(String(q.text).replace(/\s*\(.*\)$/,'')):filled?'+ link a quest':'tap to write'}</span>

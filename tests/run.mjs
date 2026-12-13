@@ -1267,11 +1267,18 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
   if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
-// b388: LEVEL tile opens the level road — unlocked ✓, you-are-here between, next unlock with XP to go, unbuilt ones marked coming
+// b390: LEVEL opens the full-screen level road — hero with XP, next unlock card, the road with you-are-here, unbuilt ones COMING; nothing you use is locked
 { const lr = await page.evaluate(async () => { const r = {}; go('today'); await new Promise(z => setTimeout(z, 100)); document.querySelector('.pills.hud4 .lv').click(); await new Promise(z => setTimeout(z, 200));
-  const sh = document.querySelector('#g-sheet .lr'), lv = levelFor(computeXP()); r.open = !!sh; r.me = !!sh.querySelector('.lr-r.me'); r.have = sh.querySelectorAll('.lr-r.have').length === LV_ROAD.filter(x => x[0] <= lv).length;
-  r.next = !!sh.querySelector('.lr-r.next small'); r.coming = sh.querySelectorAll('.lr-r em').length === LV_ROAD.filter(x => !x[2]).length; gSheetClose(); return r; });
-  ok('b388: LEVEL opens the level road (unlocked, you are here, next with XP, coming)', Object.values(lr).every(Boolean), JSON.stringify(lr)); }
+  const m = document.getElementById('lvr'), lv = levelFor(computeXP()); r.open = !!m && getComputedStyle(m).position === 'fixed'; r.me = !!m.querySelector('.lr-row.me'); r.next = !!m.querySelector('.lvr-next .lvr-cf img, .lvr-next .lvr-cf');
+  r.have = m.querySelectorAll('.lr-row.have').length === [...new Set(LV_ROAD.filter(x => x[0] <= lv).map(x => x[0]))].length; r.coming = m.querySelectorAll('.lr-it.soon').length === LV_ROAD.filter(x => !x[2]).length;
+  m.querySelector('.lvr-x').click(); r.closed = !document.getElementById('lvr'); return r; });
+  ok('b390: level road — full screen, next unlock card, you are here, unlocked/locked/coming', Object.values(lr).every(Boolean), JSON.stringify(lr)); }
+// b389: Easier to use — five switches on this phone (bigger text, high contrast, colour-blind shapes, reduce motion, quiet)
+{ const ax = await page.evaluate(async () => { const r = {}; view = 'evolve'; stMode = 'settings'; setTab = 'app'; render(); await new Promise(z => setTimeout(z, 100));
+  r.card = document.querySelectorAll('#view .a11y-r').length === 5; a11ySet('cb'); r.cb = document.documentElement.classList.contains('a11y-cb'); a11ySet('cb'); r.cbOff = !document.documentElement.classList.contains('a11y-cb');
+  a11ySet('quiet'); r.quietSfx = !SFX.on(); r.quietNudge = !(window.tegaReminders() || []).some(x => x.id >= 5700); a11ySet('quiet'); r.sfxBack = SFX.on() || localStorage.getItem('tega-sfx') === '0';
+  a11ySet('rm'); r.rm = document.documentElement.classList.contains('a11y-rm'); a11ySet('rm'); go('today'); return r; });
+  ok('b389: Easier to use — 5 switches; colour-blind shapes, quiet mutes sounds + game nudges, reduce motion', Object.values(ax).every(Boolean), JSON.stringify(ax)); }
 // b387: every page is a place — its building sits in the existing header (no second name)
 { const bl = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
   for (const v of ['week', 'quarter', 'year', 'vision']) { go(v); await w(120); const h = document.querySelector('#view .pb-hd'); r[v] = !!h.querySelector('img.pb-bld') && h.querySelectorAll('h2').length === 1; }

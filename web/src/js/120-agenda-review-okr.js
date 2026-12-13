@@ -237,7 +237,7 @@ function cerVilOpts(R){ const P=weekShift(R,1), m=weekMonday(P), out=[];
   return out.map((x,i)=>({...x, tier:i===0?'hard':i<3?'mid':'easy'})); }
 function cerChip(L,cls){ return `<i class="${cls||''}">${L}</i>`; }
 function cerCard(text,track,r,extra=''){ const a=(PXW['cart_'+(T3_ART[track]||'main')]||{}).src||'', n=(TRACKS.find(t=>t.key===track)||{}).name||track||'';
-  return `<div class="wb-c tc r-${r} ${pxc('card2_'+r)}"><span class="tc-n">${esc(String(n).toUpperCase())}</span><span class="tc-a">${a?`<img src="${a}" alt="">`:''}</span><span class="tc-x"><span>${esc(text)}</span></span>${extra}</div>`; }
+  return `<div class="wb-c tc r-${r} ${pxc('card2_'+r)}"><i class="tc-cb" aria-hidden="true"></i><span class="tc-n">${esc(String(n).toUpperCase())}</span><span class="tc-a">${a?`<img src="${a}" alt="">`:''}</span><span class="tc-x"><span>${esc(text)}</span></span>${extra}</div>`; }
 function cerRender(){
   let m=document.getElementById('cer'); if (!m){ m=document.createElement('div'); m.id='cer'; m.setAttribute('role','dialog'); m.setAttribute('aria-label','Sunday review'); (document.getElementById('app')||document.body).appendChild(m); }
   const R=rsW, P=weekShift(R,1), wk=ensureWeek(R), rv=wk.review, [act,kind]=CER_STEPS[cerI], n=+R.split('-W')[1];

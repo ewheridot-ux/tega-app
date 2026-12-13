@@ -4262,30 +4262,88 @@ html body #app .topbar button.iconbtn{color:var(--c-text)!important} html body #
 #app .st-hd{display:flex!important;align-items:center!important;gap:8px!important}
 #app .pb-bld.sm{position:static!important;width:40px!important;height:40px!important;object-fit:contain!important;image-rendering:pixelated!important}
 }
-/* b388: level road */
+/* b389: Easier to use */
 @layer override{
-#g-sheet .lr{display:flex!important;flex-direction:column!important;gap:10px!important}
-#g-sheet .lr-hd{display:flex!important;align-items:center!important;gap:12px!important}
-#g-sheet .lr .cs-gem{flex:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:46px!important;height:46px!important;background:var(--c-good)!important;color:var(--c-ink)!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important}
-#g-sheet .lr .cs-gem small{font:5px/1 var(--f-label)!important} #g-sheet .lr .cs-gem b{font:20px/1 var(--f-num)!important}
-#g-sheet .lr-xp{flex:1!important;display:flex!important;flex-direction:column!important;gap:5px!important}
-#g-sheet .lr-xp b{font:9px/1 var(--f-label)!important;color:var(--c-gold)!important}
-#g-sheet .lr-xp i{display:block!important;height:8px!important;background:#07040a!important;box-shadow:inset 0 0 0 1px var(--c-line)!important} #g-sheet .lr-xp u{display:block!important;height:100%!important;background:var(--c-good)!important}
-#g-sheet .lr-xp small{font:14px/1 var(--f-msg)!important;color:var(--c-text-soft)!important}
-#g-sheet .lr-n{margin:0!important;font:15px/1.15 var(--f-msg)!important;color:var(--c-muted)!important}
-#g-sheet .lr-road{position:relative!important;display:flex!important;flex-direction:column!important;gap:7px!important;padding-left:44px!important}
-#g-sheet .lr-road::before{content:""!important;position:absolute!important;left:19px!important;top:6px!important;bottom:6px!important;width:4px!important;background:var(--c-line)!important}
-#g-sheet .lr-r{position:relative!important;display:flex!important;flex-direction:column!important;gap:4px!important;padding:9px 10px!important;background:var(--c-panel)!important;box-shadow:inset 0 0 0 2px var(--c-line)!important}
-#g-sheet .lr-r span{font:16px/1.1 var(--f-msg)!important;color:var(--c-muted)!important}
-#g-sheet .lr-r em{margin-left:6px!important;font:6px/1 var(--f-label)!important;font-style:normal!important;padding:2px 4px!important;color:var(--c-ink)!important;background:var(--c-muted)!important;vertical-align:2px!important}
-#g-sheet .lr-r small{font:13px/1 var(--f-msg)!important;color:var(--c-magic)!important}
-#g-sheet .lr-r.have{box-shadow:inset 0 0 0 2px #2a6a46!important} #g-sheet .lr-r.have span{color:var(--c-text)!important}
-#g-sheet .lr-r.next{background:#1a1226!important;box-shadow:inset 0 0 0 2px var(--c-magic)!important} #g-sheet .lr-r.next span{color:#fff!important}
-#g-sheet .lr-r.me{background:#3a2a10!important;box-shadow:inset 0 0 0 2px var(--c-gold)!important} #g-sheet .lr-r.me span{color:var(--c-gold)!important}
-#g-sheet .lr-g{position:absolute!important;left:-41px!important;top:50%!important;transform:translateY(-50%)!important;width:32px!important;height:32px!important;display:grid!important;place-items:center!important;font:14px/1 var(--f-num)!important;font-style:normal!important;color:var(--c-muted)!important;background:var(--c-card)!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important}
-#g-sheet .lr-r.have .lr-g{background:var(--c-good)!important;color:var(--c-ink)!important} #g-sheet .lr-r.me .lr-g{background:var(--c-gold)!important;color:var(--c-ink)!important}
-#g-sheet .lr-c{all:unset!important;cursor:pointer!important;text-align:center!important;padding:12px!important;font:9px/1 var(--f-label)!important;color:var(--c-text)!important;box-shadow:inset 0 0 0 2px var(--c-line)!important}
+html body #app .a11y-card .a11y-l{display:flex!important;flex-direction:column!important;gap:6px!important}
+html body #app .a11y-card .a11y-r{all:unset!important;box-sizing:border-box!important;cursor:pointer!important;display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;width:100%!important;padding:10px 12px!important;background:var(--c-card)!important;box-shadow:inset 0 0 0 2px var(--c-line)!important}
+html body #app .a11y-card .a11y-r span{display:flex!important;flex-direction:column!important;gap:3px!important}
+html body #app .a11y-card .a11y-r b{font:17px/1.05 var(--f-msg)!important;color:var(--c-text)!important;font-weight:normal!important}
+html body #app .a11y-card .a11y-r small{font:14px/1.1 var(--f-msg)!important;color:var(--c-muted)!important}
+html body #app .a11y-card .a11y-r i{flex:none!important;position:relative!important;width:44px!important;height:24px!important;background:#07040a!important;box-shadow:inset 0 0 0 2px var(--c-line)!important}
+html body #app .a11y-card .a11y-r i u{position:absolute!important;top:3px!important;left:3px!important;width:18px!important;height:18px!important;background:var(--c-line)!important}
+html body #app .a11y-card .a11y-r.on i{background:var(--c-good)!important;box-shadow:none!important} html body #app .a11y-card .a11y-r.on i u{left:auto!important;right:3px!important;background:var(--c-ink)!important}
+html.a11y-hc{--c-text:#ffffff!important;--c-text-soft:#f3eaff!important;--c-muted:#d6cbe8!important;--c-line:#8f7fb0!important}
+html.a11y-hc #app .wb-c .tc-x,html.a11y-hc #app .tc .tc-x{color:#fff!important}
+html body #app .tc .tc-cb{display:none!important} html.a11y-cb body #app .tc .tc-cb{display:block!important;position:absolute!important;z-index:4!important;right:6%!important;bottom:4%!important;font:13px/1 var(--f-title)!important;font-style:normal!important;text-shadow:1px 1px 0 #07040a,-1px -1px 0 #07040a,1px -1px 0 #07040a,-1px 1px 0 #07040a!important;pointer-events:none!important}
+html.a11y-cb body #app .tc.r-C .tc-cb::after{content:"●"!important;color:#d6cbe8!important} html.a11y-cb body #app .tc.r-R .tc-cb::after{content:"▲"!important;color:#6cc6ff!important}
+html.a11y-cb body #app .tc.r-E .tc-cb::after{content:"◆"!important;color:#d4a6ff!important} html.a11y-cb body #app .tc.r-L .tc-cb::after{content:"★"!important;color:#ffd36b!important}
 }
+html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!important;transition:none!important}
+/* b390: the level road */
+@layer override{
+#lvr{position:fixed!important;inset:0!important;z-index:9000!important;overflow:hidden!important;background:radial-gradient(110% 60% at 50% 0%,#2a1450 0%,#120a24 45%,#05030a 100%)!important;color:var(--c-text)!important;animation:cerIn .3s steps(3) both!important}
+#lvr::before{content:""!important;position:absolute!important;inset:0!important;background:radial-gradient(1px 1px at 12% 18%,#fff8,#0000),radial-gradient(1px 1px at 72% 9%,#fff8,#0000),radial-gradient(1px 1px at 44% 31%,#fff6,#0000),radial-gradient(1px 1px at 88% 40%,#fff6,#0000),radial-gradient(1px 1px at 25% 62%,#fff5,#0000),radial-gradient(1px 1px at 63% 78%,#fff5,#0000)!important;pointer-events:none!important}
+#lvr::after{content:""!important;position:absolute!important;inset:0!important;background:repeating-linear-gradient(0deg,#0000 0 2px,#0003 2px 3px)!important;pointer-events:none!important}
+#lvr .lvr-in{position:relative!important;z-index:1!important;height:100%!important;box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 24px)!important}
+#lvr .lvr-x{all:unset!important;position:absolute!important;right:14px!important;top:calc(env(safe-area-inset-top) + 10px)!important;width:30px!important;height:30px!important;display:grid!important;place-items:center!important;font:12px/1 var(--f-label)!important;color:var(--c-muted)!important;background:#ffffff0d!important;box-shadow:inset 0 0 0 1px #ffffff22!important;cursor:pointer!important;z-index:2!important}
+#lvr .lvr-kick{font:8px/1 var(--f-label)!important;color:var(--c-cyan)!important;letter-spacing:3px!important;text-align:center!important;margin:6px 0 12px!important}
+#lvr .lvr-hero{display:flex!important;align-items:center!important;gap:14px!important}
+#lvr .lvr-pf.hud-pic{position:relative!important;flex:none!important;width:96px!important;height:112px!important;padding:7px!important;background:var(--c-ink)!important;animation:cerPop .45s steps(5) .1s both!important}
+#lvr .lvr-pf.hud-pic::after{content:''!important;position:absolute!important;inset:0!important;border-width:10px!important;border-style:solid!important;border-color:transparent!important;image-rendering:pixelated!important;pointer-events:none!important}
+#lvr .lvr-pf>svg,#lvr .lvr-pf>img,#lvr .lvr-pf>div{width:100%!important;height:100%!important}
+#lvr .lvr-id{flex:1!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:6px!important}
+#lvr .lvr-gem{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:56px!important;height:56px!important;background:var(--c-good)!important;color:var(--c-ink)!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;filter:drop-shadow(0 0 10px #7dffa8)!important;animation:cerPop .4s steps(4) .3s both!important}
+#lvr .lvr-gem small{font:6px/1 var(--f-label)!important}#lvr .lvr-gem b{font:26px/1 var(--f-num)!important}
+#lvr .lvr-t{font:10px/1.2 var(--f-label)!important;color:var(--c-gold)!important}
+#lvr .lvr-xp{display:grid!important;grid-template-columns:repeat(20,1fr)!important;gap:2px!important;height:10px!important}
+#lvr .lvr-xp u{display:block!important;background:#07040a!important;box-shadow:inset 0 0 0 1px #3a2d4c!important}#lvr .lvr-xp u.f{background:var(--c-good)!important;box-shadow:inset 0 -2px 0 #0003!important}
+#lvr .lvr-id small{font:15px/1 var(--f-msg)!important;color:var(--c-text-soft)!important}
+#lvr .lvr-next{margin:18px 0 6px!important;display:grid!important;grid-template-columns:120px 1fr!important;gap:14px!important;align-items:center!important;padding:12px!important;background:linear-gradient(90deg,#2a1450,#140a24)!important;box-shadow:inset 0 0 0 2px var(--c-magic),0 4px 0 var(--c-ink),0 0 24px #b46cff44!important}
+#lvr .lvr-nk{grid-column:1/-1!important;font:8px/1 var(--f-label)!important;color:var(--c-magic)!important;letter-spacing:1px!important}
+#lvr .lvr-card{animation:lvrFloat 2.4s ease-in-out 3 both!important}
+#lvr .lvr-cf{position:relative!important;display:block!important;width:120px!important;aspect-ratio:128/192!important;background-size:100% 100%!important;image-rendering:pixelated!important;filter:drop-shadow(0 0 12px #b46cff88)!important}
+#lvr .lvr-ca{position:absolute!important;left:27%!important;width:46%!important;top:23.5%!important;height:31.5%!important;display:grid!important;place-items:center!important;overflow:hidden!important;background:#07040a!important}
+#lvr .lvr-ca img{width:100%!important;height:100%!important;object-fit:cover!important;image-rendering:pixelated!important}
+#lvr .lvr-cf>b{position:absolute!important;left:18%!important;width:64%!important;top:64%!important;text-align:center!important;font:9px/1.15 var(--f-label)!important;color:#fff!important;text-shadow:1px 1px 0 #07040a!important}
+#lvr .lvr-nt{display:flex!important;flex-direction:column!important;gap:8px!important}
+#lvr .lvr-nt b{font:18px/1.15 var(--f-msg)!important;color:#fff!important;font-weight:normal!important}
+#lvr .lvr-nt span{font:22px/1 var(--f-num)!important;color:var(--c-magic)!important}
+#lvr u{text-decoration:none!important}
+#lvr .lvr-nt u,#lvr .lr-tx u{align-self:flex-start!important;font:6px/1 var(--f-label)!important;padding:3px 5px!important;color:var(--c-ink)!important;background:var(--c-muted)!important}
+#lvr .lvr-sum span{font:14px/1 var(--f-msg)!important} #lvr .lvr-sum{display:flex!important;justify-content:space-between!important;margin:16px 0 10px!important;font:14px/1 var(--f-msg)!important;color:var(--c-muted)!important}#lvr .lvr-sum b{font:16px/1 var(--f-num)!important;color:var(--c-good)!important}
+#lvr .lvr-road{position:relative!important;padding:6px 0 10px!important}
+#lvr .lvr-road::before{content:""!important;position:absolute!important;left:50%!important;top:0!important;bottom:0!important;width:6px!important;margin-left:-3px!important;background:linear-gradient(var(--c-good) 0 var(--lit),#2a2038 var(--lit) 100%)!important;box-shadow:0 0 0 2px var(--c-ink)!important}
+#lvr .lr-row{position:relative!important;display:grid!important;grid-template-columns:1fr 54px 1fr!important;align-items:center!important;min-height:64px!important;margin:6px 0!important}
+#lvr .lr-node{grid-column:2!important;grid-row:1!important;justify-self:center!important;z-index:1!important}
+#lvr .lr-node i{display:grid!important;place-items:center!important;width:40px!important;height:40px!important;font:17px/1 var(--f-num)!important;font-style:normal!important;color:var(--c-muted)!important;background:#1d1528!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important}
+#lvr .lr-row.have .lr-node i{background:var(--c-good)!important;color:var(--c-ink)!important}
+#lvr .lr-row.next .lr-node i{background:var(--c-magic)!important;color:#fff!important;filter:drop-shadow(0 0 8px #b46cff)!important}
+#lvr .lr-row.big .lr-node i{width:52px!important;height:52px!important;font-size:22px!important}
+#lvr .lr-row.me .lr-node i.lr-av{width:52px!important;height:60px!important;clip-path:none!important;background:var(--c-ink)!important;box-shadow:0 0 0 3px var(--c-gold),0 0 18px #ffd36b88!important;overflow:hidden!important}
+#lvr .lr-av>*{width:100%!important;height:100%!important}
+#lvr .lr-items{grid-row:1!important;display:flex!important;flex-direction:column!important;gap:6px!important;min-width:0!important}
+#lvr .lr-row.l .lr-items{grid-column:1!important;padding-right:6px!important}#lvr .lr-row.r .lr-items{grid-column:3!important;padding-left:6px!important}
+#lvr .lr-row.me .lr-items{grid-column:3!important;padding-left:6px!important}
+#lvr .lr-you{font:8px/1.3 var(--f-label)!important;color:var(--c-ink)!important;background:var(--c-gold)!important;padding:6px 7px!important;box-shadow:0 3px 0 #8a5a10!important;align-self:flex-start!important}
+#lvr .lr-it{display:grid!important;grid-template-columns:40px 1fr!important;gap:7px!important;align-items:center!important;padding:6px!important;background:#140d1c!important;box-shadow:inset 0 0 0 2px #3a2d4c!important}
+#lvr .lr-row.have .lr-it{box-shadow:inset 0 0 0 2px #2a6a46!important;background:#0f1f18!important}
+#lvr .lr-row.next .lr-it{box-shadow:inset 0 0 0 2px var(--c-magic)!important;background:#1a1226!important}
+#lvr .lr-ic{position:relative!important;width:40px!important;height:40px!important;display:grid!important;place-items:center!important;background:#07040a!important;overflow:hidden!important}
+#lvr .lr-ic img{width:100%!important;height:100%!important;object-fit:contain!important;image-rendering:pixelated!important}
+#lvr .lr-ic img.lr-fr{width:26px!important;height:38px!important;object-fit:fill!important;image-rendering:pixelated!important}
+#lvr .lr-e{font-size:24px!important;line-height:1!important}
+#lvr .lr-row.lock .lr-ic img,#lvr .lr-row.lock .lr-ic .lr-fr,#lvr .lr-row.lock .lr-e{filter:grayscale(1) brightness(.45)!important}
+#lvr .lr-it.soon .lr-ic img,#lvr .lr-it.soon .lr-ic .lr-e{filter:brightness(0) drop-shadow(0 0 1px #b46cff)!important}
+#lvr .lr-ic em{position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;font:16px/1 var(--f-title)!important;font-style:normal!important;color:var(--c-magic)!important}
+#lvr .lr-tx{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
+#lvr .lr-tx b{font:15px/1.05 var(--f-msg)!important;color:var(--c-text)!important;font-weight:normal!important}
+#lvr .lr-row.lock .lr-tx b{color:var(--c-muted)!important}
+#lvr .lr-tx small{font:12px/1.05 var(--f-msg)!important;color:var(--c-muted)!important}
+#lvr .lvr-go{all:unset!important;display:block!important;box-sizing:border-box!important;width:100%!important;margin-top:14px!important;padding:16px!important;text-align:center!important;cursor:pointer!important;font:10px/1 var(--f-label)!important;color:var(--c-ink)!important;background:linear-gradient(180deg,#ffe9a8,#ffd36b 50%,#e0a83a)!important;box-shadow:0 5px 0 #8a5a10,0 0 0 3px var(--c-ink)!important}
+#lvr .lvr-pf.fr-C::after{border-image:var(--fr-C) 16 / 10px stretch!important}#lvr .lvr-pf.fr-R::after{border-image:var(--fr-R) 16 / 10px stretch!important}#lvr .lvr-pf.fr-E::after{border-image:var(--fr-E) 16 / 10px stretch!important}#lvr .lvr-pf.fr-L::after{border-image:var(--fr-L) 16 / 10px stretch!important}
+}
+@keyframes lvrFloat{50%{transform:translateY(-5px) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){#lvr,#lvr *{animation:none!important}}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -4300,7 +4358,7 @@ html body #app .topbar button.iconbtn{color:var(--c-text)!important} html body #
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b388';
+const BUILD='b390';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -4778,7 +4836,7 @@ function hitDiff(a, b){ const L=[]; let boss=false, crit=false; const sameDay=a.
   /* big moments look big: a kill, loot, a season tier, a 100+ XP move or real money in */
   if (L.some(x=>x.k==='kill'||x.k==='tier') || dx>=100 || dg>=50) setTimeout(confetti,200); else if (crit) try { nat('haptic','heavy'); } catch(e){} }
 /* b338: game sounds — tiny synth blips (no files). Ambient audio session: the silent switch mutes them and music keeps playing. Settings → Sounds. */
-const SFX=(()=>{ let ctx=null; const on=()=>{ try { return localStorage.getItem('tega-sfx')!=='0'; } catch(e){ return true; } };
+const SFX=(()=>{ let ctx=null; const on=()=>{ try { return localStorage.getItem('tega-sfx')!=='0' && localStorage.getItem('tega-a11y-quiet')!=='1'; } catch(e){ return true; } };
   const ac=()=>{ if (!ctx){ const C=window.AudioContext||window.webkitAudioContext; if (!C) return null; try { if (navigator.audioSession) navigator.audioSession.type='ambient'; } catch(e){} try { ctx=new C(); } catch(e){ return null; } } if (ctx.state==='suspended') ctx.resume().catch(()=>{}); return ctx; };
   const tone=(f,t0,dur,type,vol,f2)=>{ const c=ac(); if (!c) return; const o=c.createOscillator(), g=c.createGain(), t=c.currentTime+t0; o.type=type||'square'; o.frequency.setValueAtTime(f,t); if (f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur); g.gain.setValueAtTime(vol||.05,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.03); };
   const P={ xp:()=>{ tone(660,0,.07,'square',.04); tone(990,.06,.1,'square',.04); },
@@ -7327,7 +7385,7 @@ function t3Quest(t, w){ const L=weekInits(w); if (t.q) return L.find(q=>q.id===t
 function tdCard(t,i,W,w){ const filled=!!t.text.trim(), q=filled?t3Quest(t,w):null, r=!filled?'C':t.done&&day(curDay).top3.every(x=>x.done)?'L':q?'E':'R', art=(PXW['cart_'+(T3_ART[t.track]||'main')]||{}).src||'';
   const area=T[t.track]?T[t.track].name.split(' ')[0].toUpperCase():['MONEY','BUILD','LIFE'][i];
   return `<div class="tc r-${r} ${pxc('card2_'+r)} ${t.done?'done':''} ${filled?'':'empty'}" data-hold="t3:${i}" role="button" tabindex="0" onclick="${filled?`toggleTop3(${i})`:`t3Edit(${i})`}" aria-label="${filled?(t.done?'Undo ':'Play ')+esc(t.text):'Write card '+(i+1)}">
-    <span class="tc-g num">${t.done?'✓':RULES.mainP}</span><span class="tc-n">${area}</span>
+    <span class="tc-g num">${t.done?'✓':RULES.mainP}</span><i class="tc-cb" aria-hidden="true"></i><span class="tc-n">${area}</span>
     <span class="tc-a">${art?`<img src="${art}" alt="">`:''}</span>${t.done?'<b class="tc-st">PLAYED</b>':''}
     <span class="tc-x ${t.when?'w':''}"><span>${filled?esc(t.text):`<i>${['Money move','Build','Life'][i]}</i>`}</span>${t.when?`<small>⏱ ${esc(t.when)}</small>`:''}</span>
     <span class="tc-p">${q?'→ '+esc(String(q.text).replace(/\s*\(.*\)$/,'')):filled?'+ link a quest':'tap to write'}</span>
@@ -7572,7 +7630,7 @@ function wbBoss(w,left){ const B=(()=>{ try { return wkBoss(w); } catch(e){ retu
   return `<button class="wb-boss td1 ${B.dead?'dead':''}" ${live?'onclick="vsFight()"':''} aria-label="${esc(B.n)}"><img src="${bigStill(B.k)||''}" alt=""><span class="wb-bt"><b>${esc(String(B.n).toUpperCase())}</b>${B.armor&&!B.dead?`<i class="wb-arm">${[...Array(B.armor)].map((_,k)=>`<u class="${k<B.armorLeft?'on':''}"></u>`).join('')}</i>`:''}<i class="wb-hp"><u style="width:${Math.round(pct*100)}%"></u><em class="num">${B.dead?'BEATEN':Math.round(B.hp)+' HP'}</em></i>${week(w).weak&&!B.dead?`<small class="wb-wk">WEAKNESS · ${esc(week(w).weak)}</small>`:''}<small>${B.dead?'Down this week. Everything now is bonus.':left?`${left} quest${left===1?'':'s'} left before Sunday${live?' · tap to fight':''}`:'Every quest done. Finish it.'}</small></span></button>`; }
 function wbDays(days){ return `<div class="wb-days td1">${days.map((k,j)=>{ const on=dayActive(k); return `<button class="${on?'on':''}" onclick="curDay='${k}';go('today')"><small>${'MTWTFSS'[j]}</small><b class="num">${on?'✓':parseD(k).getDate()}</b></button>`; }).join('')}</div>`; }
 function wbCard(w,x){ const r=x.done?'L':x.cue?'E':'R', art=(PXW['cart_'+(T3_ART[x.i.track]||'main')]||{}).src||'', area=(TRACKS.find(t=>t.key===x.i.track)||{}).name||x.i.track||'quest', big=x.t>8;
-  return `<div role="button" tabindex="0" class="wb-c tc r-${r} ${x.done?'done':''} ${pxc('card2_'+r)}" onclick="toggleInit('${w}','${x.i.id}')" aria-label="${esc(x.txt)}"><span class="tc-n">${esc(String(area).toUpperCase())}</span><span class="tc-a">${art?`<img src="${art}" alt="">`:''}</span>${x.done?'<b class="tc-st">CLEARED</b>':''}<span class="tc-x"><span>${esc(x.txt)}</span>${x.cue?`<small>${esc(x.cue)}</small>`:''}</span><span class="wb-pp">${big?`<em class="num">${Math.round(x.n*10)/10}/${x.t}</em>`:[...Array(Math.max(1,x.t))].map((_,k)=>`<i class="${k<x.n||x.done?'f':''}"></i>`).join('')}</span></div>`; }
+  return `<div role="button" tabindex="0" class="wb-c tc r-${r} ${x.done?'done':''} ${pxc('card2_'+r)}" onclick="toggleInit('${w}','${x.i.id}')" aria-label="${esc(x.txt)}"><i class="tc-cb" aria-hidden="true"></i><span class="tc-n">${esc(String(area).toUpperCase())}</span><span class="tc-a">${art?`<img src="${art}" alt="">`:''}</span>${x.done?'<b class="tc-st">CLEARED</b>':''}<span class="tc-x"><span>${esc(x.txt)}</span>${x.cue?`<small>${esc(x.cue)}</small>`:''}</span><span class="wb-pp">${big?`<em class="num">${Math.round(x.n*10)/10}/${x.t}</em>`:[...Array(Math.max(1,x.t))].map((_,k)=>`<i class="${k<x.n||x.done?'f':''}"></i>`).join('')}</span></div>`; }
 
 /* b376: Season = season pass. Boss bar (key results hit / needed, tap → the finale), a chest per week (won / escaped / now / ahead),
    objectives as rows with a ring and pace, then plan-next-season and Season Close. Tap an objective → its key results. */
@@ -8488,7 +8546,7 @@ function cerVilOpts(R){ const P=weekShift(R,1), m=weekMonday(P), out=[];
   return out.map((x,i)=>({...x, tier:i===0?'hard':i<3?'mid':'easy'})); }
 function cerChip(L,cls){ return `<i class="${cls||''}">${L}</i>`; }
 function cerCard(text,track,r,extra=''){ const a=(PXW['cart_'+(T3_ART[track]||'main')]||{}).src||'', n=(TRACKS.find(t=>t.key===track)||{}).name||track||'';
-  return `<div class="wb-c tc r-${r} ${pxc('card2_'+r)}"><span class="tc-n">${esc(String(n).toUpperCase())}</span><span class="tc-a">${a?`<img src="${a}" alt="">`:''}</span><span class="tc-x"><span>${esc(text)}</span></span>${extra}</div>`; }
+  return `<div class="wb-c tc r-${r} ${pxc('card2_'+r)}"><i class="tc-cb" aria-hidden="true"></i><span class="tc-n">${esc(String(n).toUpperCase())}</span><span class="tc-a">${a?`<img src="${a}" alt="">`:''}</span><span class="tc-x"><span>${esc(text)}</span></span>${extra}</div>`; }
 function cerRender(){
   let m=document.getElementById('cer'); if (!m){ m=document.createElement('div'); m.id='cer'; m.setAttribute('role','dialog'); m.setAttribute('aria-label','Sunday review'); (document.getElementById('app')||document.body).appendChild(m); }
   const R=rsW, P=weekShift(R,1), wk=ensureWeek(R), rv=wk.review, [act,kind]=CER_STEPS[cerI], n=+R.split('-W')[1];
@@ -12066,12 +12124,12 @@ window.tegaReminders = function(){ const out=[]; prepUpcoming(14).forEach((e,i)=
   const now=new Date(), mk=(k,h,mi)=>{ const [y,m,d]=k.split('-').map(Number); return new Date(y,m-1,d,h,mi||0,0); }, add=(id,title,body,at)=>{ if (at>now) out.push({id,title,body,at}); };
   try { BILLS.filter(b=>!b.auto).forEach((b,i)=>{ const due=billNext(b.day), paid=billPaidThisCycle(b); if (paid) return; const amt=S.money.s[b.key]; add(5100+i*2,`${b.icon} ${b.name} due ${daysBetween(TODAY,due)<=1?'tomorrow':'in 2 days'}`,`${amt?money0(amt)+' · ':''}${b.who} · not on autopay`,mk(addDays(due,-2),10)); add(5101+i*2,`${b.icon} ${b.name} is due today`,`${amt?money0(amt)+' · ':''}pay ${b.who} by hand`,mk(due,9,30)); }); } catch(e){}
   try { (S.money.checks||[]).filter(c=>c.got && (c.gotOn||c.d)>=addDays(TODAY,-3)).forEach((c,i)=>{ let mv=[]; try { mv=openMoves(c); } catch(e){} if (!mv.length) return; const tax=Math.round(c.amt*.322); add(5200+i,`💵 ${money0(c.amt)} landed — split it`,`Move ${money0(tax)} to the Tax Buffer, then tick it off`,new Date(Math.max(now.getTime()+60e3, mk(TODAY,12).getTime()))); }); } catch(e){}
-  try { for (let i=0;i<7;i++){ const k=addDays(TODAY,i), dw=parseD(k).getDay(); if ((dw===2||dw===5) && !(S.logs||[]).some(l=>l.kind==='post'&&l.d===k)) add(5300+i,'📱 Post day','Tuesday and Friday are post days — one clip is enough',mk(k,12)); } } catch(e){}
-  try { const su=(S.gym||{}).setup||{}, n=su.days||3, wc=gWeekCount(), dow=(parseD(TODAY).getDay()+6)%7, need=n-wc, left=7-dow; if (need>0 && !(S.gym.sessions||[]).some(x=>x.d===TODAY)) add(5400,'💪 Gym today?',`${wc}/${n} this week · ${left} day${left===1?'':'s'} left`,mk(TODAY,17,30)); } catch(e){}
-  try { for (let i=0;i<3;i++){ const k=addDays(TODAY,i); if (!yogaDoneOn(k)) add(5500+i,'🌙 Night stretch',`${Math.round(yogaSecs('wind')/60)} min of yoga before bed${yogaStreak()?` · keep the ${yogaStreak()}-night streak`:''}`,mk(k,21,30)); } } catch(e){}
-  try { const d=S.days[TODAY]||{}, done=Object.values(d.habits||{}).filter(Boolean).length; if (done<3) add(5500,'🌙 Habits check',`${done}/${S.habits.length} done today — a quick one still counts`,mk(TODAY,20,30)); } catch(e){}
+  if (!a11y('quiet')) try { for (let i=0;i<7;i++){ const k=addDays(TODAY,i), dw=parseD(k).getDay(); if ((dw===2||dw===5) && !(S.logs||[]).some(l=>l.kind==='post'&&l.d===k)) add(5300+i,'📱 Post day','Tuesday and Friday are post days — one clip is enough',mk(k,12)); } } catch(e){}
+  if (!a11y('quiet')) try { const su=(S.gym||{}).setup||{}, n=su.days||3, wc=gWeekCount(), dow=(parseD(TODAY).getDay()+6)%7, need=n-wc, left=7-dow; if (need>0 && !(S.gym.sessions||[]).some(x=>x.d===TODAY)) add(5400,'💪 Gym today?',`${wc}/${n} this week · ${left} day${left===1?'':'s'} left`,mk(TODAY,17,30)); } catch(e){}
+  if (!a11y('quiet')) try { for (let i=0;i<3;i++){ const k=addDays(TODAY,i); if (!yogaDoneOn(k)) add(5500+i,'🌙 Night stretch',`${Math.round(yogaSecs('wind')/60)} min of yoga before bed${yogaStreak()?` · keep the ${yogaStreak()}-night streak`:''}`,mk(k,21,30)); } } catch(e){}
+  if (!a11y('quiet')) try { const d=S.days[TODAY]||{}, done=Object.values(d.habits||{}).filter(Boolean).length; if (done<3) add(5500,'🌙 Habits check',`${done}/${S.habits.length} done today — a quick one still counts`,mk(TODAY,20,30)); } catch(e){}
   try { const L=(S.gym||{}).live; if (L) add(5600,'💪 Workout still open',`Started ${new Date(L.t0).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})} — finish or discard it`,new Date(Math.max(L.t0+2*3600e3, now.getTime()+60e3))); } catch(e){}
-  try { for (const n of npcNudges()) add(n.id, n.title, n.body, n.at); } catch(e){}   // b360: the game's characters talk, two a day at most
+  if (!a11y('quiet')) try { for (const n of npcNudges()) add(n.id, n.title, n.body, n.at); } catch(e){}   // b360: the game's characters talk, two a day at most
   for (const r of out){ const id=r.id; r.go = id>=5700?'city':id<5100?'model':id<5200?'money/bills':id<5300?'money/waterfall':id<5400?'content':id<5500?'gym':id<5600?'today':'gym'; r.act = id>=5300&&id<5400?'post':id>=5500&&id<5600?'today':''; }
   return out; };
 // actions pressed on a notification (Done / Snooze / Log it) arrive here from the phone
@@ -12152,6 +12210,16 @@ function postDel(id){ const b=document.getElementById('pe-del'); if(Date.now()-p
   if (l && l.a==='Instagram collab' && S.ig) S.ig.posts=(S.ig.posts||[]).filter(p=>!(p.collab&&p.ts===l.d&&(!l.b||p.link===l.b.split('?')[0])));
   gSheetClose(); commit({skipXp:true}); toast('Post removed'); }
 
+
+/* b389: Easier to use — five one-tap switches, kept on this phone. Bigger text uses the app's text size; quiet mode mutes sounds, vibration and the game's nudges (bills and bookings still remind you). */
+const A11Y=[['big','Bigger text','Messages and labels one size up'],['hc','High contrast','Brighter text, stronger borders'],['cb','Colour-blind rarities','Shapes on card frames: ● common ▲ rare ◆ epic ★ legend'],['rm','Reduce motion','Stops the animations (also follows your iPhone)'],['quiet','Quiet mode','No sounds, no vibration, no game nudges']];
+function a11y(k){ try { return localStorage.getItem('tega-a11y-'+k)==='1'; } catch(e){ return false; } }
+function a11yApply(){ const h=document.documentElement; for (const [k] of A11Y) h.classList.toggle('a11y-'+k, a11y(k)); }
+function a11ySet(k){ const on=!a11y(k); try { localStorage.setItem('tega-a11y-'+k, on?'1':'0'); } catch(e){}
+  if (k==='big'){ try { localStorage.setItem('tega-zoom', on?'1.1':'1'); } catch(e){} try { zoomApply(); } catch(e){} }
+  a11yApply(); try { if (window.TegaNative && k==='quiet') { const A=a11y('quiet'); window.tegaQuiet=A; } } catch(e){} render(); }
+function a11yCard(){ return `<div class="card sec a11y-card"><div class="hdr"><h2>Easier to use</h2></div><div class="a11y-l">${A11Y.map(([k,t,d])=>`<button class="a11y-r ${a11y(k)?'on':''}" onclick="a11ySet('${k}')" role="switch" aria-checked="${a11y(k)}"><span><b>${t}</b><small>${d}</small></span><i><u></u></i></button>`).join('')}</div></div>`; }
+(()=>{ try { a11yApply(); const v=navigator.vibrate?.bind(navigator); if (v) navigator.vibrate=(...x)=>a11y('quiet')?false:v(...x); } catch(e){} })();
 /* ===================== Goals that fill themselves: every KR and weekly goal can point at a real source in the app ===================== */
 const yRange = y => [y+'-01-01', y+'-12-31'];
 const wRange = w => { const d=weekDays(w); return [d[0], d[6]]; };
@@ -14563,16 +14631,30 @@ function pfFrame(k){ (R_().pf ||= {pins:[]}).frame=k; commit({skipXp:true}); pro
 function pfPin(id){ const P=(R_().pf ||= {pins:[]}), L=(P.pins ||= []), k=c=>(c).replace(/'/g,''), i=L.findIndex(x=>k(x)===id); if (i>=0) L.splice(i,1); else { const c=trophyCards().got.find(c=>k(c.t+'|'+c.d)===id); if (!c) return; L.unshift(c.t+'|'+c.d); L.splice(3); } commit({skipXp:true}); profileOpen(); }
 function titleWear(i){ const t=(titlesAll().filter(x=>x[2])[i]||[])[0]; if (!t) return; const R=R_(); R.title=R.title===t?'':t; commit({skipXp:true}); profileOpen(); }
 
-/* b388: the level road — what each level unlocks. Nothing you already use is ever locked; features not built yet say "coming". */
-const LV_ROAD=[[1,'Today, Week, Season, Year, 5-Year and the Sunday review',1],[5,'Blue card frame',1],[5,'Hand +1 card',1],[8,'Card backs',0],[9,'Rest-day fishing',0],[10,'Hand +1 card',1],[10,'Your class, from your top two stats',0],[12,'Crafting from duplicate cards',0],[14,'A pet that grows with your streak',0],[15,'Purple card frame',1],[15,'Hand +1 card',1],[16,'Card duels against NPCs',0],[18,'Secret card slot',0],[20,'Hand +1 card',1],[20,'Gear with real effects',0],[25,'Hand +1 card',1],[30,'Gold card frame',1],[30,'Hand +1 card',1],[50,'Max level · Legend',1]];
-function levelRoadOpen(){ const xp=computeXP(), lv=levelFor(xp), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:clamp((xp-lo)/Math.max(1,hi-lo),0,1);
-  const next=LV_ROAD.find(r=>r[0]>lv), rows=[]; let me=false;
-  for (const [l,t,b] of LV_ROAD){ if (!me && l>lv){ rows.push(`<div class="lr-r me"><i class="lr-g">${lv}</i><span>★ You are here</span></div>`); me=true; }
-    const have=l<=lv, nx=next&&l===next[0]; rows.push(`<div class="lr-r ${have?'have':nx?'next':''}"><i class="lr-g">${l}</i><span>${have?'✓ ':nx?'⏭ ':'🔒 '}${esc(t)}${b?'':'<em>coming</em>'}</span>${nx&&t===next[1]?`<small>${(xpForLevel(l)-xp).toLocaleString()} XP to go</small>`:''}</div>`); }
-  if (!me) rows.push(`<div class="lr-r me"><i class="lr-g">${lv}</i><span>★ You are here</span></div>`);
-  gSheet(`<div class="lr td1"><div class="lr-hd"><span class="cs-gem"><small>LV</small><b class="num">${lv}</b></span><span class="lr-xp"><b>${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</b><i><u style="width:${Math.round(pct*100)}%"></u></i><small class="num">${lv>=MAXLVL?'MAX LEVEL':`${(hi-xp).toLocaleString()} XP to level ${lv+1}`}</small></span></div>
-    <p class="lr-n">Nothing you already use gets locked — new things wait for a level.</p><div class="lr-road">${rows.join('')}</div>
-    <button class="lr-c" onclick="gSheetClose();charGo('overview')">YOUR CHARACTER ›</button></div>`); }
+/* b388→b390: THE LEVEL ROAD — a full-screen journey: you, your level, the next unlock as a showcase card, then the road of every unlock.
+   Nothing you already use is ever locked; features not built yet show as silhouettes marked COMING. */
+const LV_ROAD=[[1,'The whole game',1,'b:home','Today, Week, Season, Year, 5-Year, Sunday review'],[5,'Blue card frame',1,'f:R','Your portrait and cards wear blue'],[5,'Hand +1',1,'p:cardback','Hold one more card in a fight'],[8,'Card backs',0,'p:cardback','Pick the back of every card'],[9,'Rest-day fishing',0,'e:🎣','A calm mini-game for rest days'],[10,'Hand +1',1,'p:cardback','Hold one more card'],[10,'Your class',0,'p:st_str','From your top two stats, with an ability'],[12,'Crafting',0,'p:ck_bench','Turn duplicate cards into better ones'],[14,'A pet',0,'e:🐾','Grows with your streak'],[15,'Purple card frame',1,'f:E','Your portrait and cards wear purple'],[15,'Hand +1',1,'p:cardback','Hold one more card'],[16,'Card duels',0,'b:place_arena','Duel the city’s NPCs with your deck'],[18,'Secret card slot',0,'p:cardback','A card nobody knows about'],[20,'Hand +1',1,'p:cardback','Hold one more card'],[20,'Gear with real effects',0,'p:ck_gym','Equip items that change your cards'],[25,'Hand +1',1,'p:cardback','Hold one more card'],[30,'Gold card frame',1,'f:L','The legendary frame'],[30,'Hand +1',1,'p:cardback','Hold one more card'],[50,'Legend',1,'p:trophy','Max level']];
+function lrArt(a){ const [t,k]=a.split(':'); if (t==='b') return `<img src="${bldSrc(k)}" alt="">`; if (t==='p') return PXW[k]?`<img src="${PXW[k].src}" alt="">`:''; if (t==='e') return `<b class="lr-e">${k}</b>`;
+  if (t==='f') return PXW['card2_'+k]?`<img class="lr-fr" src="${PXW['card2_'+k].src}" alt="">`:''; return ''; }
+function levelRoadOpen(){ const xp=computeXP(), lv=levelFor(xp), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:clamp((xp-lo)/Math.max(1,hi-lo),0,1), segs=Math.round(pct*20);
+  const next=LV_ROAD.find(r=>r[0]>lv && r[2]) || LV_ROAD.find(r=>r[0]>lv), toNext=next?Math.max(0,xpForLevel(next[0])-xp):0;
+  const groups=[...new Set(LV_ROAD.map(r=>r[0]))]; let side=0, placed=false;
+  const node=(l,items)=>{ const have=l<=lv, isNext=next&&l===next[0]; side^=1;
+    return `<div class="lr-row ${side?'l':'r'} ${have?'have':isNext?'next':'lock'} ${[10,20,30,50].includes(l)?'big':''}"><span class="lr-node"><i>${l}</i></span><div class="lr-items">${items.map(([,t,b,a,d])=>`<div class="lr-it ${b?'':'soon'}"><span class="lr-ic">${lrArt(a)}${!have&&!b?'<em>?</em>':''}</span><span class="lr-tx"><b>${esc(t)}</b><small>${esc(d)}</small>${b?'':'<u>COMING</u>'}</span></div>`).join('')}</div></div>`; };
+  const rows=[]; for (const l of groups){ if (!placed && l>lv){ rows.push(`<div class="lr-row me"><span class="lr-node"><i class="lr-av">${(()=>{ try { return meArt(44); } catch(e){ return ''; } })()}</i></span><div class="lr-items"><div class="lr-you">YOU ARE HERE · LV ${lv}</div></div></div>`); placed=true; } rows.push(node(l, LV_ROAD.filter(r=>r[0]===l))); }
+  if (!placed) rows.push(`<div class="lr-row me"><span class="lr-node"><i class="lr-av">${(()=>{ try { return meArt(44); } catch(e){ return ''; } })()}</i></span><div class="lr-items"><div class="lr-you">YOU ARE HERE · LV ${lv}</div></div></div>`);
+  const done=groups.filter(l=>l<=lv).length, litPct=Math.round(rows.findIndex(r=>/lr-row me/.test(r))/Math.max(1,rows.length-1)*100);
+  let m=document.getElementById('lvr'); if (!m){ m=document.createElement('div'); m.id='lvr'; m.setAttribute('role','dialog'); m.setAttribute('aria-label','Level road'); (document.getElementById('app')||document.body).appendChild(m); }
+  m.innerHTML=`<div class="lvr-in"><button class="lvr-x" onclick="document.getElementById('lvr').remove()" aria-label="Close">✕</button>
+    <div class="lvr-kick">THE LEVEL ROAD</div>
+    <div class="lvr-hero"><div class="lvr-pf hud-pic fr-${frTier(lv)}">${(()=>{ try { return charAnim(96)||meArt(96); } catch(e){ return ''; } })()}</div>
+      <div class="lvr-id"><span class="lvr-gem"><small>LV</small><b class="num">${lv}</b></span><b class="lvr-t">${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</b>
+        <i class="lvr-xp">${[...Array(20)].map((_,k)=>`<u class="${k<segs?'f':''}"></u>`).join('')}</i><small class="num">${lv>=MAXLVL?'MAX LEVEL':`${(hi-xp).toLocaleString()} XP to level ${lv+1}`}</small></div></div>
+    ${next?`<div class="lvr-next"><div class="lvr-nk">NEXT UNLOCK · LV ${next[0]}</div><div class="lvr-card"><span class="lvr-cf" style="background-image:url(${(PXW.card2_E||{}).src||''})"><span class="lvr-ca">${lrArt(next[3])}</span><b>${esc(next[1].toUpperCase())}</b></span></div><div class="lvr-nt"><b>${esc(next[4])}</b><span class="num">${toNext.toLocaleString()} XP to go</span>${next[2]?'':'<u>COMING</u>'}</div></div>`:''}
+    <div class="lvr-sum"><span><b class="num">${done}</b> of ${groups.length} stops reached</span><span>nothing you use is ever locked</span></div>
+    <div class="lvr-road" style="--lit:${litPct}%">${rows.join('')}</div>
+    <button class="lvr-go" onclick="document.getElementById('lvr').remove();charGo('overview')">YOUR CHARACTER ›</button></div>`;
+  setTimeout(()=>{ try { const me=m.querySelector('.lr-row.me'), sc=m.querySelector('.lvr-in'); if (me&&sc) sc.scrollTo({top:Math.max(0,me.offsetTop-sc.clientHeight*.55),behavior:'smooth'}); } catch(e){} }, 900); }
 /* ===================== b349: the game — one rules table, an action stream, the weekly / season / yearly ladder =====================
    Every log in the app is an action with an area and a power (the action table below). XP is paid by the action itself (unchanged);
    the card is the action's second life: you play it against this week's villain. Money goals are money quests, not bosses. */
@@ -16087,7 +16169,7 @@ function vSettings(){ const sk=document.documentElement.getAttribute('data-skin'
     <button class="check ${lockOn()?'on':''}" style="width:100%" onclick="lockSet(${!lockOn()})"><div class="box">${lockOn()?'✓':''}</div><div class="txt">Face ID to open the app</div></button>
     <button class="check ${hwOn()?'on':''}" style="width:100%;margin-top:8px" onclick="hwSet(${!hwOn()})"><div class="box">${hwOn()?'✓':''}</div><div class="txt">Save workouts to Apple Health</div></button>
     <button class="check ${(()=>{ try { return localStorage.getItem('tega-cal')!=='off'; } catch(e){ return true; } })()?'on':''}" style="width:100%;margin-top:8px" onclick="calSet(${(()=>{ try { return localStorage.getItem('tega-cal')==='off'; } catch(e){ return false; } })()})"><div class="box">${(()=>{ try { return localStorage.getItem('tega-cal')!=='off'; } catch(e){ return true; } })()?'✓':''}</div><div class="txt">Put bookings and deadlines in my iPhone calendar</div></button></div>` : '';
-  return `${dataCard()}${syncCard()}${reportCard()}${sfxCard()}${aiCard()}${fixCard()}${holdTrashCard()}${sageCard()}<div class="card sec"><div class="hdr"><h2>Appearance</h2></div><div class="seg" style="display:flex">${[['crt','Night CRT'],['classic','Classic'],['auto','Match iPhone']].map(([k,l])=>`<button class="${ap===k?'on':''}" style="flex:1" onclick="apprSet('${k}')">${l}</button>`).join('')}</div>
+  return `${dataCard()}${a11yCard()}${syncCard()}${reportCard()}${sfxCard()}${aiCard()}${fixCard()}${holdTrashCard()}${sageCard()}<div class="card sec"><div class="hdr"><h2>Appearance</h2></div><div class="seg" style="display:flex">${[['crt','Night CRT'],['classic','Classic'],['auto','Match iPhone']].map(([k,l])=>`<button class="${ap===k?'on':''}" style="flex:1" onclick="apprSet('${k}')">${l}</button>`).join('')}</div>
     <div class="tag" style="margin:12px 0 6px">Text size</div><div class="seg" style="display:flex">${[[.9,'S'],[1,'M'],[1.1,'L'],[1.2,'XL']].map(([z,l])=>`<button class="${Math.abs(zm-z)<.01?'on':''}" style="flex:1" onclick="zoomSet(${z})">${l}</button>`).join('')}</div>${sk==='crt'?`<div class="tag" style="margin:12px 0 6px">Character</div>`:''}${sk==='crt'?`<button class="check ${S.pxChar!==false?'on':''}" style="margin-top:10px;width:100%" onclick="pxToggle()"><div class="box">${S.pxChar!==false?'✓':''}</div><div class="txt">Pixel character</div></button>${S.pxChar!==false?`<button class="check ${S.sprite!==false?'on':''}" style="margin-top:8px;width:100%" onclick="sprToggle()"><div class="box">${S.sprite!==false?'✓':''}</div><div class="txt">Animated character</div></button>`:''}`:''}</div>${phone}<div class="card sec"><div class="hdr"><h2>Habits on Today</h2><span class="sub">${S.habits.length} shown</span></div>
     <div class="stack" style="gap:6px">${[...S.habits.map(h=>[h,1]),...(S.habitsOff||[]).map(h=>[h,0])].map(([h,on])=>`<div class="check ${on?'on':''}" onclick="habitRestore('${h.id}',${on?0:1})"><div class="box">${on?'✓':''}</div><div class="txt" style="text-decoration:none;color:var(--fg)">${h.icon} ${esc(h.name)}</div></div>`).join('')}</div>
     <div class="help" style="margin-top:8px">Hidden habits keep all their history.</div></div>${vBackup()}<div class="help sec keep" style="text-align:center">Tega.exe · build ${BUILD}</div>`; }

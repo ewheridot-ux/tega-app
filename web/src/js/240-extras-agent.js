@@ -307,12 +307,12 @@ window.tegaReminders = function(){ const out=[]; prepUpcoming(14).forEach((e,i)=
   const now=new Date(), mk=(k,h,mi)=>{ const [y,m,d]=k.split('-').map(Number); return new Date(y,m-1,d,h,mi||0,0); }, add=(id,title,body,at)=>{ if (at>now) out.push({id,title,body,at}); };
   try { BILLS.filter(b=>!b.auto).forEach((b,i)=>{ const due=billNext(b.day), paid=billPaidThisCycle(b); if (paid) return; const amt=S.money.s[b.key]; add(5100+i*2,`${b.icon} ${b.name} due ${daysBetween(TODAY,due)<=1?'tomorrow':'in 2 days'}`,`${amt?money0(amt)+' · ':''}${b.who} · not on autopay`,mk(addDays(due,-2),10)); add(5101+i*2,`${b.icon} ${b.name} is due today`,`${amt?money0(amt)+' · ':''}pay ${b.who} by hand`,mk(due,9,30)); }); } catch(e){}
   try { (S.money.checks||[]).filter(c=>c.got && (c.gotOn||c.d)>=addDays(TODAY,-3)).forEach((c,i)=>{ let mv=[]; try { mv=openMoves(c); } catch(e){} if (!mv.length) return; const tax=Math.round(c.amt*.322); add(5200+i,`💵 ${money0(c.amt)} landed — split it`,`Move ${money0(tax)} to the Tax Buffer, then tick it off`,new Date(Math.max(now.getTime()+60e3, mk(TODAY,12).getTime()))); }); } catch(e){}
-  try { for (let i=0;i<7;i++){ const k=addDays(TODAY,i), dw=parseD(k).getDay(); if ((dw===2||dw===5) && !(S.logs||[]).some(l=>l.kind==='post'&&l.d===k)) add(5300+i,'📱 Post day','Tuesday and Friday are post days — one clip is enough',mk(k,12)); } } catch(e){}
-  try { const su=(S.gym||{}).setup||{}, n=su.days||3, wc=gWeekCount(), dow=(parseD(TODAY).getDay()+6)%7, need=n-wc, left=7-dow; if (need>0 && !(S.gym.sessions||[]).some(x=>x.d===TODAY)) add(5400,'💪 Gym today?',`${wc}/${n} this week · ${left} day${left===1?'':'s'} left`,mk(TODAY,17,30)); } catch(e){}
-  try { for (let i=0;i<3;i++){ const k=addDays(TODAY,i); if (!yogaDoneOn(k)) add(5500+i,'🌙 Night stretch',`${Math.round(yogaSecs('wind')/60)} min of yoga before bed${yogaStreak()?` · keep the ${yogaStreak()}-night streak`:''}`,mk(k,21,30)); } } catch(e){}
-  try { const d=S.days[TODAY]||{}, done=Object.values(d.habits||{}).filter(Boolean).length; if (done<3) add(5500,'🌙 Habits check',`${done}/${S.habits.length} done today — a quick one still counts`,mk(TODAY,20,30)); } catch(e){}
+  if (!a11y('quiet')) try { for (let i=0;i<7;i++){ const k=addDays(TODAY,i), dw=parseD(k).getDay(); if ((dw===2||dw===5) && !(S.logs||[]).some(l=>l.kind==='post'&&l.d===k)) add(5300+i,'📱 Post day','Tuesday and Friday are post days — one clip is enough',mk(k,12)); } } catch(e){}
+  if (!a11y('quiet')) try { const su=(S.gym||{}).setup||{}, n=su.days||3, wc=gWeekCount(), dow=(parseD(TODAY).getDay()+6)%7, need=n-wc, left=7-dow; if (need>0 && !(S.gym.sessions||[]).some(x=>x.d===TODAY)) add(5400,'💪 Gym today?',`${wc}/${n} this week · ${left} day${left===1?'':'s'} left`,mk(TODAY,17,30)); } catch(e){}
+  if (!a11y('quiet')) try { for (let i=0;i<3;i++){ const k=addDays(TODAY,i); if (!yogaDoneOn(k)) add(5500+i,'🌙 Night stretch',`${Math.round(yogaSecs('wind')/60)} min of yoga before bed${yogaStreak()?` · keep the ${yogaStreak()}-night streak`:''}`,mk(k,21,30)); } } catch(e){}
+  if (!a11y('quiet')) try { const d=S.days[TODAY]||{}, done=Object.values(d.habits||{}).filter(Boolean).length; if (done<3) add(5500,'🌙 Habits check',`${done}/${S.habits.length} done today — a quick one still counts`,mk(TODAY,20,30)); } catch(e){}
   try { const L=(S.gym||{}).live; if (L) add(5600,'💪 Workout still open',`Started ${new Date(L.t0).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})} — finish or discard it`,new Date(Math.max(L.t0+2*3600e3, now.getTime()+60e3))); } catch(e){}
-  try { for (const n of npcNudges()) add(n.id, n.title, n.body, n.at); } catch(e){}   // b360: the game's characters talk, two a day at most
+  if (!a11y('quiet')) try { for (const n of npcNudges()) add(n.id, n.title, n.body, n.at); } catch(e){}   // b360: the game's characters talk, two a day at most
   for (const r of out){ const id=r.id; r.go = id>=5700?'city':id<5100?'model':id<5200?'money/bills':id<5300?'money/waterfall':id<5400?'content':id<5500?'gym':id<5600?'today':'gym'; r.act = id>=5300&&id<5400?'post':id>=5500&&id<5600?'today':''; }
   return out; };
 // actions pressed on a notification (Done / Snooze / Log it) arrive here from the phone
@@ -393,3 +393,13 @@ function postDel(id){ const b=document.getElementById('pe-del'); if(Date.now()-p
   if (l && l.a==='Instagram collab' && S.ig) S.ig.posts=(S.ig.posts||[]).filter(p=>!(p.collab&&p.ts===l.d&&(!l.b||p.link===l.b.split('?')[0])));
   gSheetClose(); commit({skipXp:true}); toast('Post removed'); }
 
+
+/* b389: Easier to use — five one-tap switches, kept on this phone. Bigger text uses the app's text size; quiet mode mutes sounds, vibration and the game's nudges (bills and bookings still remind you). */
+const A11Y=[['big','Bigger text','Messages and labels one size up'],['hc','High contrast','Brighter text, stronger borders'],['cb','Colour-blind rarities','Shapes on card frames: ● common ▲ rare ◆ epic ★ legend'],['rm','Reduce motion','Stops the animations (also follows your iPhone)'],['quiet','Quiet mode','No sounds, no vibration, no game nudges']];
+function a11y(k){ try { return localStorage.getItem('tega-a11y-'+k)==='1'; } catch(e){ return false; } }
+function a11yApply(){ const h=document.documentElement; for (const [k] of A11Y) h.classList.toggle('a11y-'+k, a11y(k)); }
+function a11ySet(k){ const on=!a11y(k); try { localStorage.setItem('tega-a11y-'+k, on?'1':'0'); } catch(e){}
+  if (k==='big'){ try { localStorage.setItem('tega-zoom', on?'1.1':'1'); } catch(e){} try { zoomApply(); } catch(e){} }
+  a11yApply(); try { if (window.TegaNative && k==='quiet') { const A=a11y('quiet'); window.tegaQuiet=A; } } catch(e){} render(); }
+function a11yCard(){ return `<div class="card sec a11y-card"><div class="hdr"><h2>Easier to use</h2></div><div class="a11y-l">${A11Y.map(([k,t,d])=>`<button class="a11y-r ${a11y(k)?'on':''}" onclick="a11ySet('${k}')" role="switch" aria-checked="${a11y(k)}"><span><b>${t}</b><small>${d}</small></span><i><u></u></i></button>`).join('')}</div></div>`; }
+(()=>{ try { a11yApply(); const v=navigator.vibrate?.bind(navigator); if (v) navigator.vibrate=(...x)=>a11y('quiet')?false:v(...x); } catch(e){} })();

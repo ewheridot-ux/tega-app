@@ -205,7 +205,7 @@ function hitDiff(a, b){ const L=[]; let boss=false, crit=false; const sameDay=a.
   /* big moments look big: a kill, loot, a season tier, a 100+ XP move or real money in */
   if (L.some(x=>x.k==='kill'||x.k==='tier') || dx>=100 || dg>=50) setTimeout(confetti,200); else if (crit) try { nat('haptic','heavy'); } catch(e){} }
 /* b338: game sounds — tiny synth blips (no files). Ambient audio session: the silent switch mutes them and music keeps playing. Settings → Sounds. */
-const SFX=(()=>{ let ctx=null; const on=()=>{ try { return localStorage.getItem('tega-sfx')!=='0'; } catch(e){ return true; } };
+const SFX=(()=>{ let ctx=null; const on=()=>{ try { return localStorage.getItem('tega-sfx')!=='0' && localStorage.getItem('tega-a11y-quiet')!=='1'; } catch(e){ return true; } };
   const ac=()=>{ if (!ctx){ const C=window.AudioContext||window.webkitAudioContext; if (!C) return null; try { if (navigator.audioSession) navigator.audioSession.type='ambient'; } catch(e){} try { ctx=new C(); } catch(e){ return null; } } if (ctx.state==='suspended') ctx.resume().catch(()=>{}); return ctx; };
   const tone=(f,t0,dur,type,vol,f2)=>{ const c=ac(); if (!c) return; const o=c.createOscillator(), g=c.createGain(), t=c.currentTime+t0; o.type=type||'square'; o.frequency.setValueAtTime(f,t); if (f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur); g.gain.setValueAtTime(vol||.05,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.03); };
   const P={ xp:()=>{ tone(660,0,.07,'square',.04); tone(990,.06,.1,'square',.04); },
