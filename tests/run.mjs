@@ -1267,6 +1267,13 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
   if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+// b402: no punishment spiral (new-rule weeks) — no +20% after an escape, no stacked heals while you're away, a gold one-time COMEBACK attack (2 Top 3s) when you return after 2+ empty days
+{ const cb = await page.evaluate(() => { const r = {}, R = R_(), af = R.armorFrom; R.armorFrom = THIS_WEEK; const ks = [addDays(TODAY, -1), addDays(TODAY, -2)], keep = JSON.stringify(ks.map(k => S.days[k] || null)), pl = JSON.stringify(R.played || {});
+  for (const k of ks) S.days[k] = {top3: [], habits: {}}; for (const [key, p] of Object.entries(R.played || {})) if (ks.includes(p.on)) delete R.played[key]; window._mVer = (window._mVer || 0) + 1;
+  r.you = !dayYou(ks[0]) && !dayYou(ks[1]); const B = wkBoss(), c = (B.cards || []).find(x => x.cb); r.card = !!c && c.dmg >= 2 * RULES.mainP && c.rar === 'L';
+  const el = document.createElement('div'); if (c) el.innerHTML = btCard(c, 0, 1, B); r.look = !c || (el.querySelector('.btc.cbk') && /COMEBACK/.test(el.querySelector('.btc-s').textContent) && (el.textContent.match(/COMEBACK/g) || []).length === 1);
+  r.noEsc = !String(wkBoss).includes('esc?RULES.escape') ; ks.forEach((k, i) => { const v = JSON.parse(keep)[i]; if (v) S.days[k] = v; else delete S.days[k]; }); R.played = JSON.parse(pl); R.armorFrom = af; window._mVer++; return r; });
+  ok('b402: comeback card after 2 empty days, gold, one COMEBACK label; no escape penalty', Object.values(cb).every(Boolean), JSON.stringify(cb)); }
 // b401: rest is a real card (new-rule weeks) — 7h+ sleep deals 'Slept well', a rest day deals 'Rest day' (one a week); old weeks get neither
 { const rc = await page.evaluate(() => { const r = {}, D = S.days[TODAY], keep = JSON.stringify({c: D.checkin || null, g: D.gentle || 0}), R = R_(), af = R.armorFrom; R.armorFrom = THIS_WEEK;
   D.checkin = {at: '08:00', feel: 3, sleep: 3}; delete D.gentle; window._mVer = (window._mVer || 0) + 1; const A = () => actionsIn(TODAY, TODAY).map(e => e.l);

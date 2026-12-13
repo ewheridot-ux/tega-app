@@ -729,4 +729,10 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 .bt .bt-terc span{display:block!important;margin-top:4px!important;font:15px/1 var(--f-msg)!important;color:#fff!important}
 }
 @layer override{ .wl .wl-go.off{opacity:.5!important;filter:grayscale(1)!important} }
+/* b402 comeback card */
+@layer override{
+.btc.cbk{filter:drop-shadow(0 0 6px #ffd36b) drop-shadow(0 0 1px #fff)!important}
+.btc.cbk.cs-x .btc-s{background:linear-gradient(#ffe48a,#d99a1e)!important;color:#2a1604!important;text-shadow:none!important}
+.btc.cbk .btc-d.kw b{color:#ffd36b!important}
+}
 /* @css-insert: new style blocks go right above this line */
