@@ -647,4 +647,9 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 .cx .cxg-w span.me{margin-top:4px!important;color:var(--c-good)!important}
 .bs-f .bs-pt{display:block!important;font:13px/1 var(--f-msg)!important;color:var(--c-fire)!important;font-style:normal!important;margin-top:2px!important}
 }
+/* b393 next move */
+@layer override{
+.bt .bt-int.nx{background:#120c24e6!important;box-shadow:inset 0 0 0 2px var(--c-magic),0 3px 0 var(--c-ink)!important}
+.bt .bt-int.nx b{color:var(--c-magic)!important}
+}
 /* @css-insert: new style blocks go right above this line */

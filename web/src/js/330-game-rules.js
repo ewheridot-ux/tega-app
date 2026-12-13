@@ -124,10 +124,21 @@ function btCard(c, i, x, B){ const r=c.rar||'C', f=cardFade(c.d), weak=c.st===B.
 
 /* b358: weekly fight, canvas CleanW1–W3. Intent (what it does tonight + how to stop it), bounty (grows when it heals, lost if it escapes),
    a timing ring on every single play (PERFECT ×1.5 · GOOD ×1.2 · MISS ×1), its turn after a heal (BLOCK halves that heal) and its next moves. */
-function btIntent(B){ if (!B||B.dead||!B.live) return null; const playedToday=(B.plays||[]).some(p=>p.on===TODAY);
+/* b393: its next move comes from your log — the weekday you usually skip its stat, counted over the last 8 weeks */
+const WDF=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function vRisk(st){ return rpgC('risk:'+st,()=>{ const a=addDays(TODAY,-56), b=addDays(TODAY,-1), on=new Set(actionsIn(a,b).filter(e=>e.st===st).map(e=>e.d)), R=[0,1,2,3,4,5,6].map(wd=>({wd,hit:0,n:0}));
+  for (let d=a; d<=b; d=addDays(d,1)){ const r=R[parseD(d).getDay()]; r.n++; if (on.has(d)) r.hit++; } return R; }); }
+function vRiskDay(st,d){ const R=vRisk(st), r=R[parseD(d).getDay()], T=R.reduce((x,q)=>x+q.n,0), H=R.reduce((x,q)=>x+q.hit,0); return r.n>=3 && (r.n-r.hit)/r.n>=.5 && T && (r.n-r.hit)/r.n-(T-H)/T>=.15 ? r : null; }
+function vNextMove(B){ if (!B||B.none||B.dead||!B.live) return null; if (B.st==='LUCK'){ const a0=addDays(TODAY,-56), c=[0,0,0,0,0,0,0]; for (const t of (S.money?.budget?.txns||[])) if (t.d>=a0&&t.d<TODAY&&t.amt<0&&t.amt>-15&&!/transfer|payment/i.test(t.desc||'')) c[parseD(t.d).getDay()]++; const N=c.reduce((x,y)=>x+y,0); let bd=null;
+    for (let d=addDays(TODAY,1); d<=B.end; d=addDays(d,1)){ const k=c[parseD(d).getDay()]; if (k>=3 && k>=N/7*1.3 && (!bd||k>c[parseD(bd).getDay()])) bd=d; } if (bd) return {d:bd, wd:parseD(bd).getDay(), swipes:c[parseD(bd).getDay()]}; } const R=vRisk(B.st); let best=null;
+  for (let d=addDays(TODAY,1); d<=B.end; d=addDays(d,1)){ const r=R[parseD(d).getDay()]; if (r.n<3) continue; const miss=r.n-r.hit; if (miss/r.n<.5) continue; if (!best||miss/r.n>best.miss/best.n) best={d, wd:r.wd, miss, n:r.n}; }
+  if (best){ const T=R.reduce((x,r)=>x+r.n,0), H=R.reduce((x,r)=>x+r.hit,0); best.flat=T>0 && best.miss/best.n-(T-H)/T<.15; best.hit=H; best.T=T; if (best.flat) best.d=addDays(TODAY,1), best.wd=parseD(best.d).getDay(); }
+  return best; }
+function btIntent(B){ if (!B||B.dead||!B.live) return null; const playedToday=(B.plays||[]).some(p=>p.on===TODAY), r=vRiskDay(B.st,TODAY), why=r?` · you skip ${B.st} ${r.n-r.hit} of the last ${r.n} ${WDF[r.wd]}s`:'';
   if (B.left<=0) return {ic:'🏃',t:'ESCAPE',stop:'Beat it before midnight'};
-  if (playedToday||wlGentle()) return null; return {ic:'🩸',t:`HEAL +${Math.round(RULES.healPct*100)}%`,stop:'Play a card today'}; }
-function btNext(B){ const L=[]; for (let i=0;i<=Math.min(B.left,6);i++){ const d=addDays(TODAY,i), last=d===B.end; L.push([d,last?'🏃':'🩸',last?'ESCAPE':`HEAL +${Math.round(RULES.healPct*100)}%`,last?'beat it first':'play a card that day']); }
+  if (!playedToday&&!wlGentle()) return {ic:'🩸',t:`HEAL +${Math.round(RULES.healPct*100)}%`,stop:'Play a card today'+why};
+  const M=vNextMove(B); return M?{ic:'👁️',t:`NEXT: ${M.flat?'TOMORROW':WDF[M.wd].toUpperCase()}`,stop:M.swipes?`${M.swipes} small swipes on ${WDF[M.wd]}s in 8 weeks · check the buffer first`:M.flat?`${B.st} on ${M.hit} of the last ${M.T} days · plan one`:`You skip ${B.st} ${M.miss} of the last ${M.n} ${WDF[M.wd]}s · plan one`, nx:1}:null; }
+function btNext(B){ const L=[]; for (let i=0;i<=Math.min(B.left,6);i++){ const d=addDays(TODAY,i), last=d===B.end; const r=vRiskDay(B.st,d)||{}, risk=!last&&!!r.n; L.push([d,last?'🏃':risk?'👁️':'🩸',last?'ESCAPE':`HEAL +${Math.round(RULES.healPct*100)}%`,last?'beat it first':risk?`likely · you skip ${B.st} ${r.n-r.hit}/${r.n} ${WDF[r.wd].slice(0,3)}s`:'play a card that day']); }
   return `<div class="bt-nx"><b>NEXT MOVES · HOW TO STOP THEM</b>${L.slice(0,4).map(([d,ic,t,s])=>`<div><span>${ic}</span><em>${parseD(d).toLocaleDateString('en-US',{weekday:'short'})} · ${t}</em><small>${s}</small></div>`).join('')}</div>`; }
 function btBlock(){ const R=R_(); (R.blocks ||= {})[addDays(TODAY,-1)]=1; commit({skipXp:true}); const B=wkBoss(); btSeen(B); try { sprPlay('hype'); navigator.vibrate?.(30); } catch(e){} toast('🛡️ Blocked — the heal is halved'); fightStart(); }
 const BT_T=1200;
@@ -156,7 +167,7 @@ function fightStart(last){ pxNeed(); const B=wkBoss(); if (B.none) return wkFigh
       ${heal?'<i class="bt-red"></i>':''}${heal&&!B.dead&&!(R_().blocks||{})[addDays(TODAY,-1)]?`<button class="bt-blk" onclick="btBlock()">BLOCK</button>`:''}${PXW.arena_forest&&arenaKey(B)==='arena_forest'?[12,34,58,80].map((l,i)=>`<i class="bt-leaf" style="left:${l}%;animation-delay:${i*1.3}s"></i>`).join(''):''}</div>
       <div class="bt-box foe ${pxc('ui_hpbox')}"><div class="bt-bh"><b>${vn}</b><span>${esc(B.st)}</span><button class="bt-cx" onclick="codexOpen('${B.st}')" aria-label="Codex">📖</button></div>${B.armor?`<div class="bt-arm">${[...Array(B.armor)].map((_,k)=>`<i class="${k<B.armorLeft?'on':''}"></i>`).join('')}</div>`:''}<div class="bt-bar"><em>HP</em><i><u style="--from:${Math.round((L?L.from:B.pct)*100)}%;width:${Math.max(B.dead?0:1,Math.round(B.pct*100))}%"></u></i></div><div class="bt-bf"><span>${B.dead?'BEATEN':heal?'HEALED':B.esc?'ESCAPED +20%':`${B.left}D LEFT`}</span><b class="num">${Math.round(B.hp)}/${B.max}</b></div></div>
       ${B.dead||!B.live?'':`<div class="bt-bty ${pxc('ui_btn_dark')}">${pxImg('chest_E','bt-bi')}<span><small>${B.heals&&B.w>=(R_().bountyFrom||'')?`BOUNTY +${10*B.heals} · IT GREW`:'BOUNTY'}</small><b>+${B.bounty} XP + chest</b></span></div>`}
-      ${(()=>{ const I=btIntent(B); return I&&!heal?`<div class="bt-int"><b>${I.ic} TONIGHT: ${I.t}</b><span>${I.stop}</span></div>`:''; })()}
+      ${(()=>{ const I=btIntent(B); return I&&!heal?`<div class="bt-int ${I.nx?'nx':''}"><b>${I.ic} ${I.nx?'':'TONIGHT: '}${I.t}</b><span>${I.stop}</span></div>`:''; })()}
       <div class="bt-box me ${pxc('ui_hpbox')}"><div class="bt-bh"><b>${me}</b><span>Lv${lv}</span></div><div class="bt-bar ch"><em>CH</em><i><u style="width:${Math.round(hn/hN*100)}%"></u></i></div><div class="bt-bf"><span>${hn}/${hN} DAILIES</span><b class="num">×${x.toFixed(1)}</b></div></div>
     </div>
     <div class="bt-dlg ${pxc('ui_dialog')}" aria-live="polite">${msg}<i>▼</i></div>

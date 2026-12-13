@@ -1267,6 +1267,14 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
   if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+// b393: the villain's next move comes from your log — the weekday you usually skip its stat (or, for the Leak, the day your small swipes land); flat history says so plainly; never 'TONIGHT: NEXT'
+{ const nm = await page.evaluate(async () => { const r = {}, real = window.vRisk, B0 = wkBoss(), B = {...B0, st: 'STR', live: true, dead: false, none: 0, left: 5, end: addDays(TODAY, 5), plays: [{on: TODAY}]}, wdT = (parseD(TODAY).getDay() + 2) % 7;
+  window.vRisk = st => [0,1,2,3,4,5,6].map(wd => ({wd, hit: wd === wdT ? 1 : 7, n: 8})); const I = btIntent(B); r.weekday = !!I && I.nx && I.t === 'NEXT: ' + WDF[wdT].toUpperCase() && I.stop.includes('7 of the last 8');
+  window.vRisk = st => [0,1,2,3,4,5,6].map(wd => ({wd, hit: 4, n: 8})); const F = btIntent(B); r.flat = !!F && F.t === 'NEXT: TOMORROW' && F.stop.includes('28 of the last 56'); window.vRisk = real;
+  const L = btIntent({...B, st: 'LUCK'}); r.luck = !L || /small swipes|LUCK on/.test(L.stop);
+  window.__noIntro = true; window.__wkR = window.wkBoss; window.wkBoss = w => ({...window.__wkR(w), left: 5, end: addDays(TODAY, 5), plays: [{on: TODAY}]}); vsFight(); await new Promise(z => setTimeout(z, 300));
+  r.noDouble = !(document.querySelector('.bt-int')?.textContent || '').includes('TONIGHT: NEXT'); window.wkBoss = window.__wkR; document.querySelector('.bt')?.remove(); go('today'); return r; });
+  ok('b393: next move from your log — weekday you skip it, flat history, Leak swipes', Object.values(nm).every(Boolean), JSON.stringify(nm)); }
 // b392: the field guide entry — pattern, MET/BEATEN/GOT AWAY, what it says, when it shows up from your own log, what beats it; every villain named (silhouette until met)
 { const fg = await page.evaluate(async () => { const r = {}; for (const st of CODEX_ORDER) { codexOpen(st); await new Promise(z => setTimeout(z, 60)); const g = document.querySelector('#g-sheet .cx'); const V = villain(st);
     r[st] = !!g && g.querySelector('.cxg-tag')?.textContent.includes(vPat(V.k).toUpperCase()) && g.querySelectorAll('.cx-st span').length === 4 && !!g.querySelector('.cxg-say p')?.textContent.trim() && g.querySelectorAll('.cxg-sc>div').length >= 1 && g.querySelectorAll('.cxg-w span').length >= 1 && !g.textContent.includes('???') && g.scrollWidth <= innerWidth + 1; gSheetClose(); }
