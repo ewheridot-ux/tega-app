@@ -1267,6 +1267,13 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
   if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+// b398: the Attack gem carries its damage (no separate badge); a powered card (synergy) gets green rays, a green number and a green rule panel — nothing covers the art
+{ const pg = await page.evaluate(() => { const r = {}, R = R_(), af = R.armorFrom; R.armorFrom = THIS_WEEK; window._mVer = (window._mVer || 0) + 1; const B = wkBoss(), c = wkHand(B).find(x => x.ty === 'attack');
+  if (!c) { R.armorFrom = af; window._mVer++; return {skip: true}; } const el = document.createElement('div'); el.innerHTML = btCard(c, 0, 1, {...B, syn: {x: 1}}) + btCard(c, 0, 1, {...B, syn: {x: 1.25, rested: true}});
+  const [a, b] = el.querySelectorAll('.btc'); r.numInGem = !!a.querySelector('.ctg svg text') && !a.querySelector('.btc-p'); r.plain = !a.classList.contains('syn') && !a.querySelector('.ctg.syn');
+  r.powered = b.classList.contains('syn') && !!b.querySelector('.ctg.syn') && +b.querySelector('.ctg svg text').textContent > +a.querySelector('.ctg svg text').textContent && /RESTED/.test(b.querySelector('.btc-d').textContent);
+  R.armorFrom = af; window._mVer++; return r; });
+  ok('b398: number gem + powered cards', Object.values(pg).every(Boolean), JSON.stringify(pg)); }
 // b397: synergies (new-rule weeks) — RESTED: Attack the day after a Rest +25%; SECOND WIND: first Attack after a hard day (energy ≤1) +50%; shown on the card, no new boxes
 { const sy = await page.evaluate(() => { const r = {}, y = addDays(TODAY, -1), D = (S.days[y] ||= {top3: [], habits: {}}), keep = JSON.stringify(D.checkin || null);
   const at = {on: TODAY, t: 5, c: {ty: 'attack'}}, rs = {on: y, t: 1, c: {ty: 'rest'}}; D.checkin = {at: '09:00', feel: 3};
