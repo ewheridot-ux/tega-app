@@ -342,7 +342,7 @@ function vEvolve(){
   if (stMode==='settings' && (setTab==='build'||setTab==='custom')){ chTab='look'; chMode=setTab; stMode='progress'; setTab='app'; }
   if (stMode==='settings' && setTab==='trophies'){ chTab='collection'; stMode='progress'; setTab='app'; }
   if (!['progress','settings'].includes(stMode)) stMode='progress';
-  if (stMode==='settings') return `<div class="row between sec" style="margin-bottom:6px"><button class="linkbtn" onclick="stMode='progress';render();window.scrollTo(0,0)">‹ Character</button><span class="tag">Settings</span></div>`+vSettings();
+  if (stMode==='settings') return `<div class="row between sec" style="margin-bottom:6px"><button class="linkbtn" onclick="stMode='progress';render();window.scrollTo(0,0)">‹ Character</button><span class="st-hd">${bldSrc('place_vault')?`<img class="pb-bld sm" src="${bldSrc('place_vault')}" alt="">`:''}<span class="tag">Settings</span></span></div>`+vSettings();
   if (chTab==='collection') chTab='world'; if (!['overview','skills','look','world'].includes(chTab)) chTab='overview';
   const pts=ptsFree(), T=[['overview','Overview'],['skills',`Skills${pts?` <i class="ch-tp">${pts}</i>`:''}`],['look','Look'],['world','World']]; if (chTab==='collection') chTab='world';
   const seg=`<div class="seg sec ch-tabs" role="tablist" style="display:flex;width:100%;overflow:hidden">${T.map(([k,l])=>`<button role="tab" aria-selected="${chTab===k}" class="${chTab===k?'on':''}" style="flex:1 1 auto;min-width:0;padding:9px 4px;font-size:12px" onclick="chTab='${k}';render();window.scrollTo(0,0)">${l}</button>`).join('')}</div>`;

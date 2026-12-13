@@ -1267,6 +1267,11 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
   if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+// b387: every page is a place — its building sits in the existing header (no second name)
+{ const bl = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
+  for (const v of ['week', 'quarter', 'year', 'vision']) { go(v); await w(120); const h = document.querySelector('#view .pb-hd'); r[v] = !!h.querySelector('img.pb-bld') && h.querySelectorAll('h2').length === 1; }
+  view = 'evolve'; stMode = 'settings'; setTab = 'app'; render(); await w(80); r.vault = !!document.querySelector('#view .st-hd img.pb-bld'); go('today'); await w(60); return r; });
+  ok('b387: building art in the Week/Season/Year/5-Year/Settings headers, still one title each', Object.values(bl).every(Boolean), JSON.stringify(bl)); }
 // b386: a weekly quest tagged to a key result counts +1 there when you finish it (and takes it back if you untick); the Week card shows the KR strip; the editor sets it
 { const kq = await page.evaluate(async () => { const r = {}, w = THIS_WEEK, keep = JSON.stringify(S.weeks[w] || null), keepQ = JSON.stringify(S.quarters[THIS_Q] || null);
   (S.quarters[THIS_Q] ||= { objectives: [], review: {} }).objectives.push({ id: 'tobj', track: 'grillz', title: 'Test objective', krs: [{ id: 'tkr', text: 'Prototype fittings', target: 5, current: 0 }] }); ensureWeek(w).extra.push({ id: 'tq1', track: 'grillz', text: 'Two bench sessions' });

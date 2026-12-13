@@ -530,4 +530,13 @@ html body #app .topbar button.iconbtn{color:var(--c-text)!important} html body #
 #g-sheet .qk-w{all:unset!important;box-sizing:border-box!important;width:100%!important;padding:10px 12px!important;font:17px/1 var(--f-msg)!important;color:var(--c-gold)!important;background:#0d0814!important;box-shadow:inset 0 0 0 2px #8a5a10!important}
 #g-sheet .qk-done{all:unset!important;cursor:pointer!important;margin-top:10px!important;padding:14px!important;text-align:center!important;font:10px/1 var(--f-label)!important;color:var(--c-ink)!important;background:var(--c-gold)!important;box-shadow:0 3px 0 #8a5a10!important}
 }
+/* b387: buildings in the headers */
+@layer override{
+#app .pb-hd.has-b{position:relative!important}
+#app .pb-hd .pb-bld{position:absolute!important;right:96px!important;top:-6px!important;width:72px!important;height:72px!important;object-fit:contain!important;image-rendering:pixelated!important;pointer-events:none!important;filter:drop-shadow(0 4px 0 #07040a)!important}
+#app .pb-hd.no-nav .pb-bld{right:0!important}
+#app .pb-hd.has-b>div:first-child{position:relative!important;z-index:1!important}
+#app .st-hd{display:flex!important;align-items:center!important;gap:8px!important}
+#app .pb-bld.sm{position:static!important;width:40px!important;height:40px!important;object-fit:contain!important;image-rendering:pixelated!important}
+}
 /* @css-insert: new style blocks go right above this line */
