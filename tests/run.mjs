@@ -968,10 +968,10 @@ ok('card fights: new hits wait in your hand, playing lands them, old hits stay l
 const b349 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, keepP = JSON.stringify(R_().played || {}), keepCh = JSON.stringify(R_().chests);
   WEEKLY_START = addDays(TODAY, -21); _mVer++; const x0 = computeXP();
   const A = actionsIn(addDays(TODAY, -27), TODAY); r.actions = A.length > 0 && A.every(e => e.area && AREAS.some(a => a.k === e.area) && STATS.some(x => x[0] === e.st) && e.dmg > 0) && actionsIn('2000-01-01', TODAY).some(e => e.st === 'INT') === actionsIn('2000-01-01', TODAY).some(e => cardStat(e) === 'INT');
-  const day = ensureDay(TODAY); const hadG = day.habits.gym; day.habits.gym = true; _mVer++;
+  const day = ensureDay(TODAY); const hadG = day.habits.gym; day.habits.gym = true; const keepT3 = JSON.stringify(day.top3); day.top3[0].text = day.top3[0].text || 'Test main'; day.top3[0].done = true; _mVer++;   /* b385: Top 3 are the damage cards */
   const B = wkBoss(); r.boss = !B.none && !!STAT_VIL[B.st] && AREAS.some(a => a.k === B.area) && B.max >= RULES.wkHpMin && B.n;
   r.hand = wkHand(B).length > 0 && wkHand(B).length <= handMax();
-  const h0 = B.hp; wkPlay(0); const B1 = wkBoss(); r.hit = B1.hp < h0 && wkHand(B1).length === wkHand(B).length - (B.cards.length > handMax() ? 0 : 1); r.sheet = !!document.querySelector('#bt .bt-c, #bt .bt-dlg'); fightEnd();
+  const h0 = B.hp, ni = wkHand(B).findIndex(c => !c.armor); wkPlay(ni); const B1 = wkBoss(); r.hit = B1.hp < h0 && wkHand(B1).length === wkHand(B).length - (B.cards.length > handMax() ? 0 : 1); r.sheet = !!document.querySelector('#bt .bt-c, #bt .bt-dlg'); fightEnd();
   r.cap = (() => { const c = { d: TODAY, key: 'x', area: B.area }; return playX(c, B.area) <= RULES.cap; })();
   for (let i = 0; i < 40 && !wkBoss().dead && wkHand(wkBoss()).length; i++) { wkPlayAll(); fightEnd(); }
   const B2 = wkBoss(); r.kill = !B2.dead || (computeXP() >= x0 + RULES.wkXP && !!R_().chests['wb:' + B2.w] && wkKillCards(THIS_Q).length >= 1);
@@ -980,7 +980,7 @@ const b349 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   rulesOpen(); r.rules = document.querySelectorAll('#g-sheet .ru-l li').length >= 10; gSheetClose();
   deckBuildOpen(); r.deck = !!document.querySelector('#g-sheet .cf'); gSheetClose();
   profileOpen(); r.profile = !!document.querySelector('#g-sheet .pf-btns'); gSheetClose();
-  R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); r.noDrop = computeXP() >= x0 - 1; return r; });
+  R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; day.top3 = JSON.parse(keepT3); WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); r.noDrop = computeXP() >= x0 - 1; return r; });
 ok('the ladder: every log is a card with an area, the weekly villain is your weakest stat’s (×2 on cards of that stat, capped), kills pay and feed the season deck, yearly boss, money quests not bosses, How to play, deck builder', Object.values(b349).every(Boolean), JSON.stringify(b349));
 // b357: card depth — habit tiers at 7/21/66 uses, keywords by kind (rules fit the card's text box), COMBO chains gym cards in play-all, GUARD stops tomorrow's heal, foils on perfect weeks, CBT counter cards (×2 vs their boss), Boss Codex field guide
 const b357 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSON.stringify({ c: R.counters || null }), x0 = computeXP();
@@ -1056,7 +1056,7 @@ const b352 = await page.evaluate(async () => { const r = {}; curDay = TODAY; hom
 ok('Today (b370): villain on top, then you + buffs, your hand, then energy; nothing overlaps, no Lv in the top bar, a landed check shows once, VS plates in Press Start', Object.values(b352).every(x => x === true), JSON.stringify(b352));
 // b351: Today = collector card → Top 3 / This week tabs → versus intro (N1 plates); the intro plays once per new villain, FIGHT opens the full-screen battle
 const b351 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, keepP = JSON.stringify(R_().played || {}), keepCh = JSON.stringify(R_().chests); WEEKLY_START = addDays(TODAY, -21); _mVer++;
-  const day = ensureDay(TODAY); const hadG = day.habits.gym, hadCi = day.checkin; day.habits.gym = true; day.checkin = day.checkin || { at: 'x' }; _mVer++; curDay = TODAY; localStorage.removeItem('tg.vs'); localStorage.removeItem('tg.bt'); go('today'); await new Promise(z => setTimeout(z, 150)); render();
+  const day = ensureDay(TODAY); const hadG = day.habits.gym, hadCi = day.checkin, keepT3b = JSON.stringify(day.top3); day.habits.gym = true; day.checkin = day.checkin || { at: 'x' }; day.top3[0].text = day.top3[0].text || 'Test main'; day.top3[0].done = true; _mVer++; curDay = TODAY; localStorage.removeItem('tg.vs'); localStorage.removeItem('tg.bt'); go('today'); await new Promise(z => setTimeout(z, 150)); render();
   const v = () => document.getElementById('view'), B = wkBoss();
   r.order = (() => { const a = v().querySelector('.tb'), b = v().querySelector('.td-hand'), d = v().querySelector('.td-daily'); return !!(a && b && d) && (a.compareDocumentPosition(b) & 4) && (b.compareDocumentPosition(d) & 4) && !!v().querySelector('.fx-row'); })();   /* b370 */
   r.stats = !v().querySelector('.tdc-st');
@@ -1064,10 +1064,10 @@ const b351 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   r.intro = (() => { vsFight(); const m = document.getElementById('vs-full'), ok = !!m && !!m.querySelector('.vs-np.foe b'); m?.remove(); return ok; })();
   window.__noIntro = true; v().querySelector('.tb').click(); const bt = document.getElementById('bt'); r.battle = !!bt && !!bt.querySelector('.bt-foe') && !!bt.querySelector('.bt-box.foe') && !!bt.querySelector('.bt-dlg') && bt.querySelectorAll('.bt-btns .bt-b').length === 3;
   r.cards = bt.querySelectorAll('.bt-c').length === wkHand(B).length && [...bt.querySelectorAll('.btc')].every(c => c.querySelector('.btc-a') && c.querySelector('.btc-p').textContent.trim());
-  const h0 = wkBoss().hp; bt.querySelector('.bt-c').click(); r.aim = !!bt.querySelector('.bt-ring') && bt.querySelector('.bt-c').classList.contains('sel') && wkBoss().hp === h0; bt.querySelector('.bt-ring').click(); const B1 = wkBoss(), bt1 = document.getElementById('bt'); r.hit = B1.hp < h0 && bt1.querySelector('.bt').classList.contains('hit') && !!bt1.querySelector('.bt-pop') && /played/.test(bt1.querySelector('.bt-dlg').textContent);
+  const h0 = wkBoss().hp, nci = Math.max(0, wkHand(wkBoss()).findIndex(c => !c.armor)); bt.querySelectorAll('.bt-c')[nci].click(); r.aim = !!bt.querySelector('.bt-ring') && bt.querySelectorAll('.bt-c')[nci].classList.contains('sel') && wkBoss().hp === h0; bt.querySelector('.bt-ring').click(); const B1 = wkBoss(), bt1 = document.getElementById('bt'); r.hit = B1.hp < h0 && bt1.querySelector('.bt').classList.contains('hit') && !!bt1.querySelector('.bt-pop') && /played/.test(bt1.querySelector('.bt-dlg').textContent);
   localStorage.setItem('tg.bt', JSON.stringify({ w: B1.w, hp: Math.round(B1.hp) - 5 })); fightEnd(); fightStart(); r.strike = document.querySelector('#bt .bt').classList.contains('atk') && /uses HEAL/.test(document.querySelector('#bt .bt-dlg').textContent) && !!document.querySelector('#bt .bt-blk') && /ESCAPE/.test(document.querySelector('#bt').textContent);
   fightEnd(); fightStart(); r.strikeOnce = !document.querySelector('#bt .bt').classList.contains('atk'); document.querySelector('#bt .bt-b:last-child').click(); r.run = !document.getElementById('bt');
-  window.__noIntro = false; R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; day.checkin = hadCi; WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); return r; });
+  window.__noIntro = false; R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; day.checkin = hadCi; day.top3 = JSON.parse(keepT3b); WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); return r; });
 ok('Today: villain banner → tap plays the versus intro with nameplates → FIGHT opens the battle — real card faces, a hit flashes and pops, a skipped day shows the strike back once, RUN leaves', Object.values(b351).every(Boolean), JSON.stringify(b351));
 // b363: every fight puts the boss below the phone's status bar and fully on screen; a big deck shows 6 cards + "+N in deck" (never a wall of 18); the five-year map doesn't repeat the year cards; the villain list shows the villain's art
 const b363 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
@@ -1257,16 +1257,26 @@ const NATIVE_HEAD = (() => { const m = fs.readFileSync(path.join(path.dirname(AP
   ok('real phone size: no errors', perr.length === 0, perr[0]); await ph.close(); }
 ok('no errors anywhere', errors.length === 0, errors[0]);
 // b384: armor + damage — each weekly quest is an armor plate; a finished quest becomes an Armor Breaker card at the front of your hand; other cards do half damage while armor is up
-{ const ar = await page.evaluate(async () => { const r = {}, w = THIS_WEEK, keepW = JSON.stringify(S.weeks[w] || null), keepP = JSON.stringify(R_().played || {});
+{ const ar = await page.evaluate(async () => { const keepAF = R_().armorFrom; R_().armorFrom = THIS_WEEK; _mVer++; const r = {}, w = THIS_WEEK, keepW = JSON.stringify(S.weeks[w] || null), keepP = JSON.stringify(R_().played || {});
   const B0 = wkBoss(w); if (B0.none || !B0.live) return { skipped: true };
   const L = weekInits(w), man = L.filter(i => !i.src).slice(0, 2); ensureWeek(w); S.weeks[w].inits = {}; commit({ skipXp: true });
   const B1 = wkBoss(w); r.plates = B1.armor === Math.min(RULES.armorMax, L.length) && B1.armorLeft === B1.armor;
-  const norm = wkHand(B1).find(c => !c.armor); if (norm) { const before = B1.hp; R_().played[norm.key] = { on: TODAY, x: 1 }; commit({ skipXp: true }); const B2 = wkBoss(w); r.half = Math.abs((before - B2.hp) - Math.round(norm.dmg * RULES.armorX)) <= 1 || B2.dead; } else r.half = true;
+  r.onlyTop3 = wkHand(B1).every(c => c.armor || ['main', 'counter'].includes(c.kind)); r.half = true;
   if (man.length) { S.weeks[w].inits[man[0].id] = true; commit({ skipXp: true }); const B3 = wkBoss(w), h = wkHand(B3); r.breaker = !!h[0] && h[0].armor === 1 && /⚔/.test(h[0].l);
-    R_().played[h[0].key] = { on: TODAY, x: 1 }; commit({ skipXp: true }); const B4 = wkBoss(w); r.broke = B4.armorLeft === B3.armorLeft - 1; } else r.breaker = r.broke = true;
+    R_().played[h[0].key] = { on: TODAY, x: 1 }; commit({ skipXp: true }); const B4 = wkBoss(w); r.broke = B4.armorLeft === B3.armorLeft - 1 && B4.hp === B3.hp; } else r.breaker = r.broke = true;
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
-  if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); commit({ skipXp: true }); render(); return r; });
-  ok('b384: armor + damage — quests are plates, finished quest = Armor Breaker first in hand, half damage while armor is up, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+  if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
+  ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+// b385: BROKEN — with all plates gone a Top 3 card hits ×2; dailies charge (chargeX rises with what you log today); past weeks keep the old rules
+{ const bk = await page.evaluate(async () => { const keepAF = R_().armorFrom; R_().armorFrom = THIS_WEEK; _mVer++; const r = {}, w = THIS_WEEK, keepW = JSON.stringify(S.weeks[w] || null), keepP = JSON.stringify(R_().played || {}), day = ensureDay(TODAY), keepD = JSON.stringify(day);
+  const B0 = wkBoss(w); if (B0.none || !B0.live) return { skipped: true };
+  ensureWeek(w); S.weeks[w].inits = {}; for (const i of weekInits(w).slice(0, RULES.armorMax)) S.weeks[w].inits[i.id] = true; day.top3[0].text = 'Test main'; day.top3[0].done = true; commit({ skipXp: true });
+  let B = wkBoss(w); for (const c of wkHand(B).filter(c => c.armor)) R_().played[c.key] = { on: TODAY, x: 1 }; commit({ skipXp: true }); B = wkBoss(w);
+  r.broken = B.broken && B.armorLeft === 0; const c = wkHand(B).find(c => c.kind === 'main'); if (c) { const h0 = B.hp; R_().played[c.key] = { on: TODAY, x: 1 }; commit({ skipXp: true }); const B2 = wkBoss(w); r.double = B2.dead || (h0 - B2.hp) === Math.round(c.dmg * RULES.brokenX); } else r.double = false;
+  const x0 = chargeX(); for (const h of S.habits || []) day.habits[h.id] = true; _mVer++; r.charge = chargeX() > x0 || chargeX() === 1.5;
+  { const pw = weekShift(w, -1), pb = wkBoss(pw); r.cutover = !!R_().armorFrom && (pb.none || pb.NEW === (pw >= R_().armorFrom)); if (!r.cutover) r.cut = [pw, R_().armorFrom, pb.NEW, pb.none]; }
+  if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); S.days[TODAY] = JSON.parse(keepD); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
+  ok('b385: BROKEN doubles Top 3 damage, dailies charge your hits, past weeks keep their old rules', bk.skipped || Object.values(bk).every(Boolean), JSON.stringify(bk)); }
 // b382: the same 4-tile top bar on every page (Today included), shields on the streak tile's label, travel as its own line
 { const tb = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), sig = [];
   for (const v of NAV_ORDER) { go(v); await w(120); const t = [...document.querySelectorAll('.pills.hud4 .p small')].map(x => x.textContent).join(','); sig.push(t); }

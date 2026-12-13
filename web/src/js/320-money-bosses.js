@@ -117,7 +117,7 @@ function heals(E, m, dates, gap, amt, label){ const first=m+'-01', end=m===TODAY
 const RAR={C:'Common',R:'Rare',E:'Epic',L:'Legendary'};
 function cardRar(e){ return e.crit||e.dmg>=30?'L':e.dmg>=15?'E':e.dmg>=6?'R':'C'; }
 function cardFade(d){ return daysBetween(d,TODAY)>=(typeof RULES!=='undefined'?RULES.fadeDays:3)?.5:1; }
-function chargeX(){ const d=S.days[TODAY]||{}, H=S.habits||[], n=H.filter(h=>(d.habits||{})[h.id]).length; return 1+(H.length?Math.round(n/H.length*5)/10:0); }
+function chargeX(){ let n=0; try { n=actionsIn(TODAY,TODAY).filter(e=>e.kind!=='main'&&e.kind!=='counter').length; } catch(e){} const N=Math.max(4,(S.habits||[]).length); return 1+Math.round(Math.min(1,n/N)*5)/10; }   /* b385: dailies and everything else you log today charge your hits, up to ×1.5 */
 function aBossState(k, m){ m=m||TODAY.slice(0,7); return rpgC('ab:'+k+m,()=>{ const B=ABOSS[k], E0=aBossEvents(k,m).filter(e=>e.d<WEEKLY_START), max=k==='mind'?monthDays(m)*5:B.hp, P=R_().played||{}, seen={}, L=[], hand=[], live=m===TODAY.slice(0,7);
   for (const e of E0){ if (e.heal || e.d<CARD_START){ L.push(e); continue; } const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key=k+'|'+id+'|'+n, p=P[key], c={...e, key, rar:cardRar(e)};
     if (p) L.push({...c, d:p.on, from:e.d, dmg:Math.round(e.dmg*(+p.x||1))}); else if (live) hand.push(c); }

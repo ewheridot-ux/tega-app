@@ -2,7 +2,7 @@
    Every log in the app is an action with an area and a power (the action table below). XP is paid by the action itself (unchanged);
    the card is the action's second life: you play it against this week's villain. Money goals are money quests, not bosses. */
 const RULES={ dailyP:3, checkinP:2, closeP:2, winP:4, mainP:15, weeklyP:10, sideP:{S:5,M:15,B:40}, gymP:12, prP:5, deadlineP:10, castP:8, optP:10, jobP:35,
-  hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, healPct:.05, armorX:.5, armorMax:8, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
+  hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, healPct:.05, armorMax:8, brokenX:2, mainHp:1.1, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
 const YEAR_BOSS={n:'The Old Year', ic:'⌛', c:'#ffd36b', t:'Everything you said you would do'};
 function areaOfTrack(t){ const a=AREAS.find(x=>(x.tracks||[x.track]).includes(t)); return a?a.k:'MIND'; }
 function areaOf(k){ return AREAS.find(a=>a.k===k)||AREAS[AREAS.length-1]; }
@@ -49,23 +49,31 @@ function wkVillainArea(w){ return rpgC('wva:'+w,()=>{ const pick=S.weeks?.[w]?.v
   return best?best[0]:'WIS'; }); }
 function wkBoss(w){ w=w||THIS_WEEK; return rpgC('wk:'+w,()=>{ const m=weekMonday(w), end=addDays(m,6); if (end<WEEKLY_START) return {none:1, w, m, end, dead:false};
   const V=villain(wkVillainArea(w)), area=V.area, prev=weekShift(w,-1), pb=addDays(weekMonday(prev),6)>=WEEKLY_START?wkBoss(prev):null, esc=!!(pb&&!pb.dead&&pb.st===V.st);
-  const rec=[]; { let x=prev; for (let k=0;k<4;k++){ if (addDays(weekMonday(x),6)<WEEKLY_START) break; const b=wkBoss(x); if (b.none) break; rec.push(!!b.dead); x=weekShift(x,-1); } }
-  const adj=rec.length>=4&&rec.filter(Boolean).length>=3?1.15:rec.length>=2&&!rec[0]&&!rec[1]?.85:1;   /* b384: aim for winning about 6 weeks in 10 */
-  const max=Math.max(RULES.wkHpMin, Math.round(wkPower(addDays(m,-28),addDays(m,-1))/4*RULES.wkHpPct*adj*(esc?RULES.escape:1)*({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1)));
+  /* b385: from the week this ships, the villain has one rule per action: weekly QUESTS break its ARMOR, TOP 3 deal the DAMAGE, and everything else you log CHARGES your hits.
+     When the last plate breaks it's BROKEN and Top 3 hit ×2. Weeks before stay on the old rules so no past win (or its XP) ever changes. */
+  const NEW=w>=(R_().armorFrom ||= weekShift(THIS_WEEK,1));   /* starts next Monday, so a week in progress never changes */
+  let adj=1; if (NEW){ const rec=[]; let x=prev; for (let k=0;k<4;k++){ if (addDays(weekMonday(x),6)<WEEKLY_START) break; const b=wkBoss(x); if (b.none) break; rec.push(!!b.dead); x=weekShift(x,-1); }
+    adj=rec.length>=4&&rec.filter(Boolean).length>=3?1.15:rec.length>=2&&!rec[0]&&!rec[1]?.85:1; }   /* aim: you win about 6 weeks in 10 */
+  const tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
+  const base=NEW ? actionsIn(addDays(m,-28),addDays(m,-1)).filter(e=>e.kind==='main').reduce((a,e)=>a+e.dmg,0)/4*RULES.mainHp
+                 : wkPower(addDays(m,-28),addDays(m,-1))/4*RULES.wkHpPct;
+  const max=Math.max(RULES.wkHpMin, Math.round(base*adj*(esc?RULES.escape:1)*tier));
   const P=R_().played||{}, seen={}, cards=[], plays=[];
-  /* b384: armor + damage. Each weekly quest is an armor plate; a finished quest becomes an Armor Breaker card. While any plate is up, other cards do half damage. */
-  const Q=weekInits(w), WK=S.weeks?.[w]||{}, A=Math.min(RULES.armorMax, Q.length), brk=[];
+  const Q=weekInits(w), WK=S.weeks?.[w]||{}, A=NEW?Math.min(RULES.armorMax, Q.length):0, brk=[];
   for (const i of Q.slice(0,A)){ let done=!!(WK.inits||{})[i.id]; if (!done&&i.src){ try { done=(wkProg(w,i)||0)>=wkTargetOf(i,w); } catch(e){} } if (!done) continue;
-    const key='w|q|'+i.id, p=P[key], c={d:TODAY<end?TODAY:end, l:'⚔ '+String(i.text).replace(/\s*\([^)]*\)\s*$/,'').slice(0,38), dmg:Math.max(4,Math.round(max*.06)), area:areaOfTrack?areaOfTrack(i.track):'', armor:1, kind:'quest', st:'', key, rar:'E'};
-    if (p) plays.push({on:p.on, dmg:Math.round(c.dmg*(+p.x||1)), c}); else brk.push(c); }
-  for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, p=P[key], c={...e, key, rar:cardRar(e)};
+    const key='w|q|'+i.id, p=P[key], c={d:TODAY<end?TODAY:end, l:'⚔ '+String(i.text).replace(/\s*\([^)]*\)\s*$/,'').slice(0,38), dmg:0, area:areaOfTrack(i.track), armor:1, kind:'quest', st:'', key, rar:'E'};
+    if (p) plays.push({on:p.on, dmg:0, c}); else brk.push(c); }
+  for (const e of actionsIn(m,end)){ if (NEW && !['main','counter'].includes(e.kind)) continue;   /* new rules: only Top 3 (and your IF/THEN counter cards) are damage cards */
+    const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, p=P[key], c={...e, key, rar:cardRar(e)};
     if (p) plays.push({on:p.on, dmg:Math.round(e.dmg*(+p.x||1)), c}); else cards.push(c); }
   cards.unshift(...brk);
-  let hp=max, killedOn='', heals=0; const last=TODAY<end?TODAY:end;
-  let arm=A; for (let d=m; d<=last; d=addDays(d,1)){ const T=plays.filter(p=>p.on===d).sort((x,y)=>(y.c.armor||0)-(x.c.armor||0)); for (const p of T){ if (p.c.armor&&arm>0) arm--; const dm=Math.round(p.dmg*(arm>0&&!p.c.armor?RULES.armorX:1)); p.real=dm; hp=Math.max(0,hp-dm); if (hp<=0){ killedOn=d; break; } } if (killedOn) break; if (d<TODAY && !T.length && !(S.days[d]||{}).gentle && !plays.some(p=>p.on===addDays(d,-1)&&(cardKw(p.c)||[])[2]==='stretch')){ const h0=hp, bl=(R_().blocks||{})[d]; hp=Math.min(max, hp+Math.round(max*RULES.healPct*(bl?.5:1))); if (hp>h0) heals++; }   /* b356: on a gentle day the boss rests too */ }
+  let hp=max, killedOn='', heals=0, arm=A, brokeOn=''; const last=TODAY<end?TODAY:end;
+  for (let d=m; d<=last; d=addDays(d,1)){ const T=plays.filter(p=>p.on===d).sort((x,y)=>(y.c.armor||0)-(x.c.armor||0));
+    for (const p of T){ if (p.c.armor){ if (arm>0){ arm--; if (!arm) brokeOn=d; } p.real=0; continue; } const dm=Math.round(p.dmg*(A&&!arm?RULES.brokenX:1)); p.real=dm; hp=Math.max(0,hp-dm); if (hp<=0){ killedOn=d; break; } }
+    if (killedOn) break; if (d<TODAY && !T.length && !(S.days[d]||{}).gentle && !plays.some(p=>p.on===addDays(d,-1)&&(cardKw(p.c)||[])[2]==='stretch')){ const h0=hp, bl=(R_().blocks||{})[d]; hp=Math.min(max, hp+Math.round(max*RULES.healPct*(bl?.5:1))); if (hp>h0) heals++; }   /* b356: on a gentle day the boss rests too */ }
   const live=m<=TODAY&&TODAY<=end, dead=!!killedOn;
   const bf=(R_().bountyFrom ||= THIS_WEEK), bounty=RULES.wkXP+(w>=bf?10*heals:0);   /* b358: the bounty grows 10 XP every night it heals; you lose it if it escapes */
-  return {...V, w, m, end, esc, max, hp, pct:hp/max, dead, killedOn, heals, bounty, armor:A, armorLeft:arm, adj, cards:dead||!live?[]:cards, plays, live, gone:!live&&!dead&&end<TODAY, left:daysBetween(TODAY,end)}; }); }
+  return {...V, w, m, end, esc, max, hp, pct:hp/max, dead, killedOn, heals, bounty, armor:A, armorLeft:arm, broken:!!(A&&!arm), brokeOn, adj, NEW, cards:dead||!live?[]:cards, plays, live, gone:!live&&!dead&&end<TODAY, left:daysBetween(TODAY,end)}; }); }
 function handMax(){ return RULES.hand+Math.floor(levelFor(computeXP())/5)*RULES.handPer5; }
 function wkHand(B){ return (B.cards||[]).slice(0,handMax()); }
 function critRoll(c){ const L=Math.max(0,+statNow('LUCK')||0)+((cardKw(c)||[])[0]==='CRIT+'?15:0); return hashN(c.key)%100 < L || gLegCrit(c); }
@@ -134,12 +142,12 @@ function btSeen(B){ try { localStorage.setItem('tg.bt', JSON.stringify({w:B.w, h
 function btHealed(B){ try { const o=JSON.parse(localStorage.getItem('tg.bt')||'null'); return o&&o.w===B.w&&!B.dead&&B.hp>o.hp+.5?Math.round(B.hp-o.hp):0; } catch(e){ return 0; } }
 function fightStart(last){ pxNeed(); const B=wkBoss(); if (B.none) return wkFightOpen();
   const H=wkHand(B), x=chargeX(), d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, hN=(S.habits||[]).length||1, lv=levelFor(computeXP());
-  const L=last&&typeof last==='object'?last:null, heal=L?0:btHealed(B), vn=esc(vilShort(B)), me=esc(ME.name||'Tega'), all=H.reduce((a,c)=>a+Math.round(c.dmg*Math.min(RULES.cap,cardFade(c.d)*x*gCardX(c.st)*wlCardX()*(c.st===B.st?RULES.weak:1))*(B.armorLeft>0&&!c.armor?RULES.armorX:1)),0);
+  const L=last&&typeof last==='object'?last:null, heal=L?0:btHealed(B), vn=esc(vilShort(B)), me=esc(ME.name||'Tega'), all=H.reduce((a,c)=>a+Math.round(c.dmg*Math.min(RULES.cap,cardFade(c.d)*x*gCardX(c.st)*wlCardX()*(c.st===B.st?RULES.weak:1))*(c.armor?0:B.broken?RULES.brokenX:1)),0);
   const msg=L&&L.killed?`${vn} is down! <g>+${B.bounty||RULES.wkXP} XP</g>, a chest and a trophy.`
     :L?`${L.tm?`<y>${L.tm>=1.5?'PERFECT':L.tm>=1.2?'GOOD':'MISS'}</y> · `:''}${me.toUpperCase()} played <y>${L.n>1?L.n+' cards':esc(String(L.c.l||'').slice(0,26))}</y>!${L.weak?'<br><g>It’s super effective!</g>':L.crit?`<br><y>${(()=>{ try { return L.c&&gLegCrit(L.c)?'★ '+esc(gearSet(L.c.area).leg.n)+'! ':''; } catch(e){ return ''; } })()}Critical hit!</y>`:''}`
     :B.dead?`${vn} is beaten. Next villain Monday.`
     :heal?`${vn} uses <r>HEAL</r>! Block to halve it.`
-    :H.length?`${B.armorLeft>0?`<r>ARMOR ${B.armorLeft}/${B.armor}</r> · half damage until your quests break it.<br>`:''}Your turn. Tap a card, then tap on <y>gold</y>.`:`No cards yet. <g>${esc(B.st)}</g> cards (${esc(B.sn)}) hit ${vn} ×2.`;
+    :H.length?`${B.armorLeft>0?`<r>ARMOR ${B.armorLeft}/${B.armor}</r> · finish quests to break it — then your Top 3 hit ×2.<br>`:B.broken?`<g>BROKEN!</g> Your Top 3 hit ×2 for the rest of the week.<br>`:''}Your turn. Tap a card, then tap on <y>gold</y>.`:`No cards yet. ${B.NEW?`Finish a <y>Top 3</y> to draw a damage card, a <y>weekly quest</y> to break armor.`:`<g>${esc(B.st)}</g> cards (${esc(B.sn)}) hit ${vn} ×2.`}`;
   const go0=AREAS.find(a=>a.k===B.area)?.go?.match(/go\('(\w+)'\)/)?.[1]||'today', fly=L&&L.c?L.c:null, luck=L&&(L.luck||L.c&&(L.c.st==='LUCK'||L.c.kind==='paid'));
   const html=`<div class="bt ${L?'hit':''} ${heal?'atk':''}" style="--c:${B.c}">
     <div class="bt-ar ${pxc(arenaKey(B))}"><div class="bt-stage">
