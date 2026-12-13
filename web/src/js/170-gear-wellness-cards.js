@@ -154,7 +154,7 @@ function codexMet(st){ let n=0; for (let w=isoWeek(WEEKLY_START), i=0; w<=THIS_W
 let cxI=0;
 /* b392: the field guide entry — its pattern, what it says, when it shows up (from your own log), what beats it, your record */
 const WDN=['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'];
-function codexRec(st){ let met=0, beat=0, away=0; for (let w=isoWeek(WEEKLY_START), i=0; w<=THIS_WEEK && i<300; w=weekShift(w,1), i++) if (wkVillainArea(w)===st){ met++; if ((R_().chests||{})['wb:'+w]) beat++; else if (w<THIS_WEEK) away++; } return {met, beat:Math.max(beat,codexBeaten(st)), away}; }
+function codexRec(st){ let met=0, beat=0, away=0; for (let w=isoWeek(WEEKLY_START), i=0; w<=THIS_WEEK && i<300; w=weekShift(w,1), i++) if (wkVillainArea(w)===st){ met++; if ((R_().chests||{})['wb:'+w]) beat++; else if (w<THIS_WEEK && !wkBoss(w).sheltered) away++; } return {met, beat:Math.max(beat,codexBeaten(st)), away}; }
 function codexScout(st){ return rpgC('scout:'+st,()=>{ const a=addDays(TODAY,-55), E=actionsIn(a,TODAY).filter(e=>e.st===st), F=[], sn=(STATS.find(x=>x[0]===st)||[st,'',st])[2]||st;
   if (st==='LUCK'){ const b=addDays(TODAY,-27), T=(S.money?.budget?.txns||[]).filter(t=>t.d>=b&&t.d<=TODAY&&t.amt<0&&t.amt>-15&&!/transfer|payment/i.test(t.desc||'')); if (T.length) F.push(['🪙',`${T.length} swipes under $15 in 4 weeks`,`$${Math.round(-T.reduce((x,t)=>x+t.amt,0))} gone, a few dollars at a time`]); }
   if (!E.length){ F.push(['🌫️',`No ${st} logged in 8 weeks`,'It has the run of the place']); return F; }
@@ -258,3 +258,24 @@ function fxPop(ev, id){ ev.stopPropagation(); const was=document.getElementById(
   setTimeout(()=>document.addEventListener('click', fxPopClose, {once:true}),0); }
 function rpgStatus(){ return rpgStrip(); }
 
+/* b403: SHELTER — a safety layer for a low week. 3 check-ins at energy 0–1 within 5 days turns it on: the fight pauses (no heals, no escape, the week can't count as a loss),
+   reminders go quiet, Today shows one small step and a text-a-friend card. 2 better check-ins end it, or "I'm okay". The friend's name and number live only in your own data. */
+const SH_STEPS=['Drink a glass of water and step outside for 5 minutes.','Take a warm shower. That’s the whole task.','Eat something warm, sitting down.','Open a window and stretch for 2 minutes.','Walk to the end of the street and back.','Put on clean clothes and make your bed.','Lie down for 10 minutes with no phone.'];
+function shelterAt(d){ const end=(S.shelter||{}).ended||''; let low=0, last='';
+  for (let k=addDays(d,-4); k<=d; k=addDays(k,1)){ if (k<=end) continue; const f=S.days?.[k]?.checkin?.feel; if (f!=null&&f<=1){ low++; last=k; } }
+  if (low<3) return false; let better=0; for (let k=addDays(last,1); k<=d; k=addDays(k,1)){ const f=S.days?.[k]?.checkin?.feel; if (f!=null&&f>=2) better++; } return better<2; }
+function shelterOn(){ return shelterAt(TODAY); }
+function shelterEnd(){ (S.shelter ||= {}).ended=TODAY; window._shFull=0; commit({skipXp:true}); toast('🏕 Shelter ended. Glad you’re okay.'); render(); }
+function shelterStep(){ const D=day(TODAY); D.shelterStep=1; commit({skipXp:true}); toast('✓ That counts.'); render(); }
+function shelterFriendSet(){ const n=(document.getElementById('shf-n')||{}).value?.trim(), p=(document.getElementById('shf-p')||{}).value?.replace(/[^\d+]/g,''), m=(document.getElementById('shf-m')||{}).value?.trim();
+  if (!n||!p) return toast('Add a name and a number'); (S.shelter ||= {}).friend={n,p,m:m||'Hey, rough week. Up for a call?'}; commit({skipXp:true}); gSheetClose(); render(); }
+function shelterFriendOpen(){ const F=(S.shelter||{}).friend||{}; gSheet(`<div class="shf td1"><b class="shf-h">WHO DO YOU TEXT?</b><p>Pick one friend. Their name and number stay in your own data on this phone.</p>
+  <label>NAME<input id="shf-n" value="${esc(F.n||'')}" autocomplete="name"></label><label>NUMBER<input id="shf-p" type="tel" value="${esc(F.p||'')}" autocomplete="tel"></label>
+  <label>MESSAGE<input id="shf-m" value="${esc(F.m||'Hey, rough week. Up for a call?')}"></label><button class="shf-go" onclick="shelterFriendSet()">SAVE</button></div>`); }
+function shelterText(){ const F=(S.shelter||{}).friend; if (!F) return shelterFriendOpen(); location.href=`sms:${F.p}&body=${encodeURIComponent(F.m)}`; }
+function shelterView(){ const F=(S.shelter||{}).friend, D=S.days?.[TODAY]||{}, st=SH_STEPS[(parseD(TODAY).getDate())%SH_STEPS.length];
+  return `<div class="shv"><div class="sh-hd"><b>🏕 SHELTER</b><p>It’s been a heavy few days. The game is paused — nothing is lost, nothing heals, nothing escapes.</p><small>ENDS AFTER 2 BETTER CHECK-INS</small></div>
+    <div class="sh-one"><small>JUST ONE THING TODAY</small><b>${esc(st)}</b>${D.shelterStep?'<span class="sh-ok">✓ DONE — that counts</span>':'<button onclick="shelterStep()">✓ DONE</button>'}</div>
+    <div class="sh-fr"><div class="sh-av">${F?esc(F.n[0].toUpperCase()):'＋'}</div><div><b>${F?`Text ${esc(F.n)}?`:'Text a friend?'}</b><span>${F?`“${esc(F.m)}”`:'Pick someone to reach with one tap'}</span></div>
+      <button onclick="shelterText()">${F?'💬 SEND TEXT':'PICK A FRIEND'}</button>${F?'<a class="sh-ch" onclick="shelterFriendOpen()">change</a>':''}</div>
+    <a class="sh-end" onclick="shelterEnd()">I’m okay — end shelter</a><a class="sh-full" onclick="window._shFull=1;render()">show my full day</a></div>`; }

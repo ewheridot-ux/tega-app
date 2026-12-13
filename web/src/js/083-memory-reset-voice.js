@@ -252,6 +252,7 @@ function galleryHtml(){ const D=ensureDatum(), ps=D.prototypes.filter(p=>(p.log|
   return ps.map(p=>{ const ph=(p.log||[]).filter(l=>l.photo); return `<div style="margin-bottom:16px"><div class="row between" style="margin-bottom:8px"><b>${p.id} · ${esc(p.name)}</b><span class="sub">${ph.length} photo${ph.length===1?'':'s'} · ${PSTAGES.find(x=>x[0]===p.status)?.[1]||p.status}</span></div>${beforeAfter(p)}<div class="gal">${ph.slice().reverse().map(l=>`<button data-hold="dph:${l.photo}" onclick="openPhoto('${l.photo}',${JSON.stringify(nice(l.d)+(l.t?' · '+l.t:'')).replace(/"/g,'&quot;')})" aria-label="Photo from ${nice(l.d)}"><img src="${BLOBURL}${l.photo}" alt="" loading="lazy"></button>`).join('')}</div></div>`; }).join(''); }
 function vToday(){
   idleStart();
+  if (curDay===TODAY && shelterOn() && !window._shFull) return shelterView();
   const xp=computeXP(), lvl=levelFor(xp), d=day(curDay), w=isoWeek(curDay), wk=week(w);
   const need = lvl<MAXLVL ? xpForLevel(lvl+1) : xp, base = xpForLevel(lvl), stg = stageOf(lvl);
   const pctLvl = lvl<MAXLVL ? clamp((xp-base)/(need-base),0,1) : 1;

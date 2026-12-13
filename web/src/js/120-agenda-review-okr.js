@@ -249,7 +249,7 @@ function vInsight(B,R){ const mon=weekMonday(R), end=addDays(mon,6)<TODAY?addDay
   return {head, L:L.slice(0,2)}; }
 function cerInsHtml(B,R){ const I=vInsight(B,R);
   return `<div class="cin"><div class="cin-c ${pxc('card2_R')}"><span class="cin-k">INSIGHT</span><img src="${bigStill(B.k)||''}" alt=""><b>${esc(I.head)}</b><em>×2 vs ${esc(vilShort(B))}</em></div>
-    <div class="cin-t"><small>${R===THIS_WEEK?'STILL STANDING':'IT GOT AWAY'} · YOU KEEP THIS</small>${I.L.map(([t,s])=>`<p><b>${esc(t)}</b><span>${esc(s)}</span></p>`).join('')}<span class="cin-n">Goes in your deck Monday.</span></div></div>`; }
+    <div class="cin-t"><small>${B.sheltered?'IT WAITED · NO LOSS':R===THIS_WEEK?'STILL STANDING':'IT GOT AWAY'} · YOU KEEP THIS</small>${I.L.map(([t,s])=>`<p><b>${esc(t)}</b><span>${esc(s)}</span></p>`).join('')}<span class="cin-n">Goes in your deck Monday.</span></div></div>`; }
 function cerRender(){
   let m=document.getElementById('cer'); if (!m){ m=document.createElement('div'); m.id='cer'; m.setAttribute('role','dialog'); m.setAttribute('aria-label','Sunday review'); (document.getElementById('app')||document.body).appendChild(m); }
   const R=rsW, P=weekShift(R,1), wk=ensureWeek(R), rv=wk.review, [act,kind]=CER_STEPS[cerI], n=+R.split('-W')[1];
