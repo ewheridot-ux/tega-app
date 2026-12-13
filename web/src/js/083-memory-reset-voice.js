@@ -359,7 +359,7 @@ const VTAG={leak:'Drain of the small purchases',fog:'Thinks for you so you don\u
 const T3_ART={modeling:'post',content:'post',grillz:'bench',financial:'paid',fitness:'gym',personal:'checkin',relationships:'checkin',learning:'main',hustle:'main'};
 function tdBoss(W){ if (!W || W.none) return homeBoss(); const max=W.max||W.full||Math.max(1,W.hp), pct=W.dead?0:Math.max(0,Math.min(1,W.hp/max)), it=btIntent(W);
   return `<button class="tb td1" onclick="vsFight()" aria-label="Fight ${esc(W.n)}"><img src="${bigStill(W.k)||''}" alt=""><span class="tb-t"><small>${W.dead?'BEATEN THIS WEEK':'VILLAIN · TAP TO FIGHT'}</small><b>${esc(String(W.n).toUpperCase())}</b>${VTAG&&VTAG[W.k]?`<em>${esc(VTAG[W.k])}</em>`:''}</span>
-    ${it?`<span class="tb-in">NEXT MOVE: ${esc(it.t)} · ${esc(it.stop).toUpperCase()}</span>`:''}<span class="tb-hp"><i style="width:${Math.round(pct*100)}%"></i><b class="num">${W.dead?'0':Math.round(W.hp)} HP</b></span></button>`; }
+    ${it?`<span class="tb-in">NEXT MOVE: ${esc(it.t)} · ${esc(it.stop).toUpperCase()}</span>`:''}<span class="tb-hp"><i style="width:${Math.round(pct*100)}%"></i><b class="num">${!W.dead&&W.armorLeft>0?`🛡${W.armorLeft} · `:''}${W.dead?'0':Math.round(W.hp)} HP</b></span></button>`; }
 function tdLine(W,d,t3done){ const it=W&&!W.none?btIntent(W):null, v=W&&!W.none?vilShort(W):'';
   if (!d.checkin) return 'Check in first — 30 seconds, and it sets today’s board.';
   if (W&&W.dead) return `${v} is down. Anything you play now is bonus XP.`;

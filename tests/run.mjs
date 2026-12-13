@@ -1256,6 +1256,17 @@ const NATIVE_HEAD = (() => { const m = fs.readFileSync(path.join(path.dirname(AP
   for (const [k, v] of Object.entries(res)) ok(`real phone size: ${k} clear of the status bar`, v === true, v === true ? '' : String(v));
   ok('real phone size: no errors', perr.length === 0, perr[0]); await ph.close(); }
 ok('no errors anywhere', errors.length === 0, errors[0]);
+// b384: armor + damage — each weekly quest is an armor plate; a finished quest becomes an Armor Breaker card at the front of your hand; other cards do half damage while armor is up
+{ const ar = await page.evaluate(async () => { const r = {}, w = THIS_WEEK, keepW = JSON.stringify(S.weeks[w] || null), keepP = JSON.stringify(R_().played || {});
+  const B0 = wkBoss(w); if (B0.none || !B0.live) return { skipped: true };
+  const L = weekInits(w), man = L.filter(i => !i.src).slice(0, 2); ensureWeek(w); S.weeks[w].inits = {}; commit({ skipXp: true });
+  const B1 = wkBoss(w); r.plates = B1.armor === Math.min(RULES.armorMax, L.length) && B1.armorLeft === B1.armor;
+  const norm = wkHand(B1).find(c => !c.armor); if (norm) { const before = B1.hp; R_().played[norm.key] = { on: TODAY, x: 1 }; commit({ skipXp: true }); const B2 = wkBoss(w); r.half = Math.abs((before - B2.hp) - Math.round(norm.dmg * RULES.armorX)) <= 1 || B2.dead; } else r.half = true;
+  if (man.length) { S.weeks[w].inits[man[0].id] = true; commit({ skipXp: true }); const B3 = wkBoss(w), h = wkHand(B3); r.breaker = !!h[0] && h[0].armor === 1 && /⚔/.test(h[0].l);
+    R_().played[h[0].key] = { on: TODAY, x: 1 }; commit({ skipXp: true }); const B4 = wkBoss(w); r.broke = B4.armorLeft === B3.armorLeft - 1; } else r.breaker = r.broke = true;
+  r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
+  if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); commit({ skipXp: true }); render(); return r; });
+  ok('b384: armor + damage — quests are plates, finished quest = Armor Breaker first in hand, half damage while armor is up, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
 // b382: the same 4-tile top bar on every page (Today included), shields on the streak tile's label, travel as its own line
 { const tb = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), sig = [];
   for (const v of NAV_ORDER) { go(v); await w(120); const t = [...document.querySelectorAll('.pills.hud4 .p small')].map(x => x.textContent).join(','); sig.push(t); }
