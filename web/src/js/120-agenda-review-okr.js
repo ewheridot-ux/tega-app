@@ -185,10 +185,13 @@ function krDataCount(key,q){ const [a,b]=qRange(q), cur=q===THIS_Q, inQ=k=>k>=a&
   if (key==='followers'){ const tot=src=>{ const h=(src&&src.hist)||{}, ks=Object.keys(h).filter(inQ).sort(); return ks.length?[h[ks[0]],h[ks[ks.length-1]]]:null; }; const i=tot(S.ig), t=tot(S.tk); if(!i&&!t) return null; return Math.max(0,((i?i[1]-i[0]:0)+(t?t[1]-t[0]:0))); }
   return null; }
 function syncDataKRs(){ for (const [q,Q] of Object.entries(S.quarters||{})) for (const o of Q.objectives||[]) for (const k of o.krs||[]){ if (k.src) continue; const key=krDataKey(k); if(!key) continue; const n=krDataCount(key,q); if(n===null||n===undefined) continue; k.autoN ||= {}; const was=k.autoN[key]; if (was===undefined) k.current=Math.max(+k.current||0,n); else if (n!==was) k.current=Math.max(0,(+k.current||0)+n-was); k.autoN[key]=n; } }
-function krCredit(src, text, track, on){
+function krCredit(src, text, track, on, kid){
   S.krCred ||= {};
   if (!on){ const c=S.krCred[src]; if(!c) return; for (const o of S.quarters[c.q]?.objectives||[]) for (const k of o.krs) if (k.id===c.kid) k.current=Math.max(0,(+k.current||0)-c.add); delete S.krCred[src]; return; }
   if (S.krCred[src]) return;
+  if (kid){ /* b386: the quest is tagged to this key result — count it there (auto-counted key results count themselves) */
+    for (const o of S.quarters[THIS_Q]?.objectives||[]) for (const k of o.krs||[]) if (k.id===kid){ if (k.src||krDataKey(k)) return; if (k.target && (+k.current||0)>=k.target) return; k.current=(+k.current||0)+1; S.krCred[src]={q:THIS_Q,kid:k.id,add:1}; setTimeout(()=>toast(`📈 +1 · ${k.text.replace(/\s*\([^)]*\)\s*$/,'')}`),2300); return; }
+  }
   const words=new Set(krWords(text)); if(!words.size) return;
   let best=null;
   for (const o of S.quarters[THIS_Q]?.objectives||[]) for (const k of o.krs||[]){
@@ -309,3 +312,16 @@ function cerLock(){ const R=rsW, P=weekShift(R,1), rv=ensureWeek(R).review, nw=e
   if (!nw.vil){ const O=cerVilOpts(R); nw.vil=(cerV&&O.find(o=>o.k===cerV)||O[0]).k; nw.vilTier=(O.find(o=>o.k===nw.vil)||{}).tier||'mid'; }
   if (rv.ifthen) nw.weak=rv.ifthen;
   srFinish(); const sc=week(R).review; chestGive('rv:'+R,'Sunday Review',cerTier(sc.grade)); commit({skipXp:true}); cerI=8; cerRender(); }
+
+/* b386: quests ↔ key results. Each weekly quest can be tagged to the season key result it moves; the Week card shows it under the card. */
+function qKR(i){ if (!i||!i.kr) return null; for (const o of S.quarters[THIS_Q]?.objectives||[]) for (const k of o.krs||[]) if (k.id===i.kr) return {k,o}; return null; }
+function qKRs(){ const out=[]; for (const o of S.quarters[THIS_Q]?.objectives||[]) for (const k of o.krs||[]) out.push({k,o}); return out; }
+function qItem(w,id){ return weekInits(w).find(i=>i.id===id); }
+function qkOpen(w,id){ const i=qItem(w,id); if (!i) return; const L=qKRs().sort((a,b)=>(b.o.track===i.track)-(a.o.track===i.track)), cue=(week(w).when||{})[id]||i.when||(String(i.text).match(/\(([^)]*)\)\s*$/)||[])[1]||'';
+  gSheet(`<div class="qk td1"><small class="qk-k">EDIT QUEST</small><b class="qk-t">${esc(String(i.text).replace(/\s*\([^)]*\)\s*$/,''))}</b>
+    <small class="qk-k">MOVES WHICH KEY RESULT <span>finishing it counts automatically</span></small>
+    <div class="qk-l">${L.map(({k,o})=>`<button class="${i.kr===k.id?'on':''}" onclick="qkSet('${w}','${id}','${k.id}')"><span>${esc(k.text.replace(/\s*\([^)]*\)\s*$/,''))}<i>${esc(o.title||'')}</i></span><b class="num">${+k.current||0}/${+k.target||0}</b></button>`).join('')}
+      <button class="${!i.kr?'on':''}" onclick="qkSet('${w}','${id}','')"><span>none — just a habit</span></button></div>
+    <small class="qk-k">WHEN</small><input class="qk-w" placeholder="e.g. Mon + Fri after work" value="${esc(cue)}" onchange="srWhen('${w}','${id}',this.value)">
+    <button class="qk-done" onclick="gSheetClose();render()">DONE</button></div>`); }
+function qkSet(w,id,kid){ const i=qItem(w,id); if (!i) return; i.kr=kid||''; commit({skipXp:true}); qkOpen(w,id); }

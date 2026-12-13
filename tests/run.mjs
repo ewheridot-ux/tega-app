@@ -1267,6 +1267,15 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
   if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+// b386: a weekly quest tagged to a key result counts +1 there when you finish it (and takes it back if you untick); the Week card shows the KR strip; the editor sets it
+{ const kq = await page.evaluate(async () => { const r = {}, w = THIS_WEEK, keep = JSON.stringify(S.weeks[w] || null), keepQ = JSON.stringify(S.quarters[THIS_Q] || null);
+  (S.quarters[THIS_Q] ||= { objectives: [], review: {} }).objectives.push({ id: 'tobj', track: 'grillz', title: 'Test objective', krs: [{ id: 'tkr', text: 'Prototype fittings', target: 5, current: 0 }] }); ensureWeek(w).extra.push({ id: 'tq1', track: 'grillz', text: 'Two bench sessions' });
+  const i = qItem(w, 'tq1'), k = S.quarters[THIS_Q].objectives.at(-1).krs[0], c0 = 0, kr0 = '';
+  ensureWeek(w); S.weeks[w].inits[i.id] = false; qkSet(w, i.id, k.id); gSheetClose(); r.set = i.kr === k.id;
+  toggleInit(w, i.id); r.plus = (+k.current || 0) === c0 + 1; toggleInit(w, i.id); r.back = (+k.current || 0) === c0;
+  curWeek = w; go('week'); await new Promise(z => setTimeout(z, 120)); r.strip = [...document.querySelectorAll('#view .wb-kr')].some(b => b.textContent.includes(k.text.replace(/\s*\([^)]*\)\s*$/, '').slice(0, 10)));
+  if (keep === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keep); if (keepQ === 'null') delete S.quarters[THIS_Q]; else S.quarters[THIS_Q] = JSON.parse(keepQ); commit({ skipXp: true }); render(); return r; });
+  ok('b386: quest tagged to a key result → +1 on finish, −1 on untick, KR strip under the card', kq.skipped || Object.values(kq).every(Boolean), JSON.stringify(kq)); }
 // b385: BROKEN — with all plates gone a Top 3 card hits ×2; dailies charge (chargeX rises with what you log today); past weeks keep the old rules
 { const bk = await page.evaluate(async () => { const keepAF = R_().armorFrom; R_().armorFrom = THIS_WEEK; _mVer++; const r = {}, w = THIS_WEEK, keepW = JSON.stringify(S.weeks[w] || null), keepP = JSON.stringify(R_().played || {}), day = ensureDay(TODAY), keepD = JSON.stringify(day);
   const B0 = wkBoss(w); if (B0.none || !B0.live) return { skipped: true };

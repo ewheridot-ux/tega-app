@@ -213,7 +213,7 @@ function wbPage(w){ const days=weekDays(w), left=Math.max(0,daysBetween(TODAY,da
   ${w===THIS_WEEK?'':'<div class="wb-lab td1"><b>THAT WEEK</b></div>'}
   ${w===THIS_WEEK?homeAgenda().replace('class="card sec mm-cal','class="td1 card sec mm-cal wb-cal'):wbDays(days)}
   <div class="wb-lab td1"><b>QUEST BOARD</b><span class="num">${dn}/${Q.length}</span><button class="wb-ed" onclick="plOpen('wq','${w}')">EDIT</button></div>
-  ${Q.length?`<div class="wb-grid td1">${Q.map(x=>wbCard(w,x)).join('')}</div>`:`<button class="wb-empty td1" onclick="plOpen('wq','${w}')">No quests yet — set this week’s moves ›</button>`}
+  ${Q.length?`<div class="wb-grid td1">${Q.map(x=>`<div class="wb-cell">${wbCard(w,x)}${wbKR(w,x.i)}</div>`).join('')}</div>`:`<button class="wb-empty td1" onclick="plOpen('wq','${w}')">No quests yet — set this week’s moves ›</button>`}
   <div class="pb-pls">${pbPlaque(`SUNDAY REVIEW${rv.done?' ✓':''}`, rv.done?'done':'builds next week', `plOpen('wr','${w}')`)}</div>`; }
 function wbBoss(w,left){ const B=(()=>{ try { return wkBoss(w); } catch(e){ return {none:1}; } })(); if (B.none) return '';
   const max=B.max||B.full||Math.max(1,B.hp), pct=B.dead?0:Math.max(0,Math.min(1,B.hp/max)), live=w===THIS_WEEK;
@@ -274,3 +274,5 @@ function vsPage(ms,years,done){ const BG=['bg_harvest','bg_frost','bg_bloom','bg
   return `${pbHead('THE CAMPAIGN','2026 → 2031','one world per year')}${hero}${worlds}
     <div class="wb-lab td1"><b>${THIS_Y} MILESTONES</b><span class="num">${L.filter(m=>m.done).length}/${L.length}</span><button class="wb-ed" onclick="plOpen('v','${THIS_Y}')">EDIT</button></div>
     ${L.length?L.map(row).join(''):`<button class="wb-empty td1" onclick="plOpen('v','${THIS_Y}')">No milestones for ${THIS_Y} yet — add one ›</button>`}`; }
+
+function wbKR(w,i){ const r=qKR(i); return r?`<button class="wb-kr" onclick="qkOpen('${w}','${i.id}')"><i>KR</i><span>${esc(r.k.text.replace(/\s*\([^)]*\)\s*$/,''))}</span><b class="num">${+r.k.current||0}/${+r.k.target||0}</b></button>`:`<button class="wb-kr none" onclick="qkOpen('${w}','${i.id}')"><span>＋ link a key result</span></button>`; }

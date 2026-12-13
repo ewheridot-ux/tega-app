@@ -351,7 +351,7 @@ function setTop3Track(i,v){ const d=ensureDay(curDay); d.top3[i].track=v; commit
 function toggleHabit(h){ const d=ensureDay(curDay); d.habits[h]=!d.habits[h]; if (!d.habits[h] && d.hAuto && d.hAuto[h]) d.hAuto[h+'Off']=1; commit(); }
 function addWin(e){ e.preventDefault(); sprPlay('hype'); const inp=document.getElementById('winInput'); const t=inp.value.trim(); if(!t) return false; S.wins.push({id:uid(),d:curDay,text:t}); commit(); return false; }
 function delWin(id){ S.wins=S.wins.filter(w=>w.id!==id); commit({skipXp:true}); }
-function toggleInit(w,id){ const wk=ensureWeek(w); wk.inits[id]=!wk.inits[id]; (wk.initAt ||= {})[id]=wk.inits[id]?TODAY:''; const it=weekInits(w).find(i=>i.id===id); if (it) krCredit('in:'+w+':'+id, it.text, it.track, wk.inits[id]); commit(); }
+function toggleInit(w,id){ const wk=ensureWeek(w); wk.inits[id]=!wk.inits[id]; (wk.initAt ||= {})[id]=wk.inits[id]?TODAY:''; const it=weekInits(w).find(i=>i.id===id); if (it) krCredit('in:'+w+':'+id, it.text, it.track, wk.inits[id], it.kr); commit(); }
 
 
 /* b370: Today's pieces — the boss banner, the line, the battle cards */
