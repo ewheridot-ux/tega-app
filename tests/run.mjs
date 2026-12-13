@@ -990,7 +990,7 @@ const b357 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JS
   const B = wkBoss(); R.counters = [{ id: 'tc', d: TODAY, k: B.k, st: B.st, text: 'A truer thought here' }]; _mVer++; const B2 = wkBoss(), cc = actionsIn(TODAY, TODAY).find(c => c.kind === 'counter');
   r.counter = !!cc && cc.vs === B.k && Math.abs(cardKwX(cc, { B: { k: B.k } }) / cardKwX({ ...cc, vs: 'zz' }, { B: { k: B.k } }) - 2) < .01;
   const g = { kind: 'gym', area: 'BODY', d: TODAY, l: 'Gym' }; r.combo = cardKwX(g, { combo: 2 }) > cardKwX(g, { combo: 0 });
-  codexOpen(B.st); await new Promise(z => setTimeout(z, 100)); r.codex = !!document.querySelector('#g-sheet .cx .cx-st') && document.querySelectorAll('#g-sheet .cx-st span').length === 3; gSheetClose();
+  codexOpen(B.st); await new Promise(z => setTimeout(z, 100)); r.codex = !!document.querySelector('#g-sheet .cx .cx-st') && document.querySelectorAll('#g-sheet .cx-st span').length === 4; gSheetClose();
   ctrOpen(B.st); await new Promise(z => setTimeout(z, 100)); r.ctrSheet = !!document.querySelector('#g-sheet .ctr-say'); gSheetClose();
   if (!B2.none && B2.live && !B2.dead) { fightStart(); await new Promise(z => setTimeout(z, 300)); r.cardsFit = [...document.querySelectorAll('#bt .btc')].every(c => { const a = c.querySelector('.btc-a'), d = c.querySelector('.btc-d'), s = c.querySelector('.btc-s'); const k = c.cloneNode(true); k.style.cssText = 'position:fixed;left:0;top:0;width:150px;transform:none;animation:none'; document.body.appendChild(k);
       const box = q => k.querySelector(q).getBoundingClientRect(), txt = q => { const rg = document.createRange(); rg.selectNodeContents(k.querySelector(q)); const L = [...rg.getClientRects()]; return { t: Math.min(...L.map(x => x.top)), b: Math.max(...L.map(x => x.bottom)), l: Math.min(...L.map(x => x.left)), r: Math.max(...L.map(x => x.right)) }; };
@@ -1267,6 +1267,11 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
   if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+// b392: the field guide entry — pattern, MET/BEATEN/GOT AWAY, what it says, when it shows up from your own log, what beats it; every villain named (silhouette until met)
+{ const fg = await page.evaluate(async () => { const r = {}; for (const st of CODEX_ORDER) { codexOpen(st); await new Promise(z => setTimeout(z, 60)); const g = document.querySelector('#g-sheet .cx'); const V = villain(st);
+    r[st] = !!g && g.querySelector('.cxg-tag')?.textContent.includes(vPat(V.k).toUpperCase()) && g.querySelectorAll('.cx-st span').length === 4 && !!g.querySelector('.cxg-say p')?.textContent.trim() && g.querySelectorAll('.cxg-sc>div').length >= 1 && g.querySelectorAll('.cxg-w span').length >= 1 && !g.textContent.includes('???') && g.scrollWidth <= innerWidth + 1; gSheetClose(); }
+  const R = codexRec('LUCK'); r.rec = R.met >= R.beat + R.away; bossAll(); await new Promise(z => setTimeout(z, 150)); r.grid = document.querySelectorAll('#g-sheet .bs-f .bs-pt').length === 6; gSheetClose(); return r; });
+  ok('b392: field guide — pattern, record, it says, shows up when (your log), what beats it, all six named', Object.values(fg).every(Boolean), JSON.stringify(fg)); }
 // b391: every villain names its pattern (STR = skipping training …) — on the fight screen (tag under the villain, its line in the dialog) and on the Sunday villain pick; not on the Week page
 { const vp = await page.evaluate(async () => { const r = {}; r.all = CODEX_ORDER.every(st => vPat(villain(st).k) && vSay(villain(st).k)); r.str = vPat(villain('STR').k) === 'Skipping training';
   go('week'); await new Promise(z => setTimeout(z, 100)); r.notWeek = !document.querySelector('#view .bt-pt, #view .cer-pt');

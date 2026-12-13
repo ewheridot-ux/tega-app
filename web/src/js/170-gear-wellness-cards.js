@@ -151,12 +151,26 @@ function ctrForge(){ const t=(document.getElementById('ctr-tx')||{}).value||''; 
 function codexBeaten(st){ return Object.keys(R_().chests||{}).filter(k=>/^wb:/.test(k)&&wkVillainArea(k.slice(3))===st).length; }
 function codexMet(st){ let n=0; for (let w=isoWeek(WEEKLY_START), i=0; w<=THIS_WEEK && i<300; w=weekShift(w,1), i++) if (wkVillainArea(w)===st) n++; return n; }
 let cxI=0;
-function codexOpen(st){ if (st){ const i=CODEX_ORDER.indexOf(st); if (i>=0) cxI=i; } const N=CODEX_ORDER.length, s0=CODEX_ORDER[(cxI%N+N)%N], V=villain(s0), C=codexOf(V.k), met=codexMet(s0), beat=codexBeaten(s0), A=areaOf(V.area);
+/* b392: the field guide entry — its pattern, what it says, when it shows up (from your own log), what beats it, your record */
+const WDN=['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'];
+function codexRec(st){ let met=0, beat=0, away=0; for (let w=isoWeek(WEEKLY_START), i=0; w<=THIS_WEEK && i<300; w=weekShift(w,1), i++) if (wkVillainArea(w)===st){ met++; if ((R_().chests||{})['wb:'+w]) beat++; else if (w<THIS_WEEK) away++; } return {met, beat:Math.max(beat,codexBeaten(st)), away}; }
+function codexScout(st){ return rpgC('scout:'+st,()=>{ const a=addDays(TODAY,-55), E=actionsIn(a,TODAY).filter(e=>e.st===st), F=[], sn=(STATS.find(x=>x[0]===st)||[st,'',st])[2]||st;
+  if (st==='LUCK'){ const b=addDays(TODAY,-27), T=(S.money?.budget?.txns||[]).filter(t=>t.d>=b&&t.d<=TODAY&&t.amt<0&&t.amt>-15&&!/transfer|payment/i.test(t.desc||'')); if (T.length) F.push(['🪙',`${T.length} swipes under $15 in 4 weeks`,`$${Math.round(-T.reduce((x,t)=>x+t.amt,0))} gone, a few dollars at a time`]); }
+  if (!E.length){ F.push(['🌫️',`No ${st} logged in 8 weeks`,'It has the run of the place']); return F; }
+  const wd=[0,0,0,0,0,0,0], days=new Set(E.map(e=>e.d)); for (let d=a; d<=TODAY; d=addDays(d,1)) if (days.has(d)) wd[parseD(d).getDay()]++;
+  const lo=wd.indexOf(Math.min(...wd)), hi=wd.indexOf(Math.max(...wd)); if (days.size>=4 && wd[hi]>wd[lo]) F.push(['📅',`Strongest on ${WDN[lo]}`,`Your quietest ${st} day · best: ${WDN[hi]}`]);
+  let run=0, best=0, bEnd=null; for (let d=addDays(TODAY,-27); d<=TODAY; d=addDays(d,1)){ if (days.has(d)) run=0; else { run++; if (run>best){ best=run; bEnd=d; } } }
+  if (best>=28) F.push(['⏳',`No ${st} in 4 weeks`,'It has had the place to itself']); else if (best>=2) F.push(['⏳',`Longest gap: ${best} days`,`${parseD(addDays(bEnd,1-best)).toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${parseD(bEnd).toLocaleDateString('en-US',{month:'short',day:'numeric'})}, no ${st} at all`]);
+  const last=[...E].sort((x,y)=>x.d<y.d?1:-1)[0]; F.push(['⚔️',`Last hit: ${last.l}`,last.d===TODAY?'Today':parseD(last.d).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})]);
+  return F.slice(0,3); }); }
+function codexOpen(st){ if (st){ const i=CODEX_ORDER.indexOf(st); if (i>=0) cxI=i; } const N=CODEX_ORDER.length, s0=CODEX_ORDER[(cxI%N+N)%N], V=villain(s0), C=codexOf(V.k), R=codexRec(s0), met=R.met, A=areaOf(V.area), mine=(R_().counters||[]).filter(x=>x.k===V.k).slice(-1)[0];
   gSheet(`<div class="cx td1 ${pxc('ui_hpbox')}"><div class="cx-top"><button onclick="cxI--;codexOpen()" aria-label="Previous">‹</button><span>NO. ${String(cxI%N+1).padStart(2,'0')} · ${cxI%N+1} / ${N}</span><button onclick="cxI++;codexOpen()" aria-label="Next">›</button></div>
-    <div class="cx-art ${met?'':'unk'}">${vilArt(V,1,false)}</div><b class="cx-n">${met?esc(V.n.toUpperCase()):'???'}</b><span class="cx-t">${met?esc(V.t):'Not met yet'}</span>
-    <div class="cx-st"><span><small>WEAK STAT</small><b>${V.st}</b></span><span><small>HABITAT</small><b>${esc(A.n.split(' ')[0].toUpperCase())}</b></span><span><small>BEATEN</small><b class="num">${beat}×</b></span></div>
-    ${met?`<p class="cx-p">${esc(V.lore||'')}</p><div class="cx-f"><small>FEEDS ON</small><span>${esc(C.feeds)}</span></div><div class="cx-w"><small>WEAK TO</small>${C.weak.map(w=>`<span>▸ ${esc(w)}</span>`).join('')}</div>
-      <button class="ctr-go" onclick="ctrOpen('${s0}')">🛡️ ANSWER IT · COUNTER CARD</button>`:`<p class="cx-p">It hasn’t shown up yet. It comes the week your ${V.st} slips.</p>`}</div>`); }
+    <div class="cx-art ${met?'':'unk'}">${vilArt(V,1,false)}</div><b class="cx-n">${esc(V.n.toUpperCase())}</b>${met?'':'<span class="cx-t">NOT MET YET · SEEN IN YOUR LOG</span>'}<span class="cxg-tag"><small>PATTERN</small>${esc(vPat(V.k).toUpperCase())}</span>
+    <div class="cx-st"><span><small>WEAK STAT</small><b>${V.st}</b></span><span><small>MET</small><b class="num">${R.met}×</b></span><span><small>BEATEN</small><b class="num">${R.beat}×</b></span><span><small>GOT AWAY</small><b class="num">${R.away}×</b></span></div>
+    <div class="cxg-say ${pxc('ui_dialog')}"><small>IT SAYS</small><p>${esc(C.feeds)}</p></div>
+    <div class="cxg-h">SHOWS UP WHEN · FROM YOUR LOG</div><div class="cxg-sc">${codexScout(s0).map(([ic,t,sub])=>`<div><i>${ic}</i><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></div>`).join('')}</div>
+    <div class="cxg-h">WHAT BEATS IT</div><div class="cxg-w">${C.weak.map(w=>`<span>▸ ${esc(w)}</span>`).join('')}${mine?`<span class="me">🛡️ Your answer: “${esc(mine.text)}”</span>`:''}</div>
+    <button class="ctr-go" onclick="ctrOpen('${s0}')">🛡️ ${mine?'ANSWER IT AGAIN':'ANSWER IT'} · COUNTER CARD</button></div>`); }
 function gBagFocus(s){ const b=document.getElementById('gr-bag'); if (!b) return; b.scrollIntoView({behavior:'smooth',block:'center'}); b.querySelectorAll('.gr-b').forEach(x=>x.classList.toggle('hl',x.dataset.s===s)); if (!b.querySelector(`.gr-b[data-s="${s}"]`)) toast('No '+s+' in your bag yet — chests and the Forge'); }
 
 function rpgSync(){ if (!richness(S)) return 0; const R=R_(); let n=0; try { gSeed(); if (gWorn().length||Object.keys(GR_().hist).length) gStamp(); } catch(e){} n+=wlComeback(); if (R.lvl0==null) R.lvl0=levelFor(computeXP());

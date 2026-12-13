@@ -628,4 +628,23 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 .bt-dlg o{color:var(--c-fire)!important;font-style:normal!important}
 #cer .cer-vc .cer-pt{display:block!important;margin-top:5px!important;font:15px/1.1 var(--f-msg)!important;color:var(--c-fire)!important;font-style:normal!important}
 }
+/* b392 field guide entry */
+@layer override{
+.cx .cxg-tag{display:inline-block!important;margin:8px auto 0!important;padding:3px 8px!important;font:9px/1.2 var(--f-label)!important;color:#1a0a04!important;background:var(--c-fire)!important;box-shadow:0 2px 0 var(--c-ink)!important}
+.cx .cxg-tag small{display:block!important;font:5px/1 var(--f-label)!important;color:#5a1d06!important;margin-bottom:2px!important}
+.cx .cx-st{grid-template-columns:repeat(4,1fr)!important}
+.cx .cxg-say{display:block!important;margin-top:10px!important;padding:6px 10px!important;text-align:left!important;border-style:solid!important;border-width:12px!important;border-image:var(--px) 18 fill stretch!important;image-rendering:pixelated!important}
+.cx .cxg-say small{display:block!important;font:6px/1 var(--f-label)!important;color:var(--c-hurt)!important}
+.cx .cxg-say p{margin:4px 0 0!important;font:22px/1.05 var(--f-msg)!important;color:#fff!important}
+.cx .cxg-h{margin:12px 0 5px!important;text-align:left!important;font:7px/1 var(--f-label)!important;color:var(--c-gold)!important}
+.cx .cxg-sc{display:flex!important;flex-direction:column!important;gap:4px!important}
+.cx .cxg-sc>div{display:grid!important;grid-template-columns:24px 1fr!important;gap:6px!important;align-items:center!important;padding:6px 8px!important;background:#0b071099!important;box-shadow:inset 3px 0 0 var(--c-fire)!important;text-align:left!important}
+.cx .cxg-sc i{font-style:normal!important;font-size:16px!important;text-align:center!important}
+.cx .cxg-sc b{display:block!important;font:18px/1 var(--f-msg)!important;color:#fff!important}
+.cx .cxg-sc small{display:block!important;margin-top:2px!important;font:15px/1 var(--f-msg)!important;color:var(--c-text-soft)!important}
+.cx .cxg-w{display:flex!important;flex-direction:column!important;gap:3px!important;text-align:left!important}
+.cx .cxg-w span{font:17px/1.1 var(--f-msg)!important;color:var(--c-text)!important}
+.cx .cxg-w span.me{margin-top:4px!important;color:var(--c-good)!important}
+.bs-f .bs-pt{display:block!important;font:13px/1 var(--f-msg)!important;color:var(--c-fire)!important;font-style:normal!important;margin-top:2px!important}
+}
 /* @css-insert: new style blocks go right above this line */
