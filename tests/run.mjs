@@ -1009,6 +1009,18 @@ const b356 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JS
   curDay = TODAY; homeOpen.qtab = 't3'; day(TODAY).gentle = 1; _mVer++; go('today'); render(); await new Promise(z => setTimeout(z, 100)); r.oneQuest = document.querySelectorAll('#view .td-hand .tc').length === 1 && !!document.querySelector('#view .wl-note');
   delete day(TODAY).gentle; const K = JSON.parse(keep); R.well = K.well; if (!R.well) delete R.well; for (const [d, v] of K.days) { if (v) S.days[d] = v; else delete S.days[d]; } if (K.t) S.days[TODAY] = K.t; R.chests = K.ch; _mVer++; commit({ skipXp: true }); render();
   r.neverDrops = computeXP() >= x0; return r; });
+// b412: cards evolve — titles by tier, effects on the card, evolutions saved and played after the Sunday review; numbers unchanged
+const b412 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSON.stringify(R.evo || null);
+  const c = { d: TODAY, l: 'Gym', kind: 'gym', area: 'BODY', st: 'str' };
+  r.names = evoName(c, 1) === 'Gym' && evoName(c, 2) === 'Steady Gym' && evoName(c, 3) === 'Iron Gym' && evoName(c, 4) === 'Titan Gym';
+  r.fx = !evoFx(1) && (evoFx(2).match(/<i /g) || []).length === 4 && evoFx(4).includes('<b>');
+  const h = btCard({ ...c, evoT: 3 }, 0, 1, wkBoss()); r.card = h.includes('Iron Gym') && h.includes('btc-pc') && h.includes('evx ev3') && !h.includes('btc-t ');
+  r.bonus = [7, 21, 66].map(evoTierU).join() === '2,3,4' && evoTierU(6) === 1;
+  delete R.evo; const E = evoState(), M = mastMap(), k = Object.keys(M)[0]; r.baseline = !k || E.seen[k] === evoTierU(M[k].length); r.noneAtStart = evoPending().length === 0;
+  if (k) { E.seen[k] = 1; const P = evoPending(); r.pending = evoTierU(M[k].length) > 1 ? P.some(p => p.k === k) : P.length === 0; }
+  if (k && evoTierU(M[k].length) > 1) { let fin = 0; evoShow(null, () => fin = 1); r.shows = !!document.querySelector('#cev .evo-c'); EV.t = 6.5; evoStep(.016); r.after = getComputedStyle(document.querySelector('#cev .evo-go')).opacity === '1'; EV.i = EV.list.length; evoNext(); r.closes = [!document.querySelector('#cev'), fin, evoPending().length].join() === 'true,1,0'; }
+  R.evo = JSON.parse(keep) || undefined; if (!R.evo) delete R.evo; return r; });
+ok('cards evolve: Steady / Iron / Titan names, sparks → embers → gold on the art, +x% in the name bar, only new evolutions play (after the review) and are marked seen', Object.values(b412).every(x => x === true), JSON.stringify(b412));
 ok('wellness: Rested XP after days off (counted from the day it shipped), one welcome-back chest after 3+ days off, gentle day keeps the streak and shows one quest, HP 0–100 with a small bonus when high, XP never drops', Object.values(b356).every(x => x === true), JSON.stringify(b356));
 // b355: the skill tree is a pixel board — each area's own carved board, forged frames by node kind, stepped paths, plates on notables, a details panel under the board (tap a node → panel, Learn in place)
 const b355 = await page.evaluate(async () => { const r = {}; chTab = 'skills'; skArea = 'BODY'; pgSel = null; go('evolve'); render(); await new Promise(z => setTimeout(z, 150)); const v = document.getElementById('view');

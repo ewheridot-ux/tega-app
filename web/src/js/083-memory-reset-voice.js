@@ -102,6 +102,7 @@ function finishReset(){
   const kill=new Set(L.stale.filter(q=>rsKill[q.id]).map(q=>q.id)); if (kill.size) S.quests=S.quests.filter(q=>!kill.has(q.id));
   wk.review.done=true; wk.review.at ||= TODAY; wk.reset=TODAY;
   closeReset(); commit(); confetti(); toast('🔒 Week locked. New one’s yours.');
+  setTimeout(()=>{ try { evoShow(); } catch(e){} }, 1400);   /* b412 */
 }
 /* ---------- voice: the character's lines (local pool + lines written by Claude in Tega's voice) ---------- */
 let voiceIdx=0, voiceBusy=false, sampleLib=null;

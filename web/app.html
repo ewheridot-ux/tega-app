@@ -4732,6 +4732,37 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 #co .co-btns{display:flex;gap:8px}
 #co .co-btns button{all:unset;flex:1;text-align:center;padding:14px 0 12px;font:10px var(--f-label);cursor:pointer}
 #co .co-btns .co-b1{background:#ffd36b;color:#0b0710;box-shadow:0 4px 0 #a8701a}#co .co-btns .co-b2{background:#0b0710;color:#ffd36b;box-shadow:inset 0 0 0 2px #ffd36b}
+/* b412: cards evolve */
+.btc.cs-str{--kc:#ff4a4a}.btc.cs-dex{--kc:#ff9a2c}.btc.cs-int{--kc:#4fa0ff}.btc.cs-cha{--kc:#ff5fd0}.btc.cs-wis{--kc:#a77cff}.btc.cs-luck{--kc:#3fe08a}
+@layer override{
+.btc.v2 .btc-t{display:none!important}
+.btc.v2 .btc-pc{position:absolute!important;right:12%!important;top:87.6%!important;height:4.4cqw!important;display:block!important;font:2.9cqw/4.4cqw var(--f-label)!important;color:#ffd36b!important;z-index:2!important}
+.btc.v2 .evx{position:absolute!important;left:11.4%!important;top:15.9%!important;width:77.2%!important;height:33.6%!important;overflow:hidden!important;pointer-events:none!important;z-index:1!important}
+}
+.btc.v2 .evx i{position:absolute;left:var(--x);bottom:-3cqw;width:2.4cqw;height:2.4cqw;background:var(--kc,#ff4a4a);box-shadow:0 0 0 .6cqw #000a,0 -2.4cqw 0 #fff,0 -2.4cqw 0 .6cqw #000a;opacity:0;animation:evUp var(--s) steps(14) var(--d) infinite}
+.btc.v2 .evx.ev2 i{background:#fff2a8;box-shadow:0 0 0 .6cqw #0005}
+.btc.v2 .evx.ev3,.btc.v2 .evx.ev4{box-shadow:inset 0 0 0 1cqw var(--kc,#ff4a4a);animation:evPulse 1.4s steps(4) infinite}
+.btc.v2 .evx.ev4{box-shadow:inset 0 0 0 1cqw #ffd36b}
+.btc.v2 .evx.ev3::before,.btc.v2 .evx.ev4::before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(var(--kc,#ff4a4a) 0 25%,transparent 0 50%) 0 0/1.8cqw 1.8cqw;-webkit-mask:linear-gradient(#0000 55%,#0009);mask:linear-gradient(#0000 55%,#0009)}
+.btc.v2 .evx.ev4::before{background-image:repeating-conic-gradient(#ffcf3a 0 25%,transparent 0 50%);opacity:.75}
+.btc.v2 .evx.ev4 i{-webkit-mask:none}
+.btc.v2 .evx.ev4{background:repeating-conic-gradient(#ffcf3acc 0 25%,transparent 0 50%) 0 100%/1.8cqw 1.8cqw;box-shadow:inset 0 0 0 1cqw #ffd36b;animation:evPulse 1.2s steps(4) infinite}
+.btc.v2 .evx.ev4 i{background:#ffd36b;box-shadow:0 0 0 .6cqw #0005,0 -2.4cqw 0 #fffbd0}
+.btc.v2 .evx.ev4 b{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ff6ad8aa 40%,#ffd36baa 48%,#6af0ffaa 56%,transparent 66%) 0 0/300% 100% no-repeat;mix-blend-mode:screen;animation:evHolo 2.6s steps(20) infinite}
+@keyframes evUp{0%{transform:translateY(0);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateY(-36cqw);opacity:0}}
+@keyframes evPulse{50%{opacity:.55}}
+@keyframes evHolo{from{background-position:130% 0}to{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){.btc.v2 .evx i,.btc.v2 .evx,.btc.v2 .evx b{animation:none}.btc.v2 .evx i{opacity:.8;transform:translateY(-12cqw)}}
+#cev{position:fixed;inset:0;z-index:2147483100;background:radial-gradient(110% 70% at 50% 46%,#33224f,#160e24 55%,#07040b);overflow:hidden}
+#cev .evo-fx{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+#cev .evo-c{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%)}
+#cev .evo-m1,#cev .evo-m3{position:absolute;left:16px;right:16px;text-align:center;font:20px var(--f-msg);color:#fff}
+#cev .evo-m1{top:calc(env(safe-area-inset-top,0px) + 70px)}#cev .evo-m1 b,#cev .evo-m3 b{color:#ffd36b;font-weight:400}
+#cev .evo-m2{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 64px);text-align:center;font:22px/1.15 var(--f-title);color:#ffd36b;text-shadow:0 3px 0 #0b0710,0 0 14px #f5c54288;opacity:0}
+#cev .evo-m3{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);font-size:18px;color:#c9bfe0;opacity:0}
+#cev .evo-fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#cev .evo-go{all:unset;position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);text-align:center;padding:14px 0 12px;font:10px var(--f-label);background:#ffd36b;color:#0b0710;box-shadow:0 4px 0 #a8701a;opacity:0;cursor:pointer}
+#cev .evo-skip{all:unset;position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 14px);padding:8px 10px;font:8px var(--f-label);color:#9b8fb0;cursor:pointer}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -4746,7 +4777,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b411';
+const BUILD='b412';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -7506,6 +7537,7 @@ function finishReset(){
   const kill=new Set(L.stale.filter(q=>rsKill[q.id]).map(q=>q.id)); if (kill.size) S.quests=S.quests.filter(q=>!kill.has(q.id));
   wk.review.done=true; wk.review.at ||= TODAY; wk.reset=TODAY;
   closeReset(); commit(); confetti(); toast('🔒 Week locked. New one’s yours.');
+  setTimeout(()=>{ try { evoShow(); } catch(e){} }, 1400);   /* b412 */
 }
 /* ---------- voice: the character's lines (local pool + lines written by Claude in Tega's voice) ---------- */
 let voiceIdx=0, voiceBusy=false, sampleLib=null;
@@ -8856,6 +8888,7 @@ function srFinish(){
   const sc=srScore(R); wk.review.grade=sc.L; wk.review.bonus=sc.bonus; if (!wk.review.oneThing) wk.review.oneThing=weekRecap(R).focus;
   wk.review.done=true; wk.review.at ||= TODAY; wk.reset=TODAY;
   closeReview(); commit(); confetti(); toast(`🔒 Week locked · grade ${sc.L} · +${50+sc.bonus} XP`);
+  setTimeout(()=>{ try { evoShow(); } catch(e){} }, 1400);   /* b412: cards that evolved this week */
 }
 function srTab(w){
   const rv=week(w).review||{}, past=Object.keys(S.weeks||{}).filter(k=>k<w&&S.weeks[k].review?.done).sort().slice(-6);
@@ -15331,7 +15364,7 @@ function ctGem(ty,num,syn){ const G=CT_GEM[ty], C=CT[ty]; if (!G) return ''; con
   const emb=N?`<g transform="translate(13 -1.4) scale(.4) translate(-13 -13)"><circle cx="13" cy="13" r="12" fill="#0b0710" stroke="#c9973a" stroke-width="2.4"/><g transform="translate(13 13) scale(.8) translate(-13 -13)"><path d="${gl}" fill="${C.c}" shape-rendering="crispEdges"/></g></g>`:'';
   return `<i class="ctg ct-${ty}${syn?' syn':''}" aria-label="${C.n}${N?' '+num:''}"><svg viewBox="${syn?'-7 -7 40 40':'-3 -3 32 32'}">${rays}<circle cx="13" cy="13" r="15" fill="#1a1024" stroke="#0b0710" stroke-width="2"/><circle cx="13" cy="13" r="13.2" fill="none" stroke="${syn?'#7dffa8':'#c9973a'}" stroke-width="1.6"/><circle cx="13" cy="13" r="11.6" fill="none" stroke="#6b4a1c" stroke-width="1"/><path d="${G.sh}" fill="#0b0710" stroke="#0b0710" stroke-width="3" stroke-linejoin="round" transform="translate(13 13) scale(.86) translate(-13 -13)"/><g transform="translate(13 13) scale(.86) translate(-13 -13)"><path d="${G.sh}" fill="${C.c}"/><path d="${G.hi}" fill="#fff" opacity=".4"/><path d="${G.lo}" fill="#000" opacity=".22"/></g>${N?`<text x="13" y="18.4" text-anchor="middle" font-family="'Jersey 25', monospace" font-size="${String(num).length>2?12.5:15.5}" fill="${syn?'#7dffa8':'#fff'}" stroke="#0b0710" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${num}</text>`:`<g transform="translate(13 13) scale(.92) translate(-13 -13)"><path d="${gl}" fill="#fff" opacity=".5" transform="translate(.7 .7)"/><path d="${gl}" fill="#0b0710" shape-rendering="crispEdges"/></g>`}${emb}</svg></i>`; }
 function btCard(c, i, x, B){ const ty=B&&B.NEW?(c.armor?'break':c.ty||'attack'):null, nd=ty==='focus'||ty==='rest'; const SY=ty==='attack'&&B.syn?(()=>{ const fa=wkHand(B).findIndex(h=>h.ty==='attack'), w=B.syn.wind&&wkHand(B)[fa]===c; const x0=(B.syn.rested?1.25:1)*(w?1.5:1); return {x:x0, rested:B.syn.rested, wind:w}; })():{x:1}; const r=c.rar||'C', f=cardFade(c.d), weak=c.st===B.st, dm=Math.round(c.dmg*Math.min(RULES.cap,f*(x||1)*gCardX(c.st)*wlCardX()*(weak?RULES.weak:1))*(ty==='attack'?SY.x*(vWeakTy(B)==='attack'?1.25:1)*(B.terrain==='blaze'?1.15:1)*(B.NEW&&c.st&&sFocusOf(TODAY)===c.st?1.1:1):1));
-  return cfDress(`<span class="btc r-${r} ${c.cb?'cbk':''} ${ty?'ty-'+ty:''} ${SY.x>1?'syn':''} cs-${String(c.st||'x').toLowerCase()} ${f<1?'faded':''} ${cardFoil(c)?'foil':''} ${pxc('card2_'+r)}"><img class="btc-a" src="${(PXW['cart_'+cartOf(c)]||{}).src||''}" alt="">${ty?ctGem(ty,dm,SY.x>1):''}${(()=>{ const t=cardTier(c); return t>1?`<span class="btc-t tr${t}" aria-label="Habit ${TIER_N[t]}"><b>${['','','II','III','★'][t]}</b><small>+${(t-1)*10}%</small></span>`:''; })()}${ty?'':`<b class="btc-p num">${dm}</b>`}<span class="btc-n">${esc(String(c.l||'').replace(/^(Top 3|Main): ?/,''))}</span>${(()=>{ const kw=nd?(ty==='focus'?['FOCUS',`Next Attack|+${Math.round(50*focusStep(vWeakTy(B),TODAY))}%`]:['REST','No heal tonight|or tomorrow']):c.cb&&!(SY.x>1)?['ONE TIME','worth 2 Top 3s']:ty==='break'?['BREAK','Cracks one|armor plate']:ty==='attack'&&!weak?(SY.x>1?[SY.wind&&SY.rested?'COMBO':SY.wind?'SECOND WIND':'RESTED',`+${Math.round((SY.x-1)*100)}%|${SY.wind?'after a hard day':'after rest'}`]:['ATTACK',c.d===TODAY?'today':nice(c.d)]):cardKw(c); return `<span class="btc-d ${kw||weak?'kw':''} ${weak&&!nd&&ty!=='break'?'se':''}">${weak&&!nd&&ty!=='break'?`<b>SUPER<br>EFFECTIVE</b>×2 vs ${esc(vilShort(B))}`:kw?`<b>${kw[0]}</b>${kw[1].split('|').map(esc).join('<br>')}`:(c.d===TODAY?'today':nice(c.d))}${f<1&&!kw?' · fading':''}</span>`; })()}<span class="btc-s">${c.st?pxImg('st_'+String(c.st).toLowerCase(),'')+c.st:c.cb?'COMEBACK':ty==='break'?'ARMOR':''}</span>${cardFoil(c)?'<i class="btc-sp a"></i><i class="btc-sp b"></i><i class="btc-sp c"></i><i class="btc-sp d"></i><i class="btc-gl"></i>':''}</span>`, r, c.st, !c.st); }
+  return cfDress(`<span class="btc r-${r} ${c.cb?'cbk':''} ${ty?'ty-'+ty:''} ${SY.x>1?'syn':''} cs-${String(c.st||'x').toLowerCase()} ${f<1?'faded':''} ${cardFoil(c)?'foil':''} ${pxc('card2_'+r)}"><img class="btc-a" src="${(PXW['cart_'+cartOf(c)]||{}).src||''}" alt="">${ty?ctGem(ty,dm,SY.x>1):''}${(()=>{ const t=c.evoT||cardTier(c); return t>1?`<span class="btc-pc" aria-label="${TIER_N[t]}: +${(t-1)*10}%">+${(t-1)*10}%</span>${evoFx(t)}`:''; })()}${ty?'':`<b class="btc-p num">${dm}</b>`}<span class="btc-n">${esc(evoName(c,c.evoT||cardTier(c)))}</span>${(()=>{ const kw=nd?(ty==='focus'?['FOCUS',`Next Attack|+${Math.round(50*focusStep(vWeakTy(B),TODAY))}%`]:['REST','No heal tonight|or tomorrow']):c.cb&&!(SY.x>1)?['ONE TIME','worth 2 Top 3s']:ty==='break'?['BREAK','Cracks one|armor plate']:ty==='attack'&&!weak?(SY.x>1?[SY.wind&&SY.rested?'COMBO':SY.wind?'SECOND WIND':'RESTED',`+${Math.round((SY.x-1)*100)}%|${SY.wind?'after a hard day':'after rest'}`]:['ATTACK',c.d===TODAY?'today':nice(c.d)]):cardKw(c); return `<span class="btc-d ${kw||weak?'kw':''} ${weak&&!nd&&ty!=='break'?'se':''}">${weak&&!nd&&ty!=='break'?`<b>SUPER<br>EFFECTIVE</b>×2 vs ${esc(vilShort(B))}`:kw?`<b>${kw[0]}</b>${kw[1].split('|').map(esc).join('<br>')}`:(c.d===TODAY?'today':nice(c.d))}${f<1&&!kw?' · fading':''}</span>`; })()}<span class="btc-s">${c.st?pxImg('st_'+String(c.st).toLowerCase(),'')+c.st:c.cb?'COMEBACK':ty==='break'?'ARMOR':''}</span>${cardFoil(c)?'<i class="btc-sp a"></i><i class="btc-sp b"></i><i class="btc-sp c"></i><i class="btc-sp d"></i><i class="btc-gl"></i>':''}</span>`, r, c.st, !c.st); }
 
 /* b358: weekly fight, canvas CleanW1–W3. Intent (what it does tonight + how to stop it), bounty (grows when it heals, lost if it escapes),
    a timing ring on every single play (PERFECT ×1.5 · GOOD ×1.2 · MISS ×1), its turn after a heal (BLOCK halves that heal) and its next moves. */
@@ -16049,6 +16082,52 @@ function coOpenChest(key, c, got, gi){ const rr=Math.max(...got.map(x=>x.r), gi?
 function coWarm(){ try { const want=[...new Set(Object.values(R_().chests||{}).filter(c=>!c.open).map(c=>'CREL'[Math.max(0,Math.min(3,c.r||0))]))]; if (!want.length) return;
   const step=()=>{ const S=want.map(r=>coSprites(r)).find(S=>S.todo.length); if (!S) return; coWork(S,1); (window.requestIdleCallback||(f=>setTimeout(f,60)))(step); }; (window.requestIdleCallback||(f=>setTimeout(f,1500)))(step); } catch(e){} }
 setTimeout(coWarm, 4000);
+/* ===================== b412: cards evolve — the name earns a title (Steady → Iron → Titan), the picture comes alive (sparks → embers → gold + holo); the moment is saved for the Sunday review ===================== */
+/* Same thresholds and bonuses as before (7 / 21 / 66 uses → +10 / +20 / +30%), so the economy is unchanged: this is how evolving looks. */
+const EVO_T=['','','Steady ','Iron ','Titan '];
+const evoTierU=n=>n>=66?4:n>=21?3:n>=7?2:1;
+function evoName(c,t){ return (EVO_T[t]||'')+String(c.l||'').replace(/^(Top 3|Main): ?/,''); }
+/* pixel embers in the art window: a few for Steady, a fire for Iron, gold fire + holo for Titan (CSS only: transform + opacity) */
+function evoFx(t){ if (t<2) return ''; const n=t===2?4:t===3?9:10;
+  return `<span class="evx ev${t}" aria-hidden="true">${[...Array(n)].map((_,k)=>`<i style="--x:${(k*37+11)%86+5}%;--d:${((k*.61)%(t===2?2.4:1.6)).toFixed(2)}s;--s:${(t===2?2.2:1.4)+(k%3)*.35}s"></i>`).join('')}${t===4?'<b></b>':''}</span>`; }
+/* what has evolved since you last saw it (started from today's tiers, so nothing old pops up at once) */
+function evoState(){ const R=R_(); if (!R.evo){ R.evo={seen:{},from:TODAY}; for (const [k,L] of Object.entries(mastMap())) R.evo.seen[k]=evoTierU(L.length); } return R.evo; }
+function evoPending(){ const E=evoState(), M=mastMap(), out=[]; for (const [k,L] of Object.entries(M)){ const t=evoTierU(L.length), s=E.seen[k]||1; if (t>s) out.push({k,from:s,to:t,n:L.length}); } return out.sort((a,b)=>b.to-a.to); }
+function evoCard(k){ const L=actionsIn(addDays(TODAY,-90),TODAY).filter(e=>mastKey(e)===k); return L[L.length-1]||null; }
+setTimeout(()=>{ try { if (!R_().evo){ evoState(); commit({skipXp:true}); } } catch(e){} }, 2500);
+
+/* ---- the moment: "X is evolving!" — the card flips with a white silhouette, faster and faster, then bursts into its new form ---- */
+let EV=null;
+function evoShow(list, done){ list=(list||evoPending()).filter(p=>evoCard(p.k)); if (!list.length){ done&&done(); return; } evoEnd(true);
+  const el=document.createElement('div'); el.id='cev'; el.className='td1'; document.body.appendChild(el);
+  EV={el,list,i:0,done,raf:0}; evoNext(); }
+function evoNext(){ const G=EV; if (!G) return; const p=G.list[G.i]; if (!p){ const E=evoState(); for (const q of G.list) E.seen[q.k]=Math.max(E.seen[q.k]||1,q.to); commit({skipXp:true}); const d=G.done; evoEnd(true); d&&d(); return; }
+  const c=evoCard(p.k), B=wkBoss(), W=innerWidth, H=innerHeight, cw=Math.min(190,W*.48), old=btCard({...c,rar:'R',evoT:p.from},0,1,B), nw=btCard({...c,rar:'R',evoT:p.to},0,1,B);
+  const N=['','NEW','HABIT','ROUTINE','MASTERED'][p.to], base=String(c.l||'').replace(/^(Top 3|Main): ?/,'');
+  G.el.innerHTML=`<canvas class="evo-fx" width="${Math.ceil(W/3)}" height="${Math.ceil(H/3)}"></canvas>
+    <div class="evo-m1">What? <b>${esc(evoName(c,p.from))}</b> is evolving!</div>
+    <div class="evo-c evo-old" style="width:${cw}px">${old}</div><div class="evo-c evo-new" style="width:${cw}px;opacity:0">${nw}</div>
+    <div class="evo-m2">${esc(evoName(c,p.to).toUpperCase())}</div><div class="evo-m3">${N} · ${p.n} TIMES · <b>+${(p.from-1)*10}% → +${(p.to-1)*10}%</b></div>
+    <div class="evo-fl"></div><button class="evo-go" onclick="EV&&(EV.i++,evoNext())">${G.i<G.list.length-1?`NEXT · ${G.list.length-G.i-1} MORE ▶`:'CONTINUE ▶'}</button><button class="evo-skip" onclick="EV&&(EV.i=EV.list.length,evoNext())">SKIP ▸▸</button>`;
+  G.t=0; G.fired=0; G.lastBeat=-1; G.parts=[]; G.cx=G.el.querySelector('.evo-fx').getContext('2d'); G.cx.imageSmoothingEnabled=false; G.H=H; G.W=W;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){ G.t=9; evoStep(0); return; }
+  cancelAnimationFrame(G.raf); let last=performance.now(); const loop=now=>{ if (EV!==G) return; const dt=Math.min(.05,(now-last)/1000); last=now; evoStep(dt); G.raf=requestAnimationFrame(loop); }; G.raf=requestAnimationFrame(loop); }
+function evoStep(dt){ const G=EV; if (!G) return; G.t+=dt; const t=G.t, el=G.el, $=s=>el.querySelector(s), O=$('.evo-old'), Nw=$('.evo-new'), seg=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))), snd=k=>{ try { SFX.play(k); } catch(e){} };
+  $('.evo-m1').style.opacity=seg(.3,.6)*(1-seg(4.6,4.9));
+  if (t>1&&t<4.8){ const p=(t-1)/3.8, f=1.2+p*p*11, ph=Math.sin((t-1)*f*Math.PI*2*(.5+p)), showNew=ph>0&&p>.15, sil=p>.12&&ph>-.2;
+    O.style.opacity=showNew?0:1; Nw.style.opacity=showNew?1:0; for (const e of [O,Nw]) e.style.filter=sil?`brightness(0) invert(1) drop-shadow(0 0 ${6+p*14}px #fff6c0)`:'none';
+    const b=Math.floor((t-1)*f); if (b!==G.lastBeat){ G.lastBeat=b; snd('tick'); } }
+  if (t>=4.8&&!G.fired){ G.fired=1; O.style.opacity=0; Nw.style.opacity=1; Nw.style.filter='none'; snd('boom'); setTimeout(()=>snd('fanfare'),120); try { hapHit('kill'); } catch(e){}
+    const cx=G.W/6, cy=G.H*.45/3; for (let i=0;i<60;i++){ const a=Math.random()*Math.PI*2, v=40+Math.random()*110; G.parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-20,life:1+Math.random()*.9,age:0,c:['#ffd36b','#fff6c0','#e8434f','#ffffff'][i%4]}); } }
+  $('.evo-fl').style.opacity=t>=4.8&&t<5.15?1-(t-4.8)/.35:0;
+  if (t>=4.8){ const k=Math.min(1,(t-4.8)/.4); Nw.style.transform=`translate(-50%,-50%) scale(${1+(1-k)*.25}) translateY(${-Math.sin(k*Math.PI)*12}px)`; }
+  $('.evo-m2').style.opacity=seg(5.1,5.35); $('.evo-m2').style.transform=`scale(${1+.6*(1-seg(5.1,5.5))})`; $('.evo-m3').style.opacity=seg(5.5,5.8); $('.evo-go').style.opacity=seg(6,6.3); $('.evo-go').style.pointerEvents=t>6?'auto':'none';
+  const c=G.cx, w=c.canvas.width, h=c.canvas.height, cx=w/2, cy=G.H*.45/3; c.clearRect(0,0,w,h); const ra=t<4.8?seg(1,4.8)*.5:1; c.fillStyle='#ffe9a0';
+  for (let i=0;i<14;i++){ const a=t*(t<4.8?.3+seg(1,4.8)*2:.35)+i/14*Math.PI*2, b=a+.12; c.globalAlpha=ra*(.12+.06*Math.sin(t*3+i)); c.beginPath(); c.moveTo(cx,cy); c.lineTo(cx+Math.cos(a)*400,cy+Math.sin(a)*400); c.lineTo(cx+Math.cos(b)*400,cy+Math.sin(b)*400); c.fill(); }
+  if (t<4.8&&t>1.2&&Math.random()<.6){ const a=Math.random()*Math.PI*2; G.parts.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*70,vx:-Math.cos(a)*40,vy:-Math.sin(a)*40,life:1.2,age:0,c:'#fff6c0',in:1}); }
+  for (const q of G.parts){ q.age+=dt; if (!q.in) q.vy+=60*dt; q.x+=q.vx*dt; q.y+=q.vy*dt; } G.parts=G.parts.filter(q=>q.age<q.life);
+  for (const q of G.parts){ c.globalAlpha=Math.min(1,(1-q.age/q.life)*1.5); c.fillStyle=q.c; c.fillRect(q.x|0,q.y|0,1,1); } c.globalAlpha=1; }
+function evoEnd(quiet){ if (!EV) return; cancelAnimationFrame(EV.raf); EV.el.remove(); EV=null; if (!quiet) render(); }
 /* ===================== b230: night yoga · body weight trend · weekly sets per muscle · ARISE weekly dungeon ===================== */
 // --- poses: [id, name, seconds, both sides?, cue, emoji, areas]
 const YOGA=[

@@ -154,6 +154,7 @@ function srFinish(){
   const sc=srScore(R); wk.review.grade=sc.L; wk.review.bonus=sc.bonus; if (!wk.review.oneThing) wk.review.oneThing=weekRecap(R).focus;
   wk.review.done=true; wk.review.at ||= TODAY; wk.reset=TODAY;
   closeReview(); commit(); confetti(); toast(`🔒 Week locked · grade ${sc.L} · +${50+sc.bonus} XP`);
+  setTimeout(()=>{ try { evoShow(); } catch(e){} }, 1400);   /* b412: cards that evolved this week */
 }
 function srTab(w){
   const rv=week(w).review||{}, past=Object.keys(S.weeks||{}).filter(k=>k<w&&S.weeks[k].review?.done).sort().slice(-6);
