@@ -25,7 +25,7 @@ const SEASON_SK={1:'frost',2:'thorn',3:'sun',4:'reaper'}, SEASON_AR={1:'bg_frost
 function bigStill(k){ const sp=BOSS_SPR[k]||k, P=PXW[sp+'_still']; return P?P.src:''; }
 /* b361: the hand always fits between the dialog and the buttons — card size comes from the room it has */
 window.addEventListener('resize',()=>{ try { btFit(); } catch(e){} });
-function btFit(){ const h=document.querySelector('#bt .bt-hand'); if (!h) return; h.style.removeProperty('--w'); const H=h.getBoundingClientRect().height, w=Math.max(52,Math.min(84,(innerWidth-44)/4,(H-32)/1.5)); h.style.setProperty('--w',w.toFixed(1)+'px'); }
+function btFit(){ const h=document.querySelector('#bt .bt-hand'); if (!h) return; h.style.removeProperty('--w'); const H=h.getBoundingClientRect().height, w=Math.max(52,Math.min(84,(innerWidth-44)/4,(H-32)/1.4)); h.style.setProperty('--w',w.toFixed(1)+'px'); }
 function bigArena(o){ pxNeed(); const d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, hN=(S.habits||[]).length||1, x=chargeX(), lv=levelFor(computeXP()), me=esc(ME.name||'Tega'), F=o.foe;
   const card=c=>{ const L='CREL'[c.r]; return cfDress(`<span class="btc r-${L} ${pxc('card2_'+L)}">${c.art?`<img class="btc-a" src="${c.art}" alt="">`:''}<b class="btc-p num">${c.p}</b><span class="btc-n">${esc(c.name)}</span><span class="btc-d">${c.txt}</span><span class="btc-s">${c.plate}</span></span>`, L, null, 1); };
   const ALL=o.cards||[], MAXH=7, H=ALL.slice(0,ALL.length>MAXH?MAXH-1:MAXH), more=ALL.length-H.length, html=`<div class="bt big ${o.last?'hit':''}" style="--c:${o.c}">

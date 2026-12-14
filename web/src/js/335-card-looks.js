@@ -1,35 +1,35 @@
 /* ===================== b408: card looks — the v2 card frame, card backs, card art, and the shop's Looks + Rewards tabs ===================== */
-/* v2 card frame — clean mitred pixel border (lit top/left, shaded bottom/right), corner caps, and a big rarity gem */
-window.CF_MET={C:['#c4cbd8','#8a92a4','#555c6e','#2e3240'],R:['#f2fbff','#a9d2e8','#5f87a0','#2c4252'],E:['#f3dcff','#c08cf4','#7a40c0','#3a1866'],L:['#fff4c2','#f6c64a','#b87a18','#5a3a08']};
-window.CF_RG={C:['#e8ecf2','#9aa3b5','#5d6475'],R:['#d8fbff','#38b8f0','#16608a'],E:['#ffd8ff','#c060f0','#6a1aa0'],L:['#fffbe0','#ffcf3a','#c07a10']};
+/* b409: the SCULPTED card (5:7 like a real card). The border is the rarity — a moulded metal frame (lip, bright ridge, broad face, groove, inner lip):
+   common = plain iron, square corners · rare = silver-blue, bright cut corners · epic = amethyst, notched corner plates + raised tabs · legendary = gold, flared corners, crests and a sweeping shine.
+   Inside: class-coloured panel, name bar, art window, type line, parchment rules box. No icons inside the card. */
 window.CF_CLS={STR:'#e8434f',DEX:'#f08a2c',INT:'#3f7cf0',CHA:'#e04fb8',WIS:'#8a5cf0',LUCK:'#2fb96a',X:'#8a8098'};
 window.CF_NAME={STR:'STRENGTH',DEX:'DEXTERITY',INT:'INTELLECT',CHA:'CHARISMA',WIS:'WISDOM',LUCK:'FORTUNE',X:'ARMOR'};
-window.cfGem=function(r){ const G=CF_RG[r]||CF_RG.C;
-  if (r==='C') return `<circle r="5.2" fill="#0b0710"/><circle r="4.2" fill="${G[1]}"/><path d="M-4.2 0A4.2 4.2 0 0 1 4.2 0Z" fill="${G[0]}" opacity=".7"/><circle cx="-1.4" cy="-1.6" r="1" fill="#fff"/>`;
-  if (r==='R') return `<path d="M-5.6 0L0 -5.6L5.6 0L0 5.6Z" fill="#0b0710"/><path d="M-4.4 0L0 -4.4L4.4 0L0 4.4Z" fill="${G[1]}"/><path d="M-4.4 0L0 -4.4L0 0Z" fill="${G[0]}"/><path d="M0 0L4.4 0L0 4.4Z" fill="${G[2]}"/><rect x="-1.6" y="-2.6" width="1.2" height="1.2" fill="#fff"/>`;
-  if (r==='E') return `<path d="M-7 0L-2.2 -4.6H2.2L7 0L2.2 4.6H-2.2Z" fill="#0b0710"/><path d="M-5.6 0L-1.8 -3.6H1.8L5.6 0L1.8 3.6H-1.8Z" fill="${G[1]}"/><path d="M-5.6 0L-1.8 -3.6H1.8L0 0Z" fill="${G[0]}" opacity=".85"/><path d="M5.6 0L1.8 3.6H-1.8L0 0Z" fill="${G[2]}"/><rect x="-2.6" y="-2.2" width="1.2" height="1.2" fill="#fff"/>`;
-  return `<g class="cfL"><path d="M0 -8L2.2 -2.2L8 0L2.2 2.2L0 8L-2.2 2.2L-8 0L-2.2 -2.2Z" fill="#fff" opacity=".35"/></g><path d="M-6 0L-3 -5H3L6 0L3 5H-3Z" fill="#0b0710"/><path d="M-4.8 0L-2.4 -4H2.4L4.8 0L2.4 4H-2.4Z" fill="${G[1]}"/><path d="M-4.8 0L-2.4 -4H2.4L0 0Z" fill="${G[0]}"/><path d="M4.8 0L2.4 4H-2.4L0 0Z" fill="${G[2]}"/><path d="M-2.4 -4L0 0L2.4 -4" fill="none" stroke="#fff" stroke-width=".4" opacity=".7"/><rect x="-1.8" y="-3" width="1.2" height="1.2" fill="#fff"/>`; };
-window.cfSvg=function(r,st,u){ const M=CF_MET[r]||CF_MET.C, K=CF_CLS[st]||CF_CLS.X, W=100, H=150, b=4.2;
-  const N=(x0,y0,x1,y1,c)=>`M${x0+c} ${y0}H${x1-c}V${y0+c}H${x1}V${y1-c}H${x1-c}V${y1}H${x0+c}V${y1-c}H${x0}V${y0+c}H${x0+c}Z`;
-  const arch=(x0,y0,x1,y1)=>`M${x0} ${y1}V${y0+6}H${x0+2}V${y0+3}H${x0+4}V${y0+1.5}H${x0+7}V${y0}H${x1-7}V${y0+1.5}H${x1-4}V${y0+3}H${x1-2}V${y0+6}H${x1}V${y1}Z`;
-  // four mitred bands: top light, left light-mid, right mid-dark, bottom dark
-  const o=1, i=o+b, bands=`<path d="M${o} ${o}H${W-o}L${W-i} ${i}H${i}Z" fill="${M[0]}"/><path d="M${o} ${o}L${i} ${i}V${H-i}L${o} ${H-o}Z" fill="${M[1]}"/><path d="M${W-o} ${o}V${H-o}L${W-i} ${H-i}V${i}Z" fill="${M[2]}"/><path d="M${o} ${H-o}L${i} ${H-i}H${W-i}L${W-o} ${H-o}Z" fill="${M[3]}"/>
-    <path d="M${o+1.2} ${o+1.2}H${W-o-1.2}" stroke="#fff" stroke-width=".5" opacity=".55"/><path d="M${o} ${o}L${i} ${i}M${W-o} ${o}L${W-i} ${i}M${o} ${H-o}L${i} ${H-i}M${W-o} ${H-o}L${W-i} ${H-i}" stroke="#0b0710" stroke-width=".35" opacity=".5"/>
-    <g fill="#fff" opacity=".07">${[...Array(36)].map((_,k)=>`<rect x="${o}" y="${o+k*4.1}" width="${b}" height=".5"/><rect x="${W-i}" y="${o+k*4.1}" width="${b}" height=".5"/>`).join('')}</g>`;
-  const cap=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-4" y="-4" width="8" height="8" fill="#0b0710"/><rect x="-3.2" y="-3.2" width="6.4" height="6.4" fill="${M[1]}"/><rect x="-3.2" y="-3.2" width="6.4" height="1.4" fill="${M[0]}"/><rect x="-3.2" y="1.8" width="6.4" height="1.4" fill="${M[3]}"/>${r==='C'?`<rect x="-1" y="-1" width="2" height="2" fill="${M[3]}"/><rect x="-1" y="-1" width="1" height="1" fill="${M[0]}"/>`:r==='R'?`<path d="M0 -2L2 0L0 2L-2 0Z" fill="#9ff0ff"/>`:r==='E'?`<path d="M0 -2.4L2.4 0L0 2.4L-2.4 0Z" fill="#e6a8ff"/><rect x="-.6" y="-1.6" width="1" height="1" fill="#fff"/>`:`<path d="M0 -2.6L2.6 0L0 2.6L-2.6 0Z" fill="#ff5a6a"/><rect x="-.6" y="-1.8" width="1" height="1" fill="#fff"/>`}</g>`;
-  const fil=r==='L'?[[10.5,18.5,1,1],[89.5,18.5,-1,1],[10.5,143,1,-1],[89.5,143,-1,-1]].map(([x,y,a,c])=>`<g transform="translate(${x} ${y}) scale(${a} ${c})" fill="${M[1]}"><rect x="0" y="0" width="7" height="1"/><rect x="0" y="0" width="1" height="7"/><rect x="2" y="2" width="3" height="1"/><rect x="2" y="2" width="1" height="3"/><rect x="5" y="3" width="1" height="1" fill="${M[0]}"/><rect x="3" y="5" width="1" height="1" fill="${M[0]}"/></g>`).join(''):'';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
-  <defs><linearGradient id="p${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1226"/><stop offset=".55" stop-color="#140e1e"/><stop offset="1" stop-color="${mx(K,'#120c1c',0.28)}"/></linearGradient>
-   <pattern id="t${u}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#fff" opacity=".035"/></pattern></defs>
-  ${r==='L'?'<style>.cfL{transform-origin:0 0;animation:s 4s linear infinite}@keyframes s{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.cfL{animation:none}}</style>':''}<rect x="0" y="0" width="${W}" height="${H}" fill="#0b0710"/>${bands}
-  <rect x="${i}" y="${i}" width="${W-2*i}" height="${H-2*i}" fill="#0b0710"/><rect x="${i+.8}" y="${i+.8}" width="${W-2*i-1.6}" height="${H-2*i-1.6}" fill="url(#p${u})"/><rect x="${i+.8}" y="${i+.8}" width="${W-2*i-1.6}" height="${H-2*i-1.6}" fill="url(#t${u})"/>
-  <path d="${arch(9.5,16.5,90.5,81.5)}" fill="#0b0710"/><path d="${arch(10.5,17.5,89.5,80.5)}" fill="none" stroke="${M[1]}" stroke-width="1.2"/>
-  <path d="M7 6.6H93V15H7Z" fill="#0b0710"/><path d="M12 7.4H88V14.2H12Z" fill="${mx(K,'#0b0710',0.72)}"/><path d="M12 7.4H88V9H12Z" fill="#fff" opacity=".18"/><path d="M7.4 7.4H12V14.2H7.4L9.6 10.8Z" fill="${mx(K,'#0b0710',0.45)}"/><path d="M92.6 7.4H88V14.2H92.6L90.4 10.8Z" fill="${mx(K,'#0b0710',0.45)}"/>
-  <path d="${N(9.5,89,90.5,122,2)}" fill="#0b0710"/><path d="${N(10.5,90,89.5,121,1.6)}" fill="${mx(K,'#0f0a18',0.1)}"/><path d="${N(10.5,90,89.5,121,1.6)}" fill="none" stroke="${M[2]}" stroke-width=".8"/>
-  <path d="M18 123.8H82V131.6H18Z" fill="#0b0710"/><path d="M19 124.6H81V130.8H19Z" fill="${K}"/><path d="M19 124.6H81V126.2H19Z" fill="#fff" opacity=".22"/><path d="M13 124.6H19V130.8H13L15 127.7Z" fill="${mx(K,'#0b0710',0.55)}"/><path d="M87 124.6H81V130.8H87L85 127.7Z" fill="${mx(K,'#0b0710',0.55)}"/>
-  <circle cx="50" cy="84.5" r="11.2" fill="#0b0710"/><circle cx="50" cy="84.5" r="10" fill="${M[1]}"/><path d="M40 84.5A10 10 0 0 1 60 84.5Z" fill="${M[0]}"/><circle cx="50" cy="84.5" r="7.9" fill="#0b0710"/><circle cx="50" cy="84.5" r="7.1" fill="${K}"/><path d="M42.9 84.5A7.1 7.1 0 0 1 57.1 84.5Z" fill="#fff" opacity=".22"/>
-  ${fil}${cap(i-.6,i-.6)}${cap(W-i+.6,i-.6)}${cap(i-.6,H-i+.6)}${cap(W-i+.6,H-i+.6)}
-  <g transform="translate(50 139.2)"><path d="M-24 0H-10M10 0H24" stroke="${M[2]}" stroke-width=".8"/><path d="M-26 0L-24 -1.4L-22 0L-24 1.4Z M26 0L24 -1.4L22 0L24 1.4Z" fill="${M[1]}"/><circle r="9.4" fill="#0b0710"/><circle r="8.4" fill="${M[1]}"/><path d="M-8.4 0A8.4 8.4 0 0 1 8.4 0Z" fill="${M[0]}"/><circle r="6.6" fill="#0b0710"/><g transform="scale(1.12)">${cfGem(r)}</g></g></svg>`; };
+const CF_RN={C:'COMMON',R:'RARE',E:'EPIC',L:'LEGENDARY'};
+const CF_MT={C:['#d4d7de','#a7acb7','#7b808c','#4f535d','#2c2f36'],R:['#ffffff','#d8eefa','#93c6e2','#4b87aa','#1c3c52'],E:['#fbeaff','#dcaaf8','#a86ce2','#6a32a8','#2e1050'],L:['#fffbe0','#ffe27a','#f2b63a','#a8701a','#4a2c04']};
+function cfRR(x,y,w,h,o){ o=o||[3,2,1]; const n=o.length; let d=`M${x} ${y+n}`; for (let k=n-1;k>=0;k--) d+=`H${x+o[k]}V${y+k}`; d+=`H${x+w-o[0]}`; for (let k=0;k<n;k++) d+=`V${y+k+1}H${x+w-(o[k+1]||0)}`;
+  d+=`V${y+h-n}`; for (let k=n-1;k>=0;k--) d+=`H${x+w-o[k]}V${y+h-k}`; d+=`H${x+o[0]}`; for (let k=0;k<n;k++) d+=`V${y+h-k-1}H${x+(o[k+1]||0)}`; return d+'Z'; }
+function cfBorder(r){ const M=CF_MT[r]||CF_MT.C, W=100, H=140, O=.8, I=8.8, ring=(o,c,st)=>`<path d="${cfRR(o,o,W-2*o,H-2*o,st||[3,2,1])}" fill="${c}"/>`,
+    four=f=>[[0,0,1,1],[W,0,-1,1],[0,H,1,-1],[W,H,-1,-1]].map(([x,y,a,b])=>`<g transform="translate(${x} ${y}) scale(${a} ${b})">${f}</g>`).join(''),
+    mid=f=>[[50,0,1],[50,H,-1]].map(([x,y,v])=>`<g transform="translate(${x} ${y}) scale(1 ${v})">${f}</g>`).join('');
+  let s=`<defs><clipPath id="bc"><path d="${cfRR(O,O,W-2*O,H-2*O,[3,2,1])} ${cfRR(I,I,W-2*I,H-2*I,[2,1])}" clip-rule="evenodd"/></clipPath></defs>`
+    +ring(.8,M[4])+ring(1.6,M[2])+ring(2.4,M[0],[2,2,1])+ring(3.2,M[2],[2,1,1])+ring(6.2,M[4],[2,1])+ring(7,M[1],[2,1])
+    +`<g clip-path="url(#bc)"><path d="M0 0H${W}L${W-I} ${I}H${I}Z" fill="#fff" opacity=".28"/><path d="M0 0L${I} ${I}V${H-I}L0 ${H}Z" fill="#fff" opacity=".17"/><path d="M${W} 0V${H}L${W-I} ${H-I}V${I}Z" fill="#000" opacity=".24"/><path d="M0 ${H}L${I} ${H-I}H${W-I}L${W} ${H}Z" fill="#000" opacity=".34"/></g>`;
+  if (r==='R') s+=four(`<path d="M.8 .8H9L.8 9Z" fill="${M[4]}"/><path d="M1.6 1.6H7.4L1.6 7.4Z" fill="${M[0]}"/><path d="M1.6 7.4L7.4 1.6" stroke="#fff" stroke-width=".6"/>`);
+  if (r==='E') s+=four(`<path d="M0 0H13V4H9V9H4V13H0Z" fill="${M[4]}"/><path d="M.8 .8H12.2V3.2H8.2V8.2H3.2V12.2H.8Z" fill="${M[2]}"/><path d="M.8 .8H12.2V2H2V12.2H.8Z" fill="${M[0]}"/><rect x="3.4" y="3.4" width="3.4" height="3.4" fill="${M[4]}"/><rect x="4.2" y="4.2" width="1.8" height="1.8" fill="${M[0]}"/>`)
+    +mid(`<path d="M-12 0H12V5H8V9H-8V5H-12Z" fill="${M[4]}"/><path d="M-11.2 .8H11.2V4.2H7.2V8.2H-7.2V4.2H-11.2Z" fill="${M[2]}"/><path d="M-11.2 .8H11.2V2H-11.2Z" fill="${M[0]}"/>`);
+  if (r==='L') s+=four(`<path d="M0 0H19V3L15 5V7H9L7 9V15H5L3 19H0Z" fill="${M[4]}"/><path d="M.8 .8H18V2.4L14.2 4.3V6.2H8.6L6.2 8.6V14.2H4.3L2.4 18H.8Z" fill="${M[2]}"/><path d="M.8 .8H18V1.8H1.8V18H.8Z" fill="${M[0]}"/><path d="M3.4 3.4H10L3.4 10Z" fill="${M[1]}"/><rect x="4.4" y="4.4" width="2.4" height="2.4" fill="${M[4]}"/>`)
+    +mid(`<path d="M-16 0H16V4L12 6V9H5L3 12H-3L-5 9H-12V6L-16 4Z" fill="${M[4]}"/><path d="M-15.2 .8H15.2V3.5L11.2 5.5V8.2H4.6L2.6 11.2H-2.6L-4.6 8.2H-11.2V5.5L-15.2 3.5Z" fill="${M[2]}"/><path d="M-15.2 .8H15.2V2H-15.2Z" fill="${M[0]}"/><path d="M-2 4H2L3 6.5L0 9L-3 6.5Z" fill="${M[1]}"/>`)
+    +`<defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#bc)"><rect class="sw" x="-34" y="-10" width="20" height="${H+20}" fill="url(#sh)" transform="skewX(-18)"/></g>`;
+  return s; }
+function cfSvg(r,st){ const K=CF_CLS[st]||CF_CLS.X, Kl=mx(K,'#ffffff',.5), Kd=mx(K,'#0b0710',.42), P='#efe2c4', Pd='#dccaa4', W=100, H=140, I=8.8;
+  const bar=(y,h)=>`<path d="${cfRR(10.6,y,78.8,h,[1])}" fill="#0b0710"/><path d="${cfRR(11.4,y+.8,77.2,h-1.6,[1])}" fill="${mx(K,P,.16)}"/><rect x="12.2" y="${y+.8}" width="75.6" height=".8" fill="#fff" opacity=".55"/><rect x="12.2" y="${y+h-1.6}" width="75.6" height=".8" fill="${Kd}" opacity=".45"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges">${r==='L'?'<style>.sw{animation:sw 3.4s steps(26) infinite}@keyframes sw{0%{transform:translateX(0)}60%,100%{transform:translateX(160px)}}@media (prefers-reduced-motion:reduce){.sw{animation:none}}</style>':''}
+   <path d="${cfRR(0,0,W,H,[4,2,1,1])}" fill="#0b0710"/>${cfBorder(r)}
+   <defs><linearGradient id="f" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${Kl}"/><stop offset=".5" stop-color="${K}"/><stop offset="1" stop-color="${Kd}"/></linearGradient>
+   <linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P}"/><stop offset="1" stop-color="${Pd}"/></linearGradient></defs>
+   <path d="${cfRR(I,I,W-2*I,H-2*I,[2,1])}" fill="#0b0710"/><path d="${cfRR(I+.6,I+.6,W-2*I-1.2,H-2*I-1.2,[2,1])}" fill="url(#f)"/>
+   ${bar(11,9)}<rect x="10.6" y="21.4" width="78.8" height="48.6" fill="#0b0710"/>${bar(71.2,8.4)}
+   <rect x="10.6" y="81" width="78.8" height="40.4" fill="#0b0710"/><rect x="11.4" y="81.8" width="77.2" height="38.8" fill="url(#p)"/><rect x="11.4" y="81.8" width="77.2" height=".8" fill="#fff" opacity=".6"/></svg>`; }
 /* card backs — detailed scenes: patterned border band, layered scene, winged crest on a ribbon, themed corner pieces */
 window.CB_DEF={
  classic:{n:'Tega Classic',p:0, m:['#ffe7a0','#c9973a','#7a5416','#2a1a06'], bg:['#2e1c4c','#130a22'], ac:'#ffcf4a', c2:'#7a5ab8'},
@@ -80,7 +80,7 @@ window.cbSvg=function(k,u){ const T=CB_DEF[k]||CB_DEF.classic, M=T.m, A=T.ac, A2
     <path d="M0 -26.5L2.6 -23.9L0 -21.3L-2.6 -23.9Z" fill="${A2}" stroke="#0b0710" stroke-width=".6"/><path d="M0 21.3L2.6 23.9L0 26.5L-2.6 23.9Z" fill="${A2}" stroke="#0b0710" stroke-width=".6"/></g>`;
   const ribbon=`<g transform="translate(50 98)"><path d="M-30 -1L-24 -5.4V5.4ZM30 -1L24 -5.4V5.4Z" fill="${M[2]}"/><path d="M-36 -3H-24V5L-28 3.4L-32 5L-36 3.4Z" fill="${M[2]}" stroke="#0b0710" stroke-width=".6"/><path d="M36 -3H24V5L28 3.4L32 5L36 3.4Z" fill="${M[2]}" stroke="#0b0710" stroke-width=".6"/><path d="M-25 -5.4H25V5.4H-25Z" fill="#0b0710"/><path d="M-24 -4.4H24V4.4H-24Z" fill="${M[1]}"/><path d="M-24 -4.4H24V-2.6H-24Z" fill="${M[0]}"/>
     <text x="0" y="3.1" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="6.2" fill="#0b0710">TEGA</text></g>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="cb" viewBox="0 0 100 150" aria-hidden="true"><defs><linearGradient id="cm${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${M[0]}"/><stop offset=".3" stop-color="${M[1]}"/><stop offset=".7" stop-color="${M[2]}"/><stop offset="1" stop-color="${M[1]}"/></linearGradient>
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="cb" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cm${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${M[0]}"/><stop offset=".3" stop-color="${M[1]}"/><stop offset=".7" stop-color="${M[2]}"/><stop offset="1" stop-color="${M[1]}"/></linearGradient>
     <radialGradient id="cg${u}" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="${A2}" stop-opacity=".45"/><stop offset="1" stop-color="${A2}" stop-opacity="0"/></radialGradient>
     <linearGradient id="bg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.bg[0]}"/><stop offset="1" stop-color="${T.bg[1]}"/></linearGradient><radialGradient id="sun${u}" cx=".5" cy=".25" r=".75"><stop offset="0" stop-color="#ffe94a"/><stop offset=".55" stop-color="#ff4ad8"/><stop offset="1" stop-color="#6a1a9a"/></radialGradient>
     <radialGradient id="vg${u}" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient>
@@ -100,11 +100,14 @@ function cbImg(k){ k=CB_DEF[k]?k:'classic'; return _cbI[k] ||= 'data:image/svg+x
 /* a card that lands face down in your back, then flips (chests, Sunday picks) */
 function cbFlip(front, d){ return `<span class="cbf" style="--d:${(d||0)+.35}s"><span class="cbf-b">${cardBackImg()}</span><span class="cbf-f">${front}</span></span>`; }
 function cardBackImg(cls, k){ k=k||lookBack(); return `<img class="cbk-i ${cls||''} cbk-${k}" src="${cbImg(k)}" alt="">`; }
-/* every .btc card wears the v2 frame: class banner, art window, stat medallion, text box, class plate, rarity gem */
-function cfDress(h, r, st, keepPlate){ const s=st&&CF_NAME[st]&&st!=='X'?st:'X', lo=s==='X'?'':s.toLowerCase(), sk=lookSkin();
+/* every .btc card wears the sculpted frame: the type line says what it does and its class; the foot says its rarity and season */
+function cfDress(h, r, st, keepPlate){ const s=st&&CF_NAME[st]&&st!=='X'?st:'X', sk=lookSkin(), ty=(h.match(/\bty-(attack|focus|rest|break)\b/)||[])[1], q=THIS_Q, se=(SEASON_T[+q.slice(-1)]||{}).name||'';
+  const line=keepPlate||s==='X'?null:(ty?ty.toUpperCase()+' — ':'')+CF_NAME[s];
   return h.replace(/^<span class="btc /,`<span class="btc v2 ${sk?'sk-'+sk:''} `).replace(/\bpxc-card2_[A-Z]\b/,'')
-    .replace('>',`><img class="cf" src="${cfImg(r,s)}" alt="">${lo?pxImg('st_'+lo,'btc-md')+pxImg('st_'+lo,'btc-wm'):''}`)
-    .replace(/(<span class="btc-s">)(.*?)(<\/span>)/,(m,a,b,c)=>a+(keepPlate||s==='X'?b:CF_NAME[s])+c); }
+    .replace('>',`><img class="cf" src="${cfImg(r,s)}" alt="">`)
+    .replace(/(<span class="btc-s">)(.*?)(<\/span>)/,(m,a,b,c)=>a+(line||b)+c)
+    .replace(ty?new RegExp(`(<span class="btc-d[^"]*">)<b>${ty.toUpperCase()}</b>`):/$^/,'$1')
+    .replace(/<\/span>$/,`<span class="btc-c">${esc(se.toUpperCase())} ${q.slice(0,4)}</span></span>`); }
 
 /* ===== LOOKS — sized to the economy (CLAUDE.md "Economy & timeline"): a season earns ≈1,000 / 1,900 / 3,000 gold (light / typical / strong).
    Each season the shop has 2 new looks: that season's back (250, back next year) + one vault piece (300–500) that rotates yearly.
