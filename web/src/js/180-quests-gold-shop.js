@@ -178,9 +178,33 @@ function seasonHubMore(){ try { const Q=S.quarters?.[THIS_Q]||{objectives:[]}, K
 // ---- season recap: first open of a new quarter ----
 function seasonRecapCheck(force){ try { const R=R_(), [y,n]=THIS_Q.split('-Q').map(Number), prev=force||(n===1?`${y-1}-Q4`:`${y}-Q${n-1}`); if (!force && (R.recapSeen===prev || prev<quarterOf(GOLD_START))) return;
   const T=seasonTrack(prev), SB=seasonBoss(prev), pn=+prev.split('-Q')[1], wks=qWeeks(prev), best=wks.map(w=>[w,weekXp(w)]).sort((a,b)=>b[1]-a[1])[0];
-  R.recapSeen=prev; commit({skipXp:true});
-  gSheet(`<span class="tag">Season recap · ${prev.replace('-',' ')}</span><h2 class="g-sh-t">${SEASON_T[pn].ic} ${SEASON_T[pn].name} is over</h2>
-    <div class="cs-tiles" style="margin:10px 0"><div style="--c:#ffd36b"><b class="num">${T.tier}/13</b><small>tiers</small></div><div style="--c:#ff4f87"><b class="num">${T.kills.length}</b><small>bosses</small></div><div style="--c:#39ff9f"><b class="num">${best?best[1]:0}</b><small>best week XP</small></div></div>
-    <div class="sb-card ${SB.dead?'dead':''}"><div class="sb-ic">${SB.dead?'💀':SB.ic}</div><div class="sb-in"><b>${SB.n}</b><small>${SB.dead?'Defeated — trophy and title are yours':`Survived · ${SB.hits}/${SB.need} key results`}</small></div></div>
-    <button class="btn" style="margin-top:14px;width:100%;justify-content:center" onclick="seasonOpen()">Start ${season().ic} ${season().name} ›</button>`); } catch(e){ console.warn('recap',e); } }
+  R.recapSeen=prev; commit({skipXp:true}); swrOpen(prev); } catch(e){ console.warn('recap',e); } }
 
+/* b404: SEASON WRAPPED — the season-end ceremony looks back at your deck: most-played card, biggest hit, the villains you met, your class mix, and you pick next season's focus class (its cards hit +10% all next season, from the new-rule weeks) */
+const SW_ST=['STR','DEX','INT','CHA','WIS','LUCK'], SW_C={STR:'#e8434f',DEX:'#f08a2c',INT:'#3f7cf0',CHA:'#e04fb8',WIS:'#8a5cf0',LUCK:'#2fb96a'};
+function swrData(q){ return rpgC('swr:'+q,()=>{ const W=qWeeks(q).filter(w=>weekMonday(w)<=TODAY), plays=[], vil=[];
+  for (const w of W){ let B; try { B=wkBoss(w); } catch(e){ continue; } if (B.none) continue; vil.push({w, k:B.k, st:B.st, n:vilShort(B), dead:!!B.dead, live:w===THIS_WEEK&&!B.dead, shel:!!B.sheltered}); for (const p of (B.plays||[])) plays.push({...p, w, hit:Math.round(p.real??p.dmg??0)}); }
+  const by={}; for (const p of plays){ const k=String(p.c.l||'').replace(/\s*·.*$/,''); (by[k] ||= {n:0, c:p.c}).n++; } const top=Object.entries(by).sort((a,b)=>b[1].n-a[1].n)[0];
+  const big=[...plays].sort((a,b)=>b.hit-a.hit)[0], mix={}; SW_ST.forEach(s=>mix[s]=0); for (const p of plays) if (mix[p.c.st]!=null) mix[p.c.st]++;
+  const tot=SW_ST.reduce((x,s)=>x+mix[s],0), low=[...SW_ST].sort((a,b)=>mix[a]-mix[b])[0]; let T={tier:0}; try { T=seasonTrack(q); } catch(e){}
+  return {q, weeks:W.length, plays:plays.length, top:top?{l:top[0], n:top[1].n, c:top[1].c}:null, big, vil, mix, tot, low, tier:T.tier||0, beat:vil.filter(v=>v.dead).length}; }); }
+function sFocusOf(d){ const q=quarterOf(d); return (R_().sFocus||{})[q]||null; }
+function nextQ(q){ const [y,n]=q.split('-Q').map(Number); return n===4?`${y+1}-Q1`:`${y}-Q${n+1}`; }
+let swrQ=null, swrI=0;
+function swrOpen(q){ swrQ=q||THIS_Q; swrI=0; swrRender(); }
+function swrClose(){ document.getElementById('swr')?.remove(); }
+function swrPick(st){ const R=R_(), nq=nextQ(swrQ); (R.sFocus ||= {})[nq]=st; commit({skipXp:true}); SFX.on&&SFX.chest?.(); swrI=6; swrRender(); }
+function swrRender(){ let m=document.getElementById('swr'); if (!m){ m=document.createElement('div'); m.id='swr'; m.setAttribute('role','dialog'); m.setAttribute('aria-label','Season wrapped'); document.body.appendChild(m); }
+  const D=swrData(swrQ), n=+swrQ.split('-Q')[1], T=SEASON_T[n], nq=nextQ(swrQ), NT=SEASON_T[+nq.split('-Q')[1]], B0=(()=>{ try { return wkBoss(THIS_WEEK); } catch(e){ return {}; } })(), pick=(R_().sFocus||{})[nq];
+  const S6=SW_ST.map(s=>({s, n:D.mix[s], p:D.tot?D.mix[s]/D.tot:0}));
+  const slides=[
+   `<div class="sw-in"><span class="sw-ic">${T.ic}</span><b class="sw-big" style="--sc:${T.c}">${T.name.toUpperCase()}</b><b class="sw-sub">WRAPPED</b><div class="sw-row"><span><b class="num">${D.weeks}</b>weeks</span><span><b class="num">${D.tier}/13</b>tiers</span><span><b class="num">${D.beat}</b>villains beaten</span></div><p class="sw-tap">tap to look back ›</p></div>`,
+   D.top?`<div class="sw-in"><small class="sw-k">YOUR MOST-PLAYED CARD</small><div class="sw-card">${btCard({...D.top.c, key:'sw'},0,1,B0)}</div><b class="sw-n">${esc(D.top.l)}</b><p class="sw-p">played <b class="num">${D.top.n}×</b> this season</p></div>`:'<div class="sw-in"><small class="sw-k">YOUR MOST-PLAYED CARD</small><p class="sw-p">No cards played yet.</p></div>',
+   D.big?`<div class="sw-in"><small class="sw-k">YOUR BIGGEST HIT</small><b class="sw-hit num">${D.big.hit}</b><b class="sw-n">${esc(D.big.c.l)}</b><p class="sw-p">${parseD(D.big.on).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</p></div>`:'',
+   `<div class="sw-in"><small class="sw-k">THE VILLAINS YOU MET</small><div class="sw-vg">${D.vil.map(v=>`<div class="sw-v ${v.dead?'dead':v.live?'live':v.shel?'shel':'away'}"><img src="${bigStill(v.k)}" alt=""><i>${v.dead?'✓':v.live?'…':v.shel?'🏕':'↗'}</i><small>W${+v.w.split('-W')[1]}</small></div>`).join('')}</div><p class="sw-p"><b class="num">${D.beat}</b> beaten · <b class="num">${D.vil.filter(v=>!v.dead&&!v.live&&!v.shel).length}</b> got away</p></div>`,
+   `<div class="sw-in"><small class="sw-k">YOUR CLASS MIX</small><div class="sw-bar">${S6.filter(x=>x.n).map(x=>`<i style="flex:${x.n};background:${SW_C[x.s]}"></i>`).join('')}</div><div class="sw-lg">${S6.map(x=>`<span class="${x.s===D.low?'lo':''}"><i style="background:${SW_C[x.s]}"></i>${x.s}<b class="num">${Math.round(x.p*100)}%</b></span>`).join('')}</div><p class="sw-p">Light on <b style="color:${SW_C[D.low]}">${D.low}</b> this season.</p></div>`,
+   `<div class="sw-in"><small class="sw-k">PICK ${NT.ic} ${NT.name.toUpperCase()}’S FOCUS</small><p class="sw-p">That class’s Attacks hit +10% all next season.</p><div class="sw-pk">${SW_ST.map(s=>`<button class="${s===D.low?'sug':''} ${s===pick?'on':''}" style="--sc:${SW_C[s]}" onclick="event.stopPropagation();swrPick('${s}')">${pxImg('st_'+s.toLowerCase(),'')}<b>${s}</b>${s===D.low?'<small>suggested</small>':''}</button>`).join('')}</div></div>`,
+   `<div class="sw-in"><span class="sw-ic">${NT.ic}</span><b class="sw-big" style="--sc:${NT.c}">${NT.name.toUpperCase()}</b><p class="sw-p">Focus: <b style="color:${SW_C[pick]||'#fff'}">${pick||'—'}</b> · its Attacks hit +10%.</p><button class="sw-go" onclick="event.stopPropagation();swrClose();try{seasonOpen()}catch(e){}">START ${NT.name.toUpperCase()} ›</button></div>`].filter(Boolean);
+  swrI=Math.min(swrI, slides.length-1); const last=swrI>=slides.length-1, pickSlide=slides[swrI].includes('sw-pk');
+  m.innerHTML=`<div class="sw-bg" style="--sc:${T.c}"></div><div class="sw-dots">${slides.map((_,i)=>`<i class="${i<=swrI?'on':''}"></i>`).join('')}</div><button class="sw-x" onclick="event.stopPropagation();swrClose()" aria-label="Close">✕</button>
+    <div class="sw-sl" onclick="${last||pickSlide?'':'swrI++;swrRender()'}">${slides[swrI]}</div>`; }

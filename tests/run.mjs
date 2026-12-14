@@ -1267,6 +1267,14 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
   if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+// b404: SEASON WRAPPED (most-played card, biggest hit, villains, class mix, pick next season's focus: +10% for that class) + haptic hits by kind (light/medium/heavy/double/rumble, quiet silences)
+{ const sw = await page.evaluate(async () => { const r = {}, D = swrData(THIS_Q); r.data = D.weeks > 0 && D.mix && SW_ST.every(s => D.mix[s] >= 0); swrOpen(THIS_Q); await new Promise(z => setTimeout(z, 100));
+  const m = document.getElementById('swr'); r.open = !!m && !!m.querySelector('.sw-big'); let guard = 0; while (!m.querySelector('.sw-pk') && guard++ < 8) { swrI++; swrRender(); } r.pickSlide = !!m.querySelector('.sw-pk') && m.querySelectorAll('.sw-pk button').length === 6;
+  const R = R_(), nq = nextQ(THIS_Q), keep = JSON.stringify(R.sFocus || null); swrPick('INT'); r.saved = (R.sFocus || {})[nq] === 'INT' && !!document.querySelector('#swr .sw-go'); r.focusOf = sFocusOf(qBounds(nq)[0]) === 'INT';
+  const k = JSON.parse(keep); if (k) R.sFocus = k; else delete R.sFocus; swrClose(); r.closed = !document.getElementById('swr');
+  const B = {hp: 50, armor: 0, armorLeft: 0, st: 'STR', NEW: true, k: 'leak', syn: {x: 1}}; r.hk = hapKind(B, {dead: true}, []) === 'kill' && hapKind({...B, armor: 3, armorLeft: 1}, {armorLeft: 0}, []) === 'break' && hapKind(B, {}, [{ty: 'focus'}]) === 'light' && hapKind(B, {}, [{ty: 'attack', st: 'DEX'}]) === 'medium' && hapKind(B, {}, [{ty: 'attack', st: 'STR'}]) === 'heavy';
+  commit({skipXp: true}); return r; });
+  ok('b404: season wrapped + focus class pick, haptic kinds', Object.values(sw).every(Boolean), JSON.stringify(sw)); }
 // b403: SHELTER — 3 check-ins at energy 0–1 within 5 days: fight paused (no heals/escape, can't count as a loss), nudges quiet, Today = one step + text-a-friend; 2 better check-ins or "I'm okay" end it
 { const sh = await page.evaluate(async () => { const r = {}, ks = [0, 1, 3].map(i => addDays(TODAY, -i)), keep = JSON.stringify(ks.map(k => S.days[k]?.checkin || null)), ksh = JSON.stringify(S.shelter || null), R = R_(), af = R.armorFrom; R.armorFrom = THIS_WEEK;
   const setF = (k, f) => { (S.days[k] ||= {top3: [], habits: {}}).checkin = {at: '09:00', feel: f}; }; ks.forEach(k => setF(k, 1)); delete S.shelter; window._mVer = (window._mVer || 0) + 1;
