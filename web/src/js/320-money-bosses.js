@@ -178,23 +178,22 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
   let killed=0; try { killed=TC.got.filter(c=>c.r==='L').length; } catch(e){}
   const av=(()=>{ try { return charAnim(150)||avatarSVG(stg, moodFor(TODAY), 150, S.evo||{}); } catch(e){ return ''; } })();
   const PINS=(R_().pf||{}).pins||[], G0=[...TC.got.filter(c=>PINS.includes(c.t+'|'+c.d)), ...TC.got.filter(c=>!PINS.includes(c.t+'|'+c.d))];
-  const grid=[...G0.slice(0,11).map(c=>`<div class="tro r-${c.r} ${PINS.includes(c.t+'|'+c.d)?'pin':''}" role="button" onclick="pfPin('${esc(c.t+'|'+c.d).replace(/&#39;/g,'')}')"><span class="tro-in" style="--c:${c.c}"><small>${RAR[c.r]}</small><b>${esc(c.t)}</b><em class="num">${nice(c.d)}</em></span></div>`),
-    ...TC.lock.slice(0,Math.max(1,12-Math.min(11,TC.got.length))).map(c=>`<div class="tro lock"><span class="tro-in"><small>Locked</small><b>${esc(c.t)}</b><em>beat it</em></span></div>`)].join('');
-  const PF=(R_().pf ||= {pins:[]}), FR=pfFrames(), fr=FR.find(f=>f.k===PF.frame)||FR[0];
-  gSheet(`<div class="pf">
-    <div class="pf-card" style="background:${fr.bg}"><div class="pf-in">
-      <div class="pf-h"><b class="pf-name">${esc(ME.name||'Tega')}</b><span class="pf-lv"><small>LV</small><b class="num">${lv}</b></span></div>
-      <div class="pf-av">${av}</div>
-      <div class="pf-sub"><span>${esc(cur||titleOf(lv))}</span><span class="num">${lv>=MAXLVL?'max level':(hi-xp).toLocaleString()+' XP to '+(lv+1)}</span></div>
-      <div class="pf-xp"><i style="width:${Math.round(pct*100)}%"></i></div>
-    </div></div>
-    <div class="pf-rec"><div><b class="num">${dailyStreak()}</b><span>day streak</span></div><div><b class="num">${se.no||se.n}</b><span>season</span></div><div><b class="num">${killed}</b><span>bosses slain</span></div></div>
+  /* b414: the profile is your player card (gold Sculpted frame, avatar in the art window, title on the type line, XP and records in the rules box); the collection is pixel cards */
+  const pin=c=>PINS.includes(c.t+'|'+c.d), mini=(c,lk)=>`<div class="pfm ${lk?'lk':''} ${!lk&&pin(c)?'pin':''}" ${lk?'':`role="button" onclick="pfPin('${esc(c.t+'|'+c.d).replace(/&#39;/g,'')}')"`} style="--c:${c.c||'#5a5a6e'}"><img src="${cfImg(lk?'C':c.r,'X')}" alt=""><span class="pfm-n">${esc(lk?'???':c.t.split(' · ')[0])}</span><span class="pfm-w"></span><span class="pfm-t">${esc(lk?'Beat '+c.t+' to unlock':c.t)}</span><span class="pfm-f">${lk?'LOCKED':!lk&&pin(c)?'PINNED':esc(nice(c.d).toUpperCase())}</span></div>`;
+  const grid=[...G0.slice(0,11).map(c=>mini(c)), ...TC.lock.slice(0,Math.max(1,12-Math.min(11,TC.got.length))).map(c=>mini(c,1))].join('');
+  const PF=(R_().pf ||= {pins:[]}), FR=pfFrames(), fr=FR.find(f=>f.k===PF.frame)||FR[0], seg=Math.round(pct*16);
+  gSheet(`<div class="pf pf2">
+    <div class="pfc-wrap"><div class="pfc-aura" style="background:${fr.bg}"></div><div class="pfc"><img class="pfc-f" src="${cfImg('L','X')}" alt="">
+      <div class="pfc-nm"><b>${esc(ME.name||'Tega')}</b><em>LV ${lv}</em></div><div class="pfc-art">${av}</div><div class="pfc-ty">${esc(String(cur||titleOf(lv)).toUpperCase())}</div>
+      <div class="pfc-rb"><div class="pfc-xr"><span>XP</span><span>${lv>=MAXLVL?'max level':(hi-xp).toLocaleString()+' to LV '+(lv+1)}</span></div><div class="pfc-seg" role="progressbar" aria-valuenow="${Math.round(pct*100)}">${[...Array(16)].map((_,k)=>`<i class="${k<seg?'f':''}"></i>`).join('')}</div>
+        <div class="pfc-st"><div><b>${dailyStreak()}</b>streak</div><div><b>${se.no||se.n}</b>season</div><div><b>${killed}</b>bosses</div></div></div>
+      <div class="pfc-ft"><span>PLAYER CARD</span><span>${TODAY.slice(0,4)}</span></div></div></div>
     <button class="pf-hall" onclick="hallOpen()"><b>THE HALL</b><span>${(()=>{ try { const n=hallList().length; return n?n+' banner'+(n>1?'s':''):'retired cards hang here'; } catch(e){ return ''; } })()} ›</span></button>
-    <div class="pf-hd"><b>Collection</b><span class="num">${TC.got.length} cards</span></div>
-    <div class="pf-grid" style="--cback:url(&quot;${cbImg(lookBack())}&quot;)">${grid}</div>
-    ${T.length?`<div class="pf-hd"><b>Titles</b><span class="num">${T.length}</span></div><div class="pf-ti">${T.map((t,i)=>`<button class="${t[0]===cur?'on':''}" onclick="titleWear(${i})">${esc(t[0])}</button>`).join('')}</div>`:''}
-    ${FR.length>1?`<div class="pf-hd"><b>Card frame</b><span>${FR.length} earned</span></div><div class="pf-ti">${FR.map(f=>`<button class="${f.k===fr.k?'on':''}" onclick="pfFrame('${f.k}')">${esc(f.n)}</button>`).join('')}</div>`:''}
-    <div class="pf-btns"><button class="btn ghost" onclick="rulesOpen()">How to play</button><button class="btn ghost" onclick="gSheetClose();mTab='card';go('model')">Measurements</button><button class="btn ghost" onclick="gSheetClose();go('evolve')">Skills ›</button></div>
+    <div class="pf2-hd"><b>COLLECTION</b><span>${TC.got.length} card${TC.got.length===1?'':'s'} · tap to pin</span></div>
+    <div class="pf2-grid">${grid}</div>
+    ${T.length?`<div class="pf2-hd"><b>TITLES</b><span>tap to wear</span></div><div class="pf2-tags">${T.map((t,i)=>`<button class="${t[0]===cur?'on':''}" onclick="titleWear(${i})">${esc(t[0])}</button>`).join('')}</div>`:''}
+    ${FR.length>1?`<div class="pf2-hd"><b>CARD GLOW</b><span>${FR.length} earned</span></div><div class="pf2-tags">${FR.map(f=>`<button class="${f.k===fr.k?'on':''}" onclick="pfFrame('${f.k}')">${esc(f.n)}</button>`).join('')}</div>`:''}
+    <div class="pf2-btns"><button onclick="rulesOpen()">HOW TO PLAY</button><button onclick="gSheetClose();mTab='card';go('model')">MEASUREMENTS</button><button onclick="gSheetClose();go('evolve')">SKILLS ›</button></div>
   </div>`); }
 function pfFrames(){ const R=R_(), F=[{k:'holo', n:'Holo', bg:'var(--holo)'}];
   for (const q of Object.keys(R.sboss||{}).sort()){ const T=SEASON_T[+q.slice(-1)]||{}; F.push({k:'s-'+q, n:(T.name||'Season')+' '+q.slice(0,4), bg:`linear-gradient(135deg,${T.c||'#ff9a3d'},#1a1226 55%,${T.c||'#ff9a3d'})`}); }

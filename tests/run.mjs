@@ -957,7 +957,7 @@ const b348 = await page.evaluate(async () => { const r = {}, keepCS = CARD_START
   r.fade = cardFade(addDays(TODAY, -3)) === .5 && cardFade(TODAY) === 1 && chargeX() >= 1 && chargeX() <= 1.5;
   r.rar = cardRar({ dmg: 3 }) === 'C' && cardRar({ dmg: 20 }) === 'E' && cardRar({ dmg: 5, crit: 1 }) === 'L';
   R_().played = JSON.parse(keepP); if (!hadCi) delete day.checkin; CARD_START = keepCS; WEEKLY_START = wsCF; _mVer++;
-  profileOpen(); const pf = document.querySelector('#g-sheet .pf'); r.profile = !!pf && !pf.querySelector('.pf-st, .tc-st') && !!pf.querySelector('.pf-grid .tro');   /* b364: stats leave the profile card (they get their own screen) */
+  profileOpen(); const pf = document.querySelector('#g-sheet .pf'); r.profile = !!pf && !pf.querySelector('.pf-st, .tc-st') && !!pf.querySelector('.pf2-grid .pfm') && !!pf.querySelector('.pfc .pfc-art') && pf.querySelectorAll('.pfc-seg i').length === 16;   /* b414: player card + pixel collection; b364: stats leave the profile card (they get their own screen) */
   r.fit = pf && pf.scrollWidth <= pf.clientWidth + 1; gSheetClose();
   const R = R_(); R.chests['rv:test'] = { d: TODAY, src: 'Sunday Review', min: 0, open: false }; const L0 = R.loot.length; chestOpen('rv:test');
   r.draft = document.querySelectorAll('#rw .rw-pk').length === 3 && R.loot.length === L0; draftPick('rv:test', 1); r.pick = R.loot.length === L0 + 1 && !!R.chests['rv:test'].open;
@@ -979,7 +979,7 @@ const b349 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   r.money = Array.isArray(moneyQuests()) && !bossList().some(b => /Vault|Wyrm/.test(b.name));
   rulesOpen(); r.rules = document.querySelectorAll('#g-sheet .ru-l li').length >= 10; gSheetClose();
   deckBuildOpen(); r.deck = !!document.querySelector('#g-sheet .cf'); gSheetClose();
-  profileOpen(); r.profile = !!document.querySelector('#g-sheet .pf-btns'); gSheetClose();
+  profileOpen(); r.profile = !!document.querySelector('#g-sheet .pf2-btns'); gSheetClose();
   R_().played = JSON.parse(keepP); R_().chests = JSON.parse(keepCh); day.habits.gym = hadG; day.top3 = JSON.parse(keepT3); WEEKLY_START = ws; _mVer++; commit({ skipXp: true }); r.noDrop = computeXP() >= x0 - 1; return r; });
 ok('the ladder: every log is a card with an area, the weekly villain is your weakest stat’s (×2 on cards of that stat, capped), kills pay and feed the season deck, yearly boss, money quests not bosses, How to play, deck builder', Object.values(b349).every(Boolean), JSON.stringify(b349));
 // b357: card depth — habit tiers at 7/21/66 uses, keywords by kind (rules fit the card's text box), COMBO chains gym cards in play-all, GUARD stops tomorrow's heal, foils on perfect weeks, CBT counter cards (×2 vs their boss), Boss Codex field guide

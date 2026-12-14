@@ -4805,6 +4805,43 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .pf-hall b{font:12px var(--f-title)!important}
 .pf-hall span{font:16px var(--f-msg)!important}
 }
+/* b414: profile = your player card (option A) */
+#g-sheet .pf2{margin:-6px -14px -14px;padding:14px 16px 28px;background:radial-gradient(120% 420px at 50% 0,#3a2560,#160e24 70%)}
+.pfc-wrap{position:relative;width:74%;margin:8px auto 0}
+.pfc-aura{position:absolute;inset:4% -3%;filter:blur(18px);opacity:.55}
+.pfc{position:relative;aspect-ratio:5/7;container-type:inline-size;filter:drop-shadow(0 8px 0 #0009)}
+.pfc-f{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.pfc-nm{position:absolute;left:13%;right:13%;top:8.1%;height:6%;display:flex;align-items:center;justify-content:space-between;color:#2a1604}
+.pfc-art{position:absolute;left:11.4%;right:11.4%;top:15.9%;height:33.6%;overflow:hidden;background:#1a1040;display:flex;justify-content:center;align-items:flex-end}
+.pfc-art{background:linear-gradient(#0e0726,#24125a)!important}.pfc-art>*{height:118%!important;width:auto!important;max-width:none!important;flex:none!important;border-radius:0!important}.pfc-art>* *{border-radius:0!important}
+.pfc-ty{position:absolute;left:13%;right:13%;top:51.1%;height:5.6%;display:flex;align-items:center;color:#2a1604;white-space:nowrap;overflow:hidden}
+.pfc-rb{position:absolute;left:12.5%;right:12.5%;top:58.5%;bottom:14.5%;background:linear-gradient(#f4e9cc,#e2d1a8);color:#2a1604;padding:3cqw 3.4cqw;display:flex;flex-direction:column;justify-content:space-between}
+.pfc-xr{display:flex;justify-content:space-between}
+.pfc-seg{display:flex;gap:.6cqw;height:3.6cqw}.pfc-seg i{flex:1;display:block;background:#c9b88e;box-shadow:inset 0 -.6cqw 0 #0002}.pfc-seg i.f{background:#2fb96a;box-shadow:inset 0 .7cqw 0 #a8ffc8,inset 0 -.7cqw 0 #1a7a44}
+.pfc-st{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.pfc-st b{display:block;color:#7a2a10}
+.pfc-ft{position:absolute;left:12%;right:12%;top:87.6%;height:4.4cqw;display:flex;justify-content:space-between;align-items:center;color:#fffd}
+.pf2 .pf-hall{margin-top:20px}
+.pf2-hd{display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 10px}.pf2-hd span{color:#c9bfe0}
+.pf2-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}
+.pfm{position:relative;aspect-ratio:5/7;container-type:inline-size;cursor:pointer;filter:drop-shadow(0 4px 0 #0008)}
+.pfm>img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.pfm-n{position:absolute;left:12.5%;right:12.5%;top:8.1%;height:6%;display:flex;align-items:center;color:#2a1604;white-space:nowrap;overflow:hidden}
+.pfm-w{position:absolute;left:11.4%;right:11.4%;top:15.9%;height:33.6%;background:repeating-conic-gradient(#ffffff18 0 25%,transparent 0 50%) 0 0/6cqw 6cqw,linear-gradient(160deg,var(--c),#120a1c)}
+.pfm-t{position:absolute;left:12.5%;right:12.5%;top:58.5%;bottom:14.5%;background:#efe3c4;color:#2a1604;display:flex;align-items:center;justify-content:center;text-align:center;padding:2cqw;overflow:hidden}
+.pfm-f{position:absolute;left:12%;right:12%;top:87.6%;color:#fffd}
+.pfm.pin .pfm-f{color:#ffd36b}
+.pfm.lk{cursor:default}.pfm.lk .pfm-w{background:repeating-conic-gradient(#ffffff0c 0 25%,transparent 0 50%) 0 0/6cqw 6cqw,#2a2438}
+.pf2-tags{display:flex;flex-wrap:wrap;gap:10px}
+.pf2-tags button,.pf2-btns button{all:unset;cursor:pointer;padding:9px 11px 8px;background:#2a1d40;color:#fff;box-shadow:0 0 0 2px #4a3a5a,0 3px 0 2px #0008}
+.pf2-tags button.on{background:#ffd36b;color:#2a1604;box-shadow:0 0 0 2px #a8701a,0 3px 0 2px #0008}
+.pf2-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}.pf2-btns button{text-align:center;padding:12px 2px 11px}
+@layer override{
+.pfc-nm b{font:700 8cqw/1 var(--f-body)!important}.pfc-nm em{font:3.6cqw/1 var(--f-label)!important;font-style:normal!important}
+.pfc-ty{font:3.4cqw/1 var(--f-label)!important}.pfc-xr,.pfc-xr span{font:6.4cqw/1 var(--f-msg)!important}.pfc-st,.pfc-st div{font:5.6cqw/1 var(--f-msg)!important}.pfc-st b{font:10cqw/1 var(--f-num)!important}.pfc-ft,.pfc-ft span{font:2.9cqw/1 var(--f-label)!important}
+.pf2-hd b{font:9px var(--f-label)!important;color:#ffd36b!important}.pf2-hd span{font:16px var(--f-msg)!important}
+.pfm-n{font:700 7cqw/1 var(--f-body)!important}.pfm-t{font:10cqw/1.05 var(--f-msg)!important}.pfm-f{font:4.6cqw/1 var(--f-label)!important}
+.pf2-tags button,.pf2-btns button{font:8px/1.2 var(--f-label)!important}
+}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -4819,7 +4856,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b413';
+const BUILD='b414';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -15190,23 +15227,22 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
   let killed=0; try { killed=TC.got.filter(c=>c.r==='L').length; } catch(e){}
   const av=(()=>{ try { return charAnim(150)||avatarSVG(stg, moodFor(TODAY), 150, S.evo||{}); } catch(e){ return ''; } })();
   const PINS=(R_().pf||{}).pins||[], G0=[...TC.got.filter(c=>PINS.includes(c.t+'|'+c.d)), ...TC.got.filter(c=>!PINS.includes(c.t+'|'+c.d))];
-  const grid=[...G0.slice(0,11).map(c=>`<div class="tro r-${c.r} ${PINS.includes(c.t+'|'+c.d)?'pin':''}" role="button" onclick="pfPin('${esc(c.t+'|'+c.d).replace(/&#39;/g,'')}')"><span class="tro-in" style="--c:${c.c}"><small>${RAR[c.r]}</small><b>${esc(c.t)}</b><em class="num">${nice(c.d)}</em></span></div>`),
-    ...TC.lock.slice(0,Math.max(1,12-Math.min(11,TC.got.length))).map(c=>`<div class="tro lock"><span class="tro-in"><small>Locked</small><b>${esc(c.t)}</b><em>beat it</em></span></div>`)].join('');
-  const PF=(R_().pf ||= {pins:[]}), FR=pfFrames(), fr=FR.find(f=>f.k===PF.frame)||FR[0];
-  gSheet(`<div class="pf">
-    <div class="pf-card" style="background:${fr.bg}"><div class="pf-in">
-      <div class="pf-h"><b class="pf-name">${esc(ME.name||'Tega')}</b><span class="pf-lv"><small>LV</small><b class="num">${lv}</b></span></div>
-      <div class="pf-av">${av}</div>
-      <div class="pf-sub"><span>${esc(cur||titleOf(lv))}</span><span class="num">${lv>=MAXLVL?'max level':(hi-xp).toLocaleString()+' XP to '+(lv+1)}</span></div>
-      <div class="pf-xp"><i style="width:${Math.round(pct*100)}%"></i></div>
-    </div></div>
-    <div class="pf-rec"><div><b class="num">${dailyStreak()}</b><span>day streak</span></div><div><b class="num">${se.no||se.n}</b><span>season</span></div><div><b class="num">${killed}</b><span>bosses slain</span></div></div>
+  /* b414: the profile is your player card (gold Sculpted frame, avatar in the art window, title on the type line, XP and records in the rules box); the collection is pixel cards */
+  const pin=c=>PINS.includes(c.t+'|'+c.d), mini=(c,lk)=>`<div class="pfm ${lk?'lk':''} ${!lk&&pin(c)?'pin':''}" ${lk?'':`role="button" onclick="pfPin('${esc(c.t+'|'+c.d).replace(/&#39;/g,'')}')"`} style="--c:${c.c||'#5a5a6e'}"><img src="${cfImg(lk?'C':c.r,'X')}" alt=""><span class="pfm-n">${esc(lk?'???':c.t.split(' · ')[0])}</span><span class="pfm-w"></span><span class="pfm-t">${esc(lk?'Beat '+c.t+' to unlock':c.t)}</span><span class="pfm-f">${lk?'LOCKED':!lk&&pin(c)?'PINNED':esc(nice(c.d).toUpperCase())}</span></div>`;
+  const grid=[...G0.slice(0,11).map(c=>mini(c)), ...TC.lock.slice(0,Math.max(1,12-Math.min(11,TC.got.length))).map(c=>mini(c,1))].join('');
+  const PF=(R_().pf ||= {pins:[]}), FR=pfFrames(), fr=FR.find(f=>f.k===PF.frame)||FR[0], seg=Math.round(pct*16);
+  gSheet(`<div class="pf pf2">
+    <div class="pfc-wrap"><div class="pfc-aura" style="background:${fr.bg}"></div><div class="pfc"><img class="pfc-f" src="${cfImg('L','X')}" alt="">
+      <div class="pfc-nm"><b>${esc(ME.name||'Tega')}</b><em>LV ${lv}</em></div><div class="pfc-art">${av}</div><div class="pfc-ty">${esc(String(cur||titleOf(lv)).toUpperCase())}</div>
+      <div class="pfc-rb"><div class="pfc-xr"><span>XP</span><span>${lv>=MAXLVL?'max level':(hi-xp).toLocaleString()+' to LV '+(lv+1)}</span></div><div class="pfc-seg" role="progressbar" aria-valuenow="${Math.round(pct*100)}">${[...Array(16)].map((_,k)=>`<i class="${k<seg?'f':''}"></i>`).join('')}</div>
+        <div class="pfc-st"><div><b>${dailyStreak()}</b>streak</div><div><b>${se.no||se.n}</b>season</div><div><b>${killed}</b>bosses</div></div></div>
+      <div class="pfc-ft"><span>PLAYER CARD</span><span>${TODAY.slice(0,4)}</span></div></div></div>
     <button class="pf-hall" onclick="hallOpen()"><b>THE HALL</b><span>${(()=>{ try { const n=hallList().length; return n?n+' banner'+(n>1?'s':''):'retired cards hang here'; } catch(e){ return ''; } })()} ›</span></button>
-    <div class="pf-hd"><b>Collection</b><span class="num">${TC.got.length} cards</span></div>
-    <div class="pf-grid" style="--cback:url(&quot;${cbImg(lookBack())}&quot;)">${grid}</div>
-    ${T.length?`<div class="pf-hd"><b>Titles</b><span class="num">${T.length}</span></div><div class="pf-ti">${T.map((t,i)=>`<button class="${t[0]===cur?'on':''}" onclick="titleWear(${i})">${esc(t[0])}</button>`).join('')}</div>`:''}
-    ${FR.length>1?`<div class="pf-hd"><b>Card frame</b><span>${FR.length} earned</span></div><div class="pf-ti">${FR.map(f=>`<button class="${f.k===fr.k?'on':''}" onclick="pfFrame('${f.k}')">${esc(f.n)}</button>`).join('')}</div>`:''}
-    <div class="pf-btns"><button class="btn ghost" onclick="rulesOpen()">How to play</button><button class="btn ghost" onclick="gSheetClose();mTab='card';go('model')">Measurements</button><button class="btn ghost" onclick="gSheetClose();go('evolve')">Skills ›</button></div>
+    <div class="pf2-hd"><b>COLLECTION</b><span>${TC.got.length} card${TC.got.length===1?'':'s'} · tap to pin</span></div>
+    <div class="pf2-grid">${grid}</div>
+    ${T.length?`<div class="pf2-hd"><b>TITLES</b><span>tap to wear</span></div><div class="pf2-tags">${T.map((t,i)=>`<button class="${t[0]===cur?'on':''}" onclick="titleWear(${i})">${esc(t[0])}</button>`).join('')}</div>`:''}
+    ${FR.length>1?`<div class="pf2-hd"><b>CARD GLOW</b><span>${FR.length} earned</span></div><div class="pf2-tags">${FR.map(f=>`<button class="${f.k===fr.k?'on':''}" onclick="pfFrame('${f.k}')">${esc(f.n)}</button>`).join('')}</div>`:''}
+    <div class="pf2-btns"><button onclick="rulesOpen()">HOW TO PLAY</button><button onclick="gSheetClose();mTab='card';go('model')">MEASUREMENTS</button><button onclick="gSheetClose();go('evolve')">SKILLS ›</button></div>
   </div>`); }
 function pfFrames(){ const R=R_(), F=[{k:'holo', n:'Holo', bg:'var(--holo)'}];
   for (const q of Object.keys(R.sboss||{}).sort()){ const T=SEASON_T[+q.slice(-1)]||{}; F.push({k:'s-'+q, n:(T.name||'Season')+' '+q.slice(0,4), bg:`linear-gradient(135deg,${T.c||'#ff9a3d'},#1a1226 55%,${T.c||'#ff9a3d'})`}); }
