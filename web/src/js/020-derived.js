@@ -215,7 +215,11 @@ const SFX=(()=>{ let ctx=null; const on=()=>{ try { return localStorage.getItem(
     kill:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.09,.18,'square',.06)),
     level:()=>[392,523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.22,'triangle',.09)),
     loot:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,i*.05,.13,'triangle',.06)),
-    undo:()=>tone(420,0,.14,'triangle',.04,200) };
+    undo:()=>tone(420,0,.14,'triangle',.04,200),
+    fanfare:()=>{ [392,392,392,523,659,784].forEach((f,i)=>tone(f,[0,.12,.24,.36,.6,.84][i],i<3?.1:.3,'square',.07)); [196,262,330].forEach((f,i)=>tone(f,.36+i*.24,.5,'triangle',.08)); },   /* b405: season finale */
+    boom:()=>{ tone(90,0,.5,'sawtooth',.12,30); tone(60,.02,.6,'square',.08,25); },
+    tick:()=>tone(1200,0,.03,'square',.03),
+    whoosh:()=>tone(200,0,.25,'sawtooth',.04,1200) };
   const api={ on, play(k){ if (!on()) return; try { P[k]&&P[k](); } catch(e){} }, set(v){ try { localStorage.setItem('tega-sfx', v?'1':'0'); } catch(e){} if (v) api.play('coin'); }, last:'' };
   const play0=api.play; api.play=k=>{ api.last=k; play0(k); };
   document.addEventListener('pointerdown', ()=>{ if (on()) ac(); }, {once:true, capture:true});   /* iPhone only lets sound start from a tap */
