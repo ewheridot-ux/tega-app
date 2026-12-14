@@ -234,6 +234,10 @@
    "anchor": "/* ===================== b412: cards evolve — the name earns a title (Steady → Iron → Titan), the picture comes alive (sparks → embers → gold + holo);"
   },
   {
+   "file": "js/338-hall.js",
+   "anchor": "/* ===================== b413: the Hall (#27) — retired cards hang as banners from the rafters, coloured by class, with how many times you played them"
+  },
+  {
    "file": "js/340-yoga-body.js",
    "anchor": "/* ===================== b230: night yoga · body weight trend · weekly sets per muscle · ARISE weekly dungeon ===================== */"
   },

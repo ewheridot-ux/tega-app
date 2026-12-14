@@ -189,6 +189,7 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
       <div class="pf-xp"><i style="width:${Math.round(pct*100)}%"></i></div>
     </div></div>
     <div class="pf-rec"><div><b class="num">${dailyStreak()}</b><span>day streak</span></div><div><b class="num">${se.no||se.n}</b><span>season</span></div><div><b class="num">${killed}</b><span>bosses slain</span></div></div>
+    <button class="pf-hall" onclick="hallOpen()"><b>THE HALL</b><span>${(()=>{ try { const n=hallList().length; return n?n+' banner'+(n>1?'s':''):'retired cards hang here'; } catch(e){ return ''; } })()} ›</span></button>
     <div class="pf-hd"><b>Collection</b><span class="num">${TC.got.length} cards</span></div>
     <div class="pf-grid" style="--cback:url(&quot;${cbImg(lookBack())}&quot;)">${grid}</div>
     ${T.length?`<div class="pf-hd"><b>Titles</b><span class="num">${T.length}</span></div><div class="pf-ti">${T.map((t,i)=>`<button class="${t[0]===cur?'on':''}" onclick="titleWear(${i})">${esc(t[0])}</button>`).join('')}</div>`:''}

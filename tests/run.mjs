@@ -1021,6 +1021,20 @@ const b412 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JS
   if (k && evoTierU(M[k].length) > 1) { let fin = 0; evoShow(null, () => fin = 1); r.shows = !!document.querySelector('#cev .evo-c'); EV.t = 6.5; evoStep(.016); r.after = getComputedStyle(document.querySelector('#cev .evo-go')).opacity === '1'; EV.i = EV.list.length; evoNext(); r.closes = [!document.querySelector('#cev'), fin, evoPending().length].join() === 'true,1,0'; }
   R.evo = JSON.parse(keep) || undefined; if (!R.evo) delete R.evo; return r; });
 ok('cards evolve: Gym → Gym+ → Gym++ → Gym ★, sparks → embers → gold on the art, +x% in the foot, only new evolutions play (after the review) and are marked seen', Object.values(b412).every(x => x === true), JSON.stringify(b412));
+// b413: the Hall — a card played 7+ times retires to a banner when its goal is done or after 8 weeks unplayed, and comes back when played; never touches XP
+const b413 = await page.evaluate(async () => { const r = {}, x0 = computeXP(), M0 = mastMap, E0 = evoCard, Q0 = S.quests; const old = addDays(TODAY, -70), d = n => addDays(old, -n);
+  const L = Object.keys(M0()).length ? actionsIn(addDays(TODAY, -90), TODAY) : [];
+  window.mastMap = () => ({ 'gym|BODY': [...Array(9)].map((_, i) => d(i * 3)), 'daily|yoga': [...Array(9)].map((_, i) => addDays(TODAY, -i)), 'side|ship the reel': [...Array(8)].map((_, i) => addDays(TODAY, -i)), 'daily|once': [d(1)] });
+  window.evoCard = k => ({ d: old, l: k.split('|')[1], kind: k.split('|')[0], area: 'BODY', st: 'STR' });
+  S.quests = [...(Q0 || []), { id: 'hq', text: 'Ship the reel', done: TODAY, size: 'M' }]; _mVer++;
+  const H = hallList(), ks = H.map(h => h.k).sort().join();
+  r.rules = ks === 'gym|BODY,side|ship the reel';   /* idle 8 weeks + goal done in; still-played and 1-play cards stay out */
+  r.why = H.find(h => h.k === 'gym|BODY')?.why === 'rest' && H.find(h => h.k.startsWith('side'))?.why === 'done';
+  hallOpen(); await new Promise(z => setTimeout(z, 80)); r.banners = [document.querySelectorAll('#g-sheet .hl-bn').length, !!document.querySelector('#g-sheet .hl-bn .hl-rod'), document.querySelector('#g-sheet .hl-in > b')?.textContent].join() === '2,true,8';   /* newest first: the finished quest (8 plays) */
+  hallCard(0); await new Promise(z => setTimeout(z, 80)); r.story = !!document.querySelector('#g-sheet .hl-big .btc') && !!document.querySelector('#g-sheet .hl-why'); gSheetClose();
+  window.mastMap = () => ({}); _mVer++; hallOpen(); await new Promise(z => setTimeout(z, 50)); r.empty = !!document.querySelector('#g-sheet .hl-e'); gSheetClose();
+  window.mastMap = M0; window.evoCard = E0; S.quests = Q0; _mVer++; r.xp = computeXP() === x0; return r; });
+ok('the Hall: cards played 7+ times hang as banners when their goal is done or after 8 weeks off, tap for the story, empty state, XP unchanged', Object.values(b413).every(x => x === true), JSON.stringify(b413));
 ok('wellness: Rested XP after days off (counted from the day it shipped), one welcome-back chest after 3+ days off, gentle day keeps the streak and shows one quest, HP 0–100 with a small bonus when high, XP never drops', Object.values(b356).every(x => x === true), JSON.stringify(b356));
 // b355: the skill tree is a pixel board — each area's own carved board, forged frames by node kind, stepped paths, plates on notables, a details panel under the board (tap a node → panel, Learn in place)
 const b355 = await page.evaluate(async () => { const r = {}; chTab = 'skills'; skArea = 'BODY'; pgSel = null; go('evolve'); render(); await new Promise(z => setTimeout(z, 150)); const v = document.getElementById('view');
