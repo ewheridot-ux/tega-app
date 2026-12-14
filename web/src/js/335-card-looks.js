@@ -102,7 +102,7 @@ function cbFlip(front, d){ return `<span class="cbf" style="--d:${(d||0)+.35}s">
 function cardBackImg(cls, k){ k=k||lookBack(); return `<img class="cbk-i ${cls||''} cbk-${k}" src="${cbImg(k)}" alt="">`; }
 /* every .btc card wears the sculpted frame: the type line says what it does and its class; the foot says its rarity and season */
 function cfDress(h, r, st, keepPlate){ const s=st&&CF_NAME[st]&&st!=='X'?st:'X', sk=lookSkin(), ty=(h.match(/\bty-(attack|focus|rest|break)\b/)||[])[1], q=THIS_Q, se=(SEASON_T[+q.slice(-1)]||{}).name||'';
-  const line=keepPlate||s==='X'?null:(ty?ty.toUpperCase()+' — ':'')+CF_NAME[s];
+  const line=keepPlate||s==='X'?null:CF_NAME[s];   /* b410: the type is the gem's job; the line names the class */
   return h.replace(/^<span class="btc /,`<span class="btc v2 ${sk?'sk-'+sk:''} `).replace(/\bpxc-card2_[A-Z]\b/,'')
     .replace('>',`><img class="cf" src="${cfImg(r,s)}" alt="">`)
     .replace(/(<span class="btc-s">)(.*?)(<\/span>)/,(m,a,b,c)=>a+(line||b)+c)
