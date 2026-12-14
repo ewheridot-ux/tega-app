@@ -977,4 +977,36 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .sh3-add span{font:18px/1 var(--f-msg)!important;color:var(--c-muted)!important}
 .sh3-add button{all:unset;cursor:pointer!important;padding:9px 10px 8px!important;font:8px/1 var(--f-label)!important;background:var(--c-gold)!important;color:#0b0710!important}
 }
+/* b411: the chest opening */
+#co{position:fixed;inset:0;z-index:2147483000;background:#0b0710;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#co .co-bg{position:absolute;inset:-20px;background:radial-gradient(110% 70% at 50% 46%,#33224f,#160e24 55%,#07040b 100%)}
+#co .co-cb,#co .co-cf,#co .co-cv{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+#co .co-lay{position:absolute;inset:0;perspective:900px;perspective-origin:50% 45%}
+#co .co-dim{position:absolute;inset:0;background:#05020a;opacity:0;pointer-events:none}
+#co .co-cd{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform;opacity:0}
+#co .co-fa{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#co .co-fa.co-f{transform:rotateY(180deg)}
+#co .co-cd .btc{width:100%!important;filter:none!important}
+#co .co-cd .cbk-i{display:block;width:100%;height:100%}
+#co .co-sh{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(105deg,transparent 30%,#ffffffaa 48%,transparent 62%) 0 0/300% 100% no-repeat}
+#co .co-gl{position:absolute;inset:-3px;pointer-events:none;border-radius:3px}
+#co .co-shd,#co .co-shd2{position:absolute;left:0;top:0;height:14px;border-radius:50%;background:radial-gradient(#000a,#0000 70%);pointer-events:none}
+#co .co-shd{height:26px;background:radial-gradient(#000d,#0000 70%)}
+#co .co-t{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 70px);display:flex;justify-content:center;gap:1px;pointer-events:none}
+#co .co-t i{display:inline-block;font:34px var(--f-title);font-style:normal;color:var(--c,#ffd36b);text-shadow:0 3px 0 #0b0710,0 0 18px color-mix(in srgb,var(--c,#ffd36b) 55%,transparent)}
+#co .co-gold{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 12px);padding:7px 10px 5px;background:#0b0710;box-shadow:inset 0 0 0 2px #ffd36b,0 3px 0 #000;font:20px var(--f-num);color:#ffd36b;transform-origin:100% 50%}
+#co .co-skip{all:unset;position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 14px);padding:8px 10px;font:8px var(--f-label);color:#9b8fb0;cursor:pointer}
+#co .co-hint,#co .co-pips{position:absolute;left:0;right:0;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+#co .co-hint{top:69%;font:9px var(--f-label);color:#ffd36b;letter-spacing:.08em;animation:coPulse 1s steps(2) infinite}
+#co .co-pips{top:calc(69% + 28px);display:flex;justify-content:center;gap:8px}
+#co .co-pips i{width:12px;height:12px;background:#0b0710;box-shadow:inset 0 0 0 2px #ffd36b}#co .co-pips i.on{background:#ffd36b;box-shadow:0 0 8px #ffd36b,inset 0 0 0 2px #fff6c0}
+#co.co-taps .co-hint,#co.co-taps .co-pips{opacity:1}#co.co-go .co-hint,#co.co-go .co-pips{display:none}
+@keyframes coPulse{50%{opacity:.55}}
+#co .co-end{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(20px);transition:opacity .35s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+#co .co-end.on{opacity:1;transform:none}
+#co .co-src{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#0b0710cc;box-shadow:inset 0 0 0 2px #3a2d4c}
+#co .co-src img{width:30px;height:30px;image-rendering:pixelated}#co .co-src b{display:block;font:8px var(--f-label);color:#fff}#co .co-src small{font:8px var(--f-label);color:#9b8fb0}
+#co .co-btns{display:flex;gap:8px}
+#co .co-btns button{all:unset;flex:1;text-align:center;padding:14px 0 12px;font:10px var(--f-label);cursor:pointer}
+#co .co-btns .co-b1{background:#ffd36b;color:#0b0710;box-shadow:0 4px 0 #a8701a}#co .co-btns .co-b2{background:#0b0710;color:#ffd36b;box-shadow:inset 0 0 0 2px #ffd36b}
 /* @css-insert: new style blocks go right above this line */
