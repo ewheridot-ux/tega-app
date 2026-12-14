@@ -1013,8 +1013,8 @@ const b356 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JS
 const b412 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSON.stringify(R.evo || null);
   const c = { d: TODAY, l: 'Gym', kind: 'gym', area: 'BODY', st: 'str' };
   r.names = evoName(c, 1) === 'Gym' && evoName(c, 2) === 'Steady Gym' && evoName(c, 3) === 'Iron Gym' && evoName(c, 4) === 'Titan Gym';
-  r.fx = !evoFx(1) && (evoFx(2).match(/<i /g) || []).length === 4 && evoFx(4).includes('<b>');
-  const h = btCard({ ...c, evoT: 3 }, 0, 1, wkBoss()); r.card = h.includes('Iron Gym') && h.includes('btc-pc') && h.includes('evx ev3') && !h.includes('btc-t ');
+  r.fx = !evoFx(1) && evoFx(2).includes('data-t="2"') && evoFx(4).includes('canvas');
+  const h = btCard({ ...c, evoT: 3 }, 0, 1, wkBoss()); r.card = h.includes('Iron Gym') && h.includes('btc-pc') && h.includes('class="evx" data-t="3"') && !h.includes('btc-t ');
   r.bonus = [7, 21, 66].map(evoTierU).join() === '2,3,4' && evoTierU(6) === 1;
   delete R.evo; const E = evoState(), M = mastMap(), k = Object.keys(M)[0]; r.baseline = !k || E.seen[k] === evoTierU(M[k].length); r.noneAtStart = evoPending().length === 0;
   if (k) { E.seen[k] = 1; const P = evoPending(); r.pending = evoTierU(M[k].length) > 1 ? P.some(p => p.k === k) : P.length === 0; }

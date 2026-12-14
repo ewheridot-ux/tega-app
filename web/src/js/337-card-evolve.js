@@ -3,9 +3,29 @@
 const EVO_T=['','','Steady ','Iron ','Titan '];
 const evoTierU=n=>n>=66?4:n>=21?3:n>=7?2:1;
 function evoName(c,t){ return (EVO_T[t]||'')+String(c.l||'').replace(/^(Top 3|Main): ?/,''); }
-/* pixel embers in the art window: a few for Steady, a fire for Iron, gold fire + holo for Titan (CSS only: transform + opacity) */
-function evoFx(t){ if (t<2) return ''; const n=t===2?4:t===3?9:10;
-  return `<span class="evx ev${t}" aria-hidden="true">${[...Array(n)].map((_,k)=>`<i style="--x:${(k*37+11)%86+5}%;--d:${((k*.61)%(t===2?2.4:1.6)).toFixed(2)}s;--s:${(t===2?2.2:1.4)+(k%3)*.35}s"></i>`).join('')}${t===4?'<b></b>':''}</span>`; }
+/* the picture comes alive: the exact pixel effects from the chosen mock (#26), drawn on a 62×38 canvas over the art window, scaled up pixelated.
+   2 = first sparks (a few 1×2 embers drift up), 3 = embers + dithered glow from below + pulsing edge in the class colour, 4 = the same in gold + holo sweep + star glints.
+   One shared loop draws every evolved card on screen (≤ ~9 tiny canvases) and stops when none are left. */
+const EVO_K={str:['#e8434f','#ffb0a8'],dex:['#f08a2c','#ffd0a0'],int:['#3f7cf0','#b0ccff'],cha:['#e04fb8','#ffb0e6'],wis:['#8a5cf0','#d2bcff'],luck:['#2fb96a','#aef0c8']};
+function evoFx(t){ return t<2?'':`<canvas class="evx" data-t="${t}" width="62" height="38" aria-hidden="true"></canvas>`; }
+const EVO_ST=new WeakMap(); let evoRaf=0, evoT0=0;
+function evoDraw(cv,stage,t,state){ const c=cv.getContext('2d'), w=62, h=38, rnd=Math.random, [K,KL]=state.k; c.clearRect(0,0,w,h); state.p ||= [];
+  if (stage===2){ if (rnd()<.12) state.p.push({x:rnd()*w,y:h+1,vy:-(8+rnd()*8),vx:(rnd()-.5)*3,life:1.6+rnd(),age:0}); for (const p of state.p){ p.age+=1/60; p.y+=p.vy/60; p.x+=p.vx/60; } state.p=state.p.filter(p=>p.age<p.life&&p.y>-2);
+    for (const p of state.p){ c.globalAlpha=Math.min(1,(1-p.age/p.life)*1.5); c.fillStyle=K; c.fillRect(p.x|0,p.y|0,1,2); c.fillStyle='#fff2a8'; c.fillRect(p.x|0,p.y|0,1,1); } c.globalAlpha=1; return; }
+  const pulse=.5+.5*Math.sin(t*3); c.fillStyle=stage===4?'#ffcf3a':K; for (let y=0;y<h;y++){ const a=Math.max(0,(y-h*.45)/(h*.55))*(.35+.25*pulse); if (a<=0) continue; c.globalAlpha=a; for (let x=(y%2);x<w;x+=2) c.fillRect(x,y,1,1); } c.globalAlpha=1;
+  if (rnd()<.8) state.p.push({x:rnd()*w,y:h+1,vy:-(10+rnd()*14),vx:(rnd()-.5)*4,life:1.4+rnd(),age:0,hot:rnd()<.4});
+  for (const p of state.p){ p.age+=1/60; p.y+=p.vy/60; p.x+=p.vx/60+Math.sin(t*4+p.y*.3)*.05; } state.p=state.p.filter(p=>p.age<p.life&&p.y>-2);
+  for (const p of state.p){ const f=1-p.age/p.life; c.globalAlpha=Math.min(1,f*1.5); c.fillStyle=p.hot?(stage===4?'#fffbd0':'#fff2a8'):(stage===4?'#ffcf3a':K); c.fillRect(p.x|0,p.y|0,1,p.hot?1:2); } c.globalAlpha=1;
+  c.fillStyle=stage===4?'#fff2a8':KL; c.globalAlpha=.5+.5*pulse; c.fillRect(0,0,w,1); c.fillRect(0,h-1,w,1); c.fillRect(0,0,1,h); c.fillRect(w-1,0,1,h); c.globalAlpha=1;
+  if (stage===4){ const band=((t*.45)%1.6)-.3, cols=['#ff6ad8','#ffd36b','#6af0ff','#b46cff'];
+    for (let y=0;y<h;y++) for (let x=0;x<w;x++){ const u=(x/w+y/h*.5)/1.5-band; if (u<0||u>.22||(x+y)%2) continue; c.globalAlpha=.55*(1-Math.abs(u-.11)/.11); c.fillStyle=cols[((x+y)>>2)%4]; c.fillRect(x,y,1,1); } c.globalAlpha=1;
+    for (let k=0;k<5;k++){ const ph=(t*1.3+k*.37)%1, x=((k*37+11)%(w-6))+3, y=((k*23+7)%(h-6))+3; if (ph>.5) continue; const s=ph<.25?1:2; c.fillStyle='#ffffff'; c.fillRect(x-s,y,s*2+1,1); c.fillRect(x,y-s,1,s*2+1); } } }
+function evoTick(now){ evoRaf=0; const L=document.querySelectorAll('canvas.evx'); if (!L.length) return; const t=(now-evoT0)/1000, still=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  for (const cv of L){ let st=EVO_ST.get(cv); if (!st){ const m=(cv.closest('.btc')?.className.match(/\bcs-(\w+)/)||[])[1]; st={k:EVO_K[m]||EVO_K.str}; EVO_ST.set(cv,st); if (still){ for (let i=0;i<90;i++) evoDraw(cv,+cv.dataset.t,i/60,st); continue; } }
+    if (!still && cv.getBoundingClientRect().bottom>0) evoDraw(cv,+cv.dataset.t,t,st); }
+  if (!still) evoRaf=requestAnimationFrame(evoTick); }
+function evoKick(){ if (!evoRaf){ evoT0 ||= performance.now(); evoRaf=requestAnimationFrame(evoTick); } }
+try { new MutationObserver(()=>{ if (!evoRaf&&document.querySelector('canvas.evx')) evoKick(); }).observe(document.documentElement,{childList:true,subtree:true}); } catch(e){}
 /* what has evolved since you last saw it (started from today's tiers, so nothing old pops up at once) */
 function evoState(){ const R=R_(); if (!R.evo){ R.evo={seen:{},from:TODAY}; for (const [k,L] of Object.entries(mastMap())) R.evo.seen[k]=evoTierU(L.length); } return R.evo; }
 function evoPending(){ const E=evoState(), M=mastMap(), out=[]; for (const [k,L] of Object.entries(M)){ const t=evoTierU(L.length), s=E.seen[k]||1; if (t>s) out.push({k,from:s,to:t,n:L.length}); } return out.sort((a,b)=>b.to-a.to); }
