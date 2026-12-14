@@ -194,7 +194,7 @@ function chestOpen(key){ pxNeed(); const R=R_(), c=R.chests[key]; if (!c || c.op
   const best=got.reduce((a,b)=>b.r>a.r?b:a), r=gi?gi.r:best.r, rest=gi?got:got.filter(x=>x!==best), close=`document.getElementById('chestm').remove();render()`;
   const card=gi?`<button class="rw-tap" onclick="document.getElementById('chestm').remove();gItemOpen('${gi.id}')" aria-label="Open ${esc(grName(gi))}">${rwCard(gi.r, gIcon(gi,'btc-a'), grName(gi), `${esc(gearSet(gi.a).set)} set<br>+${Math.round(GEAR_R[gi.r].xp*100)}% XP`, String((GEAR_SLOTS.find(x=>x[0]===gi.s)||[,''])[1]).toUpperCase())}</button>`
     :rwCard(best.r, `<span class="btc-a rw-em">${best.ic}</span>`, best.n, `+${LOOT_GOLD[best.r]} gold`, 'LOOT');
-  m.className='chestm rw td1'; m.style.setProperty('--rc',RW_C[r]); m.innerHTML=`<div class="rw-in"><h2 class="rw-h">${['LOOT!','RARE!','EPIC!','LEGENDARY!'][r]}</h2><div class="rw-c">${card}</div>
+  m.className='chestm rw td1'; m.style.setProperty('--rc',RW_C[r]); m.innerHTML=`<div class="rw-in"><h2 class="rw-h">${['LOOT!','RARE!','EPIC!','LEGENDARY!'][r]}</h2><div class="rw-c">${cbFlip(card)}</div>
     <div class="rw-box rw-src">${pxImg('chest_'+'CREL'[r],'rw-ci')}<div><b>FROM ${esc(String(c.src||'').toUpperCase())}</b><small>${esc(nice(TODAY).toUpperCase())}</small></div></div>
     ${rest.length?`<div class="rw-box rw-also">${rest.map(it=>`<span style="--c:${RW_C[it.r]}"><i>${it.ic}</i><em>${esc(it.n)}</em><b class="num">+${LOOT_GOLD[it.r]}</b></span>`).join('')}</div>`:''}
     ${gi?rwColHtml(gi.a, gi.s+':'+gi.r):''}
@@ -202,18 +202,18 @@ function chestOpen(key){ pxNeed(); const R=R_(), c=R.chests[key]; if (!c || c.op
   setTimeout(()=>{ if (r>=2) confetti(); }, 500); }
 /* b359: rewards, canvas G2 — one reveal screen in the rarity's colour: the card, where it came from, the set it fills. Level up = your portrait on the gold card. Drafts = choose 1. */
 const RW_C=['#b8bcc6','#4aa3ff','#b46cff','#f5c542'];
-function rwCard(r, art, name, txt, plate, cls){ const L='CREL'[r]; return `<span class="btc rw-cd r-${L} ${cls||''} ${pxc('card2_'+L)}">${art}<span class="btc-n">${esc(name)}</span>${txt!=null?`<span class="btc-d">${txt}</span>`:''}${plate?`<span class="btc-s">${plate}</span>`:''}</span>`; }
+function rwCard(r, art, name, txt, plate, cls){ const L='CREL'[r]; return cfDress(`<span class="btc rw-cd r-${L} ${cls||''} ${pxc('card2_'+L)}">${art}<span class="btc-n">${esc(name)}</span>${txt!=null?`<span class="btc-d">${txt}</span>`:''}${plate?`<span class="btc-s">${plate}</span>`:''}</span>`, L, null, 1); }
 function rwSetCol(a){ const set=gearArt(a), own=new Set(GR_().bag.filter(x=>gearArt(x.a)===set).map(x=>x.s+':'+x.r)); return {own, n:own.size}; }
 function rwColHtml(a, hl){ const C=rwSetCol(a); return `<div class="rw-box"><div class="rw-bh"><b>${esc(gearSet(a).set.toUpperCase())} SET</b><span class="num">${C.n} / ${GEAR_SLOTS.length*GEAR_R.length}</span></div>
   <div class="rw-grid">${GEAR_R.map((R0,r)=>GEAR_SLOTS.map(([s0])=>`<i class="${C.own.has(s0+':'+r)?'f':''} ${hl===s0+':'+r?'new':''}" style="--c:${RW_C[r]}"></i>`).join('')).join('')}</div></div>`; }
 /* b348: the Sunday Review chest is a draft — three cards face up, you keep one */
 function draftPicks(key){ const out=[]; for (let i=0;out.length<3&&i<12;i++){ const it=chestRoll(key,i); if (!out.some(o=>o.n===it.n)) out.push(it); } return out; }
 let rwSel=1;
-function draftOpen(key){ const c=R_().chests[key]; if (!c||c.open) return; rwSel=1; rwDraft(key); }
-function rwDraft(key){ const c=R_().chests[key], P=draftPicks(key); if (!c||!P.length) return; rwSel=Math.min(rwSel,P.length-1); const it=P[rwSel], own=new Set(R_().loot.map(l=>l.n)), n=own.size;
+function draftOpen(key){ const c=R_().chests[key]; if (!c||c.open) return; rwSel=1; window._rwDeal=key; rwDraft(key); }
+function rwDraft(key){ const c=R_().chests[key], P=draftPicks(key), deal=window._rwDeal===key; window._rwDeal=null; if (!c||!P.length) return; rwSel=Math.min(rwSel,P.length-1); const it=P[rwSel], own=new Set(R_().loot.map(l=>l.n)), n=own.size;
   let m=document.getElementById('rw'); if (!m){ m=document.createElement('div'); m.id='rw'; document.body.appendChild(m); }
   m.className='rw td1'; m.style.setProperty('--rc','#b46cff'); m.innerHTML=`<div class="rw-in"><h2 class="rw-h">CHOOSE 1</h2>
-    <div class="rw-hand">${P.map((x,i)=>`<button class="rw-pk ${i===rwSel?'on':''}" onclick="rwSel=${i};rwDraft('${key}')" aria-label="${esc(x.n)}">${rwCard(x.r,`<span class="btc-a rw-em">${x.ic}</span>`,x.n,null,LOOT_R[x.r][0].toUpperCase())}</button>`).join('')}</div>
+    <div class="rw-hand">${P.map((x,i)=>`<button class="rw-pk ${i===rwSel?'on':''}" onclick="rwSel=${i};rwDraft('${key}')" aria-label="${esc(x.n)}">${(h=>deal?cbFlip(h,i*.18):h)(rwCard(x.r,`<span class="btc-a rw-em">${x.ic}</span>`,x.n,`+${LOOT_GOLD[x.r]} gold`,LOOT_R[x.r][0].toUpperCase()))}</button>`).join('')}</div>
     <div class="rw-box rw-det"><small style="color:${RW_C[it.r]}">${LOOT_R[it.r][0].toUpperCase()} · ${esc(String(c.src||'').toUpperCase())}</small><b>${esc(it.n.toUpperCase())}</b><p>Goes in your collection. +${LOOT_GOLD[it.r]} gold.</p><small>COLLECTION <span class="num">${n}/${LOOT.length}${own.has(it.n)?'':` → ${n+1}/${LOOT.length}`}</span></small></div>
     <p class="rw-ft">THE OTHER ${P.length-1===2?'TWO':P.length-1} GO BACK IN THE DECK</p>
     <div class="rw-row"><button class="rw-go y" onclick="draftPick('${key}',rwSel)">TAKE</button></div></div>`; }

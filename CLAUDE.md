@@ -39,6 +39,13 @@ a page that changed and is not listed for this build in `tests/shots-expect.txt`
 `node tests/run.mjs [file]` — boots the app, renders every page, XP never drops, booking parser, yoga timer. Runs in ios.yml before every build.
 `node tests/perf.mjs [file] [--shots DIR]` — phone feel on a real-sized made-up state (tests/fixture.js), iPhone 13 profile: swipe never blank, one #view, no transform left on #view, Life pages get `data-look="street"`, avatar on the first render, render() < 100 ms per page, finger drags (next tab beside the finger, spring-back, a seen tab drags with no redraw), tab highlight slide, section dissolve. Drag checks need Touch, so they run in Chromium only. `PW_ENGINE=webkit` for WebKit; ios.yml runs both.
 
+## Economy & timeline (b408) — every update that gives, sells or unlocks anything
+The user's rule: the amount and variety of rewards must match the game's economy and timeline, for every update.
+- `node tests/econ.mjs` simulates 2027 for light / typical / strong players on the real rules (~30 s) and fails if sizing breaks. Run it, and add a check to it, whenever an update adds or changes a reward, price, drop rate, unlock, cosmetic or anything gold buys. Quote its numbers when showing the change.
+- Reference (b408): gold a season ≈ 1,000 / 1,900 / 3,000; a year ≈ 4,100 / 7,500 / 11,600; LV 8 by Mar / Feb / Feb; villain wins ≈ 63 / 71 / 79%; season tiers ≈ 8 / 10 / 11.
+- Sizing rules: one season's new cosmetics ≤ 40% of a typical season's gold; cosmetics ≤ 30% of anyone's year; light gets some, typical most, strong all; stretch rewards (tier 11+) never for light. Real rewards stay the main sink ($1 = 15 gold).
+- Timeline: new content arrives with the seasons (Frost Jan, Bloom Apr, Heat Jul, Harvest Oct) and the level road (`LV_ROAD`), not all at once. Seasonal items return the next year. Unlocks promised on the level road must open at that level.
+
 ## Sync
 - Gmail/Instagram: scheduled task "Tega.exe daily sync" (6:46am, 1:46pm, 7:46pm CT) seals a feed → ci/feed/feed.bin → feed.yml → Supabase `feed/latest`.
   Booking email bodies arrive as `gmail_bodies`. Each source's arrival time is in `feed/latest.stamps` (Settings → Sync status).

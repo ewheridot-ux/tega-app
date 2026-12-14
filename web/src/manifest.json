@@ -222,6 +222,10 @@
    "anchor": "/* ===================== b349: the game — one rules table, an action stream, the weekly / season / yearly ladder ====================="
   },
   {
+   "file": "js/335-card-looks.js",
+   "anchor": "/* ===================== b408: card looks — the v2 card frame, card backs, card art, and the shop's Looks + Rewards tabs ====================="
+  },
+  {
    "file": "js/340-yoga-body.js",
    "anchor": "/* ===================== b230: night yoga · body weight trend · weekly sets per muscle · ARISE weekly dungeon ===================== */"
   },

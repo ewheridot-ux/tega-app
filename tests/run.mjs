@@ -1267,6 +1267,23 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
   if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+// b408: every card wears the v2 frame (one image per rarity × class); Looks (card backs + card art, a new pair each season, LV 8) and Rewards ($1 = 15 gold) shop tabs; cards flip from your back
+{ const lk = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSON.stringify({loot: R.loot, spent: R.spent || [], looks: R.looks || null, rc: R.rcust || null}), lo = window.lookOpen;
+  const B = wkBoss(), c = (wkHand(B) || [])[0] || (B.cards || [])[0]; r.front = !c || /^<span class="btc v2 /.test(btCard(c, 0, 1, B)) && btCard(c, 0, 1, B).includes('class="cf" src="data:image/svg+xml');
+  r.rw = /btc v2 /.test(rwCard(2, '', 'x', 'y', 'HEAD')) && rwCard(2, '', 'x', 'y', 'HEAD').includes('>HEAD<');
+  r.backs = Object.keys(CB_DEF).every(k => cbImg(k).length > 2000) && cfImg('L', 'STR') !== cfImg('C', 'STR');
+  const qn = lookQn(), sea = LOOKS.find(L => L.sq === qn), off = LOOKS.find(L => L.sq && L.sq !== qn);
+  r.stock = LOOKS.filter(L => lookOnSale(L)).length === 2 && LOOKS.filter(L => L.p > 0).every(L => L.p <= 500);
+  window.lookOpen = () => false; shopOpen('l'); r.locked = !!document.querySelector('#g-sheet .sh3-lock') && !!document.querySelector('#g-sheet .sh3-tabs button.on');
+  window.lookOpen = () => true; for (let i = 0; i < 8; i++) R.loot.push({n: 't' + i, r: 3, d: TODAY, ic: '💰'}); commit({skipXp: true}); const g0 = goldNow();
+  lookBuy(off.k); r.offSeason = !lookOwn(off.k) && goldNow() === g0;
+  lookBuy(sea.k); r.bought = lookOwn(sea.k) && goldNow() === g0 - sea.p && lookBack() === sea.k && (R.spent || []).some(x => x.item === 'lk_' + sea.k);
+  lookWear('classic'); r.wear = lookBack() === 'classic'; r.gold = !lookOwn('gold') || !!lookGoldQ();
+  shopTab = 'r'; gSheetRefresh(); document.getElementById('rcN').value = 'Test thing'; document.getElementById('rcD').value = '20'; rcAdd(); const x = RC_().find(y => y.n === 'Test thing'), g1 = goldNow();
+  r.custom = !!x && rcCost(x) === 300; rcBuy(x.id); r.claim = goldNow() === g1 - 300 && !!document.querySelector('#g-sheet .sh3-r');
+  gSheetClose(); chestGive('t408', 'Test chest', 1); chestOpen('t408'); r.flip = !!document.querySelector('#chestm .cbf-b .cbk-i') && !!document.querySelector('#chestm .cbf-f .btc.v2'); document.getElementById('chestm')?.remove();
+  const k = JSON.parse(keep); R.loot = k.loot.filter(l => l.k !== 't408'); R.spent = k.spent; if (k.looks) R.looks = k.looks; else delete R.looks; if (k.rc) R.rcust = k.rc; else delete R.rcust; delete R.chests['t408']; window.lookOpen = lo; shopTab = 'p'; commit({skipXp: true}); return r; });
+  ok('b408: v2 card frame, Looks + Rewards tabs, flip from your card back', Object.values(lk).every(Boolean), JSON.stringify(lk)); }
 // b407: economy cutover — the villain tunes itself (+8% after a win, −15% after a loss, sheltered weeks unchanged), a season tier is earned (¾ per villain beaten, ¼ per review), a daily clear pays gold not a chest
 { const ec = await page.evaluate(() => { const r = {}, R = R_(), keep = JSON.stringify({a: R.armorFrom, e: R.econFrom}); R.armorFrom = weekShift(THIS_WEEK, -3); R.econFrom = weekShift(THIS_WEEK, -2); window._mVer = (window._mVer || 0) + 1;
   const pb = wkBoss(weekShift(THIS_WEEK, -1)), B = wkBoss(); r.adj = !pb.none && Math.abs(B.adj - Math.min(3, Math.max(.6, (pb.adj || 1) * (pb.sheltered ? 1 : pb.dead ? 1.08 : .85)))) < 1e-9;
