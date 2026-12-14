@@ -201,7 +201,7 @@ function vVision(){
   </div>`;
   return vsPage(ms,years,done);   /* b379: Vision — the 2031 banner · six worlds · this year's milestones as banners */
 }
-function toggleMilestone(id){ const m=S.vision.milestones.find(m=>m.id===id); m.done=!m.done; commit(); if(m.done){ toast('🗺️ Milestone done. +200 XP'); confetti(); } }
+function toggleMilestone(id){ const m=S.vision.milestones.find(m=>m.id===id); m.done=!m.done; if (m.done) m.doneOn ||= TODAY; commit(); if(m.done){ toast('🗺️ Milestone done. +200 XP'); try { lgMint(m.id); } catch(e){ confetti(); } } }   /* b415: a Legendary card is minted
 function delMilestone(id){ S.vision.milestones=S.vision.milestones.filter(m=>m.id!==id); commit({skipXp:true}); }
 function addMilestone(e,y){ e.preventDefault(); const [sel,inp]=[e.target.querySelector('select'),e.target.querySelector('input')]; S.vision.milestones.push({id:uid(),year:y,track:sel.value,text:inp.value.trim(),done:false}); commit({skipXp:true}); return false; }
 

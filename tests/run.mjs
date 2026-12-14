@@ -1035,6 +1035,16 @@ const b413 = await page.evaluate(async () => { const r = {}, x0 = computeXP(), M
   window.mastMap = () => ({}); _mVer++; hallOpen(); await new Promise(z => setTimeout(z, 50)); r.empty = !!document.querySelector('#g-sheet .hl-e'); gSheetClose();
   window.mastMap = M0; window.evoCard = E0; S.quests = Q0; _mVer++; r.xp = computeXP() === x0; return r; });
 ok('the Hall: cards played 7+ times hang as banners when their goal is done or after 8 weeks off, tap for the story, empty state, XP unchanged', Object.values(b413).every(x => x === true), JSON.stringify(b413));
+// b415: Legendary milestone cards — done a milestone mints a full-art card (date kept), photo optional, shows in Legends on the profile; XP is the milestone's +200 only
+const b415 = await page.evaluate(async () => { const r = {}, ms = S.vision.milestones, keep = JSON.stringify(ms), m = { id: 'lgx', year: TODAY.slice(0, 4), text: 'Test milestone', track: 'personal', done: false }; ms.push(m); _mVer++;
+  const x0 = computeXP(); toggleMilestone('lgx'); await new Promise(z => setTimeout(z, 60));
+  r.mint = !!document.querySelector('#lgm .lgc') && m.doneOn === TODAY; const xT = computeXP(); m.done = false; _mVer++; m.done = true; _mVer++; r.xp = xT === computeXP() && xT > x0;   /* same XP as marking it done by hand: the card adds none */ document.getElementById('lgm')?.remove(); document.querySelectorAll('.lvs').forEach(e => e.remove());
+  r.noPhoto = lgCardH(m, 1).includes('ADD YOUR PHOTO') && lgList().some(x => x.id === 'lgx');
+  m.photoD = 'data:image/gif;base64,R0lGODlhAQABAAAAACw='; r.photo = lgCardH(m).includes('lgc-p" src="data:image/gif');
+  profileOpen(); await new Promise(z => setTimeout(z, 60)); r.profile = !!document.querySelector('#g-sheet .pf2-lg .lgc'); document.querySelector('#g-sheet .pf2-lg').click(); await new Promise(z => setTimeout(z, 60)); r.sheet = !!document.querySelector('#g-sheet .lg1 input[type=file]'); gSheetClose();
+  toggleMilestone('lgx'); r.undo = !lgList().some(x => x.id === 'lgx'); document.getElementById('lgm')?.remove();
+  S.vision.milestones = JSON.parse(keep); _mVer++; commit({ skipXp: true }); return r; });
+ok('Legendary cards: a done milestone mints a full-art card with its date, add a photo, Legends on the profile, XP is just the milestone’s', Object.values(b415).every(x => x === true), JSON.stringify(b415));
 ok('wellness: Rested XP after days off (counted from the day it shipped), one welcome-back chest after 3+ days off, gentle day keeps the streak and shows one quest, HP 0–100 with a small bonus when high, XP never drops', Object.values(b356).every(x => x === true), JSON.stringify(b356));
 // b355: the skill tree is a pixel board — each area's own carved board, forged frames by node kind, stepped paths, plates on notables, a details panel under the board (tap a node → panel, Learn in place)
 const b355 = await page.evaluate(async () => { const r = {}; chTab = 'skills'; skArea = 'BODY'; pgSel = null; go('evolve'); render(); await new Promise(z => setTimeout(z, 150)); const v = document.getElementById('view');

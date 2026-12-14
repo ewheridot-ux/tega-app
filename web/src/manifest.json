@@ -238,6 +238,10 @@
    "anchor": "/* ===================== b413: the Hall (#27) — retired cards hang as banners from the rafters, coloured by class, with how many times you played them"
   },
   {
+   "file": "js/339-legend.js",
+   "anchor": "/* ===================== b415: Legendary cards for life milestones (#28) — full-art: your real photo is the card, inside a gold pixel border,"
+  },
+  {
    "file": "js/340-yoga-body.js",
    "anchor": "/* ===================== b230: night yoga · body weight trend · weekly sets per muscle · ARISE weekly dungeon ===================== */"
   },

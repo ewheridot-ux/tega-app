@@ -189,6 +189,7 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
         <div class="pfc-st"><div><b>${dailyStreak()}</b>streak</div><div><b>${se.no||se.n}</b>season</div><div><b>${killed}</b>bosses</div></div></div>
       <div class="pfc-ft"><span>PLAYER CARD</span><span>${TODAY.slice(0,4)}</span></div></div></div>
     <button class="pf-hall" onclick="hallOpen()"><b>THE HALL</b><span>${(()=>{ try { const n=hallList().length; return n?n+' banner'+(n>1?'s':''):'retired cards hang here'; } catch(e){ return ''; } })()} ›</span></button>
+    ${(()=>{ const LG=lgList(); return LG.length?`<div class="pf2-hd"><b>LEGENDS</b><span>life milestones</span></div><div class="pf2-grid">${LG.map(m=>`<button class="pf2-lg" onclick="lgOpen('${m.id}')" aria-label="${esc(m.text)}">${lgCardH(m)}</button>`).join('')}</div>`:''; })()}
     <div class="pf2-hd"><b>COLLECTION</b><span>${TC.got.length} card${TC.got.length===1?'':'s'} · tap to pin</span></div>
     <div class="pf2-grid">${grid}</div>
     ${T.length?`<div class="pf2-hd"><b>TITLES</b><span>tap to wear</span></div><div class="pf2-tags">${T.map((t,i)=>`<button class="${t[0]===cur?'on':''}" onclick="titleWear(${i})">${esc(t[0])}</button>`).join('')}</div>`:''}

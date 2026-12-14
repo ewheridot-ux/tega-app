@@ -4842,6 +4842,43 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .pfm-n{font:700 7cqw/1 var(--f-body)!important}.pfm-t{font:10cqw/1.05 var(--f-msg)!important}.pfm-f{font:4.6cqw/1 var(--f-label)!important}
 .pf2-tags button,.pf2-btns button{font:8px/1.2 var(--f-label)!important}
 }
+/* b415: Legendary milestone cards — full-art photo, gold pixel border, name plate, holo */
+.lgc{position:relative;aspect-ratio:5/7;container-type:inline-size;filter:drop-shadow(0 4px 0 #0009);--cut:polygon(5% 0,95% 0,100% 3.6%,100% 96.4%,95% 100%,5% 100%,0 96.4%,0 3.6%)}
+.lgc>*{position:absolute}
+.lgc-p{inset:0;width:100%;height:100%;object-fit:cover;clip-path:var(--cut);display:block}
+.lgc-e{display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#ffd36b22 0 25%,transparent 0 50%) 0 0/4cqw 4cqw,radial-gradient(#5a3a12,#1a1008);color:#ffd36b;text-align:center}
+.lgc-b{inset:0;clip-path:var(--cut);box-shadow:inset 0 0 0 2.4cqw #ffd36b,inset 0 0 0 3.4cqw #fff2a8,inset 0 0 0 4.4cqw #a8701a,inset 0 0 0 5.6cqw #2a1604,inset 0 9cqw 6cqw -6cqw #000a,inset 0 -26cqw 14cqw -10cqw #000c}
+.lgc-h{inset:0;clip-path:var(--cut);background:linear-gradient(115deg,transparent 35%,#ff6ad840 44%,#ffd36b55 50%,#6af0ff40 56%,transparent 65%) 0 0/300% 100% no-repeat;mix-blend-mode:screen;animation:lgH 3.4s steps(26) infinite;pointer-events:none}
+@keyframes lgH{from{background-position:130% 0}to{background-position:-60% 0}}
+.lgc-top{left:9%;right:9%;top:6.4%;display:flex;justify-content:space-between;color:#fff;text-shadow:0 .6cqw 0 #000}
+.lgc-pl{left:9%;right:9%;bottom:8%;padding:3cqw 3cqw 2.6cqw;background:#120a1cd9;box-shadow:0 0 0 1cqw #ffd36b,0 0 0 2cqw #5a3a12;text-align:center;color:#fff}
+.lgc-pl b{display:block;color:#ffd36b;background:none!important;padding:0!important;box-shadow:none!important}
+.lgc-pl small{display:block;margin-top:1.8cqw;color:#e9e0ff}
+.lgc:not(.big) .lgc-top{display:none}
+@media (prefers-reduced-motion:reduce){.lgc-h{animation:none;opacity:0}}
+.pf2-lg{all:unset;display:block;cursor:pointer}
+#g-sheet .lg1{margin:-6px -14px -14px;padding:14px 16px 28px;text-align:center;background:radial-gradient(120% 420px at 50% 20%,#5a3a12,#160e24 70%)}
+.lg1-c{width:78%;margin:12px auto 0}
+.lg1-b,.lgm-go{display:block;cursor:pointer;margin:20px auto 0;width:78%;padding:14px 0 12px;background:#ffd36b;color:#0b0710;box-shadow:0 4px 0 #a8701a}
+#lgm{position:fixed;inset:0;z-index:2147483100;background:radial-gradient(110% 70% at 50% 44%,#4a2e10,#160e24 55%,#07040b);overflow:hidden;text-align:center}
+.lgm-r{position:absolute;left:50%;top:44%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(#ffe9a01c 0 6deg,transparent 6deg 24deg);animation:lgmR 24s linear infinite}
+@keyframes lgmR{to{transform:rotate(360deg)}}
+.lgm-t{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 54px);color:#ffd36b;text-shadow:0 3px 0 #0b0710;animation:lgmIn .5s steps(5) 1.1s both}
+.lgm-s{position:absolute;left:20px;right:20px;top:calc(env(safe-area-inset-top,0px) + 88px);color:#fff;animation:lgmIn .5s steps(5) 1.3s both}
+@keyframes lgmIn{from{opacity:0;transform:translateY(8px)}}
+.lgm-c{position:absolute;left:50%;top:44%;width:min(62vw,250px);aspect-ratio:5/7;transform:translate(-50%,-50%);perspective:900px}
+.lgm-in{position:absolute;inset:0;transform-style:preserve-3d;animation:lgmFlip 1.2s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes lgmFlip{0%{transform:translateY(60vh) rotateY(540deg) scale(.6)}70%{transform:translateY(-10px) rotateY(-10deg) scale(1.04)}100%{transform:none}}
+.lgm-f,.lgm-bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.lgm-bk{transform:rotateY(180deg);background-size:100% 100%;image-rendering:pixelated}
+.lgm-btns{position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);animation:lgmIn .4s steps(4) 1.5s both}
+.lgm-go{width:100%;margin:0}
+.lgm-no{all:unset;display:block;margin:14px auto 0;color:#c9bfe0;cursor:pointer;padding:6px 12px}
+@layer override{
+.lgc-top,.lgc-top span{font:3.4cqw/1 var(--f-label)!important}.lgc-pl b{font:7cqw/1.05 var(--f-title)!important}.lgc-pl small{font:3cqw/1.2 var(--f-label)!important}.lgc-e{font:4cqw/1.3 var(--f-label)!important}
+.lg1-t,.lgm-t{font:22px var(--f-title)!important}.lg1-t{color:#ffd36b;text-shadow:0 3px 0 #0b0710}.lgm-s{font:20px var(--f-msg)!important}
+.lg1-b,.lgm-go{font:10px var(--f-label)!important}.lgm-no{font:8px var(--f-label)!important}
+}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -4856,7 +4893,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b414';
+const BUILD='b415';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -8113,7 +8150,7 @@ function vVision(){
   </div>`;
   return vsPage(ms,years,done);   /* b379: Vision — the 2031 banner · six worlds · this year's milestones as banners */
 }
-function toggleMilestone(id){ const m=S.vision.milestones.find(m=>m.id===id); m.done=!m.done; commit(); if(m.done){ toast('🗺️ Milestone done. +200 XP'); confetti(); } }
+function toggleMilestone(id){ const m=S.vision.milestones.find(m=>m.id===id); m.done=!m.done; if (m.done) m.doneOn ||= TODAY; commit(); if(m.done){ toast('🗺️ Milestone done. +200 XP'); try { lgMint(m.id); } catch(e){ confetti(); } } }   /* b415: a Legendary card is minted
 function delMilestone(id){ S.vision.milestones=S.vision.milestones.filter(m=>m.id!==id); commit({skipXp:true}); }
 function addMilestone(e,y){ e.preventDefault(); const [sel,inp]=[e.target.querySelector('select'),e.target.querySelector('input')]; S.vision.milestones.push({id:uid(),year:y,track:sel.value,text:inp.value.trim(),done:false}); commit({skipXp:true}); return false; }
 
@@ -15238,6 +15275,7 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
         <div class="pfc-st"><div><b>${dailyStreak()}</b>streak</div><div><b>${se.no||se.n}</b>season</div><div><b>${killed}</b>bosses</div></div></div>
       <div class="pfc-ft"><span>PLAYER CARD</span><span>${TODAY.slice(0,4)}</span></div></div></div>
     <button class="pf-hall" onclick="hallOpen()"><b>THE HALL</b><span>${(()=>{ try { const n=hallList().length; return n?n+' banner'+(n>1?'s':''):'retired cards hang here'; } catch(e){ return ''; } })()} ›</span></button>
+    ${(()=>{ const LG=lgList(); return LG.length?`<div class="pf2-hd"><b>LEGENDS</b><span>life milestones</span></div><div class="pf2-grid">${LG.map(m=>`<button class="pf2-lg" onclick="lgOpen('${m.id}')" aria-label="${esc(m.text)}">${lgCardH(m)}</button>`).join('')}</div>`:''; })()}
     <div class="pf2-hd"><b>COLLECTION</b><span>${TC.got.length} card${TC.got.length===1?'':'s'} · tap to pin</span></div>
     <div class="pf2-grid">${grid}</div>
     ${T.length?`<div class="pf2-hd"><b>TITLES</b><span>tap to wear</span></div><div class="pf2-tags">${T.map((t,i)=>`<button class="${t[0]===cur?'on':''}" onclick="titleWear(${i})">${esc(t[0])}</button>`).join('')}</div>`:''}
@@ -16258,6 +16296,31 @@ function hallCard(i){ const h=hallList()[i]; if (!h) return hallOpen(); const d=
     <div class="hl-why">${h.why==='done'?'RETIRED · GOAL DONE':`RESTING · BACK THE DAY YOU PLAY IT`}</div>
     <div class="hl-st"><div><b class="num">${h.n}</b><span>plays</span></div><div><b class="num">${['','NEW','HABIT','ROUTINE','MASTERED'][h.t]}</b><span>reached</span></div></div>
     <div class="hl-dt"><span>First</span><b>${d(h.first)}</b><span>Last</span><b>${d(h.last)}</b></div></div>`); }
+/* ===================== b415: Legendary cards for life milestones (#28) — full-art: your real photo is the card, inside a gold pixel border,
+   with a name plate at the bottom and a holo shine. One per milestone ("1 OF 1"). Done a milestone → the card is minted → add a photo (one tap).
+   The photo goes to your private asset store (never the repo); the card never changes XP (the milestone's +200 is unchanged). ===================== */
+function lgList(){ return (S.vision?.milestones||[]).filter(m=>m.done).sort((a,b)=>String(b.doneOn||b.year).localeCompare(String(a.doneOn||a.year))); }
+function lgSrc(m){ return m.photo?BLOBURL+m.photo:(m.photoD||''); }
+function lgDate(m){ return m.doneOn?new Date(m.doneOn+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase():String(m.year||''); }
+function lgTrack(m){ return (TRACKS.find(t=>t.key===m.track)||{}).name||'Life'; }
+function lgCardH(m, big){ const src=lgSrc(m);
+  return `<div class="lgc ${big?'big':''} ${src?'':'nop'}">${src?`<img class="lgc-p" src="${esc(src)}" alt="">`:`<div class="lgc-p lgc-e">${big?'ADD YOUR PHOTO':''}</div>`}
+    <i class="lgc-b"></i><i class="lgc-h"></i><div class="lgc-top"><span>LIFE MILESTONE</span><span>1 OF 1</span></div>
+    <div class="lgc-pl"><b>${esc(String(m.text||'').toUpperCase())}</b><small>${esc(lgTrack(m).toUpperCase())} · ${lgDate(m)}</small></div></div>`; }
+function lgOpen(id){ const m=(S.vision?.milestones||[]).find(x=>x.id===id); if (!m) return;
+  gSheet(`<div class="lg1"><div class="lg1-t">LEGENDARY</div><div class="lg1-c">${lgCardH(m,1)}</div>
+    <label class="lg1-b">${lgSrc(m)?'CHANGE PHOTO':'ADD YOUR PHOTO'}<input type="file" accept="image/*" onchange="lgPhoto('${m.id}',this.files[0])" hidden></label></div>`); }
+async function lgPhoto(id, f){ const m=(S.vision?.milestones||[]).find(x=>x.id===id); if (!m||!f) return; toast('Saving your photo…');
+  try { if (typeof benchAssets!=='undefined' && benchAssets){ m.photo=await artUpload(f); delete m.photoD; }
+    else { const bmp=await createImageBitmap(f), k=Math.min(1,900/Math.max(bmp.width,bmp.height)), c=document.createElement('canvas'); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k); c.getContext('2d').drawImage(bmp,0,0,c.width,c.height); m.photoD=c.toDataURL('image/jpeg',.8); }
+    commit({skipXp:true}); lgOpen(id); toast('📸 Photo on your Legendary card'); } catch(e){ toast('That photo didn’t save — try another'); } }
+/* the moment: the card spins in from its back and lands gold, then asks for the photo */
+function lgMint(id){ const m=(S.vision?.milestones||[]).find(x=>x.id===id); if (!m) return; document.getElementById('lgm')?.remove();
+  const el=document.createElement('div'); el.id='lgm'; el.className='td1';
+  el.innerHTML=`<div class="lgm-r"></div><div class="lgm-t">LEGENDARY CARD</div><div class="lgm-s">${esc(String(m.text||''))}</div>
+    <div class="lgm-c"><div class="lgm-in"><div class="lgm-f">${lgCardH(m,1)}</div><div class="lgm-bk" style="background-image:url(&quot;${cbImg(lookBack())}&quot;)"></div></div></div>
+    <div class="lgm-btns"><label class="lgm-go">ADD YOUR PHOTO<input type="file" accept="image/*" onchange="document.getElementById('lgm')?.remove();lgPhoto('${m.id}',this.files[0])" hidden></label><button class="lgm-no" onclick="document.getElementById('lgm')?.remove()">LATER</button></div>`;
+  document.body.appendChild(el); try { SFX.play('fanfare'); } catch(e){} try { hapHit('kill'); } catch(e){} try { setTimeout(confetti,900); } catch(e){} }
 /* ===================== b230: night yoga · body weight trend · weekly sets per muscle · ARISE weekly dungeon ===================== */
 // --- poses: [id, name, seconds, both sides?, cue, emoji, areas]
 const YOGA=[
