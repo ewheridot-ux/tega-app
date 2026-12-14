@@ -1,126 +1,126 @@
-# iPhone build #216 — failure
+# iPhone build #217 — success
 
-Mon Dec 14 06:54:53 UTC 2026
+Mon Dec 14 07:19:34 UTC 2026
 
 ```
-✓ YouTube on the phone plays through the https video page; web keeps the direct player — {"web":true,"phone":true,"sheet":true}
-✓ b364: Today is just the day — no side quests, stretch, playlist or bank notice below the fight — {"quests":false,"noMore":true,"oneQuests":false,"win":true,"log":true}
-✓ the More fold is gone; wins stay on Today; the log moved to Content — {"quests":false,"noMore":true,"oneQuests":false,"win":true,"log":true}
-✓ hold: the row is selected, a bar offers Delete; tap elsewhere cancels; Delete has Undo — {"badge":true,"cancel":true,"deleted":true,"undo":true,"subTile":true,"subMore":true,"subGone":true,"subBack":true}
-✓ hold a Learning subject: Delete removes it (restorable), ⋯ has Archive — {"badge":true,"cancel":true,"deleted":true,"undo":true,"subTile":true,"subMore":true,"subGone":true,"subBack":true}
-✓ hold → ⋯ opens the full menu, no error — {"err":null,"sheet":true,"errbar":false}
-✓ mass delete: hold one, tap others, delete them all, one Undo brings all back — {"bar":true,"count":true,"untoggle":true,"gone":true,"noBar":true,"back":true}
-✓ selecting is minimal: no floating badges, rows keep their size and place — {"badges":0,"same":true,"three":true}
-✓ tape vault: Modeling → Tapes; move from Photos, sorted (tape / selfie), iOS asked to remove originals — {"webNote":true,"added":true,"photos":true,"grid":true,"sent":true,"soft":true,"purged":true}
-✓ tape vault: send a self-tape = +10 XP + goal source; delete is soft, files purged after 30 days — {"webNote":true,"added":true,"photos":true,"grid":true,"sent":true,"soft":true,"purged":true}
-✓ stretch flows change nightly: no pose from last night, openers and closers rotate, no pose twice in a flow — {"wind":{"ok":true,"shared":0,"firsts":5,"lasts":3,"same":true},"hips":{"ok":true,"shared":0,"firsts":4,"lasts":3,"same":true},"upper":{"ok":true,"shared":0,"firsts":3,"lasts":3,"same":true},"legs":{"ok":true,"shared":0,"firsts":3,"lasts":3,"same":true},"quick":{"ok":true,"shared":0,"firsts":4,"lasts":4,"same":true}}
-✓ wishlist: rarity by price, wants cool off, one ★ target, shows in Money — {"rar":true,"target":true,"cool":true,"card":true,"notYet":true,"blocked":true,"claimed":true,"nextTarget":false,"del":true,"back":true}
-✓ wishlist: stash, claim only when fully saved → XP + a win; hold to delete, restorable — {"rar":true,"target":true,"cool":true,"card":true,"notYet":true,"blocked":true,"claimed":true,"nextTarget":false,"del":true,"back":true}
-✓ goals: key result rows stay inside the card, long hints wrap — {"bad":0}
-✓ night stretch ticks the gym daily quest, a stretch habit and a stretch Top 3 (untick sticks) — {"before":true,"quest":true,"habit":true,"top3":true,"untickSticks":true,"habitBack":true}
-✓ a goal counting a switched-off habit switches it back on — {"before":true,"quest":true,"habit":true,"top3":true,"untickSticks":true,"habitBack":true}
-✓ Life “Next up” opens the subject you were last on, straight to its next step — even from the Learning page — {"points":true,"opened":true}
-✓ keyboard open: the New quest sheet and its text box stay above the keyboard — {"sheet":true,"input":true}
-✓ pose demo: tap the circle to see the whole pose (uncropped), tap to close — {"open":true,"whole":true,"closed":true}
-✓ a tap on a paused clip plays it instead of closing the view; a tap while it plays opens/closes — {"startsIt":true,"staysOpen":true,"passesWhenPlaying":true}
-✓ video page builds the YouTube player, starts it by itself (muted), a tap plays it too, and ignores bad links — {"src":"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&enablejsapi=1&origin=https%3A%2F%2Fewheridot-ux.github.io&start=9&loop=1&playlist=dQw4w9WgXcQ&autoplay=1&mute=1&controls=0","plays":1,"muted":1,"tap":true} bad=0
-✓ phone clip taps: tap the circle opens the whole pose, tap closes it (only from our video page) — {"open":true,"closed":true,"ignoresOthers":true}
-✓ phone finger tap on a held-back clip plays it (▶ shows until it plays) and never closes; a tap while playing opens the whole pose — {"frame":true,"playBadge":true,"tapPlays":true,"noBigView":true,"badgeHides":true,"playingTapOpens":true}
-✓ web copy: pose demos never show as black boxes (drawing stays, ▶ opens YouTube); the phone still plays them in place — {"noFrame":true,"opens":true,"noSheet":true,"phoneFrame":true}
-✓ Learning skill tree: steps, NEXT, proof-of-skill boss every 5; ranks; quiz → cards; spaced review; teach-back; proof; Daily 10 → goals, habits, Fog, Home; Next up opens the step — {"tree":true,"rank":true,"quiz":true,"review":true,"teach":true,"teachOnce":true,"proofAI":true,"proof":true,"d10":true,"habit":true,"fog":true,"home":true,"rankWin":true,"rankOnce":true,"cont":true,"xpUp":true}
-✓ talent trees: points only from feats, gated by points + tier + node above + a real deed; counts from the day taken; abilities recharge; reset refunds without taking XP back; old perks kept — {"points":true,"needsPoints":true,"needsDeed":true,"needsTier":true,"learned":true,"todayOnly":true,"maxed":true,"tierOpens":true,"ability":true,"respec":true,"xpKept":true,"gifts":true,"bossDated":true}
-✓ Character screen: area chip → its tree on the page; 7 area tabs; feats a tap away; one row per area (level + stat + 30 days); Look, Collection, Settings and old links all land there — {"chipToTree":true,"areaTabs":true,"switch":true,"feats":true,"nodeBack":true,"rows":true,"stats":true,"statList":true,"head":true,"look":true,"coll":true,"oldCards":true,"settings":true,"lvPill":true}
-✓ skill trees: every area the same game tree shape (start, three roots, minors to notables, keystones, 4 cross-links, capstone) on its own carved board, nothing overlaps, season branch under it — {"MODEL":true,"DATUM":true,"CONTENT":true,"BODY":true,"MONEY":true,"SOCIAL":true,"MIND":true}
-✓ season branch: KRs become nodes, all hit → one relic (+1 point, +5% XP from that day only), never twice — {"nodes":true,"relic":true,"once":true,"fx":true,"panel":true}
-✓ 5-year trees paced from your history (year 1 → 5, locked); search jumps to any place; Learning coach + chapter path, no duplicate Up next; settings one tap from Character — {"locked":true,"climbs":true,"years":true,"fixed":true,"jump":true,"find":true,"coach":true,"path":true,"noDupNext":true,"gear":true}
-✓ every page: area chip → tabs → page; XP shows once, as "+N XP · Area" — {"model":true,"content":true,"datum":true,"money":true,"learn":true,"chip":true,"once":true}
-✓ no "Connected to" rows; timeline from every page; page-aware coach; no World row on Today — {"noXl":true,"timeline":true,"coach":true,"todayOnly":true}
-✓ every page stays inside #view — []
-✓ long explanations fold into ⓘ and open on tap; short notes stay — {"folded":true,"short":true,"opens":true,"howtoGone":true}
-✓ read a text: sorts bookings, plans, bills, appointments; a confirmation upgrades the option; AI items filed; empty email search is not a failure — {"kinds":[true,true,true,true,true,true],"dates":true,"upgrade":true,"review":true,"agenda":true,"empty":true}
-✓ shorthand: client initials + your corrections are read; any booking can be edited and the edit survives the next sync — {"initials":true,"learned":true,"editBtn":true,"editSticks":true}
-✓ World tab: every boss icon and row opens its boss, every place opens, quest board opens, All bosses lists them all — {"boss":[true,true,true,true],"place":[true,true,true,true],"quest":true,"all":true}
-✓ test shoot price → write-off (taxes, goal, calendar), follows edits, waits for the day, gone if cancelled, no bank duplicate — {"noPriceNoRow":true,"label":true,"row":true,"tax":true,"goal":true,"rnNotRate":true,"agenda":true,"noDup":true,"follows":true,"futureWaits":true,"nobookStillPaid":true,"cancelGone":true,"xp":true}
-✓ estimated-tax dates generated; Roth/SEP restart each Jan 1 with last year kept; no agency name in code — {"dues":true,"roll":true,"metric":true,"noName":true}
-✓ hydraulic arm trainer: owned, goes in travel profiles, exercises available — {"owned":true,"travel":true,"exs":true,"chip":true,"off":true,"back":true}
-✓ hydraulic exercises link to their own how-to videos — {"all":true,"link":true,"old":true}
-✓ Tega edits/deletes quests and manages the wishlist; deletes wait for Confirm; done quests and claimed loot stay — {"ctx":true,"pendTwo":true,"notYet":true,"edited":true,"added":true,"wishEdit":true,"doneSafe":true,"removed":true,"xp":true}
-✓ Tega: long reports kept whole; web search on the phone (not the web copy); wishlist keeps price + where (https links only) — {"webOff":true,"selfReport":true,"webOn":true,"tracked":true,"capped":true,"card":true,"noDeadGo":true,"full":true,"where":true,"noBadLink":true,"shown":true}
-✓ bottom bar stays on the visible screen after the keyboard closes (iOS frame shift) — {"kbNoShift":true,"follows":true,"back":true}
-✓ home plays like a game: XP bar, boss fight, rewards up front; a tap flies +XP, plays a sound, pops the row; sounds can be muted — {"xpbar":true,"boss":true,"words":true,"noTiles":true,"order":true,"fly":true,"sound":true,"pop":true,"mute":true}
-✓ every area page: one HUD (level, boss) in its color, no zone quest; tabs share one shape — {"model":true,"content":true,"datum":true,"gym":true,"money":true,"learn":true,"social":true,"sameTabs":true,"bossSomewhere":true}
-✓ Today in clean type (pixel only for accents); viewfinder corner is a corner; post gaps never read "1y 12mo" — {"clean":true,"corner":true,"gap":true}
-✓ Circle counts itself: bank nights out + real dinners (never takeout, coffee, work or twice), names make calendar events social, one-tap who, a week meter — {"auto":true,"counts":true,"cal":true,"ask":true,"who":true,"asked":true,"meter":true}
-✓ goals fit your life: agency outreach → castings (weekly = what’s booked, quarterly = your pace), trees follow, Undo sticks, your own outreach stays, impossible goals come down — {"week":true,"dueTarget":true,"kr":true,"tree":true,"down":true,"restored":true,"card":true,"undo":true,"mine":true}
-✓ card fights: new hits wait in your hand, playing lands them, old hits stay landed (no boss heals up), Profile hexagon + collection, Review draft picks one, city opens the fight — {"noJump":true,"hand":true,"played":true,"sheet":true,"fade":true,"rar":true,"profile":true,"fit":true,"draft":true,"pick":true,"city":true}
-✓ the ladder: every log is a card with an area, the weekly villain is your weakest stat’s (×2 on cards of that stat, capped), kills pay and feed the season deck, yearly boss, money quests not bosses, How to play, deck builder — {"actions":true,"boss":"The Hermit King","hand":true,"hit":true,"sheet":true,"cap":true,"kill":true,"ladder":true,"year":true,"money":true,"rules":true,"deck":true,"profile":true,"noDrop":true}
-✓ card depth: habit tiers, keywords with rules that fit the card, COMBO, counter cards ×2 vs their boss, Codex + counter sheets, card text never runs over the art or the plate — {"tiers":true,"kw":true,"rulesShort":true,"counter":true,"combo":true,"codex":true,"ctrSheet":true,"cardsFit":true,"neverDrops":true}
-✓ wellness: Rested XP after days off (counted from the day it shipped), one welcome-back chest after 3+ days off, gentle day keeps the streak and shows one quest, HP 0–100 with a small bonus when high, XP never drops — {"rested":true,"oldDays":true,"comeback":true,"once":true,"gentleActive":true,"hp":true,"oneQuest":true,"neverDrops":true}
-✓ skill tree pixel board: area board art, forged frames sized to each node, name plates on notables, tap → details panel in place, nothing off the edge — {"board":true,"frames":true,"plates":true,"panel":true,"inside":true}
-✓ skill tree ↔ gear: Forge row under every tree, Legendary recipe on the capstone, the tree sets the forge rarity — {"strip":true,"recipe":true,"gate":true}
-✓ gear: six slots with sets, XP on that area’s days that never drops on a swap, card damage by stat, an Epic at least every 10 drops, boss chests drop gear, the tree gates forging, Legendary crits, salvage gives shards, Evolve shows the equipment screen — {"slots":true,"cards":true,"neverDrops":true,"pity":true,"chest":true,"gate":true,"leg":true,"salvage":true,"screen":true}
-✓ Today (b370): villain on top, then you + buffs, your hand, then energy; nothing overlaps, no Lv in the top bar, a landed check shows once, VS plates in Press Start — {"noOverlap":true,"inside":true,"noTopLv":true,"order":true,"onceMoney":true,"plate":true}
-✗ Today: villain banner → tap plays the versus intro with nameplates → FIGHT opens the battle — real card faces, a hit flashes and pops, a skipped day shows the strike back once, RUN leaves — {"order":true,"stats":true,"banner":true,"intro":true,"battle":true,"cards":true,"aim":true,"hit":true,"strike":false,"strikeOnce":true,"run":true}
-✓ fights: the boss is below the status bar and on screen, big decks show 6 + "+N in deck", five-year map doesn't repeat the year cards, villain list shows the art — {"foeBelowStatusBar":true,"onScreen_wk":true,"onScreen_season":true,"onScreen_year":true,"bigDeck":true,"fiveNoRepeat":true,"bossArt":true}
-✓ b364: Today lean · calendar on Week · plan plaques open sheets that fit · bounty chip + board · character sheet from your picture · outreach → castings (week + year) · bestiary/camp/vault rooms · Hall pedestals — {"todayLean":true,"calOnWeek":true,"wqSheet":true,"qMap":true,"qSheet":true,"sheetFits":true,"yNoRepeat":true,"vSheet":true,"chip":true,"board":true,"charSheet":true,"outWeek":true,"outYear":true,"room_bestiary":true,"room_camp":true,"room_vault":true,"hallPedestals":true,"bootQuote":true,"noBankNote":true,"draftCards":true,"portraitFrame":true}
-✓ a long-press never eats a later tap — true
-✓ check-in: area pickers stay inside their icons, a status tap lands on the bar and keeps what you typed — {"pickers":true,"tapLands":true,"noRedraw":true}
-✓ phone fixes: villain arena on Today, sprite frames whole, hand fits above the buttons, calendar shows a whole week, status bar cover, loot stacked — {"weeklyLive":true,"vsOnToday":true,"steps":true,"handFits":true,"week7":true,"cover":true,"rare":true}
-✓ season + year finales in the arena, planning boards, places as rooms with an NPC line, World board, zone header, NPC nudges ≤ 2 a day, nothing overlaps — {"season":true,"year":true,"pb_week":true,"pb_quarter":true,"pb_year":true,"pb_vision":true,"weekDays":true,"qWeeks":true,"room_SHOPKEEP":true,"room_CURATOR":true,"room_STRATEGIST":true,"room_GUILD":true,"room_PROFESSOR":true,"world":true,"zone":true,"npc":true,"share":true,"neverDrops":true}
-✓ rewards + rituals: drop reveal in its colour with the set it fills, rarity said once, level-up card, morning loadout saves the same check-in, DAY CLEAR rows add up to the day, no overlaps — {"drop":true,"once":true,"dropFit":true,"lvl":true,"lvlText":true,"morning":true,"seg":true,"saved":true,"evening":true,"rate":true,"neverDrops":true}
-✓ weekly fight: intent + how to stop it, bounty grows when it heals, timed plays (PERFECT ×1.5), next moves, nothing overlaps on the arena — {"intent":true,"bounty":true,"timed":true,"next":true,"noOverlap":true,"neverDrops":true}
-✓ quest tiers look different by colour alone: Main gold, Dailies green, Weekly purple with progress, Side blue — no XP or tier words — {"tiers":true,"gold":true,"mainRow":true,"weekBar":true,"labels":true}
-✓ fun, not words: review loot, short money quests, quiet zone HUDs — {"reviewChest":true,"mq":true,"hud":true}
-✓ whole app: folded forms stay folded, Sort game (yes / no / undo / finish), readable tabs on light themes — {"formHidden":true,"formOpens":true,"yearFold":true,"sugg":true,"yes":true,"undo":true,"no":true,"end":true,"lightTabs":true}
-✓ every tab opens on its own content, one reading font, buttons on a ledge — {"ringsWeek":true,"noRingsQ":true,"noRingsY":true,"mHero":true,"mNoHero":true,"dHero":true,"dNoHero":true,"noBanner":true,"font":true,"ledge":true}
-✓ one app: same sheet from every page, one bottom bar and tab shape, every tab fits; Gym shows the workout first, its tabs fit, the hold button scrolls — {"fits":true,"sheetSame":true,"navSame":true,"tabsSame":true,"workoutFirst":true,"noRingDup":true,"planTab":true,"holdScrolls":true,"recRows":true}
-✓ real phone size: weekly fight clear of the status bar
-✓ real phone size: season fight clear of the status bar
-✓ real phone size: year fight clear of the status bar
-✓ real phone size: check-in clear of the status bar
-✓ real phone size: day clear clear of the status bar
-✓ real phone size: level up clear of the status bar
-✓ real phone size: drop clear of the status bar
-✓ real phone size: choose 1 clear of the status bar
-✓ real phone size: top_today clear of the status bar
-✓ real phone size: top_week clear of the status bar
-✓ real phone size: top_money clear of the status bar
-✓ real phone size: top_gym clear of the status bar
-✓ real phone size: cover clear of the status bar
-✓ real phone size: no errors
-✓ no errors anywhere
-✓ b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts — {"plates":true,"onlyTop3":true,"half":true,"breaker":true,"broke":true,"adj":true}
-✓ b404/b405: season finale + focus class pick, haptic kinds — {"data":true,"open":true,"title":true,"trophy":true,"pickSlide":true,"saved":true,"focusOf":true,"closed":true,"hk":true}
-✓ b403: shelter — turns on after 3 low check-ins, Today + fight paused, friend text, ends — {"on":true,"today":true,"paused":true,"fight":true,"sms":true,"ended":true,"better":true}
-✓ b402: comeback card after 2 empty days, gold, one COMEBACK label; no escape penalty — {"you":true,"card":true,"look":true,"noEsc":true}
-✓ b401: rest cards — slept well (7h+), rest day once a week, old weeks untouched — {"slept":true,"short":true,"limit":true,"left":true,"restCard":true,"oldWeeks":true}
-✓ b400: terrain — blaze/clear/mist/rain from morning energy, label under the villain box, nothing on clear days — {"blaze":true,"clear":true,"none":true,"mist":true,"rain":true,"noHealIntent":true,"ui":true,"below":true,"clearUi":true}
-✓ b398: number gem + powered cards — {"numInGem":true,"plain":true,"powered":true}
-✓ b397: synergies — rested +25%, second wind +50% first attack, combo — {"plain":true,"rested":true,"wind":true,"combo":true}
-✓ b396: calmer fight — two boxes gone, pattern + weakness under the name, weak cards glow — {"calm":true,"sub":true,"lines":true,"glow":true,"all6":true}
-✓ b395: card types — attack/break/focus/rest, focus +50% next attack, gems + class plates, old weeks untouched — {"map":true,"typed":true,"zero":true,"gem":true,"focus":true,"old":true}
-✓ b394: insight card when the villain is still up — from your log, into next week’s deck once — {"head":true,"card":true,"once":true,"added":true}
-✓ b393: next move from your log — weekday you skip it, flat history, Leak swipes — {"weekday":true,"flat":true,"luck":true,"noDouble":true}
-✓ b392: field guide — pattern, record, it says, shows up when (your log), what beats it, all six named — {"LUCK":true,"STR":true,"DEX":true,"INT":true,"CHA":true,"WIS":true,"rec":true,"grid":true}
-✓ b391: villain patterns — fight (under its name, b396) + line, Sunday pick, not on Week — {"all":true,"str":true,"notWeek":true,"k":"social","tag":true,"inside":true,"cer":true}
-✓ b390: level road — full screen, next unlock card, you are here, unlocked/locked/coming — {"open":true,"me":true,"next":true,"have":true,"coming":true,"closed":true}
-✓ b389: Easier to use — 5 switches; colour-blind shapes, quiet mutes sounds + game nudges, reduce motion — {"card":true,"cb":true,"cbOff":true,"quietSfx":true,"quietNudge":true,"sfxBack":true,"rm":true}
-✓ b387: building art in the Week/Season/Year/5-Year/Settings headers, still one title each — {"week":true,"quarter":true,"year":true,"vision":true,"vault":true}
-✓ b386: quest tagged to a key result → +1 on finish, −1 on untick, KR strip under the card — {"set":true,"plus":true,"back":true,"strip":true}
-✓ b385: BROKEN doubles Top 3 damage, dailies charge your hits, past weeks keep their old rules — {"broken":true,"double":true,"charge":true,"cutover":true}
-✓ b382: same 4-tile top bar on every page, square buttons, shields on the streak tile — {"same":true,"shields":true,"square":true}
-✓ b381: Sunday review ceremony — 9 screens/4 acts, card of the week, weakness, you pick next villain, lock gives a graded chest + shelf — {"full":true,"nine":true,"mvp":true,"pick":true,"locked":true,"weak":true,"trophy":true,"shelf":true,"closed":true}
-✓ b380: Sunday review builds next week — verdict, quest list with WHEN cues, season suggestions add, cues show on next week's cards — {"verdict":true,"build":true,"added":true,"cue":true}
-✓ b379: 5-Year — Vision banner (no boss), six worlds (tap → year), milestone banners that claim + flip — {"hero":true,"worlds":true,"claim":true}
-✓ b378: Year — Old Year bar → showdown, four seasons (tap → season), objective banners, no repeated showdown line — {"boss":true,"seasons":true,"banners":true,"noDup":true}
-✓ b376: Season pass — SEASON tab, boss bar → finale, a chest per week scrolled to now, objective banners with a card that fills and flips once at 100%, Season Close — {"tab":true,"boss":true,"scrolled":true,"rows":true,"opens":true,"plaques":true,"flips":true,"staysUp":true}
-✓ b375: Week quest board — villain bar → fight, a card per weekly quest that toggles and turns gold, past weeks get a day strip, review stays — {"cards":true,"toggle":true,"boss":true,"inside":true,"review":true,"past":true}
-✓ b370: Today hand — 3 real cards, empty → editor, editor saves text/area/quest/when, rarity climbs, everything inside the frame — {"three":true,"editor":true,"saved":true,"rare":true,"artSized":true,"legend":true,"inside":true}
-✓ b369: Your data card (status, copies, Undo today, Pick a day, Export all) — {"card":true,"undoOff":true,"three":true,"pick":true}
-✓ b368: errors are logged, taps kept, Report a glitch opens with CANCEL / SEND and sends (or queues offline) — {"logged":true,"taps":true,"card":true,"buttons":true,"gold":true,"sent":true}
-✓ b367: tokens defined; a plain new rule beats an old high-specificity one; @layer override beats an old !important — {"tok":true,"plainWins":true,"overrideWins":true}
-✓ b366: art files load (frames, bosses, logo, avatar sprite, walker, pixel emoji, town) — {"frames":true,"boss":true,"logo":true,"pxl":true,"walker":true,"emoji":true,"town":true}
-✓ b366: without the art files the app still boots (no crash)
+✓ render quests < 100 ms — 30 ms
+✓ render model < 100 ms — 20 ms
+✓ render content < 100 ms — 10 ms
+✓ render datum < 100 ms — 15 ms
+✓ render gym < 100 ms — 22 ms
+✓ render money < 100 ms — 34 ms
+✓ render social < 100 ms — 9 ms
+✓ render learn < 100 ms — 13 ms
+✓ render city < 100 ms — 12 ms
+✓ render evolve < 100 ms — 23 ms
+✓ a tap that saves data (commit) on Today < 200 ms — 57 ms
+✓ Life look via #life — study/street
+✓ Life look via #social — study/street
+✓ Life look via #learn — study/street
+✓ swipe social: page never blank — min opacity 1.00 over 53 frames
+✓ swipe social: one #view — 1
+✓ swipe social: no transform left on #view
+✓ swipe social: moved to next tab
+✓ swipe social: header and tab bar hold still — 0 px
+✓ swipe social: the tab's content slides — 390 px
+✓ swipe week: page never blank — min opacity 1.00 over 48 frames
+✓ swipe week: one #view — 1
+✓ swipe week: no transform left on #view
+✓ swipe week: moved to next tab
+✓ swipe week: header and tab bar hold still — 0 px
+✓ swipe week: the tab's content slides — 390 px
+✓ swipe today: page never blank — min opacity 1.00 over 51 frames
+✓ swipe today: one #view — 1
+✓ swipe today: no transform left on #view
+✓ swipe today: moved to next tab
+✓ swipe today: header and tab bar hold still — 0 px
+✓ swipe today: the tab's content slides — 390 px
+✓ swipe money: page never blank — min opacity 1.00 over 50 frames
+✓ swipe money: one #view — 1
+✓ swipe money: no transform left on #view
+✓ swipe money: moved to next tab
+✓ swipe money: header and tab bar hold still — 0 px
+✓ swipe money: the tab's content slides — 390 px
+✓ swipe gym: page never blank — min opacity 1.00 over 50 frames
+✓ swipe gym: one #view — 1
+✓ swipe gym: no transform left on #view
+✓ swipe gym: moved to next tab
+✓ swipe gym: header and tab bar hold still — 0 px
+✓ swipe gym: the tab's content slides — 390 px
+✓ swipe social: next tab keeps your scroll — was 500 → 500
+✓ swipe today: next tab keeps your scroll — was 500 → 500
+✓ swipe money: next tab keeps your scroll — was 500 → 500
+✓ tab highlight slides to the new tab
+✓ tab highlight cleans up after the slide
+✓ changing section: the old page dissolves over the new one
+✓ changing section: nothing left behind
+✓ start: the avatar-style library is not loaded (your pixel avatar doesn't need it)
+✓ no page errors
+all perf checks passed
 
-1 check(s) failed
+> tega-app@1.0.0 build
+> node scripts/build-www.mjs
+
+www built with Supabase config
+✔ Adding native Xcode project in ios in 14.89ms
+✔ add in 15.11ms
+✔ Copying web assets from www to ios/App/App/public in 75.29ms
+✔ Creating capacitor.config.json in ios/App/App in 341.00μs
+✔ copy ios in 102.46ms
+✔ Updating iOS plugins in 1.27ms
+✔ Updating iOS native dependencies with pod install in 13.82s
+[info] Found 10 Capacitor plugins for ios:
+       @capacitor/app@7.1.2
+       @capacitor/filesystem@7.1.9
+       @capacitor/geolocation@7.1.8
+       @capacitor/haptics@7.0.5
+       @capacitor/local-notifications@7.0.7
+       @capacitor/share@7.0.4
+       @capacitor/splash-screen@7.0.5
+       @capacitor/status-bar@7.0.6
+       @capgo/capacitor-health@7.2.15
+       @ebarooni/capacitor-calendar@7.5.0
+✔ update ios in 13.87s
+[success] ios platform added!
+Follow the Developer Workflow guide to get building:
+https://capacitorjs.com/docs/basics/workflow
+✔ Copying web assets from www to ios/App/App/public in 96.39ms
+✔ Creating capacitor.config.json in ios/App/App in 721.17μs
+✔ copy ios in 120.88ms
+✔ Updating iOS plugins in 855.71μs
+✔ Updating iOS native dependencies with pod install in 6.09s
+[info] Found 10 Capacitor plugins for ios:
+       @capacitor/app@7.1.2
+       @capacitor/filesystem@7.1.9
+       @capacitor/geolocation@7.1.8
+       @capacitor/haptics@7.0.5
+       @capacitor/local-notifications@7.0.7
+       @capacitor/share@7.0.4
+       @capacitor/splash-screen@7.0.5
+       @capacitor/status-bar@7.0.6
+       @capgo/capacitor-health@7.2.15
+       @ebarooni/capacitor-calendar@7.5.0
+✔ update ios in 6.14s
+[info] Sync finished in 6.313s
+app capabilities: ['IN_APP_PURCHASE', 'HEALTHKIT', 'IN_APP_PURCHASE', 'IN_APP_PURCHASE']
+com.ewheridot.tegaexe.widgets ok
+com.ewheridot.tegaexe.share ok
+== try: full (health=yes widgets+share=yes)
+native code added (healthkit=true, extensions=true)
+** ARCHIVE SUCCEEDED **
+entitlements: healthkit keychain-access-groups 
+TIER=full
+Running altool at path '/Applications/Xcode_26.3.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
+
+2026-12-14 07:19:31.633  INFO: [ContentDelivery.Uploader.6000020A84C0] 
+==========================================
+UPLOAD SUCCEEDED with no errors, 1 warning
+Delivery UUID: 0a0a03d7-a015-4859-b777-3e04177d28ab
+Transferred 11281748 bytes in 0.735 seconds (15.4MB/s, 122.863Mbps)
+==========================================
+2026-12-14 07:19:31.634  WARN: [altool.6000020A84C0] SDK version issue. This app was built with the iOS 26.2 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution. (90725)
+   server_warning : 
+      code : 90725
+      description : SDK version issue. This app was built with the iOS 26.2 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.
+No errors, 1 warnings, uploading archive at '/Users/runner/work/_temp/out/App.ipa'.
 ```
