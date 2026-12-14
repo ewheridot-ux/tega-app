@@ -1267,6 +1267,12 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.adj = [1, 1.15, .85].includes(wkBoss(w).adj);
   if (keepW === 'null') delete S.weeks[w]; else S.weeks[w] = JSON.parse(keepW); R_().played = JSON.parse(keepP); R_().armorFrom = keepAF; commit({ skipXp: true }); render(); return r; });
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
+// b407: economy cutover — the villain tunes itself (+8% after a win, −15% after a loss, sheltered weeks unchanged), a season tier is earned (¾ per villain beaten, ¼ per review), a daily clear pays gold not a chest
+{ const ec = await page.evaluate(() => { const r = {}, R = R_(), keep = JSON.stringify({a: R.armorFrom, e: R.econFrom}); R.armorFrom = weekShift(THIS_WEEK, -3); R.econFrom = weekShift(THIS_WEEK, -2); window._mVer = (window._mVer || 0) + 1;
+  const pb = wkBoss(weekShift(THIS_WEEK, -1)), B = wkBoss(); r.adj = !pb.none && Math.abs(B.adj - Math.min(3, Math.max(.6, (pb.adj || 1) * (pb.sheltered ? 1 : pb.dead ? 1.08 : .85)))) < 1e-9;
+  r.tierSrc = /earned\+=\.75/.test(String(seasonTrack)) && seasonTrack(THIS_Q).tier <= 13; r.chest = /THIS_WEEK<\(R_\(\)\.econFrom/.test(document.documentElement.innerHTML);
+  const k = JSON.parse(keep); R.armorFrom = k.a; if (k.e) R.econFrom = k.e; else delete R.econFrom; window._mVer++; return r; });
+  ok('b407: adaptive villain, earned season tiers, daily clear = gold', Object.values(ec).every(Boolean), JSON.stringify(ec)); }
 // b404: SEASON WRAPPED (most-played card, biggest hit, villains, class mix, pick next season's focus: +10% for that class) + haptic hits by kind (light/medium/heavy/double/rumble, quiet silences)
 { const sw = await page.evaluate(async () => { const r = {}, D = swrData(THIS_Q); r.data = D.weeks > 0 && D.mix && SW_ST.every(s => D.mix[s] >= 0); swrOpen(THIS_Q); await new Promise(z => setTimeout(z, 100));
   const m = document.getElementById('swr'); r.open = !!m && !!m.querySelector('.sw-cold'); swrNext(); r.title = !!m.querySelector('.sw-big') && !!m.querySelector('.sw-burst'); r.trophy = SW_MED.length === 4 && swrMedal(9)[1] === 'GOLD' && swrMedal(13)[1] === 'LEGEND'; let guard = 0; while (!m.querySelector('.sw-pk') && guard++ < 8) { swrI++; swrRender(); } r.pickSlide = !!m.querySelector('.sw-pk') && m.querySelectorAll('.sw-pk button').length === 6;

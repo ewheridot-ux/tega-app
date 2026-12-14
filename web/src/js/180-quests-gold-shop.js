@@ -63,7 +63,10 @@ function seasonPlay(q, id){ const SB=seasonBoss(q); if (!SB.fight||SB.dead) retu
   for (const c of seasonDeck(q)) if (!c.played && (id==='*'||c.k.id===id)){ P[c.k.id]=TODAY; n++; }
   if (Object.keys(P).length>=SB.need && !R.sboss?.[q]){ (R.sboss ||= {})[q]=TODAY; chestGive('sb:'+q, SB.n, 2); sprPlay('hype'); toast(`💀 ${SB.n.replace(/^The /,'')} falls · legendary card + chest`); }
   commit(); seasonFight(q, n); }
-function seasonTrack(q){ q=q||THIS_Q; return rpgC('st:'+q,()=>{ const W=qWeeks(q).filter(w=>weekMonday(w)<=TODAY), played=W.filter(weekPlayed), kills=qBossKills(q), tier=Math.min(13, played.length+kills.length);
+function seasonTrack(q){ q=q||THIS_Q; return rpgC('st:'+q,()=>{ const W=qWeeks(q).filter(w=>weekMonday(w)<=TODAY), ef=R_().econFrom||'9999-W99', old=W.filter(w=>w<ef), nw=W.filter(w=>w>=ef), played=old.filter(weekPlayed), kills=qBossKills(q);
+  /* b407: from the economy cutover a tier is earned, not attended — ¾ per villain beaten, ¼ per Sunday review: a perfect season is all 13 */
+  let earned=0; for (const w of nw){ try { if (wkBoss(w).dead) earned+=.75; } catch(e){} if (S.weeks?.[w]?.review?.done) earned+=.25; }
+  const tier=Math.min(13, played.length+kills.length+Math.floor(earned));
   return {q, tier, played:played.length, weeks:qWeeks(q).length, kills}; }); }
 function seasonsSeen(){ const out=[]; let q=quarterOf(GOLD_START); while (q<=THIS_Q){ out.push(q); const [y,n]=q.split('-Q').map(Number); q=n===4?`${y+1}-Q1`:`${y}-Q${n+1}`; } return out; }
 const tierShields=()=>seasonsSeen().reduce((a,q)=>{ const t=seasonTrack(q).tier; return a+TIERS.slice(1,t+1).filter(x=>x.sh).length; },0);

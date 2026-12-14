@@ -55,6 +55,8 @@ function wkBoss(w){ w=w||THIS_WEEK; return rpgC('wk:'+w,()=>{ const m=weekMonday
   const NEW=w>=(R_().armorFrom ||= weekShift(THIS_WEEK,1));   /* starts next Monday, so a week in progress never changes */
   let adj=1; if (NEW){ const rec=[]; let x=prev; for (let k=0;k<4;k++){ if (addDays(weekMonday(x),6)<WEEKLY_START) break; const b=wkBoss(x); if (b.none) break; if (!b.sheltered) rec.push(!!b.dead); x=weekShift(x,-1); }
     adj=rec.length>=4&&rec.filter(Boolean).length>=3?1.15:rec.length>=2&&!rec[0]&&!rec[1]?.85:1; }   /* aim: you win about 6 weeks in 10 */
+  /* b407: from the economy cutover the villain tunes itself to you — every win makes the next one 8% tougher, every loss 15% easier, so whoever you are you win about 7 weeks in 10 (a sheltered week changes nothing) */
+  const ECON=NEW&&w>=(R_().econFrom ||= weekShift(THIS_WEEK,1)); if (ECON&&pb&&!pb.none&&pb.NEW) adj=Math.min(3,Math.max(.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.08:.85)));
   const tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
   const base=NEW ? actionsIn(addDays(m,-28),addDays(m,-1)).filter(e=>e.kind==='main').reduce((a,e)=>a+e.dmg,0)/4*RULES.mainHp
                  : wkPower(addDays(m,-28),addDays(m,-1))/4*RULES.wkHpPct;

@@ -4635,7 +4635,7 @@ html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!impor
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b406';
+const BUILD='b407';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -10189,7 +10189,7 @@ function rpgSync(){ if (!richness(S)) return 0; const R=R_(); let n=0; try { gSe
   for (const p of ensureDatum().prototypes){ const q=craftQ(p); if (q.i===4) n+=chestGive('legend:'+p.id, `${p.id} is Legendary`, 2); if (q.mw) n+=chestGive('mw:'+p.id, `${p.id} Masterwork`, 2); }
   for (const w of Object.keys(R.hc)) if (hcState(w)?.clean) n+=chestGive('hc:'+w, `Hardcore ${w} cleared`, 1);
   for (const q of Object.keys(R.cls)){ const cq=classQuest(q); if (cq && cq.n>=cq.target) n+=chestGive('cq:'+q, `${classFor(q).name} quest · ${q}`, 1); }
-  try { if (dayClear(TODAY)) n+=chestGive('day:'+TODAY, 'Daily clear'); if (weekClear(THIS_WEEK) && weekMonday(THIS_WEEK)>=weekMonday(isoWeek(QL_START))) n+=chestGive('wk:'+THIS_WEEK, 'Weekly clear', 1); for (const w of [THIS_WEEK, weekShift(THIS_WEEK,-1)]){ if (reviewDone(w)) n+=chestGive('rv:'+w, 'Sunday Review', cerTier(S.weeks[w].review.grade)); const T=S.weeks[w]?.vilTier; if (T){ try { if (wkBoss(w).dead) n+=chestGive('wb:'+w, 'Villain down', T==='hard'?2:T==='mid'?1:0); } catch(e){} } }   /* b381: chest by grade; the villain you picked drops loot by its tier */   /* b344: the review drops loot */
+  try { if (dayClear(TODAY) && THIS_WEEK<(R_().econFrom||'9999-W99')) n+=chestGive('day:'+TODAY, 'Daily clear');   /* b407: from the economy cutover a daily clear pays gold (still 20) and chests come from bigger things */ if (weekClear(THIS_WEEK) && weekMonday(THIS_WEEK)>=weekMonday(isoWeek(QL_START))) n+=chestGive('wk:'+THIS_WEEK, 'Weekly clear', 1); for (const w of [THIS_WEEK, weekShift(THIS_WEEK,-1)]){ if (reviewDone(w)) n+=chestGive('rv:'+w, 'Sunday Review', cerTier(S.weeks[w].review.grade)); const T=S.weeks[w]?.vilTier; if (T){ try { if (wkBoss(w).dead) n+=chestGive('wb:'+w, 'Villain down', T==='hard'?2:T==='mid'?1:0); } catch(e){} } }   /* b381: chest by grade; the villain you picked drops loot by its tier */   /* b344: the review drops loot */
     for (const q of seasonsSeen()){ const t=seasonTrack(q).tier; for (let i=1;i<=t;i++) if (TIERS[i].c!=null) n+=chestGive(`st:${q}:${i}`, `Season tier ${i}`, TIERS[i].c);
     } } catch(e){ console.warn('game chests',e); }
   return n; }
@@ -10350,7 +10350,10 @@ function seasonPlay(q, id){ const SB=seasonBoss(q); if (!SB.fight||SB.dead) retu
   for (const c of seasonDeck(q)) if (!c.played && (id==='*'||c.k.id===id)){ P[c.k.id]=TODAY; n++; }
   if (Object.keys(P).length>=SB.need && !R.sboss?.[q]){ (R.sboss ||= {})[q]=TODAY; chestGive('sb:'+q, SB.n, 2); sprPlay('hype'); toast(`💀 ${SB.n.replace(/^The /,'')} falls · legendary card + chest`); }
   commit(); seasonFight(q, n); }
-function seasonTrack(q){ q=q||THIS_Q; return rpgC('st:'+q,()=>{ const W=qWeeks(q).filter(w=>weekMonday(w)<=TODAY), played=W.filter(weekPlayed), kills=qBossKills(q), tier=Math.min(13, played.length+kills.length);
+function seasonTrack(q){ q=q||THIS_Q; return rpgC('st:'+q,()=>{ const W=qWeeks(q).filter(w=>weekMonday(w)<=TODAY), ef=R_().econFrom||'9999-W99', old=W.filter(w=>w<ef), nw=W.filter(w=>w>=ef), played=old.filter(weekPlayed), kills=qBossKills(q);
+  /* b407: from the economy cutover a tier is earned, not attended — ¾ per villain beaten, ¼ per Sunday review: a perfect season is all 13 */
+  let earned=0; for (const w of nw){ try { if (wkBoss(w).dead) earned+=.75; } catch(e){} if (S.weeks?.[w]?.review?.done) earned+=.25; }
+  const tier=Math.min(13, played.length+kills.length+Math.floor(earned));
   return {q, tier, played:played.length, weeks:qWeeks(q).length, kills}; }); }
 function seasonsSeen(){ const out=[]; let q=quarterOf(GOLD_START); while (q<=THIS_Q){ out.push(q); const [y,n]=q.split('-Q').map(Number); q=n===4?`${y+1}-Q1`:`${y}-Q${n+1}`; } return out; }
 const tierShields=()=>seasonsSeen().reduce((a,q)=>{ const t=seasonTrack(q).tier; return a+TIERS.slice(1,t+1).filter(x=>x.sh).length; },0);
@@ -15105,6 +15108,8 @@ function wkBoss(w){ w=w||THIS_WEEK; return rpgC('wk:'+w,()=>{ const m=weekMonday
   const NEW=w>=(R_().armorFrom ||= weekShift(THIS_WEEK,1));   /* starts next Monday, so a week in progress never changes */
   let adj=1; if (NEW){ const rec=[]; let x=prev; for (let k=0;k<4;k++){ if (addDays(weekMonday(x),6)<WEEKLY_START) break; const b=wkBoss(x); if (b.none) break; if (!b.sheltered) rec.push(!!b.dead); x=weekShift(x,-1); }
     adj=rec.length>=4&&rec.filter(Boolean).length>=3?1.15:rec.length>=2&&!rec[0]&&!rec[1]?.85:1; }   /* aim: you win about 6 weeks in 10 */
+  /* b407: from the economy cutover the villain tunes itself to you — every win makes the next one 8% tougher, every loss 15% easier, so whoever you are you win about 7 weeks in 10 (a sheltered week changes nothing) */
+  const ECON=NEW&&w>=(R_().econFrom ||= weekShift(THIS_WEEK,1)); if (ECON&&pb&&!pb.none&&pb.NEW) adj=Math.min(3,Math.max(.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.08:.85)));
   const tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
   const base=NEW ? actionsIn(addDays(m,-28),addDays(m,-1)).filter(e=>e.kind==='main').reduce((a,e)=>a+e.dmg,0)/4*RULES.mainHp
                  : wkPower(addDays(m,-28),addDays(m,-1))/4*RULES.wkHpPct;
