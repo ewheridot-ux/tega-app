@@ -1,0 +1,14 @@
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1474.3,"total":2719.5}}
+scene place_camp_1 (400, 500) 1
+scene place_camp_2 (400, 500) 1
+scene place_camp_3 (400, 500) 1
+scene place_map_1 (400, 500) 1
+scene place_map_2 (400, 500) 1
+scene place_map_3 (400, 500) 1
+scene place_market_1 (400, 500) 1
+scene place_market_2 (400, 500) 1
+scene place_market_3 (400, 500) 1
+scene place_hall_1 (400, 500) 1
+scene place_hall_2 (400, 500) 1
+scene place_hall_3 (400, 500) 1
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1174.3,"total":2719.5}}
