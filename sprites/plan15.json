@@ -1,0 +1,159 @@
+[
+ {
+  "id": "camp_tall_1",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view of a cozy night campsite in a forest clearing, crackling campfire in the lower middle, flat open dirt clearing directly in front of the fire, log benches, a small tent at one side, calm starry sky and dark tree silhouettes filling the top third, darker edges, warm orange firelight"
+ },
+ {
+  "id": "camp_tall_2",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view of an adventurers camp on a cliff edge at night, campfire in the lower middle with a cooking pot, flat stone ground in front of the fire, bedroll and backpack at the sides, distant mountains and a big starry sky in the top third, warm firelight, darker edges"
+ },
+ {
+  "id": "camp_tall_3",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view of a camp in a ruined stone courtyard at dusk, campfire in the lower middle, open flat ground in front of the fire, lanterns on posts, crates and a notice board at the sides, purple and orange sky in the top third, warm firelight"
+ },
+ {
+  "id": "ic_tent",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a canvas camping tent"
+ },
+ {
+  "id": "ic_swords",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, two crossed swords"
+ },
+ {
+  "id": "ic_map",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a folded treasure map with a red X"
+ },
+ {
+  "id": "ic_pouch",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a leather coin pouch with gold coins"
+ },
+ {
+  "id": "ic_trophy",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a golden trophy cup"
+ },
+ {
+  "id": "ic_deck",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a small stack of playing cards with a purple back"
+ },
+ {
+  "id": "ic_talk",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a white speech bubble with three dots"
+ },
+ {
+  "id": "ic_chest",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a wooden treasure chest with gold trim"
+ },
+ {
+  "id": "ic_snow",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, an ice-blue snowflake crystal"
+ },
+ {
+  "id": "ic_gear",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a silver settings gear"
+ },
+ {
+  "id": "ic_plus",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a bold green plus sign"
+ },
+ {
+  "id": "ic_coin",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a shiny gold coin"
+ },
+ {
+  "id": "ic_fire",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a campfire with orange flames"
+ },
+ {
+  "id": "btn_gold",
+  "kind": "panel",
+  "w": 128,
+  "h": 48,
+  "desc": "pixel art game button, glossy gold, beveled edges, stepped pixel corners, thick dark outline, blank with no text",
+  "pal": "gold, amber and dark brown"
+ },
+ {
+  "id": "btn_plum",
+  "kind": "panel",
+  "w": 64,
+  "h": 64,
+  "desc": "pixel art square game button, plum purple, beveled edges, stepped pixel corners, thick dark outline, blank",
+  "pal": "plum, purple and gold"
+ },
+ {
+  "id": "bar_top",
+  "kind": "panel",
+  "w": 192,
+  "h": 40,
+  "desc": "pixel art game status bar panel, dark plum with a thin gold trim, stepped pixel corners, blank",
+  "pal": "dark plum and gold"
+ },
+ {
+  "id": "tab_bar",
+  "kind": "panel",
+  "w": 200,
+  "h": 48,
+  "desc": "pixel art game bottom menu bar, dark wood planks with gold trim on top edge, blank",
+  "pal": "dark brown wood and gold"
+ }
+]
