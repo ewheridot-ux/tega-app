@@ -15,8 +15,8 @@ function qBossKills(q){ const [a,b]=qBounds(q), K=[]; const inQ=d=>d&&d>=a&&d<=b
   const R=R_(); for (const [key,n] of [['vaultkill','The Vault'],['wyrmkill','The Tax Wyrm']]) if (R.chests[key] && inQ(R.chests[key].d)) K.push({n, d:R.chests[key].d});
   for (const [n,d] of Object.entries(S.money.cardDead||{})) if (inQ(d)) K.push({n, d});
   return K; }
-function seasonBoss(q){ q=q||THIS_Q; const n=+q.split('-Q')[1], B=SEASON_BOSS[n], krs=(S.quarters?.[q]?.objectives||[]).flatMap(o=>(o.krs||[]).filter(k=>+k.target>0)), hp=krs.length, hits=krs.filter(krHit).length, need=Math.ceil(hp*.7);
-  const [,end]=qBounds(q), left=daysBetween(TODAY,end); return {...B, q, hp, hits, need, krs, dead:!!R_().sboss?.[q] || (q<SEASON_CARDS && hp>0 && hits>=need), cards:q>=SEASON_CARDS, fight:q>=SEASON_CARDS && left<7 && left>=-14, left, killed:R_().sboss?.[q]||'', showdown:q===THIS_Q && left>=0 && left<7, pct:hp?Math.max(0,1-hits/need):1}; }
+function seasonBoss(q){ q=q||THIS_Q; const n=+q.split('-Q')[1], B=SEASON_BOSS[n], krs=(S.quarters?.[q]?.objectives||[]).flatMap(o=>(o.krs||[]).filter(k=>+k.target>0)), hp=krs.length, hits=krs.filter(krHit).length, need=Math.ceil(hp*(typeof sbPct==='function'?sbPct(q):.7)), lv=typeof sbLv==='function'?sbLv(q):1;   /* b416: 70% → 75% → 80% as the boss evolves */
+  const [,end]=qBounds(q), left=daysBetween(TODAY,end); return {...B, n:B.n+(lv>1?' '+SB_NUM[lv]:''), lv, q, hp, hits, need, krs, dead:!!R_().sboss?.[q] || (q<SEASON_CARDS && hp>0 && hits>=need), cards:q>=SEASON_CARDS, fight:q>=SEASON_CARDS && left<7 && left>=-14, left, killed:R_().sboss?.[q]||'', showdown:q===THIS_Q && left>=0 && left<7, pct:hp?Math.max(0,1-hits/need):1}; }
 /* b348: season finale — from SEASON_CARDS on, the season boss isn't beaten by the numbers alone. In the last week of the season
    (and two weeks after) it comes to fight; your deck is every key result you hit, and you play them to bring it down. */
 function seasonDeck(q){ const SB=seasonBoss(q), P=(R_().splay||{})[q]||{}; return [...SB.krs.filter(krHit), ...wkKillCards(q)].map(k=>({k, played:!!P[k.id]})); }
@@ -44,25 +44,29 @@ function bigArena(o){ pxNeed(); const d=S.days[TODAY]||{}, hn=(S.habits||[]).fil
   let m=document.getElementById('bt'); if (!m){ m=document.createElement('div'); m.id='bt'; m.className='modal bt-m'; document.body.appendChild(m); }
   gSheetClose(); m.innerHTML=html; btFit(); }
 function seasonFight(q, last){ q=q||(()=>{ const pq=quarterOf(addDays(TODAY,-14)); return pq<THIS_Q && seasonBoss(pq).fight && !seasonBoss(pq).dead ? pq : THIS_Q; })();
-  const SB=seasonBoss(q), n=+q.slice(-1), D=seasonDeck(q), used=D.filter(c=>c.played).length, need=Math.max(1,SB.need), hp=SB.dead?0:Math.max(0,need-used), H=D.filter(c=>!c.played), [,end]=qBounds(q);
-  const ph=Math.min(3,1+Math.floor(used/need*3)), vn=esc(String(SB.n).replace(/^The /,'')), next=SB.krs.filter(k=>!krHit(k)).sort((a,b)=>(b.current/b.target)-(a.current/a.target))[0];
+  const SB=seasonBoss(q), n=+q.slice(-1), D=seasonDeck(q), used=D.filter(c=>c.played).length, MV=sbMoves(q,used,Math.max(1,SB.need)), need=MV.needEff, hp=SB.dead?0:Math.max(0,need-used), H=D.filter(c=>!c.played), [,end]=qBounds(q);
+  const blk=SB.fight&&!SB.dead?sbBlock(q,D):null, isAlly=c=>/^wb-/.test(c.k.id), blocked=c=>blk&&((blk==='ALLY')===isAlly(c));   /* b416 */
+  const ph=Math.min(MV.segs,1+Math.floor(used/need*MV.segs)), vn=esc(String(SB.n).replace(/^The /,'')), next=SB.krs.filter(k=>!krHit(k)).sort((a,b)=>(b.current/b.target)-(a.current/a.target))[0];
   const al=(()=>{ try { const [a,b]=qBounds(q); return wkKills(a<WEEKLY_START?WEEKLY_START:a, b).map(B=>({k:B.k, n:vilShort(B)})); } catch(e){ return []; } })();
-  const msg=last?`${esc((ME.name||'Tega').toUpperCase())} played <y>${last>1?last+' cards':'a card'}</y>! −${last}`
+  const msg=last?`${esc((ME.name||'Tega').toUpperCase())} played <y>${last>1?last+' cards':'a card'}</y>! −${last}${sbHealNow?` · ${vn} <y>heals</y> +1!`:''}`
     :SB.dead?`${vn} is beaten. Its card is in your collection.`:!SB.cards?`This season is scored by the numbers: <y>${SB.hits}/${SB.need}</y> key results.`
     :!SB.fight?`Showdown opens <y>${esc(nice(addDays(end,-6)))}</y>. Every key result you hit is a card.`
+    :blk?`${vn} blocks your <y>${blk} cards</y> today. Back tomorrow.`:MV.heal&&R_().sbheal?.[q]===TODAY?`${vn} <y>heals</y>! +1 HP.`
     :next?`PHASE ${ph}. ${vn} hides behind <y>${esc(String(next.text).toUpperCase().slice(0,28))}</y>.`:`PHASE ${ph}. Play your deck.`;
   const cards=H.map(c=>{ const ally=/^wb-/.test(c.k.id); return ally
-      ?{r:2, art:bigStill((al.find(a=>c.k.text.startsWith(a.n))||{}).k||'')||(PXW.cart_main||{}).src, p:1, name:c.k.text.replace(/ beaten$/,''), txt:'weekly kill', plate:'ALLY', act:`seasonPlay('${q}','${c.k.id}')`}
-      :{r:3, art:(PXW.cart_main||{}).src, p:1, name:c.k.text, txt:`goal <span class="num">${+c.k.current}/${+c.k.target}</span>`, plate:'GOAL', act:`seasonPlay('${q}','${c.k.id}')`}; });
+      ?{r:2, art:bigStill((al.find(a=>c.k.text.startsWith(a.n))||{}).k||'')||(PXW.cart_main||{}).src, p:1, name:c.k.text.replace(/ beaten$/,''), txt:blocked(c)?'blocked today':'weekly kill', plate:'ALLY', act:blocked(c)?`toast('Blocked today — back tomorrow')`:`seasonPlay('${q}','${c.k.id}')`}
+      :{r:3, art:(PXW.cart_main||{}).src, p:1, name:c.k.text, txt:blocked(c)?'blocked today':`goal <span class="num">${+c.k.current}/${+c.k.target}</span>`, plate:'GOAL', act:blocked(c)?`toast('Blocked today — back tomorrow')`:`seasonPlay('${q}','${c.k.id}')`}; });
   bigArena({c:'#ff9a3d', ar:SEASON_AR[n], last, empty:'Every key result you hit becomes a card. Weekly kills join as allies.', open:SB.fight&&!SB.dead,
-    foe:{k:SEASON_SK[n], n:String(SB.n).split(' ').pop(), ic:SB.ic, tag:'Q'+n, segs:3, left:hp/need, sub:SB.dead?'BEATEN':`PHASE ${ph}/3`, count:`${hp}/${need}`, dead:SB.dead, pct:hp/need},
+    foe:{k:sbKey(q), n:String(SB.n).replace(/^The /,'').split(' ').slice(SB.lv>1?-2:-1).join(' '), ic:SB.ic, tag:'Q'+n, segs:MV.segs, left:hp/need, sub:SB.dead?'BEATEN':`PHASE ${ph}/${MV.segs}`, count:`${hp}/${need}`, dead:SB.dead, pct:hp/need},
     intent:SB.dead?null:SB.fight?{ic:'⏳',t:`ENDS ${nice(end).toUpperCase()}`, s:next?`Hit “${String(next.text).slice(0,22)}” for a card`:'Play every card you have'}:{ic:'🗓',t:`SHOWDOWN ${nice(addDays(end,-6)).toUpperCase()}`, s:`${D.length}/${need} cards so far`},
     allies:al, msg, cards,
-    btns:SB.fight&&!SB.dead&&H.length?[[`PLAY ALL${H.length>1?` <small class="num">−${H.length}</small>`:''}`,`seasonPlay('${q}','*')`,1],['LOG',`fightEnd();go('quarter')`],['RUN','fightEnd()']]:[['LOG',`fightEnd();go('quarter')`,1],['DECK','fightEnd();deckBuildOpen()'],['RUN','fightEnd()']]}); }
-function seasonPlay(q, id){ const SB=seasonBoss(q); if (!SB.fight||SB.dead) return; const R=R_(), P=((R.splay ||= {})[q] ||= {}); let n=0;
-  for (const c of seasonDeck(q)) if (!c.played && (id==='*'||c.k.id===id)){ P[c.k.id]=TODAY; n++; }
-  if (Object.keys(P).length>=SB.need && !R.sboss?.[q]){ (R.sboss ||= {})[q]=TODAY; chestGive('sb:'+q, SB.n, 2); sprPlay('hype'); toast(`💀 ${SB.n.replace(/^The /,'')} falls · legendary card + chest`); }
-  commit(); seasonFight(q, n); }
+    btns:SB.fight&&!SB.dead&&H.filter(c=>!blocked(c)).length?[[`PLAY ALL${H.filter(c=>!blocked(c)).length>1?` <small class="num">−${H.filter(c=>!blocked(c)).length}</small>`:''}`,`seasonPlay('${q}','*')`,1],['LOG',`fightEnd();go('quarter')`],['RUN','fightEnd()']]:[['LOG',`fightEnd();go('quarter')`,1],['DECK','fightEnd();deckBuildOpen()'],['RUN','fightEnd()']]}); }
+function seasonPlay(q, id){ const SB=seasonBoss(q); if (!SB.fight||SB.dead) return; const R=R_(), P=((R.splay ||= {})[q] ||= {}); let n=0; const D0=seasonDeck(q), blk=sbBlock(q,D0), ok=c=>!blk||((blk==='ALLY')!==/^wb-/.test(c.k.id));
+  const before=sbMoves(q,Object.keys(P).length,Math.max(1,SB.need)).heal;
+  for (const c of D0) if (!c.played && ok(c) && (id==='*'||c.k.id===id)){ P[c.k.id]=TODAY; n++; }
+  const MV=sbMoves(q,Object.keys(P).length,Math.max(1,SB.need)); sbHealNow=MV.heal && !before; if (sbHealNow){ (R.sbheal ||= {})[q]=TODAY; }   /* b416: it heals once, at half */
+  if (Object.keys(P).length>=MV.needEff && !R.sboss?.[q]){ (R.sboss ||= {})[q]=TODAY; chestGive('sb:'+q, SB.n, SB.lv>1?3:2); sprPlay('hype'); toast(`💀 ${SB.n.replace(/^The /,'')} falls · legendary card + chest`); }
+  commit(); seasonFight(q, n); sbHealNow=false; }
 function seasonTrack(q){ q=q||THIS_Q; return rpgC('st:'+q,()=>{ const W=qWeeks(q).filter(w=>weekMonday(w)<=TODAY), ef=R_().econFrom||'9999-W99', old=W.filter(w=>w<ef), nw=W.filter(w=>w>=ef), played=old.filter(weekPlayed), kills=qBossKills(q);
   /* b407: from the economy cutover a tier is earned, not attended — ¾ per villain beaten, ¼ per Sunday review: a perfect season is all 13 */
   let earned=0; for (const w of nw){ try { if (wkBoss(w).dead) earned+=.75; } catch(e){} if (S.weeks?.[w]?.review?.done) earned+=.25; }

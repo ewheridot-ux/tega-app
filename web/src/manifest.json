@@ -242,6 +242,10 @@
    "anchor": "/* ===================== b415: Legendary cards for life milestones (#28) — full-art: your real photo is the card, inside a gold pixel border,"
   },
   {
+   "file": "js/341-season-evolve.js",
+   "anchor": "/* ===================== b416: season bosses get stronger each year (#29). 2026 = year one; every year after, each season boss evolves:"
+  },
+  {
    "file": "js/340-yoga-body.js",
    "anchor": "/* ===================== b230: night yoga · body weight trend · weekly sets per muscle · ARISE weekly dungeon ===================== */"
   },
@@ -304,6 +308,10 @@
   {
    "file": "art/pxe.js",
    "out": "art/pxe.js"
+  },
+  {
+   "file": "art/pxs-evo.js",
+   "out": "art/pxs-evo.js"
   }
  ]
 }

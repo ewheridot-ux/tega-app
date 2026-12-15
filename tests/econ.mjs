@@ -70,6 +70,9 @@ ok('strong collects every look', G.own === G.of, `${G.own}/${G.of}`);
 ok('looks stay a side purchase (≤ 30% of a year’s gold for anyone)', [L, T, G].every(r => r.spentPct <= 30));
 ok('Gold Foil (tier 11) is a stretch goal: a great season can earn it, a light one never', (T.foil || G.foil) && !L.foil, `seasons at 11+: light ${L.t11} · typical ${T.t11} · strong ${G.t11}`);
 ok('the villain is beatable but not free (win rate 55–85% for everyone)', [L, T, G].every(r => r.win >= 55 && r.win <= 85), [L, T, G].map(r => r.win + '%').join(' '));
+// b416: an evolved season boss (2027 on) drops a legendary chest instead of an epic one — all four a year stay a small bonus (≤ 5% of a typical year)
+{ const LG = JSON.parse(fs.readFileSync(new URL('../web/src/js/180-quests-gold-shop.js', import.meta.url), 'utf8').match(/const LOOT_GOLD=(\[[^\]]*\])/)[1]), extra = (LG[3] - LG[2]) * 4;
+  ok('evolved season bosses pay one chest tier more, still a small bonus (≤ 5% of a typical year)', extra <= T.gold * .05, `+${extra} gold a year at most vs ${T.gold}`); }
 if (jsonOut) fs.writeFileSync(jsonOut, JSON.stringify(out, null, 1));
 console.log(fails ? `\n${fails} economy check(s) failed` : '\neconomy fits the timeline');
 process.exit(fails ? 1 : 0);

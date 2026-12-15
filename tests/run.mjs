@@ -1045,6 +1045,18 @@ const b415 = await page.evaluate(async () => { const r = {}, ms = S.vision.miles
   toggleMilestone('lgx'); r.undo = !lgList().some(x => x.id === 'lgx'); document.getElementById('lgm')?.remove();
   S.vision.milestones = JSON.parse(keep); _mVer++; commit({ skipXp: true }); return r; });
 ok('Legendary cards: a done milestone mints a full-art card with its date, add a photo, Legends on the profile, XP is just the milestone’s', Object.values(b415).every(x => x === true), JSON.stringify(b415));
+// b416: season bosses evolve each year — 2026 unchanged; II needs 75% and heals once at half; III 80% and blocks a card type on the first showdown day; IV adds a 4th phase; numbered names + titles
+const b416 = await page.evaluate(async () => { const r = {};
+  r.lv = [sbLv('2026-Q4'), sbLv('2027-Q1'), sbLv('2028-Q2'), sbLv('2031-Q3')].join() === '1,2,3,4' && [sbPct('2026-Q1'), sbPct('2027-Q1'), sbPct('2028-Q1')].join() === '0.7,0.75,0.8';
+  r.now = seasonBoss(THIS_Q).n === SEASON_BOSS[+THIS_Q.slice(-1)].n;   /* this year's boss keeps its name and rules */
+  const keep = JSON.stringify(S.quarters['2027-Q1'] || null); S.quarters['2027-Q1'] = { objectives: [{ id: 'o', krs: [...Array(8)].map((_, i) => ({ id: 'k' + i, text: 'K' + i, current: 1, target: 1 })) }] }; _mVer++;
+  const SB = seasonBoss('2027-Q1'); r.name = SB.n === 'The Frost Giant II' && SB.need === 6;
+  const m0 = sbMoves('2027-Q1', 2, 6), m1 = sbMoves('2027-Q1', 3, 6), m4 = sbMoves('2030-Q1', 0, 6); r.heal = !m0.heal && m1.heal && m1.needEff === 7 && m4.segs === 4 && m4.needEff === 7 && sbMoves('2030-Q1', 3, 6).needEff === 8;
+  const deck = [{ k: { id: 'wb-1' }, played: false }, { k: { id: 'k1' }, played: false }, { k: { id: 'k2' }, played: false }]; const R = R_(), kb = JSON.stringify(R.sbblock || null);
+  r.block = sbBlock('2027-Q1', deck) === null && sbBlock('2028-Q1', deck) === 'GOAL' && R.sbblock['2028-Q1'].d === TODAY;
+  r.art = typeof sbKey('2026-Q1') === 'string' && sbKey('2026-Q1') === 'frost';
+  if (keep === 'null') delete S.quarters['2027-Q1']; else S.quarters['2027-Q1'] = JSON.parse(keep); R.sbblock = JSON.parse(kb) || undefined; if (!R.sbblock) delete R.sbblock; _mVer++; return r; });
+ok('season bosses evolve: II/III/IV from 2027, 75% → 80% of key results, heals at half, blocks a card type, 4th phase, this year unchanged', Object.values(b416).every(x => x === true), JSON.stringify(b416));
 ok('wellness: Rested XP after days off (counted from the day it shipped), one welcome-back chest after 3+ days off, gentle day keeps the streak and shows one quest, HP 0–100 with a small bonus when high, XP never drops', Object.values(b356).every(x => x === true), JSON.stringify(b356));
 // b355: the skill tree is a pixel board — each area's own carved board, forged frames by node kind, stepped paths, plates on notables, a details panel under the board (tap a node → panel, Learn in place)
 const b355 = await page.evaluate(async () => { const r = {}; chTab = 'skills'; skArea = 'BODY'; pgSel = null; go('evolve'); render(); await new Promise(z => setTimeout(z, 150)); const v = document.getElementById('view');
