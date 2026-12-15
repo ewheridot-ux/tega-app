@@ -1,0 +1,26 @@
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1174.3,"total":2719.5}}
+scene camp_tall_1 (200, 400) 1
+scene camp_tall_2 (200, 400) 1
+scene camp_tall_3 (200, 400) 1
+image ic_tent (32, 32) 1
+image ic_swords (32, 32) 1
+image ic_map (32, 32) 1
+image ic_pouch (32, 32) 1
+image ic_trophy (32, 32) 1
+image ic_deck (32, 32) 1
+image ic_talk (32, 32) 1
+image ic_chest (32, 32) 1
+image ic_snow (32, 32) 1
+image ic_gear (32, 32) 1
+image ic_plus (32, 32) 1
+image ic_coin (32, 32) 1
+image ic_fire (32, 32) 1
+ERR /create-ui-asset 422 {"detail":[{"type":"greater_than_equal","loc":["body","image_size","width"],"msg":"Input should be greater than or equal to 192","input":128,"ctx":{"ge":192}},{"type":"greater_than_equal","loc":["body","image_size","height"],"msg":"Input should be greater than or equal to 192","input":48,"ctx":{"ge":192}}]}
+none btn_gold
+ERR /create-ui-asset 422 {"detail":[{"type":"greater_than_equal","loc":["body","image_size","width"],"msg":"Input should be greater than or equal to 192","input":64,"ctx":{"ge":192}},{"type":"greater_than_equal","loc":["body","image_size","height"],"msg":"Input should be greater than or equal to 192","input":64,"ctx":{"ge":192}}]}
+none btn_plum
+ERR /create-ui-asset 422 {"detail":[{"type":"greater_than_equal","loc":["body","image_size","height"],"msg":"Input should be greater than or equal to 192","input":40,"ctx":{"ge":192}}]}
+none bar_top
+ERR /create-ui-asset 422 {"detail":[{"type":"greater_than_equal","loc":["body","image_size","height"],"msg":"Input should be greater than or equal to 192","input":48,"ctx":{"ge":192}}]}
+none tab_bar
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1116.3,"total":2719.5}}
