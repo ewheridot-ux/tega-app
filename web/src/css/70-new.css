@@ -1156,4 +1156,20 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .lg1-t,.lgm-t{font:22px var(--f-title)!important}.lg1-t{color:#ffd36b;text-shadow:0 3px 0 #0b0710}.lgm-s{font:20px var(--f-msg)!important}
 .lg1-b,.lgm-go{font:10px var(--f-label)!important}.lgm-no{font:8px var(--f-label)!important}
 }
+/* b417: foil = a holo sweep across the whole card (option A) + fine pixel dither; card-art sheet */
+.btc .btc-foil{position:absolute;inset:3% 4%;pointer-events:none;z-index:3;overflow:hidden}
+.btc .btc-foil::before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(#ffffff1c 0 25%,transparent 0 50%) 0 0/1.6cqw 1.6cqw;mix-blend-mode:overlay}
+.btc .btc-foil::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#ff6ad870 32%,#ffd36b80 40%,#6af0ff70 48%,#b46cff70 56%,transparent 68%) 0 0/300% 300%;mix-blend-mode:color-dodge;animation:btcFoil 2.6s steps(20) infinite}
+@keyframes btcFoil{from{background-position:100% 100%}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.btc .btc-foil::after{animation:none;background-position:50% 50%}}
+#g-sheet .ca{margin:-6px -14px -14px;padding:16px 16px 28px;background:radial-gradient(120% 420px at 50% 0,#3a2560,#160e24 70%)}
+.ca-t{text-align:center;color:#ffd36b;text-shadow:0 3px 0 #0b0710}.ca-s{text-align:center;color:#c9bfe0;margin:6px 0 14px}
+.ca-r{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;padding:10px 0;border-top:2px solid #2a1d40}
+.ca-o b{display:block;color:#fff}.ca-o small{display:block;color:#c9bfe0;margin:2px 0 8px}
+.ca-b{display:flex;flex-wrap:wrap;gap:8px}.ca-b button{all:unset;cursor:pointer;padding:7px 8px 6px;background:#2a1d40;color:#fff;box-shadow:0 0 0 2px #4a3a5a,0 3px 0 2px #0008}.ca-b button.on{background:#ffd36b;color:#2a1604;box-shadow:0 0 0 2px #a8701a,0 3px 0 2px #0008}
+.ca-p{display:block;height:8px;background:#2a1d40;box-shadow:0 0 0 2px #4a3a5a}.ca-p u{display:block;height:100%;background:#ffd36b}
+.ca-e{text-align:center;color:#c9bfe0;padding:20px 10px}
+@layer override{
+.ca-t{font:20px var(--f-title)!important}.ca-s,.ca-e,.ca-o small{font:17px/1.2 var(--f-msg)!important}.ca-o b{font:700 16px var(--f-body)!important}.ca-b button{font:7px/1.2 var(--f-label)!important}
+}
 /* @css-insert: new style blocks go right above this line */

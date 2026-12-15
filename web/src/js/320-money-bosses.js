@@ -188,6 +188,7 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
       <div class="pfc-rb"><div class="pfc-xr"><span>XP</span><span>${lv>=MAXLVL?'max level':(hi-xp).toLocaleString()+' to LV '+(lv+1)}</span></div><div class="pfc-seg" role="progressbar" aria-valuenow="${Math.round(pct*100)}">${[...Array(16)].map((_,k)=>`<i class="${k<seg?'f':''}"></i>`).join('')}</div>
         <div class="pfc-st"><div><b>${dailyStreak()}</b>streak</div><div><b>${se.no||se.n}</b>season</div><div><b>${killed}</b>bosses</div></div></div>
       <div class="pfc-ft"><span>PLAYER CARD</span><span>${TODAY.slice(0,4)}</span></div></div></div>
+    <button class="pf-hall" onclick="cardArtOpen()"><b>CARD ART</b><span>${(()=>{ try { const n=Object.keys(mastMap()).filter(k=>altWeeks(k)>=ALT_NEED).length; return n?n+' card'+(n>1?'s':'')+' unlocked':'foil cards earn new looks'; } catch(e){ return ''; } })()} ›</span></button>
     <button class="pf-hall" onclick="hallOpen()"><b>THE HALL</b><span>${(()=>{ try { const n=hallList().length; return n?n+' banner'+(n>1?'s':''):'retired cards hang here'; } catch(e){ return ''; } })()} ›</span></button>
     ${(()=>{ const LG=lgList(); return LG.length?`<div class="pf2-hd"><b>LEGENDS</b><span>life milestones</span></div><div class="pf2-grid">${LG.map(m=>`<button class="pf2-lg" onclick="lgOpen('${m.id}')" aria-label="${esc(m.text)}">${lgCardH(m)}</button>`).join('')}</div>`:''; })()}
     <div class="pf2-hd"><b>COLLECTION</b><span>${TC.got.length} card${TC.got.length===1?'':'s'} · tap to pin</span></div>

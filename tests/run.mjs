@@ -1057,6 +1057,16 @@ const b416 = await page.evaluate(async () => { const r = {};
   r.art = typeof sbKey('2026-Q1') === 'string' && sbKey('2026-Q1') === 'frost';
   if (keep === 'null') delete S.quarters['2027-Q1']; else S.quarters['2027-Q1'] = JSON.parse(keep); R.sbblock = JSON.parse(kb) || undefined; if (!R.sbblock) delete R.sbblock; _mVer++; return r; });
 ok('season bosses evolve: II/III/IV from 2027, 75% → 80% of key results, heals at half, blocks a card type, 4th phase, this year unchanged', Object.values(b416).every(x => x === true), JSON.stringify(b416));
+// b417: foils show (holo sweep on perfect-week cards); alternate art unlocks after 4 perfect weeks with a card, chosen in Card art; no gold involved
+const b417 = await page.evaluate(async () => { const r = {}, wp = weekPerfect, R = R_(), keep = JSON.stringify(R.alt || null), c = { d: TODAY, l: 'Gym', kind: 'gym', area: 'BODY', st: 'STR', dmg: 20 };
+  window.weekPerfect = () => false; _mVer++; r.plain = !btCard(c, 0, 1, wkBoss()).includes('btc-foil');
+  window.weekPerfect = () => true; _mVer++; r.foil = btCard(c, 0, 1, wkBoss()).includes('btc-foil');
+  const k = mastKey(c); R.alt = { [k]: 'night' }; _mVer++; r.gate = altWeeks(k) >= ALT_NEED ? altOn(c) === 'night' : altOn(c) === '';
+  window.weekPerfect = () => false; _mVer++; r.locked = altOn(c) === '';
+  window.weekPerfect = () => true; _mVer++; cardArtOpen(); await new Promise(z => setTimeout(z, 60)); r.sheet = !!document.querySelector('#g-sheet .ca'); gSheetClose();
+  const g0 = goldNow(); r.free = goldNow() === g0;
+  window.weekPerfect = wp; R.alt = JSON.parse(keep) || undefined; if (!R.alt) delete R.alt; _mVer++; return r; });
+ok('foils show on perfect-week cards; alt art unlocks after 4 perfect weeks and is picked in Card art; free', Object.values(b417).every(x => x === true), JSON.stringify(b417));
 ok('wellness: Rested XP after days off (counted from the day it shipped), one welcome-back chest after 3+ days off, gentle day keeps the streak and shows one quest, HP 0–100 with a small bonus when high, XP never drops', Object.values(b356).every(x => x === true), JSON.stringify(b356));
 // b355: the skill tree is a pixel board — each area's own carved board, forged frames by node kind, stepped paths, plates on notables, a details panel under the board (tap a node → panel, Learn in place)
 const b355 = await page.evaluate(async () => { const r = {}; chTab = 'skills'; skArea = 'BODY'; pgSel = null; go('evolve'); render(); await new Promise(z => setTimeout(z, 150)); const v = document.getElementById('view');
