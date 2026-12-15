@@ -125,35 +125,10 @@
   "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a campfire with orange flames"
  },
  {
-  "id": "btn_gold",
-  "kind": "panel",
-  "w": 128,
-  "h": 48,
-  "desc": "pixel art game button, glossy gold, beveled edges, stepped pixel corners, thick dark outline, blank with no text",
-  "pal": "gold, amber and dark brown"
- },
- {
-  "id": "btn_plum",
-  "kind": "panel",
-  "w": 64,
-  "h": 64,
-  "desc": "pixel art square game button, plum purple, beveled edges, stepped pixel corners, thick dark outline, blank",
-  "pal": "plum, purple and gold"
- },
- {
-  "id": "bar_top",
-  "kind": "panel",
-  "w": 192,
-  "h": 40,
-  "desc": "pixel art game status bar panel, dark plum with a thin gold trim, stepped pixel corners, blank",
-  "pal": "dark plum and gold"
- },
- {
-  "id": "tab_bar",
-  "kind": "panel",
-  "w": 200,
-  "h": 48,
-  "desc": "pixel art game bottom menu bar, dark wood planks with gold trim on top edge, blank",
-  "pal": "dark brown wood and gold"
+  "id": "fire_loop",
+  "kind": "anim",
+  "from": "fire_src",
+  "action": "the campfire flames flicker and dance in place, embers rise, the pot and stones stay still, seamless loop",
+  "frames": 6
  }
 ]
