@@ -12,7 +12,7 @@ const DIST=[
   {k:'social', u:'Social', x:130, y:196, base:'#b04a7a', art:'area_social', ic:'ic_talk'}];
 const AREA_DIST={MODEL:'work', SOCIAL:'social', MIND:'mind', BODY:'body', MONEY:'money', CONTENT:'craft', DATUM:'craft'};
 function distOf(a){ return DIST.find(d=>d.k===(AREA_DIST[a]||'mind'))||DIST[1]; }
-function areaShort(a){ const A=AREAS.find(x=>x.k===a); return String(A?A.n:a).split(/[\s&·]/)[0].toUpperCase().slice(0,8); }
+function areaShort(a){ return String(areaName(a)).split(/[\s&·]/)[0].toUpperCase().slice(0,8); }
 function areaSeason(a){ const L=[]; for (const o of S.quarters?.[THIS_Q]?.objectives||[]) if (areaOfTrack(o.track)===a) for (const k of o.krs||[]) if (+k.target>0) L.push({n:String(k.text||'').toUpperCase().slice(0,16), now:Math.min(+k.target, +(k.current||0)), of:+k.target}); return L; }
 function mapHtml(){ return `<div class="camp mapz" id="mapz" aria-label="Map of your areas"></div>`; }
 function areaHtml(v){ return `<div class="camp areaz" id="areaz" data-a="${AREA_VIEW[v]}" aria-label="${esc(areaShort(AREA_VIEW[v]))}"></div>`; }
@@ -33,7 +33,7 @@ const MAPZ=(()=>{
     const base=cv(195,300), g=base.getContext('2d'); px(g,0,0,195,300,OUT); const mk=art('map_k1'); if (mk) g.drawImage(await load(mk),-3,24);
     const vg=g.createLinearGradient(0,0,0,300); vg.addColorStop(0,'#0b0710'); vg.addColorStop(.08,'#0b0710'); vg.addColorStop(.12,'#0b071000'); vg.addColorStop(.86,'#0b071000'); vg.addColorStop(.9,'#0b0710'); g.fillStyle=vg; g.fillRect(0,0,195,300); place(base,0,0,'z-bg');
     const B=(()=>{ try { return wkBoss(); } catch(e){ return {none:1}; } })(), last=(()=>{ let best=null; for (const e of actionsIn(addDays(TODAY,-14),TODAY)) if (!best||e.d>=best.d) best=e; return best; })();
-    const byD={}; for (const [v,a] of Object.entries(AREA_VIEW)){ const I=areaInfo(a); if (!I) continue; (byD[AREA_DIST[a]] ||= []).push({v,a,I}); }
+    const byD={}; for (const [v,a] of Object.entries(AREA_VIEW)){ if (!areaOn(a)) continue; const I=areaInfo(a); if (!I) continue; (byD[AREA_DIST[a]] ||= []).push({v,a,I}); }
     for (const D of DIST){ const L=byD[D.k]||[]; L.forEach(async(o,i)=>{ const nm=areaShort(o.a), fw=Math.max(w5(nm),26)+10, c=cv(fw+6,26), f=c.getContext('2d'), S0=areaSeason(o.a), p=S0.length?S0.reduce((s,k)=>s+k.now/k.of,0)/S0.length:(o.I.toNext>0?1-o.I.toNext/Math.max(1,(AREA_STEPS[o.I.lvl]||1)-(AREA_STEPS[o.I.lvl-1]||0)):1);
       btn(f,0,0,fw,19,D.base,2); t5(f,nm,5,3,'#fff',OUT); t3(f,'LV '+o.I.lvl,5,12,'#ffe9a6'); px(f,22,13,fw-27,3,OUT); px(f,23,14,fw-29,1,'#2a1e40'); px(f,23,14,Math.round((fw-29)*Math.max(0,Math.min(1,p))),1,'#ffe9a6'); px(f,(fw/2|0)-1,19,3,2,OUT); px(f,fw/2|0,21,1,4,OUT);
       const fp=place(c,Math.max(1,Math.min(193-fw-6,D.x-3-fw/2+(i?fw*.55:0)|0)),24+D.y-30+(i?16:0),'z-flag'); fp.setAttribute('role','button'); fp.setAttribute('aria-label',`${o.I.n}, level ${o.I.lvl}`); fp.onclick=()=>go(o.v); }); }

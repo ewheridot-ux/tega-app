@@ -11,7 +11,7 @@ const AREAS=[
 const AREA_STEPS=[1,4,10,18,28];   // skill nodes unlocked across the area's trees → level 1..5
 function areaInfo(k){ return rpgC('area:'+k,()=>{ const a=AREAS.find(x=>x.k===k); if(!a) return null; const T=a.trees.map(skBuild), on=T.reduce((s,t)=>s+t.on,0), tot=T.reduce((s,t)=>s+t.nodes.length,0), lvl=AREA_STEPS.filter(x=>on>=x).length;
   const next=T.flatMap(t=>t.nodes.filter(n=>n.avail&&!n.on).map(n=>({...n,tree:t.name}))).sort((x,y)=>y.pct-x.pct)[0];
-  return {...a, T, on, tot, lvl, rank:T[0].ranks[lvl], next, toNext:AREA_STEPS[lvl]!=null?AREA_STEPS[lvl]-on:0}; }); }
+  return {...a, n:areaName(a.k), T, on, tot, lvl, rank:T[0].ranks[lvl], next, toNext:AREA_STEPS[lvl]!=null?AREA_STEPS[lvl]-on:0}; }); }
 let skArea=null;
 function areaOpen(k){ const A=areaInfo(k); if(!A) return; const v=(Object.entries(AREA_VIEW).find(([,a])=>a===k)||[])[0]; if (v) go(v); else charGo('overview'); }   // b418: talent trees are gone   // b326: the tree lives on the Character screen now
 function areaSheet(){ const A=areaInfo(skArea); if(!A) return; const st=(()=>{ try { return statAttrs().find(x=>x.n===A.k); } catch(e){ return null; } })();
@@ -231,7 +231,7 @@ function liveRefresh(why){ const now=Date.now(), force=why==='pull'||why==='onli
   if (force) nat('pull');
   if (window.native) q.push(()=>nativeSync());
   if (typeof mcpLib!=='undefined' && mcpLib){
-    try { if ((force || bankStale()) && !bankBusy) q.push(()=>bankRefresh(false)); } catch(e){}
+    try { if (modOn('bank') && (force || bankStale()) && !bankBusy) q.push(()=>bankRefresh(false)); } catch(e){}
     try { if ((force || Date.now()-(mState().syncAt||0)>30*60e3) && !mBusy) q.push(()=>mSync(false)); } catch(e){}
     try { if (!igBusy && (force || now-(igData().t||0)>6*3600e3)) q.push(()=>{ igLastTry=Date.now(); return igRefresh(false); }); } catch(e){}
     try { if (force || (S.circle||{}).syncDay!==TODAY) q.push(()=>socSync(false)); } catch(e){}

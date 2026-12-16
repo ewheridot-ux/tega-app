@@ -1409,4 +1409,19 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .camp .z-keep{cursor:pointer}
 .camp .z-keep.due{animation:cmpPulse 1.2s steps(4) infinite}
 
+/* b426: plug-ins sheet */
+.mods-l{display:grid;gap:8px;margin:14px 0 18px}
+.mods-r{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--c-card);border:1px solid var(--c-line)}
+.mods-r>div{flex:1;min-width:0}.mods-r b{display:block;font:16px var(--f-body);color:var(--c-text)}
+.mods-r small{display:block;color:var(--c-text-soft);font:13px/1.35 var(--f-body);margin-top:2px}
+.mods-t{flex:none;width:48px;height:28px;border-radius:14px;border:0;background:var(--c-line);position:relative;padding:0}
+.mods-t i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--c-text-soft);transition:transform .18s}
+.mods-r.on .mods-t{background:var(--c-good)}.mods-r.on .mods-t i{transform:translateX(20px);background:#fff}
+.mods-t:focus-visible{outline:2px solid var(--c-gold);outline-offset:2px}
+.mods-h{font:15px var(--f-label);margin:6px 0 2px;color:var(--c-text)}
+.mods-ns{display:grid;gap:8px;margin-top:10px}
+.mods-n{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:10px}
+.mods-n span{font:14px var(--f-body);color:var(--c-text-soft);border-left:3px solid var(--c);padding-left:8px}
+@media (prefers-reduced-motion:reduce){.mods-t i{transition:none}}
+@layer override{ .mods-t{border-radius:14px !important;min-height:0 !important;box-shadow:none !important} }
 /* @css-insert: new style blocks go right above this line */

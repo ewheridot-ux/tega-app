@@ -54,6 +54,7 @@ let _derived=null; let _nsKick=false; let _pgLast=null;
 let _navR=false, _navDay=null;
 let _enterK='';
 function render(){
+  if (typeof viewOn==='function' && S && !viewOn(view)){ view='map'; try { history.replaceState(null,'','#map'); } catch(e){} }   // b426: a plug-in that's off has no page
   if (view!==_enterK){ _enterK=view; requestAnimationFrame(()=>{ const v=document.getElementById('view'); if (!v) return; v.classList.add('enter'); setTimeout(()=>v.classList.remove('enter'),900); }); }   /* b345: bars fill when you land on a page, not on every tap */
   if (window.__r0==null) window.__r0=performance.now(); window.__r1=(window.__r1||0)+1;   // numbers for tests/perf.mjs
   if (typeof S!=='undefined' && S && _derived!==S){ _derived=S; try { deriveAll(); saveLocal(); } catch(e){} }

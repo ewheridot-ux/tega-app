@@ -770,6 +770,17 @@ const st5 = await page.evaluate(async () => { const w = ms => new Promise(r => s
   go('today'); render(); await w(900); r.keeper = !!document.querySelector('.camp .z-keep');
   R.story = JSON.parse(keep) || { road: {}, seen: {} }; _mVer++; commit({ skipXp: true }); return r; });
 ok('Story: crossroads with five roads (one suggested), walking a road saves it and gives its relic that year, the season chapter opens once, the Keeper waits at Camp', Object.values(st5).every(v => v === true), JSON.stringify(st5));
+// b426: personal modules are plug-ins — off hides the area from Map and its page; area names are the player's own
+const plg = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, keepM = JSON.stringify(S.mods || null), keepN = JSON.stringify(S.areaNames || null);
+  r.defaults = MODS.length === 5 && modOn('plan') && typeof modOn('modeling') === 'boolean';
+  S.mods = { ...(S.mods || {}), modeling: true }; _mVer++; go('map'); render(); await w(900); const flags = () => [...document.querySelectorAll('.camp .z-flag')].map(e => e.getAttribute('aria-label') || '').join('|');
+  const on = flags(); S.mods.modeling = false; _mVer++; render(); await w(900); const off = flags();
+  r.hidden = !areaOn('MODEL') && !vMap().includes("go('model')") && off.length < on.length;
+  location.hash = 'model'; await w(400); render(); await w(300); r.redirect = view === 'map';
+  S.mods.modeling = true; _mVer++; S.areaNames = { BODY: 'Dance' }; _mVer++; r.named = areaInfo('BODY').n === 'Dance' && areaShort('BODY') === 'DANCE' && areaInfo('MODEL') && viewOn('model');
+  modsOpen(); await w(300); r.sheet = document.querySelectorAll('#g-sheet .mods-r').length === 5 && !!document.getElementById('mods-an-BODY'); gSheetClose?.();
+  S.mods = JSON.parse(keepM) || undefined; S.areaNames = JSON.parse(keepN) || undefined; if (!S.mods) delete S.mods; if (!S.areaNames) delete S.areaNames; _mVer++; go('today'); render(); return r; });
+ok('Plug-ins: Modeling off hides its flag, Map tile and page (its link goes to Map); a renamed area shows its new name; the sheet lists the 5 plug-ins and the area names', Object.values(plg).every(v => v === true), JSON.stringify(plg));
 // b329: season branch — nodes are this quarter's KRs for the area; hitting all of them grafts a relic once (+1 point, +5% XP on that area's days from the day it's granted); XP never drops
 const sea = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ rpg: S.rpg, q: S.quarters[THIS_Q], wins: S.wins.length });
   const Q = S.quarters[THIS_Q] ||= { objectives: [] }; Q.objectives ||= []; const o = { id: 'tsea', track: 'fitness', text: 'test', krs: [{ id: 'k1', text: 'Gym 10', target: 10, current: 3, unit: '' }, { id: 'k2', text: 'Stretch 5', target: 5, current: 5, unit: '' }] };
