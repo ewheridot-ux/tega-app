@@ -333,5 +333,35 @@
   "from": "st_keeper",
   "action": "standing still breathing slowly, cloak swaying gently, lantern flame flickering",
   "frames": 8
+ },
+ {
+  "id": "cart_run",
+  "kind": "art",
+  "desc": "pixel art illustration, a runner sprinting along a city road at dawn, motion, dramatic lighting, card art"
+ },
+ {
+  "id": "cart_yoga",
+  "kind": "art",
+  "desc": "pixel art illustration, a person balancing in a tree yoga pose on a mat at sunrise, calm warm light, card art"
+ },
+ {
+  "id": "cart_read",
+  "kind": "art",
+  "desc": "pixel art illustration, an open glowing book on a desk with a candle at night, floating letters, card art"
+ },
+ {
+  "id": "cart_budget",
+  "kind": "art",
+  "desc": "pixel art illustration, a ledger notebook with a gold pen and neat stacks of coins, warm lamp light, card art"
+ },
+ {
+  "id": "cart_call",
+  "kind": "art",
+  "desc": "pixel art illustration, a glowing phone on a kitchen table with a heart above it, warm home light, card art"
+ },
+ {
+  "id": "cart_outreach",
+  "kind": "art",
+  "desc": "pixel art illustration, a paper plane letter flying toward a distant city skyline, bold, hopeful, card art"
  }
 ]
