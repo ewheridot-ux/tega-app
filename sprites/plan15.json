@@ -245,5 +245,70 @@
   "h": 32,
   "nobg": true,
   "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a glowing gold star"
+ },
+ {
+  "id": "st_keeper",
+  "kind": "image",
+  "w": 64,
+  "h": 64,
+  "nobg": true,
+  "desc": "pixel art game character, 16-bit JRPG style, thick dark outline, full body, centered, a mysterious hooded lamplighter in a long deep blue cloak, face hidden in shadow under the hood, holding a glowing warm lantern on a staff, facing front"
+ },
+ {
+  "id": "st_fog",
+  "kind": "image",
+  "w": 64,
+  "h": 64,
+  "nobg": true,
+  "desc": "pixel art game character, 16-bit JRPG style, thick dark outline, full body, centered, a ghostly creature made of grey drifting fog with two dim glowing eyes, soft wispy edges, menacing but small"
+ },
+ {
+  "id": "st_newyear",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view of a hilltop crossroads at midnight on new year, a stone lantern post in the lower middle where five dirt paths split apart, each path winding toward a different distant glowing district on the horizon: an arena, a tall tower, a gold castle, a garden, a walled city, fireworks and stars in the top third"
+ },
+ {
+  "id": "st_frost",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view of a quiet snowy village street at night in winter, rows of unlit iron lanterns, cold blue fog creeping along the ground, one single warm lit lantern in the lower middle, snow falling, dark sky in the top third"
+ },
+ {
+  "id": "st_p_iron",
+  "kind": "scene",
+  "w": 128,
+  "h": 96,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, a stone gladiator arena with forges and steam at dusk, warm torchlight"
+ },
+ {
+  "id": "st_p_archive",
+  "kind": "scene",
+  "w": 128,
+  "h": 96,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, a tall glowing wizard library tower at night with floating pages and stars"
+ },
+ {
+  "id": "st_p_vault",
+  "kind": "scene",
+  "w": 128,
+  "h": 96,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, a small gold castle vault with warm lit windows and counting houses at night"
+ },
+ {
+  "id": "st_p_garden",
+  "kind": "scene",
+  "w": 128,
+  "h": 96,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, a blooming garden with a stone fountain and a small open air stage at sunset"
+ },
+ {
+  "id": "st_p_city",
+  "kind": "scene",
+  "w": 128,
+  "h": 96,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, a walled fortress city with banners and crowds and glowing streets at dusk"
  }
 ]
