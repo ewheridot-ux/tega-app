@@ -151,5 +151,99 @@
   "w": 200,
   "h": 400,
   "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view inside a fantasy training arena at dusk, sand floor, weapon racks, training dummies, stone stands with banners, torches, warm light, open sand floor in the lower half"
+ },
+ {
+  "id": "place_shop",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view inside a cozy fantasy item shop at night, shelves of potions, scrolls and treasures on the back wall, hanging lanterns, a sleeping cat on a barrel, warm candlelight, a long wooden shop counter across the middle, open wooden floor in the lower half"
+ },
+ {
+  "id": "place_hall",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view inside a collectors trophy study at night, framed cards and trophies on wood-panelled walls, a glass display case, a fireplace, purple banners, candle chandelier, warm light, polished wooden floor in the lower half"
+ },
+ {
+  "id": "ic_sushi",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a plate of sushi"
+ },
+ {
+  "id": "ic_sneaker",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a white sneaker shoe"
+ },
+ {
+  "id": "ic_spa",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a spa candle with a lotus flower"
+ },
+ {
+  "id": "ic_ticket",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a golden event ticket"
+ },
+ {
+  "id": "ic_coffee",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a steaming coffee cup"
+ },
+ {
+  "id": "ic_gamepad",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a video game controller"
+ },
+ {
+  "id": "ic_scroll",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a rolled paper scroll with a red ribbon"
+ },
+ {
+  "id": "ic_banner",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a hanging purple cloth banner with gold trim"
+ },
+ {
+  "id": "ic_frame",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, an ornate empty gold picture frame"
+ },
+ {
+  "id": "ic_star",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a glowing gold star"
  }
 ]
