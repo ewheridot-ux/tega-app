@@ -15,7 +15,7 @@
   },
   {
    "file": "css/20-sheets-skins.css",
-   "anchor": "/* b290/b291: Learning skin — every color is a variable so each look is just a palette + a few touches */"
+   "anchor": "/* b290/b291: Learning skin \u2014 every color is a variable so each look is just a palette + a few touches */"
   },
   {
    "file": "css/30-game.css",
@@ -23,7 +23,7 @@
   },
   {
    "file": "css/40-latest.css",
-   "anchor": "/* b359: rewards (G2) — one reveal screen per drop, framed in the rarity's colour */"
+   "anchor": "/* b359: rewards (G2) \u2014 one reveal screen per drop, framed in the rarity's colour */"
   },
   {
    "file": "css/50-components.css",
@@ -99,7 +99,7 @@
   },
   {
    "file": "js/082-learning.js",
-   "anchor": "/* ---- b290: Learning — its own page and its own look (a study notebook). Datum craft lessons, the drawing path, and your Learning goals in one place ---- */"
+   "anchor": "/* ---- b290: Learning \u2014 its own page and its own look (a study notebook). Datum craft lessons, the drawing path, and your Learning goals in one place ---- */"
   },
   {
    "file": "js/083-memory-reset-voice.js",
@@ -123,11 +123,11 @@
   },
   {
    "file": "js/130-content-okr-ig.js",
-   "anchor": "/* ===================== Content: plan · pipeline · ideas from everything else · stats ===================== */"
+   "anchor": "/* ===================== Content: plan \u00b7 pipeline \u00b7 ideas from everything else \u00b7 stats ===================== */"
   },
   {
    "file": "js/140-phases.js",
-   "anchor": "/* ===================== Phase 1 · daily loop: away days, road sessions, suggested Top 3 ===================== */"
+   "anchor": "/* ===================== Phase 1 \u00b7 daily loop: away days, road sessions, suggested Top 3 ===================== */"
   },
   {
    "file": "js/150-circle-close-chat.js",
@@ -135,7 +135,7 @@
   },
   {
    "file": "js/160-rpg-trees.js",
-   "anchor": "/* ===================== RPG layer · b126 ===================== */"
+   "anchor": "/* ===================== RPG layer \u00b7 b126 ===================== */"
   },
   {
    "file": "js/170-gear-wellness-cards.js",
@@ -143,11 +143,11 @@
   },
   {
    "file": "js/180-quests-gold-shop.js",
-   "anchor": "/* ===================== b247: quest log · gold · shop · seasons — one game ===================== */"
+   "anchor": "/* ===================== b247: quest log \u00b7 gold \u00b7 shop \u00b7 seasons \u2014 one game ===================== */"
   },
   {
    "file": "js/190-city.js",
-   "anchor": "/* ===================== b248: the city — the game's home base (opened from your picture, top left) ===================== */"
+   "anchor": "/* ===================== b248: the city \u2014 the game's home base (opened from your picture, top left) ===================== */"
   },
   {
    "file": "js/200-bossart-room-map.js",
@@ -155,19 +155,19 @@
   },
   {
    "file": "js/210-bench-datum-casters.js",
-   "anchor": "/* ===================== Bench photos + session editing · b131 ===================== */"
+   "anchor": "/* ===================== Bench photos + session editing \u00b7 b131 ===================== */"
   },
   {
    "file": "js/220-hold-avatar-forms.js",
-   "anchor": "/* ===================== Press-and-hold · b143 ===================== */"
+   "anchor": "/* ===================== Press-and-hold \u00b7 b143 ===================== */"
   },
   {
    "file": "js/230-gym.js",
-   "anchor": "/* ===================== GYM · Fitbod copy · b157 ===================== */"
+   "anchor": "/* ===================== GYM \u00b7 Fitbod copy \u00b7 b157 ===================== */"
   },
   {
    "file": "js/240-extras-agent.js",
-   "anchor": "/* ===================== App extras · b159: coach, comp card, orders, capture, travel, prep, receipts, sleep, buddy ===================== */"
+   "anchor": "/* ===================== App extras \u00b7 b159: coach, comp card, orders, capture, travel, prep, receipts, sleep, buddy ===================== */"
   },
   {
    "file": "js/250-goals-arise.js",
@@ -195,11 +195,11 @@
   },
   {
    "file": "js/280-hq-town.js",
-   "anchor": "/* ===== HQ · isometric pixel town (b184). Software-rasterized so every edge stays crisp. ===== */"
+   "anchor": "/* ===== HQ \u00b7 isometric pixel town (b184). Software-rasterized so every edge stays crisp. ===== */"
   },
   {
    "file": "js/281-hq-town.js",
-   "anchor": "// b272: PixelLab buildings — each one upgrades with its category level (1–2 starter · 3–4 upgraded · 5 landmark)"
+   "anchor": "// b272: PixelLab buildings \u2014 each one upgrades with its category level (1\u20132 starter \u00b7 3\u20134 upgraded \u00b7 5 landmark)"
   },
   {
    "file": "js/290-system-auto-sync.js",
@@ -211,35 +211,35 @@
   },
   {
    "file": "js/310-money-pages.js",
-   "anchor": "/* ===================== b205: Money = all your money · Overview · Income · Spending · Plan · Taxes ===================== */"
+   "anchor": "/* ===================== b205: Money = all your money \u00b7 Overview \u00b7 Income \u00b7 Spending \u00b7 Plan \u00b7 Taxes ===================== */"
   },
   {
    "file": "js/320-money-bosses.js",
-   "anchor": "/* ===================== b223: money, gamified — card bosses · clean-check combo · coins · ranks · payday drop · weekly quest ===================== */"
+   "anchor": "/* ===================== b223: money, gamified \u2014 card bosses \u00b7 clean-check combo \u00b7 coins \u00b7 ranks \u00b7 payday drop \u00b7 weekly quest ===================== */"
   },
   {
    "file": "js/330-game-rules.js",
-   "anchor": "/* ===================== b349: the game — one rules table, an action stream, the weekly / season / yearly ladder ====================="
+   "anchor": "/* ===================== b349: the game \u2014 one rules table, an action stream, the weekly / season / yearly ladder ====================="
   },
   {
    "file": "js/335-card-looks.js",
-   "anchor": "/* ===================== b408: card looks — the v2 card frame, card backs, card art, and the shop's Looks + Rewards tabs ====================="
+   "anchor": "/* ===================== b408: card looks \u2014 the v2 card frame, card backs, card art, and the shop's Looks + Rewards tabs ====================="
   },
   {
    "file": "js/336-chest-open.js",
-   "anchor": "/* ===================== b411: chests open like a game — a pixel chest drawn with depth (iron / silver / amethyst / gold by rarity), tap it 3×, the li"
+   "anchor": "/* ===================== b411: chests open like a game \u2014 a pixel chest drawn with depth (iron / silver / amethyst / gold by rarity), tap it 3\u00d7, the li"
   },
   {
    "file": "js/337-card-evolve.js",
-   "anchor": "/* ===================== b412: cards evolve — the name earns a title (Steady → Iron → Titan), the picture comes alive (sparks → embers → gold + holo);"
+   "anchor": "/* ===================== b412: cards evolve \u2014 the name earns a title (Steady \u2192 Iron \u2192 Titan), the picture comes alive (sparks \u2192 embers \u2192 gold + holo);"
   },
   {
    "file": "js/338-hall.js",
-   "anchor": "/* ===================== b413: the Hall (#27) — retired cards hang as banners from the rafters, coloured by class, with how many times you played them"
+   "anchor": "/* ===================== b413: the Hall (#27) \u2014 retired cards hang as banners from the rafters, coloured by class, with how many times you played them"
   },
   {
    "file": "js/339-legend.js",
-   "anchor": "/* ===================== b415: Legendary cards for life milestones (#28) — full-art: your real photo is the card, inside a gold pixel border,"
+   "anchor": "/* ===================== b415: Legendary cards for life milestones (#28) \u2014 full-art: your real photo is the card, inside a gold pixel border,"
   },
   {
    "file": "js/341-season-evolve.js",
@@ -250,8 +250,12 @@
    "anchor": "/* ===================== b417: foils you can see, and alternate art (#30)."
   },
   {
+   "file": "js/343-fight3.js",
+   "anchor": "/* ===================== b419: the nightly turn (redesign stage 1)."
+  },
+  {
    "file": "js/340-yoga-body.js",
-   "anchor": "/* ===================== b230: night yoga · body weight trend · weekly sets per muscle · ARISE weekly dungeon ===================== */"
+   "anchor": "/* ===================== b230: night yoga \u00b7 body weight trend \u00b7 weekly sets per muscle \u00b7 ARISE weekly dungeon ===================== */"
   },
   {
    "file": "js/350-quests.js",
@@ -259,7 +263,7 @@
   },
   {
    "file": "js/365-reports.js",
-   "anchor": "/* b368: glitch reports. Every error is logged quietly; shaking the phone (or Settings → Report a glitch) sends a snapshot of the screen, your last taps and the"
+   "anchor": "/* b368: glitch reports. Every error is logged quietly; shaking the phone (or Settings \u2192 Report a glitch) sends a snapshot of the screen, your last taps and the"
   },
   {
    "file": "js/360-boot.js",

@@ -21,7 +21,7 @@ async function year(p) {
   await page.goto('https://tega.test/app.html'); await page.waitForTimeout(2500);
   const res = await page.evaluate(p => {
     let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
-    const R = R_(); S.days = {}; S.weeks = {}; S.wins = []; S.quests = []; R.played = {}; R.chests = {}; R.loot = []; R.spent = []; R.armorFrom = '2027-W01'; R.econFrom = '2026-W52';   // as on the phone: the cutover lands before the year, so every 2027 season is under the new rules R.looks = { own: [], back: 'classic', skin: '' };
+    const R = R_(); S.days = {}; S.weeks = {}; S.wins = []; S.quests = []; R.played = {}; R.chests = {}; R.loot = []; R.spent = []; R.armorFrom = '2027-W01'; R.econFrom = '2026-W52'; R.pairsFrom = '2027-W01'; R.leanFrom = '2027-01-01'; R.n3 = {};   // b419: the nightly turn and the lean game run all of 2027   // as on the phone: the cutover lands before the year, so every 2027 season is under the new rules R.looks = { own: [], back: 'classic', skin: '' };
     try { G_().sessions = []; } catch (e) {}
     const habits = S.habits.map(h => h.id), months = [], bump = () => { window._mVer = (window._mVer || 0) + 1; };
     let d = '2027-01-01', wkSeen = new Set(), kills = 0, wks = 0;
@@ -39,8 +39,11 @@ async function year(p) {
       if (d.slice(8) === '01' || d > '2027-12-31') { bump();
         for (const x of [...new Set(Object.keys(S.days).map(k => isoWeek(k)))].filter(x => !wkSeen.has(x) && weekMonday(x) <= addDays(d, -7))) {
           const m0 = weekMonday(x), seen = {}; let t = 0;
+          if (p3On(x)) { for (let k = 0; k < 7; k++) { const dd = addDays(m0, k), B = wkBoss(x); if (B.dead) break; if (rnd() < p) { const hand = p3Draw(B, dd); if (hand.length) { const b = p3Best(B, dd, hand); (R.n3[x] ||= {})[dd] = { p: b.p, h: b.h, at: k }; bump(); } } } }   // a night played with chance p: draw 5, play the best 3, hold 1
+          else {
           for (const e of actionsIn(m0, addDays(m0, 6))) { const id = e.d + '|' + e.l, n = seen[id] = (seen[id] || 0) + 1; if (rnd() < p) R.played['w|' + id + '|' + n] = { on: e.d, x: 1, t: t++ }; }
           for (const i of weekInits(x)) if (S.weeks[x]?.inits?.[i.id] && rnd() < p) R.played['w|q|' + i.id] = { on: weekMonday(x), x: 1, t: -1 };
+          }
           bump(); wkSeen.add(x); wks++; if (wkBoss(x).dead) kills++; }
         const gE = goldEarned(), gold = Object.values(gE).reduce((a, b) => a + b, 0), tq = {};
         for (const q of ['2027-Q1', '2027-Q2', '2027-Q3', '2027-Q4']) tq[q] = seasonTrack(q).tier;

@@ -1,0 +1,190 @@
+/* ===================== b419: the nightly turn (redesign stage 1). From the week it starts (saved, always a Monday after this build first runs):
+   every action you log this week is a card in the week's deck. Each night you draw 5, play up to 3 and may hold 1 for tomorrow. Cards have one of
+   seven types; pairs played the same night multiply: Action+Rest, Make+Social, Money+Mind (damage = played numbers × (1 + pairs)). Each night the
+   villain shows its intent — HEAL (it heals overnight) or BLOCK (your hit is halved) — and one card of its weak type stops it. Cards 3+ days old
+   play at half. Weeks before the start keep their old rules, so no past win or XP changes. ===================== */
+const T3=['action','rest','money','make','social','mind','work'];
+const T3N={action:'Action',rest:'Rest',money:'Money',make:'Make',social:'Social',mind:'Mind',work:'Work'};
+const T3C={action:'#ff6a6a',rest:'#b48cff',money:'#4fe08a',make:'#ff9a3d',social:'#ff6ad8',mind:'#6af0ff',work:'#ffd36b'};
+const T3PAIR={action:'rest',rest:'action',make:'social',social:'make',money:'mind',mind:'money'};
+const T3AREA={BODY:'action',MONEY:'money',CONTENT:'make',DATUM:'make',SOCIAL:'social',MIND:'mind',MODEL:'work'};
+const V3STOP={leak:'money',mind:'mind',social:'social',datum:'make',content:'make',hustle:'work',warden:'action'};
+function c3Type(c){ if (!c) return 'work'; if (REST_RE.test(c.l||'')) return 'rest'; if (c.kind==='paid'||c.kind==='bomb') return 'money'; return T3AREA[c.area]||'mind'; }
+function p3From(){ const R=R_(); if (!R.pairsFrom){ const lf=leanFrom(); let w=isoWeek(lf); if (weekMonday(w)<lf) w=weekShift(w,1); R.pairsFrom=w; } return R.pairsFrom; }
+function p3On(w){ return !!w && w>=p3From(); }
+function p3Mult(types){ const n=t=>types.filter(x=>x===t).length; return 1+n('action')*n('rest')+n('make')*n('social')+n('money')*n('mind'); }
+function p3Fade(c,d){ return daysBetween(c.d,d)>=RULES.fadeDays?.5:1; }
+function p3Intent(w,d,V,max){ const k=hashN(w+'|'+d)%3===0?'block':'heal'; return {k, v:k==='heal'?Math.max(1,Math.round(max*RULES.healPct)):0, stop:V3STOP[V.k]||'rest'}; }
+/* one night's hit: numbers (faded) added, × pairs, halved by an unstopped BLOCK */
+function p3Score(cards, d, I){ const ty=cards.map(c=>c.t3), base=cards.reduce((a,c)=>a+Math.round(c.dmg*p3Fade(c,d)),0), mult=p3Mult(ty), stop=!!I&&ty.includes(I.stop), half=!!I&&I.k==='block'&&!stop;
+  return {base, mult, stop, half, dmg:Math.round(base*mult*(half?.5:1))}; }
+function p3Pot(a,b){ return rpgC('p3pot:'+a+b,()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
+function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.n3||{})[w]||{};
+  const adj=pb&&!pb.none?Math.min(3,Math.max(.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.08:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
+  const base=p3Pot(addDays(m,-28),addDays(m,-1))/4*RULES.p3Hp, max=Math.max(RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
+  const seen={}, deck=[], by={};
+  for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, c={...e, key, rar:cardRar(e)}; c.t3=c3Type(c); deck.push(c); by[key]=c; }
+  let hp=max, killedOn='', heals=0; const plays=[], last=TODAY<end?TODAY:end;
+  for (let d=m; d<=last; d=addDays(d,1)){ const t=N[d], I=p3Intent(w,d,V,max); let stop=false;
+    if (t&&t.p&&t.p.length){ const cs=t.p.map(k=>by[k]).filter(Boolean), s=p3Score(cs,d,I); stop=s.stop; hp=Math.max(0,hp-s.dmg);
+      for (const c of cs) plays.push({on:d, t:t.at||0, dmg:Math.round(c.dmg*p3Fade(c,d)), real:Math.round(s.dmg*(c.dmg/Math.max(1,s.base))), c, x:s.mult});
+      if (hp<=0){ killedOn=d; break; } }
+    if (d<TODAY && I.k==='heal' && !stop && !(S.days[d]||{}).gentle && !shelterAt(d)){ const h0=hp; hp=Math.min(max,hp+I.v); if (hp>h0) heals++; } }
+  const live=m<=TODAY&&TODAY<=end, dead=!!killedOn, bounty=RULES.wkXP+10*heals;
+  const B={...V, w, m, end, P3:true, NEW:true, primed:0, esc:false, armor:0, armorLeft:0, broken:false, brokeOn:'', terrain:'clear', syn:{x:1},
+    sheltered:(()=>{ for (let k=m;k<=end&&k<=TODAY;k=addDays(k,1)) if (shelterAt(k)) return true; return false; })(), shelterNow:shelterAt(TODAY),
+    max, hp, pct:hp/max, dead, killedOn, heals, bounty, adj, deck, n3:N, plays, live, gone:!live&&!dead&&end<TODAY, left:daysBetween(TODAY,end)};
+  B.intent=live&&!dead?p3Intent(w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p);
+  B.cards=live&&!dead&&!B.turned?p3Draw(B,TODAY):[]; return B; }
+/* tonight's 5: the card you held last night first, then a fixed shuffle (the same hand every time you open it today) */
+function p3Draw(B,d){ const used=new Set(); for (const [k,t] of Object.entries(B.n3||{})) if (k<d) for (const x of t.p||[]) used.add(x);
+  const av=B.deck.filter(c=>c.d<=d&&!used.has(c.key)), held=(B.n3[addDays(d,-1)]||{}).h, out=[];
+  const h=av.find(c=>c.key===held); if (h) out.push(h);
+  for (const c of av.filter(c=>c!==h).sort((a,b)=>hashN(a.key+d)-hashN(b.key+d))) { if (out.length>=5) break; out.push(c); }
+  return out; }
+function p3Left(B,d){ const used=new Set(); for (const [k,t] of Object.entries(B.n3||{})) if (k<=d) for (const x of t.p||[]) used.add(x); return B.deck.filter(c=>c.d<=d&&!used.has(c.key)).length; }
+/* the best 3 from a hand (used by the economy test, and to suggest a play) */
+function p3Best(B,d,hand){ hand=hand||p3Draw(B,d); const I=p3Intent(B.w,d,B,B.max); let best={dmg:-1,p:[]};
+  const pick=(i,cur)=>{ if (cur.length){ const s=p3Score(cur,d,I), v=s.dmg+(s.stop&&I.k==='heal'?I.v:0); if (v>best.dmg) best={dmg:v,p:cur.slice()}; } if (cur.length===3) return; for (let j=i;j<hand.length;j++){ cur.push(hand[j]); pick(j+1,cur); cur.pop(); } };
+  pick(0,[]); const rest=hand.filter(c=>!best.p.includes(c)).sort((a,b)=>b.dmg-a.dmg); return {p:best.p.map(c=>c.key), h:rest[0]?rest[0].key:null}; }
+function p3Take(keys, hold){ const B=wkBoss(); if (!B.P3||!B.live||B.dead||B.turned) return false; const hand=B.cards.map(c=>c.key);
+  keys=[...new Set(keys)].filter(k=>hand.includes(k)).slice(0,3); if (!keys.length) return false; if (hold&&(!hand.includes(hold)||keys.includes(hold))) hold=null;
+  const R=R_(); ((R.n3 ||= {})[B.w] ||= {})[TODAY]={p:keys, h:hold||null, at:Date.now()}; _mVer++; commit({skipXp:true}); return true; }
+
+/* ---------- the fight screen (the approved v5 mock): boss on stage, intent bubble, base × mult plates, fanned hand, the arena's ledge ---------- */
+const F3PX={moon:['..###..','.##....','##.....','##.....','##.....','.##....','..###..'], heal:['..###..','..###..','#######','#######','#######','..###..','..###..'],
+  shield:['#######','#######','#######','.#####.','.#####.','..###..','...#...'], hand:['.#.#.#.','.#.#.#.','.#.#.#.','.######','#######','.#####.','..###..']};
+const f3Ico=(k,col,s=10)=>`<svg class="i4" viewBox="0 0 7 7" width="${s}" height="${s}" fill="${col}" shape-rendering="crispEdges" aria-hidden="true">${F3PX[k].map((r,y)=>[...r].map((c,x)=>c==='#'?`<rect x="${x}" y="${y}" width="1" height="1"/>`:'').join('')).join('')}</svg>`;
+let F3=null;
+function f3Card(c, B, d){ const w=document.createElement('div'); w.className='c4'; w.innerHTML=btCard({...c, dmg:c.dmg},0,1,B); const k=w.firstElementChild; if (!k) return w;
+  const n=Math.round(c.dmg*p3Fade(c,d)), p=k.querySelector('.btc-p'); if (p) p.textContent=n;
+  const a=k.querySelector('.btc-a'), ar=PXW['cart_'+cartOf(c)]; if (a&&ar) a.src=ar.src;
+  const nm=k.querySelector('.btc-n'); if (nm) nm.textContent=String(c.l||'').replace(/^⚔\s*/,'').slice(0,18);
+  const I=B.intent, pair=T3PAIR[c.t3], fx=(pair?`<img class="si4" src="${BADGES3.Ilink}" alt=""><img class="si4" src="${BADGES3['I'+pair]}" alt="">`:'')+(I&&I.stop===c.t3?`<img class="si4" src="${BADGES3[I.k==='heal'?'Inoheal':'Ibig']}" alt="">`:'');
+  const ds=k.querySelector('.btc-d'); if (ds) ds.innerHTML=`<span class="fx4">${fx}</span>`;
+  k.querySelectorAll('.btc-pc,.btc-foil,.evx,.btc-s,.btc-c').forEach(e=>e.remove());
+  k.insertAdjacentHTML('beforeend',`<img class="bd4 pA" src="${BADGES3['D'+c.t3]}" alt="${T3N[c.t3]}">`);
+  w.dataset.key=c.key; w.dataset.p=n; w.setAttribute('aria-label',`${c.l}, ${T3N[c.t3]}, ${n}`); return w; }
+function f3Table(dir){ try { return NF4T(dir); } catch(e){ const c=document.createElement('canvas'); c.width=195; c.height=200; return c; } }
+function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt.classList.add('p3'); document.getElementById('f3')?.remove();
+  const d=TODAY, nI=Math.max(0,Math.min(6,daysBetween(B.m,d))), I=B.intent, hand=B.cards||[], held=(B.n3[addDays(d,-1)]||{}).h;
+  F3={B, sel:[], hold:null, busy:false};
+  const el=document.createElement('div'); el.id='f3'; el.className=(B.k==='leak'?'dC':'dA');
+  el.innerHTML=`<div class="f3s"><div class="vig"></div>
+    <div class="nm"><b>${esc(String(B.n||'').toUpperCase())}</b><span>${esc(vPat(B.k)||B.t||'')}</span><div class="nt">${[0,1,2,3,4,5,6].map(i=>`<i class="${i<nI||(i===nI&&B.turned)?'done':i===nI?'on':''}">${f3Ico('moon',i===nI&&!B.turned?'#ffe08a':'#9a8cb8',10)}</i>`).join('')}<span class="nl">NIGHT ${nI+1} OF 7</span></div></div>
+    ${I&&!B.turned?`<button class="int ${I.k}" onclick="f3Why()" aria-label="Tonight it will ${I.k}. A ${T3N[I.stop]} card stops it.">${I.k==='heal'?f3Ico('heal','#ff6a8a',18):f3Ico('shield','#7a8aa8',18)}<b>${I.k==='heal'?I.v:'½'}</b><img class="st3" src="${BADGES3['I'+I.stop]}" alt=""><s></s></button>`:''}
+    <div class="hp4"><b class="v num">${Math.round(B.hp)}</b><div class="bar"><i class="hn" style="width:${B.hp/B.max*100}%"></i><i class="hpre"></i><b class="hdm"></b></div></div>
+    <div class="tbl"></div>
+    <div class="slots">${[0,1,2].map(i=>`<div class="sl empty" data-i="${i}"></div>`).join('')}</div>
+    <div class="lnk"><img class="li4" src="${BADGES3.Ilink}" alt=""></div>
+    <div class="sc"><i class="ch"><b class="num">0</b></i><span>×</span><i class="mu"><b class="num">1</b></i></div>
+    <div class="hand"></div>
+    <div class="bot"><div class="deck">${cardBackImg('','')}${cardBackImg('','')}${cardBackImg('','')}<b class="num">${p3Left(B,d)-hand.length}</b></div>
+      <button class="hold" onclick="f3HoldTap()" aria-label="Hold a card for tomorrow">${f3Ico('hand','#8a7aa8',12)}</button>
+      <div class="plays"><i class="u"></i><i class="u"></i><i class="u"></i></div>
+      <button class="end" onclick="f3End()">${B.turned||B.dead||!hand.length?'BACK':'END TURN'}</button></div>
+    ${B.dead?`<div class="ban4 stay"><b>BEATEN</b><span>${esc(vilShort(B).toUpperCase())} FELL · NEXT VILLAIN MONDAY</span></div>`:B.turned?`<div class="ban4 stay"><b>NIGHT ${nI+1} DONE</b><span>${B.left?`${B.left} NIGHT${B.left===1?'':'S'} LEFT · COME BACK TOMORROW`:'LAST NIGHT · SEE YOU MONDAY'}</span></div>`:!hand.length?`<div class="ban4 stay"><b>NO CARDS YET</b><span>EVERYTHING YOU LOG TODAY IS A CARD</span></div>`:''}
+    <button class="f3x" onclick="fightEnd()" aria-label="Close">✕</button></div>`;
+  document.body.appendChild(el); F3.el=el; el.querySelector('.tbl').appendChild(f3Table(el.className==='dC'?'C':'A'));
+  if (B.turned){ const t=B.n3[d], cs=(t.p||[]).map(k=>B.deck.find(c=>c.key===k)).filter(Boolean), s=p3Score(cs,d,p3Intent(B.w,d,B,B.max));   /* tonight's play stays on the table */
+    el.querySelectorAll('.sl').forEach((sl,i)=>{ if (cs[i]){ sl.classList.remove('empty'); sl.appendChild(f3Card(cs[i],B,d)); } }); el.querySelector('.ch b').textContent=s.base; el.querySelector('.mu b').textContent=s.mult; el.querySelector('.lnk').classList.toggle('on', s.mult>1); el.querySelector('.plays').innerHTML='<i></i><i></i><i></i>'; return f3Fit(); }
+  const H=el.querySelector('.hand'); hand.forEach(c=>{ const w=f3Card(c,B,d); if (c.key===held) w.classList.add('was'); w.onclick=()=>f3Tap(c.key); H.appendChild(w); });
+  f3Fit(); f3Refan(); f3Render(); }
+function f3Fit(){ const s=F3&&F3.el&&F3.el.querySelector('.f3s'); if (!s) return; const k=Math.min(innerWidth/390, innerHeight/844); s.style.transform=`translateX(-50%) scale(${k})`; }
+function f3Refan(){ const cs=[...F3.el.querySelectorAll('.hand .c4')]; cs.forEach((c,i)=>c.style.setProperty('--i', i-(cs.length-1)/2)); }
+function f3Cards(keys){ return keys.map(k=>F3.B.cards.find(c=>c.key===k)).filter(Boolean); }
+function f3Render(){ if (!F3) return; const B=F3.B, el=F3.el, s=p3Score(f3Cards(F3.sel),TODAY,B.intent);
+  el.querySelector('.ch b').textContent=s.base; el.querySelector('.mu b').textContent=s.mult;
+  const hp=B.hp, lo=Math.max(0,hp-s.dmg), pre=el.querySelector('.hpre'), dm=el.querySelector('.hdm');
+  pre.style.left=(lo/B.max*100)+'%'; pre.style.width=((hp-lo)/B.max*100)+'%'; dm.textContent=s.dmg?'−'+s.dmg:''; dm.style.opacity=s.dmg?1:0; dm.style.left=((lo+(hp-lo)/2)/B.max*100)+'%';
+  el.querySelector('.int')?.classList.toggle('blk', s.stop);
+  el.querySelector('.lnk').className='lnk'+(s.mult>1?' on':'')+(s.mult>2?' x3':'');
+  el.querySelectorAll('.plays i').forEach((i,k)=>i.classList.toggle('u', k>=F3.sel.length));
+  const want=B.intent&&!s.stop?B.intent.stop:null; el.querySelectorAll('.hand .c4').forEach(w=>{ const c=B.cards.find(x=>x.key===w.dataset.key); w.classList.toggle('g', !!want&&c&&c.t3===want); w.classList.toggle('held', F3.hold===w.dataset.key); });
+  el.querySelector('.hold').classList.toggle('on', !!F3.hold||!!F3.holding);
+  const end=el.querySelector('.end'); if (B.cards.length&&!B.turned&&!B.dead) end.classList.toggle('off', !F3.sel.length); }
+function f3Tap(key){ if (!F3||F3.busy) return; const B=F3.B; if (B.turned||B.dead) return;
+  if (F3.holding){ F3.hold=F3.hold===key?null:key; F3.holding=false; if (F3.sel.includes(key)) F3.sel=F3.sel.filter(k=>k!==key); f3Render(); return; }
+  if (F3.sel.length>=3) return toast('Three cards a night — tap a played card to take it back');
+  const w=F3.el.querySelector(`.hand .c4[data-key="${CSS.escape(key)}"]`), slot=F3.el.querySelector(`.sl[data-i="${F3.sel.length}"]`); if (!w||!slot) return;
+  if (F3.hold===key) F3.hold=null; F3.sel.push(key); slot.classList.remove('empty'); w.classList.remove('g','held','was'); w.onclick=()=>f3Untap(key); slot.appendChild(w); w.classList.add('land'); setTimeout(()=>w.classList.remove('land'),320);
+  try { hapHit('light'); } catch(e){} f3Refan(); f3Render(); }
+function f3Untap(key){ if (!F3||F3.busy) return; const w=F3.el.querySelector(`.sl .c4[data-key="${CSS.escape(key)}"]`); if (!w) return; F3.sel=F3.sel.filter(k=>k!==key);
+  const H=F3.el.querySelector('.hand'); w.onclick=()=>f3Tap(key); H.appendChild(w);
+  const ws=F3.sel.map(k=>F3.el.querySelector(`.sl .c4[data-key="${CSS.escape(k)}"]`)); F3.el.querySelectorAll('.sl').forEach((s,i)=>{ s.innerHTML=''; s.classList.toggle('empty', !ws[i]); if (ws[i]) s.appendChild(ws[i]); });
+  f3Refan(); f3Render(); }
+function f3HoldTap(){ if (!F3||F3.busy||F3.B.turned||F3.B.dead) return; if (F3.hold){ F3.hold=null; F3.holding=false; f3Render(); return toast('No card held'); }
+  F3.holding=!F3.holding; f3Render(); if (F3.holding) toast('Tap a card to keep for tomorrow'); }
+function f3Why(){ const I=F3&&F3.B.intent; if (!I) return; toast(I.k==='heal'?`Tonight it heals ${I.v}. Play a ${T3N[I.stop]} card to stop it.`:`Tonight it blocks: your hit is halved. Play a ${T3N[I.stop]} card to break it.`); }
+async function f3End(){ if (!F3||F3.busy) return; const B=F3.B; if (B.turned||B.dead||!B.cards.length||!F3.sel.length){ if (!F3.sel.length&&B.cards.length&&!B.turned&&!B.dead) return toast('Play at least one card'); return fightEnd(); }
+  F3.busy=true; const el=F3.el, s=p3Score(f3Cards(F3.sel),TODAY,B.intent), wait=ms=>new Promise(r=>setTimeout(r,ms)), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.querySelector('.end').classList.add('off');
+  if (!rm){ const chB=el.querySelector('.ch b'), ch=el.querySelector('.ch'), mu=el.querySelector('.mu'); chB.textContent='0'; let run=0;
+    for (const sl of el.querySelectorAll('.sl')){ const c=sl.querySelector('.c4'); if (!c) continue; c.classList.add('bump'); await wait(170); run+=+c.dataset.p; chB.textContent=run; ch.classList.remove('kick'); void ch.offsetWidth; ch.classList.add('kick'); c.classList.remove('bump'); await wait(90); }
+    if (s.mult>1){ el.querySelector('.lnk').classList.add('fire'); mu.classList.remove('kick'); void mu.offsetWidth; mu.classList.add('kick'); await wait(380); }
+    const foe=document.querySelector('#bt .bt-foe'); if (foe){ foe.classList.add('hitflash'); document.getElementById('bt').classList.add('shk4'); await wait(110); foe.classList.remove('hitflash'); foe.classList.add('recoil'); setTimeout(()=>foe.classList.remove('recoil'),400); }
+    const pp=document.createElement('b'); pp.className='pp4 big'; pp.textContent='−'+s.dmg; pp.style.left='290px'; pp.style.top='200px'; el.querySelector('.f3s').appendChild(pp);
+    const hn=el.querySelector('.hn'); el.querySelector('.hpre').style.width='0%'; el.querySelector('.hdm').style.opacity=0; hn.style.width=(Math.max(0,B.hp-s.dmg)/B.max*100)+'%'; el.querySelector('.hp4 .v').textContent=Math.max(0,Math.round(B.hp-s.dmg));
+    if (s.stop) el.querySelector('.int')?.classList.add('break'); try { hapHit(B.hp-s.dmg<=0?'kill':'hit'); } catch(e){} await wait(900); document.getElementById('bt')?.classList.remove('shk4'); }
+  const ok=p3Take(F3.sel, F3.hold); F3.busy=false; if (!ok) return toast('That night is already played');
+  fightStart(); }
+addEventListener('resize', ()=>{ try { f3Fit(); } catch(e){} });
+/* the seven type seals and effect icons (pixel art, drawn for the redesign) */
+const BADGES3={"Daction":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABUUlEQVR4Xo2UvUoDQRSFJ6tgkYCxUywSrPIagk2KoO12goWFD5InSGEh2KVds6KNIdj4DMFCYiHauUIsUoTIuXKGO7M3PweWZO/MfHPmzGWdW6PqTn2BZ928ijWBCz8/voPhg8M9ef+dFaV1QWEZgHrInuXvxdVZCehBgGgH3P2y1ZBF1+N3+b3pZR4MIN1tW0cDJAZQdKOBkDjSbizI9CkP9quddDyIrgJHSyH9voDyycSlwxefk3aVoBrfDvMQJwaEGtxn7rR9Lq+J7hHmAgGSd7t+UafZlBqPeVTb8mNgiCNLyEGOkaZ+GGDULSW6uXCk16Jwx/u7pbk6H7h5m879HDDEEUJms2kxoxiidfd4+5+RLuIWRl8/8lAWBG4YMhV0Nq8TvQE3Og+GqyFws7KzIUI0AIqdlBxBbAU6Q59YYi76olZ+RuLdLcDG2vTD9gdhWr1+hhyaGQAAAABJRU5ErkJggg==","Drest":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABTklEQVR4Xo2UP0sDQRTE10OwSOMJFiJWdpG0wcI2RQqJnyBIUvpZLFJYKmnszz+YIpVgIWlFu1QhpAgkNhZWyjyZZfZuvWTguMtm3+9m5z3OuRWqbG3/4Fq1byO2gYWz6TL4e28/td9f35+FumDhPwD1lD3bY/firAD0IEDUAd/eOO5Y0fD1xu7XV5kHA0h3m7GjAUIAdXR44t0ojDJH6oZOVIS8j1/8MmF0lWiBOvkYLe2iCOEac6IMpNkwC8uj9xA4A+Rt6Dzs/jFzrea57Ul0RpgLC/Kq1lNXazi7q8AIjlYm5kTI7s5BsD3R4dJjqZgPinnNFxO/BQxrP0KOtbRePbVjwoV2THU36P9lpIuEMQuI4bKL7BpDpoLJ1tmAUKSdu7xt+0KA4KZ0sgHEnOS7A+WdFBxBHAU6w5zExFy0UaWfkfzbY4C1te6H7RfZkKgeJHy6jQAAAABJRU5ErkJggg==","Dmoney":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABVUlEQVR4Xo2Uv0tCURTHb6+gwAaLhMRJ2psdGpqCpgJnQWgK/55wEgRn4RVREA0FDc0RbuIUCoo1GNUQxffI93LuD38ckKvvnft5n3vO8RmzIDLr2T98FuWtxBK4sf/27tzOF7bk9+fPR7DPuTALwLhJH+XrWe00AFoQINqAT9+t7MumQetF1sZFasEA0i6JHY0QAgjRNn6IkbbRkPbwIdhQzh06ZrRa05k+pD6+M6Pnrtkp7dkVcMAA0MeUo/ndQXIMAiiu0/TqOjUnx1VxSfSMsLB44vn2kZgg9Dq479jjMcAIiu3DdADyWpt2bbW44dxL9HChO5Pe0Gwe5CWJZtI9D/Lb+7YgMMQIReawMXzYLJPL2+a0RtoPXZg89aMwfRzYsMgMZ7LZTrSWRl/e/01DYDN3smmm7QCImQRGCI4CzTAnsWBddKPmvkb8OsQAS8eyL7Z//7XCJlTaSkQAAAAASUVORK5CYII=","Dmake":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABZElEQVR4XmNgIAC42QX+gzAhdYzYFMA0Pn/6HkVaUloQzP/68wOGPhQBXAbAwLYNB8HM5OwADAPhBoEMQXYBzPZ0O26wppmHvoLpuVM3wA0GGQhzHQs2r4EMgRmADmCuQQdMIAFk12AzBOaaL+cXwjHMdbDgQHERIUMYjvQwFK++x+Cgxo/dReixAwPILoEZ0huqBJfftGUDg79nApjPgpxGkMMFlyE8uZcxXAMyAxxG6ODWy+9gIVCYILsE2RAlkV8o2piQExfIFSBD9t/8B1cEChOQdzZffAsXAxly7w0bnA83A+S0FXMOgLOCj54QmP5/beP/IldpMA3LJiBaV5oLjEHsqIACePZB8RooscFcU5yfBXYhj2E8iktAAOQaWCDDANggkNOQExoobGCBDfIGDKMbsnH7AvwpG9kVMAALE3SXwADWTAvLT6B0gg2AXALzCVaDYACWttBtx2YA0YDYgg0AzcTNY6xrTaEAAAAASUVORK5CYII=","Dsocial":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABVUlEQVR4XmNgIAC42QX+gzAhdYzYFMA0Pn/6HkVaUloQzP/68wOGPhQBXAbAwLYNB8HM5OwADAPhBoEMQXYBzPZ0jUCwppk31oPpuVM3wA0GGQhzHRM2r8EMQTYABmCuwQpArvn05j8YwwIXRP8//B4vf8WcA/CIYEE2GeaSL3vuQ4SXv0Sw0fg8LooojgKHEcglIBrFoOUvsTufgYFh84P9DJF7Kxn8PRPAapZtmMDIhJxGYAFLKgCZgTWwYbZiAyDXYAMs0OgDew0WxTD/g8MKyYswL6EDkBlgF4HCBpbYHCUMwBgEwAZGisNdCAoXEFDiEYObtXH7AjAbxWugxLb/xQWwBLphyIbc+/IKHtAwgJKyYakWlOhgBsEMhrkE2RCQa/CmbJjLQIaAvAHzCjaXYLgIBGBJAeayTVsQ+QoZwMIFuRTAW4zAEhwMYDOAaEBswQYA80a6Ion1FF8AAAAASUVORK5CYII=","Dmind":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABW0lEQVR4XmNgIAC42QX+gzAhdYzYFMA0Pn/6HkVaUloQzP/68wOGPhQBXAbAwLYNB8HM5OwADAPhBoEMQXYBzHaV1CSwpjuz54HpuVM3wA0GGQhzHQs2r4EMgRkAAyKONnDXIBsGA0wgBrJrsBny4c4tFANhXgMZiBIRIM6nN//BsaOfUwSmicEr5hyAxyg4jECGgGhYuIDAjk+oMYYMPPggsefvmQCml22YwMiE7DRYuIAMWf6dAY5t2BjAmmFi6JaAzACHET6wUFyQgYcD4gIQGwTa12/G0MKEnLhgUYwM4l8ivIjMRgYgM8BhBHIaKAZgsQELI2w2g8DB+Dh4GG3cvgBsEEo6QjYMFqC4ACygYQAlZcMSGshlsAT45fFDFLN+3HkMNwTmGpACrCkb2WUcKrJgg0AGIEc5OsCaaWEu27QFka+QAcglIIAcUXiLEfRwwGYA0YDYgg0AESaytDPlfpgAAAAASUVORK5CYII=","Dwork":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABW0lEQVR4XpWUO0sDQRSFbxbBQotYGhv9B5aWWloE7dRGBAsLO8l/SGtjIShYhditrmhpRBB/hS9wbRSDj8JCVs5dz+ydZEzigcvsvL49c+fuivTRyHA5Q/RbVwot4Manx1dvenxiTPufX+2ufd7AXwDqNL7Qx/XNxS6gAwFiHfDtG0uTumn38E7b/Z3YgQGkuyh0NEAsgBDrJii4eXvONPC8tTqtLSJ7uXTBMbTNvZaGdxEE2YWE2DFAO2EEaY7gBC3z8pEmufO0KVJZLk5h+qOVqizMr+lcI94uRdYa8+Igv7CkUc+htm8ERjDZVknrVlZqV76zgCJbXPZ2qOrsVH5UOgoIjCHmxtYHBCeF6uHrFpGjswOdUxAFGIoMifyvvMqmK8DmZsrKuk/fPebNw7e7LbjpWdkAnl+3NSgALKRTwY+Wzo5Piu/KinmxF9XzN8KCo0KAgTXoj+0HduPNjua2DTMAAAAASUVORK5CYII=","Iaction":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAjklEQVR4XmNkQAPc7AL/0cVA4OvPD4wsyBIwhV/2bEZRz+PiC+bDFaMoXL4cLLn5wQOGyL3H4BqZQCxiFIIAWDEIgKze3N4ON8VXQQEshuwkRmSTYZqwOQPkQbDJIAZ6CCC7F0Me5O7/hw///5+V9X+Tl9d/EB89GFE8iB4C2GyEmwozDVfEYHgQq2lQAADtR1pQpmAnvwAAAABJRU5ErkJggg==","Irest":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAkUlEQVR4XmNgIAEwgtRyswv8R9bz9ecHDHGQGBNM0bVT78EYBmAGwMRAfCZkU+dO3IziKJDCy7sZ4BpYQLIwQXSgZSYIlgPRIAB3BjqAuRumEMQHm4wOQE4DScI0wACKyWZavigeAmmCYZAGRmRfgzwDArquqHaBnAKyBSU8QZ5BDpHepXFwXXDF2CIGBpDdDQDdkk8OC9U04wAAAABJRU5ErkJggg==","Imoney":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAi0lEQVR4XmNkgAJudoH/MDY6+PrzAyNIDEzAFK59fQBDYbCoA1gMpIERWeH0d7sY3py4yyBioQynM4Xc4BqYQLpAJmJTCNIIEofZiGEyOnix5xrDlewNYGEmmONBbgNZiQyQFcLUgQHI7SC849OF//4Puv6bz0kA83GGErIGbArBQYcMkE1CsZqmAACitlh//OzpQgAAAABJRU5ErkJggg==","Imake":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAjElEQVR4XmNkwAG42QX+o0sxYlMLU/jl/EK4NI9hPAMLumIUhUd6GIpX32NwUOMHK2NCVoxNYW+oEqblIIUg/P/axv//Z9n+L3KVBtMwcRQ/EKMQ7AxkXSA3gqzefPEt3PqvPz8gAgJmKtjqaxuxWw0zFaQYpBDZfdjCGW4qTCGuSAIBRmQTUNyGBQAAO9te4ZC9/IkAAAAASUVORK5CYII=","Isocial":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAhElEQVR4XmNkgAJudoH/MPbXnx8Y0fkgOSaQIEziy577YPXY+CAxFpAkTBHD8pcINggg8XlcFBnAimESKDSS+OYH+8E8JrggEQCuGKYbHSCLo/ga7PblL+HqQQoj91Zi2gkLlf+H3///n3Xj/yav6eAQQA5CFICsAZtCcGAjA2yRQRYAAJ/oTRSXaxwxAAAAAElFTkSuQmCC","Imind":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAbklEQVR4XmNgoBVgBBnMzS7wn5AFX39+YGSEKdzx6T1O9R58gmA5FhABUrj8O0LtVH4GBh4OQYb4lxADQPIgDUzoxi0UFwQrBAEQGwTa128G0xiKYaaBADIbBFDcDDMBHRyMj4MoJiU0CIUY+QAANqMllM+eXIYAAAAASUVORK5CYII=","Iwork":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAfElEQVR4XmNkQALc7AL/kfkg8PXnB0aYGJwBU/jl2Wa4eh4pX1QNIEUw/P/tYTgbJIbOZwFphZv2bAWKych8kC1gxWDwbAWc3nzgPoOvgyIKHwSY0D0EUhhZcoyBQSoCXQpTMchEsLNgNiEBuDNAJiJAO4apIMCILWzpDwCyjj7lBa+8vwAAAABJRU5ErkJggg==","Inoheal":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAu0lEQVR4XmNkQALc7AL/kfkg8PXnB8YDUgb/vd8+YGBBl/yy5wBciMfFgQGmEAQwFIPB8l0Mmx9cY9gqrMAAMhFmAws2q0GA78IFuEIQAKkDm4xsNcjUgxuWwRXC5EBOQjhj+S6IEx4gTPySXAV3EoqbQW70ZfjFwLN3G1gCpBAkhgJAbgHh/15RYBrMzur6v8krAc6HiTOBwvGLsxfCRKSgg4UCSA0IM4EEYFbDAIb1UMCI7CZcMQhTAwDqcGgKaeCTvQAAAABJRU5ErkJggg==","Ibig":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAiklEQVR4XmNkQAPc7AL/YUJff35gRJZmQubAFH65ORssjKwRBYAkQPj/g9X//2/SA9MwMZhCsMkoJl5qhshdasawgRGrQmSgV8vAo54KFgGbDHLj5jmlDJtPfUJRB+KDxGF+gJsMA2CJS81ghZHdH1A0syAHDzbfI8ujBB0hgFUxutthACWGCDkDABa7SrPEbzxXAAAAAElFTkSuQmCC","Ilink":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAUElEQVR4XmNgoBVg5GYX+E+s4Swghc+vLkBRL6mdgFWMAWTypzsb4KaD2CA8p1QDRQykDmwyCMA0rJpZwZA/6QXY5LB0BrAGkBgIkOTmoQgAYm0nr9HOvrQAAAAASUVORK5CYII="};
+/* the arena ledge under your cards, painted once per fight */
+function NF4T(dir) { const W = 195, H = 200, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+    let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; const px = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+    const TOP = 6, EDGE = 92; // surface rows TOP..EDGE, lip, then the front face
+    if (dir === 'C') { // the arena's own cave: rock ledge, gold, slime, torch-lit
+      const hsh = (x, y) => { let h = (x * 374761393 + y * 668265263) ^ 0x5bd1e995; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
+      const vn = (x, y, f) => { const X = Math.floor(x / f), Y = Math.floor(y / f), fx = x / f - X, fy = y / f - Y, sm = t => t * t * (3 - 2 * t);
+        const a = hsh(X, Y), b = hsh(X + 1, Y), c = hsh(X, Y + 1), d = hsh(X + 1, Y + 1); return a + (b - a) * sm(fx) + (c - a) * sm(fy) + (a - b - c + d) * sm(fx) * sm(fy); };
+      const BY = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+      const tone = (x, y, pal, lit) => { const n = vn(x, y, 14) * .6 + vn(x, y, 5) * .3 + vn(x, y, 2) * .1 + lit; const t = Math.max(0, Math.min(pal.length - 1.001, n * pal.length - .5 + (BY[y & 3][x & 3] / 16 - .5) * .9)); return pal[t | 0]; };
+      const TOPP = ['#2a1a12','#3e2819','#553722','#6e4a2c','#8a6038','#a87a48'], FACE = ['#1a100b','#24160e','#311f13','#3e2819'];
+      for (let y = TOP; y < EDGE; y++) for (let x = 0; x < W; x++) { const d = (y - TOP) / (EDGE - TOP), lx = Math.max(0, 1 - Math.hypot((x - 10) / 80, (y - 30) / 60)) * .28 + Math.max(0, 1 - Math.hypot((x - 185) / 70, (y - 40) / 60)) * .22;
+        px(x, y, 1, 1, tone(x, y, TOPP, -.12 + d * .14 + lx)); }
+      for (let k = 0; k < 9; k++) { let x = (rnd() * W) | 0, y = TOP + 6 + ((rnd() * (EDGE - TOP - 12)) | 0); for (let j = 0; j < 14 + rnd() * 16; j++) { px(x, y, 1, 1, '#1a0f0a'); px(x, y + 1, 1, 1, '#8a603866'); x += rnd() < .7 ? 1 : 0; y += rnd() < .45 ? (rnd() < .5 ? -1 : 1) : 0; } }
+      px(0, TOP - 3, W, 3, '#1a100b'); const fog = g.createLinearGradient(0, TOP, 0, TOP + 30); fog.addColorStop(0, '#0b0710c0'); fog.addColorStop(1, '#0b071000'); g.fillStyle = fog; g.fillRect(0, TOP, W, 30);
+      // rough lip
+      for (let x = 0; x < W; x++) { const t = (vn(x, 3, 6) * 4) | 0; px(x, EDGE - 1 + t - 2, 1, 4, tone(x, EDGE, ['#6e4a2c','#8a6038','#a87a48','#c49460'], .1)); px(x, EDGE + 2 + t, 1, 2, '#120a06'); }
+      for (let y = EDGE + 4; y < H; y++) for (let x = 0; x < W; x++) px(x, y, 1, 1, tone(x + 300, y, FACE, -.15 - (y - EDGE) / H * .3));
+      // gold: piles in the corners and a few loose coins
+      const coin = (x, y) => { px(x, y + 1, 5, 2, '#5a3a08'); px(x + 1, y, 3, 1, '#ffe070'); px(x, y + 1, 5, 1, '#f0b828'); px(x + 1, y + 1, 1, 1, '#fff6c0'); px(x, y + 2, 5, 1, '#b07818'); px(x + 1, y + 3, 3, 1, '#5a3a08'); };
+      const pile = (cx0, by, n) => { for (let row = 0; row < n; row++) { const w = n - row; for (let k = 0; k < w; k++) coin(cx0 - w * 2 + k * 4 + ((rnd() * 2) | 0), by - row * 2 - ((rnd() * 2) | 0)); } };
+      pile(10, 86, 5); pile(22, 88, 3); pile(178, 87, 6); pile(164, 89, 3); pile(146, 88, 2);
+      [[60, 84], [92, 86], [134, 72], [8, 40], [186, 30], [150, 16]].forEach(([x, y]) => coin(x, y));
+      // slime: a puddle and drips over the lip
+      const slime = (x, y, w) => { for (let i = 0; i < w; i++) { const hh = 1 + ((vn(x + i, y, 3) * 3) | 0); px(x + i, y, 1, hh, '#4fd02a'); px(x + i, y, 1, 1, '#a8ff70'); } };
+      slime(108, EDGE - 2, 22); slime(30, EDGE - 2, 10); slime(160, EDGE - 2, 14);
+      [[112, 14], [118, 22], [125, 9], [33, 12], [164, 18], [170, 8]].forEach(([x, l]) => { for (let y = 0; y < l; y++) { px(x, EDGE + 2 + y, 2, 1, y > l - 3 ? '#a8ff70' : '#3fb81f'); } px(x, EDGE + 2 + l, 2, 2, '#4fd02a'); });
+      for (let k = 0; k < 3; k++) { const x = 120 + k * 6, y = EDGE - 10 + k; px(x, y, 8, 2, '#2f8a18'); px(x + 1, y, 5, 1, '#6ae83a'); }
+      return cv;
+    }
+    if (dir === 'A') { // carved stone slab, torch-lit
+      const pal = ['#665346','#5c4b3f','#544438','#6b584a','#5f4d41'], cx = W / 2; const hs = [8, 10, 12, 14, 18, 24]; let y = TOP;
+      const sx = yy => .62 + .38 * (yy - TOP) / (EDGE - TOP);
+      hs.forEach((h, r) => { const st = r % 2 ? .5 : 0; for (let u = -3 + st; u < 4; u++) { const a = u / 3.2, b = (u + 1) / 3.2;
+          g.fillStyle = pal[(rnd() * pal.length) | 0]; g.beginPath(); g.moveTo(cx + a * W * .62 * sx(y), y); g.lineTo(cx + b * W * .62 * sx(y), y); g.lineTo(cx + b * W * .62 * sx(y + h), y + h); g.lineTo(cx + a * W * .62 * sx(y + h), y + h); g.fill();
+          g.strokeStyle = '#2a201b'; g.lineWidth = 1; g.beginPath(); g.moveTo(cx + b * W * .62 * sx(y) + .5, y); g.lineTo(cx + b * W * .62 * sx(y + h) + .5, y + h); g.stroke(); }
+        px(0, y, W, 1, '#7a6656'); px(0, y + h - 1, W, 1, '#2a201b'); y += h; });
+      for (let i = 0; i < 1400; i++) { const x = (rnd() * W) | 0, yy = TOP + ((rnd() * (EDGE - TOP)) | 0); px(x, yy, 1, 1, rnd() < .55 ? '#00000038' : '#ffffff14'); }
+      for (let i = 0; i < 26; i++) { const x = (rnd() * W) | 0, yy = TOP + 4 + ((rnd() * (EDGE - TOP - 8)) | 0); px(x, yy, 3, 1, '#2a201b'); px(x + 2, yy + 1, 2, 1, '#2a201b'); }
+      const fog = g.createLinearGradient(0, TOP, 0, EDGE); fog.addColorStop(0, '#0b0710b0'); fog.addColorStop(.5, '#0b071030'); fog.addColorStop(1, '#0b071000'); g.fillStyle = fog; g.fillRect(0, TOP, W, EDGE - TOP);
+      px(0, TOP - 3, W, 3, '#7a6656'); px(0, TOP - 3, W, 1, '#a08a72'); px(0, TOP, W, 1, '#2a201b');
+      px(0, EDGE, W, 5, '#8a7360'); px(0, EDGE, W, 1, '#c4a888'); px(0, EDGE + 5, W, 2, '#2a201b');
+      for (let y = EDGE + 7; y < H; y += 11) { const off = ((y / 11) | 0) % 2 ? 0 : 17; for (let x = -off; x < W; x += 34) { px(x, y, 34, 11, ['#3a2e28','#342923','#30261f'][(rnd() * 3) | 0]); px(x, y, 34, 1, '#4a3c33'); px(x + 33, y, 1, 11, '#1c1511'); px(x, y + 10, 34, 1, '#1c1511'); } }
+      for (let x = 8; x < W; x += 46) { px(x, EDGE + 2, 2, 2, '#e8c070'); } // brass studs on the lip
+    } else { // duel mat: leather with gold stitching
+      for (let y = TOP; y < EDGE; y++) for (let x = 0; x < W; x++) { const v = rnd(); px(x, y, 1, 1, v < .08 ? '#1d3530' : v < .16 ? '#29473f' : '#233e37'); }
+      px(0, TOP - 3, W, 3, '#3b2a1c'); px(0, TOP - 3, W, 1, '#5a4330');
+      const fog = g.createLinearGradient(0, TOP, 0, EDGE); fog.addColorStop(0, '#0b071090'); fog.addColorStop(1, '#0b071000'); g.fillStyle = fog; g.fillRect(0, TOP, W, EDGE - TOP);
+      const st = (x0, y0, x1, y1) => { for (let x = x0; x <= x1; x += 3) { px(x, y0, 2, 1, '#c9973a'); px(x, y1, 2, 1, '#c9973a'); } for (let y = y0; y <= y1; y += 3) { px(x0, y, 1, 2, '#c9973a'); px(x1, y, 1, 2, '#c9973a'); } };
+      st(3, TOP + 3, W - 4, EDGE - 4);
+      [[3, TOP + 3], [W - 8, TOP + 3], [3, EDGE - 8], [W - 8, EDGE - 8]].forEach(([x, y]) => { px(x, y, 5, 5, '#c9973a'); px(x + 1, y + 1, 3, 3, '#7a5418'); px(x + 2, y + 2, 1, 1, '#ffe08a'); });
+      px(0, EDGE, W, 5, '#4a3322'); px(0, EDGE, W, 1, '#7a5a3a'); px(0, EDGE + 5, W, 2, '#120c08');
+      for (let y = EDGE + 7; y < H; y++) for (let x = 0; x < W; x++) { const v = rnd(); px(x, y, 1, 1, v < .1 ? '#221812' : '#2a1e16'); }
+      for (let x = 0; x < W; x += 13) px(x, EDGE + 7, 7, H, '#00000018'); // wood planks
+    }
+    return cv; }
+

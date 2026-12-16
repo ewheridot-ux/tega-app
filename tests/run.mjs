@@ -699,6 +699,23 @@ const tbr = await page.evaluate(() => { const r = {}, keep = JSON.stringify(S.rp
   r.onBefore = Object.keys(perksOn(TODAY)).length > 0;
   S.rpg = JSON.parse(keep); _mVer++; commit({ skipXp: true }); return r; });
 ok('lean game: talents, classes, gear XP and stats stop from the saved cut-over day; past XP unchanged', Object.values(tbr).every(v => v === true), JSON.stringify(tbr));
+// b419: the nightly turn — draw 5, play up to 3, hold 1; pairs multiply; the intent heals or blocks unless its type is played; XP never moves
+const p3 = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), keep = JSON.stringify({ pf: R.pairsFrom || null, n3: R.n3 || null }), x0 = computeXP0();
+  R.pairsFrom = THIS_WEEK; R.n3 = {}; _mVer++; const B = wkBoss();
+  r.on = B.P3 && B.live && B.cards.length === Math.min(5, B.deck.filter(c => c.d <= TODAY).length) && B.cards.every(c => T3.includes(c.t3));
+  r.pairs = p3Mult(['action', 'rest']) === 2 && p3Mult(['action', 'action', 'rest']) === 3 && p3Mult(['money', 'mind', 'work']) === 2 && p3Mult(['work', 'work']) === 1;
+  const c = (t, n, d) => ({ t3: t, dmg: n, d: d || TODAY }), I = { k: 'block', v: 0, stop: 'money' };
+  r.block = p3Score([c('action', 10)], TODAY, I).dmg === 5 && p3Score([c('action', 10), c('money', 10)], TODAY, I).dmg === 20 && p3Score([c('action', 10, addDays(TODAY, -3))], TODAY, null).dmg === 5;
+  r.same = JSON.stringify(p3Draw(B, TODAY).map(c => c.key)) === JSON.stringify(wkBoss().cards.map(c => c.key));
+  document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove()); fightStart(); await w(300);
+  r.screen = !!document.querySelector('#f3 .hand') && document.querySelectorAll('#f3 .hand .c4').length === B.cards.length && !!document.querySelector('#bt.p3');
+  const K = B.cards.map(c => c.key); f3Tap(K[0]); if (K[1]) f3Tap(K[1]); await w(100); r.slots = document.querySelectorAll('#f3 .sl .c4').length === Math.min(2, K.length);
+  if (K[2]) { f3HoldTap(); f3Tap(K[2]); } const hp0 = B.hp, exp = p3Score(K.slice(0, 2).map(k => B.cards.find(c => c.key === k)), TODAY, B.intent).dmg;
+  const mm = window.matchMedia; window.matchMedia = q => ({ matches: true, addEventListener() {}, removeEventListener() {} }); await f3End(); window.matchMedia = mm; await w(200);
+  const A = wkBoss(); r.took = A.turned && Math.round(A.hp) === Math.max(0, Math.round(hp0 - exp)) && (!K[2] || R.n3[A.w][TODAY].h === K[2]) && !p3Take([K[3] || K[0]]);
+  r.xpSame = computeXP0() === x0; r.after = !!document.querySelector('#f3 .ban4') && document.querySelectorAll('#f3 .sl .c4').length === Math.min(2, K.length);
+  fightEnd(); const k0 = JSON.parse(keep); if (k0.pf) R.pairsFrom = k0.pf; else delete R.pairsFrom; if (k0.n3) R.n3 = k0.n3; else delete R.n3; _mVer++; commit({ skipXp: true }); return r; });
+ok('nightly turn: draw 5 (same hand all day), up to 3 played, hold 1; pairs multiply; BLOCK halves unless its type is played; old cards half; the screen plays a night; XP unchanged', Object.values(p3).every(v => v === true), JSON.stringify(p3));
 // b329: season branch — nodes are this quarter's KRs for the area; hitting all of them grafts a relic once (+1 point, +5% XP on that area's days from the day it's granted); XP never drops
 const sea = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ rpg: S.rpg, q: S.quarters[THIS_Q], wins: S.wins.length });
   const Q = S.quarters[THIS_Q] ||= { objectives: [] }; Q.objectives ||= []; const o = { id: 'tsea', track: 'fitness', text: 'test', krs: [{ id: 'k1', text: 'Gym 10', target: 10, current: 3, unit: '' }, { id: 'k2', text: 'Stretch 5', target: 5, current: 5, unit: '' }] };

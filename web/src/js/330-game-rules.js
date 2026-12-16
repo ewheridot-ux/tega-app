@@ -2,7 +2,7 @@
    Every log in the app is an action with an area and a power (the action table below). XP is paid by the action itself (unchanged);
    the card is the action's second life: you play it against this week's villain. Money goals are money quests, not bosses. */
 const RULES={ dailyP:3, checkinP:2, closeP:2, winP:4, mainP:15, weeklyP:10, sideP:{S:5,M:15,B:40}, gymP:12, prP:5, deadlineP:10, castP:8, optP:10, jobP:35,
-  hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, healPct:.05, armorMax:8, brokenX:2, mainHp:1.1, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
+  hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, p3Hp:.36, healPct:.05, armorMax:8, brokenX:2, mainHp:1.1, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
 const YEAR_BOSS={n:'The Old Year', ic:'⌛', c:'#ffd36b', t:'Everything you said you would do'};
 function areaOfTrack(t){ const a=AREAS.find(x=>(x.tracks||[x.track]).includes(t)); return a?a.k:'MIND'; }
 function areaOf(k){ return AREAS.find(a=>a.k===k)||AREAS[AREAS.length-1]; }
@@ -50,6 +50,7 @@ function wkVillainArea(w){ return rpgC('wva:'+w,()=>{ const pick=S.weeks?.[w]?.v
   return best?best[0]:'WIS'; }); }
 function wkBoss(w){ w=w||THIS_WEEK; return rpgC('wk:'+w,()=>{ const m=weekMonday(w), end=addDays(m,6); if (end<WEEKLY_START) return {none:1, w, m, end, dead:false};
   const V=villain(wkVillainArea(w)), area=V.area, prev=weekShift(w,-1), pb=addDays(weekMonday(prev),6)>=WEEKLY_START?wkBoss(prev):null, esc=!!(pb&&!pb.dead&&pb.st===V.st);
+  if (p3On(w)) return wkBoss3(w,V,pb);   /* b419: the nightly turn — see 343-fight3.js */
   /* b385: from the week this ships, the villain has one rule per action: weekly QUESTS break its ARMOR, TOP 3 deal the DAMAGE, and everything else you log CHARGES your hits.
      When the last plate breaks it's BROKEN and Top 3 hit ×2. Weeks before stay on the old rules so no past win (or its XP) ever changes. */
   const NEW=w>=(R_().armorFrom ||= weekShift(THIS_WEEK,1));   /* starts next Monday, so a week in progress never changes */
@@ -220,8 +221,8 @@ function fightStart(last){ pxNeed(); const B=wkBoss(); if (B.none) return wkFigh
     ${fly?`<div class="bt-fly">${btCard(fly,0,1,B)}</div>`:''}
     <div class="bt-btns">${heal&&!B.dead&&!(R_().blocks||{})[addDays(TODAY,-1)]?`<button class="bt-b ${pxc('ui_btn_dark')} y" onclick="btBlock()">BLOCK</button>`:B.dead?`<button class="bt-b ${pxc('ui_btn_dark')} y" onclick="fightEnd();go('city')">TROPHY</button>`:H.length?`<button class="bt-b ${pxc('ui_btn_dark')} y" onclick="wkPlayAll()">PLAY ALL${H.length>1?` <small class="num">−${all}</small>`:''}</button>`:`<button class="bt-b ${pxc('ui_btn_dark')} y" onclick="fightEnd();go('${go0}')">EARN CARDS</button>`}<button class="bt-b ${pxc('ui_btn_dark')}" onclick="shopOpen()">BAG</button><button class="bt-b ${pxc('ui_btn_dark')}" onclick="fightEnd()">RUN</button></div></div>`;
   let m=document.getElementById('bt'); if (!m){ m=document.createElement('div'); m.id='bt'; m.className='modal bt-m'; document.body.appendChild(m); }
-  m.innerHTML=html; btFit(); btSeen(B); }
-function fightEnd(){ document.getElementById('bt')?.remove(); try { render(); } catch(e){} }
+  m.innerHTML=html; btFit(); btSeen(B); if (B.P3) f3Mount(B); }
+function fightEnd(){ document.getElementById('f3')?.remove(); F3=null; document.getElementById('bt')?.remove(); try { render(); } catch(e){} }
 /* the versus intro on Today — settled most of the time; it plays once when a new villain shows up (Monday) and as the swoosh into the fight */
 function vsHtml(B, play){ const lv=levelFor(computeXP()), sky=meSky(), n=wkHand(B).length, ar=arenaKey(B);
   return `<div class="vs ${play?'play':''} ${B.dead?'dead':''}" role="button" tabindex="0" onclick="vsFight()" aria-label="Fight ${esc(B.n)}, ${Math.round(B.hp)} of ${B.max} HP">
