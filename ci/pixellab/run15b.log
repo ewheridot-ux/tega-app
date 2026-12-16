@@ -1,14 +1,11 @@
-balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1076.05,"total":2719.5}}
-scene place_shop (200, 400) 1
-scene place_hall (200, 400) 1
-image ic_sushi (32, 32) 1
-image ic_sneaker (32, 32) 1
-image ic_spa (32, 32) 1
-image ic_ticket (32, 32) 1
-image ic_coffee (32, 32) 1
-image ic_gamepad (32, 32) 1
-image ic_scroll (32, 32) 1
-image ic_banner (32, 32) 1
-image ic_frame (32, 32) 1
-image ic_star (32, 32) 1
-balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1036.05,"total":2719.5}}
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1036.05,"total":2719.5}}
+image st_keeper (64, 64) 1
+image st_fog (64, 64) 1
+scene st_newyear (200, 400) 1
+scene st_frost (200, 400) 1
+scene st_p_iron (128, 96) 4
+scene st_p_archive (128, 96) 4
+scene st_p_vault (128, 96) 4
+scene st_p_garden (128, 96) 4
+scene st_p_city (128, 96) 4
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":954.05,"total":2719.5}}
