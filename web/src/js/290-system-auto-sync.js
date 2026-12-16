@@ -147,7 +147,7 @@ function zoneHud(k){ try { const A=areaInfo(k); if (!A) return ''; const span=A.
   const bk=(()=>{ for (let t=Math.min(5,Math.max(1,A.lvl)); t>=1; t--){ const x=hqK(A.track+'_'+t); if (x) return x; } return null; })(), st=(AREAS.find(a=>a.k===k)||{}).st||'', next=A.toNext>0?A.toNext:0;   /* b360: canvas ZoneA — the zone's own building grows with its level */
   return `<div class="zhud za sec td1" style="--c:${A.c}" data-zone="${k}">
     <button class="zh-top" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its page">
-      <div class="za-tags"><b class="za-n">${esc(A.k)}</b><span class="za-r">${esc(String(rank).toUpperCase())} · LV <span class="num">${A.lvl}</span></span></div>
+      <div class="za-tags"><b class="za-n">${esc(areaShort(k))}</b><span class="za-r">${esc(String(rank).toUpperCase())} · LV <span class="num">${A.lvl}</span></span></div>
       ${bk&&PXT[bk]?`<img class="za-b" src="${PXT[bk].src}" alt="">`:''}
       <div class="za-st"><span></span><small>${next?`${next} to next rank`:'top rank'}</small></div>
       <div class="zh-bar"><u style="width:${Math.round(got/span*100)}%"></u></div>

@@ -5147,6 +5147,16 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .mods-n span{font:14px var(--f-body);color:var(--c-text-soft);border-left:3px solid var(--c);padding-left:8px}
 @media (prefers-reduced-motion:reduce){.mods-t i{transition:none}}
 @layer override{ .mods-t{border-radius:14px !important;min-height:0 !important;box-shadow:none !important} }
+/* b427: Gigs and Projects */
+.gg-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}
+.gg-st div{background:var(--c-ink);border:1px solid var(--c-line);border-radius:10px;padding:8px 10px}
+.gg-st b{display:block;font:26px var(--f-num);color:var(--c-gold)}.gg-st small{color:var(--c-text-soft);font:12px var(--f-body)}
+.gg-f{display:grid;gap:8px}.gg-f2{display:grid;grid-template-columns:1fr 76px auto;gap:8px}
+.gg-r{display:flex;align-items:center;gap:6px;padding:10px 0;border-top:1px solid var(--c-line)}
+.gg-r:first-of-type{border-top:0}.gg-t{flex:1;min-width:0}
+.gg-t b{display:block;font:15px var(--f-body);color:var(--c-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gg-t small{color:var(--c-text-soft);font:13px var(--f-body)}.gg-done .gg-t b{color:var(--c-good)}
+.pj-b{display:flex;gap:8px;margin:10px 0 8px}.pj-s{display:flex;gap:8px;align-items:center}.pj-s .inp{flex:1;min-width:0}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -5161,7 +5171,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b426';
+const BUILD='b427';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -5475,6 +5485,7 @@ function computeXP0(){
   xp += questXP();
   xp += rpgExtraXP();
   xp += datumXP();
+  try { xp += gigXP(); } catch(e){}   // b427
   try { const H=ensureHustle(); xp += Math.round(H.log.reduce((a,l)=>a+(+l.mins||0),0)/60*10) + H.ships.length*40; } catch(e){}
   try { for (const x of ((S.learn||{}).subjects||[])) if (x.kind==='project' && x.link!=='hustle') xp += Math.round((x.log||[]).reduce((a,l)=>a+(+l.mins||0),0)/60*10) + (x.ships||[]).length*40; } catch(e){}   // b317: every Learning project earns like the old hustle
   xp += gymXP();
@@ -14407,7 +14418,7 @@ function zoneHud(k){ try { const A=areaInfo(k); if (!A) return ''; const span=A.
   const bk=(()=>{ for (let t=Math.min(5,Math.max(1,A.lvl)); t>=1; t--){ const x=hqK(A.track+'_'+t); if (x) return x; } return null; })(), st=(AREAS.find(a=>a.k===k)||{}).st||'', next=A.toNext>0?A.toNext:0;   /* b360: canvas ZoneA — the zone's own building grows with its level */
   return `<div class="zhud za sec td1" style="--c:${A.c}" data-zone="${k}">
     <button class="zh-top" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its page">
-      <div class="za-tags"><b class="za-n">${esc(A.k)}</b><span class="za-r">${esc(String(rank).toUpperCase())} · LV <span class="num">${A.lvl}</span></span></div>
+      <div class="za-tags"><b class="za-n">${esc(areaShort(k))}</b><span class="za-r">${esc(String(rank).toUpperCase())} · LV <span class="num">${A.lvl}</span></span></div>
       ${bk&&PXT[bk]?`<img class="za-b" src="${PXT[bk].src}" alt="">`:''}
       <div class="za-st"><span></span><small>${next?`${next} to next rank`:'top rank'}</small></div>
       <div class="zh-bar"><u style="width:${Math.round(got/span*100)}%"></u></div>
@@ -15618,6 +15629,7 @@ function actionsIn(a,b){ return rpgC('act:'+a+'|'+b,()=>{ const E=[], P=RULES, a
   try { for (const h of cardHits()) add(h.d, 'Debt paid '+money0(h.amt), Math.min(40, 10+Math.round(h.amt/50)), 'MONEY', h.amt>=500, 'debt'); } catch(e){}
   try { for (const e of liveE()){ if (e.t==='job') add(e.start, 'Booked: '+(e.c||'job'), P.jobP, 'MODEL', 1, 'booking'); else if (e.t==='option') add(e.start, 'Option'+(e.c?': '+e.c:''), P.optP, 'MODEL');
     else if (['casting','fitting','test','selftape','digitals'].includes(e.t)) add(e.start, (e.t==='casting'?'Casting':e.t[0].toUpperCase()+e.t.slice(1))+(e.c?': '+e.c:''), P.castP, 'MODEL'); } } catch(e){}
+  try { gigActs(add, P); } catch(e){}   // b427: Gigs, the general work area
   try { for (const x of S.dl||[]) if (x.done) add(x.done, x.text||'Deadline', P.deadlineP, areaOfTrack({datum:'grillz',money:'financial',tax:'financial'}[x.type]||x.track||x.type), 0, 'deadline'); } catch(e){}
   return E.sort((x,y)=>y.d.localeCompare(x.d)); }); }
 function cardKind(l,area){ l=String(l||''); return /bomb/i.test(l)?'bomb':/^(Lesson|Quiz|Taught|Proof)|flashcard/i.test(l)?'lesson':/^Bench|Delivered|→/.test(l)?'bench':/^(Post|Idea|Art|Guitar)/.test(l)?'post':/^(Met |Hangout|Called)/.test(l)||area==='SOCIAL'?'hangout':area==='BODY'?'gym':/review/i.test(l)?'weekly':/^(Paid|Shipped)/.test(l)?'paid':'daily'; }
@@ -17403,9 +17415,9 @@ async function hallMount(){ try { await MAPZ.scene('hlz', 300, async ({place, K}
 // The game works for anyone. What is only Tega's (Modeling, Datum, the bank feed, Gmail/Instagram, Tega Plan) is a plug-in:
 // on by default where its data is there (so this phone keeps everything), off for a fresh player. Off hides it everywhere.
 const MODS=[
-  {id:'modeling', n:'Modeling',          d:'Castings, bookings and agencies, with booking emails read for you', area:'MODEL', view:'model',
+  {id:'modeling', n:'Modeling',          d:'Castings, bookings and agencies, with booking emails read for you. Off: your work area is Gigs', area:'MODEL', view:'model', alt:'Gigs',
     has:()=>!!S.model && Object.keys(S.model).length>0},
-  {id:'datum',    n:'Datum',             d:'Your grillz and CAD shop: orders, makes and money in', area:'DATUM', view:'datum',
+  {id:'datum',    n:'Datum',             d:'Your grillz and CAD shop: orders, makes and money in. Off: your craft area is Projects', area:'DATUM', view:'datum', alt:'Projects',
     has:()=>!!S.datum && Object.keys(S.datum).length>0},
   {id:'bank',     n:'Bank feed',         d:'Balances and spending pulled from your bank every 3 hours',
     has:()=>!!(S.money?.budget?.syncedAt || (S.money?.budget?.txns||[]).length)},
@@ -17414,28 +17426,74 @@ const MODS=[
   {id:'plan',     n:'Plan with Tega',    d:'Talk the week through and add what comes out of it', open:'tegaPlanOpen()',
     has:()=>true}];
 function modOn(id){ const M=MODS.find(m=>m.id===id); if (!M) return true; const v=S?.mods?.[id]; if (v!=null) return !!v; try { return !!M.has(); } catch(e){ return false; } }
-function areaOn(k){ const M=MODS.find(m=>m.area===k); return !M || modOn(M.id); }
+function areaOn(k){ return true; }   // b427: an area never disappears — with its plug-in off it runs its general version (Gigs, Projects)
+function areaMod(k){ return MODS.find(m=>m.area===k&&m.alt)||null; }
 function viewOn(v){ const a=(typeof AREA_VIEW!=='undefined')?AREA_VIEW[v]:null; return !a || areaOn(a); }
 function modSet(id,on){ (S.mods ||= {})[id]=!!on;
   commit({skipXp:true}); modsOpen(); if (!viewOn(view)) go('map'); }
 
 /* areas are yours to name: the label changes everywhere the area is shown; the area itself (and its XP) stays */
-function areaName(k){ const n=S?.areaNames?.[k]; const A=AREAS.find(x=>x.k===k); return (n&&String(n).trim()) || (A?A.n:k); }
+function areaName(k){ const n=S?.areaNames?.[k]; const A=AREAS.find(x=>x.k===k); const M=areaMod(k); return (n&&String(n).trim()) || (M&&!modOn(M.id)?M.alt:(A?A.n:k)); }
 function areaRename(k){ const A=AREAS.find(x=>x.k===k); if (!A) return; const el=document.getElementById('mods-an-'+k); const v=String(el?el.value:'').trim().slice(0,18);
-  (S.areaNames ||= {}); if (!v || v===A.n) delete S.areaNames[k]; else S.areaNames[k]=v; commit({skipXp:true}); toast?.(v?`Renamed to ${v}`:`Back to ${A.n}`); }
+  (S.areaNames ||= {}); if (!v || v===A.n || v===areaMod(k)?.alt) delete S.areaNames[k]; else S.areaNames[k]=v; commit({skipXp:true}); toast?.(v?`Renamed to ${v}`:`Back to ${A.n}`); }
 
 function modsOpen(){
   const row=M=>{ const on=modOn(M.id); return `<div class="mods-r${on?' on':''}"><div><b>${esc(M.n)}</b><small>${esc(M.d)}</small></div>
     ${on&&M.open?`<button class="btn ghost sm" onclick="gSheetClose();${M.open}">Open</button>`:''}
     <button class="mods-t" role="switch" aria-checked="${on}" aria-label="${esc(M.n)}" onclick="modSet('${M.id}',${!on})"><i></i></button></div>`; };
-  const names=AREAS.filter(a=>areaOn(a.k)).map(a=>`<label class="mods-n"><span style="--c:${a.c}">${esc(a.n)}</span>
-    <input id="mods-an-${a.k}" class="inp" maxlength="18" value="${esc(S?.areaNames?.[a.k]||'')}" placeholder="${esc(a.n)}" onchange="areaRename('${a.k}')"></label>`).join('');
+  const names=AREAS.map(a=>{ const M=areaMod(a.k), base=M&&!modOn(M.id)?M.alt:a.n; return `<label class="mods-n"><span style="--c:${a.c}">${esc(base)}</span>
+    <input id="mods-an-${a.k}" class="inp" maxlength="18" value="${esc(S?.areaNames?.[a.k]||'')}" placeholder="${esc(base)}" onchange="areaRename('${a.k}')"></label>`; }).join('');
   gSheet(`<h2 class="g-sh-t">Plug-ins</h2><small class="sub">Extras that connect your own life to the game. Turning one off hides it; nothing is deleted.</small>
     <div class="mods-l">${MODS.map(row).join('')}</div>
     <h3 class="mods-h">Your areas</h3><small class="sub">Call them what they are in your life.</small><div class="mods-ns">${names}</div>`);
   document.querySelector('#g-sheet .g-sheet')?.classList.add('mods-sheet'); }
 function modsCard(){ const n=MODS.filter(m=>modOn(m.id)).length;
   return `<div class="card sec"><div class="hdr"><h2>Plug-ins</h2><span class="sub">${n} of ${MODS.length} on</span></div><button class="btn ghost sm" onclick="modsOpen()">Plug-ins & area names ›</button></div>`; }
+
+/* ===================== b427: the general versions — Gigs (work) and Projects (craft) ===================== */
+// Gigs: any paid work you chase, lead → pitched → booked → done. Each step is a card for the night and XP, like a casting or a booking.
+const GIG_ST=[['lead','Lead','Pitched'],['pitched','Pitched','Booked'],['booked','Booked','Done'],['done','Done','']];
+const GIG_XP={pitched:10, booked:40, done:25};
+function gigsL(){ return ((S.gigs ||= {list:[]}).list ||= []); }
+function gigXP(){ let x=0; for (const g of gigsL()) for (const [k,v] of Object.entries(GIG_XP)) if (g.at?.[k] && g.at[k]>=GAME_START) x+=v; return x; }
+function gigActs(add, P){ for (const g of gigsL()){ const at=g.at||{}, t=String(g.t||'gig');
+  if (at.pitched) add(at.pitched, 'Pitched: '+t, P.castP, 'MODEL', 0, 'outreach');
+  if (at.booked) add(at.booked, 'Booked: '+t, P.jobP, 'MODEL', 1, 'booking');
+  if (at.done) add(at.done, 'Delivered: '+t, P.castP, 'MODEL', 0, 'bench'); } }
+function gigAdd(ev){ ev.preventDefault(); const f=ev.target, t=f.t.value.trim(); if (!t) return false;
+  gigsL().unshift({id:uid(), t:t.slice(0,40), who:f.who.value.trim().slice(0,30), amt:Math.max(0,+f.amt.value||0), st:'lead', at:{lead:TODAY}}); commit(); toast('Gig added'); return false; }
+function gigNext(id){ const g=gigsL().find(x=>x.id===id); if (!g) return; const i=GIG_ST.findIndex(s=>s[0]===g.st); if (i<0||i>=GIG_ST.length-1) return;
+  const n=GIG_ST[i+1][0]; g.st=n; (g.at ||= {})[n]=TODAY; commit(); toast(n==='booked'?`Booked: ${g.t}`:n==='done'?`Done: ${g.t}`:`Pitched: ${g.t}`); if (n==='booked'||n==='done') try { confetti(); } catch(e){} }
+function gigBack(id){ const g=gigsL().find(x=>x.id===id); if (!g) return; const i=GIG_ST.findIndex(s=>s[0]===g.st); if (i<=0) return; delete g.at[g.st]; g.st=GIG_ST[i-1][0]; commit(); }
+function gigDel(id){ const L=gigsL(), i=L.findIndex(x=>x.id===id); if (i<0) return; const [g]=L.splice(i,1); commit(); toast(`Removed ${g.t}`); }
+function vGigs(){ const L=gigsL(), [qs]=qRange(THIS_Q), inQ=k=>L.filter(g=>(g.at?.[k]||'')>=qs).length;
+  const stat=`<div class="gg-st">${[['pitched','Pitched'],['booked','Booked'],['done','Done']].map(([k,l])=>`<div><b class="num">${inQ(k)}</b><small>${l} this quarter</small></div>`).join('')}</div>`;
+  const row=g=>{ const s=GIG_ST.find(x=>x[0]===g.st)||GIG_ST[0];
+    return `<div class="gg-r gg-${g.st}"><div class="gg-t"><b>${esc(g.t)}</b><small>${esc([g.who, g.amt?money0(g.amt):''].filter(Boolean).join(' · '))}</small></div>
+      ${s[2]?`<button class="btn sm" onclick="gigNext('${g.id}')">${s[2]}</button>`:''}${g.st!=='lead'?`<button class="btn ghost sm" aria-label="Move ${esc(g.t)} back a step" onclick="gigBack('${g.id}')">↩</button>`:''}
+      <button class="btn ghost sm" aria-label="Remove ${esc(g.t)}" onclick="gigDel('${g.id}')">✕</button></div>`; };
+  const groups=GIG_ST.map(([k,l])=>{ const G=L.filter(g=>g.st===k).slice(0,k==='done'?8:40); return G.length?`<div class="card sec"><div class="hdr"><h2>${l}</h2><span class="sub">${L.filter(g=>g.st===k).length}</span></div>${G.map(row).join('')}</div>`:''; }).join('');
+  return `<div class="card sec"><div class="hdr"><h2>${esc(areaName('MODEL'))}</h2><span class="sub">paid work you chase</span></div>${stat}
+    <form class="gg-f" onsubmit="return gigAdd(event)"><input name="t" class="inp" placeholder="New gig (what is it?)" maxlength="40" required><div class="gg-f2"><input name="who" class="inp" placeholder="Who for" maxlength="30"><input name="amt" class="inp" inputmode="decimal" placeholder="$" aria-label="Pay"><button class="btn">Add</button></div></form></div>
+    ${groups||'<div class="card sec"><div class="empty">Add the first gig you want. Pitching it is a card tonight.</div></div>'}`; }
+
+// Projects: anything you make, by sessions and ships. Uses the Learning projects (same data), so nothing is counted twice.
+function projL(){ return lrSubs().filter(x=>x.kind==='project'); }
+function pjLog(id,mins){ const x=projL().find(z=>z.id===id); if (!x) return; projStore(x).log.push({id:uid(), d:TODAY, mins}); commit(); toast(`${x.icon||'🛠'} ${fmtMins(mins)} on ${x.name}`); }
+function pjShip(ev,id){ ev.preventDefault(); const t=ev.target.t.value.trim(), x=projL().find(z=>z.id===id); if (!t||!x) return false; projStore(x).ships.push({id:uid(), d:TODAY, text:t.slice(0,60)}); commit(); try { confetti(); } catch(e){} toast('Shipped'); return false; }
+function pjNew(ev){ ev.preventDefault(); const n=ev.target.n.value.trim(); if (!n) return false; lrSubs().push({id:'s'+uid(), name:n.slice(0,24), icon:'🛠', kind:'project', log:[], ships:[], income:[]}); commit(); toast(`New project: ${n}`); return false; }
+function vProjects(){ const [qs]=qRange(THIS_Q), P=projL();
+  const card=x=>{ const s=projStore(x), h=(s.log||[]).filter(l=>l.d>=qs).reduce((a,l)=>a+(+l.mins||0),0), sh=(s.ships||[]).filter(l=>l.d>=qs).length, last=(s.ships||[]).slice(-1)[0];
+    return `<div class="card sec pj"><div class="hdr"><h2>${esc(x.icon||'🛠')} ${esc(x.name)}</h2><span class="sub">${fmtMins(h)||'0m'} · ${sh} shipped this quarter</span></div>
+      ${last?`<small class="sub">Last shipped: ${esc(last.text)}</small>`:''}
+      <div class="pj-b"><button class="btn sm" onclick="pjLog('${x.id}',30)">+30 min</button><button class="btn sm" onclick="pjLog('${x.id}',60)">+1 hour</button></div>
+      <form class="pj-s" onsubmit="return pjShip(event,'${x.id}')"><input name="t" class="inp" placeholder="Finished something? Name it" maxlength="60"><button class="btn ghost sm">Shipped</button></form></div>`; };
+  return `<div class="card sec"><div class="hdr"><h2>${esc(areaName('DATUM'))}</h2><span class="sub">things you make</span></div>
+    <form class="pj-s" onsubmit="return pjNew(event)"><input name="n" class="inp" placeholder="New project" maxlength="24" required><button class="btn">Start</button></form></div>
+    ${P.map(card).join('')||'<div class="card sec"><div class="empty">Start a project. Every session is a card tonight.</div></div>'}`; }
+
+// the work and craft pages run their general version while the plug-in is off
+{ const m0=vModel, d0=vDatum; vModel=function(){ return modOn('modeling')?m0():vGigs(); }; vDatum=function(){ return modOn('datum')?d0():vProjects(); }; }
 /* ===================== b230: night yoga · body weight trend · weekly sets per muscle · ARISE weekly dungeon ===================== */
 // --- poses: [id, name, seconds, both sides?, cue, emoji, areas]
 const YOGA=[

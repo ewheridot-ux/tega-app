@@ -41,6 +41,7 @@ function computeXP0(){
   xp += questXP();
   xp += rpgExtraXP();
   xp += datumXP();
+  try { xp += gigXP(); } catch(e){}   // b427
   try { const H=ensureHustle(); xp += Math.round(H.log.reduce((a,l)=>a+(+l.mins||0),0)/60*10) + H.ships.length*40; } catch(e){}
   try { for (const x of ((S.learn||{}).subjects||[])) if (x.kind==='project' && x.link!=='hustle') xp += Math.round((x.log||[]).reduce((a,l)=>a+(+l.mins||0),0)/60*10) + (x.ships||[]).length*40; } catch(e){}   // b317: every Learning project earns like the old hustle
   xp += gymXP();

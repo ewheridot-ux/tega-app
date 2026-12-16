@@ -1424,4 +1424,14 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .mods-n span{font:14px var(--f-body);color:var(--c-text-soft);border-left:3px solid var(--c);padding-left:8px}
 @media (prefers-reduced-motion:reduce){.mods-t i{transition:none}}
 @layer override{ .mods-t{border-radius:14px !important;min-height:0 !important;box-shadow:none !important} }
+/* b427: Gigs and Projects */
+.gg-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}
+.gg-st div{background:var(--c-ink);border:1px solid var(--c-line);border-radius:10px;padding:8px 10px}
+.gg-st b{display:block;font:26px var(--f-num);color:var(--c-gold)}.gg-st small{color:var(--c-text-soft);font:12px var(--f-body)}
+.gg-f{display:grid;gap:8px}.gg-f2{display:grid;grid-template-columns:1fr 76px auto;gap:8px}
+.gg-r{display:flex;align-items:center;gap:6px;padding:10px 0;border-top:1px solid var(--c-line)}
+.gg-r:first-of-type{border-top:0}.gg-t{flex:1;min-width:0}
+.gg-t b{display:block;font:15px var(--f-body);color:var(--c-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gg-t small{color:var(--c-text-soft);font:13px var(--f-body)}.gg-done .gg-t b{color:var(--c-good)}
+.pj-b{display:flex;gap:8px;margin:10px 0 8px}.pj-s{display:flex;gap:8px;align-items:center}.pj-s .inp{flex:1;min-width:0}
 /* @css-insert: new style blocks go right above this line */

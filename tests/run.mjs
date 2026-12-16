@@ -770,17 +770,21 @@ const st5 = await page.evaluate(async () => { const w = ms => new Promise(r => s
   go('today'); render(); await w(900); r.keeper = !!document.querySelector('.camp .z-keep');
   R.story = JSON.parse(keep) || { road: {}, seen: {} }; _mVer++; commit({ skipXp: true }); return r; });
 ok('Story: crossroads with five roads (one suggested), walking a road saves it and gives its relic that year, the season chapter opens once, the Keeper waits at Camp', Object.values(st5).every(v => v === true), JSON.stringify(st5));
-// b426: personal modules are plug-ins — off hides the area from Map and its page; area names are the player's own
-const plg = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, keepM = JSON.stringify(S.mods || null), keepN = JSON.stringify(S.areaNames || null);
+// b426/b427: personal modules are plug-ins — off, the area runs its general version (Gigs, Projects); area names are the player's own
+const plg = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, keep = JSON.stringify({ m: S.mods || null, n: S.areaNames || null, g: S.gigs || null, l: S.learn || null });
   r.defaults = MODS.length === 5 && modOn('plan') && typeof modOn('modeling') === 'boolean';
-  S.mods = { ...(S.mods || {}), modeling: true }; _mVer++; go('map'); render(); await w(900); const flags = () => [...document.querySelectorAll('.camp .z-flag')].map(e => e.getAttribute('aria-label') || '').join('|');
-  const on = flags(); S.mods.modeling = false; _mVer++; render(); await w(900); const off = flags();
-  r.hidden = !areaOn('MODEL') && !vMap().includes("go('model')") && off.length < on.length;
-  location.hash = 'model'; await w(400); render(); await w(300); r.redirect = view === 'map';
-  S.mods.modeling = true; _mVer++; S.areaNames = { BODY: 'Dance' }; _mVer++; r.named = areaInfo('BODY').n === 'Dance' && areaShort('BODY') === 'DANCE' && areaInfo('MODEL') && viewOn('model');
+  const xp0 = computeXP(); S.mods = { ...(S.mods || {}), modeling: false, datum: false }; _mVer++;
+  r.names = areaInfo('MODEL').n === 'Gigs' && areaInfo('DATUM').n === 'Projects' && areaOn('MODEL') && viewOn('model');
+  go('model'); render(); await w(500); r.gigsPage = !!document.querySelector('#view .gg-f');
+  const f = document.querySelector('#view .gg-f'); f.t.value = 'Brand shoot'; f.who.value = 'Acme'; f.amt.value = '600'; f.requestSubmit(); await w(200);
+  const g = gigsL()[0]; gigNext(g.id); gigNext(g.id); await w(100); const acts = actionsIn(addDays(TODAY, -1), TODAY).map(e => e.l);
+  r.gigFlow = g.st === 'booked' && acts.includes('Pitched: Brand shoot') && acts.includes('Booked: Brand shoot') && computeXP() >= xp0 + 50;
+  go('datum'); render(); await w(500); const pf = document.querySelector('#view .pj-s'); pf.n.value = 'Zine'; pf.requestSubmit(); await w(200);
+  const pj = projL().find(x => x.name === 'Zine'); pjLog(pj.id, 60); r.projects = !!pj && projStore(pj).log.length === 1 && !!document.querySelector('#view .pj');
+  S.mods.modeling = true; S.areaNames = { BODY: 'Dance' }; _mVer++; r.named = areaInfo('BODY').n === 'Dance' && areaShort('BODY') === 'DANCE' && areaInfo('MODEL').n !== 'Gigs';
   modsOpen(); await w(300); r.sheet = document.querySelectorAll('#g-sheet .mods-r').length === 5 && !!document.getElementById('mods-an-BODY'); gSheetClose?.();
-  S.mods = JSON.parse(keepM) || undefined; S.areaNames = JSON.parse(keepN) || undefined; if (!S.mods) delete S.mods; if (!S.areaNames) delete S.areaNames; _mVer++; go('today'); render(); return r; });
-ok('Plug-ins: Modeling off hides its flag, Map tile and page (its link goes to Map); a renamed area shows its new name; the sheet lists the 5 plug-ins and the area names', Object.values(plg).every(v => v === true), JSON.stringify(plg));
+  const K = JSON.parse(keep); for (const [k, v] of [['mods', K.m], ['areaNames', K.n], ['gigs', K.g], ['learn', K.l]]) { if (v == null) delete S[k]; else S[k] = v; } _mVer++; go('today'); render(); return r; });
+ok('Plug-ins: Modeling/Datum off turn the areas into Gigs and Projects (gig steps are cards and XP, project sessions log); renamed areas show their names; the sheet lists 5 plug-ins', Object.values(plg).every(v => v === true), JSON.stringify(plg));
 // b329: season branch — nodes are this quarter's KRs for the area; hitting all of them grafts a relic once (+1 point, +5% XP on that area's days from the day it's granted); XP never drops
 const sea = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ rpg: S.rpg, q: S.quarters[THIS_Q], wins: S.wins.length });
   const Q = S.quarters[THIS_Q] ||= { objectives: [] }; Q.objectives ||= []; const o = { id: 'tsea', track: 'fitness', text: 'test', krs: [{ id: 'k1', text: 'Gym 10', target: 10, current: 3, unit: '' }, { id: 'k2', text: 'Stretch 5', target: 5, current: 5, unit: '' }] };

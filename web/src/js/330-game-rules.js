@@ -39,6 +39,7 @@ function actionsIn(a,b){ return rpgC('act:'+a+'|'+b,()=>{ const E=[], P=RULES, a
   try { for (const h of cardHits()) add(h.d, 'Debt paid '+money0(h.amt), Math.min(40, 10+Math.round(h.amt/50)), 'MONEY', h.amt>=500, 'debt'); } catch(e){}
   try { for (const e of liveE()){ if (e.t==='job') add(e.start, 'Booked: '+(e.c||'job'), P.jobP, 'MODEL', 1, 'booking'); else if (e.t==='option') add(e.start, 'Option'+(e.c?': '+e.c:''), P.optP, 'MODEL');
     else if (['casting','fitting','test','selftape','digitals'].includes(e.t)) add(e.start, (e.t==='casting'?'Casting':e.t[0].toUpperCase()+e.t.slice(1))+(e.c?': '+e.c:''), P.castP, 'MODEL'); } } catch(e){}
+  try { gigActs(add, P); } catch(e){}   // b427: Gigs, the general work area
   try { for (const x of S.dl||[]) if (x.done) add(x.done, x.text||'Deadline', P.deadlineP, areaOfTrack({datum:'grillz',money:'financial',tax:'financial'}[x.type]||x.track||x.type), 0, 'deadline'); } catch(e){}
   return E.sort((x,y)=>y.d.localeCompare(x.d)); }); }
 function cardKind(l,area){ l=String(l||''); return /bomb/i.test(l)?'bomb':/^(Lesson|Quiz|Taught|Proof)|flashcard/i.test(l)?'lesson':/^Bench|Delivered|→/.test(l)?'bench':/^(Post|Idea|Art|Guitar)/.test(l)?'post':/^(Met |Hangout|Called)/.test(l)||area==='SOCIAL'?'hangout':area==='BODY'?'gym':/review/i.test(l)?'weekly':/^(Paid|Shipped)/.test(l)?'paid':'daily'; }
