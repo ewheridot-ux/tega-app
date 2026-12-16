@@ -555,5 +555,29 @@
   "w": 200,
   "h": 400,
   "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view of a farm road in autumn at night, golden fields and pumpkins, falling leaves, unlit lanterns along a fence, one warm lit lantern in the lower middle, big harvest moon in the top third"
+ },
+ {
+  "id": "ic_bloom",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a pink cherry blossom flower with five petals and a green leaf"
+ },
+ {
+  "id": "ic_harvest",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game UI icon, thick dark outline, bold readable silhouette, warm cream and gold highlights, centered, single object, a bundle of golden wheat stalks tied with a red ribbon"
+ },
+ {
+  "id": "map_social",
+  "kind": "image",
+  "w": 64,
+  "h": 64,
+  "nobg": true,
+  "desc": "isometric pixel art building for a fantasy town map, 16-bit, thick dark outline, a small open-air garden stage with a striped awning, string lights and two benches, warm evening light, single object"
  }
 ]
