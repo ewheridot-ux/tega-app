@@ -254,6 +254,10 @@
    "anchor": "/* ===================== b419: the nightly turn (redesign stage 1)."
   },
   {
+   "file": "js/344-camp.js",
+   "anchor": "/* ===================== b421: redesign stage 2"
+  },
+  {
    "file": "js/340-yoga-body.js",
    "anchor": "/* ===================== b230: night yoga \u00b7 body weight trend \u00b7 weekly sets per muscle \u00b7 ARISE weekly dungeon ===================== */"
   },
@@ -320,6 +324,10 @@
   {
    "file": "art/pxs-evo.js",
    "out": "art/pxs-evo.js"
+  },
+  {
+   "file": "art/pxc.js",
+   "out": "art/pxc.js"
   }
  ]
 }

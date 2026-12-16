@@ -133,9 +133,9 @@ for (const v of ['social', 'today', 'money']) {
         const x0 = W * 0.5; T('touchstart', x0); for (let k = 1; k <= steps; k++) { T('touchmove', x0 + dx * k / steps); await raf(); } await wait(120); T('touchend', x0 + dx); await wait(700); return true; };
       try { evoSnooze = true; closeEvo(); } catch (e) { } document.getElementById('lvs')?.remove();
       location.hash = 'gym'; await wait(400); gTab = 'plan'; render(); await wait(300); { const I = swInfo(); out.lastTab = !I || I.i === I.B.length - 1; } await fling(-60, 24); for (let k = 0; k < 20 && document.getElementById('view').style.transform; k++) await wait(50); /* the spring-back is an animation: give a slow (CPU x2) runner up to 1 s to settle */ out.spring = view === 'gym' && !document.getElementById('view').style.transform;
-      await fling(-230); out.next = view === 'money';
-      moneyTab = 'taxes'; render(); await wait(300); await fling(-230); out.end = view === 'money';   // money is the last page
-      moneyTab = 'now'; render(); await wait(300); await fling(230); out.prev = view === 'gym';
+      await fling(-230); out.next = view === 'market';   // b421: an area page sits under Map, so past its last tab comes Market
+      location.hash = 'hall'; await wait(300); await fling(-230); out.end = view === 'hall';   // Hall is the last place
+      await fling(230); out.prev = view === 'market';
       location.hash = 'today'; await wait(300); return out; });
     ok('swipe: past the last tab (or on a page with no tabs) it goes to the next page; short drags spring back; the ends stay put', Object.values(r).every(Boolean), JSON.stringify(r)); } }
 // a real finger drag (Chromium; WebKit's test build refuses to build a Touch): mid-scroll, the next tab is right there beside the finger —

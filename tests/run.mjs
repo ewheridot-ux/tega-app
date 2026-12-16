@@ -727,6 +727,16 @@ const p3f = await page.evaluate(() => { const r = {}, R = R_(), keep = JSON.stri
   r.take = p3Take(big.cards.slice(0, 1).map(c => c.key), null, big) && !!finBoss3('sb', THIS_Q).turned;
   window.finWin = fw; const K = JSON.parse(keep); if (K.pf) R.pairsFrom = K.pf; else delete R.pairsFrom; if (K.n3f) R.n3f = K.n3f; else delete R.n3f; if (K.sb) R.sboss = K.sb; else delete R.sboss; if (K.q) S.quarters[THIS_Q] = K.q; else delete S.quarters[THIS_Q]; _mVer++; commit({ skipXp: true }); return r; });
 ok('season and year finales: the nightly turn from the start week (goals 10, allies 6, HP = cards it needed × 10, no fade); a night lands; the turn is saved', Object.values(p3f).every(v => v === true), JSON.stringify(p3f));
+// b421: five places on a wooden bar; Camp is home (scene, villain, buttons, today's plan as cards you tap to log)
+const c5 = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {};
+  document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove()); go('today'); render(); await w(900);
+  const nav = [...document.querySelectorAll('.nav.nav5 button')]; r.bar = nav.length === 5 && nav.map(b => b.dataset.tab).join() === 'today,arena,map,market,hall' && nav[0].classList.contains('on');
+  r.camp = !!document.querySelector('#app > .camp .cz .z-bg') && document.querySelectorAll('.camp .z-sb').length === 4 && !!document.querySelector('.camp .z-top') && getComputedStyle(document.querySelector('#app .topbar')).display === 'none';
+  const L = campTodos(), t = L.find(x => !x.done); if (t) { const d0 = JSON.stringify(S.days[TODAY] || {}); await campLog(t.id); await w(200); const D = S.days[TODAY] || {}; r.logs = t.id.startsWith('h:') ? !!D.habits[t.id.slice(2)] : !!D.top3[+t.id.slice(2)].done; if (t.id.startsWith('h:')) toggleHabit(t.id.slice(2)); else toggleTop3(+t.id.slice(2)); } else r.logs = true;
+  for (const v of ['arena', 'map', 'market', 'hall']) { go(v); render(); await w(150); r[v] = !!document.querySelector('#view .pl-h') && document.querySelector('.nav5 button.on')?.dataset.tab === v && !document.querySelector('#app > .camp'); }
+  go('gym'); render(); await w(100); r.areaUnderMap = document.querySelector('.nav5 button.on')?.dataset.tab === 'map' && swPageNext(1) === 'market';
+  go('today'); return r; });
+ok('five places: wooden bar (Camp, Arena, Map, Market, Hall); Camp scene with villain, buttons and today as cards (a tap logs it); area pages sit under Map', Object.values(c5).every(v => v === true), JSON.stringify(c5));
 // b329: season branch — nodes are this quarter's KRs for the area; hitting all of them grafts a relic once (+1 point, +5% XP on that area's days from the day it's granted); XP never drops
 const sea = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ rpg: S.rpg, q: S.quarters[THIS_Q], wins: S.wins.length });
   const Q = S.quarters[THIS_Q] ||= { objectives: [] }; Q.objectives ||= []; const o = { id: 'tsea', track: 'fitness', text: 'test', krs: [{ id: 'k1', text: 'Gym 10', target: 10, current: 3, unit: '' }, { id: 'k2', text: 'Stretch 5', target: 5, current: 5, unit: '' }] };
@@ -770,8 +780,8 @@ const one = await page.evaluate(async () => { const r = {}, w = ms => new Promis
 ok('no "Connected to" rows; timeline from every page; page-aware coach; no World row on Today', Object.values(one).every(Boolean), JSON.stringify(one));
 // b330: nothing a page draws ends up outside #view (an extra </div> once pushed Character's cards out of the page)
 const leak = await page.evaluate(async () => { const bad = [], w = ms => new Promise(z => setTimeout(z, ms));
-  for (const v of ['today', 'week', 'quarter', 'year', 'vision', 'social', 'learn', 'model', 'content', 'datum', 'gym', 'money', 'city', 'bosses']) { go(v); await w(120); const x = [...document.getElementById('app').children].filter(e => !['topbar', 'pills', 'nav', 'sw-ghost'].some(c => e.classList.contains(c)) && e.id !== 'view'); if (x.length) bad.push(v + ':' + x[0].className); }
-  for (const t of ['overview', 'skills', 'look', 'collection']) { chTab = t; go('evolve'); render(); await w(150); const x = [...document.getElementById('app').children].filter(e => !['topbar', 'pills', 'nav', 'sw-ghost'].some(c => e.classList.contains(c)) && e.id !== 'view'); if (x.length) bad.push('evolve/' + t + ':' + x[0].className); }
+  for (const v of ['today', 'week', 'quarter', 'year', 'vision', 'social', 'learn', 'model', 'content', 'datum', 'gym', 'money', 'city', 'bosses']) { go(v); await w(120); const x = [...document.getElementById('app').children].filter(e => !['topbar', 'pills', 'nav', 'sw-ghost', 'camp'].some(c => e.classList.contains(c)) && e.id !== 'view'); if (x.length) bad.push(v + ':' + x[0].className); }
+  for (const t of ['overview', 'skills', 'look', 'collection']) { chTab = t; go('evolve'); render(); await w(150); const x = [...document.getElementById('app').children].filter(e => !['topbar', 'pills', 'nav', 'sw-ghost', 'camp'].some(c => e.classList.contains(c)) && e.id !== 'view'); if (x.length) bad.push('evolve/' + t + ':' + x[0].className); }
   go('today'); return bad; });
 ok('every page stays inside #view', leak.length === 0, JSON.stringify(leak));
 // b331: explanations fold into ⓘ (tap to read); short notes and data stay
@@ -1316,7 +1326,7 @@ const NATIVE_HEAD = (() => { const m = fs.readFileSync(path.join(path.dirname(AP
     for (const [n, f, sel] of L) { document.querySelectorAll('#bt,#ci,#cday,#lvs,#chestm,#rw,#co').forEach(e => e.remove()); try { CO = null; } catch (e) {} f(); await w(400); const root = document.querySelector(sel); if (!root) { out[n] = 'missing'; continue; }
       const u = under(root); const fo = root.querySelector('.bt-foe'); const foeOk = !fo || (fo.getBoundingClientRect().top >= 46 && fo.getBoundingClientRect().bottom <= innerHeight); out[n] = u.length ? 'under status bar: ' + u.slice(0, 3).join(',') : !foeOk ? 'boss off screen' : true; }
     document.querySelectorAll('#bt,#ci,#cday,#lvs,#chestm,#rw,#co').forEach(e => e.remove()); try { CO = null; } catch (e) {} delete R_().chests['sb:ph']; delete R_().chests['rv:ph'];
-    for (const v of ['today', 'week', 'money', 'gym']) { go(v); scrollTo(0, 0); await w(150); const tb = document.querySelector('#app .topbar').getBoundingClientRect().top; out['top_' + v] = tb >= 47 && tb <= 58 ? true : 'topbar at ' + Math.round(tb); }   /* right under the status bar — not under it, not a second gap below it */
+    for (const v of ['today', 'week', 'money', 'gym']) { go(v); scrollTo(0, 0); await w(150); const tb = document.querySelector(v === 'today' ? '#app .camp' : '#app .topbar').getBoundingClientRect().top;   /* b421: Camp has no top bar — the camp scene starts there */ out['top_' + v] = tb >= 47 && tb <= 58 ? true : 'topbar at ' + Math.round(tb); }   /* right under the status bar — not under it, not a second gap below it */
     const sb = document.getElementById('sbc'), r = sb && sb.getBoundingClientRect(); out.cover = !!sb && Math.round(r.height) === 47 && r.top === 0 && getComputedStyle(sb).backgroundColor === 'rgb(0, 0, 0)' && +getComputedStyle(sb).zIndex >= 9990;
     return out; });
   for (const [k, v] of Object.entries(res)) ok(`real phone size: ${k} clear of the status bar`, v === true, v === true ? '' : String(v));

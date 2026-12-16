@@ -140,8 +140,8 @@ function pgDissolve(o, r){ try { if (!o||!r||matchMedia('(prefers-reduced-motion
 let _swGesture=false;
 /* b330: one swipe rule everywhere — swipe moves through the tabs under the header; past the last (or first) tab, or on a page with no
    tabs, it carries on to the next page in the bottom bar. The page follows your finger; let go past a season of the screen to switch. */
-const NAV_ORDER=['today','life','model','content','datum','gym','money'];
-const navSec=v=>v==='today'||GOALS.some(([k])=>k===v)?'today':LIFE.some(([k])=>k===v)?'life':NAV_ORDER.includes(v)?v:null;
+const NAV_ORDER=['today','arena','map','market','hall'];   // b421: the five places
+const navSec=v=>placeOf(v);
 function swPageNext(dir){ const i=NAV_ORDER.indexOf(navSec(view)); if (i<0) return null; return NAV_ORDER[i+dir]||null; }
 function swPageGo(dir, d){ const to=swPageNext(dir), v=document.getElementById('view'); if (!to||!v) return false; const W=innerWidth;
   v.style.transition=`transform .2s ${SW_EASE}, opacity .2s`; v.style.transform=`translate3d(${-dir*W}px,0,0)`; v.style.opacity='0';
