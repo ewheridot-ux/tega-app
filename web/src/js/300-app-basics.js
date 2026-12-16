@@ -162,7 +162,8 @@ const swPure=b=>!/\bS\s*[.[]|commit|save|Set\(/.test(b.getAttribute('onclick')||
     cur.B[j].click();
     setTimeout(()=>{ if (pend===dir && !_swPair){ pend=0; _swMode=null; _swAnim=0; _swOnReady=null; _swBusy=false; swSnap(document.getElementById('view')); } }, 1500); };   // the tab never rendered: put things back
   document.addEventListener('touchstart', e=>{ if (sx!=null || _swGesture) lostEnd(); sx=null; lock=null; if (e.touches.length>1||_swBusy||_swPair) return; const t=e.touches[0]; if (t.clientX<24) return;
-    if (!e.target.closest||!e.target.closest('#view')||overlay()||blocked(e.target)) return; I=swInfo(); if (!I && !navSec(view)) return;
+    const scn=e.target.closest&&e.target.closest('#app > .camp'), scBg=!!scn&&(e.target.classList.contains('z-bg')||e.target.classList.contains('cz'));   /* b425: a swipe on a place's painted scene changes place too */
+    if (!e.target.closest||!(e.target.closest('#view')||scBg)||overlay()||(!scBg&&blocked(e.target))) return; I=swInfo(); if (!I && !navSec(view)) return;
     v=document.getElementById('view'); oi=I?I.i:0; parts=null; pend=0; pgMode=false; peekOK=!!I && I.B.every(swPure); sx=lastX=t.clientX; sy=t.clientY; lastT=performance.now(); vel=0; lastD=0; }, {passive:true});
   document.addEventListener('touchmove', e=>{ if (sx==null) return; const t=e.touches[0], dx=t.clientX-sx, dy=t.clientY-sy;
     if (lock==null){ if (Math.hypot(dx,dy)<9) return; lock=Math.abs(dx)>Math.abs(dy)*1.15?'x':'y'; if (lock==='y'){ sx=null; return; } }

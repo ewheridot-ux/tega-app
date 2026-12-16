@@ -70,7 +70,8 @@ const MAPZ=(()=>{
     const cards=deckKinds().filter(d=>d.area===a).slice(0,4), lab=cv(120,10), l=lab.getContext('2d'); t5(l,nm+' CARDS',1,1,'#fff',OUT); place(lab,6,184,'z-lab');
     for (let i=0;i<cards.length;i++){ const d=cards[i], c=await K().card({id:d.k, l:String(d.l).replace(/^(Top 3|Weekly) · /,'').slice(0,10), p:Math.round((d.dmg||RULES.dailyP)*(1+DK_UP*(d.ups||0))), suit:d.t3, art:cartOf({l:d.l, area:d.area, kind:d.kind}), pair:T3PAIR[d.t3]}, d.last===TODAY); place(c,2+i*48,194,'z-card'); }
     if (!cards.length){ const c=cv(180,20), q=c.getContext('2d'); t3(q,'LOG SOMETHING HERE AND IT BECOMES A CARD',2,6,'#c8b8e0',OUT); place(c,6,200,'z-none'); } }
-  return { mountMap, mountArea };
+  async function scene(id,h,fn){ if (!host(id,h)) return; await fn({place, K:K(), art}); await topBar(); }   /* b425: Market and Hall use the same stage */
+  return { mountMap, mountArea, scene };
 })();
 function mapMount(){ try { MAPZ.mountMap(); } catch(e){ console.warn('map', e); } }
 function areaMount(){ try { MAPZ.mountArea(); } catch(e){ console.warn('area', e); } }
