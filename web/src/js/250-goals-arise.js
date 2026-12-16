@@ -219,16 +219,12 @@ function aLogBody(e){ e.preventDefault(); const g=G_(), w=+e.target.w.value, wa=
   commit({skipXp:true}); toast('Logged'); aPotential(); return false; }
 
 /* ---------- hold to start ---------- */
-const A_LINES=['The gate is open. Go.','Daily quest accepted.','Arise.','Rank doesn’t move itself.','No skipping the warm-up, hunter.','Lean and dangerous. Let’s work.'];
+const A_LINES=['Let’s go.','Warm-up first.','One set at a time.','Showing up is the hard part. Done.'];
 let aHoldT=null;
-function aHoldStart(ev,btn){ if (G_().live){ gStart(); return; } ev.preventDefault(); btn.classList.add('holding'); aHoldT=setTimeout(()=>{ btn.classList.remove('holding'); aHoldT=null; try { window.native?.haptic?.(); } catch(e){} toast('◆ '+A_LINES[Math.floor(Math.random()*A_LINES.length)]); gStart(); },850); }
+function aHoldStart(ev,btn){ if (G_().live){ gStart(); return; } ev.preventDefault(); btn.classList.add('holding'); aHoldT=setTimeout(()=>{ btn.classList.remove('holding'); aHoldT=null; try { window.native?.haptic?.(); } catch(e){} toast(A_LINES[Math.floor(Math.random()*A_LINES.length)]); gStart(); },850); }
 function aHoldEnd(btn){ if (aHoldT){ clearTimeout(aHoldT); aHoldT=null; btn.classList.remove('holding'); } }
 
 /* ---------- loot screen extras for the finish sheet ---------- */
-function aLoot(s){ try { const B=aBoss(), h=B.hits.find(x=>x.sid===s.id), st=aStats(), q=aQuest();
-  return `<div class="a-sys a-loot"><div class="a-hd"><span>◆ LOOT</span></div>
-    ${h?`<div class="a-lr"><span>🗿 Damage to the Iron Warden</span><b class="num">${Math.round(gShowW(h.dmg)).toLocaleString()}${h.crit?` · ${h.crit} crit${h.crit>1?'s':''}`:''}</b></div>`:''}
-    ${B.dead?`<div class="a-lr"><span>Boss</span><b>DEFEATED · ${MON3[+B.m.slice(5)-1]}</b></div>`:`<div class="a-lr"><span>Boss HP left</span><b class="num">${Math.round(gShowW(B.hp)).toLocaleString()}</b></div>`}
-    <div class="a-lr"><span>Daily quest</span><b>${q.n}/${q.L.length}</b></div><div class="a-lr"><span>Rank</span><b style="color:${ARCOL[st.rank]}">${st.rank} · STR ${st.STR}</b></div></div>`; } catch(e){ return ''; } }
+function aLoot(s){ return ''; }   // b418: no Iron Warden damage, rank or daily quest after a workout
 
 

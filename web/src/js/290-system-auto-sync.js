@@ -13,13 +13,13 @@ function areaInfo(k){ return rpgC('area:'+k,()=>{ const a=AREAS.find(x=>x.k===k)
   const next=T.flatMap(t=>t.nodes.filter(n=>n.avail&&!n.on).map(n=>({...n,tree:t.name}))).sort((x,y)=>y.pct-x.pct)[0];
   return {...a, T, on, tot, lvl, rank:T[0].ranks[lvl], next, toNext:AREA_STEPS[lvl]!=null?AREA_STEPS[lvl]-on:0}; }); }
 let skArea=null;
-function areaOpen(k){ const A=areaInfo(k); if(!A) return; tAreaTab='tree'; charGo('skills',k); }   // b326: the tree lives on the Character screen now
+function areaOpen(k){ const A=areaInfo(k); if(!A) return; const v=(Object.entries(AREA_VIEW).find(([,a])=>a===k)||[])[0]; if (v) go(v); else charGo('overview'); }   // b418: talent trees are gone   // b326: the tree lives on the Character screen now
 function areaSheet(){ const A=areaInfo(skArea); if(!A) return; const st=(()=>{ try { return statAttrs().find(x=>x.n===A.k); } catch(e){ return null; } })();
   gSheet(`<div class="ar-hd" style="--c:${A.c}"><div><small>${esc(A.n.toUpperCase())}</small><h2 class="g-sh-t" style="margin:0">${esc(A.rank)}</h2></div><span class="ar-lv">LV ${A.lvl}</span></div>
     <div class="ar-row"><span>Feats</span><b class="num">${A.on}/${A.tot}</b></div>${A.toNext>0?`<small class="sub">${A.toNext} to LV ${A.lvl+1}</small>`:'<small class="sub">Max level</small>'}
     ${st?`<div class="ar-row"><span>Last 30 days</span><b class="num">${st.v}%</b></div><small class="sub">${esc(st.sub)}</small>`:''}
     ${(AREA_VIEW[view]===A.k)?'':`<button class="btn ghost sm" style="margin:10px 0 4px" onclick="gSheetClose();${A.go}">Go to ${esc(A.n==='Social'?'Circle':A.n==='Mind'?'Today':A.n==='Body'?'Gym':A.n)} ›</button>`}
-    ${areaExtra(A.k)}<div style="margin-top:14px">${featBar(A.k)}${tTree(A.k)}</div>`); document.querySelector('#g-sheet .g-sheet')?.classList.add('ar-sheet'); }
+    ${areaExtra(A.k)}<div style="margin-top:14px">${featBar(A.k)}</div>`); document.querySelector('#g-sheet .g-sheet')?.classList.add('ar-sheet'); }
 
 /* ===================== automations (b185): things the app now just does ===================== */
 const AUTO_LOG = (S0=>S0)(null);
@@ -123,7 +123,7 @@ window.tegaNativeSync = ()=>liveRefresh('resume');
 // every section belongs to one of the 7 areas; its chip opens that area's level + skill trees
 const AREA_VIEW={learn:'MIND',model:'MODEL',datum:'DATUM',content:'CONTENT',gym:'BODY',money:'MONEY',social:'SOCIAL'};
 function areaChipOld(k){ try { const A=areaInfo(k); if(!A) return ''; const span=A.toNext>0?(AREA_STEPS[A.lvl]-(AREA_STEPS[A.lvl-1]||0)):1, got=A.toNext>0?span-A.toNext:1;
-  return `<button class="ar-chip sec" style="--c:${A.c}" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its talent tree"><b>${A.k}</b><span class="num">LV ${A.lvl}</span><small>${esc(k==='money'?(()=>{ try { const R=moneyRank(); return R.r[1]; } catch(e){ return A.rank||''; } })():(A.rank||''))}${tFree(k)?` · <b class="tt-dot">${tFree(k)} pt${tFree(k)===1?'':'s'}</b>`:''}</small><i><u style="width:${Math.round(got/span*100)}%"></u></i><em>›</em></button>`; } catch(e){ return ''; } }
+  return `<button class="ar-chip sec" style="--c:${A.c}" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its page"><b>${A.k}</b><span class="num">LV ${A.lvl}</span><small>${esc(k==='money'?(()=>{ try { const R=moneyRank(); return R.r[1]; } catch(e){ return A.rank||''; } })():(A.rank||''))}${tFree(k)?` · <b class="tt-dot">${tFree(k)} pt${tFree(k)===1?'':'s'}</b>`:''}</small><i><u style="width:${Math.round(got/span*100)}%"></u></i><em>›</em></button>`; } catch(e){ return ''; } }
 /* b339: one HUD on every area page, in that page's color — the area's level (feats to the next LV), its boss, and the quests waiting here.
    Every page keeps its own world; this part never moves, so your eye always knows where the game is. */
 function zoneBoss(k){ try { const W=wkBoss();
@@ -134,7 +134,7 @@ function zoneBoss(k){ try { const W=wkBoss();
   if (k==='MONEY'||k==='MODEL') return null;
   const ab=x=>{ const B=aBossState(x); return {ic:B.dead?'💀':B.ic, n:B.name.replace(/^The /,''), hp:B.hp, max:B.max, dead:B.dead, txt:B.dead?'defeated':`${Math.round(B.hp)} / ${B.max} HP`, go:`bossSheet('${x}')`}; };
   if (k==='MIND') return ab('mind'); if (k==='SOCIAL') return ab('social'); if (k==='CONTENT') return ab('content'); if (k==='DATUM') return ab('datum');
-  if (k==='BODY'){ const B=aBoss(); if (!B.max) return null; return {ic:B.dead?'💀':'🗿', n:'Iron Warden', hp:B.hp, max:B.max, dead:B.dead, txt:B.dead?'defeated':`${Math.round(gShowW(B.hp)).toLocaleString()} ${gU()} left`, go:"bossSheet('warden')"}; }
+  if (k==='BODY'){ return null; const B=aBoss(); if (!B.max) return null; return {ic:B.dead?'💀':'🗿', n:'Iron Warden', hp:B.hp, max:B.max, dead:B.dead, txt:B.dead?'defeated':`${Math.round(gShowW(B.hp)).toLocaleString()} ${gU()} left`, go:"bossSheet('warden')"}; }
   if (k==='MODEL'){ const V=vault(); if (!V.max) return null; return {ic:'🏦', n:'The Vault', hp:V.hp, max:V.max, dead:V.hp<=0.5, txt:V.hp<=0.5?'cleared':`${money0(V.hp)} still owed`, go:"bossSheet('vault')"}; }
   if (k==='MONEY'){ const L=[]; try { const W=wyrm(); if (W.need>1) L.push({ic:'🐉', n:'Tax Wyrm', hp:W.hp, max:W.max, dead:W.hp<=0.5, txt:W.hp<=0.5?'slain':`${money0(W.hp)} to set aside`, go:"bossSheet('wyrm')"}); } catch(e){}
     try { for (const c of cardBosses()) if (!c.dead) L.push({ic:c.ic, n:c.name, hp:c.hp, max:c.max, dead:false, txt:`${money0(c.hp)} left`, go:"bossSheet('cards')"}); } catch(e){}
@@ -146,10 +146,10 @@ function zoneHud(k){ try { const A=areaInfo(k); if (!A) return ''; const span=A.
   const B=zoneBoss(k), bp=B?Math.max(B.dead?0:2,Math.round(B.hp/Math.max(1,B.max)*100)):0;
   const bk=(()=>{ for (let t=Math.min(5,Math.max(1,A.lvl)); t>=1; t--){ const x=hqK(A.track+'_'+t); if (x) return x; } return null; })(), st=(AREAS.find(a=>a.k===k)||{}).st||'', next=A.toNext>0?A.toNext:0;   /* b360: canvas ZoneA — the zone's own building grows with its level */
   return `<div class="zhud za sec td1" style="--c:${A.c}" data-zone="${k}">
-    <button class="zh-top" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its talent tree">
+    <button class="zh-top" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its page">
       <div class="za-tags"><b class="za-n">${esc(A.k)}</b><span class="za-r">${esc(String(rank).toUpperCase())} · LV <span class="num">${A.lvl}</span></span></div>
       ${bk&&PXT[bk]?`<img class="za-b" src="${PXT[bk].src}" alt="">`:''}
-      <div class="za-st"><span>${esc(st)}${pts?` · <i class="zh-pt">${pts} PT${pts===1?'':'S'}</i>`:''}</span><small>${next?`${next} to next rank`:'top rank'}</small></div>
+      <div class="za-st"><span></span><small>${next?`${next} to next rank`:'top rank'}</small></div>
       <div class="zh-bar"><u style="width:${Math.round(got/span*100)}%"></u></div>
     </button>
     ${B?`<button class="zh-boss za-boss ${B.dead?'dead':''}" onclick="${B.go}" aria-label="Boss ${esc(B.n)}: ${esc(B.txt)}"><span class="zh-bi">${B.ic}</span><span class="zh-bm"><b>${esc(String(B.n).toUpperCase())}${B.dead?' · BEATEN':''}</b><span class="zh-hp"><u style="width:${bp}%"></u></span><small>${esc(B.txt)}</small></span></button>`:''}

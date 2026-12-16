@@ -122,9 +122,9 @@ ok('undo takes the hits back', rv.undo); ok('pops wait while a sheet is open', s
 const cy = await page.evaluate(async () => {
   const w = ms => new Promise(r => setTimeout(r, ms)), r = {};
   document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove()); const wsKeep = WEEKLY_START; WEEKLY_START = addDays(TODAY, -7); _mVer++;   /* b349: the weekly villain is the boss on the map */
-  go('today'); await w(300); document.querySelector('#view .hud-pic')?.click(); await w(400); r.sheet0 = !!document.querySelector('#g-sheet .cs .cs-s') && document.querySelectorAll('#g-sheet .cs .cs-s').length === STATS.length; { const sh = document.querySelector('#g-sheet'), hx = sh.querySelector('.cs-hex'), st = sh.querySelector('.cs-sts'), bt = sh.querySelector('.cs-btns'); r.diagramFirst = !!hx && (hx.compareDocumentPosition(st) & 4) > 0; r.fitsOneScreen = !!bt && bt.getBoundingClientRect().bottom <= innerHeight; r.frameByLevel = /fr-[CREL]/.test(sh.querySelector('.cs-pic').className) && /fr-[CREL]/.test(document.querySelector('#view .hud-pic').className) && frTier(4) === 'C' && frTier(5) === 'R' && frTier(15) === 'E' && frTier(30) === 'L'; }   /* b372: diagram first, the whole sheet on one screen, frame upgrades with level */
+  go('today'); await w(300); document.querySelector('#view .hud-pic')?.click(); await w(400); r.sheet0 = !!document.querySelector('#g-sheet .cs .cs-s') && document.querySelectorAll('#g-sheet .cs .cs-s').length === AREAS.length; { const sh = document.querySelector('#g-sheet'), st = sh.querySelector('.cs-sts'), bt = sh.querySelector('.cs-btns'); r.diagramFirst = !sh.querySelector('.cs-hex, .cs-pw') && !!st;   /* b418: area levels, no stats */ r.fitsOneScreen = !!bt && bt.getBoundingClientRect().bottom <= innerHeight; r.frameByLevel = /fr-[CREL]/.test(sh.querySelector('.cs-pic').className) && /fr-[CREL]/.test(document.querySelector('#view .hud-pic').className) && frTier(4) === 'C' && frTier(5) === 'R' && frTier(15) === 'E' && frTier(30) === 'L'; }   /* b372: diagram first, the whole sheet on one screen, frame upgrades with level */
   gSheetClose(); await w(100); document.querySelector('.pfp-sm')?.click(); await w(700);   /* the top-left icon → Character (gear, look, world) */
-  r.char = r.sheet0 && r.diagramFirst && r.fitsOneScreen && r.frameByLevel && view === 'evolve' && chTab === 'overview' && document.querySelectorAll('.ch-tabs button').length === 4 && document.querySelectorAll('.ch-row').length === 7;
+  r.char = r.sheet0 && r.diagramFirst && r.fitsOneScreen && r.frameByLevel && view === 'evolve' && chTab === 'overview' && document.querySelectorAll('.ch-tabs button').length === 3 && document.querySelectorAll('.ch-row').length === 7;
   chTab = 'world'; render(); await w(700);
   r.view = view === 'evolve' && chTab === 'world' ? 'world' : view; r.markers = document.querySelectorAll('#cy-mk .cy-m:not(.cy-mp)').length; r.quest = !!document.querySelector('#cy-mk .cy-qm');
   r.places = hqPlaceSpr().length === 4 && document.querySelectorAll('#view .cy-pi').length === 4 && !document.querySelector('#view .cy-mp');
@@ -676,15 +676,11 @@ ok('talent trees: points only from feats, gated by points + tier + node above + 
 const chs = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {};
   document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove());
   go('gym'); await w(300); document.querySelector('.zhud .zh-top')?.click(); await w(500);
-  r.chipToTree = view === 'evolve' && chTab === 'skills' && skArea === 'BODY' && !!document.querySelector('#view .pg-bd') && !document.getElementById('g-sheet');
-  r.areaTabs = document.querySelectorAll('.ch-ats button').length === 7;
-  document.querySelectorAll('.ch-ats button')[4].click(); await w(300); r.switch = skArea === AREAS[4].k && !!document.querySelector('#view .pg-bd');
-  r.feats = !!document.querySelector('#view .fb') && !document.querySelector('#view .tt-seg') && (() => { document.querySelector('#view .fb').click(); const ok = document.querySelectorAll('#g-sheet .fs-r').length > 0; gSheetClose(); return ok; })();   // b331: one tree; feats = the next-point bar + a list
-  document.querySelector('#view .pg-n')?.click(); await w(300); const back = [...document.querySelectorAll('#g-sheet .linkbtn')].find(b => /tree/.test(b.textContent)); back?.click(); await w(400);
-  r.nodeBack = !document.getElementById('g-sheet') && chTab === 'skills';
+  r.chipToPage = view === 'gym' && !document.getElementById('g-sheet');   /* b418: no talent trees — an area chip opens the area's own page */
+  charGo('skills', 'BODY'); await w(300); r.noSkillsTab = view === 'evolve' && chTab === 'overview' && !document.querySelector('#view .pg, #view .ch-ats');
   charGo('overview'); await w(300); const rows = [...document.querySelectorAll('.ch-row')];
   r.rows = rows.length === 7 && rows.every(x => /LV \d/.test(x.textContent) && x.querySelector('.ch-bar u'));
-  const ems = [...document.querySelectorAll('.ch-row em')].map(e => e.textContent.trim()); r.stats = ['STR', 'CHA', 'DEX', 'INT', 'WIS', 'LUCK'].every(k => ems.some(t => new RegExp('^' + k + ' \\d+$').test(t))); r.statList = ems.length === 7;
+  r.noStats = !document.querySelector('.ch-row em, .ch-row .ch-pt') && !/GEAR SCORE|% on/.test(document.querySelector('#view .gr')?.textContent || '');
   r.head = /LV \d/.test(document.querySelector('#view .gr .gr-head')?.textContent || '') && !document.querySelector('.ch-chips');   /* b353: the equipment screen heads Character */   // streak/shields/gold/season stay in the pills only
   chTab = 'look'; render(); await w(300); r.look = document.querySelectorAll('#view .lk-s').length === 9 && !document.querySelector('#view .evo-row');   // b331: Build + Style are one screen
   chTab = 'collection'; render(); await w(300); r.coll = chTab === 'world' && !!document.querySelector('#view .cy-wrap');
@@ -693,19 +689,16 @@ const chs = await page.evaluate(async () => { const w = ms => new Promise(r => s
   stMode = 'progress'; document.querySelector('.pills .pill:nth-child(2), .pills .pill + .pill')?.click(); await w(300);
   r.lvPill = view === 'evolve';
   go('today'); return r; });
-ok('Character screen: area chip → its tree on the page; 7 area tabs; feats a tap away; one row per area (level + stat + 30 days); Look, Collection, Settings and old links all land there', Object.values(chs).every(Boolean), JSON.stringify(chs));
+ok('Character screen: area chip → its own page; no Skills tab, stats or gear bonuses; one row per area (level + 30 days); Look, Collection, Settings and old links all land there', Object.values(chs).every(Boolean), JSON.stringify(chs));
 // b329: every area's talent tree is a real game skill tree (START → 3 roots → 2 minors → notable → 2 minors → hexagon keystone, dashed
 // cross-links, capstone above) in its own page's look; nothing overlaps; the skin can't frame the nodes; a season branch from this quarter's KRs
-const tbr = await page.evaluate(async () => { const r = {};   /* b355: the board replaced the b329 look-per-page tree; same shape, one pixel look, each area its own carved board */
-  for (const A of AREAS) { const a = A.k; tAreaTab = 'tree'; charGo('skills', a); await new Promise(z => setTimeout(z, 150)); const t = document.querySelector('#view .pg');
-    const B = [...t.querySelectorAll('.pg-n, .pg-pl, .pg-st')].map(e => e.getBoundingClientRect()); let hits = 0;
-    const own = [...t.querySelectorAll('.pg-n')].map(n => [n.getBoundingClientRect(), n.nextElementSibling?.classList.contains('pg-pl') ? n.nextElementSibling.getBoundingClientRect() : null]);
-    for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) { const x = B[i], y = B[j]; if (own.some(([p, q]) => q && ((p === x && q === y) || (sameR(p, x) && sameR(q, y))))) continue; if (x.left < y.right - 2 && y.left < x.right - 2 && x.top < y.bottom - 2 && y.top < x.bottom - 2) hits++; }
-    function sameR(p, q) { return p.left === q.left && p.top === q.top && p.width === q.width; }
-    const T = TTREES[a], shape = T.nodes.length === 22 && ['root', 'm1', 'm2', 'nt', 'm3', 'm4', 'ks'].every(k => T.nodes.filter(n => n.k === k).length === 3) && T.x.length === 4;
-    r[a] = shape && t.querySelectorAll('.pg-n').length === 22 && t.querySelectorAll('.pg-n.k-cap').length === 1 && !!t.querySelector('.pg-st') && t.querySelectorAll('.pg-l.x').length === 4 && !!t.querySelector('.tt-sea') && hits === 0 && /url\(/.test(getComputedStyle(t.querySelector('.pg-bd')).backgroundImage) ? true : { shape, hits }; }
-  go('today'); return r; });
-ok('skill trees: every area the same game tree shape (start, three roots, minors to notables, keystones, 4 cross-links, capstone) on its own carved board, nothing overlaps, season branch under it', Object.values(tbr).every(v => v === true), JSON.stringify(tbr));
+const tbr = await page.evaluate(() => { const r = {}, keep = JSON.stringify(S.rpg || {});   /* b418: lean game — talents, stats, gear and classes stop counting from the cut-over day; days before keep their XP */
+  const x0 = computeXP0(), lf = leanFrom(); r.saved = S.rpg.leanFrom === lf && lf > TODAY;
+  r.pastSame = computeXP0() === x0; const TL = TT_(); TL.log.push({ id: 'grip', d: TODAY, r: 3 }); _mVer++;
+  r.offAfter = !Object.keys(perksOn(addDays(lf, 3))).length && classOn(addDays(lf, 3)) === null && gFx(addDays(lf, 3)) === null;
+  r.onBefore = Object.keys(perksOn(TODAY)).length > 0;
+  S.rpg = JSON.parse(keep); _mVer++; commit({ skipXp: true }); return r; });
+ok('lean game: talents, classes, gear XP and stats stop from the saved cut-over day; past XP unchanged', Object.values(tbr).every(v => v === true), JSON.stringify(tbr));
 // b329: season branch — nodes are this quarter's KRs for the area; hitting all of them grafts a relic once (+1 point, +5% XP on that area's days from the day it's granted); XP never drops
 const sea = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ rpg: S.rpg, q: S.quarters[THIS_Q], wins: S.wins.length });
   const Q = S.quarters[THIS_Q] ||= { objectives: [] }; Q.objectives ||= []; const o = { id: 'tsea', track: 'fitness', text: 'test', krs: [{ id: 'k1', text: 'Gym 10', target: 10, current: 3, unit: '' }, { id: 'k2', text: 'Stretch 5', target: 5, current: 5, unit: '' }] };
@@ -1068,22 +1061,9 @@ const b417 = await page.evaluate(async () => { const r = {}, wp = weekPerfect, R
   window.weekPerfect = wp; R.alt = JSON.parse(keep) || undefined; if (!R.alt) delete R.alt; _mVer++; return r; });
 ok('foils show on perfect-week cards; alt art unlocks after 4 perfect weeks and is picked in Card art; free', Object.values(b417).every(x => x === true), JSON.stringify(b417));
 ok('wellness: Rested XP after days off (counted from the day it shipped), one welcome-back chest after 3+ days off, gentle day keeps the streak and shows one quest, HP 0–100 with a small bonus when high, XP never drops', Object.values(b356).every(x => x === true), JSON.stringify(b356));
-// b355: the skill tree is a pixel board — each area's own carved board, forged frames by node kind, stepped paths, plates on notables, a details panel under the board (tap a node → panel, Learn in place)
-const b355 = await page.evaluate(async () => { const r = {}; chTab = 'skills'; skArea = 'BODY'; pgSel = null; go('evolve'); render(); await new Promise(z => setTimeout(z, 150)); const v = document.getElementById('view');
-  const bd = v.querySelector('.pg-bd'); r.board = !!bd && /url\(/.test(getComputedStyle(bd).backgroundImage) && v.querySelectorAll('.pg-n').length === TTREES.BODY.nodes.length;
-  r.frames = [...v.querySelectorAll('.pg-n')].every(b => { const f = b.querySelector('.pg-f'), q = b.getBoundingClientRect(), g = f.getBoundingClientRect(); return f.naturalWidth > 0 && Math.abs(q.width - g.width) < 1 && q.width >= 40; });
-  r.plates = v.querySelectorAll('.pg-pl').length === TTREES.BODY.nodes.filter(n => ['root', 'nt', 'ks', 'cap'].includes(n.k)).length;
-  try { gSheetClose(); } catch (e) {} const n = document.querySelectorAll('#view .pg-n')[3]; n.click(); const id = TTREES.BODY.nodes[3].id, okP = () => pgSel === id && /\S/.test(document.querySelector('#view .pg-dt .pg-dh b')?.textContent || '') && !document.getElementById('g-sheet'); for (let t = 0; t < 15 && !okP(); t++) await new Promise(z => setTimeout(z, 100)); r.panel = okP() || JSON.stringify({ sel: pgSel, id, dh: !!document.querySelector('#view .pg-dt .pg-dh b'), sheet: !!document.getElementById('g-sheet') });   /* b363: slow build machines: wait for the panel instead of a fixed 150 ms */
-  const W = innerWidth; r.inside = [...document.querySelectorAll('#view .pg-n, #view .pg-pl')].every(e => { const q = e.getBoundingClientRect(); return q.left >= 0 && q.right <= W; });
-  pgSel = null; go('today'); return r; });
-ok('skill tree pixel board: area board art, forged frames sized to each node, name plates on notables, tap → details panel in place, nothing off the edge', Object.values(b355).every(x => x === true), JSON.stringify(b355));
+// b355 pixel skill board: removed in b418 (talent trees are gone)
 // b354: the skill tree unlocks gear — each tree page has a Forge row (4 rarities, set pieces owned), the capstone shows the Legendary recipe, a gear crit names its power
-const b354 = await page.evaluate(async () => { const r = {}; chTab = 'skills'; skArea = 'DATUM'; go('evolve'); render(); await new Promise(z => setTimeout(z, 100));
-  const st = document.querySelector('#view .gr-strip'); r.strip = !!st && st.querySelectorAll('.gr-tier').length === 4 && st.querySelectorAll('.gr-set6 span').length === 6 && st.querySelector('.gr-tier.on') !== null;
-  const cap = TTREES.DATUM.nodes.find(n => n.k === 'cap'); tOpen(cap.id); await new Promise(z => setTimeout(z, 100)); r.recipe = /LEGENDARY RECIPE/.test(document.querySelector('#g-sheet .tt-leg')?.textContent || ''); gSheetClose();
-  r.gate = gMaxR('DATUM') === (tRank(cap.id) > 0 ? 3 : tInvested('DATUM') >= 8 ? 2 : tInvested('DATUM') >= 3 ? 1 : 0);
-  go('today'); return r; });
-ok('skill tree ↔ gear: Forge row under every tree, Legendary recipe on the capstone, the tree sets the forge rarity', Object.values(b354).every(x => x === true), JSON.stringify(b354));
+// skill tree ↔ gear forge strip: removed in b418 (talent trees are gone)
 // b353: gear — six slots, every area its own set; XP bonus on that area's days and never lowers today on a swap; chests drop gear with an Epic at least every 10; the skill tree gates forging; Legendary turns its area's cards into crits; salvage gives shards
 const b353 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSON.stringify(R.gear || null), keepCh = JSON.stringify(R.chests), keepL = JSON.stringify(R.loot);
   R.gear = { seeded: TODAY }; const G = GR_(); const x0 = computeXP();
@@ -1149,7 +1129,7 @@ const b364 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   plOpen('v', String(+THIS_Q.slice(0, 4) + 1)); await w(250); r.vSheet = /WORLD [1-6]/.test(document.querySelector('#g-sheet')?.innerText || ''); gSheetClose(); await w(100);
   const qk = JSON.stringify(S.quests || []); S.quests = [...(S.quests || []), { id: 'bty-t', text: 'Test bounty', xp: 5 }]; go('today'); await w(200); r.chip = !!v().querySelector('.bty-chip');
   v().querySelector('.bty-chip')?.click(); await w(300); r.board = !!document.querySelector('#g-sheet .bty .bty-post') && /Test bounty/.test(document.querySelector('#g-sheet .bty').innerText); gSheetClose(); S.quests = JSON.parse(qk); await w(100);
-  document.querySelector('#view .hud-pic')?.click(); await w(300); const cs = document.querySelector('#g-sheet .cs'); r.charSheet = !!cs && cs.querySelectorAll('.cs-s').length === STATS.length && !!cs.querySelector('.cs-hex') && !!cs.querySelector('.cs-hero .cs-pic, .cs-top img'); gSheetClose(); await w(100);
+  document.querySelector('#view .hud-pic')?.click(); await w(300); const cs = document.querySelector('#g-sheet .cs'); r.charSheet = !!cs && cs.querySelectorAll('.cs-s').length === AREAS.length && !cs.querySelector('.cs-hex') && !!cs.querySelector('.cs-hero .cs-pic, .cs-top img'); gSheetClose(); await w(100);
   const wk = THIS_WEEK, Wk = (S.weeks[wk] ||= {}), keepX = JSON.stringify(Wk.extra || null), keepFix = JSON.stringify(S.goalFix || []), Yk = THIS_Q.slice(0, 4), keepY = JSON.stringify(S.years[Yk] || null);
   Wk.extra = [...(Wk.extra || []), { id: 'gx1', text: 'Modeling outreach to 5 agencies', track: 'modeling', target: 5 }];
   S.years[Yk] = S.years[Yk] || { objectives: [] }; S.years[Yk].objectives.push({ id: 'oy1', track: 'modeling', title: 'Model', krs: [{ id: 'ky1', text: 'Reach out to 40 brands', target: 40, current: 0 }] });
@@ -1283,7 +1263,7 @@ const b342 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
     const bar = swBar(); if (bar) { tabs.add([cs(bar, 'borderTopLeftRadius'), cs(bar.querySelector('button'), 'borderTopLeftRadius'), cs(bar.querySelector('button'), 'textTransform'), cs(bar.querySelector('button'), 'fontFamily')].join('|'));
       const R = bar.getBoundingClientRect(); if (bar.scrollWidth > bar.clientWidth + 1 || [...bar.querySelectorAll('button')].some(e => { const q = e.getBoundingClientRect(); return q.left < R.left - 1 || q.right > R.right + 1 || e.scrollWidth > e.clientWidth + 1; })) r.fits.push(v); } }
   r.sheetSame = look.size === 1; r.navSame = nav.size === 1; r.tabsSame = tabs.size === 1; r.fits = r.fits.length === 0 || r.fits.join(',');
-  const su = G_().setup, done0 = su.done; su.done = true; gTab = 'workout'; go('gym'); await w(150); const v = document.getElementById('view').innerHTML; r.workoutFirst = v.indexOf('fb-list') > 0 && v.indexOf('fb-list') < v.indexOf('a-sys');
+  const su = G_().setup, done0 = su.done; su.done = true; gTab = 'workout'; go('gym'); await w(150); const v = document.getElementById('view').innerHTML; r.workoutFirst = v.indexOf('fb-list') > 0 && v.indexOf('a-sys') < 0;   /* b418: the SYSTEM panel is gone */
   r.noRingDup = !document.querySelector('#view .fb-mus'); r.planTab = [...document.querySelectorAll('#view .g-tabs button')].map(b => b.textContent).join(',') === 'Workout,Recovery,Log,Results,Plan';
   const h = document.querySelector('#view .a-hold'); r.holdScrolls = !h || cs(h, 'touchAction') === 'pan-y';
   gTab = 'recovery'; render(); await w(80); const rr = document.querySelector('#view button.g-rr'); r.recRows = !rr || cs(rr, 'backgroundColor') === 'rgba(0, 0, 0, 0)';

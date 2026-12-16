@@ -229,7 +229,7 @@ const PLACES=[['Today','home day habits top 3 check in',"go('today')",1],['Week 
   ['Gym','workout lift exercises body',"go('gym')",1],['Night stretch','yoga stretch mobility',"gTab='recovery';go('gym')"],
   ['Money','now checks landed split',"moneyTab='now';go('money')",1],['Money · accounts','bank balances net worth',"moneyTab='accounts';go('money')"],['Money · spending','budget transactions',"moneyTab='spending';go('money')"],['Money · taxes','tax buffer deductions',"moneyTab='taxes';go('money')"],
   ['Circle','friends people hangouts social',"go('social')",1],['Learning','learn lessons courses daily 10 review',"go('learn')",1],
-  ['Character','avatar level stats',"charGo('overview')",1],['Skill trees','talents skills points tree',"charGo('skills')",1],['Look','avatar outfit evolve style',"charGo('look')"],['World','city map bosses loot chests trophies titles vault',"charGo('world')",1],
+  ['Character','avatar level stats',"charGo('overview')",1],['Look','avatar outfit evolve style',"charGo('look')"],['World','city map bosses loot chests trophies titles vault',"charGo('world')",1],
   ['Shop','gold spend',"shopOpen()"],['Season','season pass tiers',"seasonOpen()"],
   ['Settings','preferences app sync backup theme appearance text size',"stMode='settings';setTab='app';go('evolve')",1],['Coach','ask tega claude chat help',"coachOpen()"]];
 function searchOpen(){ srQ=''; gSheet(`<div class="sr-top"><input class="inp" id="sr-in" placeholder="Search anything…" autocomplete="off" oninput="srQ=this.value;searchRender()"></div><div id="sr-out" class="sr-out"></div>`); const m=document.getElementById('g-sheet'); if (m) m.dataset.k='search'; setTimeout(()=>document.getElementById('sr-in')?.focus(),50); searchRender(); }

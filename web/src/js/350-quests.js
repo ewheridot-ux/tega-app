@@ -274,7 +274,7 @@ let ME_MERGED=false;
    Collection — cards & loot, trophies & titles, quest log, shop, season, bosses, your City
    The avatar (top left), the Lv pill, the area chip on every page and the old links all land here. Nothing was removed — it was moved. */
 let chTab='overview';
-function charGo(t,a){ try { gSheetClose(); } catch(e){} chTab=t||'overview'; if (a){ skArea=a; try { const A=areaInfo(a); if (A&&!A.trees.includes(skTree)) skTree=A.trees[0]; } catch(e){} } stMode='progress';
+function charGo(t,a){ try { gSheetClose(); } catch(e){} if (t==='skills') t='overview'; chTab=t||'overview'; if (a){ skArea=a; try { const A=areaInfo(a); if (A&&!A.trees.includes(skTree)) skTree=A.trees[0]; } catch(e){} } stMode='progress';
   if (view==='evolve'){ render(); window.scrollTo(0,0); } else go('evolve'); }
 function charHead(){ const xp=computeXP(), lv=levelFor(xp), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1));   // streak, shields, gold and season live in the pills up top — not repeated here
   const pct=lv>=MAXLVL?100:Math.round((xp-lo)/Math.max(1,hi-lo)*100);
@@ -307,9 +307,9 @@ function actFeed(){ const from=addDays(TODAY,-(actN-1)), L=actItems(from); if (!
       ${xs.slice(0,8).map(x=>`<div class="act-i" style="--c:${x.A?x.A.c:'var(--muted)'}"><i>${esc(x.ic)}</i><span>${esc(x.t)}</span>${x.A?`<em>${esc(x.A.n.split(' ')[0])}</em>`:''}</div>`).join('')}${xs.length>8?`<div class="sub" style="padding:4px 0 0 34px">+${xs.length-8} more</div>`:''}</div>`).join('')}
     <button class="btn ghost sm" style="width:100%;justify-content:center;margin-top:8px" onclick="actN=${actN>=30?7:actN*2>30?30:actN*2};render()">${actN>=30?'Show less':'Show more'}</button></div>`; }
 function charAreas(){ const L=statAttrs(), A30=Object.fromEntries(L.map(a=>[a.n,a])), top=L.slice().sort((x,y)=>y.v-x.v)[0], low=L.slice().sort((x,y)=>x.v-y.v)[0];
-  const rows=AREAS.map(x=>{ const I=areaInfo(x.k), a=A30[x.k]||{v:0,sub:''}, stk=Object.keys(T_STAT).find(k=>T_STAT[k].includes(x.k)), f=tFree(x.k);
+  const rows=AREAS.map(x=>{ const I=areaInfo(x.k), a=A30[x.k]||{v:0,sub:''};
     const rank=x.k==='MONEY'?(()=>{ try { return moneyRank().r[1]; } catch(e){ return I.rank||''; } })():(I.rank||'');
-    return `<button class="ch-row" style="--c:${x.c}" onclick="charGo('skills','${x.k}')" aria-label="${esc(x.n)}, level ${I.lvl}, open its talent tree"><span class="ch-r1"><b>${esc(x.n)}</b><span class="num">LV ${I.lvl}</span><small>${esc(rank)}</small>${stk?`<em>${stk} ${Math.max(0,statVal(stk))}</em>`:''}${f?`<i class="ch-pt">${f} pt${f===1?'':'s'}</i>`:'<i class="ch-go">›</i>'}</span>
+    return `<button class="ch-row" style="--c:${x.c}" onclick="areaOpen('${x.k}')" aria-label="${esc(x.n)}, level ${I.lvl}, open its page"><span class="ch-r1"><b>${esc(x.n)}</b><span class="num">LV ${I.lvl}</span><small>${esc(rank)}</small><i class="ch-go">›</i></span>
       <span class="ch-bar"><u style="width:${a.v}%"></u></span></button>`; }).join('');
   return `<div class="card sec"><div class="hdr"><h2>Areas</h2></div><div class="ch-ar">${rows}</div>
 </div>`; }
@@ -343,10 +343,10 @@ function vEvolve(){
   if (stMode==='settings' && setTab==='trophies'){ chTab='collection'; stMode='progress'; setTab='app'; }
   if (!['progress','settings'].includes(stMode)) stMode='progress';
   if (stMode==='settings') return `<div class="row between sec" style="margin-bottom:6px"><button class="linkbtn" onclick="stMode='progress';render();window.scrollTo(0,0)">‹ Character</button><span class="st-hd">${bldSrc('place_vault')?`<img class="pb-bld sm" src="${bldSrc('place_vault')}" alt="">`:''}<span class="tag">Settings</span></span></div>`+vSettings();
-  if (chTab==='collection') chTab='world'; if (!['overview','skills','look','world'].includes(chTab)) chTab='overview';
-  const pts=ptsFree(), T=[['overview','Overview'],['skills',`Skills${pts?` <i class="ch-tp">${pts}</i>`:''}`],['look','Look'],['world','World']]; if (chTab==='collection') chTab='world';
+  if (chTab==='collection') chTab='world'; if (!['overview','look','world'].includes(chTab)) chTab='overview';
+  const T=[['overview','Overview'],['look','Look'],['world','World']]; if (chTab==='collection') chTab='world';
   const seg=`<div class="seg sec ch-tabs" role="tablist" style="display:flex;width:100%;overflow:hidden">${T.map(([k,l])=>`<button role="tab" aria-selected="${chTab===k}" class="${chTab===k?'on':''}" style="flex:1 1 auto;min-width:0;padding:9px 4px;font-size:12px" onclick="chTab='${k}';render();window.scrollTo(0,0)">${l}</button>`).join('')}</div>`;
-  const body = chTab==='skills'?charSkillsTab():chTab==='look'?'<div class="evp evl">'+charLookTab()+'</div>':chTab==='world'?vCity():
+  const body = chTab==='look'?'<div class="evp evl">'+charLookTab()+'</div>':chTab==='world'?vCity():
     gearPanel()+'<div class="evp">'+charAreas()+actFeed()+foldCards(statDrop(vStats(),['Furthest behind','Money','Bench time'])+tellsCard()+rivalCard(), ['Consistency','XP per week','Shadow','Your tells','Records'], '', {Consistency:`${[...Array(30)].filter((_,i)=>dayActive(addDays(TODAY,-i))).length} of the last 30 days`, Records:`best streak ${bestDailyStreak()}`})+'</div>'
     +`<button class="btn ghost sm sec" style="width:100%;justify-content:center;margin-top:4px" onclick="stMode='settings';setTab='app';render();window.scrollTo(0,0)">⚙️ Settings</button>`;
   return seg+body;

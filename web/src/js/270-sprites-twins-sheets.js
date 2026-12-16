@@ -130,7 +130,7 @@ function statSheet(){ try {
   return `<div class="card sec cs"><div class="cs-t"><span>&gt; CHARACTER</span><small>last 30 days</small></div>${csHead('')}${csRadar(A)}${csAttrs(A)}
     <div class="cs-note">Strongest: <b style="color:${top.c}">${top.n}</b> · Weakest: <b style="color:${low.c}">${low.n}</b> — ${esc(low.sub)}</div>
     ${csTiles([[String(dailyStreak()),'day streak',CS_COL.grillz],[String(xw),'XP this week',CS_COL.financial],[String(q),'quests · 7d',CS_COL.content]])}
-    <div class="cs-links"><button onclick="charGo('skills')">🌳 Skills · stats · titles${ptsFree()?`<i>${ptsFree()} pt${ptsFree()===1?'':'s'}</i>`:''}</button><button onclick="gSheetLive(trophiesBody)">🏆 Trophies</button><button onclick="questLogOpen()">📜 Quest log</button><button onclick="shopOpen()">💰 Shop</button><button onclick="stMode='settings';setTab='trophies';render()">🃏 Cards & loot</button></div></div>`;
+    <div class="cs-links"><button onclick="gSheetLive(trophiesBody)">🏆 Trophies</button><button onclick="questLogOpen()">📜 Quest log</button><button onclick="shopOpen()">💰 Shop</button><button onclick="stMode='settings';setTab='trophies';render()">🃏 Cards & loot</button></div></div>`;
   } catch(e){ console.warn('stat sheet',e); return ''; } }
 
 /* ===================== goal rings (b182): week · quarter · year at a glance ===================== */

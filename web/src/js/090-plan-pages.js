@@ -35,7 +35,7 @@ function pbWeek(w){ const days=weekDays(w), B=(()=>{ try { return wkBoss(w); } c
     <div class="pb-boss ${B.dead?'dead':''}" style="left:92%;top:56%">${B.none?'<b>?</b>':bigStill(B.k)?`<img src="${bigStill(B.k)}" alt="${esc(B.n)}">`:esc(B.ic||'')}${days[6]===TODAY?'<small>today</small>':''}</div></div>`; }
 function pbBehind(){ const Q=S.quarters[THIS_Q]; if (!Q) return ''; const [qs,qe]=qRange(THIS_Q), el=clamp(daysBetween(qs,TODAY)/Math.max(1,daysBetween(qs,qe)),0,1), wl=Math.max(1,daysBetween(TODAY,qe)/7);
   const L=Q.objectives.flatMap(o=>o.krs.filter(k=>k.target>1&&!krHit(k)&&krPct(k)<el-.15)).sort((a,b)=>krPct(a)-krPct(b)).slice(0,3); if (!L.length) return '';
-  return `<div class="pb-fb td1"><b>⚠ FALLING BEHIND</b>${L.map(k=>`<div><span>${esc(k.text)}</span><em class="num">${k.unit==='$'?money0(k.current):k.current}/${k.unit==='$'?money0(k.target):k.target} · need ${k.unit==='$'?money0((k.target-k.current)/wl):Math.ceil((k.target-k.current)/wl)}/wk</em></div>`).join('')}</div>`; }
+  return `<div class="pb-fb td1"><b>NEEDS A PUSH</b>${L.map(k=>`<div><span>${esc(k.text)}</span><em class="num">${k.unit==='$'?money0(k.current):k.current}/${k.unit==='$'?money0(k.target):k.target} · need ${k.unit==='$'?money0((k.target-k.current)/wl):Math.ceil((k.target-k.current)/wl)}/wk</em></div>`).join('')}</div>`; }
 function pbQuarter(q){ const W=qWeeks(q), n=+q.slice(-1), SB=seasonBoss(q), pos=[[10,14],[28,14],[46,14],[64,14],[82,14],[90,38],[82,62],[64,62],[46,62],[28,62],[10,62],[10,86],[28,86],[46,86]];
   const st=w=>{ if (w===THIS_WEEK) return 'now'; if (weekMonday(w)>TODAY) return 'fut'; try { const B=wkBoss(w); return B.none?'miss':B.dead?'won':'esc'; } catch(e){ return 'miss'; } };
   const S0=W.map(st), c=k=>S0.filter(x=>x===k).length;
@@ -128,7 +128,7 @@ function vQuarter(){
   <div class="card sec">
     ${Q.theme?`<div class="tag" style="margin-bottom:4px">${esc(Q.theme)}</div>`:''}<div class="row between" style="align-items:baseline"><h2 class="num">${Math.round(total*100)}%</h2><span class="sub">${Math.round(elapsed*100)}% of the season gone</span></div>
     <div class="pace" style="margin-top:8px"><div class="bar" style="height:8px"><b style="width:${Math.round(total*100)}%"></b></div><i style="left:${Math.round(elapsed*100)}%;height:14px"></i></div>
-    <div class="row" style="gap:6px;margin-top:12px"><span class="chip">${cnt('on pace')} on pace</span><span class="chip" style="${nBehind?'color:var(--warn)':''}">${nBehind} behind</span><span class="chip">${cnt('done')} done</span></div>
+    <div class="row" style="gap:6px;margin-top:12px"><span class="chip">${cnt('on pace')} on pace</span><span class="chip" style="${nBehind?'color:var(--warn)':''}">${nBehind} need a push</span><span class="chip">${cnt('done')} done</span></div>
   </div>
   <div class="row between sec" style="flex-wrap:nowrap;gap:8px"><div class="seg" style="width:auto;flex:1">${[[false,'All'],[true,`Behind · ${nBehind}`]].map(([v,l])=>`<button class="${qBehind===v?'on':''}" style="flex:1" onclick="qBehind=${v};render()">${l}</button>`).join('')}</div><button class="btn ${qEdit?'':'ghost'} sm" onclick="qEdit=!qEdit;render()">${qEdit?'Done':'Edit'}</button></div>
   ${show.map(({o,p,st})=>{ const open=qOpen===o.id, t=T[o.track]||{}, hits=o.krs.filter(krHit).length;
@@ -141,7 +141,7 @@ function vQuarter(){
         ${!qEdit?o.krs.filter(k=>krHit(k)&&k.target!==1).map(k=>kr(o,k)).join(''):''}
         ${o.krs.length?'':'<div class="empty">🎯 No key results yet</div>'}
         ${qEdit?`<form class="kr-add" onsubmit="return addKr(event,'q','${q}','${o.id}')"><div class="row" style="gap:6px;flex-wrap:nowrap"><input class="inp" style="flex:1;min-width:0" placeholder="new key result" required><input class="inp num" type="number" placeholder="target" style="width:76px" value="1" min="1"></div><div class="row" style="gap:6px;flex-wrap:nowrap"><select class="inp" style="flex:1;min-width:0">${srcOpts('')}</select><button class="btn sm">Add</button></div></form>`:''}
-      </div>`:''}</div>`; }).join('') || `<div class="card sec"><div class="empty">${qBehind?'Nothing behind pace. Keep the load.':'No objectives yet.'}</div></div>`}
+      </div>`:''}</div>`; }).join('') || `<div class="card sec"><div class="empty">${qBehind?'Everything is on pace. Keep the load.':'No objectives yet.'}</div></div>`}
   ${qAdd?`<div class="card sec"><div class="row between" style="margin-bottom:8px"><h3>Add an objective</h3><button class="x" onclick="qAdd=false;render()">✕</button></div><form class="stack" onsubmit="qAdd=false;return addObj(event,'q','${q}')"><select class="inp" name="track">${TRACKS.map(t=>`<option value="${t.key}" ${qAddTrack===t.key?'selected':''}>${t.icon} ${t.name}</option>`).join('')}</select><input class="inp" name="title" placeholder="objective — the outcome, not the task" required><button class="btn">Add objective</button></form></div>`:`<button class="btn ghost sm sec" style="width:100%;justify-content:center" onclick="qAdd=true;render()">＋ Add an objective</button>`}
   <button class="card sec qc-ban ${rv.closed?'done':''}" onclick="openQClose('${q}')"><span>🏁</span><span><b>${rv.closed?'Chapter closed · relive it':'Season Close'}</b><small>${rv.closed?nice(rv.closed):lastWeek?'🔓':'🔒'}</small></span><i>›</i></button>
   <details class="card sec fold" ${revOpen?'open':''} ontoggle="qRev=this.open" style="${rv.closed?'box-shadow:inset 0 0 0 1.5px var(--good)':''}"><summary><span>Season review</span><span class="sub">${rv.closed?'✅':lastWeek?'now ›':nice(addDays(qe,-3))+' ›'}</span></summary>
@@ -237,7 +237,7 @@ function sbPage(q,Q,rows,el,lastWeek){ const n=+q.slice(-1), SB=seasonBoss(q), W
   const nB=rows.filter(r=>r.st==='behind'||r.st==='well behind').length;
   const obj=rows.length?rows.map(r=>sbObj(r,el,`plOpen('q','${q}')`)).join('')
     :`<button class="wb-empty td1" onclick="openOkrSug('${q}')">No objectives yet — see suggestions ›</button>`;
-  return `${nav}${boss}${pass}<div class="wb-lab td1"><b>OBJECTIVES</b><span>${nB?`${nB} behind`:'all on pace'}</span><button class="wb-ed" onclick="plOpen('q','${q}')">EDIT</button></div>${obj}
+  return `${nav}${boss}${pass}<div class="wb-lab td1"><b>OBJECTIVES</b><span>${nB?`${nB} need a push`:'all on pace'}</span><button class="wb-ed" onclick="plOpen('q','${q}')">EDIT</button></div>${obj}
     <div class="pb-pls">${q>=THIS_Q?pbPlaque('PLAN NEXT SEASON',nq,`openOkrSug('${nq}')`):''}${pbPlaque(`SEASON CLOSE${rv.closed?' ✓':''}`, rv.closed?'relive it':lastWeek?'open now':nice(addDays(qe,-3)), `openQClose('${q}')`)}</div>`; }
 function sbScroll(){ try { const p=document.querySelector('#view .sb-pass'); if (!p) return; const t=p.children[+p.dataset.i||0]; if (t) p.scrollLeft=Math.max(0,t.offsetLeft-p.clientWidth/2+t.offsetWidth/2); } catch(e){} }
 
@@ -256,7 +256,7 @@ function yrPage(y,Y){ const YB=yearBoss(y), N=['FROST','BLOOM','HEAT','HARVEST']
   const rows=Y.objectives.map(o=>{ const p=objPct(o), gap=p-el; return {o,p,gap,st:p>=1?'done':gap>=-.05?'on pace':gap>=-.2?'behind':'well behind'}; }).sort((a,b)=>(a.st==='done')-(b.st==='done')||a.gap-b.gap);
   const nB=rows.filter(r=>r.st==='behind'||r.st==='well behind').length;
   const obj=rows.length?rows.map(r=>sbObj(r,el,`plOpen('y','${y}')`)).join(''):`<button class="wb-empty td1" onclick="openOkrSug('${y}')">No yearly objectives yet — see suggestions ›</button>`;
-  return `${nav}${boss}${seas}<div class="wb-lab td1"><b>YEAR OBJECTIVES</b><span>${nB?`${nB} behind`:rows.length?'all on pace':''}</span><button class="wb-ed" onclick="plOpen('y','${y}')">EDIT</button></div>${obj}
+  return `${nav}${boss}${seas}<div class="wb-lab td1"><b>YEAR OBJECTIVES</b><span>${nB?`${nB} need a push`:rows.length?'all on pace':''}</span><button class="wb-ed" onclick="plOpen('y','${y}')">EDIT</button></div>${obj}
     <div class="pb-pls">${pbPlaque('NEXT YEAR', String(+y+1), `openOkrSug('${+y+1}')`)}</div>`; }
 
 /* b379: 5-Year, same game as the other pages but no boss: the Vision banner (your 2031 line, milestones won), six worlds (cleared / now / open / locked),

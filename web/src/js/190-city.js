@@ -97,7 +97,7 @@ function raidCard(which){ const B=which==='vault'?vault():wyrm(); if (!B.max || 
     <div class="hp big"><b style="width:${Math.max(B.hp>0?1:0,Math.round(B.pct*100))}%"></b><span class="num">${money0(B.hp)} / ${money0(B.max)}</span></div>
     ${which==='wyrm'?`<div class="sub" style="margin-top:8px;font-size:12.5px">HP = your tax gap after write-offs. Every Tax Buffer move you tick on a check is a hit.</div><button class="btn ghost sm" style="margin-top:8px" onclick="gSheetClose();moneyTab='taxes';go('money')">⚔️ Hit it ›</button>`:''}
     ${B.hits.length?`<div class="hits">${B.hits.slice(0,5).map(h=>`<div><span class="sub num">${h.d?nice(h.d):'—'}</span><b class="num" style="color:var(--good)">−${money0(h.amt).replace('$','$')}</b>${h.l?`<small class="sub">${esc(h.l)}</small>`:''}</div>`).join('')}</div>`:`<div class="help keep note" style="margin-top:8px">No hits yet.</div>`}</div>`; }
-function raidMini(){ try { return raidCard('vault')+raidCard('wyrm')+wardenCard(); } catch(e){ return ''; } }
+function raidMini(){ try { return raidCard('vault')+raidCard('wyrm'); } catch(e){ return ''; } }
 
 /* ---------- UI: Week (ghost + hardcore) ---------- */
 function rpgWeekCards(w){ if (w!==THIS_WEEK) return ''; try { const G=ghost(), st=hcState(w), mon=weekDays(w)[0]===TODAY, P=perks();

@@ -4895,6 +4895,12 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 @layer override{
 .ca-t{font:20px var(--f-title)!important}.ca-s,.ca-e,.ca-o small{font:17px/1.2 var(--f-msg)!important}.ca-o b{font:700 16px var(--f-body)!important}.ca-b button{font:7px/1.2 var(--f-label)!important}
 }
+/* b418: the character sheet shows area levels instead of stats */
+.cs-areas{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.cs-areas .cs-s{display:flex;align-items:baseline;gap:8px;padding:10px 12px;border:2px solid var(--c-line);border-left:4px solid var(--c);background:var(--c-card);color:var(--c-text);font:inherit;text-align:left;cursor:pointer;border-radius:8px}
+.cs-areas .cs-s b{font:10px var(--f-label);letter-spacing:.5px}
+.cs-areas .cs-s .num{margin-left:auto;font:22px var(--f-num);color:var(--c-gold)}
+.cs-areas .cs-s em{display:none}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -4909,7 +4915,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b417';
+const BUILD='b418';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -5361,7 +5367,6 @@ function gameSnap(){ const g={v:1, d:TODAY, xp:computeXP(), st:{}, b:{}, fx:[], 
   try { const V=vault(); if (V.max) g.b.vault=[Math.round(V.hp),'🏦','Vault','$']; } catch(e){}
   try { const W=wyrm(); if (W.need>1) g.b.wyrm=[Math.round(W.hp),'🐉','Wyrm','$']; } catch(e){}
   try { for (const k of Object.keys(ABOSS)){ const B=aBossState(k); g.b['ab_'+k]=[Math.round(B.hp),B.ic,B.name.replace(/^The /,''),'']; } } catch(e){}
-  try { const W=aBoss(); if (W.max) g.b.warden=[Math.round(W.hp),'🗿','Iron Warden','w']; } catch(e){}
   try { for (const c of cardBosses()) g.b['card_'+c.name]=[Math.round(c.bal),c.ic,c.name,'$']; } catch(e){}
   try { g.fx=rpgFx(TODAY).map(f=>[f.id,f.ic,f.n,f.b?1:0]); } catch(e){}
   try { g.ch=chestsWaiting().length; } catch(e){}
@@ -5373,7 +5378,6 @@ const fmtHit=(n,u)=>u==='$'?money0(n):u==='w'?Math.round(gShowW(n)).toLocaleStri
 function hitDiff(a, b){ const L=[]; let boss=false, crit=false; const sameDay=a.d===b.d;
   if (b.xp<a.xp && sameDay){ hitUndo(); try { SFX.play('undo'); } catch(e){} return; }   // an undo: take back the last hits instead of popping
   const dx=b.xp-a.xp, dg=(b.gold||0)-(a.gold||0); if (dx>0||dg>0) L.push({ic:'✦', t:[dx>0?`+${dx} XP`:'', dg>0?`+${dg} 💰`:''].filter(Boolean).join(' · '), k:'xp'});
-  if (sameDay) for (const [k,ic] of STATS) if ((b.st[k]||0)>(a.st[k]||0)) L.push({ic, t:`${k} +${b.st[k]-a.st[k]}`, k:'st'});
   if (a.d.slice(0,7)===b.d.slice(0,7)) for (const [id,v] of Object.entries(b.b)){ const o=a.b[id]; if (!o) continue; const dmg=o[0]-v[0]; if (dmg<=0.5) continue;
     boss=true; const kill=v[0]<=0.5&&o[0]>0.5, big=kill||(v[3]===''&&dmg>=40);
     if (big) crit=true; L.push({ic:kill?'💀':v[1], t:kill?`${v[2]} defeated`:`${v[2]} −${fmtHit(dmg,v[3])}`, k:kill?'kill':big?'crit':'hit'}); }
@@ -6218,10 +6222,10 @@ const XLINKS={
   model:[['💵','Checks in Money',"moneyTab='now';go('money')"],['🧾','Taxes',"moneyTab='taxes';go('money')"],['📅','Calendar','dlSheetOpen()'],['📱','Post from a shoot',"ctTab='plan';go('content')"]],
   datum:[['💵','Revenue in Money',"moneyTab='now';go('money')"],['📚','Datum craft lessons',"lrTab='datum';go('learn')"],['📱','Post a piece',"ctTab='plan';go('content')"],['🎯','Datum goals',"go('quarter')"]],
   content:[['📸','Shoots',"mTab='now';go('model')"],['◆','Datum pieces',"dView='bench';go('datum')"],['✏️','Drawing lessons',"lrTab='draw';go('learn')"],['🎸','Guitar lessons',"lrTab='guitar';go('learn')"]],
-  gym:[['🧘','Night stretch',"gTab='recovery';go('gym')"],['🌳','Body tree',"tAreaTab='tree';charGo('skills','BODY')"],['📅','This week',"go('week')"]],
+  gym:[['🧘','Night stretch',"gTab='recovery';go('gym')"],['📅','This week',"go('week')"]],
   learn:[['◆','Datum bench',"dView='bench';go('datum')"],['🎨','Art & guitar',"ctTab='create';go('content')"],['🎯','Learning goals',"lrTab='goals';go('learn')"]],
   social:[['📅','Calendar','dlSheetOpen()'],['📸','Shoots & travel',"mTab='now';go('model')"],['🎯','Circle goals',"go('quarter')"]],
-  quarter:[['❄️','Season hub','seasonOpen()'],['🌳','Skill trees',"charGo('skills')"]],
+  quarter:[['❄️','Season hub','seasonOpen()']],
   week:[['📅','Calendar','dlSheetOpen()'],['❄️','Season hub','seasonOpen()']],
   today:[['📅','Calendar','dlSheetOpen()'],['❄️','Season hub','seasonOpen()'],['🧭','Timeline',"charGo('overview')"]]};
 function xlinks(){ const L=XLINKS[view]; if (!L) return ''; return `<div class="xl sec"><small>Connected to</small><div>${L.map(([ic,t,go])=>`<button onclick="${go.replace(/"/g,'&quot;')}"><i>${ic}</i>${esc(t)}<em>›</em></button>`).join('')}</div></div>`; }
@@ -8000,7 +8004,7 @@ function pbWeek(w){ const days=weekDays(w), B=(()=>{ try { return wkBoss(w); } c
     <div class="pb-boss ${B.dead?'dead':''}" style="left:92%;top:56%">${B.none?'<b>?</b>':bigStill(B.k)?`<img src="${bigStill(B.k)}" alt="${esc(B.n)}">`:esc(B.ic||'')}${days[6]===TODAY?'<small>today</small>':''}</div></div>`; }
 function pbBehind(){ const Q=S.quarters[THIS_Q]; if (!Q) return ''; const [qs,qe]=qRange(THIS_Q), el=clamp(daysBetween(qs,TODAY)/Math.max(1,daysBetween(qs,qe)),0,1), wl=Math.max(1,daysBetween(TODAY,qe)/7);
   const L=Q.objectives.flatMap(o=>o.krs.filter(k=>k.target>1&&!krHit(k)&&krPct(k)<el-.15)).sort((a,b)=>krPct(a)-krPct(b)).slice(0,3); if (!L.length) return '';
-  return `<div class="pb-fb td1"><b>⚠ FALLING BEHIND</b>${L.map(k=>`<div><span>${esc(k.text)}</span><em class="num">${k.unit==='$'?money0(k.current):k.current}/${k.unit==='$'?money0(k.target):k.target} · need ${k.unit==='$'?money0((k.target-k.current)/wl):Math.ceil((k.target-k.current)/wl)}/wk</em></div>`).join('')}</div>`; }
+  return `<div class="pb-fb td1"><b>NEEDS A PUSH</b>${L.map(k=>`<div><span>${esc(k.text)}</span><em class="num">${k.unit==='$'?money0(k.current):k.current}/${k.unit==='$'?money0(k.target):k.target} · need ${k.unit==='$'?money0((k.target-k.current)/wl):Math.ceil((k.target-k.current)/wl)}/wk</em></div>`).join('')}</div>`; }
 function pbQuarter(q){ const W=qWeeks(q), n=+q.slice(-1), SB=seasonBoss(q), pos=[[10,14],[28,14],[46,14],[64,14],[82,14],[90,38],[82,62],[64,62],[46,62],[28,62],[10,62],[10,86],[28,86],[46,86]];
   const st=w=>{ if (w===THIS_WEEK) return 'now'; if (weekMonday(w)>TODAY) return 'fut'; try { const B=wkBoss(w); return B.none?'miss':B.dead?'won':'esc'; } catch(e){ return 'miss'; } };
   const S0=W.map(st), c=k=>S0.filter(x=>x===k).length;
@@ -8093,7 +8097,7 @@ function vQuarter(){
   <div class="card sec">
     ${Q.theme?`<div class="tag" style="margin-bottom:4px">${esc(Q.theme)}</div>`:''}<div class="row between" style="align-items:baseline"><h2 class="num">${Math.round(total*100)}%</h2><span class="sub">${Math.round(elapsed*100)}% of the season gone</span></div>
     <div class="pace" style="margin-top:8px"><div class="bar" style="height:8px"><b style="width:${Math.round(total*100)}%"></b></div><i style="left:${Math.round(elapsed*100)}%;height:14px"></i></div>
-    <div class="row" style="gap:6px;margin-top:12px"><span class="chip">${cnt('on pace')} on pace</span><span class="chip" style="${nBehind?'color:var(--warn)':''}">${nBehind} behind</span><span class="chip">${cnt('done')} done</span></div>
+    <div class="row" style="gap:6px;margin-top:12px"><span class="chip">${cnt('on pace')} on pace</span><span class="chip" style="${nBehind?'color:var(--warn)':''}">${nBehind} need a push</span><span class="chip">${cnt('done')} done</span></div>
   </div>
   <div class="row between sec" style="flex-wrap:nowrap;gap:8px"><div class="seg" style="width:auto;flex:1">${[[false,'All'],[true,`Behind · ${nBehind}`]].map(([v,l])=>`<button class="${qBehind===v?'on':''}" style="flex:1" onclick="qBehind=${v};render()">${l}</button>`).join('')}</div><button class="btn ${qEdit?'':'ghost'} sm" onclick="qEdit=!qEdit;render()">${qEdit?'Done':'Edit'}</button></div>
   ${show.map(({o,p,st})=>{ const open=qOpen===o.id, t=T[o.track]||{}, hits=o.krs.filter(krHit).length;
@@ -8106,7 +8110,7 @@ function vQuarter(){
         ${!qEdit?o.krs.filter(k=>krHit(k)&&k.target!==1).map(k=>kr(o,k)).join(''):''}
         ${o.krs.length?'':'<div class="empty">🎯 No key results yet</div>'}
         ${qEdit?`<form class="kr-add" onsubmit="return addKr(event,'q','${q}','${o.id}')"><div class="row" style="gap:6px;flex-wrap:nowrap"><input class="inp" style="flex:1;min-width:0" placeholder="new key result" required><input class="inp num" type="number" placeholder="target" style="width:76px" value="1" min="1"></div><div class="row" style="gap:6px;flex-wrap:nowrap"><select class="inp" style="flex:1;min-width:0">${srcOpts('')}</select><button class="btn sm">Add</button></div></form>`:''}
-      </div>`:''}</div>`; }).join('') || `<div class="card sec"><div class="empty">${qBehind?'Nothing behind pace. Keep the load.':'No objectives yet.'}</div></div>`}
+      </div>`:''}</div>`; }).join('') || `<div class="card sec"><div class="empty">${qBehind?'Everything is on pace. Keep the load.':'No objectives yet.'}</div></div>`}
   ${qAdd?`<div class="card sec"><div class="row between" style="margin-bottom:8px"><h3>Add an objective</h3><button class="x" onclick="qAdd=false;render()">✕</button></div><form class="stack" onsubmit="qAdd=false;return addObj(event,'q','${q}')"><select class="inp" name="track">${TRACKS.map(t=>`<option value="${t.key}" ${qAddTrack===t.key?'selected':''}>${t.icon} ${t.name}</option>`).join('')}</select><input class="inp" name="title" placeholder="objective — the outcome, not the task" required><button class="btn">Add objective</button></form></div>`:`<button class="btn ghost sm sec" style="width:100%;justify-content:center" onclick="qAdd=true;render()">＋ Add an objective</button>`}
   <button class="card sec qc-ban ${rv.closed?'done':''}" onclick="openQClose('${q}')"><span>🏁</span><span><b>${rv.closed?'Chapter closed · relive it':'Season Close'}</b><small>${rv.closed?nice(rv.closed):lastWeek?'🔓':'🔒'}</small></span><i>›</i></button>
   <details class="card sec fold" ${revOpen?'open':''} ontoggle="qRev=this.open" style="${rv.closed?'box-shadow:inset 0 0 0 1.5px var(--good)':''}"><summary><span>Season review</span><span class="sub">${rv.closed?'✅':lastWeek?'now ›':nice(addDays(qe,-3))+' ›'}</span></summary>
@@ -8202,7 +8206,7 @@ function sbPage(q,Q,rows,el,lastWeek){ const n=+q.slice(-1), SB=seasonBoss(q), W
   const nB=rows.filter(r=>r.st==='behind'||r.st==='well behind').length;
   const obj=rows.length?rows.map(r=>sbObj(r,el,`plOpen('q','${q}')`)).join('')
     :`<button class="wb-empty td1" onclick="openOkrSug('${q}')">No objectives yet — see suggestions ›</button>`;
-  return `${nav}${boss}${pass}<div class="wb-lab td1"><b>OBJECTIVES</b><span>${nB?`${nB} behind`:'all on pace'}</span><button class="wb-ed" onclick="plOpen('q','${q}')">EDIT</button></div>${obj}
+  return `${nav}${boss}${pass}<div class="wb-lab td1"><b>OBJECTIVES</b><span>${nB?`${nB} need a push`:'all on pace'}</span><button class="wb-ed" onclick="plOpen('q','${q}')">EDIT</button></div>${obj}
     <div class="pb-pls">${q>=THIS_Q?pbPlaque('PLAN NEXT SEASON',nq,`openOkrSug('${nq}')`):''}${pbPlaque(`SEASON CLOSE${rv.closed?' ✓':''}`, rv.closed?'relive it':lastWeek?'open now':nice(addDays(qe,-3)), `openQClose('${q}')`)}</div>`; }
 function sbScroll(){ try { const p=document.querySelector('#view .sb-pass'); if (!p) return; const t=p.children[+p.dataset.i||0]; if (t) p.scrollLeft=Math.max(0,t.offsetLeft-p.clientWidth/2+t.offsetWidth/2); } catch(e){} }
 
@@ -8221,7 +8225,7 @@ function yrPage(y,Y){ const YB=yearBoss(y), N=['FROST','BLOOM','HEAT','HARVEST']
   const rows=Y.objectives.map(o=>{ const p=objPct(o), gap=p-el; return {o,p,gap,st:p>=1?'done':gap>=-.05?'on pace':gap>=-.2?'behind':'well behind'}; }).sort((a,b)=>(a.st==='done')-(b.st==='done')||a.gap-b.gap);
   const nB=rows.filter(r=>r.st==='behind'||r.st==='well behind').length;
   const obj=rows.length?rows.map(r=>sbObj(r,el,`plOpen('y','${y}')`)).join(''):`<button class="wb-empty td1" onclick="openOkrSug('${y}')">No yearly objectives yet — see suggestions ›</button>`;
-  return `${nav}${boss}${seas}<div class="wb-lab td1"><b>YEAR OBJECTIVES</b><span>${nB?`${nB} behind`:rows.length?'all on pace':''}</span><button class="wb-ed" onclick="plOpen('y','${y}')">EDIT</button></div>${obj}
+  return `${nav}${boss}${seas}<div class="wb-lab td1"><b>YEAR OBJECTIVES</b><span>${nB?`${nB} need a push`:rows.length?'all on pace':''}</span><button class="wb-ed" onclick="plOpen('y','${y}')">EDIT</button></div>${obj}
     <div class="pb-pls">${pbPlaque('NEXT YEAR', String(+y+1), `openOkrSug('${+y+1}')`)}</div>`; }
 
 /* b379: 5-Year, same game as the other pages but no boss: the Vision banner (your 2031 line, milestones won), six worlds (cleared / now / open / locked),
@@ -9809,6 +9813,10 @@ async function okrSend(ev){ ev.preventDefault(); const inp=document.getElementBy
 /* ===================== RPG layer · b126 ===================== */
 const RPG_START='2026-10-12';
 const DEAD_S=['cancelled','released','declined','nobook'];
+/* b418: lean game — talents, stats, gear bonuses and classes stop counting from the day this build first runs (saved, so it never moves).
+   Days before it keep exactly the XP they had; nothing already earned is taken back. */
+function leanFrom(){ const R=R_(); return R.leanFrom ||= addDays(TODAY,1); }
+function leanOn(k){ return !!k && k>=leanFrom(); }
 function R_(){ const R=(S.rpg ||= {}); R.pts ||= {}; R.cls ||= {}; R.hc ||= {}; R.chests ||= {}; R.loot ||= []; R.dream ||= []; R.wyrm ||= []; R.recipe ||= {}; return R; }
 function hashN(s){ let h=2166136261; for (const c of String(s)){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return h>>>0; }
 var _rpgV=-1, _rpgC={}, _rpgBoot=0;
@@ -9977,7 +9985,7 @@ function TT_(){ const R=R_(); if (!R.tree){ const P=perksLegacy(); R.tree={log:O
   const T=R.tree; T.log ||= []; T.ab ||= {}; T.bombs ||= []; return T; }
 function tRankOn(id,k){ let r=0; for (const e of TT_().log) if (e.id===id && e.d<=k) r=e.r; return r; }
 const tRank=id=>tRankOn(id,'9999-99-99');
-function perksOn(k){ return rpgC('pk:'+k,()=>{ const P={}; for (const e of TT_().log) if (e.d<=k) P[e.id]=e.r; for (const id of Object.keys(P)) if (!P[id]) delete P[id]; return P; }); }
+function perksOn(k){ return rpgC('pk:'+k,()=>{ const P={}; if (leanOn(k)) return P; for (const e of TT_().log) if (e.d<=k) P[e.id]=e.r; for (const id of Object.keys(P)) if (!P[id]) delete P[id]; return P; }); }
 function tGift(id){ return TT_().log.some(e=>e.id===id&&e.gift); }
 function tEarned(a){ try { const A=areaInfo(a); if (!A||!A.tot) return 0; return Math.min(40, Math.max(A.on?1:0, Math.round(A.on*40/A.tot))); } catch(e){ return 0; } }
 function tCost(a){ let s=0; for (const n of TTREES[a].nodes){ const r=tRank(n.id), g=tGift(n.id)?1:0; s+=Math.max(0,r-g); } return s; }
@@ -10144,7 +10152,7 @@ const CLASSES={
   mogul:{ic:'💼',name:'Mogul',sig:'Money days earn 1.5× (checks, orders, money Top 3)',test:k=>S.money.checks.some(c=>c.got&&c.gotOn===k)||ensureDatum().orders.some(o=>o.opened===k)||(S.days[k]?.top3||[]).some(t=>t.done&&['financial','grillz','cad'].includes(t.track)),quest:['Money days',null,20]},
   muse:{ic:'🎨',name:'Muse',sig:'Post & art days earn 1.5×',test:k=>!!(S.days[k]?.habits?.content||S.days[k]?.habits?.guitar),quest:['Create days',null,30]}};
 function classFor(q){ return CLASSES[R_().cls[q]]||null; }
-function classOn(k){ const c=classFor(qOf(k)); return c&&k>=RPG_START&&c.test(k)?c:null; }
+function classOn(k){ if (leanOn(k)) return null; const c=classFor(qOf(k)); return c&&k>=RPG_START&&c.test(k)?c:null; }
 function qOf(k){ const [y,m]=k.split('-'); return `${y}-Q${Math.floor((+m-1)/3)+1}`; }
 function classQuest(q){ const c=classFor(q); if(!c) return null; const [a,b]=qRange(q), fn=c.quest[1]||c.test; let n=0; for (let k=a>RPG_START?a:RPG_START; k<=b && k<=TODAY; k=addDays(k,1)) if (fn(k)) n++; return {label:c.quest[0], n, target:c.quest[2]}; }
 function pickClass(q,key){ const R=R_(); if (q>qOf(TT_().mig)) return toast('Classes became specializations — shape yours in Skills'); if (R.cls[q] && q===THIS_Q && R.clsLock!==q+':open') return toast('Class is locked for this season'); R.cls[q]=key; if (R.clsLock===q+':open') delete R.clsLock; commit(); toast(`${CLASSES[key].ic} ${CLASSES[key].name} for ${q}`); if (typeof qcQ!=='undefined' && document.getElementById('qcl')) renderQClose(); }
@@ -10308,7 +10316,7 @@ function gLoadout(){ const m={}, sc=gSetCount(); for (const it of gWorn()) m[it.
   for (const a of Object.keys(m)) m[a]=Math.round(m[a]*1000)/1000; return m; }
 function gStamp(){ const G=GR_(), L=gLoadout(), h=G.hist[TODAY] ||= {max:{}, last:{}}; for (const [a,v] of Object.entries(L)) h.max[a]=Math.max(h.max[a]||0,v); h.last=L; }
 function gBonusOn(k){ const H=(R_().gear||{}).hist; if (!H) return {}; if (H[k]) return H[k].max; let prev=''; for (const d in H) if (d<k && d>prev) prev=d; return prev?H[prev].last:{}; }
-function gFx(k){ try { const B=gBonusOn(k); if (!B||!Object.keys(B).length) return null; const A=new Set(actionsIn(k,k).map(e=>e.area)); let m=0; for (const [a,v] of Object.entries(B)) if (A.has(a)) m+=v; return m>0?{id:'gear',ic:'🛡️',n:'Gear',b:1,m:Math.round(m*100)/100,t:'Your gear on the areas you worked today'}:null; } catch(e){ return null; } }
+function gFx(k){ try { if (leanOn(k)) return null; const B=gBonusOn(k); if (!B||!Object.keys(B).length) return null; const A=new Set(actionsIn(k,k).map(e=>e.area)); let m=0; for (const [a,v] of Object.entries(B)) if (A.has(a)) m+=v; return m>0?{id:'gear',ic:'🛡️',n:'Gear',b:1,m:Math.round(m*100)/100,t:'Your gear on the areas you worked today'}:null; } catch(e){ return null; } }
 function gCardX(st){ let x=1; const sc=gSetCount(); for (const it of gWorn()) if (areaStat(it.a)===st) x+=GEAR_R[it.r].cd; for (const [a,n] of Object.entries(sc)) if (n>=4 && areaStat(a)===st) x+=.2; return x; }
 function gLegCrit(c){ for (const it of gWorn()) if (it.r===3 && it.a===c.area){ const L=gearSet(it.a).leg; if ((L.kind&&c.kind===L.kind)||(L.k&&L.k.test(c.l||''))) return true; } return false; }
 function gClass(){ const sc=gSetCount(), a=Object.keys(sc).find(k=>sc[k]>=6); return a?gearSet(a).cls:''; }
@@ -10334,8 +10342,7 @@ function gTotals(){ const L=gLoadout(), xp=Object.values(L).reduce((s,v)=>s+v,0)
   return {xp:Math.round(xp*100), areas:Object.keys(L).length, cards:Object.entries(st).map(([k,x])=>`${k} +${Math.round((x-1)*100)}%`).join(' · ')}; }
 function gItemOpen(id){ const it=gItem(id); if (!it) return; const R=GEAR_R[it.r], S0=gearSet(it.a), A=areaOf(it.a), worn=GR_().worn[it.s]===id, lv=gLv(it), ix=gIx(it), nx=150-(ix%150), up=it.r<3?GEAR_R[it.r+1]:null;
   gSheet(`<div class="gr-card td1 r${R.l}"><div class="gr-ch"><i>${gIcon(it,'gr-big')}</i><div><b>${esc(grName(it).toUpperCase())}</b><span class="gr-rn">${R.n.toUpperCase()} · ${GEAR_SLOTS.find(x=>x[0]===it.s)[1].toUpperCase()} · LV ${lv}</span><span class="gr-set">${esc(S0.set)} set · ${esc(A.n)}</span></div></div>
-    <ul class="gr-fx"><li>+${Math.round(R.xp*(1+lv/40)*100)}% XP on ${esc(A.n)} days</li>${R.cd?`<li>${areaStat(it.a)} cards hit +${Math.round(R.cd*100)}%</li>`:''}</ul>
-    ${it.r===3?`<p class="gr-leg">★ ${esc(S0.leg.n)}: ${esc(S0.leg.t)}</p>`:''}
+    <ul class="gr-fx"><li>A look for your character</li></ul>
     <div class="gr-lvl"><small>ITEM LV ${lv} · ${lv>=levelFor(computeXP())?'capped at your level':`${nx} more ${esc(A.n)} to LV ${lv+1}`}</small><i><u style="width:${Math.round((ix%150)/150*100)}%"></u></i></div>
     <div class="gr-btns">${worn?`<button onclick="gUnequip('${it.s}')">UNEQUIP</button>`:`<button class="y" onclick="gEquip('${id}')">EQUIP</button>`}${up?`<button onclick="gUpgrade('${id}')" ${it.r+1>gMaxR(it.a)?'disabled':''}>${it.r+1>gMaxR(it.a)?'TREE LOCKED':`${up.n.toUpperCase()} · ${up.cost} ◆`}</button>`:''}<button onclick="gSalvage('${id}')">SALVAGE +${R.sh}</button></div></div>`); }
 function gForgeOpen(){ const G=GR_(); gfA=gfA||AREAS[0].k; const mx=gMaxR(gfA); if (gfR>mx) gfR=mx; const c=GEAR_R[gfR].cost, it={a:gfA,s:gfS,r:gfR};
@@ -10350,12 +10357,11 @@ function gearPanel(){ gSeed(); const G=GR_(), xp=computeXP(), lv=levelFor(xp), T
   const slot=(s,l)=>{ const it=gItem(G.worn[s]); return it?`<button class="gr-s r${GEAR_R[it.r].l}" onclick="gItemOpen('${it.id}')" aria-label="${esc(grName(it))}"><i>${gIcon(it)}</i><span>${l.toUpperCase()}</span><b class="num">LV ${gLv(it)}</b></button>`
     :`<button class="gr-s empty" onclick="gBagFocus('${s}')" aria-label="Empty ${l} slot"><i></i><span>${l.toUpperCase()}</span><b>EMPTY</b></button>`; };
   const bag=G.bag.filter(it=>!Object.values(G.worn).includes(it.id)), ch=chestsWaiting().length;
-  return `<div class="gr td1 sec ${pxc('ui_dialog')}"><div class="gr-head"><i></i><div><b>${esc((ME.name||'Tega').toUpperCase())}</b><span>${esc(String(cls||titleNow()||titleOf(lv)).toUpperCase())} · LV ${lv}</span></div><button class="ch-gear" onclick="stMode='settings';setTab='app';render();window.scrollTo(0,0)" aria-label="Settings">⚙️</button></div>
+  return `<div class="gr td1 sec ${pxc('ui_dialog')}"><div class="gr-head"><i></i><div><b>${esc((ME.name||'Tega').toUpperCase())}</b><span>${esc(String(titleNow()||titleOf(lv)).toUpperCase())} · LV ${lv}</span></div><button class="ch-gear" onclick="stMode='settings';setTab='app';render();window.scrollTo(0,0)" aria-label="Settings">⚙️</button></div>
     <div class="gr-doll"><div class="gr-col">${slot('head','Head')}${slot('body','Body')}${slot('hands','Hands')}</div>
-      <div class="gr-mid"><button class="gr-pic" onclick="levelScene(${lv})" aria-label="Replay your level-up">${charAnim(124)||avWait(124)||avatarSVG(stageOf(lv),'neutral',124,S.evo||{})}</button><div class="gr-pw"><small>GEAR SCORE</small><b class="num">${grScore()}</b></div></div>
+      <div class="gr-mid"><button class="gr-pic" onclick="levelScene(${lv})" aria-label="Replay your level-up">${charAnim(124)||avWait(124)||avatarSVG(stageOf(lv),'neutral',124,S.evo||{})}</button></div>
       <div class="gr-col">${slot('tool','Tool')}${slot('acc','Accessory')}${slot('feet','Feet')}</div></div>
-    <div class="gr-tot"><span><small>XP</small><b>${T.xp?`+${T.xp}% on ${T.areas} area${T.areas===1?'':'s'}`:'—'}</b></span><span><small>CARDS</small><b>${T.cards||'—'}</b></span></div>
-    ${best?`<div class="gr-setb"><b>${esc(gearSet(best[0]).set.toUpperCase())} SET · ${best[1]}/6</b><span>${best[1]>=6?`class: ${esc(gearSet(best[0]).cls)}`:best[1]>=4?`next: 6 = ${esc(gearSet(best[0]).cls)} class`:best[1]>=2?`next: 4 = ${areaStat(best[0])} cards +20%`:`next: 2 = +10% ${esc(areaOf(best[0]).n)} XP`}</span></div>`:''}</div>
+    <div class="gr-tot"><span><small>GEAR</small><b>Looks for your character</b></span></div></div>
   <div class="gr-h td1 sec"><b>BAG</b><span class="num">${bag.length} · ${G.shards} ◆</span></div>
   <div class="gr-bag td1 sec" id="gr-bag">${bag.map(it=>`<button class="gr-b r${GEAR_R[it.r].l}" data-s="${it.s}" onclick="gItemOpen('${it.id}')" aria-label="${esc(grName(it))}">${gIcon(it)}<b class="num">LV ${gLv(it)}</b></button>`).join('')||'<span class="gr-none">Open chests and win fights for gear</span>'}</div>
   <div class="gr-src td1 sec"><button onclick="${ch?`chestOpen('${chestsWaiting()[0][0]}')`:"toast('Beat bosses and level up for chests')"}">${pxImg('chest_C','gr-si')}<span><b>${ch} CHEST${ch===1?'':'S'}</b><small>${ch?'open for gear':'none waiting'}</small></span><u>›</u></button><button onclick="gForgeOpen()">${pxImg('ck_bench','gr-si')||'⚒️'}<span><b>FORGE</b><small>${G.shards} shards</small></span><u>›</u></button></div>`; }
@@ -10650,7 +10656,7 @@ function goldEarned(){ return rpgC('goldE',()=>{ const B={}, add=(k,n)=>{ if (n>
 const goldSpent=()=>(R_().spent||[]).reduce((a,x)=>a+(+x.cost||0),0);
 function goldNow(){ return Math.max(0, Object.values(goldEarned()).reduce((a,b)=>a+b,0) - goldSpent()); }
 // ---- shop ----
-const SHOP=[{id:'shield',ic:'🛡️',n:'Streak shield',d:'Saves a missed day · max 3',cost:150,g:'p'},{id:'respec',ic:'🔄',n:'Talent reset',d:'Refund all talent points',cost:200,g:'p'},
+const SHOP=[{id:'shield',ic:'🛡️',n:'Streak shield',d:'Saves a missed day · max 3',cost:150,g:'p'},
   {id:'xp2',ic:'⚡',n:'Double XP today',d:'2× XP till midnight',cost:250,g:'p'},
   {id:'chest',ic:'🎁',n:'Open a chest now',d:'Instant loot',cost:200,g:'p'},
   {id:'bomb',ic:'🧨',n:'Boss bomb',d:'25 dmg to any boss',cost:350,g:'p'},
@@ -10739,7 +10745,7 @@ function seasonOpen(){ const se=season(), T=seasonTrack(), SB=seasonBoss(), cq=c
    Each row is a doorway (tap → the page that owns the numbers), so nothing is tracked twice. */
 function seasonHubMore(){ try { const Q=S.quarters?.[THIS_Q]||{objectives:[]}, K=(Q.objectives||[]).flatMap(o=>o.krs||[]), hit=K.filter(k=>krPct(k)>=1).length, avg=K.length?Math.round(K.reduce((a,k)=>a+krPct(k),0)/K.length*100):0;
   const rows=AREAS.map(A=>{ const sn=tSeason(A.k), dn=sn.nodes.filter(x=>x.done).length, [nm,ic]=tSeaName(THIS_Q);
-    return `<button class="sh-r" style="--c:${A.c}" onclick="gSheetClose();tAreaTab='tree';charGo('skills','${A.k}')"><b>${esc(A.n.split(' ')[0])}</b><span class="sh-pips">${sn.nodes.map(x=>`<i class="${x.done?'on':''}"></i>`).join('')||'<small>no goals yet</small>'}</span><em>${sn.relic?`${ic} won`:sn.nodes.length?`${dn}/${sn.nodes.length}`:'＋'}</em></button>`; }).join('');
+    return `<button class="sh-r" style="--c:${A.c}" onclick="gSheetClose();areaOpen('${A.k}')"><b>${esc(A.n.split(' ')[0])}</b><span class="sh-pips">${sn.nodes.map(x=>`<i class="${x.done?'on':''}"></i>`).join('')||'<small>no goals yet</small>'}</span><em>${sn.relic?`${ic} won`:sn.nodes.length?`${dn}/${sn.nodes.length}`:'＋'}</em></button>`; }).join('');
   const B=(()=>{ try { const L=bossList(); return {up:L.filter(b=>!b.dead).length, n:L.length}; } catch(e){ return null; } })(), rel=tRelics().filter(r=>r.q===THIS_Q).length;
   return `<div class="sh-sec"><div class="row between"><span class="tag">Goals</span><button class="linkbtn" onclick="gSheetClose();go('quarter')">Quarterly ›</button></div>
       <button class="sh-goal" onclick="gSheetClose();go('quarter')"><b class="num">${avg}%</b><span>${hit} of ${K.length} key results hit · ${(Q.objectives||[]).length} goals</span></button></div>
@@ -10913,7 +10919,7 @@ function raidCard(which){ const B=which==='vault'?vault():wyrm(); if (!B.max || 
     <div class="hp big"><b style="width:${Math.max(B.hp>0?1:0,Math.round(B.pct*100))}%"></b><span class="num">${money0(B.hp)} / ${money0(B.max)}</span></div>
     ${which==='wyrm'?`<div class="sub" style="margin-top:8px;font-size:12.5px">HP = your tax gap after write-offs. Every Tax Buffer move you tick on a check is a hit.</div><button class="btn ghost sm" style="margin-top:8px" onclick="gSheetClose();moneyTab='taxes';go('money')">⚔️ Hit it ›</button>`:''}
     ${B.hits.length?`<div class="hits">${B.hits.slice(0,5).map(h=>`<div><span class="sub num">${h.d?nice(h.d):'—'}</span><b class="num" style="color:var(--good)">−${money0(h.amt).replace('$','$')}</b>${h.l?`<small class="sub">${esc(h.l)}</small>`:''}</div>`).join('')}</div>`:`<div class="help keep note" style="margin-top:8px">No hits yet.</div>`}</div>`; }
-function raidMini(){ try { return raidCard('vault')+raidCard('wyrm')+wardenCard(); } catch(e){ return ''; } }
+function raidMini(){ try { return raidCard('vault')+raidCard('wyrm'); } catch(e){ return ''; } }
 
 /* ---------- UI: Week (ghost + hardcore) ---------- */
 function rpgWeekCards(w){ if (w!==THIS_WEEK) return ''; try { const G=ghost(), st=hcState(w), mon=weekDays(w)[0]===TODAY, P=perks();
@@ -12184,12 +12190,11 @@ function gWorkoutView(){ const g=G_(), P=gPlan(), R=gFatigue(), su=g.setup, wc=g
     return `${gs?`<div class="g-ss-l">Superset</div>`:''}<div class="g-ex fb-ex ${e.grp?'in-ss':''} ${ge?'ss-end':''}">
       <button class="g-ex-main" onclick="gExInfo('${e.x}')">${gThumb(e.x)}<span class="g-ex-t"><b>${esc(X.n)}${e.max?' <em class="g-max">MAX EFFORT</em>':''}</b><small>${gSetsTxt(e)}${e.sets.some(z=>z.t==='w')?' · warm-up':''}</small><span class="fb-mtags">${X.p.map(m=>`<i style="--c:${GMC[m]||'#888'}">${GMUS[m]}</i>`).join('')}</span></span></button>
       <button class="g-ic" onclick="gExMenu('plan',${i})" aria-label="More">⋯</button></div>`; }).map((h,i)=>gBlkHdr(P.ex[i],P.ex[i-1])+h).join('');
-  const gate=P.ex.some(e=>e.max); let st=null; try { st=aStats(); aRankCheck(st); } catch(e){}
-  let q=null, Bw=null; try { q=aQuest(); Bw=aBoss(); } catch(e){}
+  const gate=P.ex.some(e=>e.max);   // b418: the SYSTEM panel (ranks, stats, daily quest, Iron Warden) is gone
   return `${live}<div class="fb">
     <div class="fb-top"><button class="fb-gym" onclick="gProfSheet()">${gProf().id==='main'?'🏢':'🧳'} ${esc(gProf().name)} <i>▾</i></button>
-      <span class="fb-sp"></span>${st?`<button class="fb-rank" style="--rc:${ARCOL[st.rank]}" onclick="aSysSheet()" aria-label="Rank, daily quest and boss"><b>${st.rank}</b><small>${q?`${q.n}/${q.L.length}`:''}</small></button>`:''}<button class="fb-ic" onclick="gTopMenu()" aria-label="Workout options">⋯</button></div>
-    <div class="fb-kick"><span class="a-tagq">${gate?'BOSS GATE':'QUEST'}</span>${dayLab}</div>
+      <span class="fb-sp"></span><button class="fb-ic" onclick="gTopMenu()" aria-label="Workout options">⋯</button></div>
+    <div class="fb-kick"><span class="a-tagq">${gate?'MAX EFFORT':'TODAY'}</span>${dayLab}</div>
     <h1 class="fb-title">${esc(P.name)}</h1>
     <div class="fb-meta">${P.ex.length} exercises · ${sets} sets · ~${est} min</div>
     <div class="fb-pills"><button onclick="gModsSheet()">⏱ ${mins} min</button><button onclick="gModsSheet()">${GEQI.db} Equipment</button><button onclick="gMuscleSheet()">🎯 Target muscles</button><button onclick="gSwapMenu()">⇄ Swap</button></div>
@@ -12197,18 +12202,17 @@ function gWorkoutView(){ const g=G_(), P=gPlan(), R=gFatigue(), su=g.setup, wc=g
     <div class="fb-list">${rows}</div>
     ${P.mode==='mobility'?`<button class="btn ghost sm" style="width:100%;max-width:100%;justify-content:center;margin-top:8px;white-space:normal" onclick="G_().plan=null;commit({skipXp:true})">💪 Back to a normal workout</button>`:`<button class="btn ghost sm" style="width:100%;max-width:100%;justify-content:center;margin-top:8px;white-space:normal;text-align:center" onclick="gMobility()">🧘 Mobility day instead · 15 min</button>`}
     <div class="fb-week">${Array.from({length:su.days},(_,i)=>`<i class="${i<wc?'on':''}"></i>`).join('')}<span>${wc}/${su.days} this week${streak?` · 🔥 ${streak}-week streak`:''}</span></div>
-    ${aSysCard()}
     ${dungeonCard()}${yogaCard()}
     <div class="fb-sec"><span>Muscle recovery</span><button onclick="gTab='recovery';render()">See all ›</button></div>
     <button class="fb-body" onclick="gTab='recovery';render()" aria-label="Muscle recovery map">${gBodyMap(R,mus)}</button>
-    <div class="fb-cta"><button class="btn g-start a-hold ${gate?'a-gate':''}" ${g.live?'onclick="gStart()"':'onpointerdown="aHoldStart(event,this)" onpointerup="aHoldEnd(this)" onpointerleave="aHoldEnd(this)" onpointercancel="aHoldEnd(this)" oncontextmenu="return false"'}><span>${g.live?'Resume workout':gate?'Hold to enter the gate':'Hold to accept quest'}</span></button></div>
+    <div class="fb-cta"><button class="btn g-start a-hold ${gate?'a-gate':''}" ${g.live?'onclick="gStart()"':'onpointerdown="aHoldStart(event,this)" onpointerup="aHoldEnd(this)" onpointerleave="aHoldEnd(this)" onpointercancel="aHoldEnd(this)" oncontextmenu="return false"'}><span>${g.live?'Resume workout':'Hold to start'}</span></button></div>
   </div>`; }
 function gTopMenu(){ gSheet(`<span class="tag">Workout</span><h2 class="g-sh-t">Options</h2><div class="stack" style="gap:8px">
   <button class="pp-row" onclick="gSheetClose();gRegen()"><b>↻ New workout</b><small>Generate a fresh one for today</small></button>
   <button class="pp-row" onclick="gSheetClose();gSwapMenu()"><b>⇄ Swap workout</b><small>Split day, muscles, saved workouts</small></button>
   <button class="pp-row" onclick="gSheetClose();gSaveAs('plan')"><b>☆ Save workout</b><small>Keep it to reuse later</small></button>
   <button class="pp-row" onclick="gSheetClose();gAddSheet('plan')"><b>＋ Add exercise</b><small>Search the library</small></button></div>`); }
-function aSysSheet(){ gSheet(aSysCard()); }
+
 
 /* swap menu: split day, pick muscles, saved workouts, from scratch */
 function gSwapMenu(){ const g=G_(), sp=GSPLIT[g.setup.split]||GSPLIT.full, P=gPlan();
@@ -13118,17 +13122,13 @@ function aLogBody(e){ e.preventDefault(); const g=G_(), w=+e.target.w.value, wa=
   commit({skipXp:true}); toast('Logged'); aPotential(); return false; }
 
 /* ---------- hold to start ---------- */
-const A_LINES=['The gate is open. Go.','Daily quest accepted.','Arise.','Rank doesn’t move itself.','No skipping the warm-up, hunter.','Lean and dangerous. Let’s work.'];
+const A_LINES=['Let’s go.','Warm-up first.','One set at a time.','Showing up is the hard part. Done.'];
 let aHoldT=null;
-function aHoldStart(ev,btn){ if (G_().live){ gStart(); return; } ev.preventDefault(); btn.classList.add('holding'); aHoldT=setTimeout(()=>{ btn.classList.remove('holding'); aHoldT=null; try { window.native?.haptic?.(); } catch(e){} toast('◆ '+A_LINES[Math.floor(Math.random()*A_LINES.length)]); gStart(); },850); }
+function aHoldStart(ev,btn){ if (G_().live){ gStart(); return; } ev.preventDefault(); btn.classList.add('holding'); aHoldT=setTimeout(()=>{ btn.classList.remove('holding'); aHoldT=null; try { window.native?.haptic?.(); } catch(e){} toast(A_LINES[Math.floor(Math.random()*A_LINES.length)]); gStart(); },850); }
 function aHoldEnd(btn){ if (aHoldT){ clearTimeout(aHoldT); aHoldT=null; btn.classList.remove('holding'); } }
 
 /* ---------- loot screen extras for the finish sheet ---------- */
-function aLoot(s){ try { const B=aBoss(), h=B.hits.find(x=>x.sid===s.id), st=aStats(), q=aQuest();
-  return `<div class="a-sys a-loot"><div class="a-hd"><span>◆ LOOT</span></div>
-    ${h?`<div class="a-lr"><span>🗿 Damage to the Iron Warden</span><b class="num">${Math.round(gShowW(h.dmg)).toLocaleString()}${h.crit?` · ${h.crit} crit${h.crit>1?'s':''}`:''}</b></div>`:''}
-    ${B.dead?`<div class="a-lr"><span>Boss</span><b>DEFEATED · ${MON3[+B.m.slice(5)-1]}</b></div>`:`<div class="a-lr"><span>Boss HP left</span><b class="num">${Math.round(gShowW(B.hp)).toLocaleString()}</b></div>`}
-    <div class="a-lr"><span>Daily quest</span><b>${q.n}/${q.L.length}</b></div><div class="a-lr"><span>Rank</span><b style="color:${ARCOL[st.rank]}">${st.rank} · STR ${st.STR}</b></div></div>`; } catch(e){ return ''; } }
+function aLoot(s){ return ''; }   // b418: no Iron Warden damage, rank or daily quest after a workout
 
 
 /* ===================== pixel character: redraws the avatar / room media at low resolution, scaled up with hard pixels ===================== */
@@ -13385,7 +13385,7 @@ function statSheet(){ try {
   return `<div class="card sec cs"><div class="cs-t"><span>&gt; CHARACTER</span><small>last 30 days</small></div>${csHead('')}${csRadar(A)}${csAttrs(A)}
     <div class="cs-note">Strongest: <b style="color:${top.c}">${top.n}</b> · Weakest: <b style="color:${low.c}">${low.n}</b> — ${esc(low.sub)}</div>
     ${csTiles([[String(dailyStreak()),'day streak',CS_COL.grillz],[String(xw),'XP this week',CS_COL.financial],[String(q),'quests · 7d',CS_COL.content]])}
-    <div class="cs-links"><button onclick="charGo('skills')">🌳 Skills · stats · titles${ptsFree()?`<i>${ptsFree()} pt${ptsFree()===1?'':'s'}</i>`:''}</button><button onclick="gSheetLive(trophiesBody)">🏆 Trophies</button><button onclick="questLogOpen()">📜 Quest log</button><button onclick="shopOpen()">💰 Shop</button><button onclick="stMode='settings';setTab='trophies';render()">🃏 Cards & loot</button></div></div>`;
+    <div class="cs-links"><button onclick="gSheetLive(trophiesBody)">🏆 Trophies</button><button onclick="questLogOpen()">📜 Quest log</button><button onclick="shopOpen()">💰 Shop</button><button onclick="stMode='settings';setTab='trophies';render()">🃏 Cards & loot</button></div></div>`;
   } catch(e){ console.warn('stat sheet',e); return ''; } }
 
 /* ===================== goal rings (b182): week · quarter · year at a glance ===================== */
@@ -14025,13 +14025,13 @@ function areaInfo(k){ return rpgC('area:'+k,()=>{ const a=AREAS.find(x=>x.k===k)
   const next=T.flatMap(t=>t.nodes.filter(n=>n.avail&&!n.on).map(n=>({...n,tree:t.name}))).sort((x,y)=>y.pct-x.pct)[0];
   return {...a, T, on, tot, lvl, rank:T[0].ranks[lvl], next, toNext:AREA_STEPS[lvl]!=null?AREA_STEPS[lvl]-on:0}; }); }
 let skArea=null;
-function areaOpen(k){ const A=areaInfo(k); if(!A) return; tAreaTab='tree'; charGo('skills',k); }   // b326: the tree lives on the Character screen now
+function areaOpen(k){ const A=areaInfo(k); if(!A) return; const v=(Object.entries(AREA_VIEW).find(([,a])=>a===k)||[])[0]; if (v) go(v); else charGo('overview'); }   // b418: talent trees are gone   // b326: the tree lives on the Character screen now
 function areaSheet(){ const A=areaInfo(skArea); if(!A) return; const st=(()=>{ try { return statAttrs().find(x=>x.n===A.k); } catch(e){ return null; } })();
   gSheet(`<div class="ar-hd" style="--c:${A.c}"><div><small>${esc(A.n.toUpperCase())}</small><h2 class="g-sh-t" style="margin:0">${esc(A.rank)}</h2></div><span class="ar-lv">LV ${A.lvl}</span></div>
     <div class="ar-row"><span>Feats</span><b class="num">${A.on}/${A.tot}</b></div>${A.toNext>0?`<small class="sub">${A.toNext} to LV ${A.lvl+1}</small>`:'<small class="sub">Max level</small>'}
     ${st?`<div class="ar-row"><span>Last 30 days</span><b class="num">${st.v}%</b></div><small class="sub">${esc(st.sub)}</small>`:''}
     ${(AREA_VIEW[view]===A.k)?'':`<button class="btn ghost sm" style="margin:10px 0 4px" onclick="gSheetClose();${A.go}">Go to ${esc(A.n==='Social'?'Circle':A.n==='Mind'?'Today':A.n==='Body'?'Gym':A.n)} ›</button>`}
-    ${areaExtra(A.k)}<div style="margin-top:14px">${featBar(A.k)}${tTree(A.k)}</div>`); document.querySelector('#g-sheet .g-sheet')?.classList.add('ar-sheet'); }
+    ${areaExtra(A.k)}<div style="margin-top:14px">${featBar(A.k)}</div>`); document.querySelector('#g-sheet .g-sheet')?.classList.add('ar-sheet'); }
 
 /* ===================== automations (b185): things the app now just does ===================== */
 const AUTO_LOG = (S0=>S0)(null);
@@ -14135,7 +14135,7 @@ window.tegaNativeSync = ()=>liveRefresh('resume');
 // every section belongs to one of the 7 areas; its chip opens that area's level + skill trees
 const AREA_VIEW={learn:'MIND',model:'MODEL',datum:'DATUM',content:'CONTENT',gym:'BODY',money:'MONEY',social:'SOCIAL'};
 function areaChipOld(k){ try { const A=areaInfo(k); if(!A) return ''; const span=A.toNext>0?(AREA_STEPS[A.lvl]-(AREA_STEPS[A.lvl-1]||0)):1, got=A.toNext>0?span-A.toNext:1;
-  return `<button class="ar-chip sec" style="--c:${A.c}" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its talent tree"><b>${A.k}</b><span class="num">LV ${A.lvl}</span><small>${esc(k==='money'?(()=>{ try { const R=moneyRank(); return R.r[1]; } catch(e){ return A.rank||''; } })():(A.rank||''))}${tFree(k)?` · <b class="tt-dot">${tFree(k)} pt${tFree(k)===1?'':'s'}</b>`:''}</small><i><u style="width:${Math.round(got/span*100)}%"></u></i><em>›</em></button>`; } catch(e){ return ''; } }
+  return `<button class="ar-chip sec" style="--c:${A.c}" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its page"><b>${A.k}</b><span class="num">LV ${A.lvl}</span><small>${esc(k==='money'?(()=>{ try { const R=moneyRank(); return R.r[1]; } catch(e){ return A.rank||''; } })():(A.rank||''))}${tFree(k)?` · <b class="tt-dot">${tFree(k)} pt${tFree(k)===1?'':'s'}</b>`:''}</small><i><u style="width:${Math.round(got/span*100)}%"></u></i><em>›</em></button>`; } catch(e){ return ''; } }
 /* b339: one HUD on every area page, in that page's color — the area's level (feats to the next LV), its boss, and the quests waiting here.
    Every page keeps its own world; this part never moves, so your eye always knows where the game is. */
 function zoneBoss(k){ try { const W=wkBoss();
@@ -14146,7 +14146,7 @@ function zoneBoss(k){ try { const W=wkBoss();
   if (k==='MONEY'||k==='MODEL') return null;
   const ab=x=>{ const B=aBossState(x); return {ic:B.dead?'💀':B.ic, n:B.name.replace(/^The /,''), hp:B.hp, max:B.max, dead:B.dead, txt:B.dead?'defeated':`${Math.round(B.hp)} / ${B.max} HP`, go:`bossSheet('${x}')`}; };
   if (k==='MIND') return ab('mind'); if (k==='SOCIAL') return ab('social'); if (k==='CONTENT') return ab('content'); if (k==='DATUM') return ab('datum');
-  if (k==='BODY'){ const B=aBoss(); if (!B.max) return null; return {ic:B.dead?'💀':'🗿', n:'Iron Warden', hp:B.hp, max:B.max, dead:B.dead, txt:B.dead?'defeated':`${Math.round(gShowW(B.hp)).toLocaleString()} ${gU()} left`, go:"bossSheet('warden')"}; }
+  if (k==='BODY'){ return null; const B=aBoss(); if (!B.max) return null; return {ic:B.dead?'💀':'🗿', n:'Iron Warden', hp:B.hp, max:B.max, dead:B.dead, txt:B.dead?'defeated':`${Math.round(gShowW(B.hp)).toLocaleString()} ${gU()} left`, go:"bossSheet('warden')"}; }
   if (k==='MODEL'){ const V=vault(); if (!V.max) return null; return {ic:'🏦', n:'The Vault', hp:V.hp, max:V.max, dead:V.hp<=0.5, txt:V.hp<=0.5?'cleared':`${money0(V.hp)} still owed`, go:"bossSheet('vault')"}; }
   if (k==='MONEY'){ const L=[]; try { const W=wyrm(); if (W.need>1) L.push({ic:'🐉', n:'Tax Wyrm', hp:W.hp, max:W.max, dead:W.hp<=0.5, txt:W.hp<=0.5?'slain':`${money0(W.hp)} to set aside`, go:"bossSheet('wyrm')"}); } catch(e){}
     try { for (const c of cardBosses()) if (!c.dead) L.push({ic:c.ic, n:c.name, hp:c.hp, max:c.max, dead:false, txt:`${money0(c.hp)} left`, go:"bossSheet('cards')"}); } catch(e){}
@@ -14158,10 +14158,10 @@ function zoneHud(k){ try { const A=areaInfo(k); if (!A) return ''; const span=A.
   const B=zoneBoss(k), bp=B?Math.max(B.dead?0:2,Math.round(B.hp/Math.max(1,B.max)*100)):0;
   const bk=(()=>{ for (let t=Math.min(5,Math.max(1,A.lvl)); t>=1; t--){ const x=hqK(A.track+'_'+t); if (x) return x; } return null; })(), st=(AREAS.find(a=>a.k===k)||{}).st||'', next=A.toNext>0?A.toNext:0;   /* b360: canvas ZoneA — the zone's own building grows with its level */
   return `<div class="zhud za sec td1" style="--c:${A.c}" data-zone="${k}">
-    <button class="zh-top" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its talent tree">
+    <button class="zh-top" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its page">
       <div class="za-tags"><b class="za-n">${esc(A.k)}</b><span class="za-r">${esc(String(rank).toUpperCase())} · LV <span class="num">${A.lvl}</span></span></div>
       ${bk&&PXT[bk]?`<img class="za-b" src="${PXT[bk].src}" alt="">`:''}
-      <div class="za-st"><span>${esc(st)}${pts?` · <i class="zh-pt">${pts} PT${pts===1?'':'S'}</i>`:''}</span><small>${next?`${next} to next rank`:'top rank'}</small></div>
+      <div class="za-st"><span></span><small>${next?`${next} to next rank`:'top rank'}</small></div>
       <div class="zh-bar"><u style="width:${Math.round(got/span*100)}%"></u></div>
     </button>
     ${B?`<button class="zh-boss za-boss ${B.dead?'dead':''}" onclick="${B.go}" aria-label="Boss ${esc(B.n)}: ${esc(B.txt)}"><span class="zh-bi">${B.ic}</span><span class="zh-bm"><b>${esc(String(B.n).toUpperCase())}${B.dead?' · BEATEN':''}</b><span class="zh-hp"><u style="width:${bp}%"></u></span><small>${esc(B.txt)}</small></span></button>`:''}
@@ -14497,7 +14497,7 @@ const PLACES=[['Today','home day habits top 3 check in',"go('today')",1],['Week 
   ['Gym','workout lift exercises body',"go('gym')",1],['Night stretch','yoga stretch mobility',"gTab='recovery';go('gym')"],
   ['Money','now checks landed split',"moneyTab='now';go('money')",1],['Money · accounts','bank balances net worth',"moneyTab='accounts';go('money')"],['Money · spending','budget transactions',"moneyTab='spending';go('money')"],['Money · taxes','tax buffer deductions',"moneyTab='taxes';go('money')"],
   ['Circle','friends people hangouts social',"go('social')",1],['Learning','learn lessons courses daily 10 review',"go('learn')",1],
-  ['Character','avatar level stats',"charGo('overview')",1],['Skill trees','talents skills points tree',"charGo('skills')",1],['Look','avatar outfit evolve style',"charGo('look')"],['World','city map bosses loot chests trophies titles vault',"charGo('world')",1],
+  ['Character','avatar level stats',"charGo('overview')",1],['Look','avatar outfit evolve style',"charGo('look')"],['World','city map bosses loot chests trophies titles vault',"charGo('world')",1],
   ['Shop','gold spend',"shopOpen()"],['Season','season pass tiers',"seasonOpen()"],
   ['Settings','preferences app sync backup theme appearance text size',"stMode='settings';setTab='app';go('evolve')",1],['Coach','ask tega claude chat help',"coachOpen()"]];
 function searchOpen(){ srQ=''; gSheet(`<div class="sr-top"><input class="inp" id="sr-in" placeholder="Search anything…" autocomplete="off" oninput="srQ=this.value;searchRender()"></div><div id="sr-out" class="sr-out"></div>`); const m=document.getElementById('g-sheet'); if (m) m.dataset.k='search'; setTimeout(()=>document.getElementById('sr-in')?.focus(),50); searchRender(); }
@@ -15134,7 +15134,7 @@ function coinXP(){ let xp=0; try { const L=S.money.checks.filter(c=>c.got&&(c.go
   L.forEach((c,i)=>{ const st=(c.gotOn||c.d)<GAME_START?GAME_START:(c.gotOn||c.d), nx=L[i+1], en=nx?(nx.gotOn||nx.d):addDays(st,14), per=flexForCheck(c)/Math.max(1,daysBetween(st,en));
     for (let d=st; d<en && d<=thru && d<TODAY; d=addDays(d,1)){ const sp=spendOn(d); if (sp<=per) xp+=5; } }); } catch(e){} return xp; }
 function coinChip(){ const C=coins(); if (!C) return ''; const up=C.banked>=0;
-  return `<div class="coin-chip ${up?'up':'down'}"><span>🪙</span><div><b class="num">${up?'+':'−'}${money0(Math.abs(C.banked))}</b> ${up?'banked':'over pace'}<small>spending pace ${money0(C.per)}/day · thru ${nice(C.thru)}</small></div></div>`; }
+  return `<div class="coin-chip ${up?'up':'down'}"><span>🪙</span><div>${up?`<b class="num">+${money0(C.banked)}</b> banked`:'<b>Spending pace</b>'}<small>spending pace ${money0(C.per)}/day · thru ${nice(C.thru)}</small></div></div>`; }
 // ranks: real milestones, in order
 const MRANKS=[['🌊','Underwater','a card is over its limit'],['🏊','Surfaced','both cards under their limits'],['🔓','Debt-free','cards at $0'],['🧾','Covered','taxes caught up'],['🛡️','Cushioned','3 months of bills saved'],['📈','Compounding',(ME.broker+" at your growth target")]];
 function moneyRank(){ const C=cardsAll(), s=S.money.s; const tests=[()=>C.every(c=>!(c.limit||CARD_LIM[c.name])||c.bal<=(c.limit||CARD_LIM[c.name])+1), ()=>C.every(c=>c.bal<=0.5), ()=>taxBehind()<=0.5, ()=>(bal('ef'))>=fixedMo()*3, ()=>invNow()>=(+(S.money.growth||{}).target||10000)];
@@ -15256,26 +15256,20 @@ function trophyCards(){ return rpgC('trophies',()=>{ const C=[], now=TODAY.slice
 function hexPts(n, r, vals){ return vals.map((v,i)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return (Math.cos(a)*r*v).toFixed(1)+','+(Math.sin(a)*r*v).toFixed(1); }).join(' '); }
 /* b364: tap your picture → your character sheet: framed portrait, the six stats with their icons, where each comes from, the shape of your build */
 function statSheetOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:clamp((xp-lo)/Math.max(1,hi-lo),0,1);
-  const V=STATS.map(([k,,n,src])=>({k,n,src,v:Math.round(+statNow(k)||0)})), mx=Math.max(10,...V.map(x=>x.v)), top=V.reduce((a,b)=>b.v>a.v?b:a,V[0]), low=V.reduce((a,b)=>b.v<a.v?b:a,V[0]);
+  /* b418: stats are gone — the sheet shows your area levels, which come from real milestones */
+  const V=AREAS.map(A=>{ const I=areaInfo(A.k)||{lvl:0}; return {k:A.n.split(' ')[0].toUpperCase(), a:A.k, c:A.c, v:I.lvl||0, r:I.rank||''}; });
   const av=(()=>{ try { return charAnim(120)||avatarSVG(stg, moodFor(TODAY), 120, S.evo||{}); } catch(e){ return ''; } })(), R=48;
-  const rk=v=>v>=18?'S':v>=12?'A':v>=8?'B':v>=5?'C':v>=3?'D':v>=1?'E':'–', ARCH={STR:'THE BRUISER',CHA:'THE CHARMER',DEX:'THE ARTISAN',INT:'THE SCHOLAR',WIS:'THE SAGE',LUCK:'THE GAMBLER'};
   const bg=(()=>{ try { const b=PXW[SEASON_AR[+THIS_Q.slice(-1)]]; return b?`background-image:linear-gradient(90deg,#07040acc 30%,#07040a66),url(${b.src})`:''; } catch(e){ return ''; } })(), q=sageNow();
   /* b373: a character screen — season backdrop, class archetype, your quote in a dialogue box, diagram with ranks, ranked stat tiles */
-  const pw=V.reduce((t,x)=>t+x.v,0), seg=v=>[...Array(10)].map((_,k)=>`<u class="${k<Math.round(v/mx*10)?'f':''}"></u>`).join('');
   /* b374: flashier — flash-in, light rays behind you, chunky name, power level, radar that bursts out with stat icons, tiles that slam in, numbers that count up */
   gSheet(`<div class="cs cs2 cs3 cs4 td1">
     <div class="cs-hero" style="${bg}"><div class="cs-rays" aria-hidden="true"></div><div class="cs-pic hud-pic fr-${frTier(lv)}">${av}</div>
-      <div class="cs-id"><b class="cs-n" data-t="${esc((ME.name||'Tega').toUpperCase())}">${esc((ME.name||'Tega').toUpperCase())}</b><span class="cs-ar">${top.v?ARCH[top.k]||'':'THE ROOKIE'}</span><span class="cs-t">${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</span>
+      <div class="cs-id"><b class="cs-n" data-t="${esc((ME.name||'Tega').toUpperCase())}">${esc((ME.name||'Tega').toUpperCase())}</b><span class="cs-t">${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</span>
         <div class="cs-lvr"><span class="cs-gem"><small>LV</small><b class="num">${lv}</b></span><span class="cs-xpw"><i class="cs-xp"><u style="width:${Math.round(pct*100)}%"></u></i><small class="num">${lv>=MAXLVL?'MAX LEVEL':`${(hi-xp).toLocaleString()} XP TO LV ${lv+1}`}</small></span></div></div>
-      <div class="cs-pw"><small>POWER</small><b class="num cs-cnt" data-n="${pw}">${pw}</b></div></div>
+</div>
     <div class="cs-say" role="button" onclick="sageNext()" data-hold="sage:${SAGE.indexOf(q)}"><small>${esc((ME.name||'Tega').toUpperCase())} SAYS</small><p id="quip">${sageHtml(q)}</p><i>▼</i></div>
-    <div class="cs-hex"><svg viewBox="-84 -72 168 144" aria-label="Class stats"><polygon points="${hexPts(6,R,[1,1,1,1,1,1])}" class="h0 hb"/><polygon points="${hexPts(6,R,[.66,.66,.66,.66,.66,.66])}" class="h0"/><polygon points="${hexPts(6,R,[.33,.33,.33,.33,.33,.33])}" class="h0"/>
-      ${V.map((x,i)=>{ const a=-Math.PI/2+i*Math.PI/3; return `<line x1="0" y1="0" x2="${(Math.cos(a)*R).toFixed(1)}" y2="${(Math.sin(a)*R).toFixed(1)}" class="h0"/>`; }).join('')}
-      <polygon points="${hexPts(6,R,V.map(x=>Math.max(.06,x.v/mx)))}" class="h1"/>${V.map((x,i)=>{ const a=-Math.PI/2+i*Math.PI/3, f=Math.max(.06,x.v/mx); return `<rect x="${(Math.cos(a)*R*f-2).toFixed(1)}" y="${(Math.sin(a)*R*f-2).toFixed(1)}" width="4" height="4" class="hd" style="--i:${i}"/>`; }).join('')}
-      ${V.map((x,i)=>{ const a=-Math.PI/2+i*Math.PI/3, cx=Math.cos(a)*68, cy=Math.sin(a)*(Math.abs(Math.sin(a))>.9?62:56)+(Math.sin(a)<-.9?-2:0), ic=PXW['st_'+x.k.toLowerCase()]; return `${ic?`<image href="${ic.src}" x="${(cx-21).toFixed(1)}" y="${(cy-9).toFixed(1)}" width="10" height="10"/>`:''}<text x="${(cx+4).toFixed(1)}" y="${(cy-1).toFixed(1)}" class="${x===top&&x.v?'tp':''}">${x.k}</text><text x="${cx.toFixed(1)}" y="${(cy+11).toFixed(1)}" class="v ${x===top&&x.v?'tp':''}">${x.v} · ${rk(x.v)}</text>`; }).join('')}</svg>
-      <p>Built on <y>${top.k}</y>.${low.v<top.v?` Weak side: <y>${low.k}</y>.`:''}</p></div>
-    <div class="cs-sts">${V.map((x,i)=>`<div class="cs-s ${x===top&&x.v?'top':''}" style="--i:${i}" title="${esc(x.src)}">${x===top&&x.v?'<span class="cs-main">★ MAIN</span>':''}${pxImg('st_'+x.k.toLowerCase(),'cs-ic')}<b>${x.k}</b><span class="num cs-cnt" data-n="${x.v}">${x.v}</span><em class="rk rk-${rk(x.v).replace('–','x')}">${rk(x.v)}</em><i class="cs-seg">${seg(x.v)}</i></div>`).join('')}</div>
-    <div class="cs-btns"><button onclick="profileOpen()">CARD &amp; COLLECTION ›</button><button onclick="gSheetClose();charGo('skills')">SKILLS ›</button></div></div>`);
+    <div class="cs-sts cs-areas">${V.map((x,i)=>`<button class="cs-s" style="--i:${i};--c:${x.c}" onclick="gSheetClose();areaOpen('${x.a}')"><b>${esc(x.k)}</b><span class="num cs-cnt" data-n="${x.v}">${x.v}</span><em>${esc(x.r)}</em></button>`).join('')}</div>
+    <div class="cs-btns"><button onclick="profileOpen()">CARD &amp; COLLECTION ›</button><button onclick="gSheetClose();charGo('overview')">AREAS ›</button></div></div>`);
   csCount(); }
 function csCount(){ try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const els=[...document.querySelectorAll('#g-sheet .cs-cnt')], t0=performance.now(), D=700;
   els.forEach(e=>e.textContent='0'); const step=t=>{ const k=Math.min(1,(t-t0-250)/D); els.forEach(e=>{ e.textContent=String(Math.round((+e.dataset.n||0)*Math.max(0,k))); }); if (k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); } catch(e){} }
@@ -15435,8 +15429,8 @@ function focusStep(WT,d){ return 1+(WT==='focus'?.5:0)+(terrainOf(d)==='mist'?.5
 function vWeakTy(B){ return B&&B.NEW?VWEAK[B.k]||null:null; }
 function handMax(){ return RULES.hand+Math.floor(levelFor(computeXP())/5)*RULES.handPer5; }
 function wkHand(B){ return (B.cards||[]).slice(0,handMax()); }
-function critRoll(c){ const L=Math.max(0,+statNow('LUCK')||0)+((cardKw(c)||[])[0]==='CRIT+'?15:0); return hashN(c.key)%100 < L || gLegCrit(c); }
-function playX(c, weakSt, ctx){ let x=cardFade(c.d)*(ctx&&ctx.noCharge?1:chargeX())*cardKwX(c,{B:wkBoss(),...(ctx||{})}); if (c.st===weakSt) x*=RULES.weak; const st=c.st||areaStat(c.area); if (st) x*=(1+Math.max(0,+statNow(st)||0)/100)*gCardX(st); if (titleNow()) x*=1+RULES.titleX; x*=wlCardX(); if (critRoll(c)) x*=2; return Math.round(Math.min(RULES.cap,x)*100)/100; }
+function critRoll(c){ const L=(leanOn(c.d)?0:Math.max(0,+statNow('LUCK')||0))+((cardKw(c)||[])[0]==='CRIT+'?15:0); return hashN(c.key)%100 < L || gLegCrit(c); }
+function playX(c, weakSt, ctx){ let x=cardFade(c.d)*(ctx&&ctx.noCharge?1:chargeX())*cardKwX(c,{B:wkBoss(),...(ctx||{})}); if (c.st===weakSt) x*=RULES.weak; const st=leanOn(c.d)?null:(c.st||areaStat(c.area)); if (st) x*=(1+Math.max(0,+statNow(st)||0)/100)*gCardX(st); if (titleNow()) x*=1+RULES.titleX; x*=wlCardX(); if (critRoll(c)) x*=2; return Math.round(Math.min(RULES.cap,x)*100)/100; }
 function weeksFrom(a,b){ const L=[]; for (let w=isoWeek(a), i=0; weekMonday(w)<=b && i<600; w=weekShift(w,1), i++) L.push(w); return L; }
 function wkKills(a,b){ return rpgC('wkk:'+a+b,()=>weeksFrom(a,b).map(w=>wkBoss(w)).filter(B=>!B.none&&B.dead)); }
 function wkBossXP(){ return wkKills(WEEKLY_START, TODAY).reduce((s,B)=>s+(B.bounty||RULES.wkXP),0); }
@@ -15628,7 +15622,7 @@ function rulesOpen(){ const P=RULES;
       <li><b>The yearly boss</b> is fought Dec 15–Jan 14 with season kills, yearly goals and milestones.</li>
       <li><b>Money goals are quests,</b> moved only by real money. Each payment is a Money card.</li>
       <li><b>Kills pay:</b> weekly ${P.wkXP} XP, season 300, year ${P.yrXP.toLocaleString()} · plus chests and trophies.</li>
-      <li><b>Your build:</b> stats add 1% per point to their areas' cards, LUCK is crit %, a worn title adds ${Math.round(P.titleX*100)}%, talents change cards. Damage caps at ×${P.cap}.</li>
+      <li><b>Your build:</b> a worn title adds ${Math.round(P.titleX*100)}%. Damage caps at ×${P.cap}.</li>
     </ol></div>`); }
 /* season deck builder — new goals come from what you actually did last season, scaled up a notch */
 function deckSuggest(){ const [a,b]=qBounds(qShift(THIS_Q,-1)), E=actionsIn(a,b), by={};
@@ -16684,7 +16678,7 @@ function moneyHead(){ const R=moneyRank(), M=S.money, C=coins(), q=(S.quests||[]
   if ((M.rankMax??-1)<R.i){ if (M.rankMax!=null) setTimeout(()=>{ confetti(); toast(`${R.r[0]} Rank up: ${R.r[1]}`); S.wins.push({id:uid(), d:TODAY, text:`${R.r[0]} Money rank: ${R.r[1]}`}); commit(); },300); M.rankMax=R.i; }
   return `<div class="card sec mh"><div class="row between" style="align-items:center"><div class="mr-steps">${MRANKS.map((r,j)=>`<i class="${j<R.i?'done':j===R.i?'on':''}" title="${r[1]}">${r[0]}</i>`).join('')}</div><button class="btn ghost sm" onclick="bankRefresh(true)" ${bankBusy?'disabled':''} title="Refresh bank">${bankBusy?'…':'↻'}</button></div>
     <div class="mr-t"><b>${R.r[0]} ${R.r[1]}</b>${R.next?`<span>next: ${R.next[1]}</span>`:''}</div>
-    ${C?`<div class="mh-r"><span>🪙</span><b class="num" style="color:${C.banked>=0?'var(--good)':'var(--bad)'}">${C.banked>=0?'+':'−'}${money0(Math.abs(C.banked))}</b><span>${C.banked>=0?'ahead':'over pace'}</span></div>`:''}
+    ${C&&C.banked>=0?`<div class="mh-r"><span>🪙</span><b class="num" style="color:var(--good)">+${money0(C.banked)}</b><span>ahead</span></div>`:''}
     ${q?`<div class="check mh-q ${q.done?'on':''}" onclick="${q.done?'':`questDone('${q.id}')`}"><div class="box">${q.done?'✓':''}</div><div class="txt">${esc(q.text.replace(/^💰 /,''))}</div></div>`:''}
     ${oneLine()}
     <div class="mh-f ${age>3?'old':''}">🏦 Bank history through <b>${th?nice(th):'—'}</b>${age>3?` · ${age} days behind`:''}${bizLine()}${bankErr?` · <span style="color:var(--warn)">${esc(bankErr)}</span>`:''}</div></div>`; }
@@ -17497,7 +17491,7 @@ let ME_MERGED=false;
    Collection — cards & loot, trophies & titles, quest log, shop, season, bosses, your City
    The avatar (top left), the Lv pill, the area chip on every page and the old links all land here. Nothing was removed — it was moved. */
 let chTab='overview';
-function charGo(t,a){ try { gSheetClose(); } catch(e){} chTab=t||'overview'; if (a){ skArea=a; try { const A=areaInfo(a); if (A&&!A.trees.includes(skTree)) skTree=A.trees[0]; } catch(e){} } stMode='progress';
+function charGo(t,a){ try { gSheetClose(); } catch(e){} if (t==='skills') t='overview'; chTab=t||'overview'; if (a){ skArea=a; try { const A=areaInfo(a); if (A&&!A.trees.includes(skTree)) skTree=A.trees[0]; } catch(e){} } stMode='progress';
   if (view==='evolve'){ render(); window.scrollTo(0,0); } else go('evolve'); }
 function charHead(){ const xp=computeXP(), lv=levelFor(xp), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1));   // streak, shields, gold and season live in the pills up top — not repeated here
   const pct=lv>=MAXLVL?100:Math.round((xp-lo)/Math.max(1,hi-lo)*100);
@@ -17530,9 +17524,9 @@ function actFeed(){ const from=addDays(TODAY,-(actN-1)), L=actItems(from); if (!
       ${xs.slice(0,8).map(x=>`<div class="act-i" style="--c:${x.A?x.A.c:'var(--muted)'}"><i>${esc(x.ic)}</i><span>${esc(x.t)}</span>${x.A?`<em>${esc(x.A.n.split(' ')[0])}</em>`:''}</div>`).join('')}${xs.length>8?`<div class="sub" style="padding:4px 0 0 34px">+${xs.length-8} more</div>`:''}</div>`).join('')}
     <button class="btn ghost sm" style="width:100%;justify-content:center;margin-top:8px" onclick="actN=${actN>=30?7:actN*2>30?30:actN*2};render()">${actN>=30?'Show less':'Show more'}</button></div>`; }
 function charAreas(){ const L=statAttrs(), A30=Object.fromEntries(L.map(a=>[a.n,a])), top=L.slice().sort((x,y)=>y.v-x.v)[0], low=L.slice().sort((x,y)=>x.v-y.v)[0];
-  const rows=AREAS.map(x=>{ const I=areaInfo(x.k), a=A30[x.k]||{v:0,sub:''}, stk=Object.keys(T_STAT).find(k=>T_STAT[k].includes(x.k)), f=tFree(x.k);
+  const rows=AREAS.map(x=>{ const I=areaInfo(x.k), a=A30[x.k]||{v:0,sub:''};
     const rank=x.k==='MONEY'?(()=>{ try { return moneyRank().r[1]; } catch(e){ return I.rank||''; } })():(I.rank||'');
-    return `<button class="ch-row" style="--c:${x.c}" onclick="charGo('skills','${x.k}')" aria-label="${esc(x.n)}, level ${I.lvl}, open its talent tree"><span class="ch-r1"><b>${esc(x.n)}</b><span class="num">LV ${I.lvl}</span><small>${esc(rank)}</small>${stk?`<em>${stk} ${Math.max(0,statVal(stk))}</em>`:''}${f?`<i class="ch-pt">${f} pt${f===1?'':'s'}</i>`:'<i class="ch-go">›</i>'}</span>
+    return `<button class="ch-row" style="--c:${x.c}" onclick="areaOpen('${x.k}')" aria-label="${esc(x.n)}, level ${I.lvl}, open its page"><span class="ch-r1"><b>${esc(x.n)}</b><span class="num">LV ${I.lvl}</span><small>${esc(rank)}</small><i class="ch-go">›</i></span>
       <span class="ch-bar"><u style="width:${a.v}%"></u></span></button>`; }).join('');
   return `<div class="card sec"><div class="hdr"><h2>Areas</h2></div><div class="ch-ar">${rows}</div>
 </div>`; }
@@ -17566,10 +17560,10 @@ function vEvolve(){
   if (stMode==='settings' && setTab==='trophies'){ chTab='collection'; stMode='progress'; setTab='app'; }
   if (!['progress','settings'].includes(stMode)) stMode='progress';
   if (stMode==='settings') return `<div class="row between sec" style="margin-bottom:6px"><button class="linkbtn" onclick="stMode='progress';render();window.scrollTo(0,0)">‹ Character</button><span class="st-hd">${bldSrc('place_vault')?`<img class="pb-bld sm" src="${bldSrc('place_vault')}" alt="">`:''}<span class="tag">Settings</span></span></div>`+vSettings();
-  if (chTab==='collection') chTab='world'; if (!['overview','skills','look','world'].includes(chTab)) chTab='overview';
-  const pts=ptsFree(), T=[['overview','Overview'],['skills',`Skills${pts?` <i class="ch-tp">${pts}</i>`:''}`],['look','Look'],['world','World']]; if (chTab==='collection') chTab='world';
+  if (chTab==='collection') chTab='world'; if (!['overview','look','world'].includes(chTab)) chTab='overview';
+  const T=[['overview','Overview'],['look','Look'],['world','World']]; if (chTab==='collection') chTab='world';
   const seg=`<div class="seg sec ch-tabs" role="tablist" style="display:flex;width:100%;overflow:hidden">${T.map(([k,l])=>`<button role="tab" aria-selected="${chTab===k}" class="${chTab===k?'on':''}" style="flex:1 1 auto;min-width:0;padding:9px 4px;font-size:12px" onclick="chTab='${k}';render();window.scrollTo(0,0)">${l}</button>`).join('')}</div>`;
-  const body = chTab==='skills'?charSkillsTab():chTab==='look'?'<div class="evp evl">'+charLookTab()+'</div>':chTab==='world'?vCity():
+  const body = chTab==='look'?'<div class="evp evl">'+charLookTab()+'</div>':chTab==='world'?vCity():
     gearPanel()+'<div class="evp">'+charAreas()+actFeed()+foldCards(statDrop(vStats(),['Furthest behind','Money','Bench time'])+tellsCard()+rivalCard(), ['Consistency','XP per week','Shadow','Your tells','Records'], '', {Consistency:`${[...Array(30)].filter((_,i)=>dayActive(addDays(TODAY,-i))).length} of the last 30 days`, Records:`best streak ${bestDailyStreak()}`})+'</div>'
     +`<button class="btn ghost sm sec" style="width:100%;justify-content:center;margin-top:4px" onclick="stMode='settings';setTab='app';render();window.scrollTo(0,0)">⚙️ Settings</button>`;
   return seg+body;

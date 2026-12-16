@@ -26,10 +26,10 @@ const XLINKS={
   model:[['💵','Checks in Money',"moneyTab='now';go('money')"],['🧾','Taxes',"moneyTab='taxes';go('money')"],['📅','Calendar','dlSheetOpen()'],['📱','Post from a shoot',"ctTab='plan';go('content')"]],
   datum:[['💵','Revenue in Money',"moneyTab='now';go('money')"],['📚','Datum craft lessons',"lrTab='datum';go('learn')"],['📱','Post a piece',"ctTab='plan';go('content')"],['🎯','Datum goals',"go('quarter')"]],
   content:[['📸','Shoots',"mTab='now';go('model')"],['◆','Datum pieces',"dView='bench';go('datum')"],['✏️','Drawing lessons',"lrTab='draw';go('learn')"],['🎸','Guitar lessons',"lrTab='guitar';go('learn')"]],
-  gym:[['🧘','Night stretch',"gTab='recovery';go('gym')"],['🌳','Body tree',"tAreaTab='tree';charGo('skills','BODY')"],['📅','This week',"go('week')"]],
+  gym:[['🧘','Night stretch',"gTab='recovery';go('gym')"],['📅','This week',"go('week')"]],
   learn:[['◆','Datum bench',"dView='bench';go('datum')"],['🎨','Art & guitar',"ctTab='create';go('content')"],['🎯','Learning goals',"lrTab='goals';go('learn')"]],
   social:[['📅','Calendar','dlSheetOpen()'],['📸','Shoots & travel',"mTab='now';go('model')"],['🎯','Circle goals',"go('quarter')"]],
-  quarter:[['❄️','Season hub','seasonOpen()'],['🌳','Skill trees',"charGo('skills')"]],
+  quarter:[['❄️','Season hub','seasonOpen()']],
   week:[['📅','Calendar','dlSheetOpen()'],['❄️','Season hub','seasonOpen()']],
   today:[['📅','Calendar','dlSheetOpen()'],['❄️','Season hub','seasonOpen()'],['🧭','Timeline',"charGo('overview')"]]};
 function xlinks(){ const L=XLINKS[view]; if (!L) return ''; return `<div class="xl sec"><small>Connected to</small><div>${L.map(([ic,t,go])=>`<button onclick="${go.replace(/"/g,'&quot;')}"><i>${ic}</i>${esc(t)}<em>›</em></button>`).join('')}</div></div>`; }

@@ -293,7 +293,7 @@ function moneyHead(){ const R=moneyRank(), M=S.money, C=coins(), q=(S.quests||[]
   if ((M.rankMax??-1)<R.i){ if (M.rankMax!=null) setTimeout(()=>{ confetti(); toast(`${R.r[0]} Rank up: ${R.r[1]}`); S.wins.push({id:uid(), d:TODAY, text:`${R.r[0]} Money rank: ${R.r[1]}`}); commit(); },300); M.rankMax=R.i; }
   return `<div class="card sec mh"><div class="row between" style="align-items:center"><div class="mr-steps">${MRANKS.map((r,j)=>`<i class="${j<R.i?'done':j===R.i?'on':''}" title="${r[1]}">${r[0]}</i>`).join('')}</div><button class="btn ghost sm" onclick="bankRefresh(true)" ${bankBusy?'disabled':''} title="Refresh bank">${bankBusy?'…':'↻'}</button></div>
     <div class="mr-t"><b>${R.r[0]} ${R.r[1]}</b>${R.next?`<span>next: ${R.next[1]}</span>`:''}</div>
-    ${C?`<div class="mh-r"><span>🪙</span><b class="num" style="color:${C.banked>=0?'var(--good)':'var(--bad)'}">${C.banked>=0?'+':'−'}${money0(Math.abs(C.banked))}</b><span>${C.banked>=0?'ahead':'over pace'}</span></div>`:''}
+    ${C&&C.banked>=0?`<div class="mh-r"><span>🪙</span><b class="num" style="color:var(--good)">+${money0(C.banked)}</b><span>ahead</span></div>`:''}
     ${q?`<div class="check mh-q ${q.done?'on':''}" onclick="${q.done?'':`questDone('${q.id}')`}"><div class="box">${q.done?'✓':''}</div><div class="txt">${esc(q.text.replace(/^💰 /,''))}</div></div>`:''}
     ${oneLine()}
     <div class="mh-f ${age>3?'old':''}">🏦 Bank history through <b>${th?nice(th):'—'}</b>${age>3?` · ${age} days behind`:''}${bizLine()}${bankErr?` · <span style="color:var(--warn)">${esc(bankErr)}</span>`:''}</div></div>`; }

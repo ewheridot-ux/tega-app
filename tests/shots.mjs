@@ -30,8 +30,8 @@ const views = await page.evaluate(() => (typeof NAV_ORDER !== 'undefined' ? NAV_
 const sheets = [['sheet-stats', 'statSheetOpen()'], ['sheet-quests', 'questLogOpen()'], ['sheet-bestiary', 'bossAll()'], ['sheet-season', 'seasonOpen()'], ['sheet-vault', 'worldVault()'], ['sheet-hall', 'gSheetLive(trophiesBody)'], ['sheet-report', 'reportOpen()']];
 const names = [];
 const snap = async n => { await page.waitForTimeout(400); await page.screenshot({ path: path.join(OUT, n + '.png') }); names.push(n); };
-for (const v of views) { await page.evaluate(v => { try { gSheetClose(); } catch (e) {} document.querySelectorAll('.modal,#lvs,.rw,#bt,#vs-full').forEach(e => e.remove()); go(v); render(); scrollTo(0, 0); }, v); await snap('page-' + v); }
-for (const [n, fn] of sheets) { await page.evaluate(f => { try { gSheetClose(); } catch (e) {} document.querySelectorAll('.modal,#lvs,.rw,#bt,#vs-full').forEach(e => e.remove()); go('today'); return eval(f); }, fn).catch(() => {}); await snap(n); }
+for (const v of views) { await page.evaluate(v => { try { gSheetClose(); } catch (e) {} try { evoSnooze = true; } catch (e) {} document.querySelectorAll('.modal,#evo,#lvs,.rw,#bt,#vs-full').forEach(e => e.remove()); go(v); render(); scrollTo(0, 0); }, v); await snap('page-' + v); }
+for (const [n, fn] of sheets) { await page.evaluate(f => { try { gSheetClose(); } catch (e) {} try { evoSnooze = true; } catch (e) {} document.querySelectorAll('.modal,#evo,#lvs,.rw,#bt,#vs-full').forEach(e => e.remove()); go('today'); return eval(f); }, fn).catch(() => {}); await snap(n); }
 const build = (fs.readFileSync(path.join(root, 'web/src/js/000-seed.js'), 'utf8').match(/const BUILD='([^']+)'/) || [])[1] || '';
 console.log(`shots: ${names.length} (${build})${errors.length ? ' · page errors: ' + errors.join(' | ') : ''}`);
 if (!BASE || !fs.existsSync(BASE)) { await browser.close(); console.log('no previous shots — these become the reference'); process.exit(0); }

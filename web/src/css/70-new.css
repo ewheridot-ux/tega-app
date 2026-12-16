@@ -1172,4 +1172,10 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 @layer override{
 .ca-t{font:20px var(--f-title)!important}.ca-s,.ca-e,.ca-o small{font:17px/1.2 var(--f-msg)!important}.ca-o b{font:700 16px var(--f-body)!important}.ca-b button{font:7px/1.2 var(--f-label)!important}
 }
+/* b418: the character sheet shows area levels instead of stats */
+.cs-areas{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.cs-areas .cs-s{display:flex;align-items:baseline;gap:8px;padding:10px 12px;border:2px solid var(--c-line);border-left:4px solid var(--c);background:var(--c-card);color:var(--c-text);font:inherit;text-align:left;cursor:pointer;border-radius:8px}
+.cs-areas .cs-s b{font:10px var(--f-label);letter-spacing:.5px}
+.cs-areas .cs-s .num{margin-left:auto;font:22px var(--f-num);color:var(--c-gold)}
+.cs-areas .cs-s em{display:none}
 /* @css-insert: new style blocks go right above this line */

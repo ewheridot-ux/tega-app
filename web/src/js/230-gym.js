@@ -415,12 +415,11 @@ function gWorkoutView(){ const g=G_(), P=gPlan(), R=gFatigue(), su=g.setup, wc=g
     return `${gs?`<div class="g-ss-l">Superset</div>`:''}<div class="g-ex fb-ex ${e.grp?'in-ss':''} ${ge?'ss-end':''}">
       <button class="g-ex-main" onclick="gExInfo('${e.x}')">${gThumb(e.x)}<span class="g-ex-t"><b>${esc(X.n)}${e.max?' <em class="g-max">MAX EFFORT</em>':''}</b><small>${gSetsTxt(e)}${e.sets.some(z=>z.t==='w')?' · warm-up':''}</small><span class="fb-mtags">${X.p.map(m=>`<i style="--c:${GMC[m]||'#888'}">${GMUS[m]}</i>`).join('')}</span></span></button>
       <button class="g-ic" onclick="gExMenu('plan',${i})" aria-label="More">⋯</button></div>`; }).map((h,i)=>gBlkHdr(P.ex[i],P.ex[i-1])+h).join('');
-  const gate=P.ex.some(e=>e.max); let st=null; try { st=aStats(); aRankCheck(st); } catch(e){}
-  let q=null, Bw=null; try { q=aQuest(); Bw=aBoss(); } catch(e){}
+  const gate=P.ex.some(e=>e.max);   // b418: the SYSTEM panel (ranks, stats, daily quest, Iron Warden) is gone
   return `${live}<div class="fb">
     <div class="fb-top"><button class="fb-gym" onclick="gProfSheet()">${gProf().id==='main'?'🏢':'🧳'} ${esc(gProf().name)} <i>▾</i></button>
-      <span class="fb-sp"></span>${st?`<button class="fb-rank" style="--rc:${ARCOL[st.rank]}" onclick="aSysSheet()" aria-label="Rank, daily quest and boss"><b>${st.rank}</b><small>${q?`${q.n}/${q.L.length}`:''}</small></button>`:''}<button class="fb-ic" onclick="gTopMenu()" aria-label="Workout options">⋯</button></div>
-    <div class="fb-kick"><span class="a-tagq">${gate?'BOSS GATE':'QUEST'}</span>${dayLab}</div>
+      <span class="fb-sp"></span><button class="fb-ic" onclick="gTopMenu()" aria-label="Workout options">⋯</button></div>
+    <div class="fb-kick"><span class="a-tagq">${gate?'MAX EFFORT':'TODAY'}</span>${dayLab}</div>
     <h1 class="fb-title">${esc(P.name)}</h1>
     <div class="fb-meta">${P.ex.length} exercises · ${sets} sets · ~${est} min</div>
     <div class="fb-pills"><button onclick="gModsSheet()">⏱ ${mins} min</button><button onclick="gModsSheet()">${GEQI.db} Equipment</button><button onclick="gMuscleSheet()">🎯 Target muscles</button><button onclick="gSwapMenu()">⇄ Swap</button></div>
@@ -428,18 +427,17 @@ function gWorkoutView(){ const g=G_(), P=gPlan(), R=gFatigue(), su=g.setup, wc=g
     <div class="fb-list">${rows}</div>
     ${P.mode==='mobility'?`<button class="btn ghost sm" style="width:100%;max-width:100%;justify-content:center;margin-top:8px;white-space:normal" onclick="G_().plan=null;commit({skipXp:true})">💪 Back to a normal workout</button>`:`<button class="btn ghost sm" style="width:100%;max-width:100%;justify-content:center;margin-top:8px;white-space:normal;text-align:center" onclick="gMobility()">🧘 Mobility day instead · 15 min</button>`}
     <div class="fb-week">${Array.from({length:su.days},(_,i)=>`<i class="${i<wc?'on':''}"></i>`).join('')}<span>${wc}/${su.days} this week${streak?` · 🔥 ${streak}-week streak`:''}</span></div>
-    ${aSysCard()}
     ${dungeonCard()}${yogaCard()}
     <div class="fb-sec"><span>Muscle recovery</span><button onclick="gTab='recovery';render()">See all ›</button></div>
     <button class="fb-body" onclick="gTab='recovery';render()" aria-label="Muscle recovery map">${gBodyMap(R,mus)}</button>
-    <div class="fb-cta"><button class="btn g-start a-hold ${gate?'a-gate':''}" ${g.live?'onclick="gStart()"':'onpointerdown="aHoldStart(event,this)" onpointerup="aHoldEnd(this)" onpointerleave="aHoldEnd(this)" onpointercancel="aHoldEnd(this)" oncontextmenu="return false"'}><span>${g.live?'Resume workout':gate?'Hold to enter the gate':'Hold to accept quest'}</span></button></div>
+    <div class="fb-cta"><button class="btn g-start a-hold ${gate?'a-gate':''}" ${g.live?'onclick="gStart()"':'onpointerdown="aHoldStart(event,this)" onpointerup="aHoldEnd(this)" onpointerleave="aHoldEnd(this)" onpointercancel="aHoldEnd(this)" oncontextmenu="return false"'}><span>${g.live?'Resume workout':'Hold to start'}</span></button></div>
   </div>`; }
 function gTopMenu(){ gSheet(`<span class="tag">Workout</span><h2 class="g-sh-t">Options</h2><div class="stack" style="gap:8px">
   <button class="pp-row" onclick="gSheetClose();gRegen()"><b>↻ New workout</b><small>Generate a fresh one for today</small></button>
   <button class="pp-row" onclick="gSheetClose();gSwapMenu()"><b>⇄ Swap workout</b><small>Split day, muscles, saved workouts</small></button>
   <button class="pp-row" onclick="gSheetClose();gSaveAs('plan')"><b>☆ Save workout</b><small>Keep it to reuse later</small></button>
   <button class="pp-row" onclick="gSheetClose();gAddSheet('plan')"><b>＋ Add exercise</b><small>Search the library</small></button></div>`); }
-function aSysSheet(){ gSheet(aSysCard()); }
+
 
 /* swap menu: split day, pick muscles, saved workouts, from scratch */
 function gSwapMenu(){ const g=G_(), sp=GSPLIT[g.setup.split]||GSPLIT.full, P=gPlan();

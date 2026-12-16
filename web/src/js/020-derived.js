@@ -179,7 +179,6 @@ function gameSnap(){ const g={v:1, d:TODAY, xp:computeXP(), st:{}, b:{}, fx:[], 
   try { const V=vault(); if (V.max) g.b.vault=[Math.round(V.hp),'🏦','Vault','$']; } catch(e){}
   try { const W=wyrm(); if (W.need>1) g.b.wyrm=[Math.round(W.hp),'🐉','Wyrm','$']; } catch(e){}
   try { for (const k of Object.keys(ABOSS)){ const B=aBossState(k); g.b['ab_'+k]=[Math.round(B.hp),B.ic,B.name.replace(/^The /,''),'']; } } catch(e){}
-  try { const W=aBoss(); if (W.max) g.b.warden=[Math.round(W.hp),'🗿','Iron Warden','w']; } catch(e){}
   try { for (const c of cardBosses()) g.b['card_'+c.name]=[Math.round(c.bal),c.ic,c.name,'$']; } catch(e){}
   try { g.fx=rpgFx(TODAY).map(f=>[f.id,f.ic,f.n,f.b?1:0]); } catch(e){}
   try { g.ch=chestsWaiting().length; } catch(e){}
@@ -191,7 +190,6 @@ const fmtHit=(n,u)=>u==='$'?money0(n):u==='w'?Math.round(gShowW(n)).toLocaleStri
 function hitDiff(a, b){ const L=[]; let boss=false, crit=false; const sameDay=a.d===b.d;
   if (b.xp<a.xp && sameDay){ hitUndo(); try { SFX.play('undo'); } catch(e){} return; }   // an undo: take back the last hits instead of popping
   const dx=b.xp-a.xp, dg=(b.gold||0)-(a.gold||0); if (dx>0||dg>0) L.push({ic:'✦', t:[dx>0?`+${dx} XP`:'', dg>0?`+${dg} 💰`:''].filter(Boolean).join(' · '), k:'xp'});
-  if (sameDay) for (const [k,ic] of STATS) if ((b.st[k]||0)>(a.st[k]||0)) L.push({ic, t:`${k} +${b.st[k]-a.st[k]}`, k:'st'});
   if (a.d.slice(0,7)===b.d.slice(0,7)) for (const [id,v] of Object.entries(b.b)){ const o=a.b[id]; if (!o) continue; const dmg=o[0]-v[0]; if (dmg<=0.5) continue;
     boss=true; const kill=v[0]<=0.5&&o[0]>0.5, big=kill||(v[3]===''&&dmg>=40);
     if (big) crit=true; L.push({ic:kill?'💀':v[1], t:kill?`${v[2]} defeated`:`${v[2]} −${fmtHit(dmg,v[3])}`, k:kill?'kill':big?'crit':'hit'}); }

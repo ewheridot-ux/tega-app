@@ -28,7 +28,7 @@ function coinXP(){ let xp=0; try { const L=S.money.checks.filter(c=>c.got&&(c.go
   L.forEach((c,i)=>{ const st=(c.gotOn||c.d)<GAME_START?GAME_START:(c.gotOn||c.d), nx=L[i+1], en=nx?(nx.gotOn||nx.d):addDays(st,14), per=flexForCheck(c)/Math.max(1,daysBetween(st,en));
     for (let d=st; d<en && d<=thru && d<TODAY; d=addDays(d,1)){ const sp=spendOn(d); if (sp<=per) xp+=5; } }); } catch(e){} return xp; }
 function coinChip(){ const C=coins(); if (!C) return ''; const up=C.banked>=0;
-  return `<div class="coin-chip ${up?'up':'down'}"><span>🪙</span><div><b class="num">${up?'+':'−'}${money0(Math.abs(C.banked))}</b> ${up?'banked':'over pace'}<small>spending pace ${money0(C.per)}/day · thru ${nice(C.thru)}</small></div></div>`; }
+  return `<div class="coin-chip ${up?'up':'down'}"><span>🪙</span><div>${up?`<b class="num">+${money0(C.banked)}</b> banked`:'<b>Spending pace</b>'}<small>spending pace ${money0(C.per)}/day · thru ${nice(C.thru)}</small></div></div>`; }
 // ranks: real milestones, in order
 const MRANKS=[['🌊','Underwater','a card is over its limit'],['🏊','Surfaced','both cards under their limits'],['🔓','Debt-free','cards at $0'],['🧾','Covered','taxes caught up'],['🛡️','Cushioned','3 months of bills saved'],['📈','Compounding',(ME.broker+" at your growth target")]];
 function moneyRank(){ const C=cardsAll(), s=S.money.s; const tests=[()=>C.every(c=>!(c.limit||CARD_LIM[c.name])||c.bal<=(c.limit||CARD_LIM[c.name])+1), ()=>C.every(c=>c.bal<=0.5), ()=>taxBehind()<=0.5, ()=>(bal('ef'))>=fixedMo()*3, ()=>invNow()>=(+(S.money.growth||{}).target||10000)];
@@ -150,26 +150,20 @@ function trophyCards(){ return rpgC('trophies',()=>{ const C=[], now=TODAY.slice
 function hexPts(n, r, vals){ return vals.map((v,i)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return (Math.cos(a)*r*v).toFixed(1)+','+(Math.sin(a)*r*v).toFixed(1); }).join(' '); }
 /* b364: tap your picture → your character sheet: framed portrait, the six stats with their icons, where each comes from, the shape of your build */
 function statSheetOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:clamp((xp-lo)/Math.max(1,hi-lo),0,1);
-  const V=STATS.map(([k,,n,src])=>({k,n,src,v:Math.round(+statNow(k)||0)})), mx=Math.max(10,...V.map(x=>x.v)), top=V.reduce((a,b)=>b.v>a.v?b:a,V[0]), low=V.reduce((a,b)=>b.v<a.v?b:a,V[0]);
+  /* b418: stats are gone — the sheet shows your area levels, which come from real milestones */
+  const V=AREAS.map(A=>{ const I=areaInfo(A.k)||{lvl:0}; return {k:A.n.split(' ')[0].toUpperCase(), a:A.k, c:A.c, v:I.lvl||0, r:I.rank||''}; });
   const av=(()=>{ try { return charAnim(120)||avatarSVG(stg, moodFor(TODAY), 120, S.evo||{}); } catch(e){ return ''; } })(), R=48;
-  const rk=v=>v>=18?'S':v>=12?'A':v>=8?'B':v>=5?'C':v>=3?'D':v>=1?'E':'–', ARCH={STR:'THE BRUISER',CHA:'THE CHARMER',DEX:'THE ARTISAN',INT:'THE SCHOLAR',WIS:'THE SAGE',LUCK:'THE GAMBLER'};
   const bg=(()=>{ try { const b=PXW[SEASON_AR[+THIS_Q.slice(-1)]]; return b?`background-image:linear-gradient(90deg,#07040acc 30%,#07040a66),url(${b.src})`:''; } catch(e){ return ''; } })(), q=sageNow();
   /* b373: a character screen — season backdrop, class archetype, your quote in a dialogue box, diagram with ranks, ranked stat tiles */
-  const pw=V.reduce((t,x)=>t+x.v,0), seg=v=>[...Array(10)].map((_,k)=>`<u class="${k<Math.round(v/mx*10)?'f':''}"></u>`).join('');
   /* b374: flashier — flash-in, light rays behind you, chunky name, power level, radar that bursts out with stat icons, tiles that slam in, numbers that count up */
   gSheet(`<div class="cs cs2 cs3 cs4 td1">
     <div class="cs-hero" style="${bg}"><div class="cs-rays" aria-hidden="true"></div><div class="cs-pic hud-pic fr-${frTier(lv)}">${av}</div>
-      <div class="cs-id"><b class="cs-n" data-t="${esc((ME.name||'Tega').toUpperCase())}">${esc((ME.name||'Tega').toUpperCase())}</b><span class="cs-ar">${top.v?ARCH[top.k]||'':'THE ROOKIE'}</span><span class="cs-t">${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</span>
+      <div class="cs-id"><b class="cs-n" data-t="${esc((ME.name||'Tega').toUpperCase())}">${esc((ME.name||'Tega').toUpperCase())}</b><span class="cs-t">${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</span>
         <div class="cs-lvr"><span class="cs-gem"><small>LV</small><b class="num">${lv}</b></span><span class="cs-xpw"><i class="cs-xp"><u style="width:${Math.round(pct*100)}%"></u></i><small class="num">${lv>=MAXLVL?'MAX LEVEL':`${(hi-xp).toLocaleString()} XP TO LV ${lv+1}`}</small></span></div></div>
-      <div class="cs-pw"><small>POWER</small><b class="num cs-cnt" data-n="${pw}">${pw}</b></div></div>
+</div>
     <div class="cs-say" role="button" onclick="sageNext()" data-hold="sage:${SAGE.indexOf(q)}"><small>${esc((ME.name||'Tega').toUpperCase())} SAYS</small><p id="quip">${sageHtml(q)}</p><i>▼</i></div>
-    <div class="cs-hex"><svg viewBox="-84 -72 168 144" aria-label="Class stats"><polygon points="${hexPts(6,R,[1,1,1,1,1,1])}" class="h0 hb"/><polygon points="${hexPts(6,R,[.66,.66,.66,.66,.66,.66])}" class="h0"/><polygon points="${hexPts(6,R,[.33,.33,.33,.33,.33,.33])}" class="h0"/>
-      ${V.map((x,i)=>{ const a=-Math.PI/2+i*Math.PI/3; return `<line x1="0" y1="0" x2="${(Math.cos(a)*R).toFixed(1)}" y2="${(Math.sin(a)*R).toFixed(1)}" class="h0"/>`; }).join('')}
-      <polygon points="${hexPts(6,R,V.map(x=>Math.max(.06,x.v/mx)))}" class="h1"/>${V.map((x,i)=>{ const a=-Math.PI/2+i*Math.PI/3, f=Math.max(.06,x.v/mx); return `<rect x="${(Math.cos(a)*R*f-2).toFixed(1)}" y="${(Math.sin(a)*R*f-2).toFixed(1)}" width="4" height="4" class="hd" style="--i:${i}"/>`; }).join('')}
-      ${V.map((x,i)=>{ const a=-Math.PI/2+i*Math.PI/3, cx=Math.cos(a)*68, cy=Math.sin(a)*(Math.abs(Math.sin(a))>.9?62:56)+(Math.sin(a)<-.9?-2:0), ic=PXW['st_'+x.k.toLowerCase()]; return `${ic?`<image href="${ic.src}" x="${(cx-21).toFixed(1)}" y="${(cy-9).toFixed(1)}" width="10" height="10"/>`:''}<text x="${(cx+4).toFixed(1)}" y="${(cy-1).toFixed(1)}" class="${x===top&&x.v?'tp':''}">${x.k}</text><text x="${cx.toFixed(1)}" y="${(cy+11).toFixed(1)}" class="v ${x===top&&x.v?'tp':''}">${x.v} · ${rk(x.v)}</text>`; }).join('')}</svg>
-      <p>Built on <y>${top.k}</y>.${low.v<top.v?` Weak side: <y>${low.k}</y>.`:''}</p></div>
-    <div class="cs-sts">${V.map((x,i)=>`<div class="cs-s ${x===top&&x.v?'top':''}" style="--i:${i}" title="${esc(x.src)}">${x===top&&x.v?'<span class="cs-main">★ MAIN</span>':''}${pxImg('st_'+x.k.toLowerCase(),'cs-ic')}<b>${x.k}</b><span class="num cs-cnt" data-n="${x.v}">${x.v}</span><em class="rk rk-${rk(x.v).replace('–','x')}">${rk(x.v)}</em><i class="cs-seg">${seg(x.v)}</i></div>`).join('')}</div>
-    <div class="cs-btns"><button onclick="profileOpen()">CARD &amp; COLLECTION ›</button><button onclick="gSheetClose();charGo('skills')">SKILLS ›</button></div></div>`);
+    <div class="cs-sts cs-areas">${V.map((x,i)=>`<button class="cs-s" style="--i:${i};--c:${x.c}" onclick="gSheetClose();areaOpen('${x.a}')"><b>${esc(x.k)}</b><span class="num cs-cnt" data-n="${x.v}">${x.v}</span><em>${esc(x.r)}</em></button>`).join('')}</div>
+    <div class="cs-btns"><button onclick="profileOpen()">CARD &amp; COLLECTION ›</button><button onclick="gSheetClose();charGo('overview')">AREAS ›</button></div></div>`);
   csCount(); }
 function csCount(){ try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const els=[...document.querySelectorAll('#g-sheet .cs-cnt')], t0=performance.now(), D=700;
   els.forEach(e=>e.textContent='0'); const step=t=>{ const k=Math.min(1,(t-t0-250)/D); els.forEach(e=>{ e.textContent=String(Math.round((+e.dataset.n||0)*Math.max(0,k))); }); if (k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); } catch(e){} }

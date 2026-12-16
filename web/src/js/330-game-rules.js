@@ -99,8 +99,8 @@ function focusStep(WT,d){ return 1+(WT==='focus'?.5:0)+(terrainOf(d)==='mist'?.5
 function vWeakTy(B){ return B&&B.NEW?VWEAK[B.k]||null:null; }
 function handMax(){ return RULES.hand+Math.floor(levelFor(computeXP())/5)*RULES.handPer5; }
 function wkHand(B){ return (B.cards||[]).slice(0,handMax()); }
-function critRoll(c){ const L=Math.max(0,+statNow('LUCK')||0)+((cardKw(c)||[])[0]==='CRIT+'?15:0); return hashN(c.key)%100 < L || gLegCrit(c); }
-function playX(c, weakSt, ctx){ let x=cardFade(c.d)*(ctx&&ctx.noCharge?1:chargeX())*cardKwX(c,{B:wkBoss(),...(ctx||{})}); if (c.st===weakSt) x*=RULES.weak; const st=c.st||areaStat(c.area); if (st) x*=(1+Math.max(0,+statNow(st)||0)/100)*gCardX(st); if (titleNow()) x*=1+RULES.titleX; x*=wlCardX(); if (critRoll(c)) x*=2; return Math.round(Math.min(RULES.cap,x)*100)/100; }
+function critRoll(c){ const L=(leanOn(c.d)?0:Math.max(0,+statNow('LUCK')||0))+((cardKw(c)||[])[0]==='CRIT+'?15:0); return hashN(c.key)%100 < L || gLegCrit(c); }
+function playX(c, weakSt, ctx){ let x=cardFade(c.d)*(ctx&&ctx.noCharge?1:chargeX())*cardKwX(c,{B:wkBoss(),...(ctx||{})}); if (c.st===weakSt) x*=RULES.weak; const st=leanOn(c.d)?null:(c.st||areaStat(c.area)); if (st) x*=(1+Math.max(0,+statNow(st)||0)/100)*gCardX(st); if (titleNow()) x*=1+RULES.titleX; x*=wlCardX(); if (critRoll(c)) x*=2; return Math.round(Math.min(RULES.cap,x)*100)/100; }
 function weeksFrom(a,b){ const L=[]; for (let w=isoWeek(a), i=0; weekMonday(w)<=b && i<600; w=weekShift(w,1), i++) L.push(w); return L; }
 function wkKills(a,b){ return rpgC('wkk:'+a+b,()=>weeksFrom(a,b).map(w=>wkBoss(w)).filter(B=>!B.none&&B.dead)); }
 function wkBossXP(){ return wkKills(WEEKLY_START, TODAY).reduce((s,B)=>s+(B.bounty||RULES.wkXP),0); }
@@ -292,7 +292,7 @@ function rulesOpen(){ const P=RULES;
       <li><b>The yearly boss</b> is fought Dec 15–Jan 14 with season kills, yearly goals and milestones.</li>
       <li><b>Money goals are quests,</b> moved only by real money. Each payment is a Money card.</li>
       <li><b>Kills pay:</b> weekly ${P.wkXP} XP, season 300, year ${P.yrXP.toLocaleString()} · plus chests and trophies.</li>
-      <li><b>Your build:</b> stats add 1% per point to their areas' cards, LUCK is crit %, a worn title adds ${Math.round(P.titleX*100)}%, talents change cards. Damage caps at ×${P.cap}.</li>
+      <li><b>Your build:</b> a worn title adds ${Math.round(P.titleX*100)}%. Damage caps at ×${P.cap}.</li>
     </ol></div>`); }
 /* season deck builder — new goals come from what you actually did last season, scaled up a notch */
 function deckSuggest(){ const [a,b]=qBounds(qShift(THIS_Q,-1)), E=actionsIn(a,b), by={};

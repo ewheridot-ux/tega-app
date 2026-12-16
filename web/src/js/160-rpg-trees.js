@@ -1,6 +1,10 @@
 /* ===================== RPG layer · b126 ===================== */
 const RPG_START='2026-10-12';
 const DEAD_S=['cancelled','released','declined','nobook'];
+/* b418: lean game — talents, stats, gear bonuses and classes stop counting from the day this build first runs (saved, so it never moves).
+   Days before it keep exactly the XP they had; nothing already earned is taken back. */
+function leanFrom(){ const R=R_(); return R.leanFrom ||= addDays(TODAY,1); }
+function leanOn(k){ return !!k && k>=leanFrom(); }
 function R_(){ const R=(S.rpg ||= {}); R.pts ||= {}; R.cls ||= {}; R.hc ||= {}; R.chests ||= {}; R.loot ||= []; R.dream ||= []; R.wyrm ||= []; R.recipe ||= {}; return R; }
 function hashN(s){ let h=2166136261; for (const c of String(s)){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return h>>>0; }
 var _rpgV=-1, _rpgC={}, _rpgBoot=0;
@@ -169,7 +173,7 @@ function TT_(){ const R=R_(); if (!R.tree){ const P=perksLegacy(); R.tree={log:O
   const T=R.tree; T.log ||= []; T.ab ||= {}; T.bombs ||= []; return T; }
 function tRankOn(id,k){ let r=0; for (const e of TT_().log) if (e.id===id && e.d<=k) r=e.r; return r; }
 const tRank=id=>tRankOn(id,'9999-99-99');
-function perksOn(k){ return rpgC('pk:'+k,()=>{ const P={}; for (const e of TT_().log) if (e.d<=k) P[e.id]=e.r; for (const id of Object.keys(P)) if (!P[id]) delete P[id]; return P; }); }
+function perksOn(k){ return rpgC('pk:'+k,()=>{ const P={}; if (leanOn(k)) return P; for (const e of TT_().log) if (e.d<=k) P[e.id]=e.r; for (const id of Object.keys(P)) if (!P[id]) delete P[id]; return P; }); }
 function tGift(id){ return TT_().log.some(e=>e.id===id&&e.gift); }
 function tEarned(a){ try { const A=areaInfo(a); if (!A||!A.tot) return 0; return Math.min(40, Math.max(A.on?1:0, Math.round(A.on*40/A.tot))); } catch(e){ return 0; } }
 function tCost(a){ let s=0; for (const n of TTREES[a].nodes){ const r=tRank(n.id), g=tGift(n.id)?1:0; s+=Math.max(0,r-g); } return s; }
@@ -336,7 +340,7 @@ const CLASSES={
   mogul:{ic:'💼',name:'Mogul',sig:'Money days earn 1.5× (checks, orders, money Top 3)',test:k=>S.money.checks.some(c=>c.got&&c.gotOn===k)||ensureDatum().orders.some(o=>o.opened===k)||(S.days[k]?.top3||[]).some(t=>t.done&&['financial','grillz','cad'].includes(t.track)),quest:['Money days',null,20]},
   muse:{ic:'🎨',name:'Muse',sig:'Post & art days earn 1.5×',test:k=>!!(S.days[k]?.habits?.content||S.days[k]?.habits?.guitar),quest:['Create days',null,30]}};
 function classFor(q){ return CLASSES[R_().cls[q]]||null; }
-function classOn(k){ const c=classFor(qOf(k)); return c&&k>=RPG_START&&c.test(k)?c:null; }
+function classOn(k){ if (leanOn(k)) return null; const c=classFor(qOf(k)); return c&&k>=RPG_START&&c.test(k)?c:null; }
 function qOf(k){ const [y,m]=k.split('-'); return `${y}-Q${Math.floor((+m-1)/3)+1}`; }
 function classQuest(q){ const c=classFor(q); if(!c) return null; const [a,b]=qRange(q), fn=c.quest[1]||c.test; let n=0; for (let k=a>RPG_START?a:RPG_START; k<=b && k<=TODAY; k=addDays(k,1)) if (fn(k)) n++; return {label:c.quest[0], n, target:c.quest[2]}; }
 function pickClass(q,key){ const R=R_(); if (q>qOf(TT_().mig)) return toast('Classes became specializations — shape yours in Skills'); if (R.cls[q] && q===THIS_Q && R.clsLock!==q+':open') return toast('Class is locked for this season'); R.cls[q]=key; if (R.clsLock===q+':open') delete R.clsLock; commit(); toast(`${CLASSES[key].ic} ${CLASSES[key].name} for ${q}`); if (typeof qcQ!=='undefined' && document.getElementById('qcl')) renderQClose(); }

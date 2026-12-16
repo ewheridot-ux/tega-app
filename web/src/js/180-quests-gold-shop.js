@@ -86,7 +86,7 @@ function goldEarned(){ return rpgC('goldE',()=>{ const B={}, add=(k,n)=>{ if (n>
 const goldSpent=()=>(R_().spent||[]).reduce((a,x)=>a+(+x.cost||0),0);
 function goldNow(){ return Math.max(0, Object.values(goldEarned()).reduce((a,b)=>a+b,0) - goldSpent()); }
 // ---- shop ----
-const SHOP=[{id:'shield',ic:'🛡️',n:'Streak shield',d:'Saves a missed day · max 3',cost:150,g:'p'},{id:'respec',ic:'🔄',n:'Talent reset',d:'Refund all talent points',cost:200,g:'p'},
+const SHOP=[{id:'shield',ic:'🛡️',n:'Streak shield',d:'Saves a missed day · max 3',cost:150,g:'p'},
   {id:'xp2',ic:'⚡',n:'Double XP today',d:'2× XP till midnight',cost:250,g:'p'},
   {id:'chest',ic:'🎁',n:'Open a chest now',d:'Instant loot',cost:200,g:'p'},
   {id:'bomb',ic:'🧨',n:'Boss bomb',d:'25 dmg to any boss',cost:350,g:'p'},
@@ -175,7 +175,7 @@ function seasonOpen(){ const se=season(), T=seasonTrack(), SB=seasonBoss(), cq=c
    Each row is a doorway (tap → the page that owns the numbers), so nothing is tracked twice. */
 function seasonHubMore(){ try { const Q=S.quarters?.[THIS_Q]||{objectives:[]}, K=(Q.objectives||[]).flatMap(o=>o.krs||[]), hit=K.filter(k=>krPct(k)>=1).length, avg=K.length?Math.round(K.reduce((a,k)=>a+krPct(k),0)/K.length*100):0;
   const rows=AREAS.map(A=>{ const sn=tSeason(A.k), dn=sn.nodes.filter(x=>x.done).length, [nm,ic]=tSeaName(THIS_Q);
-    return `<button class="sh-r" style="--c:${A.c}" onclick="gSheetClose();tAreaTab='tree';charGo('skills','${A.k}')"><b>${esc(A.n.split(' ')[0])}</b><span class="sh-pips">${sn.nodes.map(x=>`<i class="${x.done?'on':''}"></i>`).join('')||'<small>no goals yet</small>'}</span><em>${sn.relic?`${ic} won`:sn.nodes.length?`${dn}/${sn.nodes.length}`:'＋'}</em></button>`; }).join('');
+    return `<button class="sh-r" style="--c:${A.c}" onclick="gSheetClose();areaOpen('${A.k}')"><b>${esc(A.n.split(' ')[0])}</b><span class="sh-pips">${sn.nodes.map(x=>`<i class="${x.done?'on':''}"></i>`).join('')||'<small>no goals yet</small>'}</span><em>${sn.relic?`${ic} won`:sn.nodes.length?`${dn}/${sn.nodes.length}`:'＋'}</em></button>`; }).join('');
   const B=(()=>{ try { const L=bossList(); return {up:L.filter(b=>!b.dead).length, n:L.length}; } catch(e){ return null; } })(), rel=tRelics().filter(r=>r.q===THIS_Q).length;
   return `<div class="sh-sec"><div class="row between"><span class="tag">Goals</span><button class="linkbtn" onclick="gSheetClose();go('quarter')">Quarterly ›</button></div>
       <button class="sh-goal" onclick="gSheetClose();go('quarter')"><b class="num">${avg}%</b><span>${hit} of ${K.length} key results hit · ${(Q.objectives||[]).length} goals</span></button></div>
