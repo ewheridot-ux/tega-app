@@ -130,5 +130,26 @@
   "from": "fire_src",
   "action": "the campfire flames flicker and dance in place, embers rise, the pot and stones stay still, seamless loop",
   "frames": 6
+ },
+ {
+  "id": "map_k1",
+  "kind": "scene",
+  "w": 200,
+  "h": 256,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, top-down overworld map of a small fantasy kingdom at dusk, five landmarks spread out: top-left a busy fortress city with banners and lit windows, top-right a tall glowing blue library tower, middle-left a round training arena, middle-right a golden vault castle, bottom-left a flower garden with a fountain, dirt roads connect them, a river and bridges in the middle, forests fill the gaps, warm evening light"
+ },
+ {
+  "id": "map_k2",
+  "kind": "scene",
+  "w": 200,
+  "h": 256,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, top-down overworld map of a fantasy valley, bright and readable, five landmarks: a stone castle town with red banners top-left, a crystal library tower top-right, a sand training arena centre-left, a gold-roofed treasury castle centre-right, a blooming garden bottom-left, roads, a winding river with bridges, forests, soft golden light"
+ },
+ {
+  "id": "area_gym",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view inside a fantasy training arena at dusk, sand floor, weapon racks, training dummies, stone stands with banners, torches, warm light, open sand floor in the lower half"
  }
 ]
