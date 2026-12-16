@@ -38,11 +38,13 @@ const RLX=[
   {id:'banner', n:'City Banner', t:'First Work card each night ×2', src:'Lit City road (story)', ic:'rl_banner'},
   {id:'hearth', n:'Hearth Stone', t:'First card after a night off ×2', src:'Beat the Frost boss', ic:'rl_hearth', q:1},
   {id:'seed', n:'Seed Pouch', t:'Played 3 nights running: that card +2', src:'Beat the Bloom boss', ic:'rl_seed', q:2},
-  {id:'sundial', n:'Sundial', t:'Take your turn before noon: +50%', src:'Beat the Heat boss', ic:'rl_sundial', q:3},
+  {id:'sundial', n:'Sundial', t:'Take the night’s turn on its own day: +30%', src:'Beat the Heat boss', ic:'rl_sundial', q:3},
   {id:'seal', n:'Ledger Seal', t:'Money cards stop any intent', src:'Beat the Harvest boss', ic:'rl_seal', q:4},
   {id:'ember', n:'Spare Ember', t:'One missed day a week keeps your streak', src:'Reach LV 5', ic:'rl_ember', lv:5},
-  {id:'twin', n:'Twin Lanterns', t:'Work + Make count as a pair', src:'Reach LV 10', ic:'rl_twin', lv:10},
+  {id:'twin', n:'Twin Lanterns', t:'Two cards of the same type count as a pair', src:'Reach LV 10', ic:'rl_twin', lv:10},
   {id:'lamp', n:'Keeper Lamp', t:'See tomorrow’s intent too', src:'Reach LV 15', ic:'rl_lamp', lv:15}];
+function rl2From(){ const R=R_(); return (R.rl2From ||= addDays(TODAY,1)); }
+function localDay(t){ return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); }
 function rl3(){ const R=R_(); return (R.rl3 ||= {eq:null, wk:{}, road:[]}); }
 function relicsOwned(){ return rpgC('rlown',()=>{ const lv=levelFor(computeXP()), sb=R_().sboss||{}, Q=Object.keys(sb).map(q=>+q.slice(-1)), sr=(()=>{ try { const r=ROADS.find(x=>x.id===storyRoad()); return r?[r.relic]:[]; } catch(e){ return []; } })(), road=[...(rl3().road||[]), ...sr];
   return RLX.filter(r=>(r.lv&&lv>=r.lv)||(r.q&&Q.includes(r.q))||road.includes(r.id)).map(r=>r.id); }); }
@@ -58,9 +60,10 @@ function relicSwap(id){ if (!sunWeek()) return toast('Relics swap on Sundays'); 
 /* a relic-aware night: the card numbers after relics, the pairs, the stop */
 function p3RelicNight(cs, d, I, rl, ctx){ ctx=ctx||{}; const has=id=>rl.includes(id); let first=true, work=true;
   const nums=cs.map(c=>{ let n=Math.round(c.dmg*p3Fade(c,d)); if (has('hearth')&&first&&ctx.off) n*=2; if (has('banner')&&work&&c.t3==='work'){ n*=2; work=false; } if (has('seed')&&ctx.streak&&ctx.streak(c)) n+=2; first=false; return n; });
-  let base=nums.reduce((a,b)=>a+b,0); if (has('sundial')&&ctx.at&&new Date(ctx.at).getHours()<12) base=Math.round(base*1.5);
+  let base=nums.reduce((a,b)=>a+b,0); const v2=d>=rl2From();   /* b428: Sundial and Twin Lanterns changed; nights before keep the old rule so no past fight changes */
+  if (has('sundial')&&ctx.at){ const t=new Date(ctx.at); if (v2){ if (localDay(t)===d) base=Math.round(base*1.3); } else if (t.getHours()<12) base=Math.round(base*1.5); }
   const ty=cs.map(c=>c.t3), n=t=>ty.filter(x=>x===t).length; let pairs=n('action')*n('rest')*(has('belt')?2:1)+n('make')*n('social')+n('money')*n('mind');
-  if (has('spot')) pairs+=n('make')*(ty.length-n('make')-n('social')); if (has('twin')) pairs+=n('work')*n('make');
+  if (has('spot')) pairs+=n('make')*(ty.length-n('make')-n('social')); if (has('twin')) pairs+=v2?[...new Set(ty)].reduce((a,x)=>a+n(x)*(n(x)-1)/2,0):n('work')*n('make');
   const stop=!!I&&(ty.includes(I.stop)||(has('seal')&&ty.includes('money'))), half=!!I&&I.k==='block'&&!stop, mult=1+pairs;
   return {base, mult, stop, half, dmg:Math.round(base*mult*(half?.5:1)), nums}; }
 

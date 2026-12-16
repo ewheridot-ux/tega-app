@@ -1443,4 +1443,8 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .pw-c{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 14px;margin:0 0 10px;border-radius:12px;background:var(--c-card);border:1px solid var(--c-line);cursor:pointer}
 .pw-c b{display:block;font:15px var(--f-body);color:var(--c-text)}.pw-c small{color:var(--c-text-soft);font:13px var(--f-body)}
 .pw-c:focus-visible{outline:2px solid var(--c-gold);outline-offset:2px}
+/* b428: Camp fades into the crossroads instead of cutting */
+#story5{animation:st5in .6s ease-out both}
+@keyframes st5in{from{opacity:0;filter:brightness(2.2)}to{opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){#story5{animation:none}}
 /* @css-insert: new style blocks go right above this line */

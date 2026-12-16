@@ -55,22 +55,6 @@ const STORYX = (() => {
   const fit = async (src, w, h) => { const im = await load(src), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); const s = Math.max(w / im.width, h / im.height); g.imageSmoothingEnabled = false; g.drawImage(im, (w - im.width * s) / 2, (h - im.height * s) / 2, im.width * s, im.height * s); return c; };
 
   // A: one road at a time, swipe
-  async function pickA(assets, i = SUG) { A = assets; root(); const P = PATHS[i];
-    await bg(A.newyear, -10, [[0, '#0b0710e0'], [.18, '#0b071060'], [.5, '#0b0710c0'], [1, '#0b0710']]);
-    title(30, 'A NEW YEAR', 'WHICH ROAD WILL YOU WALK IN 2027?');
-    const c = cv(171, 214), g = c.getContext('2d'); panel(g, 0, 0, 171, 214, shade(P.col, .45));
-    px(g, 7, 7, 157, 104, OUT); g.drawImage(await fit(A[P.art], 155, 102), 8, 8);
-    g.drawImage(await load(A[P.ic]), 0, 0, 32, 32, 8, 115, 24, 24); t5(g, P.k, 36, 117, '#fff', OUT); t3(g, 'LIGHTS YOUR ' + P.area + ' AREA', 36, 129, '#ffe0c0');
-    if (i === SUG) { btn(g, 110, 3, 58, 12, '#ffbe3a', 2); t3(g, 'SUGGESTED', 116, 6, '#2a1405'); }
-    place(c, 12, 62, 'z-road');
-    text(22, 206, 150, P.hook, 20); text(22, 232, 152, i === SUG ? 'You lit Body most in 2026.' : 'You can switch at any season break.', 17, '#c8b8e0');
-    // arrows + dots
-    for (const [x, d] of [[2, -1], [183, 1]]) { const a = cv(12, 22), q = a.getContext('2d'); btn(q, 0, 0, 12, 22, '#4a3466', 2); for (let k = 0; k < 4; k++) px(q, d < 0 ? 7 - k : 4 + k, 7 + k, 1, 6 - 2 * k + 2 * k, '#fff'); place(a, x, 150, 'z-arrow'); }
-    const dt = cv(60, 6), dq = dt.getContext('2d'); PATHS.forEach((_, k) => { btn(dq, k * 12, 0, 8, 6, k === i ? '#ffe08a' : '#4a3466', 1); }); place(dt, 74, 282, 'z-dots');
-    const b = cv(171, 40), bq = b.getContext('2d'); btn(bq, 0, 0, 171, 34, '#ffbe3a', 4); const s = 'WALK THIS ROAD'; t5(bq, s, (171 - w5(s)) / 2 | 0, 11, '#fff', OUT); place(b, 12, 300, 'z-go');
-    text(12, 344, 171, 'Every area still plays each night. Your road is the one the story follows.', 15, '#9a8ab8').style.textAlign = 'center'; }
-
-  // B: the crossroads, five roads as flags
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   let typing = 0;
   async function type(node, s, ms = 26) { const id = ++typing; node.textContent = ''; for (const ch of s) { if (id !== typing) return; node.textContent += ch; await sleep(ch === '.' || ch === ':' ? ms * 6 : ms); } }
@@ -123,18 +107,6 @@ const STORYX = (() => {
     await sleep(1300); const o = document.createElement('div'); o.className = 'z-flash'; el.appendChild(o); await sleep(700); }
 
   // C: the Keeper asks at the fire, choices as a list
-  async function pickC(assets, i = SUG) { A = assets; root();
-    await bg(A.camp, -40, [[0, '#0b0710d0'], [.12, '#0b071000'], [.38, '#0b071060'], [.5, '#0b0710e0'], [1, '#0b0710']]);
-    const kp = await load(A.keeper); const kc = document.createElement('canvas'); kc.width = kp.width + 2; kc.height = kp.height + 2; kc.getContext('2d').drawImage(stLit(kp, true), 0, 0); kc.style.cssText = `position:absolute;left:${116 * S}px;top:${70 * S}px;width:${(kp.width + 2) * 2.4}px;height:${(kp.height + 2) * 2.4}px;image-rendering:pixelated`; kc.className = 'z-keeper'; el.appendChild(kc);
-    title(30, 'A NEW YEAR', 'THE FIRE BURNS LOW AT THE TURN OF THE YEAR');
-    await dlg(190, 60, 'KEEPER', 'Every road is lit a little. Which one do you walk this year?', A.keeper);
-    for (let k = 0; k < 5; k++) { const P = PATHS[k], on = k === i, c = cv(187, 26), g = c.getContext('2d'); btn(g, 0, 0, 187, 24, on ? shade(P.col, 1.1) : '#2a1a40', 3);
-      if (on) { px(g, 1, 1, 3, 19, '#ffe08a'); }
-      g.drawImage(await load(A[P.ic]), 0, 0, 32, 32, 6, 1, 20, 20); t5(g, P.k, 30, 4, '#fff', OUT); t3(g, P.area, 30, 13, on ? '#ffe9a6' : '#b8a8d0');
-      if (k === SUG) { btn(g, 130, 5, 52, 12, '#ffbe3a', 2); t3(g, 'SUGGESTED', 135, 8, '#2a1405'); }
-      place(c, 4, 254 + k * 26, 'z-choice' + (on ? ' z-on' : '')); } }
-
-  // chapter opening A: title card over the scene
   async function chapA(assets, anim) { A = assets; root();
     await bg(A.chbg || A.frost, 0, [[0, '#0b0710c0'], [.12, '#0b071000'], [.62, '#0b071000'], [.74, '#0b0710c0'], [1, '#0b0710']]);
     if (anim) fx('snow', 20, 280);
@@ -147,18 +119,6 @@ const STORYX = (() => {
     if (anim) { d.style.opacity = 0; tp.style.opacity = 0; await sleep(2600); d.style.opacity = 1; d.classList.add('z-up'); await sleep(300); await type(sy, say); await sleep(300); tp.style.opacity = 1; tp.classList.add('z-blink'); } }
 
   // chapter opening B: a storybook page
-  async function chapB(assets) { A = assets; root();
-    const base = cv(195, 405), g = base.getContext('2d'); px(g, 0, 0, 195, 405, OUT); place(base, 0, 0, 'z-bg');
-    const pg = cv(181, 330), p = pg.getContext('2d'); px(p, 1, 0, 179, 330, OUT); px(p, 0, 1, 181, 328, OUT); px(p, 1, 1, 179, 328, '#e8d8b0'); px(p, 1, 322, 179, 7, '#b8a070'); px(p, 2, 1, 177, 1, '#fff4d8');
-    for (let y = 2; y < 322; y++) for (let x = 2; x < 179; x += 1) if ((x * 13 + y * 7) % 37 === 0) px(p, x, y, 1, 1, '#d8c498');
-    px(p, 9, 34, 163, 124, '#3a2a1a'); p.drawImage(await fit(A.frost, 161, 122), 10, 35);
-    t3(p, 'BOOK ONE  EMBERS', 10, 10, '#8a6a3a'); t5(p, 'CHAPTER 1: FROST', 10, 19, '#3a2010');
-    px(p, 10, 166, 161, 1, '#b8a070'); px(p, 10, 272, 161, 1, '#b8a070'); t3(p, 'NEW THIS CHAPTER', 10, 277, '#8a6a3a'); 
-    place(pg, 7, 30, 'z-page');
-    const tx = text(18, 202, 160, 'The first cold reached the Iron Quarter on the night the year turned. The forges went quiet one by one. In the empty stands, something grey began to gather.', 19, '#3a2010'); tx.style.textShadow = 'none';
-    const fg = await load(A.fog), nc = cv(150, 20), n = nc.getContext('2d'); n.imageSmoothingEnabled = false; n.drawImage(fg, 0, 0, fg.width, fg.height, 0, 0, 18, 18); t3(n, 'THE FOG  VILLAIN', 22, 2, '#3a2010'); t3(n, 'HEALS ON SKIPPED DAYS', 22, 10, '#8a3a2a'); place(nc, 17, 316, 'z-new');
-    const b = cv(187, 26), bq = b.getContext('2d'); btn(bq, 0, 0, 187, 24, '#ffbe3a', 3); t5(bq, 'BEGIN', 78, 8, '#fff', OUT); place(b, 4, 366, 'z-go'); }
-
   return { pickB, chapA, selectB, walkB, lookB, stCloseLook, paths: PATHS, get el() { return el; } };
 })();
 
@@ -168,7 +128,7 @@ const ROADS=[{id:'iron', relic:'belt', d:'Iron Quarter', areas:['BODY']},{id:'ar
 function story(){ const R=R_(); return (R.story ||= {road:{}, seen:{}}); }
 function storyYear(){ const y=+TODAY.slice(0,4); return TODAY.slice(5)>='12-15'?y+1:y; }
 function storyRoad(y){ return (story().road||{})[y||+TODAY.slice(0,4)]||null; }
-function roadSuggest(){ const n={}; for (const e of actionsIn(addDays(TODAY,-90),TODAY)) n[e.area]=(n[e.area]||0)+1; let best=0, bi=0; ROADS.forEach((r,i)=>{ const v=r.areas.reduce((a,k)=>a+(n[k]||0),0); if (v>best){ best=v; bi=i; } }); return bi; }
+function roadSuggest(){ const n={}, r90=addDays(TODAY,-90); for (const e of actionsIn(addDays(TODAY,-365),TODAY)) n[e.area]=(n[e.area]||0)+(e.d>=r90?2:1);   /* b428: the whole year counts, the last 90 days twice */ let best=0, bi=0; ROADS.forEach((r,i)=>{ const v=r.areas.reduce((a,k)=>a+(n[k]||0),0); if (v>best){ best=v; bi=i; } }); return bi; }
 function storyAssets(){ const K=window.PXK||{}, C=window.PXC||{}; return {...C, camp:C.bg, newyear:K.st_newyear, keeper:K.st_keeper, keeper_face:K.st_keeper_face, keeper_idle:K.st_keeper_idle, fog:K.st_fog2, fog2:K.st_fog2,
   p_iron:K.st_p_iron, p_archive:K.st_p_archive, p_vault:K.st_p_vault, p_garden:K.st_p_garden, p_city:K.st_p_city}; }
 const BOOKS=[['BOOK ONE','EMBERS'],['BOOK TWO','ECHOES'],['BOOK THREE','THE DOOR']];

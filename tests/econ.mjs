@@ -57,16 +57,17 @@ async function year(p) {
       if (m.lv < LOOK_LV) continue;
       for (const L of LB.filter(L => (L.sq === qn || L.vq === qn) && !own.has(L.k)).sort((a, b) => a.p - b.p)) if (bank >= L.p) { bank -= L.p; spent += L.p; own.add(L.k); buys.push(m.m + ' ' + L.k); } }
     const total = months.at(-1).gold, tq = months.at(-1).tq, qGold = [3, 6, 9, 12].map((k, i) => months[k - 1].gold - (i ? months[k - 4].gold : 0));
-    return { gold: total, qGold, tq, lv8: (months.find(m => m.lv >= LOOK_LV) || {}).m, lv: months.at(-1).lv, win: months.at(-1).win, own: own.size, of: LB.length, buys, spentPct: Math.round(spent / total * 100), foil: !!lookGoldQ(), t11: Object.values(tq).filter(t => t >= 11).length, pair: [1, 2, 3, 4].map(q => LB.filter(L => L.sq === q || L.vq === q).reduce((a, L) => a + L.p, 0)), catalog: LB.reduce((a, L) => a + L.p, 0) };
+    return { gold: total, qGold, tq, lv8: (months.find(m => m.lv >= LOOK_LV) || {}).m, lv: months.at(-1).lv, win: months.at(-1).win, own: own.size, of: LB.length, buys, spentPct: Math.round(spent / total * 100), rel: (() => { _mVer++; const lv = levelFor(computeXP0()), byLv = RLX.filter(r => r.lv && lv >= r.lv).length, boss = RLX.filter(r => r.q && Object.keys(R_().sboss || {}).some(q => +q.slice(-1) === r.q)).length; return { lv: byLv, boss, road: 1, all: byLv + boss + 1 }; })(), foil: !!lookGoldQ(), t11: Object.values(tq).filter(t => t >= 11).length, pair: [1, 2, 3, 4].map(q => LB.filter(L => L.sq === q || L.vq === q).reduce((a, L) => a + L.p, 0)), catalog: LB.reduce((a, L) => a + L.p, 0) };
   }, p);
   await page.close(); return res;
 }
 
 const out = {};
 for (const [name, p] of [['light', .45], ['typical', .7], ['strong', .9]]) { out[name] = await year(p); const r = out[name];
-  console.log(`  ${name.padEnd(8)} gold/yr ${String(r.gold).padStart(6)} · per season ${r.qGold.join('/')} · tiers ${Object.values(r.tq).join('/')} · wins ${r.win}% · LV8 ${r.lv8} · looks ${r.own}/${r.of} (${r.spentPct}% of gold) · gold foil ${r.foil ? 'yes' : 'no'}`); }
+  console.log(`  ${name.padEnd(8)} gold/yr ${String(r.gold).padStart(6)} · per season ${r.qGold.join('/')} · tiers ${Object.values(r.tq).join('/')} · wins ${r.win}% · LV8 ${r.lv8} (LV ${r.lv} in Dec) · relics ${r.rel.all} (${r.rel.lv} by level, ${r.rel.boss} from bosses, 1 road) · looks ${r.own}/${r.of} (${r.spentPct}% of gold) · gold foil ${r.foil ? 'yes' : 'no'}`); }
 await browser.close();
 const L = out.light, T = out.typical, G = out.strong;
+ok('b428: every player holds at least 3 relics by December from levels and their road (season bosses add more)', [L, T, G].every(r => r.rel.all >= 3), [L, T, G].map(r => r.rel.all).join(' '));
 ok('everyone reaches LV 8 (looks open) by April', [L, T, G].every(r => r.lv8 && r.lv8 <= '2027-04'), [L, T, G].map(r => r.lv8).join(' '));
 ok('a typical season pays for that season’s new pair in under 40% of its gold', T.qGold.every((g, i) => g * .4 >= T.pair[i]), T.qGold.map((g, i) => `${T.pair[i]} of ${g}`).join(' · '));
 ok('light buys a few looks, not the whole shop', L.own >= 2 && L.own < L.of, `${L.own}/${L.of}`);
