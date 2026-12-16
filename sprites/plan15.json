@@ -499,5 +499,40 @@
   "h": 32,
   "nobg": true,
   "desc": "pixel art game item icon, thick dark outline, side view, clear readable silhouette, single object on transparent background, a white feather quill pen with a tiny glowing lantern hanging from it"
+ },
+ {
+  "id": "area_mind",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view inside a tall glowing blue library tower at night, spiral bookshelves, floating glowing pages, reading desks with candles, starry windows, open wooden floor in the lower half"
+ },
+ {
+  "id": "area_money",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view inside a golden vault counting house at dusk, stacks of coins, ledgers on desks, brass scales, warm lantern light, iron safe doors, open stone floor in the lower half"
+ },
+ {
+  "id": "area_craft",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view inside a blooming garden workshop at sunset, flower beds, a small fountain, a craft bench with tools and canvases, a little open air stage, open grass floor in the lower half"
+ },
+ {
+  "id": "area_work",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view inside a grand fortress city hall at dusk, long red carpet runway, banners on stone pillars, lit windows, a crowd balcony above, open stone floor in the lower half"
+ },
+ {
+  "id": "area_social",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view a cozy town plaza at dusk, string lights between houses, a tavern with warm windows, benches and a well, open cobblestone floor in the lower half"
  }
 ]
