@@ -326,5 +326,12 @@
   "h": 64,
   "nobg": true,
   "desc": "pixel art game monster, 16-bit JRPG style, thick dark outline, a looming wraith made of cold grey blue fog, tall hunched shape with long trailing tendrils, hollow glowing pale cyan eyes, a wide shadowy mouth, menacing, frost crystals in its mist"
+ },
+ {
+  "id": "st_keeper_idle",
+  "kind": "anim",
+  "from": "st_keeper",
+  "action": "standing still breathing slowly, cloak swaying gently, lantern flame flickering",
+  "frames": 8
  }
 ]
