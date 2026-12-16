@@ -759,6 +759,17 @@ const mp = await page.evaluate(async () => { const w = ms => new Promise(r => se
   go('gym'); render(); await w(1200); r.area = !!document.querySelector('#areaz .z-hd') && !!document.querySelector('#areaz .z-kr') && !!document.getElementById('view') && document.querySelector('.nav5 button.on')?.dataset.tab === 'map';
   go('today'); return r; });
 ok('Map: a flag per area in its universal district (Datum in Craft), villain, you and the season on the map; flags open the area; each area has its scene above its page', Object.values(mp).every(v => v === true), JSON.stringify(mp));
+// b424: the story — pick a road for the year at the crossroads (its relic is yours that year), a chapter opens each season, the Keeper at Camp
+const st5 = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), keep = JSON.stringify(R.story || null), y = +TODAY.slice(0, 4);
+  R.story = { road: {}, seen: {} }; _mVer++; document.querySelectorAll('#lvs, .modal').forEach(e => e.remove());
+  r.sug = ROADS[roadSuggest()] && ROADS.length === 5; await storyPick(); await w(2500); r.cross = !!document.querySelector('#story5') && document.querySelectorAll('#story5 .z-flag').length === 5;
+  document.querySelectorAll('#story5 .z-flag')[0].click(); await w(1500); const el = STORYX.el; el.dataset.year = y; await storyWalk(0); await w(3000);
+  r.road = storyRoad(y) === 'iron' && relicsOwned().includes('belt') && !!R.story.seen['ch:' + THIS_Q] && !!document.querySelector('#story5 .z-title');
+  document.getElementById('story5')?.click(); await w(300); r.closed = !document.getElementById('story5');
+  const C = chapterOf(THIS_Q); r.chapter = /^CHAPTER \d: (FROST|BLOOM|HEAT|HARVEST)$/.test(C.chapter) && C.book === 'BOOK ONE' && C.say.includes('Iron Quarter');
+  go('today'); render(); await w(900); r.keeper = !!document.querySelector('.camp .z-keep');
+  R.story = JSON.parse(keep) || { road: {}, seen: {} }; _mVer++; commit({ skipXp: true }); return r; });
+ok('Story: crossroads with five roads (one suggested), walking a road saves it and gives its relic that year, the season chapter opens once, the Keeper waits at Camp', Object.values(st5).every(v => v === true), JSON.stringify(st5));
 // b329: season branch — nodes are this quarter's KRs for the area; hitting all of them grafts a relic once (+1 point, +5% XP on that area's days from the day it's granted); XP never drops
 const sea = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ rpg: S.rpg, q: S.quarters[THIS_Q], wins: S.wins.length });
   const Q = S.quarters[THIS_Q] ||= { objectives: [] }; Q.objectives ||= []; const o = { id: 'tsea', track: 'fitness', text: 'test', krs: [{ id: 'k1', text: 'Gym 10', target: 10, current: 3, unit: '' }, { id: 'k2', text: 'Stretch 5', target: 5, current: 5, unit: '' }] };

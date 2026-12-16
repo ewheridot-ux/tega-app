@@ -44,7 +44,7 @@ const RLX=[
   {id:'twin', n:'Twin Lanterns', t:'Work + Make count as a pair', src:'Reach LV 10', ic:'rl_twin', lv:10},
   {id:'lamp', n:'Keeper Lamp', t:'See tomorrow’s intent too', src:'Reach LV 15', ic:'rl_lamp', lv:15}];
 function rl3(){ const R=R_(); return (R.rl3 ||= {eq:null, wk:{}, road:[]}); }
-function relicsOwned(){ return rpgC('rlown',()=>{ const lv=levelFor(computeXP()), sb=R_().sboss||{}, Q=Object.keys(sb).map(q=>+q.slice(-1)), road=rl3().road||[];
+function relicsOwned(){ return rpgC('rlown',()=>{ const lv=levelFor(computeXP()), sb=R_().sboss||{}, Q=Object.keys(sb).map(q=>+q.slice(-1)), sr=(()=>{ try { const r=ROADS.find(x=>x.id===storyRoad()); return r?[r.relic]:[]; } catch(e){ return []; } })(), road=[...(rl3().road||[]), ...sr];
   return RLX.filter(r=>(r.lv&&lv>=r.lv)||(r.q&&Q.includes(r.q))||road.includes(r.id)).map(r=>r.id); }); }
 function relicsEq(){ const X=rl3(), own=relicsOwned(); if (!X.eq) return own.slice(0,3); return X.eq.filter(id=>own.includes(id)).slice(0,3); }
 /* the relics a week fights with: fixed the first time that week is seen (render calls rlSnap), so later swaps never change it */

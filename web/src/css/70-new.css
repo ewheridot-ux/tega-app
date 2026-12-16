@@ -1370,4 +1370,43 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 #f3 .rlm img{width:24px;height:24px;image-rendering:pixelated}
 #f3 .rlt{font:8px/1 var(--f-label);color:#ffe08a;background:#0b0710c0;padding:4px 6px;border-radius:2px}
 
+/* b424: the story screens (approved mocks) */
+#story5{position:fixed;inset:0;z-index:2147483000;background:#0b0710;overflow:hidden}
+#story5 canvas{image-rendering:pixelated;display:block}
+#story5 .z-on{filter:drop-shadow(0 0 4px #ffe08a)}
+#story5 .z-pop{animation:zPop .4s steps(4) both}
+@keyframes zPop{0%{transform:translateY(-16px) scale(.5);opacity:0}70%{transform:translateY(2px) scale(1.08);opacity:1}100%{transform:none}}
+#story5 .z-on{animation:zGlow 1s steps(2) infinite}
+@keyframes zGlow{0%{filter:drop-shadow(0 0 2px #ffe08a)}50%{filter:drop-shadow(0 0 7px #ffe08a)}}
+#story5 .z-hit{animation:zHit .3s steps(3),zGlow 1s steps(2) .3s infinite}
+@keyframes zHit{0%{transform:scale(1.2)}100%{transform:none}}
+#story5 .z-up{animation:zUp .35s steps(4) both}
+@keyframes zUp{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+#story5 .z-press{transform:translateY(4px);filter:brightness(1.3)}
+#story5 .z-fade{position:absolute;inset:0;background:#0b0710;animation:zFade .8s steps(6) both;z-index:9}
+@keyframes zFade{from{opacity:0}to{opacity:1}}
+#story5 .z-drop{animation:zDrop .6s steps(6) .4s both}
+@keyframes zDrop{0%{transform:scale(2.4);opacity:0;filter:brightness(3)}60%{transform:scale(.94);opacity:1}100%{transform:none;filter:none}}
+#story5 .z-slide{animation:zSlide .45s steps(5) 1.1s both}
+@keyframes zSlide{0%{transform:translateX(-110%)}80%{transform:translateX(4%)}100%{transform:none}}
+#story5 .z-drift{animation:zDrift 2.4s steps(12) .3s both,zBob 2s steps(4) 2.7s infinite}
+@keyframes zDrift{0%{transform:translateX(120px);opacity:0}100%{transform:none;opacity:.92}}
+@keyframes zBob{50%{transform:translateY(-6px)}}
+#story5 .z-blink{animation:zBlink 1s steps(1) infinite}@keyframes zBlink{50%{opacity:.2}}
+#story5 .z-dlg,#story5 .z-say{transition:opacity .2s steps(2)}
+#story5 .z-fog{filter:brightness(1.9) drop-shadow(0 0 3px #6af0ff) drop-shadow(0 0 8px #6af0ff80)}
+#story5 .z-away{animation:zAway .3s steps(3) forwards}@keyframes zAway{to{opacity:0}}
+#story5 .z-push{animation:zPush 1.4s steps(14) forwards}@keyframes zPush{to{transform:scale(2.6)}}
+#story5 .z-walk{animation:zWalk 1.2s steps(8) forwards}@keyframes zWalk{to{transform:translate(-120px,-60px) scale(.4);opacity:0}}
+#story5 .z-flash{position:absolute;inset:0;background:#fff4d0;animation:zFlash .7s steps(5) both;z-index:9}@keyframes zFlash{0%{opacity:0}40%{opacity:1}100%{opacity:1;background:#0b0710}}
+#story5 .z-shade{position:absolute;inset:0;background:#0b0710b0;animation:zFadeIn .2s steps(2) both}@keyframes zFadeIn{from{opacity:0}}
+#story5 .z-look{animation:zZoom .35s steps(4) both;z-index:3}@keyframes zZoom{0%{transform:translate(-60px,40px) scale(.2);opacity:0}100%{transform:none;opacity:1}}
+#story5 .z-look-t{z-index:4;animation:zFadeIn .3s steps(2) .3s both}
+#story5 .z-out{animation:zAway .25s steps(2) forwards}
+
+#story5 .st-x{all:unset;position:absolute;right:12px;top:54px;z-index:20;width:30px;height:30px;display:grid;place-items:center;color:#fff;font:16px/1 var(--f-title);background:#0b0710b0;border-radius:4px;box-shadow:0 0 0 2px #ffffff30;cursor:pointer}
+#story5 canvas{cursor:pointer}
+.camp .z-keep{cursor:pointer}
+.camp .z-keep.due{animation:cmpPulse 1.2s steps(4) infinite}
+
 /* @css-insert: new style blocks go right above this line */
