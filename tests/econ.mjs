@@ -39,7 +39,9 @@ async function year(p) {
       if (d.slice(8) === '01' || d > '2027-12-31') { bump();
         for (const x of [...new Set(Object.keys(S.days).map(k => isoWeek(k)))].filter(x => !wkSeen.has(x) && weekMonday(x) <= addDays(d, -7))) {
           const m0 = weekMonday(x), seen = {}; let t = 0;
-          if (p3On(x)) { for (let k = 0; k < 7; k++) { const dd = addDays(m0, k), B = wkBoss(x); if (B.dead) break; if (rnd() < p) { const hand = p3Draw(B, dd); if (hand.length) { const b = p3Best(B, dd, hand); (R.n3[x] ||= {})[dd] = { p: b.p, h: b.h, at: k }; bump(); } } } }   // a night played with chance p: draw 5, play the best 3, hold 1
+          if (p3On(x)) { try { rl3().wk[x] = relicsEq(); bump(); } catch (e) { }   // b422: the relics you own fight with you
+            for (let k = 0; k < 7; k++) { const dd = addDays(m0, k), B = wkBoss(x); if (B.dead) break; if (rnd() < p) { const hand = p3Draw(B, dd); if (hand.length) { const b = p3Best(B, dd, hand); (R.n3[x] ||= {})[dd] = { p: b.p, h: b.h, at: k }; bump(); } } } }
+            if (rnd() < p) { try { const O = sunOffers(x); if (O.up) { (dk3().up[O.up.k] ||= []).push(x); bump(); } } catch (e) { } }   // a Sunday: upgrade the most-played card   // a night played with chance p: draw 5, play the best 3, hold 1
           else {
           for (const e of actionsIn(m0, addDays(m0, 6))) { const id = e.d + '|' + e.l, n = seen[id] = (seen[id] || 0) + 1; if (rnd() < p) R.played['w|' + id + '|' + n] = { on: e.d, x: 1, t: t++ }; }
           for (const i of weekInits(x)) if (S.weeks[x]?.inits?.[i.id] && rnd() < p) R.played['w|q|' + i.id] = { on: weekMonday(x), x: 1, t: -1 };

@@ -210,7 +210,7 @@ function toggleRare(){ const d=ensureDay(TODAY); d.rareDone=!d.rareDone; commit(
 function rareBanner(){ const r=rareDay(TODAY); if(!r) return ''; const d=S.days[TODAY];
   if (r.type==='double') return '';
   return `<div class="rare" style="cursor:pointer" onclick="toggleRare()" role="button" aria-pressed="${!!d?.rareDone}"><span>🎲</span><div><b style="${d?.rareDone?'text-decoration:line-through;opacity:.6':''}">${esc(r.text)}</b><small>Rare challenge · today only · +50 XP${d?.rareDone?' · done':''}</small></div><span class="krbox ${d?.rareDone?'on':''}">${d?.rareDone?'✓':''}</span></div>`; }
-const dayOn = k => dayActive(k) || !!(S.shieldUsed && S.shieldUsed[k]) || rpgSafe(k);
+const dayOn = k => dayActive(k) || !!(S.shieldUsed && S.shieldUsed[k]) || rpgSafe(k) || rlEmber(k);
 function perfectWeeks(){ const ws=new Set(Object.keys(S.days).map(isoWeek)); let n=0; for (const w of ws) if (w<THIS_WEEK && weekDays(w).every(dayActive)) n++; return n; }
 const shieldsLeft = () => { let earned=perfectWeeks(), cap=3; try { earned+=tierShields()+shieldsBought()+treeShields(); cap=shieldCap(); } catch(e){} return Math.max(0, Math.min(cap, earned - Object.keys(S.shieldUsed||{}).length)); };
 function shieldOffer(){ const y=addDays(TODAY,-1); return shieldsLeft()>0 && !dayOn(y) && dayOn(addDays(y,-1)) ? y : null; }

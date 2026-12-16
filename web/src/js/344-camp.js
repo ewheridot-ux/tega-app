@@ -93,7 +93,7 @@ const CAMP=(()=>{
     const side=async(icon,label,col,x,y,badge,fn,aria)=>{ const c=cv(42,46), b=c.getContext('2d'); btn(b,2,2,38,42,col); if (A[icon]) b.drawImage(await load(A[icon]),5,1); t3(b,label,21-(w3(label)/2|0),34,'#fff',OUT);
       if (badge){ const bw=Math.max(9,w3(badge)+5); btn(b,42-bw,0,bw,9,badge==='!'?'#e8344c':'#3a7ad8',2); t3(b,badge,42-bw+3,2,'#fff'); } const p=place(c,x,y,'z-sb'); p.setAttribute('role','button'); p.setAttribute('aria-label',aria||label); p.onclick=fn; return p; };
     const nd=B.none?0:B.P3?(B.cards||[]).length:wkHand(B).length, ch=(()=>{ try { return chestsWaiting().length; } catch(e){ return 0; } })(), sn=+THIS_Q.slice(-1), SS=SEA[sn]||SEA[1], dl=daysBetween(TODAY,qBounds(THIS_Q)[1]);
-    await side('ic_deck','DECK',PAL.plum,2,28,nd?String(nd):'',()=>vsFight(),`Tonight's hand, ${nd} cards`); await side('ic_talk','ASK',PAL.plum,2,76,'',()=>coachOpen(),'Ask Tega');
+    const sw=sunWeek(), sun=sw&&!dk3().wk[sw]; await side('ic_deck',sun?'SUNDAY':'DECK',sun?'#c98a3a':PAL.plum,2,28,sun?'!':nd?String(nd):'',()=>sunOpen(),sun?'Sunday: change one card in your deck':`Your deck, ${nd} cards tonight`); await side('ic_talk','ASK',PAL.plum,2,76,'',()=>coachOpen(),'Ask Tega');
     await side('ic_chest','CHEST',PAL.wood,151,28,ch?'!':'',()=>{ if (ch) chestNext(); else toast('Beat villains and level up for chests'); },ch?`${ch} chest${ch===1?'':'s'} waiting`:'No chests waiting'); await side(SS[1],SS[0],SS[2],151,76,dl>=0?dl+'D':'',()=>seasonOpen(),`${SS[0][0]+SS[0].slice(1).toLowerCase()} season, ${dl} days left`);
     // tonight's villain: a small banner by day, FIGHT after 6pm
     if (!B.none){ const sp=BOSS_SPR[B.k]||B.k, still=PXW[sp+'_still']||PXW[sp+'_idle'], bi=still?await load(still.src):null, nm2=String(vilShort(B)).toUpperCase().slice(0,12), nI=Math.min(7,daysBetween(B.m,TODAY)+1);
@@ -114,7 +114,7 @@ const CAMP=(()=>{
     place(row,50,272,'z-row'); }
   async function log(id, c){ if (c){ c.classList.add('lit'); try { hapHit('light'); } catch(e){} } await new Promise(r=>setTimeout(r,c?320:0));
     if (id.startsWith('h:')) toggleHabit(id.slice(2)); else if (id.startsWith('t:')) toggleTop3(+id.slice(2)); }
-  return { mount, log };
+  return { mount, log, kit:{S,OUT,px,t3,w3,t5,w5,cv,load,shade,circle,btn,PAL,card,lit} };
 })();
 function campLog(id, c){ return CAMP.log(id, c); }
 function campMount(){ try { CAMP.mount(); } catch(e){ console.warn('camp', e); } }

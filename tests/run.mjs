@@ -737,6 +737,20 @@ const c5 = await page.evaluate(async () => { const w = ms => new Promise(r => se
   go('gym'); render(); await w(100); r.areaUnderMap = document.querySelector('.nav5 button.on')?.dataset.tab === 'map' && swPageNext(1) === 'market';
   go('today'); return r; });
 ok('five places: wooden bar (Camp, Arena, Map, Market, Hall); Camp scene with villain, buttons and today as cards (a tap logs it); area pages sit under Map', Object.values(c5).every(v => v === true), JSON.stringify(c5));
+// b422: Sunday deck-building (one change a week, counts from next week) and relics (3 slots, fixed per week, change rules in a fight)
+const dkr = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSON.stringify({ dk3: R.dk3 || null, rl3: R.rl3 || null, pf: R.pairsFrom || null, n3: R.n3 || null, sb: R.sboss || null, hb: S.habits.length }), sw0 = window.sunWeek, x0 = computeXP0();
+  window.sunWeek = () => THIS_WEEK; R.dk3 = { up: {}, out: {}, wk: {} }; _mVer++;
+  const D = deckKinds(weekShift(THIS_WEEK, 1)); r.deck = D.length > 0 && D.length <= DK_MAX && D.every(d => T3.includes(d.t3)) && !D.some(d => /landed/.test(d.l));
+  const O = sunOffers(THIS_WEEK); r.offers = !!O.up && (!O.nw || !D.some(d => d.k === kindKey(O.nw)));
+  r.take = sunTake('up', O.up.k, O.up.l) === true && sunTake('out', O.up.k) === undefined && dkUps(O.up.k, weekShift(THIS_WEEK, 1)) === 1 && dkUps(O.up.k, THIS_WEEK) === 0;
+  R.pairsFrom = weekShift(THIS_WEEK, -1); R.n3 = {}; _mVer++; const nx = wkBoss(weekShift(THIS_WEEK, 1)); r.nextWeek = nx.P3 === true;
+  R.rl3 = { eq: null, wk: {}, road: ['belt'] }; R.sboss = { ...(R.sboss || {}), '2026-Q4': TODAY }; _mVer++; rlSnap(); r.own = relicsOwned().includes('belt') && relicsOwned().includes('seal') && relicsFor(THIS_WEEK).length === Math.min(3, relicsOwned().length);
+  const c = (t, n) => ({ t3: t, dmg: n, d: TODAY }); r.belt = p3Score([c('action', 10), c('rest', 10)], TODAY, null, ['belt']).mult === 3 && p3Score([c('action', 10), c('rest', 10)], TODAY, null, []).mult === 2;
+  r.seal = p3Score([c('money', 10)], TODAY, { k: 'block', v: 0, stop: 'social' }, ['seal']).stop && !p3Score([c('money', 10)], TODAY, { k: 'block', v: 0, stop: 'social' }, []).stop;
+  R.rl3.eq = []; _mVer++; r.fixed = relicsFor(THIS_WEEK).includes('belt');   // a swap never changes a week already seen
+  document.querySelectorAll('#lvs, .modal').forEach(e => e.remove()); await sunOpen(); await new Promise(z => setTimeout(z, 400)); r.screen = !!document.querySelector('#sun .cz canvas'); document.getElementById('sun')?.remove(); await relicsOpen(); await new Promise(z => setTimeout(z, 400)); r.relics = document.querySelectorAll('#sun .z-rl').length === RLX.length; document.getElementById('sun')?.remove();
+  r.xp = computeXP0() >= x0; window.sunWeek = sw0; const K = JSON.parse(keep); for (const [k, v] of [['dk3', K.dk3], ['rl3', K.rl3], ['pairsFrom', K.pf], ['n3', K.n3], ['sboss', K.sb]]) { if (v) R[k] = v; else delete R[k]; } S.habits.length = K.hb; _mVer++; commit({ skipXp: true }); return r; });
+ok('Sunday deck & relics: one change a week (from next week), auto money is not a card; relics owned from bosses/levels, fixed per week; Iron Belt doubles Action+Rest, Ledger Seal stops with Money; both screens draw', Object.values(dkr).every(v => v === true), JSON.stringify(dkr));
 // b329: season branch — nodes are this quarter's KRs for the area; hitting all of them grafts a relic once (+1 point, +5% XP on that area's days from the day it's granted); XP never drops
 const sea = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ rpg: S.rpg, q: S.quarters[THIS_Q], wins: S.wins.length });
   const Q = S.quarters[THIS_Q] ||= { objectives: [] }; Q.objectives ||= []; const o = { id: 'tsea', track: 'fitness', text: 'test', krs: [{ id: 'k1', text: 'Gym 10', target: 10, current: 3, unit: '' }, { id: 'k2', text: 'Stretch 5', target: 5, current: 5, unit: '' }] };

@@ -21,3 +21,4 @@ b418: page-content, page-datum, page-evolve, page-gym, page-life, page-model, pa
 b419: page-today, page-life, page-model
 b420: page-today, page-life, page-model
 b421: page-today, page-week, page-quarter, page-year, page-vision, page-evolve, page-life, page-model, page-content, page-datum, page-gym, page-money, sheet-stats, sheet-quests, sheet-bestiary, sheet-season, sheet-vault, sheet-hall, sheet-report
+b422: page-today, page-arena, page-map, page-market, page-hall, page-week, page-quarter, page-year, page-vision, page-evolve, sheet-stats

@@ -5081,6 +5081,18 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .mp-t{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 12px 16px;background:var(--c-card);border-radius:8px;border-left:5px solid var(--c);box-shadow:0 0 0 2px #0b0710;cursor:pointer;overflow:hidden}
 .mp-t b{font:15px/1.1 var(--f-title);color:var(--c-text)}.mp-t span{font:12px var(--f-body);color:var(--c-muted)}.mp-t u{position:absolute;left:0;bottom:0;height:4px;background:var(--c)}
 
+/* b422: Sunday deck-building, relics screen and the fight's relic bar */
+.sun{position:fixed;inset:0;z-index:2147483100;background:#0b0710;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.sun .cz{position:relative;left:50%;width:390px;height:900px;transform-origin:50% 0;image-rendering:pixelated}
+.sun canvas{image-rendering:pixelated;display:block}
+.sun .z-off,.sun .z-mini,.sun .z-go,.sun .z-x,.sun .z-rl,.sun .z-deck{cursor:pointer}
+.sun .z-off.on,.sun .z-mini.on{filter:drop-shadow(0 0 0 #ffe08a) drop-shadow(0 0 4px #ffe08a)}
+.sun .z-go{animation:cmpPulse 1.2s steps(4) infinite}
+#f3 .rlb{position:absolute;left:14px;top:126px;display:flex;align-items:center;gap:6px;pointer-events:auto}
+#f3 .rlm{all:unset;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#2a1a40;box-shadow:0 0 0 2px #0b0710,inset 0 0 0 2px #c9973a;cursor:pointer}
+#f3 .rlm img{width:24px;height:24px;image-rendering:pixelated}
+#f3 .rlt{font:8px/1 var(--f-label);color:#ffe08a;background:#0b0710c0;padding:4px 6px;border-radius:2px}
+
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -5095,7 +5107,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b421';
+const BUILD='b422';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -6462,7 +6474,7 @@ function render(){
     ${S.travel&&S.travel.on?`<button class="hud4-tr" onclick="travelSheet()">✈️ ${esc(S.travel.city||'Away')}</button>`:''}
     ${navBar5()}
     ${view==='today'?campHtml():''}<div id="view">${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs():LIFE.some(([k])=>k===view)?(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')+lifeTabs():(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')}${({today:vToday,arena:vArena,map:vMap,market:vMarket,hall:vHall,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
-  try { app.classList.toggle('on-camp', view==='today'); if (view==='today') setTimeout(campMount,0); } catch(e){}   /* b421 */
+  try { rlSnap(); app.classList.toggle('on-camp', view==='today'); if (view==='today') setTimeout(campMount,0); } catch(e){}   /* b421 */
   if (window.__avPaint==null) try { const p=document.querySelector('.pfp-sm img, .pfp-sm svg'); if (p){ const first=(window.__r1||0)===1, t=()=>{ if (window.__avPaint==null){ window.__avPaint=performance.now(); window.__avFirst=first; } }; if (p.tagName==='IMG'&&!p.complete){ const q=window.__pfpPre; if (q&&q.complete&&q.naturalWidth&&!q.isConnected&&q.src===p.src){ for (const a of p.attributes) if (a.name!=='src') q.setAttribute(a.name,a.value); p.replaceWith(q); } }   /* b362: use the picture already decoded at startup (WebKit won't call a fresh copy complete until a later task) */
     const p2=document.querySelector('.pfp-sm img, .pfp-sm svg')||p; if (p2.tagName!=='IMG'||p2.complete) t(); else p2.addEventListener('load',t,{once:true}); } } catch(e){}
   try { pageSkeleton(); tidyHelp(document.getElementById('view')); } catch(e){}
@@ -7962,7 +7974,7 @@ function toggleRare(){ const d=ensureDay(TODAY); d.rareDone=!d.rareDone; commit(
 function rareBanner(){ const r=rareDay(TODAY); if(!r) return ''; const d=S.days[TODAY];
   if (r.type==='double') return '';
   return `<div class="rare" style="cursor:pointer" onclick="toggleRare()" role="button" aria-pressed="${!!d?.rareDone}"><span>🎲</span><div><b style="${d?.rareDone?'text-decoration:line-through;opacity:.6':''}">${esc(r.text)}</b><small>Rare challenge · today only · +50 XP${d?.rareDone?' · done':''}</small></div><span class="krbox ${d?.rareDone?'on':''}">${d?.rareDone?'✓':''}</span></div>`; }
-const dayOn = k => dayActive(k) || !!(S.shieldUsed && S.shieldUsed[k]) || rpgSafe(k);
+const dayOn = k => dayActive(k) || !!(S.shieldUsed && S.shieldUsed[k]) || rpgSafe(k) || rlEmber(k);
 function perfectWeeks(){ const ws=new Set(Object.keys(S.days).map(isoWeek)); let n=0; for (const w of ws) if (w<THIS_WEEK && weekDays(w).every(dayActive)) n++; return n; }
 const shieldsLeft = () => { let earned=perfectWeeks(), cap=3; try { earned+=tierShields()+shieldsBought()+treeShields(); cap=shieldCap(); } catch(e){} return Math.max(0, Math.min(cap, earned - Object.keys(S.shieldUsed||{}).length)); };
 function shieldOffer(){ const y=addDays(TODAY,-1); return shieldsLeft()>0 && !dayOn(y) && dayOn(addDays(y,-1)) ? y : null; }
@@ -16583,23 +16595,25 @@ function p3Mult(types){ const n=t=>types.filter(x=>x===t).length; return 1+n('ac
 function p3Fade(c,d){ return c.nofade?1:daysBetween(c.d,d)>=RULES.fadeDays?.5:1; }
 function p3Intent(w,d,V,max){ const k=hashN(w+'|'+d)%3===0?'block':'heal'; return {k, v:k==='heal'?Math.max(1,Math.round(max*RULES.healPct)):0, stop:V.stop||V3STOP[V.k]||'rest'}; }
 /* resolve a fight night by night from the stored turns (the same for the weekly villain and the season/year finales) */
-function p3Run(w, m, end, V, max, by, N){ let hp=max, killedOn='', heals=0; const plays=[], last=TODAY<end?TODAY:end;
-  for (let d=m; d<=last; d=addDays(d,1)){ const t=N[d], I=p3Intent(w,d,V,max); let stop=false;
-    if (t&&t.p&&t.p.length){ const cs=t.p.map(k=>by[k]).filter(Boolean), s=p3Score(cs,d,I); stop=s.stop; hp=Math.max(0,hp-s.dmg);
+function p3Ctx(N,by,d,m,at){ const kinds=x=>((N[x]||{}).p||[]).map(k=>by[k]&&kindKey(by[k])); const y1=addDays(d,-1), y2=addDays(d,-2);
+  return {off:d>m&&!(N[y1]&&N[y1].p&&N[y1].p.length), at, streak:c=>kinds(y1).includes(kindKey(c))&&kinds(y2).includes(kindKey(c))}; }
+function p3Run(w, m, end, V, max, by, N, rlw){ let hp=max, killedOn='', heals=0, shield=false; const plays=[], last=TODAY<end?TODAY:end;
+  for (let d=m; d<=last; d=addDays(d,1)){ const t=N[d], I=p3Intent(w,d,V,max), rl=rlw?rlw(d):[]; let stop=shield; shield=false;
+    if (t&&t.p&&t.p.length){ const cs=t.p.map(k=>by[k]).filter(Boolean), s=p3Score(cs,d,I,rl,p3Ctx(N,by,d,m,t.at)); stop=stop||s.stop; if (rl.includes('purse')&&cs.some(c=>c.t3==='money')){ stop=true; shield=true; } hp=Math.max(0,hp-s.dmg);
       for (const c of cs) plays.push({on:d, t:t.at||0, dmg:Math.round(c.dmg*p3Fade(c,d)), real:Math.round(s.dmg*(c.dmg/Math.max(1,s.base))), c, x:s.mult});
       if (hp<=0){ killedOn=d; break; } }
     if (d<TODAY && I.k==='heal' && !stop && !(S.days[d]||{}).gentle && !shelterAt(d)){ const h0=hp; hp=Math.min(max,hp+I.v); if (hp>h0) heals++; } }
   return {hp, killedOn, heals, plays}; }
 /* one night's hit: numbers (faded) added, × pairs, halved by an unstopped BLOCK */
-function p3Score(cards, d, I){ const ty=cards.map(c=>c.t3), base=cards.reduce((a,c)=>a+Math.round(c.dmg*p3Fade(c,d)),0), mult=p3Mult(ty), stop=!!I&&ty.includes(I.stop), half=!!I&&I.k==='block'&&!stop;
+function p3Score(cards, d, I, rl, ctx){ if (rl&&rl.length) return p3RelicNight(cards, d, I, rl, ctx); const ty=cards.map(c=>c.t3), base=cards.reduce((a,c)=>a+Math.round(c.dmg*p3Fade(c,d)),0), mult=p3Mult(ty), stop=!!I&&ty.includes(I.stop), half=!!I&&I.k==='block'&&!stop;
   return {base, mult, stop, half, dmg:Math.round(base*mult*(half?.5:1))}; }
 function p3Pot(a,b){ return rpgC('p3pot:'+a+b,()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
 function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.n3||{})[w]||{};
-  const adj=pb&&!pb.none?Math.min(3,Math.max(.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.08:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
+  const adj=pb&&!pb.none?Math.min(3,Math.max(.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.1:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
   const base=p3Pot(addDays(m,-28),addDays(m,-1))/4*RULES.p3Hp, max=Math.max(RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
   const seen={}, deck=[], by={};
-  for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, c={...e, key, rar:cardRar(e)}; c.t3=c3Type(c); deck.push(c); by[key]=c; }
-  const {hp, killedOn, heals, plays}=p3Run(w, m, end, V, max, by, N);
+  for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, kk=kindKey(e); if (dkOut(kk,w)) continue; const up=dkUps(kk,w), c={...e, key, rar:cardRar(e), dmg:Math.round(e.dmg*(1+DK_UP*up)), up}; c.t3=c3Type(c); deck.push(c); by[key]=c; }   /* b422: Sunday upgrades and retires count from the next week */
+  const {hp, killedOn, heals, plays}=p3Run(w, m, end, V, max, by, N, ()=>relicsFor(w));
   const live=m<=TODAY&&TODAY<=end, dead=!!killedOn, bounty=RULES.wkXP+10*heals;
   const B={...V, w, m, end, P3:true, NEW:true, primed:0, esc:false, armor:0, armorLeft:0, broken:false, brokeOn:'', terrain:'clear', syn:{x:1},
     sheltered:(()=>{ for (let k=m;k<=end&&k<=TODAY;k=addDays(k,1)) if (shelterAt(k)) return true; return false; })(), shelterNow:shelterAt(TODAY),
@@ -16607,15 +16621,15 @@ function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.
   B.intent=live&&!dead?p3Intent(w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p);
   B.cards=live&&!dead&&!B.turned?p3Draw(B,TODAY):[]; return B; }
 /* tonight's 5: the card you held last night first, then a fixed shuffle (the same hand every time you open it today) */
-function p3Draw(B,d){ const used=new Set(); for (const [k,t] of Object.entries(B.n3||{})) if (k<d) for (const x of t.p||[]) used.add(x);
+function p3Draw(B,d){ const rl=B.fin?[]:relicsFor(B.w), yk=((B.n3||{})[addDays(d,-1)]||{}).p||[], extra=rl.includes('quill')&&yk.some(k=>(B.deck.find(c=>c.key===k)||{}).t3==='mind')?1:0; const used=new Set(); for (const [k,t] of Object.entries(B.n3||{})) if (k<d) for (const x of t.p||[]) used.add(x);
   const av=B.deck.filter(c=>c.d<=d&&!used.has(c.key)), held=(B.n3[addDays(d,-1)]||{}).h, out=[];
   const h=av.find(c=>c.key===held); if (h) out.push(h);
-  for (const c of av.filter(c=>c!==h).sort((a,b)=>hashN(a.key+d)-hashN(b.key+d))) { if (out.length>=5) break; out.push(c); }
+  for (const c of av.filter(c=>c!==h).sort((a,b)=>hashN(a.key+d)-hashN(b.key+d))) { if (out.length>=5+extra) break; out.push(c); }
   return out; }
 function p3Left(B,d){ const used=new Set(); for (const [k,t] of Object.entries(B.n3||{})) if (k<=d) for (const x of t.p||[]) used.add(x); return B.deck.filter(c=>c.d<=d&&!used.has(c.key)).length; }
 /* the best 3 from a hand (used by the economy test, and to suggest a play) */
-function p3Best(B,d,hand){ hand=hand||p3Draw(B,d); const I=p3Intent(B.w,d,B,B.max); let best={dmg:-1,p:[]};
-  const pick=(i,cur)=>{ if (cur.length){ const s=p3Score(cur,d,I), v=s.dmg+(s.stop&&I.k==='heal'?I.v:0); if (v>best.dmg) best={dmg:v,p:cur.slice()}; } if (cur.length===3) return; for (let j=i;j<hand.length;j++){ cur.push(hand[j]); pick(j+1,cur); cur.pop(); } };
+function p3Best(B,d,hand){ hand=hand||p3Draw(B,d); const I=p3Intent(B.w,d,B,B.max), rl=B.fin?[]:relicsFor(B.w), by={}; for (const c of B.deck) by[c.key]=c; const cx=p3Ctx(B.n3||{},by,d,B.m,Date.now()); let best={dmg:-1,p:[]};
+  const pick=(i,cur)=>{ if (cur.length){ const s=p3Score(cur,d,I,rl,cx), v=s.dmg+(s.stop&&I.k==='heal'?I.v:0); if (v>best.dmg) best={dmg:v,p:cur.slice()}; } if (cur.length===3) return; for (let j=i;j<hand.length;j++){ cur.push(hand[j]); pick(j+1,cur); cur.pop(); } };
   pick(0,[]); const rest=hand.filter(c=>!best.p.includes(c)).sort((a,b)=>b.dmg-a.dmg); return {p:best.p.map(c=>c.key), h:rest[0]?rest[0].key:null}; }
 function p3Take(keys, hold, B){ B=B||wkBoss(); if (!B.P3||!B.live||B.dead||B.turned) return false; const hand=B.cards.map(c=>c.key);
   keys=[...new Set(keys)].filter(k=>hand.includes(k)).slice(0,3); if (!keys.length) return false; if (hold&&(!hand.includes(hold)||keys.includes(hold))) hold=null;
@@ -16644,6 +16658,7 @@ function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt
   const el=document.createElement('div'); el.id='f3'; el.className=(B.k==='leak'?'dC':'dA');
   el.innerHTML=`<div class="f3s"><div class="vig"></div>
     <div class="nm"><b>${esc(String(B.n||'').toUpperCase())}</b><span>${esc(vPat(B.k)||B.t||'')}</span><div class="nt">${(B.fin?[]:[0,1,2,3,4,5,6]).map(i=>`<i class="${i<nI||(i===nI&&B.turned)?'done':i===nI?'on':''}">${f3Ico('moon',i===nI&&!B.turned?'#ffe08a':'#9a8cb8',10)}</i>`).join('')}<span class="nl">NIGHT ${nI+1} OF ${nN}</span></div></div>
+    ${(()=>{ const rl=B.fin?[]:relicsFor(B.w); if (!rl.length) return ''; const P=window.PXC||{}; const tm=rl.includes('lamp')&&B.left>0?p3Intent(B.w,addDays(TODAY,1),B,B.max):null; return `<div class="rlb">${rl.map(id=>{ const R=RLX.find(r=>r.id===id); return R&&P[R.ic]?`<button class="rlm" onclick="toast('${esc(R.n)}: ${esc(R.t).replace(/'/g,'’')}')" aria-label="${esc(R.n)}: ${esc(R.t)}"><img src="${P[R.ic]}" alt=""></button>`:''; }).join('')}${tm?`<span class="rlt">TOMORROW: ${tm.k==='heal'?'HEAL '+tm.v:'BLOCK'}</span>`:''}</div>`; })()}
     ${I&&!B.turned?`<button class="int ${I.k}" onclick="f3Why()" aria-label="Tonight it will ${I.k}. A ${T3N[I.stop]} card stops it.">${I.k==='heal'?f3Ico('heal','#ff6a8a',18):f3Ico('shield','#7a8aa8',18)}<b>${I.k==='heal'?I.v:'½'}</b><img class="st3" src="${BADGES3['I'+I.stop]}" alt=""><s></s></button>`:''}
     <div class="hp4"><b class="v num">${Math.round(B.hp)}</b><div class="bar"><i class="hn" style="width:${B.hp/B.max*100}%"></i><i class="hpre"></i><b class="hdm"></b></div></div>
     <div class="tbl"></div>
@@ -16665,7 +16680,8 @@ function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt
 function f3Fit(){ const s=F3&&F3.el&&F3.el.querySelector('.f3s'); if (!s) return; const k=Math.min(innerWidth/390, innerHeight/844); s.style.transform=`translateX(-50%) scale(${k})`; }
 function f3Refan(){ const cs=[...F3.el.querySelectorAll('.hand .c4')]; cs.forEach((c,i)=>c.style.setProperty('--i', i-(cs.length-1)/2)); }
 function f3Cards(keys){ return keys.map(k=>F3.B.cards.find(c=>c.key===k)).filter(Boolean); }
-function f3Render(){ if (!F3) return; const B=F3.B, el=F3.el, s=p3Score(f3Cards(F3.sel),TODAY,B.intent);
+function f3Rl(B){ if (B.fin) return [[],{}]; const by={}; for (const c of B.deck) by[c.key]=c; return [relicsFor(B.w), p3Ctx(B.n3||{},by,TODAY,B.m,Date.now())]; }
+function f3Render(){ if (!F3) return; const B=F3.B, el=F3.el, [rl,cx]=f3Rl(B), s=p3Score(f3Cards(F3.sel),TODAY,B.intent,rl,cx);
   el.querySelector('.ch b').textContent=s.base; el.querySelector('.mu b').textContent=s.mult;
   const hp=B.hp, lo=Math.max(0,hp-s.dmg), pre=el.querySelector('.hpre'), dm=el.querySelector('.hdm');
   pre.style.left=(lo/B.max*100)+'%'; pre.style.width=((hp-lo)/B.max*100)+'%'; dm.textContent=s.dmg?'−'+s.dmg:''; dm.style.opacity=s.dmg?1:0; dm.style.left=((lo+(hp-lo)/2)/B.max*100)+'%';
@@ -16689,10 +16705,10 @@ function f3HoldTap(){ if (!F3||F3.busy||F3.B.turned||F3.B.dead) return; if (F3.h
   F3.holding=!F3.holding; f3Render(); if (F3.holding) toast('Tap a card to keep for tomorrow'); }
 function f3Why(){ const I=F3&&F3.B.intent; if (!I) return; toast(I.k==='heal'?`Tonight it heals ${I.v}. Play a ${T3N[I.stop]} card to stop it.`:`Tonight it blocks: your hit is halved. Play a ${T3N[I.stop]} card to break it.`); }
 async function f3End(){ if (!F3||F3.busy) return; const B=F3.B; if (B.turned||B.dead||!B.cards.length||!F3.sel.length){ if (!F3.sel.length&&B.cards.length&&!B.turned&&!B.dead) return toast('Play at least one card'); return fightEnd(); }
-  F3.busy=true; const el=F3.el, s=p3Score(f3Cards(F3.sel),TODAY,B.intent), wait=ms=>new Promise(r=>setTimeout(r,ms)), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  F3.busy=true; const [rl0,cx0]=f3Rl(B), el=F3.el, s=p3Score(f3Cards(F3.sel),TODAY,B.intent,rl0,cx0), wait=ms=>new Promise(r=>setTimeout(r,ms)), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   el.querySelector('.end').classList.add('off');
   if (!rm){ const chB=el.querySelector('.ch b'), ch=el.querySelector('.ch'), mu=el.querySelector('.mu'); chB.textContent='0'; let run=0;
-    for (const sl of el.querySelectorAll('.sl')){ const c=sl.querySelector('.c4'); if (!c) continue; c.classList.add('bump'); await wait(170); run+=+c.dataset.p; chB.textContent=run; ch.classList.remove('kick'); void ch.offsetWidth; ch.classList.add('kick'); c.classList.remove('bump'); await wait(90); }
+    let ix=0; for (const sl of el.querySelectorAll('.sl')){ const c=sl.querySelector('.c4'); if (!c) continue; c.classList.add('bump'); await wait(170); run+=s.nums?s.nums[ix++]:+c.dataset.p; chB.textContent=run; ch.classList.remove('kick'); void ch.offsetWidth; ch.classList.add('kick'); c.classList.remove('bump'); await wait(90); }
     if (s.mult>1){ el.querySelector('.lnk').classList.add('fire'); mu.classList.remove('kick'); void mu.offsetWidth; mu.classList.add('kick'); await wait(380); }
     const foe=document.querySelector('#bt .bt-foe'); if (foe){ foe.classList.add('hitflash'); document.getElementById('bt').classList.add('shk4'); await wait(110); foe.classList.remove('hitflash'); foe.classList.add('recoil'); setTimeout(()=>foe.classList.remove('recoil'),400); }
     const pp=document.createElement('b'); pp.className='pp4 big'; pp.textContent='−'+s.dmg; pp.style.left='290px'; pp.style.top='200px'; el.querySelector('.f3s').appendChild(pp);
@@ -16876,7 +16892,7 @@ const CAMP=(()=>{
     const side=async(icon,label,col,x,y,badge,fn,aria)=>{ const c=cv(42,46), b=c.getContext('2d'); btn(b,2,2,38,42,col); if (A[icon]) b.drawImage(await load(A[icon]),5,1); t3(b,label,21-(w3(label)/2|0),34,'#fff',OUT);
       if (badge){ const bw=Math.max(9,w3(badge)+5); btn(b,42-bw,0,bw,9,badge==='!'?'#e8344c':'#3a7ad8',2); t3(b,badge,42-bw+3,2,'#fff'); } const p=place(c,x,y,'z-sb'); p.setAttribute('role','button'); p.setAttribute('aria-label',aria||label); p.onclick=fn; return p; };
     const nd=B.none?0:B.P3?(B.cards||[]).length:wkHand(B).length, ch=(()=>{ try { return chestsWaiting().length; } catch(e){ return 0; } })(), sn=+THIS_Q.slice(-1), SS=SEA[sn]||SEA[1], dl=daysBetween(TODAY,qBounds(THIS_Q)[1]);
-    await side('ic_deck','DECK',PAL.plum,2,28,nd?String(nd):'',()=>vsFight(),`Tonight's hand, ${nd} cards`); await side('ic_talk','ASK',PAL.plum,2,76,'',()=>coachOpen(),'Ask Tega');
+    const sw=sunWeek(), sun=sw&&!dk3().wk[sw]; await side('ic_deck',sun?'SUNDAY':'DECK',sun?'#c98a3a':PAL.plum,2,28,sun?'!':nd?String(nd):'',()=>sunOpen(),sun?'Sunday: change one card in your deck':`Your deck, ${nd} cards tonight`); await side('ic_talk','ASK',PAL.plum,2,76,'',()=>coachOpen(),'Ask Tega');
     await side('ic_chest','CHEST',PAL.wood,151,28,ch?'!':'',()=>{ if (ch) chestNext(); else toast('Beat villains and level up for chests'); },ch?`${ch} chest${ch===1?'':'s'} waiting`:'No chests waiting'); await side(SS[1],SS[0],SS[2],151,76,dl>=0?dl+'D':'',()=>seasonOpen(),`${SS[0][0]+SS[0].slice(1).toLowerCase()} season, ${dl} days left`);
     // tonight's villain: a small banner by day, FIGHT after 6pm
     if (!B.none){ const sp=BOSS_SPR[B.k]||B.k, still=PXW[sp+'_still']||PXW[sp+'_idle'], bi=still?await load(still.src):null, nm2=String(vilShort(B)).toUpperCase().slice(0,12), nI=Math.min(7,daysBetween(B.m,TODAY)+1);
@@ -16897,7 +16913,7 @@ const CAMP=(()=>{
     place(row,50,272,'z-row'); }
   async function log(id, c){ if (c){ c.classList.add('lit'); try { hapHit('light'); } catch(e){} } await new Promise(r=>setTimeout(r,c?320:0));
     if (id.startsWith('h:')) toggleHabit(id.slice(2)); else if (id.startsWith('t:')) toggleTop3(+id.slice(2)); }
-  return { mount, log };
+  return { mount, log, kit:{S,OUT,px,t3,w3,t5,w5,cv,load,shade,circle,btn,PAL,card,lit} };
 })();
 function campLog(id, c){ return CAMP.log(id, c); }
 function campMount(){ try { CAMP.mount(); } catch(e){ console.warn('camp', e); } }
@@ -16911,6 +16927,115 @@ function vMap(){ const rows=Object.entries(AREA_VIEW).map(([v,k])=>{ const A=are
   return pl5Head('Map','Your areas')+`<div class="mp-g sec">${rows}</div>`; }
 function vMarket(){ return pl5Head('Market','Spend gold on real rewards and looks')+`<div class="mk-in sec">${shopBody()}</div>`; }
 function vHall(){ return pl5Head('Hall','Trophies, titles and retired cards')+`<button class="btn ghost sm sec" style="width:100%;justify-content:center" onclick="hallOpen()">🏳 Banners of retired cards</button><div class="hl-in sec">${trophiesBody()}</div>`; }
+/* ===================== b422: redesign stage 3 — Sunday deck-building and relics.
+   Your deck is the kinds of action you've logged in the last 4 weeks (up to 12). Each Sunday (or the Monday after) you make ONE change:
+   add a new card (it becomes a daily on Camp), upgrade a card (+15% from next week, up to 3 times) or retire one (it stops being a fight card
+   from next week; logging it still pays XP). Relics: 3 slots, swapped only on Sundays, each changes one rule you can see in a fight. You earn them
+   from season bosses and the level road (your story road adds one in stage 5). The relics a week uses are fixed the first time that week is seen,
+   so swapping never changes a past fight. ===================== */
+const DK_MAX=12, DK_UP=.15, DK_UPMAX=3;
+function dk3(){ const R=R_(); return (R.dk3 ||= {up:{}, out:{}, wk:{}}); }
+function kindKey(c){ if (c&&(c.kind==='win'||c.kind==='main')) return 'top3:'+(c.area||''); if (c&&c.kind==='weekly') return 'weekly:'+(c.area||''); return String(c&&c.l||'').toLowerCase().replace(/^⚔\s*/,'').replace(/[\d$.,:+×x]+/g,' ').replace(/\s+/g,' ').trim().slice(0,24)||'card'; }
+function dkSkip(e){ return /landed|\$\d/i.test(String(e.l||'')); }   /* money that arrives by itself is not a card you chose */
+function dkLabel(e){ const A=(AREAS.find(a=>a.k===e.area)||{}).n||''; return e.kind==='win'||e.kind==='main'?`Top 3 · ${A.split(' ')[0]}`:e.kind==='weekly'?`Weekly · ${A.split(' ')[0]}`:String(e.l||'').replace(/^⚔\s*/,''); }
+function dkUps(k, w){ return (dk3().up[k]||[]).filter(x=>x<w).length; }
+function dkOut(k, w){ const o=dk3().out[k]; return !!o && o<w; }
+/* the deck as it stands for week w (kinds from the 4 weeks before it, most used first) */
+function deckKinds(w){ w=w||THIS_WEEK; return rpgC('dk:'+w,()=>{ const m=weekMonday(w), by={};
+  for (const e of actionsIn(addDays(m,-28),addDays(m,6))){ if (dkSkip(e)) continue; const k=kindKey(e); if (dkOut(k,weekShift(w,1))) continue; const o=by[k] ||= {k, l:dkLabel(e), n:0, nw:0, last:'', dmg:0, area:e.area, kind:e.kind}; o.n++; if (e.d>=m) o.nw++; if (e.d>o.last) o.last=e.d; o.dmg=Math.max(o.dmg,e.dmg); }
+  return Object.values(by).map(o=>({...o, t3:c3Type(o), ups:dkUps(o.k,weekShift(w,1))})).sort((a,b)=>b.n-a.n||b.last.localeCompare(a.last)).slice(0,DK_MAX); }); }
+const DK_POOL={action:['Run','Gym','Long walk'],rest:['Yoga','Stretch','Lights out by 11'],money:['Budget','Pay a bill'],make:['Post','Bench session','Sketch'],social:['Call mom','Text a friend'],mind:['Read','Lesson'],work:['Outreach','Cold call']};
+function sunWeek(){ const dw=new Date(TODAY+'T12:00').getDay(); return dw===0?THIS_WEEK:dw===1?weekShift(THIS_WEEK,-1):null; }
+/* the three offers: a new card for your thinnest type, an upgrade for what you played most, a retire for what you haven't touched */
+function sunOffers(w){ const D=deckKinds(weekShift(w,1)), ty={}; for (const d of D) ty[d.t3]=(ty[d.t3]||0)+d.n;
+  const thin=T3.slice().sort((a,b)=>(ty[a]||0)-(ty[b]||0)), names=new Set(D.map(d=>d.k)); let nw=null;
+  for (const t of thin){ const l=(DK_POOL[t]||[]).find(x=>!names.has(kindKey({l:x})) && !(S.habits||[]).some(h=>kindKey({l:h.name})===kindKey({l:x}))); if (l){ nw={l, t3:t}; break; } }
+  const up=D.filter(d=>d.ups<DK_UPMAX).sort((a,b)=>b.nw-a.nw||b.n-a.n)[0]||null, cold=D.filter(d=>daysBetween(d.last,TODAY)>=21).sort((a,b)=>a.last.localeCompare(b.last))[0]||D.slice().sort((a,b)=>a.n-b.n)[0]||null;
+  return {nw:D.length<DK_MAX?nw:null, up, out:cold&&cold!==up?cold:D.filter(d=>d!==up).sort((a,b)=>a.n-b.n)[0]||null, D}; }
+function sunTake(kind, k, label){ const w=sunWeek(); if (!w) return toast('Deck changes open on Sunday'); const X=dk3(); if (X.wk[w]) return toast('One change a week — this one is done');
+  if (kind==='up'){ (X.up[k] ||= []).push(w); toast('⬆ Upgraded — it hits 15% harder from Monday'); }
+  else if (kind==='out'){ X.out[k]=w; toast('Retired — logging it still pays XP'); }
+  else if (kind==='new'){ const id='dk-'+kindKey({l:label}).replace(/\W+/g,'-'); if (!(S.habits||[]).some(h=>h.id===id)) (S.habits ||= []).push({id, name:label}); toast(`＋ ${label} joins your dailies on Camp`); }
+  X.wk[w]={kind, k:k||kindKey({l:label}), on:TODAY}; _mVer++; commit({skipXp:true}); try { hapHit('kill'); } catch(e){} return true; }
+
+/* ---------- relics ---------- */
+const RLX=[
+  {id:'belt', n:'Iron Belt', t:'Action + Rest pairs count double', src:'Iron Road (story, stage 5)', ic:'rl_belt'},
+  {id:'quill', n:'Lantern Quill', t:'Play a Mind card: draw one more tomorrow', src:'Archive road (story)', ic:'rl_quill'},
+  {id:'purse', n:'Iron Purse', t:'A Money card stops healing tonight and tomorrow', src:'Vault road (story)', ic:'rl_purse'},
+  {id:'spot', n:'Spotlight', t:'Make cards pair with any type', src:'Garden Stage road (story)', ic:'rl_spot'},
+  {id:'banner', n:'City Banner', t:'First Work card each night ×2', src:'Lit City road (story)', ic:'rl_banner'},
+  {id:'hearth', n:'Hearth Stone', t:'First card after a night off ×2', src:'Beat the Frost boss', ic:'rl_hearth', q:1},
+  {id:'seed', n:'Seed Pouch', t:'Played 3 nights running: that card +2', src:'Beat the Bloom boss', ic:'rl_seed', q:2},
+  {id:'sundial', n:'Sundial', t:'Take your turn before noon: +50%', src:'Beat the Heat boss', ic:'rl_sundial', q:3},
+  {id:'seal', n:'Ledger Seal', t:'Money cards stop any intent', src:'Beat the Harvest boss', ic:'rl_seal', q:4},
+  {id:'ember', n:'Spare Ember', t:'One missed day a week keeps your streak', src:'Reach LV 5', ic:'rl_ember', lv:5},
+  {id:'twin', n:'Twin Lanterns', t:'Work + Make count as a pair', src:'Reach LV 10', ic:'rl_twin', lv:10},
+  {id:'lamp', n:'Keeper Lamp', t:'See tomorrow’s intent too', src:'Reach LV 15', ic:'rl_lamp', lv:15}];
+function rl3(){ const R=R_(); return (R.rl3 ||= {eq:null, wk:{}, road:[]}); }
+function relicsOwned(){ return rpgC('rlown',()=>{ const lv=levelFor(computeXP()), sb=R_().sboss||{}, Q=Object.keys(sb).map(q=>+q.slice(-1)), road=rl3().road||[];
+  return RLX.filter(r=>(r.lv&&lv>=r.lv)||(r.q&&Q.includes(r.q))||road.includes(r.id)).map(r=>r.id); }); }
+function relicsEq(){ const X=rl3(), own=relicsOwned(); if (!X.eq) return own.slice(0,3); return X.eq.filter(id=>own.includes(id)).slice(0,3); }
+/* the relics a week fights with: fixed the first time that week is seen (render calls rlSnap), so later swaps never change it */
+function relicsFor(w){ const X=rl3(); return X.wk[w]||[]; }   /* snapshot only: computing it here would loop through XP */
+function rlSnap(){ try { const X=rl3(); if (!X.wk[THIS_WEEK]){ X.wk[THIS_WEEK]=relicsEq(); _mVer++; } } catch(e){} }
+/* Spare Ember: in a week that wore it, the first missed day still counts for your streak */
+function rlEmber(k){ try { const X=(R_().rl3||{}).wk||{}, w=isoWeek(k); if (!(X[w]||[]).includes('ember')||k>=TODAY) return false; const m=weekMonday(w);
+  for (let d=m; d<TODAY&&d<=addDays(m,6); d=addDays(d,1)) if (!dayActive(d)&&!(S.shieldUsed||{})[d]&&!rpgSafe(d)) return d===k; return false; } catch(e){ return false; } }
+function relicSwap(id){ if (!sunWeek()) return toast('Relics swap on Sundays'); const X=rl3(), own=relicsOwned(); if (!own.includes(id)) return; let eq=relicsEq();
+  eq=eq.includes(id)?eq.filter(x=>x!==id):eq.length<3?[...eq,id]:[...eq.slice(1),id]; X.eq=eq; _mVer++; commit({skipXp:true}); relicsOpen(); }
+/* a relic-aware night: the card numbers after relics, the pairs, the stop */
+function p3RelicNight(cs, d, I, rl, ctx){ ctx=ctx||{}; const has=id=>rl.includes(id); let first=true, work=true;
+  const nums=cs.map(c=>{ let n=Math.round(c.dmg*p3Fade(c,d)); if (has('hearth')&&first&&ctx.off) n*=2; if (has('banner')&&work&&c.t3==='work'){ n*=2; work=false; } if (has('seed')&&ctx.streak&&ctx.streak(c)) n+=2; first=false; return n; });
+  let base=nums.reduce((a,b)=>a+b,0); if (has('sundial')&&ctx.at&&new Date(ctx.at).getHours()<12) base=Math.round(base*1.5);
+  const ty=cs.map(c=>c.t3), n=t=>ty.filter(x=>x===t).length; let pairs=n('action')*n('rest')*(has('belt')?2:1)+n('make')*n('social')+n('money')*n('mind');
+  if (has('spot')) pairs+=n('make')*(ty.length-n('make')-n('social')); if (has('twin')) pairs+=n('work')*n('make');
+  const stop=!!I&&(ty.includes(I.stop)||(has('seal')&&ty.includes('money'))), half=!!I&&I.k==='block'&&!stop, mult=1+pairs;
+  return {base, mult, stop, half, dmg:Math.round(base*mult*(half?.5:1)), nums}; }
+
+/* ---------- the Sunday screen (A) and the change screen (C), drawn on the camp's pixel grid ---------- */
+let SUNx=null;
+async function sunOpen(change){ const w=sunWeek(), K=CAMP.kit, {S:s2,OUT,px,t3,w3,t5,w5,cv,btn,PAL}=K; document.getElementById('sun')?.remove();
+  const root=document.createElement('div'); root.id='sun'; root.className='sun'; root.innerHTML='<div class="cz"></div>'; document.body.appendChild(root);
+  const el=root.querySelector('.cz'), k=Math.min(1.4,innerWidth/390); el.style.transform=`translateX(-50%) scale(${k})`;
+  const place=(n,x,y,cls)=>{ n.style.position='absolute'; n.style.left=x*s2+'px'; n.style.top=y*s2+'px'; if (cls) n.className=cls; el.appendChild(n); return n; };
+  const panel=(g,x,y,w2,h,base)=>{ btn(g,x,y,w2,h,base||'#2a1a40',3); px(g,x+3,y+3,w2-6,1,'#e8a83a'); px(g,x+3,y+h-7,w2-6,1,'#8a5a1a'); };
+  const txt=(x,y,w2,s,size=16,col='#f4ead8')=>{ const d=document.createElement('div'); d.textContent=s; d.style.cssText=`position:absolute;left:${x*s2}px;top:${y*s2}px;width:${w2*s2}px;font:${size}px/1.05 VT323,monospace;color:${col};text-shadow:2px 2px 0 #0b0710`; el.appendChild(d); return d; };
+  const cardOf=d=>({id:d.k, l:String(d.l).replace(/^(Top 3|Weekly) · /,'').slice(0,10), p:Math.round((d.dmg||RULES.dailyP)*(1+DK_UP*(d.ups||0))), suit:d.t3, art:cartOf({l:d.l, area:d.area, kind:d.kind}), pair:T3PAIR[d.t3]});
+  const bg=cv(195,405), g=bg.getContext('2d'); px(g,0,0,195,405,OUT); const A=window.PXC||{}; if (A.bg){ g.globalAlpha=.4; g.drawImage(await K.load(A.bg),-3,-104); g.globalAlpha=1; } place(bg,0,0,'z-bg');
+  const close=cv(26,22), cq=close.getContext('2d'); btn(cq,0,0,24,20,PAL.plum); for (let i=0;i<8;i++){ px(cq,8+i,6+i,2,1,'#fff'); px(cq,15-i,6+i,2,1,'#fff'); } place(close,165,28,'z-x').onclick=()=>root.remove();
+  const O=w?sunOffers(w):{D:deckKinds(weekShift(THIS_WEEK,1))}, X=dk3(), done=w&&X.wk[w], D=O.D;
+  const top=cv(160,40), tg=top.getContext('2d'); panel(tg,0,0,160,40); t5(tg,w?'SUNDAY':'YOUR DECK',8,8,'#ffe08a',OUT); t3(tg,w?(done?'DONE FOR THIS WEEK':change?'PICK A CARD TO '+(change==='up'?'UPGRADE':'RETIRE'):'CHOOSE ONE CHANGE FOR NEXT WEEK'):'CHANGES OPEN ON SUNDAY',8,24,'#f4ead8'); place(top,4,28,'z-top');
+  if (w&&!done&&!change){ const offers=[['nw','NEW','#2a8650',O.nw&&{k:kindKey(O.nw), l:O.nw.l, t3:O.nw.t3, dmg:RULES.dailyP, ups:0},O.nw?`${O.nw.l} joins your dailies.`:'Your deck is full.'],
+      ['up','UPGRADE','#c98a3a',O.up&&{...O.up, ups:(O.up.ups||0)+1},O.up?`${O.up.l} hits 15% harder.`:'Nothing to upgrade yet.'],
+      ['out','RETIRE','#5a5070',O.out,O.out?`${O.out.l} leaves the fights.`:'Nothing to retire.']];
+    for (let i=0;i<3;i++){ const [key,l,col,d,t]=offers[i], x=4+i*63, c=cv(61,136), q=c.getContext('2d'); panel(q,0,0,61,136,i===1?'#4a3416':'#2a1a40'); btn(q,6,6,49,12,col,2); t3(q,l,6+(49-w3(l))/2|0,9,'#fff');
+      if (d){ const cc=await K.card(cardOf(d)); q.drawImage(cc,4,20); if (key==='out'){ q.globalCompositeOperation='saturation'; px(q,8,24,44,60,'#000'); q.globalCompositeOperation='source-over'; px(q,8,24,44,60,'#0b071060'); } } if (key!=='nw'&&d){ btn(q,12,116,37,12,'#3a2a50',2); t3(q,'CHANGE',31-w3('CHANGE')/2|0,119,'#d8c8f0'); }
+      const p=place(c,x,76,'z-off'); p.setAttribute('role','button'); p.setAttribute('aria-label',`${l}: ${t}`); txt(x+5,162,52,t,15);
+      p.onclick=e=>{ if (!d) return; const y=e.offsetY/s2/k; if (key!=='nw'&&y>=112) return sunOpen(key); SUNx={key, d}; el.querySelectorAll('.z-off').forEach(n=>n.classList.remove('on')); p.classList.add('on'); }; } }
+  if (change&&!done){ for (let i=0;i<Math.min(12,D.length);i++){ const d=D[i], cc=await K.card(cardOf(d)); cc.style.transform='scale(.92)'; const p=place(cc,1+(i%4)*48,82+(i/4|0)*64,'z-mini'); p.setAttribute('role','button'); p.setAttribute('aria-label',`${change==='up'?'Upgrade':'Retire'} ${d.l}`); p.onclick=()=>{ SUNx={key:change, d}; el.querySelectorAll('.z-mini').forEach(n=>n.classList.remove('on')); p.classList.add('on'); }; } }
+  if (!w||done){ for (let i=0;i<Math.min(12,D.length);i++){ const cc=await K.card(cardOf(D[i])); cc.style.transform='scale(.92)'; place(cc,1+(i%4)*48,82+(i/4|0)*64,'z-mini'); } if (!D.length) txt(12,90,170,'Log a few actions this week and they become your deck.',17); }
+  const dk=cv(187,24), dq=dk.getContext('2d'); btn(dq,0,0,187,22,'#2a1a40',2); t5(dq,'DECK',6,7,'#fff',OUT); t3(dq,D.length+'/'+DK_MAX,34,9,'#ffe08a'); const eq=relicsEq(); t3(dq,'RELICS '+eq.length+'/3',120,9,'#c8b8e0'); const dp=place(dk,4,(change||!w||done)?280:218,'z-deck'); dp.onclick=()=>{ root.remove(); relicsOpen(); };
+  if (w&&!done){ const go=cv(187,30), gq=go.getContext('2d'); btn(gq,0,0,187,28,'#ffbe3a',4); const s=change?'CONFIRM':'TAKE IT'; t5(gq,s,(187-w5(s))/2|0,9,'#fff',OUT); const p=place(go,4,(change?312:250),'z-go'); p.setAttribute('role','button');
+    p.onclick=()=>{ if (!SUNx) return toast(change?'Tap a card first':'Tap one of the three first'); const {key,d}=SUNx; SUNx=null; if (sunTake(key==='nw'?'new':key, d.k, d.l)){ root.remove(); try { render(); } catch(e){} } }; }
+  SUNx=null; }
+
+/* ---------- relics screen: 3 slots, the collection and where each comes from ---------- */
+async function relicsOpen(){ const K=CAMP.kit, {S:s2,OUT,px,t3,w3,t5,cv,btn,circle,PAL}=K; document.getElementById('sun')?.remove(); const root=document.createElement('div'); root.id='sun'; root.className='sun'; root.innerHTML='<div class="cz"></div>'; document.body.appendChild(root);
+  const el=root.querySelector('.cz'), k=Math.min(1.4,innerWidth/390); el.style.transform=`translateX(-50%) scale(${k})`; const A=window.PXC||{};
+  const place=(n,x,y,cls)=>{ n.style.position='absolute'; n.style.left=x*s2+'px'; n.style.top=y*s2+'px'; if (cls) n.className=cls; el.appendChild(n); return n; };
+  const medal=async(g,cx,cy,r,ic,on)=>{ circle(g,cx,cy,r,OUT); circle(g,cx,cy,r-1,on?'#ffe08a':'#5a5070'); circle(g,cx,cy,r-3,on?'#3a2410':'#1a1028'); if (A[ic]){ const im=await K.load(A[ic]), d=2*r-6; g.imageSmoothingEnabled=false; if (!on) g.globalAlpha=.35; g.drawImage(im,cx-d/2,cy-d/2,d,d); g.globalAlpha=1; } };
+  const wrap=(s,max)=>{ const L=[]; let ln=''; for (const wd of s.toUpperCase().split(' ')){ if ((ln+' '+wd).trim().length*4>max){ L.push(ln.trim()); ln=wd; } else ln+=' '+wd; } L.push(ln.trim()); return L; };
+  const bg=cv(195,405), g=bg.getContext('2d'); px(g,0,0,195,405,'#1a1226'); for (let y=0;y<405;y+=8) px(g,0,y,195,1,'#22182e'); place(bg,0,0,'z-bg');
+  const hd=cv(187,26), h=hd.getContext('2d'); btn(h,0,0,187,24,'#2a1a40',2); t5(h,'RELICS',8,9,'#fff',OUT); t3(h,sunWeek()?'TAP TO SWAP':'SWAP ON SUNDAYS',110,10,'#c8b8e0'); place(hd,4,28,'z-top');
+  const close=cv(26,22), cq=close.getContext('2d'); btn(cq,0,0,24,20,PAL.plum); for (let i=0;i<8;i++){ px(cq,8+i,6+i,2,1,'#fff'); px(cq,15-i,6+i,2,1,'#fff'); } place(close,165,30,'z-x').onclick=()=>root.remove();
+  const own=relicsOwned(), eq=relicsEq(), sl=cv(187,104), q=sl.getContext('2d'); btn(q,0,0,187,104,'#2a1a40',3); t3(q,'EQUIPPED  '+eq.length+' OF 3',8,8,'#ffe08a');
+  for (let i=0;i<3;i++){ const R=RLX.find(r=>r.id===eq[i]), x=8+i*59; btn(q,x,16,55,80,'#3a2a50',2); if (!R){ t3(q,'EMPTY',x+28-w3('EMPTY')/2|0,50,'#6a5a88'); continue; } await medal(q,x+27,34,14,R.ic,1); const n=R.n.toUpperCase(); t3(q,n,x+28-w3(n)/2|0,52,'#fff'); wrap(R.t,50).slice(0,4).forEach((l,j)=>t3(q,l,x+28-w3(l)/2|0,60+j*7,'#ffe9a6')); }
+  place(sl,4,58,'z-slots');
+  const lab=cv(187,10), l=lab.getContext('2d'); t5(l,'COLLECTION',1,1,'#fff',OUT); t3(l,own.length+' OF '+RLX.length,80,2,'#c8b8e0'); place(lab,6,168,'z-lab');
+  RLX.forEach(async(R,i)=>{ const c=cv(61,60), hh=c.getContext('2d'), on=own.includes(R.id), worn=eq.includes(R.id); btn(hh,0,0,61,58,worn?'#4a3416':'#241a34',2); await medal(hh,30,17,12,R.ic,on); const n=R.n.toUpperCase(); t3(hh,n,30-w3(n)/2|0,33,on?'#fff':'#b8a8d0');
+    const s=on?(worn?'EQUIPPED':'OWNED'):R.lv?'LV '+R.lv:R.q?['','FROST','BLOOM','HEAT','HARVEST'][R.q]+' BOSS':'STORY ROAD'; btn(hh,6,42,49,11,on?'#2a8650':'#3a2a50',1); t3(hh,s,30-w3(s)/2|0,45,on?'#fff':'#ffd0a0');
+    const p=place(c,4+(i%3)*63,180+(i/3|0)*62,'z-rl'); p.setAttribute('role','button'); p.setAttribute('aria-label',`${R.n}: ${R.t}. ${on?(worn?'Equipped':'Owned'):'From: '+R.src}`); p.onclick=()=>on?relicSwap(R.id):toast(`${R.n}: ${R.t}. ${R.src}.`); }); }
 /* ===================== b230: night yoga · body weight trend · weekly sets per muscle · ARISE weekly dungeon ===================== */
 // --- poses: [id, name, seconds, both sides?, cue, emoji, areas]
 const YOGA=[
