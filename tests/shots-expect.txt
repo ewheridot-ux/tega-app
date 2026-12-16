@@ -29,3 +29,4 @@ b426: page-today, page-arena, page-map, page-settings, sheet-settings
 b427: page-today, page-arena, page-map
 b428: page-today, page-arena, page-map, page-market, page-hall
 b429: page-today, page-arena, page-map, sheet-stats
+b430: page-today, page-map, page-market, page-hall, sheet-stats

@@ -352,6 +352,10 @@
   {
    "file": "art/pxm.js",
    "out": "art/pxm.js"
+  },
+  {
+   "file": "art/pxn.js",
+   "out": "art/pxn.js"
   }
  ]
 }

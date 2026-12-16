@@ -30,7 +30,7 @@ const MAPZ=(()=>{
     const p=place(top,4,2,'z-top'); p.onclick=e=>{ const x=(e.offsetX/K().S)|0; if (x<96) charGo('overview'); else if (x<156) shopOpen(); else if (x<170) openQuick(); else { stMode='settings'; setTab='app'; go('evolve'); } }; }
   /* the kingdom */
   async function mountMap(){ if (!host('mapz',300)) return; const {cv,btn,px,t3,t5,w3,w5,load,OUT,PAL}=K(), A=window.PXC||{};
-    const base=cv(195,300), g=base.getContext('2d'); px(g,0,0,195,300,OUT); const mk=art('map_k1'); if (mk) g.drawImage(await load(mk),-3,24);
+    const base=cv(195,300), g=base.getContext('2d'); px(g,0,0,195,300,OUT); const mk=art('map_k1'); if (mk) g.drawImage(await load(mk),-3,24); { const so=(window.PXK||{}).map_social, D=DIST.find(d=>d.k==='social'); if (so&&D) g.drawImage(await load(so),D.x-21,24+D.y-12,42,42); }   /* b430: the Social district gets its garden stage */
     const vg=g.createLinearGradient(0,0,0,300); vg.addColorStop(0,'#0b0710'); vg.addColorStop(.08,'#0b0710'); vg.addColorStop(.12,'#0b071000'); vg.addColorStop(.86,'#0b071000'); vg.addColorStop(.9,'#0b0710'); g.fillStyle=vg; g.fillRect(0,0,195,300); place(base,0,0,'z-bg');
     const B=(()=>{ try { return wkBoss(); } catch(e){ return {none:1}; } })(), last=(()=>{ let best=null; for (const e of actionsIn(addDays(TODAY,-14),TODAY)) if (!best||e.d>=best.d) best=e; return best; })();
     const byD={}; for (const [v,a] of Object.entries(AREA_VIEW)){ if (!areaOn(a)) continue; const I=areaInfo(a); if (!I) continue; (byD[AREA_DIST[a]] ||= []).push({v,a,I}); }
@@ -45,9 +45,9 @@ const MAPZ=(()=>{
     try { const sp=PXW.me_side||PXW.me_walk, D=distOf(last?last.area:'BODY'); if (sp){ const im=await load(sp.src), fw=sp.w||im.height, f=document.createElement('canvas'); f.width=fw; f.height=im.height; f.getContext('2d').drawImage(im,0,0,fw,im.height,0,0,fw,im.height);
       const L=K().lit(f), hc=document.createElement('canvas'); hc.width=L.width; hc.height=L.height; hc.getContext('2d').drawImage(L,0,0); hc.className='z-me'; hc.style.cssText=`position:absolute;left:${(D.x-14)*K().S}px;top:${(24+D.y-2)*K().S}px;width:${L.width*1.2}px;height:${L.height*1.2}px;image-rendering:pixelated`; el.appendChild(hc); } } catch(e){}
     // the season, under the map
-    const sn=+THIS_Q.slice(-1), SS=[null,['FROST','ic_snow','#3a7ab0'],['BLOOM','ic_snow','#3f8a4a'],['HEAT','ic_fire','#b8641e'],['HARVEST','ic_fire','#8a5a1a']][sn]||['SEASON','ic_snow','#3a7ab0'], dl=daysBetween(TODAY,qBounds(THIS_Q)[1]);
+    const sn=+THIS_Q.slice(-1), SS=[null,['FROST','ic_snow','#3a7ab0'],['BLOOM','ic_bloom','#3f8a4a'],['HEAT','ic_fire','#b8641e'],['HARVEST','ic_harvest','#8a5a1a']][sn]||['SEASON','ic_snow','#3a7ab0'], dl=daysBetween(TODAY,qBounds(THIS_Q)[1]);
     let hit=0, all=0; for (const o of S.quarters?.[THIS_Q]?.objectives||[]) for (const k of o.krs||[]) if (+k.target>0){ all++; if (krHit(k)) hit++; }
-    const SB=(()=>{ try { return seasonBoss(THIS_Q); } catch(e){ return null; } })(), sp2=cv(187,50), s=sp2.getContext('2d'); btn(s,0,0,187,50,SS[2]); if (A[SS[1]]) s.drawImage(await load(A[SS[1]]),3,3,32,32,4,6,32,32);
+    const SB=(()=>{ try { return seasonBoss(THIS_Q); } catch(e){ return null; } })(), sp2=cv(187,50), s=sp2.getContext('2d'); btn(s,0,0,187,50,SS[2]); if (A[SS[1]]||(window.PXK||{})[SS[1]]) s.drawImage(await load(A[SS[1]]||(window.PXK||{})[SS[1]]),3,3,32,32,4,6,32,32);
     t5(s,SS[0]+' SEASON',40,5,'#fff',OUT); btn(s,128,3,24,11,'#0b1a2a',2); t3(s,dl+'D',132,6,'#d8f4ff'); t3(s,'KEY RESULTS',40,17,'#d8f4ff'); px(s,40,24,106,6,OUT); px(s,41,25,104,4,'#0b1a2a'); px(s,41,25,Math.round(104*(all?hit/all:0)),4,'#8ad8ff'); t3(s,hit+'/'+all,150,25,'#fff',OUT);
     if (SB){ const nm=String(SB.n||'').replace(/^The /,'').toUpperCase().slice(0,12); t3(s,nm,40,35,'#ffb0c0'); px(s,88,36,58,4,OUT); px(s,89,37,56,2,'#3a0e18'); px(s,89,37,Math.round(56*(SB.dead?0:SB.pct!=null?SB.pct:1)),2,'#e8344c'); }
     btn(s,152,34,32,12,'#ffbe3a',2); t3(s,'GOALS',156,37,'#2a1405'); const spp=place(sp2,4,246,'z-season'); spp.setAttribute('role','button'); spp.setAttribute('aria-label','This season: goals'); spp.onclick=()=>go('quarter');

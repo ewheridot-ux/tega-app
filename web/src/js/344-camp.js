@@ -68,7 +68,7 @@ const CAMP=(()=>{
     og.globalCompositeOperation = 'source-in'; og.fillStyle = '#1a0a06'; og.fillRect(0, 0, o.width, o.height); og.globalCompositeOperation = 'source-over'; og.drawImage(c, 1, 1); return o; }
   const frame = async (src, i, n) => { const im = await load(src), w = im.width / n, c = document.createElement('canvas'); c.width = w; c.height = im.height; c.getContext('2d').drawImage(im, w * i, 0, w, im.height, 0, 0, w, im.height); return c; };
 
-  const SEA=[null,['FROST','ic_snow','#3a7ab0'],['BLOOM','ic_snow','#3f8a4a'],['HEAT','ic_fire','#b8641e'],['HARVEST','ic_fire','#8a5a1a']];
+  const SEA=[null,['FROST','ic_snow','#3a7ab0'],['BLOOM','ic_bloom','#3f8a4a'],['HEAT','ic_fire','#b8641e'],['HARVEST','ic_harvest','#8a5a1a']];
   let timer=null;
   async function mount(){ const host=document.getElementById('camp'); if (!host) return; clearInterval(timer); host.innerHTML=''; const k=Math.min(1.4,innerWidth/390);
     el=document.createElement('div'); el.className='cz'; el.style.transform=`scale(${k})`; host.style.height=(337*S*k)+'px'; host.appendChild(el); const A=window.PXC||{}, me=el;
@@ -96,7 +96,7 @@ const CAMP=(()=>{
     btn(t,171,3,16,18,PAL.plum); ['..#.#..','.#####.','##...##','.#.#.#.','##...##','.#####.','..#.#..'].forEach((r,y)=>[...r].forEach((ch,x)=>{ if (ch==='#') px(t,175+x,7+y,1,1,'#d8d0e8'); }));
     const tp=place(top,4,2,'z-top'); tp.onclick=e=>{ const x=(e.offsetX/S)|0; if (x<96) charGo('overview'); else if (x<156) shopOpen(); else if (x<170) openQuick(); else { stMode='settings'; setTab='app'; go('evolve'); } };
     // side buttons
-    const side=async(icon,label,col,x,y,badge,fn,aria)=>{ const c=cv(42,46), b=c.getContext('2d'); btn(b,2,2,38,42,col); if (A[icon]) b.drawImage(await load(A[icon]),5,1); t3(b,label,21-(w3(label)/2|0),34,'#fff',OUT);
+    const side=async(icon,label,col,x,y,badge,fn,aria)=>{ const c=cv(42,46), b=c.getContext('2d'); btn(b,2,2,38,42,col); { const ii=A[icon]||(window.PXK||{})[icon]; if (ii) b.drawImage(await load(ii),0,0,32,32,5,1,32,32); } t3(b,label,21-(w3(label)/2|0),34,'#fff',OUT);
       if (badge){ const bw=Math.max(9,w3(badge)+5); btn(b,42-bw,0,bw,9,badge==='!'?'#e8344c':'#3a7ad8',2); t3(b,badge,42-bw+3,2,'#fff'); } const p=place(c,x,y,'z-sb'); p.setAttribute('role','button'); p.setAttribute('aria-label',aria||label); p.onclick=fn; return p; };
     const nd=B.none?0:B.P3?(B.cards||[]).length:wkHand(B).length, ch=(()=>{ try { return chestsWaiting().length; } catch(e){ return 0; } })(), sn=+THIS_Q.slice(-1), SS=SEA[sn]||SEA[1], dl=daysBetween(TODAY,qBounds(THIS_Q)[1]);
     const sw=sunWeek(), sun=sw&&!dk3().wk[sw]; await side('ic_deck',sun?'SUNDAY':'DECK',sun?'#c98a3a':PAL.plum,2,28,sun?'!':nd?String(nd):'',()=>sunOpen(),sun?'Sunday: change one card in your deck':`Your deck, ${nd} cards tonight`); await side('ic_talk','ASK',PAL.plum,2,76,'',()=>coachOpen(),'Ask Tega');
