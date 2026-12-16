@@ -1,11 +1,4 @@
-balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1036.05,"total":2719.5}}
-image st_keeper (64, 64) 1
-image st_fog (64, 64) 1
-scene st_newyear (200, 400) 1
-scene st_frost (200, 400) 1
-scene st_p_iron (128, 96) 4
-scene st_p_archive (128, 96) 4
-scene st_p_vault (128, 96) 4
-scene st_p_garden (128, 96) 4
-scene st_p_city (128, 96) 4
-balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":954.05,"total":2719.5}}
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":954.05,"total":2719.5}}
+image st_keeper_face (64, 64) 1
+image st_fog2 (64, 64) 1
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":952.05,"total":2719.5}}
