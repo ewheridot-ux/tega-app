@@ -1,14 +1,7 @@
-balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":921.0,"total":2719.5}}
-image rl_hearth (32, 32) 1
-image rl_seed (32, 32) 1
-image rl_sundial (32, 32) 1
-image rl_seal (32, 32) 1
-image rl_belt (32, 32) 1
-image rl_quill (32, 32) 1
-image rl_purse (32, 32) 1
-image rl_spot (32, 32) 1
-image rl_banner (32, 32) 1
-image rl_ember (32, 32) 1
-image rl_twin (32, 32) 1
-image rl_lamp (32, 32) 1
-balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":909.0,"total":2719.5}}
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":909.0,"total":2719.5}}
+art rl_belt2 (32, 32) 1
+art rl_sundial2 (32, 32) 1
+art rl_purse2 (32, 32) 1
+art rl_spot2 (32, 32) 1
+art rl_quill2 (32, 32) 1
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":884.0,"total":2719.5}}
