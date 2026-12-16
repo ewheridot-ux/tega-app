@@ -20,7 +20,7 @@ const MAPZ=(()=>{
   let el;
   const K=()=>CAMP.kit;
   const place=(n,x,y,cls)=>{ const s2=K().S; n.style.position='absolute'; n.style.left=x*s2+'px'; n.style.top=y*s2+'px'; if (cls) n.className=cls; el.appendChild(n); return n; };
-  const host=(id,h)=>{ const H=document.getElementById(id); if (!H) return null; H.innerHTML=''; const k=Math.min(1.4,innerWidth/390); el=document.createElement('div'); el.className='cz'; el.style.transform=`scale(${k})`; H.style.height=(h*K().S*k)+'px'; H.appendChild(el); return H; };
+  const host=(id,h)=>{ const H=document.getElementById(id); if (!H) return null; H.innerHTML=''; const k=Math.min(1.4,innerWidth/390,Math.max(.62,innerHeight*.78/(h*K().S))); el=document.createElement('div'); el.className='cz'; el.style.transform=`scale(${k})`; el.style.left=Math.max(0,(innerWidth-390*k)/2|0)+'px';   /* b428: on a short phone the scene shrinks (centred) so the page still starts on screen */ H.style.height=(h*K().S*k)+'px'; H.appendChild(el); return H; };
   const art=k=>(window.PXC||{})[k]||(window.PXK||{})[k];
   async function topBar(){ const {cv,btn,px,t5,PAL,OUT,load}=K(), A=window.PXC||{}, lv=levelFor(computeXP()), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:Math.max(0,Math.min(1,(computeXP()-lo)/Math.max(1,hi-lo))), gold=(()=>{ try { return goldNow(); } catch(e){ return 0; } })();
     const top=cv(187,24), t=top.getContext('2d'); btn(t,22,3,70,18,PAL.plum); t5(t,String(ME.name||'Tega').toUpperCase().slice(0,10),28,5,'#fff',OUT); px(t,28,14,58,4,OUT); px(t,29,15,56,2,'#1a1028'); px(t,29,15,Math.round(56*pct),2,'#6aa8ff');

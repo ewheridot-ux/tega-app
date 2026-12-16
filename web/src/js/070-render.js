@@ -5,8 +5,9 @@ let curDay = TODAY, curWeek = THIS_WEEK, curQ = S.quarters[THIS_Q] ? THIS_Q : Ob
 // b301: each section remembers where you were (10 min), like a native tab bar; a tab change inside a section keeps your height
 const _secY={}, secOf=v=>LIFE.some(([k])=>k===v)||v==='life'?'life':GOALS.some(([k])=>k===v)||v==='goals'?'today':v;
 window.addEventListener('hashchange', () => { const v=location.hash.slice(1); if(VIEWS.includes(v)){ const from=secOf(view), to=secOf(v); if (from!==to) _secY[from]={y:scrollY, t:Date.now()};
-  view=v; _navR=true; render(); const ky=_swY!=null&&Date.now()-_swYt<1500, m=_secY[to];
-  if (ky) scrollTo(0,_swY); else if (from!==to && m && Date.now()-m.t<6e5) scrollTo(0,m.y); else window.scrollTo(0,0); _swY=null; } });   // b300: a tab change keeps your scroll; a new section starts at the top
+  const fromV=view; view=v; _navR=true; render(); const ky=_swY!=null&&Date.now()-_swYt<1500, m=_secY[to];
+  if (AREA_VIEW[v] && (fromV==='map'||fromV==='today')) window.scrollTo(0,0);   /* b428: an area opened from the Map or Camp starts at its header */
+  else if (ky) scrollTo(0,_swY); else if (from!==to && m && Date.now()-m.t<6e5) scrollTo(0,m.y); else window.scrollTo(0,0); _swY=null; } });   // b300: a tab change keeps your scroll; a new section starts at the top
 const GOALS = [['week','Week'],['quarter','Season'],['year','Year'],['vision','5-Year']];
 // b290: Life = the real categories that aren't work: your people, the side hustle, and what you're learning
 const LIFE = [['social','Circle'],['learn','Learning']];   // b317: Hustle moved into Learning

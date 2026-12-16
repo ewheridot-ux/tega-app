@@ -1434,4 +1434,13 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .gg-t b{display:block;font:15px var(--f-body);color:var(--c-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gg-t small{color:var(--c-text-soft);font:13px var(--f-body)}.gg-done .gg-t b{color:var(--c-good)}
 .pj-b{display:flex;gap:8px;margin:10px 0 8px}.pj-s{display:flex;gap:8px;align-items:center}.pj-s .inp{flex:1;min-width:0}
+/* b428: Market and Hall — the scene is the header, so the page below starts with the content */
+@layer override{ .mk-in > .pl, .mk-in .sh3-tabs, .hl-in > .pl{display:none !important} }
+/* b428: relics stand in a column down the left of the cave, clear of the boss and its intent bubble; a little bigger */
+#f3 .rlb{flex-direction:column;align-items:flex-start;gap:6px;top:122px}
+#f3 .rlm{width:38px;height:38px}#f3 .rlm img{width:28px;height:28px}
+#f3 .rlt{margin-top:2px}
+.pw-c{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 14px;margin:0 0 10px;border-radius:12px;background:var(--c-card);border:1px solid var(--c-line);cursor:pointer}
+.pw-c b{display:block;font:15px var(--f-body);color:var(--c-text)}.pw-c small{color:var(--c-text-soft);font:13px var(--f-body)}
+.pw-c:focus-visible{outline:2px solid var(--c-gold);outline-offset:2px}
 /* @css-insert: new style blocks go right above this line */

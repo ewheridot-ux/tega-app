@@ -12,6 +12,7 @@ const APP = path.join(root, 'web/app.html'), WEB = path.join(root, 'web');
 fs.mkdirSync(OUT, { recursive: true });
 const browser = await pw.chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+await ctx.addInitScript(() => { let s = 1234567; Math.random = () => ((s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x80000000); });   // b428: the same 'random' sparkles every run, so a page only differs when it really changed
 await ctx.addInitScript(() => { if (!window.claude) window.claude = { use: () => new Promise(r => setTimeout(() => r(null), 800)) }; window.__noBootQuote = 1; });
 await ctx.route('https://tega.test/**', async r => {
   const p = r.request().url().split('tega.test/')[1].split('?')[0] || 'app.html';

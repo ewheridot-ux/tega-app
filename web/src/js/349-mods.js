@@ -8,7 +8,7 @@ const MODS=[
     has:()=>!!S.datum && Object.keys(S.datum).length>0},
   {id:'bank',     n:'Bank feed',         d:'Balances and spending pulled from your bank every 3 hours',
     has:()=>!!(S.money?.budget?.syncedAt || (S.money?.budget?.txns||[]).length)},
-  {id:'sync',     n:'Gmail & Instagram', d:'Booking emails and your posts, read three times a day',
+  {id:'sync',     n:'Gmail & Instagram', d:'Booking emails and your posts, read three times a day. Off hides them here; the reading itself is a scheduled task you stop there',
     has:()=>!!(S.ig && Object.keys(S.ig).length) || (!!S.model && Object.keys(S.model).length>0)},   // booking emails feed Modeling
   {id:'plan',     n:'Plan with Tega',    d:'Talk the week through and add what comes out of it', open:'tegaPlanOpen()',
     has:()=>true}];
@@ -81,3 +81,8 @@ function vProjects(){ const [qs]=qRange(THIS_Q), P=projL();
 
 // the work and craft pages run their general version while the plug-in is off
 { const m0=vModel, d0=vDatum; vModel=function(){ return modOn('modeling')?m0():vGigs(); }; vDatum=function(){ return modOn('datum')?d0():vProjects(); }; }
+
+// b428: Plan with Tega has a door again — on Sunday and Monday, the top of Today offers to plan the week
+{ const t0=vToday; vToday=function(){ const h=t0(), wd=new Date(TODAY+'T12:00').getDay(); if (!modOn('plan') || (wd!==0&&wd!==1)) return h;
+  const done=(S.tplan&&S.tplan.w===THIS_WEEK&&(S.tplan.msgs||[]).length>0);
+  return `<button class="pw-c sec" onclick="tegaPlanOpen()"><b>${done?'Back to this week’s plan':'Plan this week with Tega'}</b><small>${done?'Pick up where you left off':'Talk it through, add what comes out of it'}</small></button>`+h; }; }

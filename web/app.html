@@ -5157,6 +5157,15 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .gg-t b{display:block;font:15px var(--f-body);color:var(--c-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gg-t small{color:var(--c-text-soft);font:13px var(--f-body)}.gg-done .gg-t b{color:var(--c-good)}
 .pj-b{display:flex;gap:8px;margin:10px 0 8px}.pj-s{display:flex;gap:8px;align-items:center}.pj-s .inp{flex:1;min-width:0}
+/* b428: Market and Hall — the scene is the header, so the page below starts with the content */
+@layer override{ .mk-in > .pl, .mk-in .sh3-tabs, .hl-in > .pl{display:none !important} }
+/* b428: relics stand in a column down the left of the cave, clear of the boss and its intent bubble; a little bigger */
+#f3 .rlb{flex-direction:column;align-items:flex-start;gap:6px;top:122px}
+#f3 .rlm{width:38px;height:38px}#f3 .rlm img{width:28px;height:28px}
+#f3 .rlt{margin-top:2px}
+.pw-c{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 14px;margin:0 0 10px;border-radius:12px;background:var(--c-card);border:1px solid var(--c-line);cursor:pointer}
+.pw-c b{display:block;font:15px var(--f-body);color:var(--c-text)}.pw-c small{color:var(--c-text-soft);font:13px var(--f-body)}
+.pw-c:focus-visible{outline:2px solid var(--c-gold);outline-offset:2px}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -5171,7 +5180,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b427';
+const BUILD='b428';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -6458,8 +6467,9 @@ let curDay = TODAY, curWeek = THIS_WEEK, curQ = S.quarters[THIS_Q] ? THIS_Q : Ob
 // b301: each section remembers where you were (10 min), like a native tab bar; a tab change inside a section keeps your height
 const _secY={}, secOf=v=>LIFE.some(([k])=>k===v)||v==='life'?'life':GOALS.some(([k])=>k===v)||v==='goals'?'today':v;
 window.addEventListener('hashchange', () => { const v=location.hash.slice(1); if(VIEWS.includes(v)){ const from=secOf(view), to=secOf(v); if (from!==to) _secY[from]={y:scrollY, t:Date.now()};
-  view=v; _navR=true; render(); const ky=_swY!=null&&Date.now()-_swYt<1500, m=_secY[to];
-  if (ky) scrollTo(0,_swY); else if (from!==to && m && Date.now()-m.t<6e5) scrollTo(0,m.y); else window.scrollTo(0,0); _swY=null; } });   // b300: a tab change keeps your scroll; a new section starts at the top
+  const fromV=view; view=v; _navR=true; render(); const ky=_swY!=null&&Date.now()-_swYt<1500, m=_secY[to];
+  if (AREA_VIEW[v] && (fromV==='map'||fromV==='today')) window.scrollTo(0,0);   /* b428: an area opened from the Map or Camp starts at its header */
+  else if (ky) scrollTo(0,_swY); else if (from!==to && m && Date.now()-m.t<6e5) scrollTo(0,m.y); else window.scrollTo(0,0); _swY=null; } });   // b300: a tab change keeps your scroll; a new section starts at the top
 const GOALS = [['week','Week'],['quarter','Season'],['year','Year'],['vision','5-Year']];
 // b290: Life = the real categories that aren't work: your people, the side hustle, and what you're learning
 const LIFE = [['social','Circle'],['learn','Learning']];   // b317: Hustle moved into Learning
@@ -14671,8 +14681,8 @@ const NAV_ORDER=['today','arena','map','market','hall'];   // b421: the five pla
 const navSec=v=>placeOf(v);
 function swPageNext(dir){ const i=NAV_ORDER.indexOf(navSec(view)); if (i<0) return null; return NAV_ORDER[i+dir]||null; }
 function swPageGo(dir, d){ const to=swPageNext(dir), v=document.getElementById('view'); if (!to||!v) return false; const W=innerWidth;
-  v.style.transition=`transform .2s ${SW_EASE}, opacity .2s`; v.style.transform=`translate3d(${-dir*W}px,0,0)`; v.style.opacity='0';
-  setTimeout(()=>{ _pgLast=null; go(to); scrollTo(0,0); const n=document.getElementById('view'); if (n && n.animate) n.animate([{transform:`translate3d(${dir*W*.35}px,0,0)`,opacity:0},{transform:'none',opacity:1}],{duration:260,easing:SW_EASE}); try { nat('haptic','light'); } catch(e){} }, 190); return true; }
+  v.style.transition=`transform .2s ${SW_EASE}, opacity .2s`; v.style.transform=`translate3d(${-dir*W}px,0,0)`; v.style.opacity='0'; { const sc=document.querySelector('#app > .camp'); if (sc){ sc.style.transition=v.style.transition; sc.style.transform=v.style.transform; sc.style.opacity='0'; } }
+  setTimeout(()=>{ _pgLast=null; go(to); scrollTo(0,0); const n=document.getElementById('view'); if (n && n.animate) n.animate([{transform:`translate3d(${dir*W*.35}px,0,0)`,opacity:0},{transform:'none',opacity:1}],{duration:260,easing:SW_EASE}); { const sc=document.querySelector('#app > .camp'); if (sc){ sc.style.opacity=''; sc.style.transform=''; if (sc.animate) sc.animate([{transform:`translate3d(${dir*W*.35}px,0,0)`,opacity:0},{transform:'none',opacity:1}],{duration:260,easing:SW_EASE}); } } try { nat('haptic','light'); } catch(e){} }, 190); return true; }
 const swPure=b=>!/\bS\s*[.[]|commit|save|Set\(/.test(b.getAttribute('onclick')||'');   // a tab button that only changes what you see
 (function(){ let sx=null, sy=0, lock=null, I=null, v=null, lastX=0, lastT=0, vel=0, lastD=0, parts=null, oi=0, pend=0, peekOK=false;
   const blocked=el=>{ for (let e=el; e && e!==document.body; e=e.parentElement){ if (e.matches&&e.matches('input,textarea,select,[contenteditable],canvas,[data-noswipe],.nav')) return true;
@@ -14696,7 +14706,7 @@ const swPure=b=>!/\bS\s*[.[]|commit|save|Set\(/.test(b.getAttribute('onclick')||
     if (lock==null){ if (Math.hypot(dx,dy)<9) return; lock=Math.abs(dx)>Math.abs(dy)*1.15?'x':'y'; if (lock==='y'){ sx=null; return; } }
     e.preventDefault(); _swGesture=true; _swMoveT=Date.now(); clearTimeout(wd); wd=setTimeout(()=>{ if (_swGesture && Date.now()-_swMoveT>=2400) lostEnd(); }, 2500); const now=performance.now(); vel=(t.clientX-lastX)/Math.max(1,now-lastT); lastX=t.clientX; lastT=now;
     const want=dx<0?1:-1, pg=!has(want) && !_swPair && !pend && !!swPageNext(want), d=has(want)||pg?dx:dx*0.28; lastD=d; _swDx=d;
-    if (pg){ if (!pgMode){ pgMode=true; swClear(v); } v.style.transition='none'; v.style.transform=`translate3d(${d}px,0,0)`; v.style.opacity=String(1-Math.min(.5,Math.abs(d)/innerWidth)); _swLive.add(v); return; }
+    if (pg){ if (!pgMode){ pgMode=true; swClear(v); } v.style.transition='none'; v.style.transform=`translate3d(${d}px,0,0)`; v.style.opacity=String(1-Math.min(.5,Math.abs(d)/innerWidth)); _swLive.add(v); const sc=document.querySelector('#app > .camp'); if (sc){ sc.style.transition='none'; sc.style.transform=`translate3d(${d}px,0,0)`; _swLive.add(sc); }   /* b428: a place's scene moves with its page */ return; }
     if (pgMode){ pgMode=false; v.style.transform=''; v.style.opacity=''; }
     if (peekOK && has(want) && Math.abs(dx)>4) peek(want);
     if (_swPair && _swPair.side===want) swPairAt(d);
@@ -16999,8 +17009,8 @@ function vArena(){ const B=(()=>{ try { return wkBoss(); } catch(e){ return {non
   return pl5Head('Arena','Fights this week, this season and this year')+(B.none?'':`<button class="ar-big sec" style="--c:${B.c||'#e8344c'}" onclick="vsFight()" aria-label="Fight ${esc(vilShort(B))}">${st?`<img src="${st.src}" alt="">`:''}<span><small>THIS WEEK</small><b>${esc(String(B.n||'').toUpperCase())}</b><em>${esc(sub)}</em></span><i>${B.dead?'✓':'FIGHT'}</i></button>`)+`<div class="sec">${ladderHtml()}</div>`; }
 function vMap(){ const rows=Object.entries(AREA_VIEW).map(([v,k])=>{ const A=areaOn(k)&&areaInfo(k); if (!A) return ''; return `<button class="mp-t" style="--c:${A.c}" onclick="go('${v}')" aria-label="${esc(A.n)}, level ${A.lvl}"><b>${esc(A.n)}</b><span>LV ${A.lvl}${A.rank?` · ${esc(A.rank)}`:''}</span><u style="width:${A.toNext>0?Math.round((1-A.toNext/Math.max(1,(AREA_STEPS[A.lvl]||1)-(AREA_STEPS[A.lvl-1]||0)))*100):100}%"></u></button>`; }).join('');
   return `<div class="pl-h sec"><h1>All areas</h1><span>Tap a flag on the map, or an area here</span></div><div class="mp-g sec">${rows}</div>`; }
-function vMarket(){ return pl5Head('Market','Spend gold on real rewards and looks')+`<div class="mk-in sec">${shopBody()}</div>`; }
-function vHall(){ return pl5Head('Hall','Trophies, titles and retired cards')+`<button class="btn ghost sm sec" style="width:100%;justify-content:center" onclick="hallOpen()">🏳 Banners of retired cards</button><div class="hl-in sec">${trophiesBody()}</div>`; }
+function vMarket(){ return `<div class="mk-in sec">${shopBody()}</div>`; }
+function vHall(){ return `<button class="btn ghost sm sec" style="width:100%;justify-content:center" onclick="hallOpen()">🏳 Banners of retired cards</button><div class="hl-in sec">${trophiesBody()}</div>`; }
 /* ===================== b422: redesign stage 3 — Sunday deck-building and relics.
    Your deck is the kinds of action you've logged in the last 4 weeks (up to 12). Each Sunday (or the Monday after) you make ONE change:
    add a new card (it becomes a daily on Camp), upgrade a card (+15% from next week, up to 3 times) or retire one (it stops being a fight card
@@ -17132,7 +17142,7 @@ const MAPZ=(()=>{
   let el;
   const K=()=>CAMP.kit;
   const place=(n,x,y,cls)=>{ const s2=K().S; n.style.position='absolute'; n.style.left=x*s2+'px'; n.style.top=y*s2+'px'; if (cls) n.className=cls; el.appendChild(n); return n; };
-  const host=(id,h)=>{ const H=document.getElementById(id); if (!H) return null; H.innerHTML=''; const k=Math.min(1.4,innerWidth/390); el=document.createElement('div'); el.className='cz'; el.style.transform=`scale(${k})`; H.style.height=(h*K().S*k)+'px'; H.appendChild(el); return H; };
+  const host=(id,h)=>{ const H=document.getElementById(id); if (!H) return null; H.innerHTML=''; const k=Math.min(1.4,innerWidth/390,Math.max(.62,innerHeight*.78/(h*K().S))); el=document.createElement('div'); el.className='cz'; el.style.transform=`scale(${k})`; el.style.left=Math.max(0,(innerWidth-390*k)/2|0)+'px';   /* b428: on a short phone the scene shrinks (centred) so the page still starts on screen */ H.style.height=(h*K().S*k)+'px'; H.appendChild(el); return H; };
   const art=k=>(window.PXC||{})[k]||(window.PXK||{})[k];
   async function topBar(){ const {cv,btn,px,t5,PAL,OUT,load}=K(), A=window.PXC||{}, lv=levelFor(computeXP()), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:Math.max(0,Math.min(1,(computeXP()-lo)/Math.max(1,hi-lo))), gold=(()=>{ try { return goldNow(); } catch(e){ return 0; } })();
     const top=cv(187,24), t=top.getContext('2d'); btn(t,22,3,70,18,PAL.plum); t5(t,String(ME.name||'Tega').toUpperCase().slice(0,10),28,5,'#fff',OUT); px(t,28,14,58,4,OUT); px(t,29,15,56,2,'#1a1028'); px(t,29,15,Math.round(56*pct),2,'#6aa8ff');
@@ -17382,6 +17392,7 @@ function storyOpen(){ const d=storyDue(); if (d==='pick'||!storyRoad()) return s
 function marketHtml(){ return `<div class="camp mkz" id="mkz" aria-label="Market"></div>`; }
 function hallHtml(){ return `<div class="camp hlz" id="hlz" aria-label="Hall"></div>`; }
 const MK_IC=[[/coffee|latte|cafe/i,'ic_coffee'],[/sushi|dinner|takeout|food|meal|pizza/i,'ic_sushi'],[/game|switch|steam/i,'ic_gamepad'],[/spa|massage|facial/i,'ic_spa'],[/sneaker|shoe|clothes|fit/i,'ic_sneaker'],[/movie|ticket|concert|show/i,'ic_ticket'],[/book|course|class/i,'ic_scroll'],[/frame|art|print/i,'ic_frame']];
+function mkWrap(s,max,w){ const out=['']; let i=0; for (const wd of s.split(/\s+/)){ const t=out[i]?out[i]+' '+wd:wd; if (w(t)<=max){ out[i]=t; continue; } if (i===1||!out[0]){ let c=out[i]||wd; while (c.length>1&&w(c+'.')>max) c=c.slice(0,-1); out[i]=c+(c!==t?'.':''); return out; } i=1; out[1]=wd; } return out.filter(Boolean); }   // b428: two lines, cut with a dot only if still too long
 function mkIcon(n){ for (const [re,k] of MK_IC) if (re.test(n)) return k; return 'ic_star'; }
 function mkRewards(){ const L=[...SHOP.filter(it=>it.g==='r').map(it=>({n:it.n, c:it.cost, on:()=>shopBuy(it.id)})), ...RC_().map(x=>({n:x.n, c:rcCost(x), on:()=>rcBuy(x.id)}))]; return L.sort((a,b)=>a.c-b.c); }
 async function marketMount(){ try { await MAPZ.scene('mkz', 300, async ({place, K, art})=>{ const {cv,btn,px,t3,t5,w3,w5,load,OUT,PAL}=K, A={...(window.PXC||{}), ...(window.PXK||{})}, g0=goldNow();
@@ -17394,8 +17405,8 @@ async function marketMount(){ try { await MAPZ.scene('mkz', 300, async ({place, 
   if (next){ const pace=Math.max(1,goldPace()), wk=Math.max(0,Math.ceil((next.c-g0)/pace)), bn=cv(187,36), b=bn.getContext('2d'); btn(b,0,0,187,36,'#3a7ab0'); if (A[mkIcon(next.n)]) b.drawImage(await load(A[mkIcon(next.n)]),0,0,32,32,4,2,32,32);
     t5(b,'NEXT REWARD',40,4,'#fff',OUT); t3(b,String(next.n).toUpperCase().slice(0,22),40,16,'#d8f4ff'); t3(b,g0>=next.c?'YOURS NOW':`ABOUT ${wk} WEEK${wk===1?'':'S'} AWAY`,40,25,'#ffe9a6'); px(b,40,32,100,2,'#0b1a2a'); px(b,40,32,Math.round(100*Math.min(1,g0/Math.max(1,next.c))),2,'#ffe08a');
     btn(b,144,8,40,20,'#ffbe3a',3); const ps=next.c>=10000?Math.round(next.c/1000)+'K':String(next.c); t5(b,ps,164-(w5(ps)/2|0),14,'#fff',OUT); const bp=place(bn,4,52,'z-next'); bp.setAttribute('role','button'); bp.setAttribute('aria-label',`Next reward: ${next.n}, ${next.c} gold`); bp.onclick=()=>next.on(); }
-  const six=L.slice(0,6); for (let i=0;i<six.length;i++){ const x=six[i], can=g0>=x.c, c=cv(61,58), q=c.getContext('2d'); btn(q,0,0,61,56,can?'#3a2a50':'#241a34',3); const ic=A[mkIcon(x.n)]; if (ic){ if (!can) q.globalAlpha=.45; q.drawImage(await load(ic),14,2); q.globalAlpha=1; }
-    const n=String(x.n).toUpperCase().slice(0,11); t3(q,n,30-(w3(n)/2|0),35,can?'#fff':'#b8a8d0'); btn(q,6,42,49,11,can?'#ffbe3a':'#4a4058',2); const ps=x.c>=10000?Math.round(x.c/1000)+'K':x.c.toLocaleString('en-US'); t3(q,ps,30-(w3(ps)/2|0),45,can?'#2a1405':'#9a90b0');
+  const six=L.slice(0,6); for (let i=0;i<six.length;i++){ const x=six[i], can=g0>=x.c, c=cv(61,58), q=c.getContext('2d'); btn(q,0,0,61,56,can?'#3a2a50':'#241a34',3); const ic=A[mkIcon(x.n)]; if (ic){ if (!can) q.globalAlpha=.45; q.drawImage(await load(ic),0,0,32,32,17,1,26,26); q.globalAlpha=1; }
+    const ln=mkWrap(String(x.n).toUpperCase(),57,w3); ln.forEach((s,i)=>t3(q,s,30-(w3(s)/2|0),ln.length>1?29+i*7:33,can?'#fff':'#b8a8d0'));   /* b428: the whole name, on two lines */ btn(q,6,42,49,11,can?'#ffbe3a':'#4a4058',2); const ps=x.c>=10000?Math.round(x.c/1000)+'K':x.c.toLocaleString('en-US'); t3(q,ps,30-(w3(ps)/2|0),45,can?'#2a1405':'#9a90b0');
     const p=place(c,4+(i%3)*63,182+(i/3|0)*58,'z-rw'); p.setAttribute('role','button'); p.setAttribute('aria-label',`${x.n}, ${x.c} gold${can?'':' — not yet'}`); p.onclick=()=>can?x.on():toast(`${x.c-g0} more gold for ${x.n}`); }
   if (!six.length){ const c=cv(180,20), q=c.getContext('2d'); t3(q,'ADD A REAL REWARD BELOW TO SAVE TOWARD IT',2,6,'#e8d8b8',OUT); place(c,8,200,'z-none'); } }); } catch(e){ console.warn('market', e); } }
 async function hallMount(){ try { await MAPZ.scene('hlz', 300, async ({place, K})=>{ const {cv,btn,px,t3,t5,w3,load,OUT,PAL}=K, A={...(window.PXC||{}), ...(window.PXK||{})};
@@ -17404,7 +17415,7 @@ async function hallMount(){ try { await MAPZ.scene('hlz', 300, async ({place, K}
   const hd=cv(187,22), h=hd.getContext('2d'); btn(h,0,0,187,22,'#6a3a9a'); if (A.ic_trophy) h.drawImage(await load(A.ic_trophy),0,0,32,32,3,1,20,20); t5(h,'HALL',26,7,'#fff',OUT); place(hd,4,26,'z-hd');
   // the showcase: your best card, your title, your banners
   const yr=actionsIn(addDays(TODAY,-365),TODAY), best=yr.filter(e=>!dkSkip(e)).sort((a,b)=>b.dmg-a.dmg)[0], sc=cv(187,70), s=sc.getContext('2d'); btn(s,0,0,187,70,'#2a1a40',3); t5(s,'SHOWCASE',6,4,'#fff',OUT);
-  if (best){ const t=c3Type(best), cc=await K.card({id:'best', l:String(best.l).replace(/^⚔\s*/,'').slice(0,10), p:best.dmg, suit:t, art:cartOf(best), pair:T3PAIR[t]}); s.drawImage(cc,4,12,cc.width*.8,cc.height*.8); }
+  if (best){ const t=c3Type(best), cc=await K.card({id:'best', l:String(best.l).replace(/^⚔\s*/,'').slice(0,10), p:best.dmg, suit:t, art:cartOf(best), pair:T3PAIR[t]}); s.drawImage(cc,6,15,cc.width*.74,cc.height*.74); }
   const tl=String(titleNow()||titleOf(levelFor(computeXP()))||'').toUpperCase(), words=tl.split(' '); btn(s,50,14,64,48,'#c98a3a',3); t3(s,'TITLE',56,18,'#2a1405'); words.slice(0,3).forEach((wd,i)=>t3(s,wd.slice(0,13),56,28+i*8,'#fff',OUT));
   const nb=(()=>{ try { return hallList().length; } catch(e){ return 0; } })(); btn(s,118,14,64,48,'#6a3a9a',3); if (A.ic_banner) s.drawImage(await load(A.ic_banner),0,0,32,32,134,16,30,30); t3(s,nb+' BANNER'+(nb===1?'':'S'),124,50,'#fff',OUT);
   const sp=place(sc,4,130,'z-show'); sp.onclick=e=>{ const x=e.offsetX/K.S; if (x>=118) hallOpen(); else if (x>=50) charGo('look'); };
@@ -17421,7 +17432,7 @@ const MODS=[
     has:()=>!!S.datum && Object.keys(S.datum).length>0},
   {id:'bank',     n:'Bank feed',         d:'Balances and spending pulled from your bank every 3 hours',
     has:()=>!!(S.money?.budget?.syncedAt || (S.money?.budget?.txns||[]).length)},
-  {id:'sync',     n:'Gmail & Instagram', d:'Booking emails and your posts, read three times a day',
+  {id:'sync',     n:'Gmail & Instagram', d:'Booking emails and your posts, read three times a day. Off hides them here; the reading itself is a scheduled task you stop there',
     has:()=>!!(S.ig && Object.keys(S.ig).length) || (!!S.model && Object.keys(S.model).length>0)},   // booking emails feed Modeling
   {id:'plan',     n:'Plan with Tega',    d:'Talk the week through and add what comes out of it', open:'tegaPlanOpen()',
     has:()=>true}];
@@ -17494,6 +17505,11 @@ function vProjects(){ const [qs]=qRange(THIS_Q), P=projL();
 
 // the work and craft pages run their general version while the plug-in is off
 { const m0=vModel, d0=vDatum; vModel=function(){ return modOn('modeling')?m0():vGigs(); }; vDatum=function(){ return modOn('datum')?d0():vProjects(); }; }
+
+// b428: Plan with Tega has a door again — on Sunday and Monday, the top of Today offers to plan the week
+{ const t0=vToday; vToday=function(){ const h=t0(), wd=new Date(TODAY+'T12:00').getDay(); if (!modOn('plan') || (wd!==0&&wd!==1)) return h;
+  const done=(S.tplan&&S.tplan.w===THIS_WEEK&&(S.tplan.msgs||[]).length>0);
+  return `<button class="pw-c sec" onclick="tegaPlanOpen()"><b>${done?'Back to this week’s plan':'Plan this week with Tega'}</b><small>${done?'Pick up where you left off':'Talk it through, add what comes out of it'}</small></button>`+h; }; }
 /* ===================== b230: night yoga · body weight trend · weekly sets per muscle · ARISE weekly dungeon ===================== */
 // --- poses: [id, name, seconds, both sides?, cue, emoji, areas]
 const YOGA=[
