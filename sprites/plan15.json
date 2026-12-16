@@ -579,5 +579,40 @@
   "h": 64,
   "nobg": true,
   "desc": "isometric pixel art building for a fantasy town map, 16-bit, thick dark outline, a small open-air garden stage with a striped awning, string lights and two benches, warm evening light, single object"
+ },
+ {
+  "id": "cart_newyear",
+  "kind": "art",
+  "desc": "pixel art illustration, fireworks bursting over a city skyline at midnight, confetti, festive, card art"
+ },
+ {
+  "id": "cart_valentine",
+  "kind": "art",
+  "desc": "pixel art illustration, a heart-shaped box of chocolates and a red rose on a table, soft pink candlelight, card art"
+ },
+ {
+  "id": "cart_july4",
+  "kind": "art",
+  "desc": "pixel art illustration, fireworks over a lake at night, red white and blue sparks, summer, card art"
+ },
+ {
+  "id": "cart_halloween",
+  "kind": "art",
+  "desc": "pixel art illustration, a glowing jack-o-lantern on a porch at night, autumn leaves, purple sky, card art"
+ },
+ {
+  "id": "cart_thanks",
+  "kind": "art",
+  "desc": "pixel art illustration, a warm harvest dinner table with pie and candles, golden autumn light, card art"
+ },
+ {
+  "id": "cart_xmas",
+  "kind": "art",
+  "desc": "pixel art illustration, a cozy decorated tree with wrapped gifts by a fireplace, snow at the window, card art"
+ },
+ {
+  "id": "cart_bday",
+  "kind": "art",
+  "desc": "pixel art illustration, a birthday cake with lit candles and balloons, confetti, joyful, card art"
  }
 ]
