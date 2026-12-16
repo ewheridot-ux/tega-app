@@ -1,3 +1,5 @@
-balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1112.1,"total":2719.5}}
-anim fire_loop 7
-balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1111.05,"total":2719.5}}
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1111.05,"total":2719.5}}
+scene map_k1 (200, 256) 1
+scene map_k2 (200, 256) 1
+scene area_gym (200, 400) 1
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1076.05,"total":2719.5}}
