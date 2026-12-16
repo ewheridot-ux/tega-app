@@ -459,5 +459,45 @@
   "h": 32,
   "nobg": true,
   "desc": "chunky pixel art game relic icon, thick dark outline, bold readable silhouette, glowing magical item, centered, single object, an ornate keeper's lamp with a blue eye shaped flame"
+ },
+ {
+  "id": "rl_belt2",
+  "kind": "art",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "pixel art game item icon, thick dark outline, side view, clear readable silhouette, single object on transparent background, a wide leather weightlifting belt curled in a loop with a big glowing iron buckle"
+ },
+ {
+  "id": "rl_sundial2",
+  "kind": "art",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "pixel art game item icon, thick dark outline, side view, clear readable silhouette, single object on transparent background, a round stone sundial with a tall triangular brass pointer casting a shadow"
+ },
+ {
+  "id": "rl_purse2",
+  "kind": "art",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "pixel art game item icon, thick dark outline, side view, clear readable silhouette, single object on transparent background, a brown leather drawstring coin pouch with an iron padlock on the front"
+ },
+ {
+  "id": "rl_spot2",
+  "kind": "art",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "pixel art game item icon, thick dark outline, side view, clear readable silhouette, single object on transparent background, a black theater stage spotlight lamp on a stand casting a yellow light beam"
+ },
+ {
+  "id": "rl_quill2",
+  "kind": "art",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "pixel art game item icon, thick dark outline, side view, clear readable silhouette, single object on transparent background, a white feather quill pen with a tiny glowing lantern hanging from it"
  }
 ]
