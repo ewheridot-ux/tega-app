@@ -716,6 +716,17 @@ const p3 = await page.evaluate(async () => { const w = ms => new Promise(r => se
   r.xpSame = computeXP0() === x0; r.after = !!document.querySelector('#f3 .ban4') && document.querySelectorAll('#f3 .sl .c4').length === Math.min(2, K.length);
   fightEnd(); const k0 = JSON.parse(keep); if (k0.pf) R.pairsFrom = k0.pf; else delete R.pairsFrom; if (k0.n3) R.n3 = k0.n3; else delete R.n3; _mVer++; commit({ skipXp: true }); return r; });
 ok('nightly turn: draw 5 (same hand all day), up to 3 played, hold 1; pairs multiply; BLOCK halves unless its type is played; old cards half; the screen plays a night; XP unchanged', Object.values(p3).every(v => v === true), JSON.stringify(p3));
+// b420: the season and year finales play the same nightly turn once their window opens on/after the start week; a kill pays the old chest
+const p3f = await page.evaluate(() => { const r = {}, R = R_(), keep = JSON.stringify({ pf: R.pairsFrom || null, n3f: R.n3f || null, sb: R.sboss || null, q: S.quarters[THIS_Q] || null }), fw = window.finWin;
+  R.pairsFrom = '2026-W01'; R.n3f = {}; window.finWin = k => [addDays(TODAY, -1), addDays(TODAY, 10)];
+  const Q = S.quarters[THIS_Q] ||= { objectives: [] }; Q.objectives ||= []; Q.objectives.push({ id: 'tfo', track: 'fitness', text: 't', krs: [1, 2, 3, 4].map(i => ({ id: 'tfk' + i, text: 'G' + i, target: 1, current: 1 })) }); _mVer++;
+  const B = finBoss3('sb', THIS_Q); r.deck = B.P3 && B.fin && B.live && B.deck.filter(c => c.key.startsWith('s|tfk')).length === 4 && B.max === Math.max(1, seasonBoss(THIS_Q).need) * RULES.finP && B.cards.length === Math.min(5, B.deck.length);
+  r.nofade = B.deck.every(c => p3Fade(c, addDays(TODAY, 9)) === 1);
+  const before = Object.keys(R.chests || {}).length; R.n3f['sb:' + THIS_Q] = { [addDays(TODAY, -1)]: { p: B.deck.slice(0, 3).map(c => c.key) } }; _mVer++; const A = finBoss3('sb', THIS_Q); r.hit = A.hp < A.max;
+  A.max = 1; A.hp = 1; _mVer++; R.n3f['sb:' + THIS_Q][addDays(TODAY, -1)].p = B.deck.map(c => c.key).slice(0, 3); const big = finBoss3('sb', THIS_Q);
+  r.take = p3Take(big.cards.slice(0, 1).map(c => c.key), null, big) && !!finBoss3('sb', THIS_Q).turned;
+  window.finWin = fw; const K = JSON.parse(keep); if (K.pf) R.pairsFrom = K.pf; else delete R.pairsFrom; if (K.n3f) R.n3f = K.n3f; else delete R.n3f; if (K.sb) R.sboss = K.sb; else delete R.sboss; if (K.q) S.quarters[THIS_Q] = K.q; else delete S.quarters[THIS_Q]; _mVer++; commit({ skipXp: true }); return r; });
+ok('season and year finales: the nightly turn from the start week (goals 10, allies 6, HP = cards it needed × 10, no fade); a night lands; the turn is saved', Object.values(p3f).every(v => v === true), JSON.stringify(p3f));
 // b329: season branch — nodes are this quarter's KRs for the area; hitting all of them grafts a relic once (+1 point, +5% XP on that area's days from the day it's granted); XP never drops
 const sea = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ rpg: S.rpg, q: S.quarters[THIS_Q], wins: S.wins.length });
   const Q = S.quarters[THIS_Q] ||= { objectives: [] }; Q.objectives ||= []; const o = { id: 'tsea', track: 'fitness', text: 'test', krs: [{ id: 'k1', text: 'Gym 10', target: 10, current: 3, unit: '' }, { id: 'k2', text: 'Stretch 5', target: 5, current: 5, unit: '' }] };

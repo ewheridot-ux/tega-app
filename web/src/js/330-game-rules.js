@@ -2,7 +2,7 @@
    Every log in the app is an action with an area and a power (the action table below). XP is paid by the action itself (unchanged);
    the card is the action's second life: you play it against this week's villain. Money goals are money quests, not bosses. */
 const RULES={ dailyP:3, checkinP:2, closeP:2, winP:4, mainP:15, weeklyP:10, sideP:{S:5,M:15,B:40}, gymP:12, prP:5, deadlineP:10, castP:8, optP:10, jobP:35,
-  hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, p3Hp:.36, healPct:.05, armorMax:8, brokenX:2, mainHp:1.1, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
+  hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, p3Hp:.36, finP:10, finAlly:6, healPct:.05, armorMax:8, brokenX:2, mainHp:1.1, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
 const YEAR_BOSS={n:'The Old Year', ic:'⌛', c:'#ffd36b', t:'Everything you said you would do'};
 function areaOfTrack(t){ const a=AREAS.find(x=>(x.tracks||[x.track]).includes(t)); return a?a.k:'MIND'; }
 function areaOf(k){ return AREAS.find(a=>a.k===k)||AREAS[AREAS.length-1]; }
@@ -258,7 +258,7 @@ function yearFight(last){ const Y=yearBoss(), P=((R_().yplay||{})[Y.y])||{}, H=Y
   bigArena({c:Y.c, ar:'arena_night', last, empty:'Season kills, yearly goals and milestones become cards.', open:Y.open&&!Y.dead,
     foe:{k:'oldyear', n:'Old Year', ic:Y.ic, tag:Y.y, segs:4, left:Y.hp/need, sub:Y.dead?'BEATEN':`SEAL ${Math.min(4,seals.length+1)}/4`, count:`${Y.used}/${need} DECK`, dead:Y.dead, pct:Y.hp/need},
     intent:Y.dead?null:Y.open?{ic:'⌛',t:`SANDS · ENDS ${nice(close).toUpperCase()}`, s:`${Y.hp} more card${Y.hp===1?'':'s'} beats it`}:{ic:'⌛',t:`OPENS ${nice(Y.opens).toUpperCase()}`, s:`${Y.deck.length}/${need} cards so far`},
-    allies:al, msg, cards,
+    allies:al, msg, cards, p3:finP3('yb',Y.y)?['yb',Y.y]:null,
     btns:Y.open&&!Y.dead&&H.length?[[`PLAY ALL${H.length>1?` <small class="num">−${H.length}</small>`:''}`,`yearPlay('*')`,1],['LOG',`fightEnd();go('year')`],['RUN','fightEnd()']]:[['LOG',`fightEnd();go('year')`,1],['RUN','fightEnd()']]}); }
 function yearPlay(id){ const Y=yearBoss(); if (!Y.open||Y.dead) return; const R=R_(), P=((R.yplay ||= {})[Y.y] ||= {}); let n=0;
   for (const c of Y.deck) if (!P[c.id] && (id==='*'||c.id===id)){ P[c.id]=TODAY; n++; }

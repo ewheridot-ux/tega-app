@@ -1179,8 +1179,8 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .cs-areas .cs-s .num{margin-left:auto;font:22px var(--f-num);color:var(--c-gold)}
 .cs-areas .cs-s em{display:none}
 /* b419: the nightly-turn fight screen (from the approved v5 mock) */
-#bt.p3 .bt-box,#bt.p3 .bt-me,#bt.p3 .bt-sh.me,#bt.p3 .bt-dlg,#bt.p3 .bt-hand,#bt.p3 .bt-btns,#bt.p3 .bt-fly,#bt.p3 .bt-blk,#bt.p3 .bt-shl{display:none!important}
-#f3{position:fixed;inset:0;z-index:2147483000;pointer-events:none;font-family:var(--f-body);image-rendering:pixelated}
+#bt.p3 .bt-int,#bt.p3 .bt-al,#bt.p3 .bt-more,#bt.p3 .bt-box,#bt.p3 .bt-me,#bt.p3 .bt-sh.me,#bt.p3 .bt-dlg,#bt.p3 .bt-hand,#bt.p3 .bt-btns,#bt.p3 .bt-fly,#bt.p3 .bt-blk,#bt.p3 .bt-shl{display:none!important}
+#f3{position:fixed;inset:0;z-index:2147483000;pointer-events:none;font-family:var(--f-body);image-rendering:pixelated;font-variant-ligatures:none}
 #f3 .f3s{position:absolute;left:50%;top:0;width:390px;height:844px;transform-origin:50% 0;transform:translateX(-50%)}
 #f3 .hand .c4,#f3 .sl .c4,#f3 .int,#f3 .hold,#f3 .end,#f3 .f3x{pointer-events:auto;cursor:pointer}
 #f3 .i4{display:inline-block;vertical-align:middle;flex:none}

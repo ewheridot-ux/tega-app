@@ -13,8 +13,16 @@ function c3Type(c){ if (!c) return 'work'; if (REST_RE.test(c.l||'')) return 're
 function p3From(){ const R=R_(); if (!R.pairsFrom){ const lf=leanFrom(); let w=isoWeek(lf); if (weekMonday(w)<lf) w=weekShift(w,1); R.pairsFrom=w; } return R.pairsFrom; }
 function p3On(w){ return !!w && w>=p3From(); }
 function p3Mult(types){ const n=t=>types.filter(x=>x===t).length; return 1+n('action')*n('rest')+n('make')*n('social')+n('money')*n('mind'); }
-function p3Fade(c,d){ return daysBetween(c.d,d)>=RULES.fadeDays?.5:1; }
-function p3Intent(w,d,V,max){ const k=hashN(w+'|'+d)%3===0?'block':'heal'; return {k, v:k==='heal'?Math.max(1,Math.round(max*RULES.healPct)):0, stop:V3STOP[V.k]||'rest'}; }
+function p3Fade(c,d){ return c.nofade?1:daysBetween(c.d,d)>=RULES.fadeDays?.5:1; }
+function p3Intent(w,d,V,max){ const k=hashN(w+'|'+d)%3===0?'block':'heal'; return {k, v:k==='heal'?Math.max(1,Math.round(max*RULES.healPct)):0, stop:V.stop||V3STOP[V.k]||'rest'}; }
+/* resolve a fight night by night from the stored turns (the same for the weekly villain and the season/year finales) */
+function p3Run(w, m, end, V, max, by, N){ let hp=max, killedOn='', heals=0; const plays=[], last=TODAY<end?TODAY:end;
+  for (let d=m; d<=last; d=addDays(d,1)){ const t=N[d], I=p3Intent(w,d,V,max); let stop=false;
+    if (t&&t.p&&t.p.length){ const cs=t.p.map(k=>by[k]).filter(Boolean), s=p3Score(cs,d,I); stop=s.stop; hp=Math.max(0,hp-s.dmg);
+      for (const c of cs) plays.push({on:d, t:t.at||0, dmg:Math.round(c.dmg*p3Fade(c,d)), real:Math.round(s.dmg*(c.dmg/Math.max(1,s.base))), c, x:s.mult});
+      if (hp<=0){ killedOn=d; break; } }
+    if (d<TODAY && I.k==='heal' && !stop && !(S.days[d]||{}).gentle && !shelterAt(d)){ const h0=hp; hp=Math.min(max,hp+I.v); if (hp>h0) heals++; } }
+  return {hp, killedOn, heals, plays}; }
 /* one night's hit: numbers (faded) added, × pairs, halved by an unstopped BLOCK */
 function p3Score(cards, d, I){ const ty=cards.map(c=>c.t3), base=cards.reduce((a,c)=>a+Math.round(c.dmg*p3Fade(c,d)),0), mult=p3Mult(ty), stop=!!I&&ty.includes(I.stop), half=!!I&&I.k==='block'&&!stop;
   return {base, mult, stop, half, dmg:Math.round(base*mult*(half?.5:1))}; }
@@ -24,16 +32,11 @@ function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.
   const base=p3Pot(addDays(m,-28),addDays(m,-1))/4*RULES.p3Hp, max=Math.max(RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
   const seen={}, deck=[], by={};
   for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, c={...e, key, rar:cardRar(e)}; c.t3=c3Type(c); deck.push(c); by[key]=c; }
-  let hp=max, killedOn='', heals=0; const plays=[], last=TODAY<end?TODAY:end;
-  for (let d=m; d<=last; d=addDays(d,1)){ const t=N[d], I=p3Intent(w,d,V,max); let stop=false;
-    if (t&&t.p&&t.p.length){ const cs=t.p.map(k=>by[k]).filter(Boolean), s=p3Score(cs,d,I); stop=s.stop; hp=Math.max(0,hp-s.dmg);
-      for (const c of cs) plays.push({on:d, t:t.at||0, dmg:Math.round(c.dmg*p3Fade(c,d)), real:Math.round(s.dmg*(c.dmg/Math.max(1,s.base))), c, x:s.mult});
-      if (hp<=0){ killedOn=d; break; } }
-    if (d<TODAY && I.k==='heal' && !stop && !(S.days[d]||{}).gentle && !shelterAt(d)){ const h0=hp; hp=Math.min(max,hp+I.v); if (hp>h0) heals++; } }
+  const {hp, killedOn, heals, plays}=p3Run(w, m, end, V, max, by, N);
   const live=m<=TODAY&&TODAY<=end, dead=!!killedOn, bounty=RULES.wkXP+10*heals;
   const B={...V, w, m, end, P3:true, NEW:true, primed:0, esc:false, armor:0, armorLeft:0, broken:false, brokeOn:'', terrain:'clear', syn:{x:1},
     sheltered:(()=>{ for (let k=m;k<=end&&k<=TODAY;k=addDays(k,1)) if (shelterAt(k)) return true; return false; })(), shelterNow:shelterAt(TODAY),
-    max, hp, pct:hp/max, dead, killedOn, heals, bounty, adj, deck, n3:N, plays, live, gone:!live&&!dead&&end<TODAY, left:daysBetween(TODAY,end)};
+    ctx:{kind:'wk', id:w}, max, hp, pct:hp/max, dead, killedOn, heals, bounty, adj, deck, n3:N, plays, live, gone:!live&&!dead&&end<TODAY, left:daysBetween(TODAY,end)};
   B.intent=live&&!dead?p3Intent(w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p);
   B.cards=live&&!dead&&!B.turned?p3Draw(B,TODAY):[]; return B; }
 /* tonight's 5: the card you held last night first, then a fixed shuffle (the same hand every time you open it today) */
@@ -47,9 +50,11 @@ function p3Left(B,d){ const used=new Set(); for (const [k,t] of Object.entries(B
 function p3Best(B,d,hand){ hand=hand||p3Draw(B,d); const I=p3Intent(B.w,d,B,B.max); let best={dmg:-1,p:[]};
   const pick=(i,cur)=>{ if (cur.length){ const s=p3Score(cur,d,I), v=s.dmg+(s.stop&&I.k==='heal'?I.v:0); if (v>best.dmg) best={dmg:v,p:cur.slice()}; } if (cur.length===3) return; for (let j=i;j<hand.length;j++){ cur.push(hand[j]); pick(j+1,cur); cur.pop(); } };
   pick(0,[]); const rest=hand.filter(c=>!best.p.includes(c)).sort((a,b)=>b.dmg-a.dmg); return {p:best.p.map(c=>c.key), h:rest[0]?rest[0].key:null}; }
-function p3Take(keys, hold){ const B=wkBoss(); if (!B.P3||!B.live||B.dead||B.turned) return false; const hand=B.cards.map(c=>c.key);
+function p3Take(keys, hold, B){ B=B||wkBoss(); if (!B.P3||!B.live||B.dead||B.turned) return false; const hand=B.cards.map(c=>c.key);
   keys=[...new Set(keys)].filter(k=>hand.includes(k)).slice(0,3); if (!keys.length) return false; if (hold&&(!hand.includes(hold)||keys.includes(hold))) hold=null;
-  const R=R_(); ((R.n3 ||= {})[B.w] ||= {})[TODAY]={p:keys, h:hold||null, at:Date.now()}; _mVer++; commit({skipXp:true}); return true; }
+  const R=R_(), T={p:keys, h:hold||null, at:Date.now()}, cx=B.ctx||{kind:'wk', id:B.w};
+  if (cx.kind==='wk') ((R.n3 ||= {})[B.w] ||= {})[TODAY]=T; else ((R.n3f ||= {})[cx.kind+':'+cx.id] ||= {})[TODAY]=T;
+  _mVer++; if (cx.kind!=='wk'){ const A=finBoss3(cx.kind,cx.id); if (A.dead) finKill(cx.kind,cx.id); } commit({skipXp:true}); return true; }
 
 /* ---------- the fight screen (the approved v5 mock): boss on stage, intent bubble, base × mult plates, fanned hand, the arena's ledge ---------- */
 const F3PX={moon:['..###..','.##....','##.....','##.....','##.....','.##....','..###..'], heal:['..###..','..###..','#######','#######','#######','..###..','..###..'],
@@ -67,11 +72,11 @@ function f3Card(c, B, d){ const w=document.createElement('div'); w.className='c4
   w.dataset.key=c.key; w.dataset.p=n; w.setAttribute('aria-label',`${c.l}, ${T3N[c.t3]}, ${n}`); return w; }
 function f3Table(dir){ try { return NF4T(dir); } catch(e){ const c=document.createElement('canvas'); c.width=195; c.height=200; return c; } }
 function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt.classList.add('p3'); document.getElementById('f3')?.remove();
-  const d=TODAY, nI=Math.max(0,Math.min(6,daysBetween(B.m,d))), I=B.intent, hand=B.cards||[], held=(B.n3[addDays(d,-1)]||{}).h;
+  const d=TODAY, nN=B.fin?daysBetween(B.m,B.end)+1:7, nI=Math.max(0,Math.min(nN-1,daysBetween(B.m,d))), I=B.intent, hand=B.cards||[], held=(B.n3[addDays(d,-1)]||{}).h;
   F3={B, sel:[], hold:null, busy:false};
   const el=document.createElement('div'); el.id='f3'; el.className=(B.k==='leak'?'dC':'dA');
   el.innerHTML=`<div class="f3s"><div class="vig"></div>
-    <div class="nm"><b>${esc(String(B.n||'').toUpperCase())}</b><span>${esc(vPat(B.k)||B.t||'')}</span><div class="nt">${[0,1,2,3,4,5,6].map(i=>`<i class="${i<nI||(i===nI&&B.turned)?'done':i===nI?'on':''}">${f3Ico('moon',i===nI&&!B.turned?'#ffe08a':'#9a8cb8',10)}</i>`).join('')}<span class="nl">NIGHT ${nI+1} OF 7</span></div></div>
+    <div class="nm"><b>${esc(String(B.n||'').toUpperCase())}</b><span>${esc(vPat(B.k)||B.t||'')}</span><div class="nt">${(B.fin?[]:[0,1,2,3,4,5,6]).map(i=>`<i class="${i<nI||(i===nI&&B.turned)?'done':i===nI?'on':''}">${f3Ico('moon',i===nI&&!B.turned?'#ffe08a':'#9a8cb8',10)}</i>`).join('')}<span class="nl">NIGHT ${nI+1} OF ${nN}</span></div></div>
     ${I&&!B.turned?`<button class="int ${I.k}" onclick="f3Why()" aria-label="Tonight it will ${I.k}. A ${T3N[I.stop]} card stops it.">${I.k==='heal'?f3Ico('heal','#ff6a8a',18):f3Ico('shield','#7a8aa8',18)}<b>${I.k==='heal'?I.v:'½'}</b><img class="st3" src="${BADGES3['I'+I.stop]}" alt=""><s></s></button>`:''}
     <div class="hp4"><b class="v num">${Math.round(B.hp)}</b><div class="bar"><i class="hn" style="width:${B.hp/B.max*100}%"></i><i class="hpre"></i><b class="hdm"></b></div></div>
     <div class="tbl"></div>
@@ -83,7 +88,7 @@ function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt
       <button class="hold" onclick="f3HoldTap()" aria-label="Hold a card for tomorrow">${f3Ico('hand','#8a7aa8',12)}</button>
       <div class="plays"><i class="u"></i><i class="u"></i><i class="u"></i></div>
       <button class="end" onclick="f3End()">${B.turned||B.dead||!hand.length?'BACK':'END TURN'}</button></div>
-    ${B.dead?`<div class="ban4 stay"><b>BEATEN</b><span>${esc(vilShort(B).toUpperCase())} FELL · NEXT VILLAIN MONDAY</span></div>`:B.turned?`<div class="ban4 stay"><b>NIGHT ${nI+1} DONE</b><span>${B.left?`${B.left} NIGHT${B.left===1?'':'S'} LEFT · COME BACK TOMORROW`:'LAST NIGHT · SEE YOU MONDAY'}</span></div>`:!hand.length?`<div class="ban4 stay"><b>NO CARDS YET</b><span>EVERYTHING YOU LOG TODAY IS A CARD</span></div>`:''}
+    ${B.dead?`<div class="ban4 stay"><b>BEATEN</b><span>${esc(String(B.n||'').replace(/^The /,'').toUpperCase())} FELL${B.fin?' · A CHEST IS WAITING':' · NEXT VILLAIN MONDAY'}</span></div>`:B.turned?`<div class="ban4 stay"><b>NIGHT ${nI+1} DONE</b><span>${B.left?`${B.left} NIGHT${B.left===1?'':'S'} LEFT · COME BACK TOMORROW`:B.fin?'LAST NIGHT':'LAST NIGHT · SEE YOU MONDAY'}</span></div>`:!hand.length?`<div class="ban4 stay"><b>NO CARDS YET</b><span>${B.fin?'EVERY GOAL YOU HIT IS A CARD':'EVERYTHING YOU LOG TODAY IS A CARD'}</span></div>`:''}
     <button class="f3x" onclick="fightEnd()" aria-label="Close">✕</button></div>`;
   document.body.appendChild(el); F3.el=el; el.querySelector('.tbl').appendChild(f3Table(el.className==='dC'?'C':'A'));
   if (B.turned){ const t=B.n3[d], cs=(t.p||[]).map(k=>B.deck.find(c=>c.key===k)).filter(Boolean), s=p3Score(cs,d,p3Intent(B.w,d,B,B.max));   /* tonight's play stays on the table */
@@ -126,8 +131,9 @@ async function f3End(){ if (!F3||F3.busy) return; const B=F3.B; if (B.turned||B.
     const pp=document.createElement('b'); pp.className='pp4 big'; pp.textContent='−'+s.dmg; pp.style.left='290px'; pp.style.top='200px'; el.querySelector('.f3s').appendChild(pp);
     const hn=el.querySelector('.hn'); el.querySelector('.hpre').style.width='0%'; el.querySelector('.hdm').style.opacity=0; hn.style.width=(Math.max(0,B.hp-s.dmg)/B.max*100)+'%'; el.querySelector('.hp4 .v').textContent=Math.max(0,Math.round(B.hp-s.dmg));
     if (s.stop) el.querySelector('.int')?.classList.add('break'); try { hapHit(B.hp-s.dmg<=0?'kill':'hit'); } catch(e){} await wait(900); document.getElementById('bt')?.classList.remove('shk4'); }
-  const ok=p3Take(F3.sel, F3.hold); F3.busy=false; if (!ok) return toast('That night is already played');
-  fightStart(); }
+  const ok=p3Take(F3.sel, F3.hold, B); F3.busy=false; if (!ok) return toast('That night is already played');
+  f3Reopen(B); }
+function f3Reopen(B){ const cx=B.ctx||{kind:'wk'}; if (cx.kind==='sb') return seasonFight(cx.id); if (cx.kind==='yb') return yearFight(); fightStart(); }
 addEventListener('resize', ()=>{ try { f3Fit(); } catch(e){} });
 /* the seven type seals and effect icons (pixel art, drawn for the redesign) */
 const BADGES3={"Daction":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABUUlEQVR4Xo2UvUoDQRSFJ6tgkYCxUywSrPIagk2KoO12goWFD5InSGEh2KVds6KNIdj4DMFCYiHauUIsUoTIuXKGO7M3PweWZO/MfHPmzGWdW6PqTn2BZ928ijWBCz8/voPhg8M9ef+dFaV1QWEZgHrInuXvxdVZCehBgGgH3P2y1ZBF1+N3+b3pZR4MIN1tW0cDJAZQdKOBkDjSbizI9CkP9quddDyIrgJHSyH9voDyycSlwxefk3aVoBrfDvMQJwaEGtxn7rR9Lq+J7hHmAgGSd7t+UafZlBqPeVTb8mNgiCNLyEGOkaZ+GGDULSW6uXCk16Jwx/u7pbk6H7h5m879HDDEEUJms2kxoxiidfd4+5+RLuIWRl8/8lAWBG4YMhV0Nq8TvQE3Og+GqyFws7KzIUI0AIqdlBxBbAU6Q59YYi76olZ+RuLdLcDG2vTD9gdhWr1+hhyaGQAAAABJRU5ErkJggg==","Drest":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABTklEQVR4Xo2UP0sDQRTE10OwSOMJFiJWdpG0wcI2RQqJnyBIUvpZLFJYKmnszz+YIpVgIWlFu1QhpAgkNhZWyjyZZfZuvWTguMtm3+9m5z3OuRWqbG3/4Fq1byO2gYWz6TL4e28/td9f35+FumDhPwD1lD3bY/firAD0IEDUAd/eOO5Y0fD1xu7XV5kHA0h3m7GjAUIAdXR44t0ojDJH6oZOVIS8j1/8MmF0lWiBOvkYLe2iCOEac6IMpNkwC8uj9xA4A+Rt6Dzs/jFzrea57Ul0RpgLC/Kq1lNXazi7q8AIjlYm5kTI7s5BsD3R4dJjqZgPinnNFxO/BQxrP0KOtbRePbVjwoV2THU36P9lpIuEMQuI4bKL7BpDpoLJ1tmAUKSdu7xt+0KA4KZ0sgHEnOS7A+WdFBxBHAU6w5zExFy0UaWfkfzbY4C1te6H7RfZkKgeJHy6jQAAAABJRU5ErkJggg==","Dmoney":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABVUlEQVR4Xo2Uv0tCURTHb6+gwAaLhMRJ2psdGpqCpgJnQWgK/55wEgRn4RVREA0FDc0RbuIUCoo1GNUQxffI93LuD38ckKvvnft5n3vO8RmzIDLr2T98FuWtxBK4sf/27tzOF7bk9+fPR7DPuTALwLhJH+XrWe00AFoQINqAT9+t7MumQetF1sZFasEA0i6JHY0QAgjRNn6IkbbRkPbwIdhQzh06ZrRa05k+pD6+M6Pnrtkp7dkVcMAA0MeUo/ndQXIMAiiu0/TqOjUnx1VxSfSMsLB44vn2kZgg9Dq479jjMcAIiu3DdADyWpt2bbW44dxL9HChO5Pe0Gwe5CWJZtI9D/Lb+7YgMMQIReawMXzYLJPL2+a0RtoPXZg89aMwfRzYsMgMZ7LZTrSWRl/e/01DYDN3smmm7QCImQRGCI4CzTAnsWBddKPmvkb8OsQAS8eyL7Z//7XCJlTaSkQAAAAASUVORK5CYII=","Dmake":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABZElEQVR4XmNgIAC42QX+gzAhdYzYFMA0Pn/6HkVaUloQzP/68wOGPhQBXAbAwLYNB8HM5OwADAPhBoEMQXYBzPZ0O26wppmHvoLpuVM3wA0GGQhzHQs2r4EMgRmADmCuQQdMIAFk12AzBOaaL+cXwjHMdbDgQHERIUMYjvQwFK++x+Cgxo/dReixAwPILoEZ0huqBJfftGUDg79nApjPgpxGkMMFlyE8uZcxXAMyAxxG6ODWy+9gIVCYILsE2RAlkV8o2piQExfIFSBD9t/8B1cEChOQdzZffAsXAxly7w0bnA83A+S0FXMOgLOCj54QmP5/beP/IldpMA3LJiBaV5oLjEHsqIACePZB8RooscFcU5yfBXYhj2E8iktAAOQaWCDDANggkNOQExoobGCBDfIGDKMbsnH7AvwpG9kVMAALE3SXwADWTAvLT6B0gg2AXALzCVaDYACWttBtx2YA0YDYgg0AzcTNY6xrTaEAAAAASUVORK5CYII=","Dsocial":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABVUlEQVR4XmNgIAC42QX+gzAhdYzYFMA0Pn/6HkVaUloQzP/68wOGPhQBXAbAwLYNB8HM5OwADAPhBoEMQXYBzPZ0jUCwppk31oPpuVM3wA0GGQhzHRM2r8EMQTYABmCuwQpArvn05j8YwwIXRP8//B4vf8WcA/CIYEE2GeaSL3vuQ4SXv0Sw0fg8LooojgKHEcglIBrFoOUvsTufgYFh84P9DJF7Kxn8PRPAapZtmMDIhJxGYAFLKgCZgTWwYbZiAyDXYAMs0OgDew0WxTD/g8MKyYswL6EDkBlgF4HCBpbYHCUMwBgEwAZGisNdCAoXEFDiEYObtXH7AjAbxWugxLb/xQWwBLphyIbc+/IKHtAwgJKyYakWlOhgBsEMhrkE2RCQa/CmbJjLQIaAvAHzCjaXYLgIBGBJAeayTVsQ+QoZwMIFuRTAW4zAEhwMYDOAaEBswQYA80a6Ion1FF8AAAAASUVORK5CYII=","Dmind":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABW0lEQVR4XmNgIAC42QX+gzAhdYzYFMA0Pn/6HkVaUloQzP/68wOGPhQBXAbAwLYNB8HM5OwADAPhBoEMQXYBzHaV1CSwpjuz54HpuVM3wA0GGQhzHQs2r4EMgRkAAyKONnDXIBsGA0wgBrJrsBny4c4tFANhXgMZiBIRIM6nN//BsaOfUwSmicEr5hyAxyg4jECGgGhYuIDAjk+oMYYMPPggsefvmQCml22YwMiE7DRYuIAMWf6dAY5t2BjAmmFi6JaAzACHET6wUFyQgYcD4gIQGwTa12/G0MKEnLhgUYwM4l8ivIjMRgYgM8BhBHIaKAZgsQELI2w2g8DB+Dh4GG3cvgBsEEo6QjYMFqC4ACygYQAlZcMSGshlsAT45fFDFLN+3HkMNwTmGpACrCkb2WUcKrJgg0AGIEc5OsCaaWEu27QFka+QAcglIIAcUXiLEfRwwGYA0YDYgg0AESaytDPlfpgAAAAASUVORK5CYII=","Dwork":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABW0lEQVR4XpWUO0sDQRSFbxbBQotYGhv9B5aWWloE7dRGBAsLO8l/SGtjIShYhditrmhpRBB/hS9wbRSDj8JCVs5dz+ydZEzigcvsvL49c+fuivTRyHA5Q/RbVwot4Manx1dvenxiTPufX+2ufd7AXwDqNL7Qx/XNxS6gAwFiHfDtG0uTumn38E7b/Z3YgQGkuyh0NEAsgBDrJii4eXvONPC8tTqtLSJ7uXTBMbTNvZaGdxEE2YWE2DFAO2EEaY7gBC3z8pEmufO0KVJZLk5h+qOVqizMr+lcI94uRdYa8+Igv7CkUc+htm8ERjDZVknrVlZqV76zgCJbXPZ2qOrsVH5UOgoIjCHmxtYHBCeF6uHrFpGjswOdUxAFGIoMifyvvMqmK8DmZsrKuk/fPebNw7e7LbjpWdkAnl+3NSgALKRTwY+Wzo5Piu/KinmxF9XzN8KCo0KAgTXoj+0HduPNjua2DTMAAAAASUVORK5CYII=","Iaction":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAjklEQVR4XmNkQAPc7AL/0cVA4OvPD4wsyBIwhV/2bEZRz+PiC+bDFaMoXL4cLLn5wQOGyL3H4BqZQCxiFIIAWDEIgKze3N4ON8VXQQEshuwkRmSTYZqwOQPkQbDJIAZ6CCC7F0Me5O7/hw///5+V9X+Tl9d/EB89GFE8iB4C2GyEmwozDVfEYHgQq2lQAADtR1pQpmAnvwAAAABJRU5ErkJggg==","Irest":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAkUlEQVR4XmNgIAEwgtRyswv8R9bz9ecHDHGQGBNM0bVT78EYBmAGwMRAfCZkU+dO3IziKJDCy7sZ4BpYQLIwQXSgZSYIlgPRIAB3BjqAuRumEMQHm4wOQE4DScI0wACKyWZavigeAmmCYZAGRmRfgzwDArquqHaBnAKyBSU8QZ5BDpHepXFwXXDF2CIGBpDdDQDdkk8OC9U04wAAAABJRU5ErkJggg==","Imoney":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAi0lEQVR4XmNkgAJudoH/MDY6+PrzAyNIDEzAFK59fQBDYbCoA1gMpIERWeH0d7sY3py4yyBioQynM4Xc4BqYQLpAJmJTCNIIEofZiGEyOnix5xrDlewNYGEmmONBbgNZiQyQFcLUgQHI7SC849OF//4Puv6bz0kA83GGErIGbArBQYcMkE1CsZqmAACitlh//OzpQgAAAABJRU5ErkJggg==","Imake":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAjElEQVR4XmNkwAG42QX+o0sxYlMLU/jl/EK4NI9hPAMLumIUhUd6GIpX32NwUOMHK2NCVoxNYW+oEqblIIUg/P/axv//Z9n+L3KVBtMwcRQ/EKMQ7AxkXSA3gqzefPEt3PqvPz8gAgJmKtjqaxuxWw0zFaQYpBDZfdjCGW4qTCGuSAIBRmQTUNyGBQAAO9te4ZC9/IkAAAAASUVORK5CYII=","Isocial":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAhElEQVR4XmNkgAJudoH/MPbXnx8Y0fkgOSaQIEziy577YPXY+CAxFpAkTBHD8pcINggg8XlcFBnAimESKDSS+OYH+8E8JrggEQCuGKYbHSCLo/ga7PblL+HqQQoj91Zi2gkLlf+H3///n3Xj/yav6eAQQA5CFICsAZtCcGAjA2yRQRYAAJ/oTRSXaxwxAAAAAElFTkSuQmCC","Imind":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAbklEQVR4XmNgoBVgBBnMzS7wn5AFX39+YGSEKdzx6T1O9R58gmA5FhABUrj8O0LtVH4GBh4OQYb4lxADQPIgDUzoxi0UFwQrBAEQGwTa128G0xiKYaaBADIbBFDcDDMBHRyMj4MoJiU0CIUY+QAANqMllM+eXIYAAAAASUVORK5CYII=","Iwork":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAfElEQVR4XmNkQALc7AL/kfkg8PXnB0aYGJwBU/jl2Wa4eh4pX1QNIEUw/P/tYTgbJIbOZwFphZv2bAWKych8kC1gxWDwbAWc3nzgPoOvgyIKHwSY0D0EUhhZcoyBQSoCXQpTMchEsLNgNiEBuDNAJiJAO4apIMCILWzpDwCyjj7lBa+8vwAAAABJRU5ErkJggg==","Inoheal":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAu0lEQVR4XmNkQALc7AL/kfkg8PXnB8YDUgb/vd8+YGBBl/yy5wBciMfFgQGmEAQwFIPB8l0Mmx9cY9gqrMAAMhFmAws2q0GA78IFuEIQAKkDm4xsNcjUgxuWwRXC5EBOQjhj+S6IEx4gTPySXAV3EoqbQW70ZfjFwLN3G1gCpBAkhgJAbgHh/15RYBrMzur6v8krAc6HiTOBwvGLsxfCRKSgg4UCSA0IM4EEYFbDAIb1UMCI7CZcMQhTAwDqcGgKaeCTvQAAAABJRU5ErkJggg==","Ibig":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAiklEQVR4XmNkQAPc7AL/YUJff35gRJZmQubAFH65ORssjKwRBYAkQPj/g9X//2/SA9MwMZhCsMkoJl5qhshdasawgRGrQmSgV8vAo54KFgGbDHLj5jmlDJtPfUJRB+KDxGF+gJsMA2CJS81ghZHdH1A0syAHDzbfI8ujBB0hgFUxutthACWGCDkDABa7SrPEbzxXAAAAAElFTkSuQmCC","Ilink":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAUElEQVR4XmNgoBVg5GYX+E+s4Swghc+vLkBRL6mdgFWMAWTypzsb4KaD2CA8p1QDRQykDmwyCMA0rJpZwZA/6QXY5LB0BrAGkBgIkOTmoQgAYm0nr9HOvrQAAAAASUVORK5CYII="};
@@ -188,3 +194,23 @@ function NF4T(dir) { const W = 195, H = 200, cv = document.createElement('canvas
     }
     return cv; }
 
+
+/* ---------- b420: the season and year finales play the same nightly turn. A finale whose window opens on or after the start week uses it;
+   one already open keeps its old rules. Every goal you hit is a 10-point card of its area's type, a weekly kill joins as a 6-point ally;
+   HP is the number of cards it used to need × 10. ---------- */
+const SB3STOP={1:'action',2:'make',3:'rest',4:'money'};
+function finWin(kind,id){ if (kind==='sb'){ const [,end]=qBounds(id); return [addDays(end,-6), addDays(end,14)]; } return [id+'-'+RULES.yearWin[0], (+id+1)+'-'+RULES.yearWin[1]]; }
+function finP3(kind,id){ try { return finWin(kind,id)[0]>=weekMonday(p3From()); } catch(e){ return false; } }
+function finKill(kind,id){ const R=R_(); if (kind==='sb'){ if (R.sboss?.[id]) return; const SB=seasonBoss(id); (R.sboss ||= {})[id]=TODAY; chestGive('sb:'+id, SB.n, SB.lv>1?3:2); try { sprPlay('hype'); } catch(e){} toast(`💀 ${String(SB.n).replace(/^The /,'')} falls · legendary card + chest`); }
+  else { if ((R.yboss||{})[id]) return; const Y=yearBoss(id); (R.yboss ||= {})[id]=TODAY; chestGive('yb:'+id, Y.n, 3); try { sprPlay('hype'); } catch(e){} toast(`💀 ${String(Y.n).replace(/^The /,'')} falls · +${RULES.yrXP} XP`); } _mVer++; }
+function finBoss3(kind,id){ return rpgC('fin3:'+kind+id,()=>{ const [m,end]=finWin(kind,id), N=((R_().n3f||{})[kind+':'+id])||{}, deck=[], by={}, add=c=>{ c.nofade=1; c.d=m; c.rar=c.rar||'E'; c.t3=c.t3||c3Type(c); deck.push(c); by[c.key]=c; };
+  let V, need, nm, sub, dead0;
+  if (kind==='sb'){ const SB=seasonBoss(id), [a,b]=qBounds(id), n=+id.slice(-1);
+    for (const o of S.quarters?.[id]?.objectives||[]) for (const k of o.krs||[]) if (+k.target>0 && krHit(k)) add({key:'s|'+k.id, l:k.text, area:areaOfTrack(o.track), dmg:RULES.finP, kind:'goal'});
+    try { for (const W of wkKills(a<WEEKLY_START?WEEKLY_START:a, b)) add({key:'s|wb-'+W.w, l:vilShort(W)+' beaten', area:W.area||'MIND', dmg:RULES.finAlly, kind:'ally'}); } catch(e){}
+    V={k:sbKey(id), stop:SB3STOP[n]||'rest'}; need=Math.max(1,SB.need); nm=SB.n; sub='The season boss'; dead0=!!R_().sboss?.[id]; }
+  else { const Y=yearBoss(id); for (const c of Y.deck) add({key:'y|'+c.id, l:c.text, area:/^sq-/.test(c.id)?'MODEL':/^ms-/.test(c.id)?'CONTENT':'MIND', dmg:/^sq-/.test(c.id)?RULES.finAlly:RULES.finP, kind:'goal'});
+    V={k:'oldyear', stop:'mind'}; need=Math.max(1,Y.need); nm=Y.n; sub='The last boss of the year'; dead0=!!(R_().yboss||{})[id]; }
+  const max=need*RULES.finP, r=p3Run(kind+id, m, end, V, max, by, N), live=m<=TODAY&&TODAY<=end, dead=dead0||!!r.killedOn;
+  const B={...V, n:nm, t:sub, ctx:{kind,id}, P3:true, fin:true, w:kind+id, m, end, deck, n3:N, max, hp:dead?0:r.hp, pct:(dead?0:r.hp)/max, dead, killedOn:r.killedOn, heals:r.heals, plays:r.plays, live, left:daysBetween(TODAY,end)};
+  B.intent=live&&!dead?p3Intent(B.w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p); B.cards=live&&!dead&&!B.turned?p3Draw(B,TODAY):[]; return B; }); }
