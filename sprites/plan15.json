@@ -363,5 +363,101 @@
   "id": "cart_outreach",
   "kind": "art",
   "desc": "pixel art illustration, a paper plane letter flying toward a distant city skyline, bold, hopeful, card art"
+ },
+ {
+  "id": "rl_hearth",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game relic icon, thick dark outline, bold readable silhouette, glowing magical item, centered, single object, a warm glowing hearth stone with an ember inside"
+ },
+ {
+  "id": "rl_seed",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game relic icon, thick dark outline, bold readable silhouette, glowing magical item, centered, single object, a small leather seed pouch with a green sprout growing out"
+ },
+ {
+  "id": "rl_sundial",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game relic icon, thick dark outline, bold readable silhouette, glowing magical item, centered, single object, a small brass sundial with a bright sun glint"
+ },
+ {
+  "id": "rl_seal",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game relic icon, thick dark outline, bold readable silhouette, glowing magical item, centered, single object, a red wax seal stamp with a gold coin emblem"
+ },
+ {
+  "id": "rl_belt",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game relic icon, thick dark outline, bold readable silhouette, glowing magical item, centered, single object, a heavy iron lifting belt with a glowing buckle"
+ },
+ {
+  "id": "rl_quill",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game relic icon, thick dark outline, bold readable silhouette, glowing magical item, centered, single object, a feather quill with a tiny lantern glowing at its tip"
+ },
+ {
+  "id": "rl_purse",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game relic icon, thick dark outline, bold readable silhouette, glowing magical item, centered, single object, an iron bound coin purse with a lock"
+ },
+ {
+  "id": "rl_spot",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game relic icon, thick dark outline, bold readable silhouette, glowing magical item, centered, single object, a brass stage spotlight shining a beam"
+ },
+ {
+  "id": "rl_banner",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game relic icon, thick dark outline, bold readable silhouette, glowing magical item, centered, single object, a small red banner on a pole with a gold star"
+ },
+ {
+  "id": "rl_ember",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game relic icon, thick dark outline, bold readable silhouette, glowing magical item, centered, single object, a single floating ember spark in a tiny glass orb"
+ },
+ {
+  "id": "rl_twin",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game relic icon, thick dark outline, bold readable silhouette, glowing magical item, centered, single object, two small lanterns joined by a chain"
+ },
+ {
+  "id": "rl_lamp",
+  "kind": "image",
+  "w": 32,
+  "h": 32,
+  "nobg": true,
+  "desc": "chunky pixel art game relic icon, thick dark outline, bold readable silhouette, glowing magical item, centered, single object, an ornate keeper's lamp with a blue eye shaped flame"
  }
 ]
