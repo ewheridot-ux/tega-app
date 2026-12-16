@@ -1,3 +1,8 @@
-balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":952.05,"total":2719.5}}
-anim st_keeper_idle 9
-balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":951.0,"total":2719.5}}
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":951.0,"total":2719.5}}
+art cart_run (64, 64) 1
+art cart_yoga (64, 64) 1
+art cart_read (64, 64) 1
+art cart_budget (64, 64) 1
+art cart_call (64, 64) 1
+art cart_outreach (64, 64) 1
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":921.0,"total":2719.5}}
