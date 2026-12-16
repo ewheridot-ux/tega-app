@@ -1,5 +1,14 @@
-balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1111.05,"total":2719.5}}
-scene map_k1 (200, 256) 1
-scene map_k2 (200, 256) 1
-scene area_gym (200, 400) 1
-balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1076.05,"total":2719.5}}
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1076.05,"total":2719.5}}
+scene place_shop (200, 400) 1
+scene place_hall (200, 400) 1
+image ic_sushi (32, 32) 1
+image ic_sneaker (32, 32) 1
+image ic_spa (32, 32) 1
+image ic_ticket (32, 32) 1
+image ic_coffee (32, 32) 1
+image ic_gamepad (32, 32) 1
+image ic_scroll (32, 32) 1
+image ic_banner (32, 32) 1
+image ic_frame (32, 32) 1
+image ic_star (32, 32) 1
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":1036.05,"total":2719.5}}
