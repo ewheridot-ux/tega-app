@@ -310,5 +310,21 @@
   "w": 128,
   "h": 96,
   "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, a walled fortress city with banners and crowds and glowing streets at dusk"
+ },
+ {
+  "id": "st_keeper_face",
+  "kind": "image",
+  "w": 64,
+  "h": 64,
+  "nobg": true,
+  "desc": "pixel art RPG dialogue portrait, 16-bit JRPG style, thick dark outline, head and shoulders bust, a mysterious figure in a deep blue hood, face in shadow with only a warm glint of light on the chin and two faint kind eyes, a glowing lantern held up beside the face lighting it orange, detailed"
+ },
+ {
+  "id": "st_fog2",
+  "kind": "image",
+  "w": 64,
+  "h": 64,
+  "nobg": true,
+  "desc": "pixel art game monster, 16-bit JRPG style, thick dark outline, a looming wraith made of cold grey blue fog, tall hunched shape with long trailing tendrils, hollow glowing pale cyan eyes, a wide shadowy mouth, menacing, frost crystals in its mist"
  }
 ]
