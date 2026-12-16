@@ -1,7 +1,7 @@
-balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":909.0,"total":2719.5}}
-art rl_belt2 (32, 32) 1
-art rl_sundial2 (32, 32) 1
-art rl_purse2 (32, 32) 1
-art rl_spot2 (32, 32) 1
-art rl_quill2 (32, 32) 1
-balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":884.0,"total":2719.5}}
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":884.0,"total":2719.5}}
+scene area_mind (200, 400) 1
+scene area_money (200, 400) 1
+scene area_craft (200, 400) 1
+scene area_work (200, 400) 1
+scene area_social (200, 400) 1
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":809.0,"total":2719.5}}
