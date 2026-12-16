@@ -262,6 +262,10 @@
    "anchor": "/* ===================== b422: redesign stage 3"
   },
   {
+   "file": "js/346-map.js",
+   "anchor": "/* ===================== b423: redesign stage 4"
+  },
+  {
    "file": "js/340-yoga-body.js",
    "anchor": "/* ===================== b230: night yoga \u00b7 body weight trend \u00b7 weekly sets per muscle \u00b7 ARISE weekly dungeon ===================== */"
   },
@@ -332,6 +336,10 @@
   {
    "file": "art/pxc.js",
    "out": "art/pxc.js"
+  },
+  {
+   "file": "art/pxm.js",
+   "out": "art/pxm.js"
   }
  ]
 }

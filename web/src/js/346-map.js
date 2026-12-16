@@ -1,0 +1,76 @@
+/* ===================== b423: redesign stage 4 — the Map as a kingdom, and each area's own scene.
+   Six universal districts (Body, Mind, Money, Work, Craft, Social) hold your own areas under your own names: a flag over each with its level
+   and this season's progress, this week's villain lurking in its district, you where you last logged, and the season under the map.
+   Tap a flag (or an area page) for that area's scene: back to the Map, level and progress, its one action, this season's goals in that area
+   and its cards. The area's full page continues below. ===================== */
+const DIST=[
+  {k:'work', u:'Work', x:66, y:30, base:'#a8343c', art:'area_work', ic:'ic_swords'},
+  {k:'mind', u:'Mind', x:156, y:44, base:'#1f6f96', art:'area_mind', ic:'ic_deck'},
+  {k:'body', u:'Body', x:36, y:104, base:'#b8641e', art:'area_gym', ic:'ic_swords'},
+  {k:'money', u:'Money', x:162, y:116, base:'#2a8650', art:'area_money', ic:'ic_coin'},
+  {k:'craft', u:'Craft', x:52, y:200, base:'#8a3a8a', art:'area_craft', ic:'ic_talk'},
+  {k:'social', u:'Social', x:130, y:196, base:'#b04a7a', art:'area_social', ic:'ic_talk'}];
+const AREA_DIST={MODEL:'work', SOCIAL:'social', MIND:'mind', BODY:'body', MONEY:'money', CONTENT:'craft', DATUM:'craft'};
+function distOf(a){ return DIST.find(d=>d.k===(AREA_DIST[a]||'mind'))||DIST[1]; }
+function areaShort(a){ const A=AREAS.find(x=>x.k===a); return String(A?A.n:a).split(/[\s&·]/)[0].toUpperCase().slice(0,8); }
+function areaSeason(a){ const L=[]; for (const o of S.quarters?.[THIS_Q]?.objectives||[]) if (areaOfTrack(o.track)===a) for (const k of o.krs||[]) if (+k.target>0) L.push({n:String(k.text||'').toUpperCase().slice(0,16), now:Math.min(+k.target, +(k.current||0)), of:+k.target}); return L; }
+function mapHtml(){ return `<div class="camp mapz" id="mapz" aria-label="Map of your areas"></div>`; }
+function areaHtml(v){ return `<div class="camp areaz" id="areaz" data-a="${AREA_VIEW[v]}" aria-label="${esc(areaShort(AREA_VIEW[v]))}"></div>`; }
+const MAPZ=(()=>{
+  let el;
+  const K=()=>CAMP.kit;
+  const place=(n,x,y,cls)=>{ const s2=K().S; n.style.position='absolute'; n.style.left=x*s2+'px'; n.style.top=y*s2+'px'; if (cls) n.className=cls; el.appendChild(n); return n; };
+  const host=(id,h)=>{ const H=document.getElementById(id); if (!H) return null; H.innerHTML=''; const k=Math.min(1.4,innerWidth/390); el=document.createElement('div'); el.className='cz'; el.style.transform=`scale(${k})`; H.style.height=(h*K().S*k)+'px'; H.appendChild(el); return H; };
+  const art=k=>(window.PXC||{})[k]||(window.PXK||{})[k];
+  async function topBar(){ const {cv,btn,px,t5,PAL,OUT,load}=K(), A=window.PXC||{}, lv=levelFor(computeXP()), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:Math.max(0,Math.min(1,(computeXP()-lo)/Math.max(1,hi-lo))), gold=(()=>{ try { return goldNow(); } catch(e){ return 0; } })();
+    const top=cv(187,24), t=top.getContext('2d'); btn(t,22,3,70,18,PAL.plum); t5(t,String(ME.name||'Tega').toUpperCase().slice(0,10),28,5,'#fff',OUT); px(t,28,14,58,4,OUT); px(t,29,15,56,2,'#1a1028'); px(t,29,15,Math.round(56*pct),2,'#6aa8ff');
+    px(t,1,0,22,20,OUT); px(t,0,1,24,18,OUT); for (let y=0;y<6;y++) px(t,2+y,18+y,20-2*y,1,OUT); for (let y=1;y<19;y++) px(t,1,y,22,1,y<4?'#8ac0ff':'#3a7ad8'); for (let y=0;y<5;y++) px(t,3+y,19+y,18-2*y,1,'#2a5ab8'); const ls=String(lv); t5(t,ls,12-(K().w5(ls)/2|0),7,'#fff',OUT);
+    btn(t,100,3,56,18,PAL.plum); if (A.ic_coin) t.drawImage(await load(A.ic_coin),0,0,32,32,102,4,16,16); t5(t,gold>=10000?Math.round(gold/1000)+'K':gold.toLocaleString('en-US'),120,8,'#ffe08a',OUT);
+    btn(t,158,3,12,18,'#3fbf5f',2); px(t,163,7,2,8,'#fff'); px(t,160,10,8,2,'#fff'); btn(t,171,3,16,18,PAL.plum); ['..#.#..','.#####.','##...##','.#.#.#.','##...##','.#####.','..#.#..'].forEach((r,y)=>[...r].forEach((ch,x)=>{ if (ch==='#') px(t,175+x,7+y,1,1,'#d8d0e8'); }));
+    const p=place(top,4,2,'z-top'); p.onclick=e=>{ const x=(e.offsetX/K().S)|0; if (x<96) charGo('overview'); else if (x<156) shopOpen(); else if (x<170) openQuick(); else { stMode='settings'; setTab='app'; go('evolve'); } }; }
+  /* the kingdom */
+  async function mountMap(){ if (!host('mapz',300)) return; const {cv,btn,px,t3,t5,w3,w5,load,OUT,PAL}=K(), A=window.PXC||{};
+    const base=cv(195,300), g=base.getContext('2d'); px(g,0,0,195,300,OUT); const mk=art('map_k1'); if (mk) g.drawImage(await load(mk),-3,24);
+    const vg=g.createLinearGradient(0,0,0,300); vg.addColorStop(0,'#0b0710'); vg.addColorStop(.08,'#0b0710'); vg.addColorStop(.12,'#0b071000'); vg.addColorStop(.86,'#0b071000'); vg.addColorStop(.9,'#0b0710'); g.fillStyle=vg; g.fillRect(0,0,195,300); place(base,0,0,'z-bg');
+    const B=(()=>{ try { return wkBoss(); } catch(e){ return {none:1}; } })(), last=(()=>{ let best=null; for (const e of actionsIn(addDays(TODAY,-14),TODAY)) if (!best||e.d>=best.d) best=e; return best; })();
+    const byD={}; for (const [v,a] of Object.entries(AREA_VIEW)){ const I=areaInfo(a); if (!I) continue; (byD[AREA_DIST[a]] ||= []).push({v,a,I}); }
+    for (const D of DIST){ const L=byD[D.k]||[]; L.forEach(async(o,i)=>{ const nm=areaShort(o.a), fw=Math.max(w5(nm),26)+10, c=cv(fw+6,26), f=c.getContext('2d'), S0=areaSeason(o.a), p=S0.length?S0.reduce((s,k)=>s+k.now/k.of,0)/S0.length:(o.I.toNext>0?1-o.I.toNext/Math.max(1,(AREA_STEPS[o.I.lvl]||1)-(AREA_STEPS[o.I.lvl-1]||0)):1);
+      btn(f,0,0,fw,19,D.base,2); t5(f,nm,5,3,'#fff',OUT); t3(f,'LV '+o.I.lvl,5,12,'#ffe9a6'); px(f,22,13,fw-27,3,OUT); px(f,23,14,fw-29,1,'#2a1e40'); px(f,23,14,Math.round((fw-29)*Math.max(0,Math.min(1,p))),1,'#ffe9a6'); px(f,(fw/2|0)-1,19,3,2,OUT); px(f,fw/2|0,21,1,4,OUT);
+      const fp=place(c,Math.max(1,Math.min(193-fw-6,D.x-3-fw/2+(i?fw*.55:0)|0)),24+D.y-30+(i?16:0),'z-flag'); fp.setAttribute('role','button'); fp.setAttribute('aria-label',`${o.I.n}, level ${o.I.lvl}`); fp.onclick=()=>go(o.v); }); }
+    // this week's villain lurks in its district
+    if (!B.none&&!B.dead){ const sp=BOSS_SPR[B.k]||B.k, st=PXW[sp+'_still']||PXW[sp+'_idle']; if (st){ const bi=await load(st.src), D=distOf(B.area), bc=cv(26,30), b2=bc.getContext('2d'); b2.imageSmoothingEnabled=false; b2.drawImage(bi,0,0,bi.width/(st.n||1),bi.height,1,0,24,24);
+      const d=b2.getImageData(0,0,26,30); for (let i=0;i<d.data.length;i+=4) if (d.data[i+3]>40){ d.data[i]=24; d.data[i+1]=14; d.data[i+2]=34; d.data[i+3]=255; } b2.putImageData(d,0,0); px(b2,9,9,2,1,'#ff3a5a'); px(b2,15,9,2,1,'#ff3a5a'); px(b2,2,25,22,4,OUT); px(b2,3,26,20,2,'#3a0e18'); px(b2,3,26,Math.round(20*B.hp/Math.max(1,B.max)),2,'#e8344c');
+      const bp=place(bc,Math.min(165,D.x+14),24+D.y+8,'z-boss'); bp.setAttribute('role','button'); bp.setAttribute('aria-label',`${vilShort(B)} is here`); bp.onclick=()=>vsFight(); } }
+    // you, where you last logged
+    try { const sp=PXW.me_side||PXW.me_walk, D=distOf(last?last.area:'BODY'); if (sp){ const im=await load(sp.src), fw=sp.w||im.height, f=document.createElement('canvas'); f.width=fw; f.height=im.height; f.getContext('2d').drawImage(im,0,0,fw,im.height,0,0,fw,im.height);
+      const L=K().lit(f), hc=document.createElement('canvas'); hc.width=L.width; hc.height=L.height; hc.getContext('2d').drawImage(L,0,0); hc.className='z-me'; hc.style.cssText=`position:absolute;left:${(D.x-14)*K().S}px;top:${(24+D.y-2)*K().S}px;width:${L.width*1.2}px;height:${L.height*1.2}px;image-rendering:pixelated`; el.appendChild(hc); } } catch(e){}
+    // the season, under the map
+    const sn=+THIS_Q.slice(-1), SS=[null,['FROST','ic_snow','#3a7ab0'],['BLOOM','ic_snow','#3f8a4a'],['HEAT','ic_fire','#b8641e'],['HARVEST','ic_fire','#8a5a1a']][sn]||['SEASON','ic_snow','#3a7ab0'], dl=daysBetween(TODAY,qBounds(THIS_Q)[1]);
+    let hit=0, all=0; for (const o of S.quarters?.[THIS_Q]?.objectives||[]) for (const k of o.krs||[]) if (+k.target>0){ all++; if (krHit(k)) hit++; }
+    const SB=(()=>{ try { return seasonBoss(THIS_Q); } catch(e){ return null; } })(), sp2=cv(187,50), s=sp2.getContext('2d'); btn(s,0,0,187,50,SS[2]); if (A[SS[1]]) s.drawImage(await load(A[SS[1]]),3,3,32,32,4,6,32,32);
+    t5(s,SS[0]+' SEASON',40,5,'#fff',OUT); btn(s,128,3,24,11,'#0b1a2a',2); t3(s,dl+'D',132,6,'#d8f4ff'); t3(s,'KEY RESULTS',40,17,'#d8f4ff'); px(s,40,24,106,6,OUT); px(s,41,25,104,4,'#0b1a2a'); px(s,41,25,Math.round(104*(all?hit/all:0)),4,'#8ad8ff'); t3(s,hit+'/'+all,150,25,'#fff',OUT);
+    if (SB){ const nm=String(SB.n||'').replace(/^The /,'').toUpperCase().slice(0,12); t3(s,nm,40,35,'#ffb0c0'); px(s,88,36,58,4,OUT); px(s,89,37,56,2,'#3a0e18'); px(s,89,37,Math.round(56*(SB.dead?0:SB.pct!=null?SB.pct:1)),2,'#e8344c'); }
+    btn(s,152,34,32,12,'#ffbe3a',2); t3(s,'GOALS',156,37,'#2a1405'); const spp=place(sp2,4,246,'z-season'); spp.setAttribute('role','button'); spp.setAttribute('aria-label','This season: goals'); spp.onclick=()=>go('quarter');
+    await topBar(); }
+  /* an area's scene */
+  async function mountArea(){ const H=document.getElementById('areaz'); if (!H) return; const a=H.dataset.a, D=distOf(a), I=areaInfo(a); if (!I||!host('areaz',260)) return; const {cv,btn,px,t3,t5,w5,load,OUT,PAL}=K(), A=window.PXC||{};
+    const base=cv(195,260), g=base.getContext('2d'); px(g,0,0,195,260,OUT); const ar=art(D.art); if (ar) g.drawImage(await load(ar),-3,-60);
+    const vg=g.createLinearGradient(0,0,0,260); vg.addColorStop(0,'#0b0710d0'); vg.addColorStop(.18,'#0b071000'); vg.addColorStop(.55,'#0b071000'); vg.addColorStop(.7,'#0b0710a0'); vg.addColorStop(1,'#0b0710'); g.fillStyle=vg; g.fillRect(0,0,195,260); place(base,0,0,'z-bg');
+    try { const sp=PXW.me_side||PXW.me_walk; if (sp){ const im=await load(sp.src), fw=sp.w||im.height, f=document.createElement('canvas'); f.width=fw; f.height=im.height; f.getContext('2d').drawImage(im,0,0,fw,im.height,0,0,fw,im.height);
+      const L=K().lit(f), sc=3, hc=document.createElement('canvas'); hc.width=L.width; hc.height=L.height; hc.getContext('2d').drawImage(L,0,0); hc.className='z-hero'; hc.style.cssText=`position:absolute;left:${200-L.width*sc/2|0}px;top:${300-L.height*sc|0}px;width:${L.width*sc}px;height:${L.height*sc}px;image-rendering:pixelated`; el.appendChild(hc); } } catch(e){}
+    const toN=I.toNext>0?1-I.toNext/Math.max(1,(AREA_STEPS[I.lvl]||1)-(AREA_STEPS[I.lvl-1]||0)):1, nm=areaShort(a), act=a==='BODY'?['TRAIN','TODAY']:['LOG','AN ACTION'];
+    const hd=cv(187,34), h=hd.getContext('2d'); btn(h,0,0,187,34,D.base); btn(h,3,3,16,16,'#0b071060',2); [[9,6],[8,7],[7,8],[8,9],[9,10]].forEach(([x,y])=>px(h,x,y+1,4,1,'#fff'));
+    if (A[D.ic]) h.drawImage(await load(A[D.ic]),0,0,32,32,22,1,20,20); t5(h,nm,44,4,'#fff',OUT); const lx=44+w5(nm)+4; btn(h,lx,3,24,11,'#0b0710',2); t3(h,'LV '+I.lvl,lx+4,6,'#ffe9a6');
+    t3(h,'TO LV '+(I.lvl+1),6,24,'#ffe0c0'); px(h,36,23,60,6,OUT); px(h,37,24,58,4,'#0b071080'); px(h,37,24,Math.round(58*toN),4,'#ffd36b'); t3(h,Math.round(toN*100)+'%',99,24,'#fff',OUT);
+    btn(h,120,4,64,26,'#ffbe3a',4); t5(h,act[0],152-(w5(act[0])/2|0),7,'#fff',OUT); t3(h,act[1],152-(K().w3(act[1])/2|0),18,'#4a2008');
+    const hp=place(hd,4,4,'z-hd'); hp.onclick=e=>{ const x=(e.offsetX/K().S)|0; if (x<20) return go('map'); if (x>=120){ if (a==='BODY') document.getElementById('view')?.scrollIntoView({behavior:'smooth'}); else openQuick(); } };
+    const L=areaSeason(a).slice(0,3), kr=cv(187,14+Math.max(1,L.length)*10), k=kr.getContext('2d'); btn(k,0,0,187,kr.height,PAL.plum); t5(k,'THIS SEASON',6,4,'#fff',OUT);
+    if (!L.length) t3(k,'NO GOALS HERE THIS SEASON',72,6,'#c8b8e0'); L.forEach((r,i)=>{ const y=16+i*10; t3(k,r.n,6,y,'#f4ead8'); px(k,72,y-1,68,6,OUT); px(k,73,y,66,4,'#1a1028'); px(k,73,y,Math.round(66*r.now/Math.max(1,r.of)),4,T3C[T3AREA[a]||'mind']); t3(k,r.now+'/'+r.of,144,y,'#fff',OUT); });
+    place(kr,4,150-Math.max(0,L.length-1)*10,'z-kr');
+    const cards=deckKinds().filter(d=>d.area===a).slice(0,4), lab=cv(120,10), l=lab.getContext('2d'); t5(l,nm+' CARDS',1,1,'#fff',OUT); place(lab,6,184,'z-lab');
+    for (let i=0;i<cards.length;i++){ const d=cards[i], c=await K().card({id:d.k, l:String(d.l).replace(/^(Top 3|Weekly) · /,'').slice(0,10), p:Math.round((d.dmg||RULES.dailyP)*(1+DK_UP*(d.ups||0))), suit:d.t3, art:cartOf({l:d.l, area:d.area, kind:d.kind}), pair:T3PAIR[d.t3]}, d.last===TODAY); place(c,2+i*48,194,'z-card'); }
+    if (!cards.length){ const c=cv(180,20), q=c.getContext('2d'); t3(q,'LOG SOMETHING HERE AND IT BECOMES A CARD',2,6,'#c8b8e0',OUT); place(c,6,200,'z-none'); } }
+  return { mountMap, mountArea };
+})();
+function mapMount(){ try { MAPZ.mountMap(); } catch(e){ console.warn('map', e); } }
+function areaMount(){ try { MAPZ.mountArea(); } catch(e){ console.warn('area', e); } }
