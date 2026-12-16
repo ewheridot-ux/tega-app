@@ -534,5 +534,26 @@
   "w": 200,
   "h": 400,
   "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view a cozy town plaza at dusk, string lights between houses, a tavern with warm windows, benches and a well, open cobblestone floor in the lower half"
+ },
+ {
+  "id": "st_bloom",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view of a village lane in spring at dawn, blossoming trees, petals in the air, unlit lanterns along the path, one warm lit lantern in the lower middle, soft pink sky in the top third"
+ },
+ {
+  "id": "st_heat",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view of a dusty town square in high summer at dusk, heat haze, cracked fountain, sun-faded banners, unlit lanterns, one warm lit lantern in the lower middle, orange sky in the top third"
+ },
+ {
+  "id": "st_harvest",
+  "kind": "scene",
+  "w": 200,
+  "h": 400,
+  "desc": "pixel art JRPG background, 16-bit era, detailed, rich lighting, no characters, no text, no UI, tall portrait view of a farm road in autumn at night, golden fields and pumpkins, falling leaves, unlit lanterns along a fence, one warm lit lantern in the lower middle, big harvest moon in the top third"
  }
 ]
