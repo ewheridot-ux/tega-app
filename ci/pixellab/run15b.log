@@ -1,5 +1,9 @@
-balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":764.0,"total":2719.5}}
-image ic_bloom (32, 32) 1
-image ic_harvest (32, 32) 1
-image map_social (64, 64) 1
-balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":761.0,"total":2719.5}}
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":761.0,"total":2719.5}}
+art cart_newyear (64, 64) 1
+art cart_valentine (64, 64) 1
+art cart_july4 (64, 64) 1
+art cart_halloween (64, 64) 1
+art cart_thanks (64, 64) 1
+art cart_xmas (64, 64) 1
+art cart_bday (64, 64) 1
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":726.0,"total":2719.5}}
