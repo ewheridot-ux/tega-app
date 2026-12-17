@@ -1,8 +1,8 @@
 /* ===================== b425: redesign stage 6 — Market and Hall as places. Each opens with its painted room (the approved mocks): the same top bar
    as Camp, the place's tabs, and the things you came for up front — Market: your next real reward and six rewards you can buy; Hall: your best card,
    title and banners on display, and your cards. The full shop and trophy room continue below. ===================== */
-function marketHtml(){ return `<div class="camp mkz" id="mkz" aria-label="Market"></div>`; }
-function hallHtml(){ return `<div class="camp hlz" id="hlz" aria-label="Hall"></div>`; }
+function marketHtml(){ return `<div class="camp mkz" id="mkz" style="height:${sceneH(300)}px" aria-label="Market"></div>`; }
+function hallHtml(){ return `<div class="camp hlz" id="hlz" style="height:${sceneH(300)}px" aria-label="Hall"></div>`; }
 const MK_IC=[[/coffee|latte|cafe/i,'ic_coffee'],[/sushi|dinner|takeout|food|meal|pizza/i,'ic_sushi'],[/game|switch|steam/i,'ic_gamepad'],[/spa|massage|facial/i,'ic_spa'],[/sneaker|shoe|clothes|fit/i,'ic_sneaker'],[/movie|ticket|concert|show/i,'ic_ticket'],[/book|course|class/i,'ic_scroll'],[/frame|art|print/i,'ic_frame']];
 function mkWrap(s,max,w){ const out=['']; let i=0; for (const wd of s.split(/\s+/)){ const t=out[i]?out[i]+' '+wd:wd; if (w(t)<=max){ out[i]=t; continue; } if (i===1||!out[0]){ let c=out[i]||wd; while (c.length>1&&w(c+'.')>max) c=c.slice(0,-1); out[i]=c+(c!==t?'.':''); return out; } i=1; out[1]=wd; } return out.filter(Boolean); }   // b428: two lines, cut with a dot only if still too long
 function mkIcon(n){ for (const [re,k] of MK_IC) if (re.test(n)) return k; return 'ic_star'; }

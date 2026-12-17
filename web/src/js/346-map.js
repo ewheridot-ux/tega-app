@@ -14,13 +14,16 @@ const AREA_DIST={MODEL:'work', SOCIAL:'social', MIND:'mind', BODY:'body', MONEY:
 function distOf(a){ return DIST.find(d=>d.k===(AREA_DIST[a]||'mind'))||DIST[1]; }
 function areaShort(a){ return String(areaName(a)).split(/[\s&·]/)[0].toUpperCase().slice(0,8); }
 function areaSeason(a){ const L=[]; for (const o of S.quarters?.[THIS_Q]?.objectives||[]) if (areaOfTrack(o.track)===a) for (const k of o.krs||[]) if (+k.target>0) L.push({n:String(k.text||'').toUpperCase().slice(0,16), now:Math.min(+k.target, +(k.current||0)), of:+k.target}); return L; }
-function mapHtml(){ return `<div class="camp mapz" id="mapz" aria-label="Map of your areas"></div>`; }
-function areaHtml(v){ return `<div class="camp areaz" id="areaz" data-a="${AREA_VIEW[v]}" aria-label="${esc(areaShort(AREA_VIEW[v]))}"></div>`; }
+/* a scene's height is known before its art loads, so the placeholder takes it at render time — the page below never moves (CI scroll anchoring jumped by the scene's height) */
+function sceneS(){ try { return CAMP.kit.S; } catch(e){ return 2; } }
+function sceneH(h){ const S=sceneS(), k=Math.min(1.4,innerWidth/390,Math.max(.62,innerHeight*.78/(h*S))); return h*S*k; }
+function mapHtml(){ return `<div class="camp mapz" id="mapz" style="height:${sceneH(300)}px" aria-label="Map of your areas"></div>`; }
+function areaHtml(v){ return `<div class="camp areaz" id="areaz" style="height:${sceneH(260)}px" data-a="${AREA_VIEW[v]}" aria-label="${esc(areaShort(AREA_VIEW[v]))}"></div>`; }
 const MAPZ=(()=>{
   let el;
   const K=()=>CAMP.kit;
   const place=(n,x,y,cls)=>{ const s2=K().S; n.style.position='absolute'; n.style.left=x*s2+'px'; n.style.top=y*s2+'px'; if (cls) n.className=cls; el.appendChild(n); return n; };
-  const host=(id,h)=>{ const H=document.getElementById(id); if (!H) return null; H.innerHTML=''; const k=Math.min(1.4,innerWidth/390,Math.max(.62,innerHeight*.78/(h*K().S))); el=document.createElement('div'); el.className='cz'; el.style.transform=`scale(${k})`; el.style.left=Math.max(0,(innerWidth-390*k)/2|0)+'px';   /* b428: on a short phone the scene shrinks (centred) so the page still starts on screen */ H.style.height=(h*K().S*k)+'px'; H.appendChild(el); return H; };
+  const host=(id,h)=>{ const H=document.getElementById(id); if (!H) return null; H.innerHTML=''; const hh=sceneH(h), k=hh/(h*K().S); el=document.createElement('div'); el.className='cz'; el.style.transform=`scale(${k})`; el.style.left=Math.max(0,(innerWidth-390*k)/2|0)+'px';   /* b428: on a short phone the scene shrinks (centred) so the page still starts on screen */ H.style.height=hh+'px'; H.appendChild(el); return H; };
   const art=k=>(window.PXC||{})[k]||(window.PXK||{})[k];
   async function topBar(){ const {cv,btn,px,t5,PAL,OUT,load}=K(), A=window.PXC||{}, lv=levelFor(computeXP()), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:Math.max(0,Math.min(1,(computeXP()-lo)/Math.max(1,hi-lo))), gold=(()=>{ try { return goldNow(); } catch(e){ return 0; } })();
     const top=cv(187,24), t=top.getContext('2d'); btn(t,22,3,70,18,PAL.plum); t5(t,String(ME.name||'Tega').toUpperCase().slice(0,10),28,5,'#fff',OUT); px(t,28,14,58,4,OUT); px(t,29,15,56,2,'#1a1028'); px(t,29,15,Math.round(56*pct),2,'#6aa8ff');

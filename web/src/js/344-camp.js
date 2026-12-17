@@ -20,7 +20,7 @@ function campTodos(){ const d=S.days[TODAY]||{}, L=[];
   for (const h of S.habits||[]){ const area=habitArea(h), c={l:h.name||h.id, area, kind:'daily'}; const t=c3Type(c); L.push({id:'h:'+h.id, l:String(h.name||h.id).slice(0,12), p:RULES.dailyP, suit:t, art:cartOf(c), pair:T3PAIR[t], done:!!(d.habits||{})[h.id]}); }
   (d.top3||[]).forEach((x,i)=>{ if (!(x.text||'').trim()) return; const area=areaOfTrack(x.track), c={l:x.text, area, kind:'main'}, t=c3Type(c); L.push({id:'t:'+i, l:String(x.text).slice(0,12), p:RULES.mainP, suit:t, art:cartOf(c), pair:T3PAIR[t], done:!!x.done}); });
   return L; }
-function campHtml(){ return `<div class="camp" id="camp" aria-label="Camp"></div>`; }
+function campHtml(){ return `<div class="camp" id="camp" style="height:${337*CAMP.kit.S*Math.min(1.4,innerWidth/390)}px" aria-label="Camp"></div>`; }
 const CAMP=(()=>{
   const S = 2, OUT = '#0b0710';
   const F3 = { A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',F:'111100110100100',G:'011100101101011',H:'101101111101101',I:'111010010010111',J:'001001001101010',K:'101101110101101',L:'100100100100111',M:'101111111101101',N:'110101101101101',O:'010101101101010',P:'110101110100100',Q:'010101101110011',R:'110101110101101',S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'101101111111101',X:'101101010101101',Y:'101101010010010',Z:'111001010100111',
