@@ -760,6 +760,15 @@ const mp = await page.evaluate(async () => { const w = ms => new Promise(r => se
   go('gym'); render(); await w(1200); r.area = !!document.querySelector('#areaz .z-hd') && !!document.querySelector('#areaz .z-kr') && !!document.getElementById('view') && document.querySelector('.nav5 button.on')?.dataset.tab === 'map';
   go('today'); return r; });
 ok('Map: a flag per area in its universal district (Datum in Craft), villain, you and the season on the map; flags open the area; each area has its scene above its page', Object.values(mp).every(v => v === true), JSON.stringify(mp));
+// b434: districts and glow — each district with an area gets a lantern post (name + five flames); glow 0–5 from days tended in the last 14; level untouched
+const gl = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, xp = computeXP();
+  document.querySelectorAll('#lvs, .modal, #story5').forEach(e => e.remove()); go('map'); render(); await w(2500);
+  const want = DIST.filter(D => Object.entries(AREA_VIEW).some(([v, a]) => areaOn(a) && areaInfo(a) && AREA_DIST[a] === D.k)).length;
+  r.posts = document.querySelectorAll('#mapz .z-post').length === want && want > 0;
+  r.range = DIST.every(D => { const g = distGlow(D.k); return g >= 0 && g <= 5 && (distDays(D.k) === 0) === (g === 0); });
+  r.names = DIST.every(D => D.n && D.lx >= 0 && D.lx < 195); r.xp = computeXP() === xp; return r; });
+ok('b434: lantern posts on the Map — a post per district, glow 0–5 from the last 14 days, XP untouched', Object.values(gl).every(Boolean), JSON.stringify(gl));
+
 // b433: the opening — ember, the stranger, a real first log that lights its district, the villain's eyes, then the crossroads; once only, never under tests by itself
 const op = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), keep = JSON.stringify(R.story || null);
   R.story = { road: {}, seen: {} }; _mVer++; document.querySelectorAll('#lvs, .modal, #story5').forEach(e => e.remove()); go('today'); render(); await w(1500);

@@ -1459,4 +1459,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 #bt .bt-box.foe .bt-bf{flex-wrap:nowrap;gap:4px;white-space:nowrap}
 #bt .bt-box.foe .bt-bf b{white-space:nowrap;flex:none}
 #bt .bt-box.foe .bt-bf span{min-width:0;overflow:hidden;text-overflow:clip}
+/* b434: lantern posts on the Map */
+.z-post{cursor:pointer;image-rendering:pixelated}
+.z-post.lit{filter:drop-shadow(0 0 3px #ff9a3d99)}
 /* @css-insert: new style blocks go right above this line */
