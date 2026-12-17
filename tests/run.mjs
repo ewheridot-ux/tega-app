@@ -769,7 +769,7 @@ const op = await page.evaluate(async () => { const w = ms => new Promise(r => se
   await tap(); await w(3500); r.stranger = !!document.querySelector('#story5 .z-dlg'); await tap(); await w(3000);
   const ch = document.querySelectorAll('#story5 .z-choice'); r.choices = ch.length >= 2; ch[0].click(); await w(2500);
   r.logged = !todo || !!campTodos().find(t => t.id === todo.id && t.done); r.lit = !todo || !!document.querySelector('#story5 .z-lit'); await tap(); await w(2500);
-  r.eyes = !!document.querySelector('#story5 .z-eyes'); await tap(); await w(3000); r.cross = document.querySelectorAll('#story5 .z-flag').length === 5 && storyOpenPick === (todo ? todo.id : 'else');
+  r.eyes = !!document.querySelector('#story5 .z-eyes') && !document.querySelector('#story5 .z-choice');   /* picked choices leave, so they never swallow a tap */ await tap(); await w(3000); r.cross = document.querySelectorAll('#story5 .z-flag').length === 5 && storyOpenPick === (todo ? todo.id : 'else');
   document.getElementById('story5')?.remove(); storyOpenPick = null; if (todo) CAMP.log(todo.id); R.story = JSON.parse(keep) || { road: {}, seen: {} }; _mVer++; render(); return r; });
 ok('b433: the opening — ember, stranger, a real first log lights its district, the villain watches, then the crossroads; plays once, never by itself under tests', Object.values(op).every(Boolean), JSON.stringify(op));
 

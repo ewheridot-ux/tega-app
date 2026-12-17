@@ -140,7 +140,7 @@ const STORYX = (() => {
     const opts = o.todos.map(t => ({ id: t.id, l: String(t.l).toUpperCase().slice(0, 22), area: t.area })).concat([{ id: 'else', l: 'SOMETHING ELSE' }, { id: 'none', l: 'NOTHING YET TODAY' }]);
     const pick = await new Promise(r => opts.forEach((op, i) => { const c = cv(187, 18), q = c.getContext('2d'); btn(q, 0, 0, 187, 17, op.id === 'none' ? '#2a1e40' : i === 0 ? '#ffbe3a' : '#4a3466', 3); t5(q, op.l, 8, 4, '#fff', OUT);
       const n = place(c, 4, 405 - 8 - (opts.length - i) * 20, 'z-choice z-pop'); n.style.animationDelay = (i * .08) + 's'; n.setAttribute('role', 'button'); n.setAttribute('aria-label', op.l); n.onclick = e => { e.stopPropagation(); r(op); }; }));
-    el.querySelectorAll('.z-choice').forEach(n => n.classList.add('z-away'));
+    el.querySelectorAll('.z-choice').forEach(n => { n.classList.add('z-away'); n.style.pointerEvents = 'none'; setTimeout(() => n.remove(), 350); });
     if (pick.area) { try { await o.log(pick.id); } catch (e) {} const D = o.dist(pick.area); glowAt(D.x, MAPY + D.y, '#ffbe3a', 'z-lit'); try { hapHit('kill'); } catch (e) {} await sleep(400);
       await say('???', 'There. One street lit. That is how it starts.', 30); }
     else await say('???', pick.id === 'else' ? "Then go and log it. I'll keep the fire warm." : "Then the first one is still yours to bring. I'll keep the fire warm.", 30);
