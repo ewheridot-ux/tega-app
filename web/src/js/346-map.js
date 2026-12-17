@@ -14,7 +14,7 @@ const AREA_DIST={MODEL:'work', SOCIAL:'social', MIND:'mind', BODY:'body', MONEY:
 function distOf(a){ return DIST.find(d=>d.k===(AREA_DIST[a]||'mind'))||DIST[1]; }
 function areaShort(a){ return String(areaName(a)).split(/[\s&·]/)[0].toUpperCase().slice(0,8); }
 function areaSeason(a){ const L=[]; for (const o of S.quarters?.[THIS_Q]?.objectives||[]) if (areaOfTrack(o.track)===a) for (const k of o.krs||[]) if (+k.target>0) L.push({n:String(k.text||'').toUpperCase().slice(0,16), now:Math.min(+k.target, +(k.current||0)), of:+k.target}); return L; }
-/* a scene's height is known before its art loads, so the placeholder takes it at render time — the page below never moves (CI scroll anchoring jumped by the scene's height) */
+/* b433: a scene's height is known before its art loads, so the placeholder takes it at render time — the page below never moves (CI scroll anchoring jumped by the scene's height) */
 function sceneS(){ try { return CAMP.kit.S; } catch(e){ return 2; } }
 function sceneH(h){ const S=sceneS(), k=Math.min(1.4,innerWidth/390,Math.max(.62,innerHeight*.78/(h*S))); return h*S*k; }
 function mapHtml(){ return `<div class="camp mapz" id="mapz" style="height:${sceneH(300)}px" aria-label="Map of your areas"></div>`; }

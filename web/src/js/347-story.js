@@ -118,8 +118,45 @@ const STORYX = (() => {
     const tp = text(4, 364, 187, 'TAP TO CONTINUE', 15, '#9a8ab8', 'z-tap'); tp.style.textAlign = 'center';
     if (anim) { d.style.opacity = 0; tp.style.opacity = 0; await sleep(2600); d.style.opacity = 1; d.classList.add('z-up'); await sleep(300); await type(sy, say); await sleep(300); tp.style.opacity = 1; tp.classList.add('z-blink'); } }
 
+  // b433: the opening — the Story Bible's first five minutes. One tap a beat, ✕ skips; logging inside it is a real log.
+  const clear = () => el.querySelectorAll(':scope > :not(.st-x)').forEach(n => n.remove());
+  const tapWait = () => new Promise(r => { const f = e => { if (e.target.closest('.st-x,.z-choice')) return; el.removeEventListener('click', f); r(); }; el.addEventListener('click', f); });
+  async function say(name, words, y) { el.querySelectorAll('.z-dlg,.z-say,.z-tap').forEach(n => n.remove()); const d = await dlg(y, 70, name, '', A.keeper_face || A.keeper); d.classList.add('z-up'); const sy = el.querySelector('.z-say'), ff = e => { if (e.target.closest('.st-x,.z-choice')) return; typing++; sy.textContent = words; }; el.addEventListener('click', ff); await type(sy, words); el.removeEventListener('click', ff); }
+  const tapHint = y => { const t = text(4, y, 187, 'TAP TO CONTINUE', 15, '#9a8ab8', 'z-tap z-blink'); t.style.textAlign = 'center'; };
+  const MAPY = 100;
+  async function mapBg(dim) { const c = cv(195, 405), g = c.getContext('2d'); px(g, 0, 0, 195, 405, OUT); if (A.map) g.drawImage(await load(A.map), -3, MAPY);
+    g.fillStyle = `rgba(11,7,16,${dim})`; g.fillRect(0, 0, 195, 405); const vg = g.createLinearGradient(0, 0, 0, 405); vg.addColorStop(0, '#0b0710'); vg.addColorStop(.2, '#0b071000'); vg.addColorStop(.8, '#0b071000'); vg.addColorStop(.92, '#0b0710'); g.fillStyle = vg; g.fillRect(0, 0, 195, 405); place(c, 0, 0, 'z-bg'); }
+  function glowAt(x, y, col, cls) { const d = document.createElement('div'); d.className = cls; d.style.cssText = `position:absolute;left:${(x - 26) * S}px;top:${(y - 26) * S}px;width:${52 * S}px;height:${52 * S}px;border-radius:50%;background:radial-gradient(circle,${col}e0 0%,${col}60 35%,${col}00 70%);pointer-events:none`; el.appendChild(d); return d; }
+  async function openA(assets, o) { A = assets; root(); el.classList.add('z-open'); o.ready && o.ready(el);
+    // 1 · one ember in the dark
+    const em = cv(5, 5), eg = em.getContext('2d'); px(eg, 1, 0, 3, 5, '#ff9a3d'); px(eg, 0, 1, 5, 3, '#ff9a3d'); px(eg, 1, 1, 3, 3, '#ffd36b'); px(eg, 2, 2, 1, 1, '#fff4d0'); place(em, 95, 186, 'z-ember');
+    const t1 = text(4, 236, 187, 'TAP TO BREATHE ON IT', 17, '#cdbbe6', 'z-tap z-blink'); t1.style.textAlign = 'center';
+    await tapWait(); t1.remove(); em.classList.add('z-catch'); try { hapHit('light'); } catch (e) {} await sleep(900);
+    // 2 · the stranger at the fire
+    clear(); await bg(A.camp, 0, [[0, '#0b0710d0'], [.15, '#0b071000'], [.6, '#0b071000'], [.72, '#0b0710c0'], [1, '#0b0710']]); el.querySelector('.z-bg').classList.add('z-fadein');
+    await keeper(70, 178, 2); await sleep(500); await say('???', "You came back. I wasn't sure you would.", 270); tapHint(352); await tapWait();
+    // 3 · your first lantern: one real thing becomes your first card
+    clear(); await mapBg(.62); await say('???', 'Tell me one real thing you did today.', 30);
+    const opts = o.todos.map(t => ({ id: t.id, l: String(t.l).toUpperCase().slice(0, 22), area: t.area })).concat([{ id: 'else', l: 'SOMETHING ELSE' }, { id: 'none', l: 'NOTHING YET TODAY' }]);
+    const pick = await new Promise(r => opts.forEach((op, i) => { const c = cv(187, 18), q = c.getContext('2d'); btn(q, 0, 0, 187, 17, op.id === 'none' ? '#2a1e40' : i === 0 ? '#ffbe3a' : '#4a3466', 3); t5(q, op.l, 8, 4, '#fff', OUT);
+      const n = place(c, 4, 405 - 8 - (opts.length - i) * 20, 'z-choice z-pop'); n.style.animationDelay = (i * .08) + 's'; n.setAttribute('role', 'button'); n.setAttribute('aria-label', op.l); n.onclick = e => { e.stopPropagation(); r(op); }; }));
+    el.querySelectorAll('.z-choice').forEach(n => n.classList.add('z-away'));
+    if (pick.area) { try { await o.log(pick.id); } catch (e) {} const D = o.dist(pick.area); glowAt(D.x, MAPY + D.y, '#ffbe3a', 'z-lit'); try { hapHit('kill'); } catch (e) {} await sleep(400);
+      await say('???', 'There. One street lit. That is how it starts.', 30); }
+    else await say('???', pick.id === 'else' ? "Then go and log it. I'll keep the fire warm." : "Then the first one is still yours to bring. I'll keep the fire warm.", 30);
+    tapHint(352); await tapWait();
+    // 4 · the dark answers
+    el.querySelectorAll('.z-dlg,.z-say,.z-tap').forEach(n => n.remove()); const V = o.eyes, ey = cv(9, 2), yg = ey.getContext('2d'); px(yg, 0, 0, 3, 2, '#ff3a5a'); px(yg, 6, 0, 3, 2, '#ff3a5a'); place(ey, V.x - 4, MAPY + V.y + 4, 'z-eyes');
+    await sleep(900); await say('???', "They've noticed you. Good. That means it's working.", 30); tapHint(352); await tapWait();
+    return pick.id; }
+  // 6 · the door at the edge of the map
+  async function doorA(assets) { A = assets; root(); el.classList.add('z-open'); const c = cv(195, 405), g = c.getContext('2d'); px(g, 0, 0, 195, 405, OUT);
+    if (A.map) { g.globalAlpha = .55; g.drawImage(await load(A.map), -3, 150); g.globalAlpha = 1; }
+    const pg = g.createLinearGradient(0, 0, 0, 190); pg.addColorStop(0, '#e8e2f0'); pg.addColorStop(.55, '#a89cbc'); pg.addColorStop(1, '#0b071000'); g.fillStyle = pg; g.fillRect(0, 0, 195, 190);
+    px(g, 86, 46, 22, 36, '#8a7fa0'); px(g, 88, 44, 18, 2, '#8a7fa0'); px(g, 90, 42, 14, 2, '#8a7fa0'); px(g, 88, 48, 18, 34, '#fffdf8'); px(g, 90, 46, 14, 2, '#fffdf8'); px(g, 100, 64, 2, 2, '#8a7fa0');
+    place(c, 0, 0, 'z-bg z-fadein'); await sleep(700); await say('???', 'Not yet.', 270); tapHint(352); await tapWait(); }
   // chapter opening B: a storybook page
-  return { pickB, chapA, selectB, walkB, lookB, stCloseLook, paths: PATHS, get el() { return el; } };
+  return { pickB, chapA, selectB, walkB, lookB, stCloseLook, openA, doorA, paths: PATHS, get el() { return el; } };
 })();
 
 /* ---------- b424: the story of your year — the New Year crossroads, chapters each season, the Keeper ---------- */
@@ -137,9 +174,9 @@ const CHAP={1:['FROST','st_frost','The first cold has reached the {d}. Something
 function chapterOf(q){ q=q||THIS_Q; const y=+q.slice(0,4), n=+q.slice(-1), first=Math.min(...Object.keys(story().road||{}).map(Number).concat([y])), b=BOOKS[Math.min(BOOKS.length-1,Math.max(0,y-first))], C=CHAP[n], r=ROADS.find(x=>x.id===storyRoad(y))||ROADS[0];
   return {book:b[0], title:b[1], chapter:`CHAPTER ${n}: ${C[0]}`, say:C[2].replace('{d}',r.d), bg:C[1]}; }
 async function storyPick(){ if (!(window.PXK||{}).st_newyear) return toast('The story art is still loading'); const y=storyYear(); await STORYX.pickB(storyAssets(), -1, true, roadSuggest()); const el=STORYX.el; if (el){ el.dataset.year=y; addX(el); } }
-function addX(el){ const x=document.createElement('button'); x.className='st-x'; x.textContent='✕'; x.setAttribute('aria-label','Close'); x.onclick=e=>{ e.stopPropagation(); el.remove(); }; el.appendChild(x); }
+function addX(el){ const x=document.createElement('button'); x.className='st-x'; x.textContent='✕'; x.setAttribute('aria-label','Close'); x.onclick=e=>{ e.stopPropagation(); el.remove(); storyOpenPick=null; }; el.appendChild(x); }
 async function storyWalk(k){ const el=STORYX.el, y=+(el&&el.dataset.year)||storyYear(), r=ROADS[k]; if (!r) return; story().road[y]=r.id; _mVer++; commit({skipXp:true}); await STORYX.walkB();
-  try { hapHit('kill'); } catch(e){} toast(`${STORYX.paths[k].k} — your road for ${y}. Its relic is yours that year.`); if (y===+TODAY.slice(0,4)) await storyChapter(THIS_Q); else { document.getElementById('story5')?.remove(); render(); } }
+  try { hapHit('kill'); } catch(e){} toast(`${STORYX.paths[k].k} — your road for ${y}. Its relic is yours that year.`); if (storyOpenPick){ const p=storyOpenPick; storyOpenPick=null; await storyDoor(p); if (y!==+TODAY.slice(0,4)) return; } if (y===+TODAY.slice(0,4)) await storyChapter(THIS_Q); else { document.getElementById('story5')?.remove(); render(); } }
 async function storyChapter(q){ q=q||THIS_Q; const C=chapterOf(q), K=window.PXK||{}, A=storyAssets(); let foe=K.st_fog2;
   try { const sp=PXW[sbKey(q)+'_still']||PXW[sbKey(q)+'_idle']; if (sp&&+q.slice(-1)!==1) foe=sp.src; } catch(e){}
   await STORYX.chapA({...A, chbg:K[C.bg]||K.st_frost, chfoe:foe, ch:C}, true); story().seen['ch:'+q]=TODAY; _mVer++; commit({skipXp:true});
@@ -147,3 +184,13 @@ async function storyChapter(q){ q=q||THIS_Q; const C=chapterOf(q), K=window.PXK|
 /* Camp: the Keeper by the fire — a "!" when a road or a new chapter is waiting */
 function storyDue(){ const y=storyYear(); if (!storyRoad(y)&&(TODAY.slice(5)>='12-15'||TODAY.slice(5)<='01-31')) return 'pick'; if (storyRoad()&&!story().seen['ch:'+THIS_Q]) return 'chapter'; return ''; }
 function storyOpen(){ const d=storyDue(); if (d==='pick'||!storyRoad()) return storyPick(); return storyChapter(THIS_Q); }
+/* b433: the opening (Story Bible: the first five minutes) — plays once, the first time Camp opens after this build (or on a fresh install);
+   ember → the stranger → your first lantern (a real log) → the dark answers → this year's crossroads → the door. Rewatch from the Hall. */
+function storyOpenDue(){ return !story().seen.open; }
+async function storyDoor(pick){ await STORYX.doorA({...storyAssets(), map:(window.PXC||{}).map_k1||(window.PXK||{}).map_k1}); document.getElementById('story5')?.remove(); render(); if (pick==='else') openQuick(); }
+async function storyOpening(replay){ const K=window.PXK||{}, C=window.PXC||{}; if (!K.st_keeper||!C.bg||!K.st_newyear){ if (replay) toast('The story art is still loading'); return; }
+  if (!replay){ story().seen.open=TODAY; _mVer++; commit({skipXp:true}); }
+  const todos=(()=>{ try { return campTodos().filter(t=>!t.done).slice(0,3); } catch(e){ return []; } })(), B=(()=>{ try { return wkBoss(); } catch(e){ return null; } })();
+  const pick=await STORYX.openA({...storyAssets(), map:C.map_k1||K.map_k1}, {todos, eyes:distOf(B&&!B.none?B.area:'MONEY'), dist:distOf, log:id=>CAMP.log(id), ready:el=>addX(el)});
+  if (!storyRoad(storyYear())){ storyOpenPick=pick||'none'; await storyPick(); } else await storyDoor(pick); }
+let storyOpenPick=null;   /* the crossroads walked inside the opening goes on to the door */

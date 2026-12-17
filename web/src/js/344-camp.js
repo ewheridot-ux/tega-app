@@ -17,8 +17,8 @@ function navBar5(){ const on=placeOf(view), P=window.PXC||{};
 
 /* ---------- Camp ---------- */
 function campTodos(){ const d=S.days[TODAY]||{}, L=[];
-  for (const h of S.habits||[]){ const area=habitArea(h), c={l:h.name||h.id, area, kind:'daily'}; const t=c3Type(c); L.push({id:'h:'+h.id, l:String(h.name||h.id).slice(0,12), p:RULES.dailyP, suit:t, art:cartOf(c), pair:T3PAIR[t], done:!!(d.habits||{})[h.id]}); }
-  (d.top3||[]).forEach((x,i)=>{ if (!(x.text||'').trim()) return; const area=areaOfTrack(x.track), c={l:x.text, area, kind:'main'}, t=c3Type(c); L.push({id:'t:'+i, l:String(x.text).slice(0,12), p:RULES.mainP, suit:t, art:cartOf(c), pair:T3PAIR[t], done:!!x.done}); });
+  for (const h of S.habits||[]){ const area=habitArea(h), c={l:h.name||h.id, area, kind:'daily'}; const t=c3Type(c); L.push({id:'h:'+h.id, area, l:String(h.name||h.id).slice(0,12), p:RULES.dailyP, suit:t, art:cartOf(c), pair:T3PAIR[t], done:!!(d.habits||{})[h.id]}); }
+  (d.top3||[]).forEach((x,i)=>{ if (!(x.text||'').trim()) return; const area=areaOfTrack(x.track), c={l:x.text, area, kind:'main'}, t=c3Type(c); L.push({id:'t:'+i, area, l:String(x.text).slice(0,12), p:RULES.mainP, suit:t, art:cartOf(c), pair:T3PAIR[t], done:!!x.done}); });
   return L; }
 function campHtml(){ return `<div class="camp" id="camp" style="height:${337*CAMP.kit.S*Math.min(1.4,innerWidth/390)}px" aria-label="Camp"></div>`; }
 const CAMP=(()=>{

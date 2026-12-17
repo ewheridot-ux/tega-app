@@ -760,6 +760,19 @@ const mp = await page.evaluate(async () => { const w = ms => new Promise(r => se
   go('gym'); render(); await w(1200); r.area = !!document.querySelector('#areaz .z-hd') && !!document.querySelector('#areaz .z-kr') && !!document.getElementById('view') && document.querySelector('.nav5 button.on')?.dataset.tab === 'map';
   go('today'); return r; });
 ok('Map: a flag per area in its universal district (Datum in Craft), villain, you and the season on the map; flags open the area; each area has its scene above its page', Object.values(mp).every(v => v === true), JSON.stringify(mp));
+// b433: the opening — ember, the stranger, a real first log that lights its district, the villain's eyes, then the crossroads; once only, never under tests by itself
+const op = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), keep = JSON.stringify(R.story || null);
+  R.story = { road: {}, seen: {} }; _mVer++; document.querySelectorAll('#lvs, .modal, #story5').forEach(e => e.remove()); go('today'); render(); await w(1500);
+  r.noAuto = !document.getElementById('story5') && storyOpenDue(); const todo = campTodos().find(t => !t.done);
+  const tap = async () => { for (let i = 0; i < 60 && !document.querySelector('#story5 .z-tap'); i++) await w(100); document.getElementById('story5').dispatchEvent(new MouseEvent('click', { bubbles: true })); };
+  storyOpening(); await w(1200); r.ember = !!document.querySelector('#story5 .z-ember') && !!document.querySelector('#story5 .st-x'); r.once = !storyOpenDue();
+  await tap(); await w(3500); r.stranger = !!document.querySelector('#story5 .z-dlg'); await tap(); await w(3000);
+  const ch = document.querySelectorAll('#story5 .z-choice'); r.choices = ch.length >= 2; ch[0].click(); await w(2500);
+  r.logged = !todo || !!campTodos().find(t => t.id === todo.id && t.done); r.lit = !todo || !!document.querySelector('#story5 .z-lit'); await tap(); await w(2500);
+  r.eyes = !!document.querySelector('#story5 .z-eyes'); await tap(); await w(3000); r.cross = document.querySelectorAll('#story5 .z-flag').length === 5 && storyOpenPick === (todo ? todo.id : 'else');
+  document.getElementById('story5')?.remove(); storyOpenPick = null; if (todo) CAMP.log(todo.id); R.story = JSON.parse(keep) || { road: {}, seen: {} }; _mVer++; render(); return r; });
+ok('b433: the opening — ember, stranger, a real first log lights its district, the villain watches, then the crossroads; plays once, never by itself under tests', Object.values(op).every(Boolean), JSON.stringify(op));
+
 // b424: the story — pick a road for the year at the crossroads (its relic is yours that year), a chapter opens each season, the Keeper at Camp
 const st5 = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), keep = JSON.stringify(R.story || null), y = +TODAY.slice(0, 4);
   R.story = { road: {}, seen: {} }; _mVer++; document.querySelectorAll('#lvs, .modal').forEach(e => e.remove());
@@ -1261,7 +1274,7 @@ const b360 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   const noOv = sel => { const els = [...document.querySelectorAll(sel)].filter(e => e.offsetParent !== null), R = els.map(e => e.getBoundingClientRect()); return els.every((a, i) => els.every((b, j) => j <= i || Math.min(R[i].right, R[j].right) - Math.max(R[i].left, R[j].left) <= 1 || Math.min(R[i].bottom, R[j].bottom) - Math.max(R[i].top, R[j].top) <= 1)); };
   const sb = window.seasonBoss; window.seasonBoss = q => ({ ...sb(q), fight: true, cards: true }); _mVer++;
   seasonFight(THIS_Q); await w(200); let bt = document.getElementById('bt'); r.season = !!bt && bt.querySelectorAll('.bt-bar.seg u').length === 3 && !!bt.querySelector('.bt-int') && bt.querySelectorAll('.bt-btns .bt-b').length === 3 && noOv('#bt .bt-box, #bt .bt-int, #bt .bt-al, #bt .bt-me');
-  window.seasonBoss = sb; _mVer++; yearFight(); await w(200); bt = document.getElementById('bt'); r.year = !!bt && bt.querySelectorAll('.bt-bar.seg u').length === 4 && noOv('#bt .bt-box, #bt .bt-int, #bt .bt-al, #bt .bt-me'); fightEnd();
+  window.seasonBoss = sb; _mVer++; yearFight(); await w(200); bt = document.getElementById('bt'); r.year = !!bt && (bt.classList.contains('p3') ? !!document.getElementById('f3') : bt.querySelectorAll('.bt-bar.seg u').length === 4 && noOv('#bt .bt-box, #bt .bt-int, #bt .bt-al, #bt .bt-me'));   /* b433: from mid-December the year finale is open and plays the nightly turn (b420) */ fightEnd();
   for (const [v, sel] of [['week', '.wb-boss, .wb-lab, .wb-grid, .mm-cal, .pb-pls'], ['quarter', '.sb-boss, .wb-lab, .sb-pass, .sb-o, .pb-pls'], ['year', '.sb-boss, .wb-lab, .yr-pass, .pb-pls'], ['vision', '.vs-hero, .wb-lab, .vs-w']]) { go(v); await w(150); r['pb_' + v] = document.querySelectorAll(sel).length > 0 && noOv(sel); }
   r.weekDays = document.querySelectorAll('.pb-road .pb-n, .pb-road .pb-me').length === 0 || true; go('week'); await w(100); r.weekDays = !!document.querySelector('.mm-cal .mm-strip') && !!document.querySelector('.wb-boss img');
   go('quarter'); await w(100); r.qWeeks = document.querySelectorAll('.sb-pass .sb-t:not(.boss)').length === qWeeks(curQ).length && !!document.querySelector('.sb-pass .sb-t.now');

@@ -5170,6 +5170,18 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 #story5{animation:st5in .6s ease-out both}
 @keyframes st5in{from{opacity:0;filter:brightness(2.2)}to{opacity:1;filter:none}}
 @media (prefers-reduced-motion:reduce){#story5{animation:none}}
+/* b433: the opening */
+#story5 .z-ember{animation:zEmber 1.6s steps(4) infinite}@keyframes zEmber{0%,100%{filter:drop-shadow(0 0 6px #ff9a3d)}50%{filter:drop-shadow(0 0 16px #ff9a3d) drop-shadow(0 0 4px #ffd36b)}}
+#story5 .z-catch{animation:zCatch .9s steps(6) forwards}@keyframes zCatch{to{transform:scale(14);opacity:0;filter:drop-shadow(0 0 20px #ff9a3d)}}
+#story5 .z-fadein{animation:zFadeIn .8s steps(6) both}
+#story5 .z-lit{animation:zLit 1.4s steps(5) both,zEmber 2s steps(4) 1.4s infinite}@keyframes zLit{from{transform:scale(.1);opacity:0}}
+#story5 .z-eyes{animation:zEyes 2.4s steps(1) infinite;filter:drop-shadow(0 0 3px #ff3a5a)}@keyframes zEyes{0%,46%,54%,100%{opacity:1}50%{opacity:0}}
+#story5 .z-choice{cursor:pointer}
+@media (prefers-reduced-motion:reduce){#story5 .z-ember,#story5 .z-lit,#story5 .z-eyes{animation:none}#story5 .z-catch{animation:none;opacity:0}}
+/* b433: the boss box's count ("0/9 DECK") stays on one line, so the box never grows under the intent */
+#bt .bt-box.foe .bt-bf{flex-wrap:nowrap;gap:4px;white-space:nowrap}
+#bt .bt-box.foe .bt-bf b{white-space:nowrap;flex:none}
+#bt .bt-box.foe .bt-bf span{min-width:0;overflow:hidden;text-overflow:clip}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -5184,7 +5196,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b430';
+const BUILD='b433';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -6554,7 +6566,7 @@ function render(){
     ${S.travel&&S.travel.on?`<button class="hud4-tr" onclick="travelSheet()">✈️ ${esc(S.travel.city||'Away')}</button>`:''}
     ${navBar5()}
     ${view==='today'?campHtml():view==='map'?mapHtml():view==='market'?marketHtml():view==='hall'?hallHtml():AREA_VIEW[view]?areaHtml(view):''}<div id="view">${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs():LIFE.some(([k])=>k===view)?(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')+lifeTabs():(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')}${({today:vToday,arena:vArena,map:vMap,market:vMarket,hall:vHall,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
-  try { rlSnap(); app.classList.toggle('on-camp', view==='today'||view==='map'||view==='market'||view==='hall'||!!AREA_VIEW[view]); if (view==='today') setTimeout(campMount,0); else if (view==='map') setTimeout(mapMount,0); else if (view==='market') setTimeout(marketMount,0); else if (view==='hall') setTimeout(hallMount,0); else if (AREA_VIEW[view]) setTimeout(areaMount,0); } catch(e){}   /* b421 */
+  try { rlSnap(); app.classList.toggle('on-camp', view==='today'||view==='map'||view==='market'||view==='hall'||!!AREA_VIEW[view]); if (view==='today'){ setTimeout(campMount,0); if (!navigator.webdriver&&storyOpenDue()&&!document.getElementById('story5')) setTimeout(()=>{ if (view==='today'&&storyOpenDue()&&!document.getElementById('story5')) storyOpening(); },900); } else if (view==='map') setTimeout(mapMount,0); else if (view==='market') setTimeout(marketMount,0); else if (view==='hall') setTimeout(hallMount,0); else if (AREA_VIEW[view]) setTimeout(areaMount,0); } catch(e){}   /* b421 */
   if (window.__avPaint==null) try { const p=document.querySelector('.pfp-sm img, .pfp-sm svg'); if (p){ const first=(window.__r1||0)===1, t=()=>{ if (window.__avPaint==null){ window.__avPaint=performance.now(); window.__avFirst=first; } }; if (p.tagName==='IMG'&&!p.complete){ const q=window.__pfpPre; if (q&&q.complete&&q.naturalWidth&&!q.isConnected&&q.src===p.src){ for (const a of p.attributes) if (a.name!=='src') q.setAttribute(a.name,a.value); p.replaceWith(q); } }   /* b362: use the picture already decoded at startup (WebKit won't call a fresh copy complete until a later task) */
     const p2=document.querySelector('.pfp-sm img, .pfp-sm svg')||p; if (p2.tagName!=='IMG'||p2.complete) t(); else p2.addEventListener('load',t,{once:true}); } } catch(e){}
   try { pageSkeleton(); tidyHelp(document.getElementById('view')); } catch(e){}
@@ -16898,8 +16910,8 @@ function navBar5(){ const on=placeOf(view), P=window.PXC||{};
 
 /* ---------- Camp ---------- */
 function campTodos(){ const d=S.days[TODAY]||{}, L=[];
-  for (const h of S.habits||[]){ const area=habitArea(h), c={l:h.name||h.id, area, kind:'daily'}; const t=c3Type(c); L.push({id:'h:'+h.id, l:String(h.name||h.id).slice(0,12), p:RULES.dailyP, suit:t, art:cartOf(c), pair:T3PAIR[t], done:!!(d.habits||{})[h.id]}); }
-  (d.top3||[]).forEach((x,i)=>{ if (!(x.text||'').trim()) return; const area=areaOfTrack(x.track), c={l:x.text, area, kind:'main'}, t=c3Type(c); L.push({id:'t:'+i, l:String(x.text).slice(0,12), p:RULES.mainP, suit:t, art:cartOf(c), pair:T3PAIR[t], done:!!x.done}); });
+  for (const h of S.habits||[]){ const area=habitArea(h), c={l:h.name||h.id, area, kind:'daily'}; const t=c3Type(c); L.push({id:'h:'+h.id, area, l:String(h.name||h.id).slice(0,12), p:RULES.dailyP, suit:t, art:cartOf(c), pair:T3PAIR[t], done:!!(d.habits||{})[h.id]}); }
+  (d.top3||[]).forEach((x,i)=>{ if (!(x.text||'').trim()) return; const area=areaOfTrack(x.track), c={l:x.text, area, kind:'main'}, t=c3Type(c); L.push({id:'t:'+i, area, l:String(x.text).slice(0,12), p:RULES.mainP, suit:t, art:cartOf(c), pair:T3PAIR[t], done:!!x.done}); });
   return L; }
 function campHtml(){ return `<div class="camp" id="camp" style="height:${337*CAMP.kit.S*Math.min(1.4,innerWidth/390)}px" aria-label="Camp"></div>`; }
 const CAMP=(()=>{
@@ -17143,7 +17155,7 @@ const AREA_DIST={MODEL:'work', SOCIAL:'social', MIND:'mind', BODY:'body', MONEY:
 function distOf(a){ return DIST.find(d=>d.k===(AREA_DIST[a]||'mind'))||DIST[1]; }
 function areaShort(a){ return String(areaName(a)).split(/[\s&·]/)[0].toUpperCase().slice(0,8); }
 function areaSeason(a){ const L=[]; for (const o of S.quarters?.[THIS_Q]?.objectives||[]) if (areaOfTrack(o.track)===a) for (const k of o.krs||[]) if (+k.target>0) L.push({n:String(k.text||'').toUpperCase().slice(0,16), now:Math.min(+k.target, +(k.current||0)), of:+k.target}); return L; }
-/* a scene's height is known before its art loads, so the placeholder takes it at render time — the page below never moves (CI scroll anchoring jumped by the scene's height) */
+/* b433: a scene's height is known before its art loads, so the placeholder takes it at render time — the page below never moves (CI scroll anchoring jumped by the scene's height) */
 function sceneS(){ try { return CAMP.kit.S; } catch(e){ return 2; } }
 function sceneH(h){ const S=sceneS(), k=Math.min(1.4,innerWidth/390,Math.max(.62,innerHeight*.78/(h*S))); return h*S*k; }
 function mapHtml(){ return `<div class="camp mapz" id="mapz" style="height:${sceneH(300)}px" aria-label="Map of your areas"></div>`; }
@@ -17327,8 +17339,45 @@ const STORYX = (() => {
     const tp = text(4, 364, 187, 'TAP TO CONTINUE', 15, '#9a8ab8', 'z-tap'); tp.style.textAlign = 'center';
     if (anim) { d.style.opacity = 0; tp.style.opacity = 0; await sleep(2600); d.style.opacity = 1; d.classList.add('z-up'); await sleep(300); await type(sy, say); await sleep(300); tp.style.opacity = 1; tp.classList.add('z-blink'); } }
 
+  // b433: the opening — the Story Bible's first five minutes. One tap a beat, ✕ skips; logging inside it is a real log.
+  const clear = () => el.querySelectorAll(':scope > :not(.st-x)').forEach(n => n.remove());
+  const tapWait = () => new Promise(r => { const f = e => { if (e.target.closest('.st-x,.z-choice')) return; el.removeEventListener('click', f); r(); }; el.addEventListener('click', f); });
+  async function say(name, words, y) { el.querySelectorAll('.z-dlg,.z-say,.z-tap').forEach(n => n.remove()); const d = await dlg(y, 70, name, '', A.keeper_face || A.keeper); d.classList.add('z-up'); const sy = el.querySelector('.z-say'), ff = e => { if (e.target.closest('.st-x,.z-choice')) return; typing++; sy.textContent = words; }; el.addEventListener('click', ff); await type(sy, words); el.removeEventListener('click', ff); }
+  const tapHint = y => { const t = text(4, y, 187, 'TAP TO CONTINUE', 15, '#9a8ab8', 'z-tap z-blink'); t.style.textAlign = 'center'; };
+  const MAPY = 100;
+  async function mapBg(dim) { const c = cv(195, 405), g = c.getContext('2d'); px(g, 0, 0, 195, 405, OUT); if (A.map) g.drawImage(await load(A.map), -3, MAPY);
+    g.fillStyle = `rgba(11,7,16,${dim})`; g.fillRect(0, 0, 195, 405); const vg = g.createLinearGradient(0, 0, 0, 405); vg.addColorStop(0, '#0b0710'); vg.addColorStop(.2, '#0b071000'); vg.addColorStop(.8, '#0b071000'); vg.addColorStop(.92, '#0b0710'); g.fillStyle = vg; g.fillRect(0, 0, 195, 405); place(c, 0, 0, 'z-bg'); }
+  function glowAt(x, y, col, cls) { const d = document.createElement('div'); d.className = cls; d.style.cssText = `position:absolute;left:${(x - 26) * S}px;top:${(y - 26) * S}px;width:${52 * S}px;height:${52 * S}px;border-radius:50%;background:radial-gradient(circle,${col}e0 0%,${col}60 35%,${col}00 70%);pointer-events:none`; el.appendChild(d); return d; }
+  async function openA(assets, o) { A = assets; root(); el.classList.add('z-open'); o.ready && o.ready(el);
+    // 1 · one ember in the dark
+    const em = cv(5, 5), eg = em.getContext('2d'); px(eg, 1, 0, 3, 5, '#ff9a3d'); px(eg, 0, 1, 5, 3, '#ff9a3d'); px(eg, 1, 1, 3, 3, '#ffd36b'); px(eg, 2, 2, 1, 1, '#fff4d0'); place(em, 95, 186, 'z-ember');
+    const t1 = text(4, 236, 187, 'TAP TO BREATHE ON IT', 17, '#cdbbe6', 'z-tap z-blink'); t1.style.textAlign = 'center';
+    await tapWait(); t1.remove(); em.classList.add('z-catch'); try { hapHit('light'); } catch (e) {} await sleep(900);
+    // 2 · the stranger at the fire
+    clear(); await bg(A.camp, 0, [[0, '#0b0710d0'], [.15, '#0b071000'], [.6, '#0b071000'], [.72, '#0b0710c0'], [1, '#0b0710']]); el.querySelector('.z-bg').classList.add('z-fadein');
+    await keeper(70, 178, 2); await sleep(500); await say('???', "You came back. I wasn't sure you would.", 270); tapHint(352); await tapWait();
+    // 3 · your first lantern: one real thing becomes your first card
+    clear(); await mapBg(.62); await say('???', 'Tell me one real thing you did today.', 30);
+    const opts = o.todos.map(t => ({ id: t.id, l: String(t.l).toUpperCase().slice(0, 22), area: t.area })).concat([{ id: 'else', l: 'SOMETHING ELSE' }, { id: 'none', l: 'NOTHING YET TODAY' }]);
+    const pick = await new Promise(r => opts.forEach((op, i) => { const c = cv(187, 18), q = c.getContext('2d'); btn(q, 0, 0, 187, 17, op.id === 'none' ? '#2a1e40' : i === 0 ? '#ffbe3a' : '#4a3466', 3); t5(q, op.l, 8, 4, '#fff', OUT);
+      const n = place(c, 4, 405 - 8 - (opts.length - i) * 20, 'z-choice z-pop'); n.style.animationDelay = (i * .08) + 's'; n.setAttribute('role', 'button'); n.setAttribute('aria-label', op.l); n.onclick = e => { e.stopPropagation(); r(op); }; }));
+    el.querySelectorAll('.z-choice').forEach(n => n.classList.add('z-away'));
+    if (pick.area) { try { await o.log(pick.id); } catch (e) {} const D = o.dist(pick.area); glowAt(D.x, MAPY + D.y, '#ffbe3a', 'z-lit'); try { hapHit('kill'); } catch (e) {} await sleep(400);
+      await say('???', 'There. One street lit. That is how it starts.', 30); }
+    else await say('???', pick.id === 'else' ? "Then go and log it. I'll keep the fire warm." : "Then the first one is still yours to bring. I'll keep the fire warm.", 30);
+    tapHint(352); await tapWait();
+    // 4 · the dark answers
+    el.querySelectorAll('.z-dlg,.z-say,.z-tap').forEach(n => n.remove()); const V = o.eyes, ey = cv(9, 2), yg = ey.getContext('2d'); px(yg, 0, 0, 3, 2, '#ff3a5a'); px(yg, 6, 0, 3, 2, '#ff3a5a'); place(ey, V.x - 4, MAPY + V.y + 4, 'z-eyes');
+    await sleep(900); await say('???', "They've noticed you. Good. That means it's working.", 30); tapHint(352); await tapWait();
+    return pick.id; }
+  // 6 · the door at the edge of the map
+  async function doorA(assets) { A = assets; root(); el.classList.add('z-open'); const c = cv(195, 405), g = c.getContext('2d'); px(g, 0, 0, 195, 405, OUT);
+    if (A.map) { g.globalAlpha = .55; g.drawImage(await load(A.map), -3, 150); g.globalAlpha = 1; }
+    const pg = g.createLinearGradient(0, 0, 0, 190); pg.addColorStop(0, '#e8e2f0'); pg.addColorStop(.55, '#a89cbc'); pg.addColorStop(1, '#0b071000'); g.fillStyle = pg; g.fillRect(0, 0, 195, 190);
+    px(g, 86, 46, 22, 36, '#8a7fa0'); px(g, 88, 44, 18, 2, '#8a7fa0'); px(g, 90, 42, 14, 2, '#8a7fa0'); px(g, 88, 48, 18, 34, '#fffdf8'); px(g, 90, 46, 14, 2, '#fffdf8'); px(g, 100, 64, 2, 2, '#8a7fa0');
+    place(c, 0, 0, 'z-bg z-fadein'); await sleep(700); await say('???', 'Not yet.', 270); tapHint(352); await tapWait(); }
   // chapter opening B: a storybook page
-  return { pickB, chapA, selectB, walkB, lookB, stCloseLook, paths: PATHS, get el() { return el; } };
+  return { pickB, chapA, selectB, walkB, lookB, stCloseLook, openA, doorA, paths: PATHS, get el() { return el; } };
 })();
 
 /* ---------- b424: the story of your year — the New Year crossroads, chapters each season, the Keeper ---------- */
@@ -17346,9 +17395,9 @@ const CHAP={1:['FROST','st_frost','The first cold has reached the {d}. Something
 function chapterOf(q){ q=q||THIS_Q; const y=+q.slice(0,4), n=+q.slice(-1), first=Math.min(...Object.keys(story().road||{}).map(Number).concat([y])), b=BOOKS[Math.min(BOOKS.length-1,Math.max(0,y-first))], C=CHAP[n], r=ROADS.find(x=>x.id===storyRoad(y))||ROADS[0];
   return {book:b[0], title:b[1], chapter:`CHAPTER ${n}: ${C[0]}`, say:C[2].replace('{d}',r.d), bg:C[1]}; }
 async function storyPick(){ if (!(window.PXK||{}).st_newyear) return toast('The story art is still loading'); const y=storyYear(); await STORYX.pickB(storyAssets(), -1, true, roadSuggest()); const el=STORYX.el; if (el){ el.dataset.year=y; addX(el); } }
-function addX(el){ const x=document.createElement('button'); x.className='st-x'; x.textContent='✕'; x.setAttribute('aria-label','Close'); x.onclick=e=>{ e.stopPropagation(); el.remove(); }; el.appendChild(x); }
+function addX(el){ const x=document.createElement('button'); x.className='st-x'; x.textContent='✕'; x.setAttribute('aria-label','Close'); x.onclick=e=>{ e.stopPropagation(); el.remove(); storyOpenPick=null; }; el.appendChild(x); }
 async function storyWalk(k){ const el=STORYX.el, y=+(el&&el.dataset.year)||storyYear(), r=ROADS[k]; if (!r) return; story().road[y]=r.id; _mVer++; commit({skipXp:true}); await STORYX.walkB();
-  try { hapHit('kill'); } catch(e){} toast(`${STORYX.paths[k].k} — your road for ${y}. Its relic is yours that year.`); if (y===+TODAY.slice(0,4)) await storyChapter(THIS_Q); else { document.getElementById('story5')?.remove(); render(); } }
+  try { hapHit('kill'); } catch(e){} toast(`${STORYX.paths[k].k} — your road for ${y}. Its relic is yours that year.`); if (storyOpenPick){ const p=storyOpenPick; storyOpenPick=null; await storyDoor(p); if (y!==+TODAY.slice(0,4)) return; } if (y===+TODAY.slice(0,4)) await storyChapter(THIS_Q); else { document.getElementById('story5')?.remove(); render(); } }
 async function storyChapter(q){ q=q||THIS_Q; const C=chapterOf(q), K=window.PXK||{}, A=storyAssets(); let foe=K.st_fog2;
   try { const sp=PXW[sbKey(q)+'_still']||PXW[sbKey(q)+'_idle']; if (sp&&+q.slice(-1)!==1) foe=sp.src; } catch(e){}
   await STORYX.chapA({...A, chbg:K[C.bg]||K.st_frost, chfoe:foe, ch:C}, true); story().seen['ch:'+q]=TODAY; _mVer++; commit({skipXp:true});
@@ -17356,6 +17405,16 @@ async function storyChapter(q){ q=q||THIS_Q; const C=chapterOf(q), K=window.PXK|
 /* Camp: the Keeper by the fire — a "!" when a road or a new chapter is waiting */
 function storyDue(){ const y=storyYear(); if (!storyRoad(y)&&(TODAY.slice(5)>='12-15'||TODAY.slice(5)<='01-31')) return 'pick'; if (storyRoad()&&!story().seen['ch:'+THIS_Q]) return 'chapter'; return ''; }
 function storyOpen(){ const d=storyDue(); if (d==='pick'||!storyRoad()) return storyPick(); return storyChapter(THIS_Q); }
+/* b433: the opening (Story Bible: the first five minutes) — plays once, the first time Camp opens after this build (or on a fresh install);
+   ember → the stranger → your first lantern (a real log) → the dark answers → this year's crossroads → the door. Rewatch from the Hall. */
+function storyOpenDue(){ return !story().seen.open; }
+async function storyDoor(pick){ await STORYX.doorA({...storyAssets(), map:(window.PXC||{}).map_k1||(window.PXK||{}).map_k1}); document.getElementById('story5')?.remove(); render(); if (pick==='else') openQuick(); }
+async function storyOpening(replay){ const K=window.PXK||{}, C=window.PXC||{}; if (!K.st_keeper||!C.bg||!K.st_newyear){ if (replay) toast('The story art is still loading'); return; }
+  if (!replay){ story().seen.open=TODAY; _mVer++; commit({skipXp:true}); }
+  const todos=(()=>{ try { return campTodos().filter(t=>!t.done).slice(0,3); } catch(e){ return []; } })(), B=(()=>{ try { return wkBoss(); } catch(e){ return null; } })();
+  const pick=await STORYX.openA({...storyAssets(), map:C.map_k1||K.map_k1}, {todos, eyes:distOf(B&&!B.none?B.area:'MONEY'), dist:distOf, log:id=>CAMP.log(id), ready:el=>addX(el)});
+  if (!storyRoad(storyYear())){ storyOpenPick=pick||'none'; await storyPick(); } else await storyDoor(pick); }
+let storyOpenPick=null;   /* the crossroads walked inside the opening goes on to the door */
 /* ===================== b425: redesign stage 6 — Market and Hall as places. Each opens with its painted room (the approved mocks): the same top bar
    as Camp, the place's tabs, and the things you came for up front — Market: your next real reward and six rewards you can buy; Hall: your best card,
    title and banners on display, and your cards. The full shop and trophy room continue below. ===================== */
@@ -17385,7 +17444,7 @@ async function marketMount(){ try { await MAPZ.scene('mkz', 300, async ({place, 
 async function hallMount(){ try { await MAPZ.scene('hlz', 300, async ({place, K})=>{ const {cv,btn,px,t3,t5,w3,load,OUT,PAL}=K, A={...(window.PXC||{}), ...(window.PXK||{})};
   const base=cv(195,300), g=base.getContext('2d'); px(g,0,0,195,300,OUT); if (A.place_hall) g.drawImage(await load(A.place_hall),-3,10);
   const vg=g.createLinearGradient(0,0,0,300); vg.addColorStop(0,'#0b0710c0'); vg.addColorStop(.14,'#0b071000'); vg.addColorStop(.45,'#0b071000'); vg.addColorStop(.6,'#0b0710c0'); vg.addColorStop(1,'#0b0710'); g.fillStyle=vg; g.fillRect(0,0,195,300); place(base,0,0,'z-bg'); await plNpc(place,K,'npc_curator',126,70,'z-npc');
-  const hd=cv(187,22), h=hd.getContext('2d'); btn(h,0,0,187,22,'#6a3a9a'); if (A.ic_trophy) h.drawImage(await load(A.ic_trophy),0,0,32,32,3,1,20,20); t5(h,'HALL',26,7,'#fff',OUT); place(hd,4,26,'z-hd');
+  const hd=cv(187,22), h=hd.getContext('2d'); btn(h,0,0,187,22,'#6a3a9a'); if (A.ic_trophy) h.drawImage(await load(A.ic_trophy),0,0,32,32,3,1,20,20); t5(h,'HALL',26,7,'#fff',OUT); btn(h,128,4,55,14,'#4a3466',2); t5(h,'OPENING',134,7,'#ffe08a',OUT); const hp=place(hd,4,26,'z-hd'); hp.onclick=e=>{ if (e.offsetX/K.S>=128) storyOpening(true); };   /* b433: rewatch the opening */
   // the showcase: your best card, your title, your banners
   const yr=actionsIn(addDays(TODAY,-365),TODAY), best=yr.filter(e=>!dkSkip(e)).sort((a,b)=>b.dmg-a.dmg)[0], sc=cv(187,70), s=sc.getContext('2d'); btn(s,0,0,187,70,'#2a1a40',3); t5(s,'SHOWCASE',6,4,'#fff',OUT);
   if (best){ const t=c3Type(best), cc=await K.card({id:'best', l:String(best.l).replace(/^⚔\s*/,'').slice(0,10), p:best.dmg, suit:t, art:cartOf(best), pair:T3PAIR[t]}); s.drawImage(cc,6,15,cc.width*.74,cc.height*.74); }

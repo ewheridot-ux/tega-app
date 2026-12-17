@@ -1447,4 +1447,16 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 #story5{animation:st5in .6s ease-out both}
 @keyframes st5in{from{opacity:0;filter:brightness(2.2)}to{opacity:1;filter:none}}
 @media (prefers-reduced-motion:reduce){#story5{animation:none}}
+/* b433: the opening */
+#story5 .z-ember{animation:zEmber 1.6s steps(4) infinite}@keyframes zEmber{0%,100%{filter:drop-shadow(0 0 6px #ff9a3d)}50%{filter:drop-shadow(0 0 16px #ff9a3d) drop-shadow(0 0 4px #ffd36b)}}
+#story5 .z-catch{animation:zCatch .9s steps(6) forwards}@keyframes zCatch{to{transform:scale(14);opacity:0;filter:drop-shadow(0 0 20px #ff9a3d)}}
+#story5 .z-fadein{animation:zFadeIn .8s steps(6) both}
+#story5 .z-lit{animation:zLit 1.4s steps(5) both,zEmber 2s steps(4) 1.4s infinite}@keyframes zLit{from{transform:scale(.1);opacity:0}}
+#story5 .z-eyes{animation:zEyes 2.4s steps(1) infinite;filter:drop-shadow(0 0 3px #ff3a5a)}@keyframes zEyes{0%,46%,54%,100%{opacity:1}50%{opacity:0}}
+#story5 .z-choice{cursor:pointer}
+@media (prefers-reduced-motion:reduce){#story5 .z-ember,#story5 .z-lit,#story5 .z-eyes{animation:none}#story5 .z-catch{animation:none;opacity:0}}
+/* b433: the boss box's count ("0/9 DECK") stays on one line, so the box never grows under the intent */
+#bt .bt-box.foe .bt-bf{flex-wrap:nowrap;gap:4px;white-space:nowrap}
+#bt .bt-box.foe .bt-bf b{white-space:nowrap;flex:none}
+#bt .bt-box.foe .bt-bf span{min-width:0;overflow:hidden;text-overflow:clip}
 /* @css-insert: new style blocks go right above this line */
