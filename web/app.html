@@ -5185,6 +5185,26 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 /* b434: lantern posts on the Map */
 .z-post{cursor:pointer;image-rendering:pixelated}
 .z-post.lit{filter:drop-shadow(0 0 3px #ff9a3d99)}
+/* b435: mentors' lessons (area pages) and the Hall's harmonies */
+.hm-lesson,.hm-hall{margin:10px 12px 4px;background:#140d1c;border:3px solid #0b0710;box-shadow:0 0 0 2px #3a2d4c;padding:10px 12px;color:var(--c-text)}
+.hm-lesson.fresh{box-shadow:0 0 0 2px var(--c-gold),0 0 14px #ffbe3a55}
+.hm-h{font:400 9px/1.3 var(--f-label);color:var(--c-gold)}
+.hm-h i{font-style:normal;background:var(--c-gold);color:#2a1405;padding:2px 4px;margin-left:4px}
+.hm-row{display:flex;align-items:center;gap:6px;margin-top:10px}
+.hm-row p{flex:1;min-width:0;margin:0 0 0 6px;font:400 18px/1.05 var(--f-msg);color:#e8dcf8}
+.hm-card{flex:none;width:58px;height:74px;box-sizing:border-box;border:3px solid #0b0710;box-shadow:0 3px 0 #0b0710;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 2px}
+.hm-card b{font:400 7px/1 var(--f-label);color:#fff}
+.hm-card img{width:30px;height:30px;image-rendering:pixelated}
+.hm-x{display:flex;flex-direction:column;align-items:center;font:400 14px/1 var(--f-label);color:var(--c-gold)}
+.hm-x small{font-size:7px;margin-top:4px}
+.hm-f{margin-top:8px;font:400 17px/1.1 var(--f-msg);color:var(--c-text-soft)}
+.hm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.hm-plate{appearance:none;text-align:left;min-height:52px;background:#1d1528;border:2px solid #3a2d4c;padding:7px 6px;color:inherit;cursor:pointer}
+.hm-plate.on{background:#2a1a40;border-color:var(--c-gold)}
+.hm-plate b{display:block;font:400 7px/1.4 var(--f-label);color:var(--c-text-soft)}
+.hm-plate.on b{color:var(--c-gold)}
+.hm-plate span{display:block;margin-top:4px;font:400 15px/1 var(--f-msg);color:var(--c-text-soft)}
+.z-mentor{cursor:pointer}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -5199,7 +5219,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b434';
+const BUILD='b435';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -6568,7 +6588,7 @@ function render(){
       return `<button class="p st" onclick="shopOpen()" aria-label="${st.daily} day streak, ${shieldsLeft()} of 3 shields"><b>🔥<span class="num">${st.daily}</span></b><small>STREAK</small></button><button class="p lv" onclick="levelRoadOpen()" aria-label="Level ${lvl}"><b class="num">${lvl}</b><small>LEVEL</small></button><button class="p gd" onclick="shopOpen()" aria-label="Gold ${g}"><b>💰<span class="num">${g}</span></b><small>GOLD</small></button><button class="p se" style="--sc:${se.c}" onclick="seasonOpen()" aria-label="Season ${se.no} · ${se.name}, week ${t} of 13"><b>${sd?'⚔️':se.ic}<span class="num">${t}/13</span></b><small>SEASON</small></button>`; })()}</div>
     ${S.travel&&S.travel.on?`<button class="hud4-tr" onclick="travelSheet()">✈️ ${esc(S.travel.city||'Away')}</button>`:''}
     ${navBar5()}
-    ${view==='today'?campHtml():view==='map'?mapHtml():view==='market'?marketHtml():view==='hall'?hallHtml():AREA_VIEW[view]?areaHtml(view):''}<div id="view">${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs():LIFE.some(([k])=>k===view)?(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')+lifeTabs():(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')}${({today:vToday,arena:vArena,map:vMap,market:vMarket,hall:vHall,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
+    ${view==='today'?campHtml():view==='map'?mapHtml():view==='market'?marketHtml():view==='hall'?hallHtml():AREA_VIEW[view]?areaHtml(view):''}<div id="view">${AREA_VIEW[view]?mentorHtml(AREA_VIEW[view]):view==='hall'?harmonyRow():''}${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs():LIFE.some(([k])=>k===view)?(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')+lifeTabs():(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')}${({today:vToday,arena:vArena,map:vMap,market:vMarket,hall:vHall,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
   try { rlSnap(); app.classList.toggle('on-camp', view==='today'||view==='map'||view==='market'||view==='hall'||!!AREA_VIEW[view]); if (view==='today'){ setTimeout(campMount,0); if (!navigator.webdriver&&storyOpenDue()&&!document.getElementById('story5')) setTimeout(()=>{ if (view==='today'&&storyOpenDue()&&!document.getElementById('story5')) storyOpening(); },900); } else if (view==='map') setTimeout(mapMount,0); else if (view==='market') setTimeout(marketMount,0); else if (view==='hall') setTimeout(hallMount,0); else if (AREA_VIEW[view]) setTimeout(areaMount,0); } catch(e){}   /* b421 */
   if (window.__avPaint==null) try { const p=document.querySelector('.pfp-sm img, .pfp-sm svg'); if (p){ const first=(window.__r1||0)===1, t=()=>{ if (window.__avPaint==null){ window.__avPaint=performance.now(); window.__avFirst=first; } }; if (p.tagName==='IMG'&&!p.complete){ const q=window.__pfpPre; if (q&&q.complete&&q.naturalWidth&&!q.isConnected&&q.src===p.src){ for (const a of p.attributes) if (a.name!=='src') q.setAttribute(a.name,a.value); p.replaceWith(q); } }   /* b362: use the picture already decoded at startup (WebKit won't call a fresh copy complete until a later task) */
     const p2=document.querySelector('.pfp-sm img, .pfp-sm svg')||p; if (p2.tagName!=='IMG'||p2.complete) t(); else p2.addEventListener('load',t,{once:true}); } } catch(e){}
@@ -17215,6 +17235,7 @@ const MAPZ=(()=>{
     const vg=g.createLinearGradient(0,0,0,260); vg.addColorStop(0,'#0b0710d0'); vg.addColorStop(.18,'#0b071000'); vg.addColorStop(.55,'#0b071000'); vg.addColorStop(.7,'#0b0710a0'); vg.addColorStop(1,'#0b0710'); g.fillStyle=vg; g.fillRect(0,0,195,260); place(base,0,0,'z-bg');
     try { const sp=PXW.me_side||PXW.me_walk; if (sp){ const im=await load(sp.src), fw=sp.w||im.height, f=document.createElement('canvas'); f.width=fw; f.height=im.height; f.getContext('2d').drawImage(im,0,0,fw,im.height,0,0,fw,im.height);
       const L=K().lit(f), sc=3, hc=document.createElement('canvas'); hc.width=L.width; hc.height=L.height; hc.getContext('2d').drawImage(L,0,0); hc.className='z-hero'; hc.style.cssText=`position:absolute;left:${200-L.width*sc/2|0}px;top:${300-L.height*sc|0}px;width:${L.width*sc}px;height:${L.height*sc}px;image-rendering:pixelated`; (el===root&&root.isConnected&&root.appendChild(hc)); } } catch(e){}
+    { const M=mentorOf(a); if (M&&el===root&&root.isConnected){ const m=mentorSprite(M,3); m.style.position='absolute'; m.style.left='262px'; m.style.top=(300-81)+'px'; m.onclick=()=>toast(`${M.n[0]+M.n.slice(1).toLowerCase()}: “${M.say}”`); root.appendChild(m); setTimeout(()=>{ if (AREA_VIEW[view]===a&&root.isConnected) mentorMeet(a); },1200); } }
     const toN=I.toNext>0?1-I.toNext/Math.max(1,(AREA_STEPS[I.lvl]||1)-(AREA_STEPS[I.lvl-1]||0)):1, nm=areaShort(a), act=a==='BODY'?['TRAIN','TODAY']:['LOG','AN ACTION'];
     const hd=cv(187,34), h=hd.getContext('2d'); btn(h,0,0,187,34,D.base); btn(h,3,3,16,16,'#0b071060',2); [[9,6],[8,7],[7,8],[8,9],[9,10]].forEach(([x,y])=>px(h,x,y+1,4,1,'#fff'));
     if (A[D.ic]) h.drawImage(await load(A[D.ic]),0,0,32,32,22,1,20,20); t5(h,nm,44,4,'#fff',OUT); const lx=44+w5(nm)+4; btn(h,lx,3,24,11,'#0b0710',2); t3(h,'LV '+I.lvl,lx+4,6,'#ffe9a6');
@@ -17428,6 +17449,28 @@ async function storyOpening(replay){ const K=window.PXK||{}, C=window.PXC||{}; i
   const pick=await STORYX.openA({...storyAssets(), map:C.map_k1||K.map_k1}, {todos, eyes:distOf(B&&!B.none?B.area:'MONEY'), dist:distOf, log:id=>CAMP.log(id), ready:el=>addX(el)});
   if (!storyRoad(storyYear())){ storyOpenPick=pick||'none'; await storyPick(); } else await storyDoor(pick); }
 let storyOpenPick=null;   /* the crossroads walked inside the opening goes on to the door */
+/* b435: the mentors (Story Bible) — each lives in their district's scene and teaches its pair. Pairs already work for everyone
+   (damage × (1 + pairs)); meeting a mentor names the pair and tells its story, it never locks or unlocks anything. */
+const MENTORS=[
+  {k:'marrow', n:'MARROW', dist:'body', place:'Iron Quarter', pair:['rest','action'], say:'I never rested. Look where it got me. Rest, then strike: two flames burn brighter together.',
+   px:[[5,0,6,2,'#8a8a92'],[4,2,8,5,'#c98a62'],[5,4,1,1,'#2a1405'],[9,4,1,1,'#2a1405'],[4,6,8,4,'#d8d8de'],[5,9,6,2,'#b8b8c0'],[1,10,14,9,'#7a4a2a'],[0,11,4,4,'#9a9aa6'],[12,11,4,4,'#9a9aa6'],[10,10,3,9,'#e8e0c8'],[3,19,4,6,'#3a2a20'],[9,19,4,6,'#3a2a20'],[2,25,5,2,'#1a1210'],[9,25,5,2,'#1a1210']]},
+  {k:'hesper', n:'HESPER', dist:'money', place:'Gilt Ward', pair:['money','mind'], say:'Coin without a plan is only noise. Count it, then think it through, and the vault opens for both.',
+   px:[[5,0,6,3,'#c8c8d0'],[5,3,6,5,'#d9a07a'],[5,5,2,1,'#ffd36b'],[9,5,2,1,'#ffd36b'],[4,8,8,1,'#0f3a2a'],[3,9,10,14,'#1f5a3a'],[7,9,2,8,'#ffd36b'],[2,10,2,8,'#1f5a3a'],[12,10,2,8,'#1f5a3a'],[4,23,3,3,'#2a1a10'],[9,23,3,3,'#2a1a10'],[3,26,4,1,'#140a06'],[9,26,4,1,'#140a06']]},
+  {k:'wren', n:'WREN', dist:'craft', place:'the Gardens', pair:['make','social'], say:'Make something, then show someone. A song nobody hears is only half a song.',
+   px:[[5,3,6,2,'#6a3a1a'],[11,3,2,2,'#ff7ab0'],[5,5,6,5,'#e8b48a'],[6,7,1,1,'#2a1405'],[9,7,1,1,'#2a1405'],[3,10,10,10,'#3a7a3a'],[2,11,2,7,'#3a7a3a'],[12,11,2,7,'#3a7a3a'],[11,13,4,6,'#a8743a'],[12,12,2,1,'#a8743a'],[5,20,2,5,'#4a3020'],[9,20,2,5,'#4a3020'],[4,25,3,2,'#1a1210'],[9,25,3,2,'#1a1210']]}];
+const an=w=>(/^[aeiou]/.test(w)?'an ':'a ')+w;
+const T3COL={action:'#b84a4a',rest:'#6a4ab0',money:'#2a8650',mind:'#1f6f96',make:'#c07a2a',social:'#b04a7a'};
+const mentorOf=a=>MENTORS.find(M=>M.dist===(AREA_DIST[a]||''));
+const mentorMet=M=>!!story().seen['m_'+M.k];
+function mentorSprite(M,sc){ const c=document.createElement('canvas'); c.width=16; c.height=27; const g=c.getContext('2d'); M.px.forEach(([x,y,w,h,col])=>{ g.fillStyle=col; g.fillRect(x,y,w,h); }); c.className='z-mentor'; c.style.cssText=`width:${16*sc}px;height:${27*sc}px;image-rendering:pixelated`; c.setAttribute('role','img'); c.setAttribute('aria-label',M.n.toLowerCase()); return c; }
+const pairCard=t=>`<span class="hm-card" style="background:${T3COL[t]}"><b>${t.toUpperCase()}</b>${(typeof BADGES3!=='undefined'&&BADGES3['I'+t])?`<img src="${BADGES3['I'+t]}" alt="">`:''}</span>`;
+function mentorHtml(a){ const M=mentorOf(a); if (!M) return ''; const fresh=!mentorMet(M);
+  return `<section class="hm-lesson${fresh?' fresh':''}" aria-label="${M.n.toLowerCase()}'s lesson"><div class="hm-h">${esc(M.place.toUpperCase())} · ${M.n}'S LESSON${fresh?' <i>NEW</i>':''}</div>
+    <div class="hm-row">${pairCard(M.pair[0])}<span class="hm-x">+<small>×2</small></span>${pairCard(M.pair[1])}<p>“${esc(M.say)}”</p></div>
+    <div class="hm-f">${fresh?'Learned now':'Learned'}. Play ${an(M.pair[0])} and ${an(M.pair[1])} card the same night and the hit doubles.</div></section>`; }
+function mentorMeet(a){ const M=mentorOf(a); if (!M||mentorMet(M)) return; story().seen['m_'+M.k]=TODAY; _mVer++; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); }   /* quiet: no redraw, no undo step */
+function harmonyRow(){ return `<section class="hm-hall" aria-label="Harmonies"><div class="hm-h">HARMONIES</div><div class="hm-grid">${MENTORS.map(M=>{ const on=mentorMet(M), a=Object.keys(AREA_DIST).find(x=>AREA_DIST[x]===M.dist&&areaOn(x)), v=a&&Object.keys(AREA_VIEW).find(v=>AREA_VIEW[v]===a);
+  return `<button class="hm-plate${on?' on':''}" ${v?`onclick="go('${v}')"`:''}><b>${M.pair[0].toUpperCase()} + ${M.pair[1].toUpperCase()}</b><span>${M.n[0]+M.n.slice(1).toLowerCase()} · ${on?'learned':esc(M.place)}</span></button>`; }).join('')}</div></section>`; }
 /* ===================== b425: redesign stage 6 — Market and Hall as places. Each opens with its painted room (the approved mocks): the same top bar
    as Camp, the place's tabs, and the things you came for up front — Market: your next real reward and six rewards you can buy; Hall: your best card,
    title and banners on display, and your cards. The full shop and trophy room continue below. ===================== */

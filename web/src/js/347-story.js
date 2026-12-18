@@ -194,3 +194,25 @@ async function storyOpening(replay){ const K=window.PXK||{}, C=window.PXC||{}; i
   const pick=await STORYX.openA({...storyAssets(), map:C.map_k1||K.map_k1}, {todos, eyes:distOf(B&&!B.none?B.area:'MONEY'), dist:distOf, log:id=>CAMP.log(id), ready:el=>addX(el)});
   if (!storyRoad(storyYear())){ storyOpenPick=pick||'none'; await storyPick(); } else await storyDoor(pick); }
 let storyOpenPick=null;   /* the crossroads walked inside the opening goes on to the door */
+/* b435: the mentors (Story Bible) — each lives in their district's scene and teaches its pair. Pairs already work for everyone
+   (damage × (1 + pairs)); meeting a mentor names the pair and tells its story, it never locks or unlocks anything. */
+const MENTORS=[
+  {k:'marrow', n:'MARROW', dist:'body', place:'Iron Quarter', pair:['rest','action'], say:'I never rested. Look where it got me. Rest, then strike: two flames burn brighter together.',
+   px:[[5,0,6,2,'#8a8a92'],[4,2,8,5,'#c98a62'],[5,4,1,1,'#2a1405'],[9,4,1,1,'#2a1405'],[4,6,8,4,'#d8d8de'],[5,9,6,2,'#b8b8c0'],[1,10,14,9,'#7a4a2a'],[0,11,4,4,'#9a9aa6'],[12,11,4,4,'#9a9aa6'],[10,10,3,9,'#e8e0c8'],[3,19,4,6,'#3a2a20'],[9,19,4,6,'#3a2a20'],[2,25,5,2,'#1a1210'],[9,25,5,2,'#1a1210']]},
+  {k:'hesper', n:'HESPER', dist:'money', place:'Gilt Ward', pair:['money','mind'], say:'Coin without a plan is only noise. Count it, then think it through, and the vault opens for both.',
+   px:[[5,0,6,3,'#c8c8d0'],[5,3,6,5,'#d9a07a'],[5,5,2,1,'#ffd36b'],[9,5,2,1,'#ffd36b'],[4,8,8,1,'#0f3a2a'],[3,9,10,14,'#1f5a3a'],[7,9,2,8,'#ffd36b'],[2,10,2,8,'#1f5a3a'],[12,10,2,8,'#1f5a3a'],[4,23,3,3,'#2a1a10'],[9,23,3,3,'#2a1a10'],[3,26,4,1,'#140a06'],[9,26,4,1,'#140a06']]},
+  {k:'wren', n:'WREN', dist:'craft', place:'the Gardens', pair:['make','social'], say:'Make something, then show someone. A song nobody hears is only half a song.',
+   px:[[5,3,6,2,'#6a3a1a'],[11,3,2,2,'#ff7ab0'],[5,5,6,5,'#e8b48a'],[6,7,1,1,'#2a1405'],[9,7,1,1,'#2a1405'],[3,10,10,10,'#3a7a3a'],[2,11,2,7,'#3a7a3a'],[12,11,2,7,'#3a7a3a'],[11,13,4,6,'#a8743a'],[12,12,2,1,'#a8743a'],[5,20,2,5,'#4a3020'],[9,20,2,5,'#4a3020'],[4,25,3,2,'#1a1210'],[9,25,3,2,'#1a1210']]}];
+const an=w=>(/^[aeiou]/.test(w)?'an ':'a ')+w;
+const T3COL={action:'#b84a4a',rest:'#6a4ab0',money:'#2a8650',mind:'#1f6f96',make:'#c07a2a',social:'#b04a7a'};
+const mentorOf=a=>MENTORS.find(M=>M.dist===(AREA_DIST[a]||''));
+const mentorMet=M=>!!story().seen['m_'+M.k];
+function mentorSprite(M,sc){ const c=document.createElement('canvas'); c.width=16; c.height=27; const g=c.getContext('2d'); M.px.forEach(([x,y,w,h,col])=>{ g.fillStyle=col; g.fillRect(x,y,w,h); }); c.className='z-mentor'; c.style.cssText=`width:${16*sc}px;height:${27*sc}px;image-rendering:pixelated`; c.setAttribute('role','img'); c.setAttribute('aria-label',M.n.toLowerCase()); return c; }
+const pairCard=t=>`<span class="hm-card" style="background:${T3COL[t]}"><b>${t.toUpperCase()}</b>${(typeof BADGES3!=='undefined'&&BADGES3['I'+t])?`<img src="${BADGES3['I'+t]}" alt="">`:''}</span>`;
+function mentorHtml(a){ const M=mentorOf(a); if (!M) return ''; const fresh=!mentorMet(M);
+  return `<section class="hm-lesson${fresh?' fresh':''}" aria-label="${M.n.toLowerCase()}'s lesson"><div class="hm-h">${esc(M.place.toUpperCase())} · ${M.n}'S LESSON${fresh?' <i>NEW</i>':''}</div>
+    <div class="hm-row">${pairCard(M.pair[0])}<span class="hm-x">+<small>×2</small></span>${pairCard(M.pair[1])}<p>“${esc(M.say)}”</p></div>
+    <div class="hm-f">${fresh?'Learned now':'Learned'}. Play ${an(M.pair[0])} and ${an(M.pair[1])} card the same night and the hit doubles.</div></section>`; }
+function mentorMeet(a){ const M=mentorOf(a); if (!M||mentorMet(M)) return; story().seen['m_'+M.k]=TODAY; _mVer++; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); }   /* quiet: no redraw, no undo step */
+function harmonyRow(){ return `<section class="hm-hall" aria-label="Harmonies"><div class="hm-h">HARMONIES</div><div class="hm-grid">${MENTORS.map(M=>{ const on=mentorMet(M), a=Object.keys(AREA_DIST).find(x=>AREA_DIST[x]===M.dist&&areaOn(x)), v=a&&Object.keys(AREA_VIEW).find(v=>AREA_VIEW[v]===a);
+  return `<button class="hm-plate${on?' on':''}" ${v?`onclick="go('${v}')"`:''}><b>${M.pair[0].toUpperCase()} + ${M.pair[1].toUpperCase()}</b><span>${M.n[0]+M.n.slice(1).toLowerCase()} · ${on?'learned':esc(M.place)}</span></button>`; }).join('')}</div></section>`; }
