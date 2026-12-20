@@ -760,6 +760,16 @@ const mp = await page.evaluate(async () => { const w = ms => new Promise(r => se
   go('gym'); render(); await w(1200); r.area = !!document.querySelector('#areaz .z-hd') && !!document.querySelector('#areaz .z-kr') && !!document.getElementById('view') && document.querySelector('.nav5 button.on')?.dataset.tab === 'map';
   go('today'); return r; });
 ok('Map: a flag per area in its universal district (Datum in Craft), villain, you and the season on the map; flags open the area; each area has its scene above its page', Object.values(mp).every(v => v === true), JSON.stringify(mp));
+// b435: villains talk — every villain and boss has open/hit/low/fall/again lines; a hit shows a bubble in the fight and it leaves; the opening cut-in plays once per fight; lines never touch HP
+const vtalk = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), pf = R.pairsFrom, seen = JSON.stringify(story().seen);
+  const keys = ['leak','warden','datum','hustle','content','social','mind','sb1','sb2','sb3','sb4','oldyear'];
+  r.lines = keys.every(k => ['open','hit','low','fall','again'].every(x => ((V_LINES[k] || {})[x] || []).length));
+  R.pairsFrom = isoWeek(addDays(TODAY, -30)); _mVer++; document.querySelectorAll('#lvs, .modal, #story5').forEach(e => e.remove()); go('arena'); render(); fightStart(); await w(1500);
+  const B = F3 && F3.B; r.fight = !!B; if (B) { const hp = B.hp; window.__vTest = 1; delete story().seen.vo_wk; vHello(B); r.cut = !!document.querySelector('.vcut'); document.querySelector('.vcut')?.remove();
+    vHello(B); r.once = !document.querySelector('.vcut'); vAfterHit({ ...B, hp: B.max }, 1); await w(400); r.bubble = !!document.querySelector('#f3 .vbub'); await w(2800); r.gone = !document.querySelector('#f3 .vbub'); r.hp = B.hp === hp; delete window.__vTest; }
+  try { fightEnd(); } catch (e) {} document.getElementById('bt')?.remove(); R.pairsFrom = pf; story().seen = JSON.parse(seen); _mVer++; render(); return r; });
+ok('b435: villains talk — full line sets, hit bubble comes and goes, opening cut-in once per fight, HP untouched', Object.values(vtalk).every(Boolean), JSON.stringify(vtalk));
+
 // b435: mentors — Marrow, Hesper and Wren each live in their district's scene with a lesson card; meeting one is quiet (no redraw, no undo step) and never changes how pairs hit; the Hall lists the three harmonies
 const mt = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), keep = JSON.stringify(R.story || null), pairs = JSON.stringify(T3PAIR);
   go('today'); render(); await w(1500); document.querySelectorAll('#lvs, .modal, #story5').forEach(e => e.remove()); R.story = { road: {}, seen: { open: TODAY } };

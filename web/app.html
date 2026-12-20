@@ -5205,6 +5205,18 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .hm-plate.on b{color:var(--c-gold)}
 .hm-plate span{display:block;margin-top:4px;font:400 15px/1 var(--f-msg);color:var(--c-text-soft)}
 .z-mentor{cursor:pointer}
+/* b435: villains talk — a bubble on hits, a cut-in strip for the big moments */
+#f3 .vbub{position:absolute;left:70px;top:128px;width:196px;z-index:30;background:#f4ead8;border:3px solid #0b0710;box-shadow:4px 4px 0 #0b0710;padding:8px 10px;font:400 20px/1 var(--f-msg);color:#2a1405;pointer-events:none;animation:vBub 2.6s steps(8) both}
+#f3 .vbub::after{content:'';position:absolute;right:33px;top:-12px;border:8px solid transparent;border-bottom:10px solid #0b0710;border-top:0}
+@keyframes vBub{0%{transform:scale(.6);opacity:0}8%,85%{transform:none;opacity:1}100%{opacity:0}}
+.vcut{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 76px);z-index:2147483000;min-height:96px;background:#0b0710;border-top:3px solid #ff6a8a;border-bottom:3px solid #ff6a8a;overflow:hidden;display:flex;align-items:center;animation:vCut 3.6s steps(10) both;cursor:pointer}
+.vcut .vp{flex:none;align-self:stretch;width:110px;min-height:96px;overflow:hidden;position:relative;background:#1d1528}
+.vcut .vp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 22%;image-rendering:pixelated}
+.vcut .vt{flex:1;min-width:0;padding:10px 12px}
+.vcut b{display:block;font:400 8px/1 var(--f-label);color:#ff6a8a}
+.vcut p{margin:6px 0 0;font:400 19px/1.05 var(--f-msg);color:#f4ead8}
+@keyframes vCut{0%{transform:translateX(100%)}8%,90%{transform:none;opacity:1}100%{transform:translateX(-100%);opacity:0}}
+@media (prefers-reduced-motion:reduce){#f3 .vbub,.vcut{animation:none}}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -16771,7 +16783,7 @@ function f3Card(c, B, d){ const w=document.createElement('div'); w.className='c4
 function f3Table(dir){ try { return NF4T(dir); } catch(e){ const c=document.createElement('canvas'); c.width=195; c.height=200; return c; } }
 function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt.classList.add('p3'); document.getElementById('f3')?.remove();
   const d=TODAY, nN=B.fin?daysBetween(B.m,B.end)+1:7, nI=Math.max(0,Math.min(nN-1,daysBetween(B.m,d))), I=B.intent, hand=B.cards||[], held=(B.n3[addDays(d,-1)]||{}).h;
-  F3={B, sel:[], hold:null, busy:false};
+  F3={B, sel:[], hold:null, busy:false}; setTimeout(()=>{ try { if (F3&&F3.B===B&&!navigator.webdriver) vHello(B); } catch(e){} },600);
   const el=document.createElement('div'); el.id='f3'; el.className=(B.k==='leak'?'dC':'dA');
   el.innerHTML=`<div class="f3s"><div class="vig"></div>
     <div class="nm"><b>${esc(String(B.n||'').toUpperCase())}</b><span>${esc(vPat(B.k)||B.t||'')}</span><div class="nt">${(B.fin?[]:[0,1,2,3,4,5,6]).map(i=>`<i class="${i<nI||(i===nI&&B.turned)?'done':i===nI?'on':''}">${f3Ico('moon',i===nI&&!B.turned?'#ffe08a':'#9a8cb8',10)}</i>`).join('')}<span class="nl">NIGHT ${nI+1} OF ${nN}</span></div></div>
@@ -16832,7 +16844,7 @@ async function f3End(){ if (!F3||F3.busy) return; const B=F3.B; if (B.turned||B.
     const hn=el.querySelector('.hn'); el.querySelector('.hpre').style.width='0%'; el.querySelector('.hdm').style.opacity=0; hn.style.width=(Math.max(0,B.hp-s.dmg)/B.max*100)+'%'; el.querySelector('.hp4 .v').textContent=Math.max(0,Math.round(B.hp-s.dmg));
     if (s.stop) el.querySelector('.int')?.classList.add('break'); try { hapHit(B.hp-s.dmg<=0?'kill':'hit'); } catch(e){} await wait(900); document.getElementById('bt')?.classList.remove('shk4'); }
   const ok=p3Take(F3.sel, F3.hold, B); F3.busy=false; if (!ok) return toast('That night is already played');
-  f3Reopen(B); }
+  f3Reopen(B); try { vAfterHit(B, s.dmg); } catch(e){} }
 function f3Reopen(B){ const cx=B.ctx||{kind:'wk'}; if (cx.kind==='sb') return seasonFight(cx.id); if (cx.kind==='yb') return yearFight(); fightStart(); }
 addEventListener('resize', ()=>{ try { f3Fit(); } catch(e){} });
 /* the seven type seals and effect icons (pixel art, drawn for the redesign) */
@@ -16914,6 +16926,35 @@ function finBoss3(kind,id){ return rpgC('fin3:'+kind+id,()=>{ const [m,end]=finW
   const max=need*RULES.finP, r=p3Run(kind+id, m, end, V, max, by, N), live=m<=TODAY&&TODAY<=end, dead=dead0||!!r.killedOn;
   const B={...V, n:nm, t:sub, ctx:{kind,id}, P3:true, fin:true, w:kind+id, m, end, deck, n3:N, max, hp:dead?0:r.hp, pct:(dead?0:r.hp)/max, dead, killedOn:r.killedOn, heals:r.heals, plays:r.plays, live, left:daysBetween(TODAY,end)};
   B.intent=live&&!dead?p3Intent(B.w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p); B.cards=live&&!dead&&!B.turned?p3Draw(B,TODAY):[]; return B; }); }
+/* b435: villains talk (Story Bible). A pattern talking, never a diagnosis. Hits get a speech bubble; the big moments (the fight opening,
+   a boss remembering you, the last hit) get a cut-in strip with the villain up close. Lines only — nothing here changes the fight. */
+const V_LINES={
+  leak:{open:['“It’s only $5. It’s always only $5.”','“Treat yourself. You earned it. You always earn it.”'],hit:['“Ow. That was my lunch money.”','“Fine. Save it. You’ll want it back by Friday.”','“Since when do you check the balance?”'],low:['“Okay, okay. One little coffee, then?”'],fall:['“You noticed every one of them. That’s not fair.”'],again:['“You emptied me last time. I’m smaller now. Sneakier.”']},
+  warden:{open:['“Rest day. Again. You’ve had a long week.”','“The gym will still be there tomorrow.”'],hit:['“You actually went?”','“That’s not a rest day. That’s cheating.”','“Your shoes were by the door. Who does that?”'],low:['“Fine, ten minutes. Ten. Then home.”'],fall:['“You walked past me every morning. I hate that.”'],again:['“You beat me before. Bodies forget. Let’s see if yours did.”']},
+  datum:{open:['“Wait for the spark. It’ll come. Probably.”','“Don’t start it ugly. Start it perfect, later.”'],hit:['“You made something without feeling like it?”','“That’s rough. It’s… still a thing, I suppose.”','“Who taught you to start before you’re ready?”'],low:['“Fine. But the next one has to be brilliant.”'],fall:['“You didn’t wait for me. Nobody ever doesn’t wait for me.”'],again:['“Last time you made things uninspired. Let’s see you do it again.”']},
+  hustle:{open:['“Someday, when things calm down. They’ll calm down.”','“Big plans. Just not this week.”'],hit:['“You found time? Where?”','“One hour on a Tuesday. Cute. It adds up, doesn’t it.”','“That was supposed to be someday.”'],low:['“Okay, it’s moving. Slowly. Don’t tell anyone.”'],fall:['“Someday was today. I didn’t see that coming.”'],again:['“You built it once before. Building is easy. Keeping it is harder.”']},
+  content:{open:['“Nobody wants to see this.”','“Post it when it’s perfect. So, never.”'],hit:['“You posted that? Out loud?”','“Seven people liked it. Seven.”','“Stop showing people things.”'],low:['“Fine, they watched it. Whatever.”'],fall:['“They wanted to see it. I was wrong. Don’t make me say it twice.”'],again:['“You got loud last time. Everyone’s forgotten. Go quiet again.”']},
+  social:{open:['“They’re busy. Text later.”','“They didn’t message you either, you know.”'],hit:['“You just called them? On the phone?”','“Now they’ll expect you to show up.”','“That was a whole conversation. Gross.”'],low:['“Fine. One coffee. Then we hide again.”'],fall:['“They were glad you asked. Ugh.”'],again:['“You kept up with everyone last time. People drift. I’m patient.”']},
+  mind:{open:['“Your head’s too full to start.”','“Think about it more first. Then a bit more.”'],hit:['“You wrote it down? Now it’s just… there?”','“One page. My fog hates pages.”','“Stop making lists. They work.”'],low:['“It’s quieter in here. I don’t like it.”'],fall:['“A clear head. How boring for me.”'],again:['“You cleared me out once. Fog always rolls back in.”']},
+  sb1:{open:['“The cold slows everyone. Even you.”'],hit:['“Warm. Why are you warm?”','“Every log you burn, I lose a step.”'],low:['“The ice is cracking. Stop that.”'],fall:['“Spring comes for everyone. It came for me first.”'],again:['“Last Frost you melted me. Winter is longer this year.”']},
+  sb2:{open:['“Everything grows. Mostly the wrong things.”'],hit:['“You pulled a thorn. I have thousands.”','“Pruning? How tidy of you.”'],low:['“My garden’s getting… manageable.”'],fall:['“You kept the good roots. Fine. Bloom, then.”'],again:['“Last Bloom you cut me back. I grew back thicker.”']},
+  sb3:{open:['“Too hot to try. Lie down. Wait it out.”'],hit:['“You moved in this heat?”','“Shade won’t save you. Oh. It did.”'],low:['“The sun’s going down. On me.”'],fall:['“You kept going all summer. I burned out first.”'],again:['“Last Heat you outlasted me. Not this summer.”']},
+  sb4:{open:['“Everything you planted ends up mine.”'],hit:['“You’re bringing it in before I can take it?”','“A full barn. How dull.”'],low:['“There’s less for me every night.”'],fall:['“You kept the whole harvest. Take it, then.”'],again:['“Last Harvest you took it all home. I’ve sharpened my blade.”']},
+  oldyear:{open:['“Another year of almost. Let’s finish it the usual way.”'],hit:['“You’re still going? It’s December.”','“That’s not how you usually end a year.”'],low:['“Fine. Maybe this one ends differently.”'],fall:['“You ended it strong. I never get to see that.”'],again:['“You beat me last December. Every year I come back older.”']}};
+function vKey(B){ const cx=B.ctx||{}; if (cx.kind==='sb') return 'sb'+String(cx.id).slice(-1); if (cx.kind==='yb') return 'oldyear'; return B.k; }
+function vPick(B,kind){ const L=(V_LINES[vKey(B)]||{})[kind]||[]; return L.length?L[hashN(TODAY+kind+(B.w||'')+(B.hp|0))%L.length]:''; }
+function vRemembers(B){ const cx=B.ctx||{}, R=R_(); if (cx.kind==='sb'){ const [y,q]=String(cx.id).split('-Q'); return !!(R.sboss||{})[(+y-1)+'-Q'+q]; } if (cx.kind==='yb') return !!(R.yboss||{})[+cx.id-1]; return !!((R.vbeat||{})[B.k]); }
+function vName(B){ return String(B.n||'').replace(/^The /,''); }
+function vBubble(text){ if (!text) return; const st=document.querySelector('#f3 .f3s'); if (!st) return; st.querySelector('.vbub')?.remove();
+  const b=document.createElement('div'); b.className='vbub'; b.setAttribute('role','status'); b.textContent=text; st.appendChild(b); setTimeout(()=>b.remove(),2600); }
+function vCut(B,label,text){ if (!text||(navigator.webdriver&&!window.__vTest)) return; document.querySelector('.vcut')?.remove(); const src=(()=>{ try { const k=vKey(B); return bigStill(/^sb\d/.test(k)?SEASON_SK[k.slice(2)]:k)||bigStill(B.k); } catch(e){ return ''; } })();
+  const c=document.createElement('div'); c.className='vcut'; c.setAttribute('role','status');
+  c.innerHTML=`${src?`<span class="vp"><img src="${src}" alt=""></span>`:''}<div class="vt"><b>${esc(label)}</b><p>${esc(text)}</p></div>`; c.onclick=()=>c.remove(); document.body.appendChild(c); setTimeout(()=>c.remove(),3600); }
+function vHello(B){ if (!B||B.dead||B.turned) return; const cx=B.ctx||{kind:'wk',id:B.w}, k='vo_'+cx.kind, id=String(cx.id||B.w)+':'+B.k, sn=story().seen; if (sn[k]===id) return;
+  sn[k]=id; _mVer++; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite();   /* once per fight, quietly */
+  const mem=vRemembers(B); vCut(B, mem?`${vName(B).toUpperCase()} REMEMBERS`:vName(B).toUpperCase(), vPick(B, mem?'again':'open')); }
+function vAfterHit(B,dmg){ const left=B.hp-dmg; if (left<=0){ const R=R_(); if (!B.fin) (R.vbeat ||= {})[B.k]=((R.vbeat||{})[B.k]||0)+1; setTimeout(()=>vCut(B,`${vName(B).toUpperCase()} FALLS`,vPick(B,'fall')),700); return; }
+  setTimeout(()=>vBubble(vPick(B, left/B.max<.3?'low':'hit')),120); }
 /* ===================== b421: redesign stage 2 — five places on a wooden tab bar (Camp, Arena, Map, Market, Hall), and Camp as home:
    your hero by the fire, tonight's villain (a FIGHT button after 6pm), deck, chest, Ask and season buttons, and today's plan as cards you
    tap to log. Pixel grid: 1 unit = 2 css px at a 390-wide phone, scaled to the screen. The rest of Today stays under the camp. ===================== */
