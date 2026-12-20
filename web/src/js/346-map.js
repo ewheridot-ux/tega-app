@@ -21,7 +21,7 @@ function areaSeason(a){ const L=[]; for (const o of S.quarters?.[THIS_Q]?.object
 /* b433: a scene's height is known before its art loads, so the placeholder takes it at render time — the page below never moves (CI scroll anchoring jumped by the scene's height) */
 function sceneS(){ try { return CAMP.kit.S; } catch(e){ return 2; } }
 function sceneH(h){ const S=sceneS(), k=Math.min(1.4,innerWidth/390,Math.max(.62,innerHeight*.78/(h*S))); return h*S*k; }
-function mapHtml(){ return `<div class="camp mapz" id="mapz" style="height:${sceneH(300)}px" aria-label="Map of your areas"></div>`; }
+function mapHtml(){ return paleHtml()+`<div class="camp mapz" id="mapz" style="height:${sceneH(300)}px" aria-label="Map of your areas"></div>`; }
 function areaHtml(v){ return `<div class="camp areaz" id="areaz" style="height:${sceneH(260)}px" data-a="${AREA_VIEW[v]}" aria-label="${esc(areaShort(AREA_VIEW[v]))}"></div>`; }
 const MAPZ=(()=>{
   let el;
@@ -36,7 +36,7 @@ const MAPZ=(()=>{
     btn(t,158,3,12,18,'#3fbf5f',2); px(t,163,7,2,8,'#fff'); px(t,160,10,8,2,'#fff'); btn(t,171,3,16,18,PAL.plum); ['..#.#..','.#####.','##...##','.#.#.#.','##...##','.#####.','..#.#..'].forEach((r,y)=>[...r].forEach((ch,x)=>{ if (ch==='#') px(t,175+x,7+y,1,1,'#d8d0e8'); }));
     if (el!==root||!root.isConnected) return; const p=place(top,4,2,'z-top'); p.onclick=e=>{ const x=(e.offsetX/K().S)|0; if (x<96) charGo('overview'); else if (x<156) shopOpen(); else if (x<170) openQuick(); else { stMode='settings'; setTab='app'; go('evolve'); } }; }
   /* the kingdom */
-  async function mountMap(){ if (!host('mapz',300)) return; const root=el, place=(n,x,y,cls)=>{ const s2=K().S; n.style.position='absolute'; n.style.left=x*s2+'px'; n.style.top=y*s2+'px'; if (cls) n.className=cls; if (root.isConnected&&el===root) root.appendChild(n); return n; };   /* b434: a scene draws only into itself, even after you've moved on */ const {cv,btn,px,t3,t5,w3,w5,load,OUT,PAL}=K(), A=window.PXC||{};
+  async function mountMap(){ if (!host('mapz',300)) return; if (paleOpen) paleDraw(); const root=el, place=(n,x,y,cls)=>{ const s2=K().S; n.style.position='absolute'; n.style.left=x*s2+'px'; n.style.top=y*s2+'px'; if (cls) n.className=cls; if (root.isConnected&&el===root) root.appendChild(n); return n; };   /* b434: a scene draws only into itself, even after you've moved on */ const {cv,btn,px,t3,t5,w3,w5,load,OUT,PAL}=K(), A=window.PXC||{};
     const base=cv(195,300), g=base.getContext('2d'); px(g,0,0,195,300,OUT); const mk=art('map_k1'); if (mk) g.drawImage(await load(mk),-3,24); { const so=(window.PXK||{}).map_social, D=DIST.find(d=>d.k==='social'); if (so&&D) g.drawImage(await load(so),D.x-21,24+D.y-12,42,42); }   /* b430: the Social district gets its garden stage */
     const vg=g.createLinearGradient(0,0,0,300); vg.addColorStop(0,'#0b0710'); vg.addColorStop(.08,'#0b0710'); vg.addColorStop(.12,'#0b071000'); vg.addColorStop(.86,'#0b071000'); vg.addColorStop(.9,'#0b0710'); g.fillStyle=vg; g.fillRect(0,0,195,300); place(base,0,0,'z-bg');
     const B=(()=>{ try { return wkBoss(); } catch(e){ return {none:1}; } })(), last=(()=>{ let best=null; for (const e of actionsIn(addDays(TODAY,-14),TODAY)) if (!best||e.d>=best.d) best=e; return best; })();
@@ -89,3 +89,25 @@ const MAPZ=(()=>{
 })();
 function mapMount(){ try { MAPZ.mountMap(); } catch(e){ console.warn('map', e); } }
 function areaMount(){ try { MAPZ.mountArea(); } catch(e){ console.warn('area', e); } }
+/* b436: the Pale (Story Bible) — a pale country above the Map. A road of 12 lantern posts winds to the Unlit Door: one post lights for each
+   season boss you beat (4 a year, so about three years). Hidden until you open it from the handle at the top of the Map. */
+let paleOpen=false;
+function paleLit(){ return Object.keys(R_().sboss||{}).sort().slice(0,12); }
+function paleHtml(){ const n=paleLit().length;
+  return `<div class="camp palez${paleOpen?' open':''}" id="palez"><button class="pale-h" aria-expanded="${paleOpen}" aria-controls="palez" onclick="paleToggle()">${paleOpen?'▲ THE PALE':'▼ PALE'} · ${n}/12</button>${paleOpen?'<canvas class="pale-c" width="195" height="150" role="img" aria-label="The Pale: a road of twelve lantern posts to the Unlit Door, '+n+' lit"></canvas>':''}</div>`; }
+function paleToggle(){ paleOpen=!paleOpen; const w=document.getElementById('palez'); if (!w) return; w.outerHTML=paleHtml(); if (paleOpen){ paleDraw(); scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); } }
+const palePts=()=>Array.from({length:12},(_,i)=>{ const t=(i+1)/13; return [97+52*Math.sin(t*5.6)*(1-t*.35), 142-t*116]; });
+function paleDraw(){ const c=document.querySelector('#palez .pale-c'); if (!c) return; const g=c.getContext('2d'), lit=paleLit(), n=lit.length, P=palePts();
+  const sky=g.createLinearGradient(0,0,0,150); sky.addColorStop(0,'#f4f0fa'); sky.addColorStop(.55,'#bdb4d0'); sky.addColorStop(1,'#5e5478'); g.fillStyle=sky; g.fillRect(0,0,195,150);
+  for (let i=0;i<40;i++){ const h=hashN("pale"+i), x=h%195, y=(h>>>8)%120, r=4+(h>>>16)%9; g.fillStyle='rgba(255,255,255,.12)'; g.beginPath(); g.arc(x,y,r*.8,0,7); g.fill(); }
+  const road=[[97,150],...P,[97,30]]; g.lineCap='round'; g.lineJoin='round';
+  for (const [w,col] of [[7,'#8f86a8'],[5,'#d6cfe4']]){ g.strokeStyle=col; g.lineWidth=w; g.beginPath(); road.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y)); g.stroke(); }
+  g.fillStyle='#8a7fa0'; g.fillRect(89,7,16,24); g.fillRect(91,5,12,2); g.fillStyle=n>=12?'#ffe9a6':'#fffdf8'; g.fillRect(91,9,12,22); g.fillRect(93,7,8,2); g.fillStyle='#8a7fa0'; g.fillRect(100,19,1,2);
+  P.forEach(([x,y],i)=>{ x=Math.round(x); y=Math.round(y); const on=i<n;
+    if (on){ const gl=g.createRadialGradient(x,y-6,0,x,y-6,12); gl.addColorStop(0,'rgba(255,190,58,.75)'); gl.addColorStop(1,'rgba(255,190,58,0)'); g.fillStyle=gl; g.fillRect(x-12,y-18,24,24); }
+    g.fillStyle='#3a2a20'; g.fillRect(x,y-4,1,7); g.fillStyle='#0b0710'; g.fillRect(x-2,y-9,5,5); g.fillStyle=on?'#ffbe3a':'#4a4060'; g.fillRect(x-1,y-8,3,3); if (on){ g.fillStyle='#fff4d0'; g.fillRect(x,y-7,1,1); } });
+  c.onclick=e=>{ const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*195, y=(e.clientY-r.top)/r.height*150;
+    if (Math.abs(x-97)<10&&y<34) return toast(n>=12?'The door is open.':'The Unlit Door. Not yet.');
+    let best=-1, bd=99; P.forEach(([px,py],i)=>{ const d=Math.hypot(px-x,py-6-y); if (d<bd){ bd=d; best=i; } }); if (best<0||bd>14) return;
+    const k=lit[best]; if (k){ const [yy,q]=k.split('-Q'); return toast(`${['','Frost','Bloom','Heat','Harvest'][+q]} ${yy} · lit when ${String((SEASON_BOSS[+q]||{}).n||'its boss').replace(/^The /,'the ')} fell.`); }
+    toast(best===n?'The next post lights when this season’s boss falls.':'Still dark. One post for each season boss.'); }; }

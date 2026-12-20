@@ -760,6 +760,14 @@ const mp = await page.evaluate(async () => { const w = ms => new Promise(r => se
   go('gym'); render(); await w(1200); r.area = !!document.querySelector('#areaz .z-hd') && !!document.querySelector('#areaz .z-kr') && !!document.getElementById('view') && document.querySelector('.nav5 button.on')?.dataset.tab === 'map';
   go('today'); return r; });
 ok('Map: a flag per area in its universal district (Datum in Craft), villain, you and the season on the map; flags open the area; each area has its scene above its page', Object.values(mp).every(v => v === true), JSON.stringify(mp));
+// b436: the Pale — hidden above the Map until its handle is tapped; 12 posts, one lit per season boss beaten; closing puts the Map back
+const pale = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), keep = JSON.stringify(R.sboss || null);
+  R.sboss = { '2026-Q1': '2026-03-30', '2026-Q2': '2026-06-29' }; _mVer++; paleOpen = false; go('map'); render(); await w(600);
+  const z = document.getElementById('palez'); r.hidden = !!z && !z.querySelector('canvas') && z.getBoundingClientRect().height === 0 && /2\/12/.test(z.textContent);
+  paleToggle(); await w(200); const c = document.querySelector('#palez .pale-c'); r.open = !!c && c.getBoundingClientRect().height > 100; r.lit = paleLit().length === 2 && palePts().length === 12;
+  paleToggle(); await w(100); r.closed = !document.querySelector('#palez canvas'); R.sboss = JSON.parse(keep) || undefined; if (!R.sboss) delete R.sboss; _mVer++; render(); return r; });
+ok('b436: the Pale — hidden until opened, 12 posts, lit per season boss, closes again', Object.values(pale).every(Boolean), JSON.stringify(pale));
+
 // b435: villains talk — every villain and boss has open/hit/low/fall/again lines; a hit shows a bubble in the fight and it leaves; the opening cut-in plays once per fight; lines never touch HP
 const vtalk = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), pf = R.pairsFrom, seen = JSON.stringify(story().seen);
   const keys = ['leak','warden','datum','hustle','content','social','mind','sb1','sb2','sb3','sb4','oldyear'];

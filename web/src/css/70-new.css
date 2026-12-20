@@ -1494,4 +1494,10 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .vcut p{margin:6px 0 0;font:400 19px/1.05 var(--f-msg);color:#f4ead8}
 @keyframes vCut{0%{transform:translateX(100%)}8%,90%{transform:none;opacity:1}100%{transform:translateX(-100%);opacity:0}}
 @media (prefers-reduced-motion:reduce){#f3 .vbub,.vcut{animation:none}}
+/* b436: the Pale above the Map */
+.palez{position:relative;height:0;overflow:visible;z-index:5}
+.palez.open{height:auto;background:#5e5478;overflow:hidden}
+.pale-h{position:absolute;right:6px;top:60px;z-index:6;min-height:30px;padding:6px 8px;border:2px solid #0b0710;background:rgba(20,13,28,.78);box-shadow:0 2px 0 #0b0710;font:400 8px/1 var(--f-label);color:#f4f0fa;cursor:pointer}
+.palez.open .pale-h{position:relative;left:auto;top:auto;transform:none;display:block;margin:8px auto;}
+.pale-c{display:block;width:min(100%,546px);margin:0 auto;aspect-ratio:195/150;image-rendering:pixelated;cursor:pointer}
 /* @css-insert: new style blocks go right above this line */
