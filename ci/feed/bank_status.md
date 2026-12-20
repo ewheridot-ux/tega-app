@@ -1,8 +1,8 @@
-era: 9 accounts, 37 transactions (0 pending)
+era: 9 accounts, 38 transactions (0 pending)
 tx id prefixes: utgr_
-outflow=negative on 37/37
+outflow=negative on 38/38
 account types: Brokerage/Brokerage, Checking/Checking, CreditCard/CreditCard, IraTraditional/IraTraditional, Savings/Savings
 cards with min due: 1 · with due date: 1
 account fields: accountGroupKey,accountMask,accountType,apr,archive,availableBalance,availableCredit,balanceAsOf,balanceSourceKind,connectionId,creditLimit,currencyCode,currentBalance,institutionName,isBalanceBackfillEnabled,merge,name,nameLayered,nextPaymentDueDate,nextPaymentMinimumAmount,providerId,simulationMode,supportsBalances,supportsTransactions,universalAccountType,visibility
 tx fields: accountGroupKey,accountName,amount,appliedRules,appliedTags,category,categoryKey,currencyCode,description,id,isCashOutflow,isPending,itemisedTotal,lineItems,merchantName,originalDescription,postedDate,reviewStatus,scope,transactionDate,transferLink,unitemisedRemainder
-saved to app: HTTP 200 at 2026-12-20T05:12:54Z
+saved to app: HTTP 200 at 2026-12-20T12:30:30Z
