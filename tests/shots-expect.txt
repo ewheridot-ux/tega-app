@@ -33,4 +33,4 @@ b430: page-today, page-map, page-market, page-hall, sheet-stats, page-week, page
 b433: page-today, page-map, page-market, page-hall, sheet-stats, page-week, page-quarter, page-year, page-vision, page-evolve, sheet-quests, sheet-bestiary, sheet-season, sheet-vault, sheet-hall, sheet-report
 b434: page-map, page-market, page-today, page-hall, sheet-stats
 b435: page-hall, sheet-hall, page-today
-b436: page-map, page-today
+b436: page-map, page-today, page-hall, sheet-stats

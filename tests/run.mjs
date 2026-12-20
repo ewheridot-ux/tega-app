@@ -789,12 +789,12 @@ ok('b435: villains talk — full line sets, hit bubble comes and goes, opening c
 
 // b435: mentors — Marrow, Hesper and Wren each live in their district's scene with a lesson card; meeting one is quiet (no redraw, no undo step) and never changes how pairs hit; the Hall lists the three harmonies
 const mt = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), keep = JSON.stringify(R.story || null), pairs = JSON.stringify(T3PAIR);
-  go('today'); render(); await w(1500); document.querySelectorAll('#lvs, .modal, #story5').forEach(e => e.remove()); R.story = { road: {}, seen: { open: TODAY } };
+  window.__mTest = 1; go('today'); render(); await w(1500); document.querySelectorAll('#lvs, .modal, #story5').forEach(e => e.remove()); R.story = { road: {}, seen: { open: TODAY } };
   const v = Object.keys(AREA_VIEW).find(v => AREA_VIEW[v] === 'BODY'); go(v); render(); await w(300); r.fresh = !!document.querySelector('#view .hm-lesson.fresh'); await w(2300);
   r.sprite = !!document.querySelector('#areaz .z-mentor'); r.met = !!story().seen.m_marrow; r.stillHere = !!document.querySelector('.hm-lesson');
   go('hall'); render(); await w(300); r.hall = document.querySelectorAll('.hm-hall .hm-plate').length === 3 && document.querySelectorAll('.hm-hall .hm-plate.on').length === 1;
   r.pairs = JSON.stringify(T3PAIR) === pairs; r.three = MENTORS.length === 3 && MENTORS.every(M => T3PAIR[M.pair[0]] === M.pair[1]);
-  R.story = JSON.parse(keep) || { road: {}, seen: {} }; _mVer++; render(); return r; });
+  delete window.__mTest; R.story = JSON.parse(keep) || { road: {}, seen: {} }; _mVer++; render(); return r; });
 ok('b435: mentors — lesson in their district, sprite in the scene, met quietly, Hall row of three harmonies, pairs unchanged', Object.values(mt).every(Boolean), JSON.stringify(mt));
 
 // b434: districts and glow — each district with an area gets a lantern post (name + five flames); glow 0–5 from days tended in the last 14; level untouched
