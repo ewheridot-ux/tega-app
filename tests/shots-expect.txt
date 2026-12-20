@@ -34,3 +34,4 @@ b433: page-today, page-map, page-market, page-hall, sheet-stats, page-week, page
 b434: page-map, page-market, page-today, page-hall, sheet-stats
 b435: page-hall, sheet-hall, page-today
 b436: page-map, page-today, page-hall, sheet-stats
+b437: page-today, sheet-stats
