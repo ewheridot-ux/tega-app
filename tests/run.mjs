@@ -782,6 +782,9 @@ const books = await page.evaluate(async () => { const w = ms => new Promise(r =>
   window.commit = () => { _mVer++; render(); }; window.saveLocal = () => {}; window.scheduleDbWrite = () => {};
   const at = d => { const t = new RD(d + 'T12:00:00').getTime(); window.Date = class extends RD { constructor(...a) { a.length ? super(...a) : super(t); } static now() { return t; } }; refreshToday(); };
   try {
+    const st = story(); st.start = '2027-09-01'; r.lateJoin = JSON.stringify(bookDates()) === JSON.stringify({ gilded: '2028-07-01', two: '2029-01-01', y: 2028 });
+    st.start = '2028-03-10'; r.springJoin = bookDates().gilded === '2028-07-08' && bookDates().two === '2029-01-01';
+    st.start = '2026-12-01';
     go('map'); _mVer++; render(); await w(900); r.noGildedYet = !document.querySelector('#mapz .z-gild') && !gildedOn();
     at('2027-07-10'); go('map'); _mVer++; render(); await w(1200); const g = document.querySelector('#mapz .z-gild'); r.gilded = !!g && g.getBoundingClientRect().width > 20; g && g.click(); r.gildedSays = !!story().seen.gilded;
     r.noEmber = !emberYear(); R_().yboss = { 2027: '2027-12-20' }; at('2027-12-21'); _mVer++; render(); await w(900); r.ember = emberYear() === '2027' && !!story().seen.ember;
@@ -791,7 +794,7 @@ const books = await page.evaluate(async () => { const w = ms => new Promise(r =>
     window.Date = RD; refreshToday(); window.commit = C0; window.saveLocal = L0; window.scheduleDbWrite = D0; document.querySelector('.b2-card')?.remove(); gSheetClose();
     paleOpen = false; for (const k of Object.keys(S)) delete S[k]; Object.assign(S, JSON.parse(all0)); _mVer++; render(); }
   await w(300); r.xp = computeXP() === x0; return r; });
-ok('b437: later books — Gilded from Jul 2027, ember after the 2027 Old Year, Book Two once in 2028 with a dimming district, mirror hall list, XP untouched', Object.values(books).every(Boolean), JSON.stringify(books));
+ok('b437: later books run from each player\'s start (late and spring joiners checked) — for a Dec 2026 start: Gilded from Jul 2027, ember after the 2027 Old Year, Book Two once in 2028 with a dimming district, mirror hall list, XP untouched', Object.values(books).every(Boolean), JSON.stringify(books));
 
 // b435: villains talk — every villain and boss has open/hit/low/fall/again lines; a hit shows a bubble in the fight and it leaves; the opening cut-in plays once per fight; lines never touch HP
 const vtalk = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), pf = R.pairsFrom, seen = JSON.stringify(story().seen);

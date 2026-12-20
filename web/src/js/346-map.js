@@ -50,7 +50,7 @@ const MAPZ=(()=>{
       const dm=dimDist()===D.k; px(q,0,7,W,7,OUT); px(q,1,8,W-2,5,dm?'#1a2a40':'#2a1e40'); t3(q,D.n,(W-nw)/2|0,8,dm?'#8ab0d8':g?'#ffe9a6':'#9b8fb0');
       const pp=place(c,D.lx,24+D.ly-30,'z-post'+(g?' lit':'')); pp.setAttribute('role','button'); pp.setAttribute('aria-label',`${D.n.toLowerCase()}, glow ${g} of 5`);
       pp.onclick=()=>toast(dm?`${D.n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())} is going dark again. Bring its glow back to 3 and it holds.`:`${D.n[0]+D.n.slice(1).toLowerCase()} · glow ${g}/5 — tended ${distDays(D.k)} of the last 14 days. Glow follows the last two weeks; levels never drop.`); }
-    // b437: the Gilded (summer 2027 on) stands one district ahead of your brightest
+    // b437: the Gilded (summer of your first full year) stands one district ahead of your brightest
     if (gildedOn()){ const GD=gildedDist(Object.keys(byD)); if (GD&&el===root&&root.isConnected){ const gc=mentorSprite(GILDED,K().S); gc.classList.add('z-gild'); gc.setAttribute('role','button'); gc.setAttribute('aria-label','the Gilded'); place(gc,Math.min(170,GD.x+8),24+GD.y-20); gc.onclick=gildedSay; } }
     emberNote();
     // this week's villain lurks in its district

@@ -254,24 +254,28 @@ function chapterRow(){ const c=roadCh(); if (!c) return ''; const S4=['FROST','B
 function chapterMark(on){ const c=roadCh(); if (!c) return; const m=(story().ms ||= {}); if (on) m[c.q]=TODAY; else delete m[c.q]; _mVer++; commit({skipXp:true}); if (on) toast(`Chapter ${c.n} milestone marked. The twist is yours.`); }
 
 /* b437: the later books (Story Bible, step 7). Each piece waits for its date and is story only: no XP, gold or unlock.
-   Summer 2027 the Gilded turns up on the Map · after the 2027 Old Year falls a lantern lights itself in the Pale ·
-   the first Camp of 2028 opens Book Two and one district starts to dim · twelve posts lit open the Door to the mirror hall. */
-const BOOK_DATES={gilded:'2027-07-01', two:'2028-01-01'};
+   The Gilded turns up on the Map in the summer of your first full year · when that year's Old Year falls a lantern lights itself in the Pale ·
+   the next January's first Camp opens Book Two and one district starts to dim · twelve posts lit open the Door to the mirror hall. */
+/* App Store: every date runs from each player's own start, never a fixed calendar year.
+   Book One = the first year that ends at least 180 days after you start; its Old Year closes it. Book Two opens the next January. */
+function playerStart(){ const st=story(); if (!st.start){ let d=st.seen.open||null; if (!d){ const A=actionsIn('2000-01-01',TODAY); for (const e of A) if (!d||e.d<d) d=e.d; } st.start=d||TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); } return st.start; }
+function bookYear(){ const s0=playerStart(), lim=addDays(s0,180); let y=+s0.slice(0,4); while (y+'-12-31'<lim) y++; return y; }
+const bookDates=()=>{ const s0=playerStart(), y=bookYear(), g=addDays(s0,120), sm=y+'-07-01'; return { gilded:g>sm?g:sm, two:(y+1)+'-01-01', y }; };
 const GILDED={k:'gilded', n:'THE GILDED', art:{rows:'........oooooo........../.......oYYYYYYo........./......oYyYYYYyYo......../......oYYYYYYYYo......../......osssssssso......../......oseSsseSso......../......osssssssso......../.......osswwsso........./........oossoo........../..rr.ooYYYYYYYoo.rr...../.rRRoYYyYYYYYyYYoRRr..../.rRoYYYYYYYYYYYYYoRr..../.rRoYyoYYYwYYYoyYoRr..../.rRoYYoYYwwwYYoYYoRr..../.rRossoYYYwYYYossoRr..../.rRossoYYYYYYYossoRr..../.rR.oo.oYYYYYo.oo.Rr..../.rR....oyyyyyo....Rr..../..r....oYYoYYo.....r..../.......oYYoYYo........../.......oYyooyYo........./......ooYYo.oYYoo......./......oyyyo.oyyyo......./......oooo...oooo.......', pal:{Y:'#ffce54',y:'#c48c28',s:'#ecbe96',S:'#c8966e',e:'#2a1405',w:'#fffae6',r:'#781428',R:'#aa1e3c'}}};
 const GILD_LINES=['Nice lanterns. Mine are brighter.','You tend one street. I light three.','Keep up, Lamplighter.','I was here first. Well, a day first.','Glow is a race. I’m winning it.'],
       GILD_LINES2=['…You stopped racing. Show me how that works.','My lanterns burn out by Friday. Yours don’t.','Fine. Your street’s brighter. Teach me.'];
-const gildedOn=()=>TODAY>=BOOK_DATES.gilded;
+const gildedOn=()=>TODAY>=bookDates().gilded;
 function gildedDist(on){ const L=DIST.filter(D=>on.includes(D.k)); if (L.length<2) return null; let b=L[0]; for (const D of L) if (distGlow(D.k)>distGlow(b.k)) b=D; return L[(L.indexOf(b)+1)%L.length]; }   /* one step ahead of your brightest */
-function gildedSay(){ const L=TODAY>=BOOK_DATES.two?GILD_LINES2:GILD_LINES, s=story(); s.gn=((s.gn||0)+1)%L.length; if (!s.seen.gilded) s.seen.gilded=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); toast(`The Gilded: “${L[s.gn]}”`); }
-const emberYear=()=>Object.keys(R_().yboss||{}).filter(y=>+y>=2027).sort()[0]||null;   /* Book One ends when the 2027 Old Year falls */
+function gildedSay(){ const L=TODAY>=bookDates().two?GILD_LINES2:GILD_LINES, s=story(); s.gn=((s.gn||0)+1)%L.length; if (!s.seen.gilded) s.seen.gilded=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); toast(`The Gilded: “${L[s.gn]}”`); }
+const emberYear=()=>{ const y=bookYear(); return Object.keys(R_().yboss||{}).filter(k=>+k>=y).sort()[0]||null; };   /* Book One ends when your first full year's Old Year falls */
 function emberNote(){ const s=story(); if (!emberYear()||s.seen.ember) return; s.seen.ember=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setTimeout(()=>toast('Far off in the Pale, a lantern lit itself.'),900); }
-/* Book Two: the district you tended least in the last season of 2027 starts to dim through Frost 2028 (glow under 3) */
-function bookTwoDue(){ return TODAY>=BOOK_DATES.two&&!story().seen.book2&&!!story().seen.open; }
+/* Book Two: the district you tended least in the 90 days before it opens dims for the next 90 days (while glow is under 3) */
+function bookTwoDue(){ return TODAY>=bookDates().two&&!story().seen.book2&&!!story().seen.open; }
 function dimPick(){ const n={}, on=new Set(Object.values(AREA_VIEW).filter(a=>areaOn(a)).map(a=>AREA_DIST[a]||'mind')); for (const k of on) n[k]=new Set();
-  for (const e of actionsIn('2027-10-01','2027-12-31')){ const k=AREA_DIST[e.area]||'mind'; if (n[k]) n[k].add(e.d); }
+  for (const e of actionsIn(addDays(TODAY,-90),addDays(TODAY,-1))){ const k=AREA_DIST[e.area]||'mind'; if (n[k]) n[k].add(e.d); }
   let best=null; for (const D of DIST) if (n[D.k]&&(!best||n[D.k].size<n[best].size)) best=D.k; return best; }
-function dimDist(){ const d=story().dim; return d&&THIS_Q===d.y+'-Q1'&&distGlow(d.k)<3?d.k:null; }
-function bookTwo(){ const s=story(); s.seen.book2=TODAY; s.dim={k:dimPick(), y:+TODAY.slice(0,4)}; _mVer++; commit({skipXp:true});
+function dimDist(){ const d=story().dim; return d&&d.k&&TODAY<(d.until||'')&&distGlow(d.k)<3?d.k:null; }
+function bookTwo(){ const s=story(); s.seen.book2=TODAY; s.dim={k:dimPick(), y:bookDates().y+1, until:addDays(TODAY,90)}; _mVer++; commit({skipXp:true});
   const D=DIST.find(x=>x.k===s.dim.k), w=document.createElement('div'); w.className='b2-card'; w.setAttribute('role','dialog'); w.setAttribute('aria-label','Book Two: Echoes');
   w.innerHTML=`<div class="b2-in"><small>${s.dim.y}</small><b>BOOK TWO</b><i>ECHOES</i><p>The people start remembering your name.${D?` And ${D.n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}, lit all last year, is going dark again.`:''}</p><span>TAP TO GO ON</span></div>`;
   w.onclick=()=>{ w.remove(); if (storyDue()==='pick') storyOpen(); }; document.body.appendChild(w); }
