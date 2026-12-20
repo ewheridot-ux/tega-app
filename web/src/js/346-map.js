@@ -47,9 +47,12 @@ const MAPZ=(()=>{
     // b434: each district's lantern post — its name and five flames of glow
     for (const D of DIST){ if (!(byD[D.k]||[]).length) continue; const g=distGlow(D.k), nw=w3(D.n), W=Math.max(nw+6,29), c=cv(W,14), q=c.getContext('2d');
       for (let i=0;i<5;i++){ const x=(W-29)/2+i*6|0, on=i<g; px(q,x,0,5,6,OUT); px(q,x+1,1,3,4,on?'#ffbe3a':'#1a1228'); if (on) px(q,x+2,2,1,2,'#fff4d0'); }
-      px(q,0,7,W,7,OUT); px(q,1,8,W-2,5,'#2a1e40'); t3(q,D.n,(W-nw)/2|0,8,g?'#ffe9a6':'#9b8fb0');
+      const dm=dimDist()===D.k; px(q,0,7,W,7,OUT); px(q,1,8,W-2,5,dm?'#1a2a40':'#2a1e40'); t3(q,D.n,(W-nw)/2|0,8,dm?'#8ab0d8':g?'#ffe9a6':'#9b8fb0');
       const pp=place(c,D.lx,24+D.ly-30,'z-post'+(g?' lit':'')); pp.setAttribute('role','button'); pp.setAttribute('aria-label',`${D.n.toLowerCase()}, glow ${g} of 5`);
-      pp.onclick=()=>toast(`${D.n[0]+D.n.slice(1).toLowerCase()} · glow ${g}/5 — tended ${distDays(D.k)} of the last 14 days. Glow follows the last two weeks; levels never drop.`); }
+      pp.onclick=()=>toast(dm?`${D.n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())} is going dark again. Bring its glow back to 3 and it holds.`:`${D.n[0]+D.n.slice(1).toLowerCase()} · glow ${g}/5 — tended ${distDays(D.k)} of the last 14 days. Glow follows the last two weeks; levels never drop.`); }
+    // b437: the Gilded (summer 2027 on) stands one district ahead of your brightest
+    if (gildedOn()){ const GD=gildedDist(Object.keys(byD)); if (GD&&el===root&&root.isConnected){ const gc=mentorSprite(GILDED,K().S); gc.classList.add('z-gild'); gc.setAttribute('role','button'); gc.setAttribute('aria-label','the Gilded'); place(gc,Math.min(170,GD.x+8),24+GD.y-20); gc.onclick=gildedSay; } }
+    emberNote();
     // this week's villain lurks in its district
     if (!B.none&&!B.dead){ const sp=BOSS_SPR[B.k]||B.k, st=PXW[sp+'_still']||PXW[sp+'_idle']; if (st){ const bi=await load(st.src), D=distOf(B.area), bc=cv(26,30), b2=bc.getContext('2d'); b2.imageSmoothingEnabled=false; b2.drawImage(bi,0,0,bi.width/(st.n||1),bi.height,1,0,24,24);
       const d=b2.getImageData(0,0,26,30); for (let i=0;i<d.data.length;i+=4) if (d.data[i+3]>40){ d.data[i]=24; d.data[i+1]=14; d.data[i+2]=34; d.data[i+3]=255; } b2.putImageData(d,0,0); px(b2,9,9,2,1,'#ff3a5a'); px(b2,15,9,2,1,'#ff3a5a'); px(b2,2,25,22,4,OUT); px(b2,3,26,20,2,'#3a0e18'); px(b2,3,26,Math.round(20*B.hp/Math.max(1,B.max)),2,'#e8344c');
@@ -71,7 +74,7 @@ const MAPZ=(()=>{
     const vg=g.createLinearGradient(0,0,0,260); vg.addColorStop(0,'#0b0710d0'); vg.addColorStop(.18,'#0b071000'); vg.addColorStop(.55,'#0b071000'); vg.addColorStop(.7,'#0b0710a0'); vg.addColorStop(1,'#0b0710'); g.fillStyle=vg; g.fillRect(0,0,195,260); place(base,0,0,'z-bg');
     try { const sp=PXW.me_side||PXW.me_walk; if (sp){ const im=await load(sp.src), fw=sp.w||im.height, f=document.createElement('canvas'); f.width=fw; f.height=im.height; f.getContext('2d').drawImage(im,0,0,fw,im.height,0,0,fw,im.height);
       const L=K().lit(f), sc=3, hc=document.createElement('canvas'); hc.width=L.width; hc.height=L.height; hc.getContext('2d').drawImage(L,0,0); hc.className='z-hero'; hc.style.cssText=`position:absolute;left:${200-L.width*sc/2|0}px;top:${300-L.height*sc|0}px;width:${L.width*sc}px;height:${L.height*sc}px;image-rendering:pixelated`; (el===root&&root.isConnected&&root.appendChild(hc)); } } catch(e){}
-    { const M=mentorOf(a); if (M&&el===root&&root.isConnected){ const m=mentorSprite(M,3); m.style.position='absolute'; m.style.left='262px'; m.style.top=(300-81)+'px'; m.onclick=()=>toast(`${M.n[0]+M.n.slice(1).toLowerCase()}: “${M.say}”`); root.appendChild(m); setTimeout(()=>{ if (AREA_VIEW[view]===a&&root.isConnected&&(!navigator.webdriver||window.__mTest)) mentorMeet(a); },1200);   /* tests meet mentors only when asked, so screenshots stay the same */ } }
+    { const M=mentorOf(a); if (M&&el===root&&root.isConnected){ const m=mentorSprite(M,3); m.style.position='absolute'; m.style.left='262px'; m.style.top=(300-m.height*3)+'px'; m.onclick=()=>toast(`${M.n[0]+M.n.slice(1).toLowerCase()}: “${M.say}”`); root.appendChild(m); setTimeout(()=>{ if (AREA_VIEW[view]===a&&root.isConnected&&(!navigator.webdriver||window.__mTest)) mentorMeet(a); },1200);   /* tests meet mentors only when asked, so screenshots stay the same */ } }
     const toN=I.toNext>0?1-I.toNext/Math.max(1,(AREA_STEPS[I.lvl]||1)-(AREA_STEPS[I.lvl-1]||0)):1, nm=areaShort(a), act=a==='BODY'?['TRAIN','TODAY']:['LOG','AN ACTION'];
     const hd=cv(187,34), h=hd.getContext('2d'); btn(h,0,0,187,34,D.base); btn(h,3,3,16,16,'#0b071060',2); [[9,6],[8,7],[7,8],[8,9],[9,10]].forEach(([x,y])=>px(h,x,y+1,4,1,'#fff'));
     if (A[D.ic]) h.drawImage(await load(A[D.ic]),0,0,32,32,22,1,20,20); t5(h,nm,44,4,'#fff',OUT); const lx=44+w5(nm)+4; btn(h,lx,3,24,11,'#0b0710',2); t3(h,'LV '+I.lvl,lx+4,6,'#ffe9a6');
@@ -106,8 +109,10 @@ function paleDraw(){ const c=document.querySelector('#palez .pale-c'); if (!c) r
   P.forEach(([x,y],i)=>{ x=Math.round(x); y=Math.round(y); const on=i<n;
     if (on){ const gl=g.createRadialGradient(x,y-6,0,x,y-6,12); gl.addColorStop(0,'rgba(255,190,58,.75)'); gl.addColorStop(1,'rgba(255,190,58,0)'); g.fillStyle=gl; g.fillRect(x-12,y-18,24,24); }
     g.fillStyle='#3a2a20'; g.fillRect(x,y-4,1,7); g.fillStyle='#0b0710'; g.fillRect(x-2,y-9,5,5); g.fillStyle=on?'#ffbe3a':'#4a4060'; g.fillRect(x-1,y-8,3,3); if (on){ g.fillStyle='#fff4d0'; g.fillRect(x,y-7,1,1); } });
+  const ey=emberYear(); if (ey){ const gl=g.createRadialGradient(158,40,0,158,40,16); gl.addColorStop(0,'rgba(255,233,166,.95)'); gl.addColorStop(.35,'rgba(255,190,58,.55)'); gl.addColorStop(1,'rgba(255,190,58,0)'); g.fillStyle=gl; g.fillRect(140,22,36,36); g.fillStyle='#3a2a20'; g.fillRect(158,42,1,8); g.fillStyle='#0b0710'; g.fillRect(156,36,5,6); g.fillStyle='#ffe9a6'; g.fillRect(157,37,3,4); }   /* b437: Book One's last page */
   c.onclick=e=>{ const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*195, y=(e.clientY-r.top)/r.height*150;
-    if (Math.abs(x-97)<10&&y<34) return toast(n>=12?'The door is open.':'The Unlit Door. Not yet.');
+    if (Math.abs(x-97)<10&&y<34) return n>=12?mirrorShow():toast('The Unlit Door. Not yet.');
+    if (ey&&Math.hypot(x-158,y-40)<12) return toast(`Lit by itself after the Old Year fell in ${ey}. Nobody on this side lit it.`);
     let best=-1, bd=99; P.forEach(([px,py],i)=>{ const d=Math.hypot(px-x,py-6-y); if (d<bd){ bd=d; best=i; } }); if (best<0||bd>14) return;
     const k=lit[best]; if (k){ const [yy,q]=k.split('-Q'); return toast(`${['','Frost','Bloom','Heat','Harvest'][+q]} ${yy} · lit when ${String((SEASON_BOSS[+q]||{}).n||'its boss').replace(/^The /,'the ')} fell.`); }
     toast(best===n?'The next post lights when this season’s boss falls.':'Still dark. One post for each season boss.'); }; }

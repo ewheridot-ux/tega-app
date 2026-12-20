@@ -5233,6 +5233,25 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .ch-m span{flex:1;min-width:0;font:400 17px/1.08 var(--f-msg);color:#e8c890}
 .ch-done{flex:none;min-height:40px;padding:0 12px;border:3px solid #0b0710;background:var(--c-gold);font:400 8px/1 var(--f-label);color:#2a1405;cursor:pointer}
 .ch-undo{flex:none;min-height:36px;padding:0 8px;border:2px solid #5a4a30;background:transparent;font:400 15px/1 var(--f-msg);color:#c8b890;cursor:pointer}
+/* b437: the later books */
+.z-gild{cursor:pointer;filter:drop-shadow(0 0 6px #ffce54)}
+.b2-card{position:fixed;inset:0;z-index:9000;background:#0b0710;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;animation:b2In .9s ease-out}
+.b2-in{max-width:340px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.b2-in small{font:400 10px/1 var(--f-label);color:var(--c-muted)}
+.b2-in b{font:400 38px/1 var(--f-title);color:var(--c-gold);text-shadow:0 0 18px #ff9a3d}
+.b2-in i{font:400 26px/1 var(--f-title);font-style:normal;color:#f3e9ff}
+.b2-in p{margin:8px 0 0;font:400 22px/1.15 var(--f-msg);color:#e8dcf8}
+.b2-in span{margin-top:18px;font:400 9px/1 var(--f-label);color:var(--c-muted)}
+@keyframes b2In{from{opacity:0}}
+@media (prefers-reduced-motion: reduce){.b2-card{animation:none}}
+.mh-t{margin:0 0 6px;font:400 20px/1 var(--f-title);color:#9ab8d8}
+.mh-p{margin:0 0 14px;font:400 19px/1.15 var(--f-msg);color:var(--c-text-soft)}
+.mh-l{border:3px solid #0b0710;outline:2px solid #9ab8d8;background:#140d1c;padding:12px;margin:0 2px 14px}
+.mh-l b{font:400 10px/1.4 var(--f-label);color:#cfe0f4}
+.mh-l p{margin:6px 0 10px;font:400 19px/1.1 var(--f-msg);color:#f4ead8}
+.mh-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mh-b button{min-height:44px;border:3px solid #0b0710;font:400 8px/1.2 var(--f-label);cursor:pointer}
+.mh-r{background:#ffbe3a;color:#2a1405}.mh-s{background:#4a5a7a;color:#fff}.mh-n{background:#2a1e40;color:#cdbbe6}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -5247,7 +5266,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b436';
+const BUILD='b437';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -6617,7 +6636,7 @@ function render(){
     ${S.travel&&S.travel.on?`<button class="hud4-tr" onclick="travelSheet()">✈️ ${esc(S.travel.city||'Away')}</button>`:''}
     ${navBar5()}
     ${view==='today'?campHtml():view==='map'?mapHtml():view==='market'?marketHtml():view==='hall'?hallHtml():AREA_VIEW[view]?areaHtml(view):''}<div id="view">${AREA_VIEW[view]?mentorHtml(AREA_VIEW[view]):view==='hall'?harmonyRow():view==='map'?chapterRow():''}${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs():LIFE.some(([k])=>k===view)?(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')+lifeTabs():(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')}${({today:vToday,arena:vArena,map:vMap,market:vMarket,hall:vHall,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
-  try { rlSnap(); app.classList.toggle('on-camp', view==='today'||view==='map'||view==='market'||view==='hall'||!!AREA_VIEW[view]); if (view==='today'){ setTimeout(campMount,0); if (!navigator.webdriver&&storyOpenDue()&&!document.getElementById('story5')) setTimeout(()=>{ if (view==='today'&&storyOpenDue()&&!document.getElementById('story5')) storyOpening(); },900); } else if (view==='map') setTimeout(mapMount,0); else if (view==='market') setTimeout(marketMount,0); else if (view==='hall') setTimeout(hallMount,0); else if (AREA_VIEW[view]) setTimeout(areaMount,0); } catch(e){}   /* b421 */
+  try { rlSnap(); app.classList.toggle('on-camp', view==='today'||view==='map'||view==='market'||view==='hall'||!!AREA_VIEW[view]); if (view==='today'){ setTimeout(campMount,0); if (!navigator.webdriver&&bookTwoDue()&&!document.querySelector('.b2-card')) setTimeout(()=>{ if (view==='today'&&bookTwoDue()) bookTwo(); },400); if (!navigator.webdriver&&storyOpenDue()&&!document.getElementById('story5')) setTimeout(()=>{ if (view==='today'&&storyOpenDue()&&!document.getElementById('story5')) storyOpening(); },900); } else if (view==='map') setTimeout(mapMount,0); else if (view==='market') setTimeout(marketMount,0); else if (view==='hall') setTimeout(hallMount,0); else if (AREA_VIEW[view]) setTimeout(areaMount,0); } catch(e){}   /* b421 */
   if (window.__avPaint==null) try { const p=document.querySelector('.pfp-sm img, .pfp-sm svg'); if (p){ const first=(window.__r1||0)===1, t=()=>{ if (window.__avPaint==null){ window.__avPaint=performance.now(); window.__avFirst=first; } }; if (p.tagName==='IMG'&&!p.complete){ const q=window.__pfpPre; if (q&&q.complete&&q.naturalWidth&&!q.isConnected&&q.src===p.src){ for (const a of p.attributes) if (a.name!=='src') q.setAttribute(a.name,a.value); p.replaceWith(q); } }   /* b362: use the picture already decoded at startup (WebKit won't call a fresh copy complete until a later task) */
     const p2=document.querySelector('.pfp-sm img, .pfp-sm svg')||p; if (p2.tagName!=='IMG'||p2.complete) t(); else p2.addEventListener('load',t,{once:true}); } } catch(e){}
   try { pageSkeleton(); tidyHelp(document.getElementById('view')); } catch(e){}
@@ -17268,9 +17287,12 @@ const MAPZ=(()=>{
     // b434: each district's lantern post — its name and five flames of glow
     for (const D of DIST){ if (!(byD[D.k]||[]).length) continue; const g=distGlow(D.k), nw=w3(D.n), W=Math.max(nw+6,29), c=cv(W,14), q=c.getContext('2d');
       for (let i=0;i<5;i++){ const x=(W-29)/2+i*6|0, on=i<g; px(q,x,0,5,6,OUT); px(q,x+1,1,3,4,on?'#ffbe3a':'#1a1228'); if (on) px(q,x+2,2,1,2,'#fff4d0'); }
-      px(q,0,7,W,7,OUT); px(q,1,8,W-2,5,'#2a1e40'); t3(q,D.n,(W-nw)/2|0,8,g?'#ffe9a6':'#9b8fb0');
+      const dm=dimDist()===D.k; px(q,0,7,W,7,OUT); px(q,1,8,W-2,5,dm?'#1a2a40':'#2a1e40'); t3(q,D.n,(W-nw)/2|0,8,dm?'#8ab0d8':g?'#ffe9a6':'#9b8fb0');
       const pp=place(c,D.lx,24+D.ly-30,'z-post'+(g?' lit':'')); pp.setAttribute('role','button'); pp.setAttribute('aria-label',`${D.n.toLowerCase()}, glow ${g} of 5`);
-      pp.onclick=()=>toast(`${D.n[0]+D.n.slice(1).toLowerCase()} · glow ${g}/5 — tended ${distDays(D.k)} of the last 14 days. Glow follows the last two weeks; levels never drop.`); }
+      pp.onclick=()=>toast(dm?`${D.n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())} is going dark again. Bring its glow back to 3 and it holds.`:`${D.n[0]+D.n.slice(1).toLowerCase()} · glow ${g}/5 — tended ${distDays(D.k)} of the last 14 days. Glow follows the last two weeks; levels never drop.`); }
+    // b437: the Gilded (summer 2027 on) stands one district ahead of your brightest
+    if (gildedOn()){ const GD=gildedDist(Object.keys(byD)); if (GD&&el===root&&root.isConnected){ const gc=mentorSprite(GILDED,K().S); gc.classList.add('z-gild'); gc.setAttribute('role','button'); gc.setAttribute('aria-label','the Gilded'); place(gc,Math.min(170,GD.x+8),24+GD.y-20); gc.onclick=gildedSay; } }
+    emberNote();
     // this week's villain lurks in its district
     if (!B.none&&!B.dead){ const sp=BOSS_SPR[B.k]||B.k, st=PXW[sp+'_still']||PXW[sp+'_idle']; if (st){ const bi=await load(st.src), D=distOf(B.area), bc=cv(26,30), b2=bc.getContext('2d'); b2.imageSmoothingEnabled=false; b2.drawImage(bi,0,0,bi.width/(st.n||1),bi.height,1,0,24,24);
       const d=b2.getImageData(0,0,26,30); for (let i=0;i<d.data.length;i+=4) if (d.data[i+3]>40){ d.data[i]=24; d.data[i+1]=14; d.data[i+2]=34; d.data[i+3]=255; } b2.putImageData(d,0,0); px(b2,9,9,2,1,'#ff3a5a'); px(b2,15,9,2,1,'#ff3a5a'); px(b2,2,25,22,4,OUT); px(b2,3,26,20,2,'#3a0e18'); px(b2,3,26,Math.round(20*B.hp/Math.max(1,B.max)),2,'#e8344c');
@@ -17292,7 +17314,7 @@ const MAPZ=(()=>{
     const vg=g.createLinearGradient(0,0,0,260); vg.addColorStop(0,'#0b0710d0'); vg.addColorStop(.18,'#0b071000'); vg.addColorStop(.55,'#0b071000'); vg.addColorStop(.7,'#0b0710a0'); vg.addColorStop(1,'#0b0710'); g.fillStyle=vg; g.fillRect(0,0,195,260); place(base,0,0,'z-bg');
     try { const sp=PXW.me_side||PXW.me_walk; if (sp){ const im=await load(sp.src), fw=sp.w||im.height, f=document.createElement('canvas'); f.width=fw; f.height=im.height; f.getContext('2d').drawImage(im,0,0,fw,im.height,0,0,fw,im.height);
       const L=K().lit(f), sc=3, hc=document.createElement('canvas'); hc.width=L.width; hc.height=L.height; hc.getContext('2d').drawImage(L,0,0); hc.className='z-hero'; hc.style.cssText=`position:absolute;left:${200-L.width*sc/2|0}px;top:${300-L.height*sc|0}px;width:${L.width*sc}px;height:${L.height*sc}px;image-rendering:pixelated`; (el===root&&root.isConnected&&root.appendChild(hc)); } } catch(e){}
-    { const M=mentorOf(a); if (M&&el===root&&root.isConnected){ const m=mentorSprite(M,3); m.style.position='absolute'; m.style.left='262px'; m.style.top=(300-81)+'px'; m.onclick=()=>toast(`${M.n[0]+M.n.slice(1).toLowerCase()}: “${M.say}”`); root.appendChild(m); setTimeout(()=>{ if (AREA_VIEW[view]===a&&root.isConnected&&(!navigator.webdriver||window.__mTest)) mentorMeet(a); },1200);   /* tests meet mentors only when asked, so screenshots stay the same */ } }
+    { const M=mentorOf(a); if (M&&el===root&&root.isConnected){ const m=mentorSprite(M,3); m.style.position='absolute'; m.style.left='262px'; m.style.top=(300-m.height*3)+'px'; m.onclick=()=>toast(`${M.n[0]+M.n.slice(1).toLowerCase()}: “${M.say}”`); root.appendChild(m); setTimeout(()=>{ if (AREA_VIEW[view]===a&&root.isConnected&&(!navigator.webdriver||window.__mTest)) mentorMeet(a); },1200);   /* tests meet mentors only when asked, so screenshots stay the same */ } }
     const toN=I.toNext>0?1-I.toNext/Math.max(1,(AREA_STEPS[I.lvl]||1)-(AREA_STEPS[I.lvl-1]||0)):1, nm=areaShort(a), act=a==='BODY'?['TRAIN','TODAY']:['LOG','AN ACTION'];
     const hd=cv(187,34), h=hd.getContext('2d'); btn(h,0,0,187,34,D.base); btn(h,3,3,16,16,'#0b071060',2); [[9,6],[8,7],[7,8],[8,9],[9,10]].forEach(([x,y])=>px(h,x,y+1,4,1,'#fff'));
     if (A[D.ic]) h.drawImage(await load(A[D.ic]),0,0,32,32,22,1,20,20); t5(h,nm,44,4,'#fff',OUT); const lx=44+w5(nm)+4; btn(h,lx,3,24,11,'#0b0710',2); t3(h,'LV '+I.lvl,lx+4,6,'#ffe9a6');
@@ -17327,8 +17349,10 @@ function paleDraw(){ const c=document.querySelector('#palez .pale-c'); if (!c) r
   P.forEach(([x,y],i)=>{ x=Math.round(x); y=Math.round(y); const on=i<n;
     if (on){ const gl=g.createRadialGradient(x,y-6,0,x,y-6,12); gl.addColorStop(0,'rgba(255,190,58,.75)'); gl.addColorStop(1,'rgba(255,190,58,0)'); g.fillStyle=gl; g.fillRect(x-12,y-18,24,24); }
     g.fillStyle='#3a2a20'; g.fillRect(x,y-4,1,7); g.fillStyle='#0b0710'; g.fillRect(x-2,y-9,5,5); g.fillStyle=on?'#ffbe3a':'#4a4060'; g.fillRect(x-1,y-8,3,3); if (on){ g.fillStyle='#fff4d0'; g.fillRect(x,y-7,1,1); } });
+  const ey=emberYear(); if (ey){ const gl=g.createRadialGradient(158,40,0,158,40,16); gl.addColorStop(0,'rgba(255,233,166,.95)'); gl.addColorStop(.35,'rgba(255,190,58,.55)'); gl.addColorStop(1,'rgba(255,190,58,0)'); g.fillStyle=gl; g.fillRect(140,22,36,36); g.fillStyle='#3a2a20'; g.fillRect(158,42,1,8); g.fillStyle='#0b0710'; g.fillRect(156,36,5,6); g.fillStyle='#ffe9a6'; g.fillRect(157,37,3,4); }   /* b437: Book One's last page */
   c.onclick=e=>{ const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*195, y=(e.clientY-r.top)/r.height*150;
-    if (Math.abs(x-97)<10&&y<34) return toast(n>=12?'The door is open.':'The Unlit Door. Not yet.');
+    if (Math.abs(x-97)<10&&y<34) return n>=12?mirrorShow():toast('The Unlit Door. Not yet.');
+    if (ey&&Math.hypot(x-158,y-40)<12) return toast(`Lit by itself after the Old Year fell in ${ey}. Nobody on this side lit it.`);
     let best=-1, bd=99; P.forEach(([px,py],i)=>{ const d=Math.hypot(px-x,py-6-y); if (d<bd){ bd=d; best=i; } }); if (best<0||bd>14) return;
     const k=lit[best]; if (k){ const [yy,q]=k.split('-Q'); return toast(`${['','Frost','Bloom','Heat','Harvest'][+q]} ${yy} · lit when ${String((SEASON_BOSS[+q]||{}).n||'its boss').replace(/^The /,'the ')} fell.`); }
     toast(best===n?'The next post lights when this season’s boss falls.':'Still dark. One post for each season boss.'); }; }
@@ -17532,16 +17556,22 @@ let storyOpenPick=null;   /* the crossroads walked inside the opening goes on to
    (damage × (1 + pairs)); meeting a mentor names the pair and tells its story, it never locks or unlocks anything. */
 const MENTORS=[
   {k:'marrow', n:'MARROW', dist:'body', place:'Iron Quarter', pair:['rest','action'], say:'I never rested. Look where it got me. Rest, then strike: two flames burn brighter together.',
+   art:{rows:'........oooooo........../.......ogggggggo......../......ogGGGGGGgo......../......osssssssso......../......oseSsseSso......../......osssssssso......../......owwsssswwo......../.......owwwwwwo........./........owwwwo........../.....oooommmmoooo......./....oPPPbbbbbbbPPo....../...oPpPPbbbbbbbbPPo...../...oPPobbbbbbtttboPo..../...oPoobbbbbbtTtbooo..../...ossobbbbbbtttboss..../...ossobbbbbbbtbbosso.../...ossolllllllllloso..../....oo.obbbbbbbbo.oo..../.......obbbbbbbbo......./.......obbbobbbbo......./.......okkkookkko......./.......okkko.okkko....../......ookkko.okkkoo...../......oKKKKo.oKKKKo...../......oooooo.oooooo.....',pal:{"g":"#8a8a96","G":"#b2b2be","s":"#c98a62","S":"#aa6446","e":"#2a1405","w":"#dedee6","m":"#9696a0","P":"#9696a6","p":"#c8c8d6","b":"#7a4a2a","t":"#e8e0c8","T":"#c8bea0","l":"#3c2818","k":"#3a2a20","K":"#1a1210"}},
    px:[[5,0,6,2,'#8a8a92'],[4,2,8,5,'#c98a62'],[5,4,1,1,'#2a1405'],[9,4,1,1,'#2a1405'],[4,6,8,4,'#d8d8de'],[5,9,6,2,'#b8b8c0'],[1,10,14,9,'#7a4a2a'],[0,11,4,4,'#9a9aa6'],[12,11,4,4,'#9a9aa6'],[10,10,3,9,'#e8e0c8'],[3,19,4,6,'#3a2a20'],[9,19,4,6,'#3a2a20'],[2,25,5,2,'#1a1210'],[9,25,5,2,'#1a1210']]},
   {k:'hesper', n:'HESPER', dist:'money', place:'Gilt Ward', pair:['money','mind'], say:'Coin without a plan is only noise. Count it, then think it through, and the vault opens for both.',
+   art:{rows:'.........oooooo........./........occcccco......../.......occCCCCcco......./.......ocssssssco......./.......osYsssYsso......./.......osyoosyoso......./.......osssssssso......./........ossmmsso......../.........oossoo........./......ooogggggooo......./.....oGGgYgggYgGGo....../.....oGggYgggYggGo....../....oGGgggYgYgggGGo...../....oGgggggYYgggggo...../....oGgoggggggoggGo...../....osso.gggggg.osso..../....osso.gggggg.osso..../.....oo..gggggg..oo...../........ogggggggo......./........oGGGGGGGo......./........ogggogggo......./........okkko.okko....../.......ookkko.okkoo...../.......oKKKKo.oKKKKo..../.......oooooo.oooooo....',pal:{"c":"#c8c8d0","C":"#e6e6ec","s":"#d9a07a","Y":"#ffd36b","y":"#aa8232","m":"#965046","g":"#1f5a3a","G":"#103a28","k":"#2a1a10","K":"#140a06"}},
    px:[[5,0,6,3,'#c8c8d0'],[5,3,6,5,'#d9a07a'],[5,5,2,1,'#ffd36b'],[9,5,2,1,'#ffd36b'],[4,8,8,1,'#0f3a2a'],[3,9,10,14,'#1f5a3a'],[7,9,2,8,'#ffd36b'],[2,10,2,8,'#1f5a3a'],[12,10,2,8,'#1f5a3a'],[4,23,3,3,'#2a1a10'],[9,23,3,3,'#2a1a10'],[3,26,4,1,'#140a06'],[9,26,4,1,'#140a06']]},
   {k:'wren', n:'WREN', dist:'craft', place:'the Gardens', pair:['make','social'], say:'Make something, then show someone. A song nobody hears is only half a song.',
+   art:{rows:'......................../..........oooooo......../.........obbbbbbo.oo..../........obbbbbbbborro.../........obbsssssborro.../........obsesssesbo...../........obssssssso....../........obsssmssso....../.........osssssso......./......oooofffffooooo..../.....ofFFfffffffFFfoaa../.....oFffffffffffffoaAa./....oFFffffoffffffoaAAa./....oFfffffoffffffoaAa../....osso.fffffff.oaaa.../....osso.fffffff..oo..../.....oo..fffffff......../........olllllllo......./.........ottotto......../.........okkookko......./.........okko.okko....../........ookko.okkoo...../........oKKKo.oKKKo...../........ooooo.ooooo.....',pal:{"b":"#6a3a1a","r":"#ff7ab0","s":"#e8b48a","e":"#2a1405","m":"#be5a5a","f":"#3a7a3a","F":"#245624","l":"#5a3c1e","t":"#4a3020","a":"#a8743a","A":"#d2a05a","k":"#4a3020","K":"#1a1210"}},
    px:[[5,3,6,2,'#6a3a1a'],[11,3,2,2,'#ff7ab0'],[5,5,6,5,'#e8b48a'],[6,7,1,1,'#2a1405'],[9,7,1,1,'#2a1405'],[3,10,10,10,'#3a7a3a'],[2,11,2,7,'#3a7a3a'],[12,11,2,7,'#3a7a3a'],[11,13,4,6,'#a8743a'],[12,12,2,1,'#a8743a'],[5,20,2,5,'#4a3020'],[9,20,2,5,'#4a3020'],[4,25,3,2,'#1a1210'],[9,25,3,2,'#1a1210']]}];
 const an=w=>(/^[aeiou]/.test(w)?'an ':'a ')+w;
 const T3COL={action:'#b84a4a',rest:'#6a4ab0',money:'#2a8650',mind:'#1f6f96',make:'#c07a2a',social:'#b04a7a'};
 const mentorOf=a=>MENTORS.find(M=>M.dist===(AREA_DIST[a]||''));
 const mentorMet=M=>!!story().seen['m_'+M.k];
-function mentorSprite(M,sc){ const c=document.createElement('canvas'); c.width=16; c.height=27; const g=c.getContext('2d'); M.px.forEach(([x,y,w,h,col])=>{ g.fillStyle=col; g.fillRect(x,y,w,h); }); c.className='z-mentor'; c.style.cssText=`width:${16*sc}px;height:${27*sc}px;image-rendering:pixelated`; c.setAttribute('role','img'); c.setAttribute('aria-label',M.n.toLowerCase()); return c; }
+function mentorSprite(M,sc){ const c=document.createElement('canvas'), g=c.getContext('2d');   /* b437: outlined 24-wide art; px kept as fallback */
+  if (M.art){ const R=M.art.rows.split('/'); c.width=24; c.height=R.length; R.forEach((r,y)=>[...r].forEach((ch,x)=>{ if (ch==='.') return; g.fillStyle=ch==='o'?'#0b0710':(M.art.pal[ch]||'#f0f'); g.fillRect(x,y,1,1); })); }
+  else { c.width=16; c.height=27; M.px.forEach(([x,y,w,h,col])=>{ g.fillStyle=col; g.fillRect(x,y,w,h); }); }
+  c.className='z-mentor'; c.style.cssText=`width:${c.width*sc}px;height:${c.height*sc}px;image-rendering:pixelated`; c.setAttribute('role','img'); c.setAttribute('aria-label',M.n.toLowerCase()); return c; }
 const pairCard=t=>`<span class="hm-card" style="background:${T3COL[t]}"><b>${t.toUpperCase()}</b>${(typeof BADGES3!=='undefined'&&BADGES3['I'+t])?`<img src="${BADGES3['I'+t]}" alt="">`:''}</span>`;
 function mentorHtml(a){ const M=mentorOf(a); if (!M) return ''; const fresh=!mentorMet(M);
   return `<section class="hm-lesson${fresh?' fresh':''}" aria-label="${M.n.toLowerCase()}'s lesson"><div class="hm-h">${esc(M.place.toUpperCase())} · ${M.n}'S LESSON${fresh?' <i>NEW</i>':''}</div>
@@ -17580,6 +17610,40 @@ function chapterRow(){ const c=roadCh(); if (!c) return ''; const S4=['FROST','B
     ${c.done?`<p class="ch-t"><b>The twist:</b> ${esc(c.twist)}</p><div class="ch-m"><span>Milestone done ${esc(nice(c.done))}: ${esc(c.goal)}</span><button class="ch-undo" onclick="chapterMark(false)">Undo</button></div>`
       :`<div class="ch-m"><span>Milestone: ${esc(c.goal)}</span><button class="ch-done" onclick="chapterMark(true)">DONE</button></div>`}</section>`; }
 function chapterMark(on){ const c=roadCh(); if (!c) return; const m=(story().ms ||= {}); if (on) m[c.q]=TODAY; else delete m[c.q]; _mVer++; commit({skipXp:true}); if (on) toast(`Chapter ${c.n} milestone marked. The twist is yours.`); }
+
+/* b437: the later books (Story Bible, step 7). Each piece waits for its date and is story only: no XP, gold or unlock.
+   Summer 2027 the Gilded turns up on the Map · after the 2027 Old Year falls a lantern lights itself in the Pale ·
+   the first Camp of 2028 opens Book Two and one district starts to dim · twelve posts lit open the Door to the mirror hall. */
+const BOOK_DATES={gilded:'2027-07-01', two:'2028-01-01'};
+const GILDED={k:'gilded', n:'THE GILDED', art:{rows:'........oooooo........../.......oYYYYYYo........./......oYyYYYYyYo......../......oYYYYYYYYo......../......osssssssso......../......oseSsseSso......../......osssssssso......../.......osswwsso........./........oossoo........../..rr.ooYYYYYYYoo.rr...../.rRRoYYyYYYYYyYYoRRr..../.rRoYYYYYYYYYYYYYoRr..../.rRoYyoYYYwYYYoyYoRr..../.rRoYYoYYwwwYYoYYoRr..../.rRossoYYYwYYYossoRr..../.rRossoYYYYYYYossoRr..../.rR.oo.oYYYYYo.oo.Rr..../.rR....oyyyyyo....Rr..../..r....oYYoYYo.....r..../.......oYYoYYo........../.......oYyooyYo........./......ooYYo.oYYoo......./......oyyyo.oyyyo......./......oooo...oooo.......', pal:{Y:'#ffce54',y:'#c48c28',s:'#ecbe96',S:'#c8966e',e:'#2a1405',w:'#fffae6',r:'#781428',R:'#aa1e3c'}}};
+const GILD_LINES=['Nice lanterns. Mine are brighter.','You tend one street. I light three.','Keep up, Lamplighter.','I was here first. Well, a day first.','Glow is a race. I’m winning it.'],
+      GILD_LINES2=['…You stopped racing. Show me how that works.','My lanterns burn out by Friday. Yours don’t.','Fine. Your street’s brighter. Teach me.'];
+const gildedOn=()=>TODAY>=BOOK_DATES.gilded;
+function gildedDist(on){ const L=DIST.filter(D=>on.includes(D.k)); if (L.length<2) return null; let b=L[0]; for (const D of L) if (distGlow(D.k)>distGlow(b.k)) b=D; return L[(L.indexOf(b)+1)%L.length]; }   /* one step ahead of your brightest */
+function gildedSay(){ const L=TODAY>=BOOK_DATES.two?GILD_LINES2:GILD_LINES, s=story(); s.gn=((s.gn||0)+1)%L.length; if (!s.seen.gilded) s.seen.gilded=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); toast(`The Gilded: “${L[s.gn]}”`); }
+const emberYear=()=>Object.keys(R_().yboss||{}).filter(y=>+y>=2027).sort()[0]||null;   /* Book One ends when the 2027 Old Year falls */
+function emberNote(){ const s=story(); if (!emberYear()||s.seen.ember) return; s.seen.ember=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setTimeout(()=>toast('Far off in the Pale, a lantern lit itself.'),900); }
+/* Book Two: the district you tended least in the last season of 2027 starts to dim through Frost 2028 (glow under 3) */
+function bookTwoDue(){ return TODAY>=BOOK_DATES.two&&!story().seen.book2&&!!story().seen.open; }
+function dimPick(){ const n={}, on=new Set(Object.values(AREA_VIEW).filter(a=>areaOn(a)).map(a=>AREA_DIST[a]||'mind')); for (const k of on) n[k]=new Set();
+  for (const e of actionsIn('2027-10-01','2027-12-31')){ const k=AREA_DIST[e.area]||'mind'; if (n[k]) n[k].add(e.d); }
+  let best=null; for (const D of DIST) if (n[D.k]&&(!best||n[D.k].size<n[best].size)) best=D.k; return best; }
+function dimDist(){ const d=story().dim; return d&&THIS_Q===d.y+'-Q1'&&distGlow(d.k)<3?d.k:null; }
+function bookTwo(){ const s=story(); s.seen.book2=TODAY; s.dim={k:dimPick(), y:+TODAY.slice(0,4)}; _mVer++; commit({skipXp:true});
+  const D=DIST.find(x=>x.k===s.dim.k), w=document.createElement('div'); w.className='b2-card'; w.setAttribute('role','dialog'); w.setAttribute('aria-label','Book Two: Echoes');
+  w.innerHTML=`<div class="b2-in"><small>${s.dim.y}</small><b>BOOK TWO</b><i>ECHOES</i><p>The people start remembering your name.${D?` And ${D.n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}, lit all last year, is going dark again.`:''}</p><span>TAP TO GO ON</span></div>`;
+  w.onclick=()=>{ w.remove(); if (storyDue()==='pick') storyOpen(); }; document.body.appendChild(w); }
+/* the mirror hall, behind the Door: each lantern is something real that went quiet. You choose: relight, let it rest, or not yet. */
+function mirrorItems(){ const out=[], M=story().mirror||{}, cut=addDays(TODAY,-90), last={};
+  for (const e of actionsIn(addDays(TODAY,-730),TODAY)) if (!last[e.area]||e.d>last[e.area]) last[e.area]=e.d;
+  for (const [v,a] of Object.entries(AREA_VIEW)) if (areaOn(a)&&last[a]&&last[a]<cut){ const q=quarterOf(last[a]); out.push({key:'a:'+a, t:areaName(a), s:`You went quiet here in ${['','winter','spring','summer','autumn'][+q.slice(-1)]} ${q.slice(0,4)}.`, go:()=>go(v)}); }
+  for (const [q,Q] of Object.entries(S.quarters||{})) if (q<THIS_Q) (Q.objectives||[]).forEach((o,i)=>{ const K=(o.krs||[]).filter(k=>+k.target>0); if (K.length&&!K.every(krHit)) out.push({key:`o:${q}:${i}`, t:String(o.title||'A goal').slice(0,60), s:`A ${['','Frost','Bloom','Heat','Harvest'][+q.slice(-1)]} ${q.slice(0,4)} goal you set down.`, go:()=>go('quarter')}); });
+  return out.filter(x=>!M[x.key]||M[x.key].c==='n').slice(0,12); }
+function mirrorPick(i,c){ const it=mirrorItems()[i]; if (!it) return; (story().mirror ||= {})[it.key]={c, d:TODAY}; _mVer++; commit({skipXp:true}); gSheetClose();
+  if (c==='r'){ toast('Relit. It’s yours again.'); it.go(); } else if (c==='l') toast('Let it rest. The lantern goes still, not dark.'); else toast('Not yet. It will wait.'); }
+function mirrorShow(){ let days=0; for (let i=0;i<7;i++) if (actionsIn(addDays(TODAY,-i),addDays(TODAY,-i)).length) days++;
+  if (days<2) return toast('The door stays shut in a hard stretch. Come back after a few good days.');
+  const L=mirrorItems(); gSheet(`<div class="mh"><h2 class="mh-t">THE MIRROR HALL</h2><p class="mh-p">A figure made of cold light stands where you do. Each lantern here is something from your years.</p>${L.length?L.map((x,i)=>`<section class="mh-l"><b>${esc(x.t)}</b><p>${esc(x.s)}</p><div class="mh-b"><button class="mh-r" onclick="mirrorPick(${i},'r')">RELIGHT</button><button class="mh-s" onclick="mirrorPick(${i},'l')">LET IT REST</button><button class="mh-n" onclick="mirrorPick(${i},'n')">NOT YET</button></div></section>`).join(''):'<p class="mh-p">Every lantern here is lit or resting.</p>'}</div>`); }
 /* ===================== b425: redesign stage 6 — Market and Hall as places. Each opens with its painted room (the approved mocks): the same top bar
    as Camp, the place's tabs, and the things you came for up front — Market: your next real reward and six rewards you can buy; Hall: your best card,
    title and banners on display, and your cards. The full shop and trophy room continue below. ===================== */

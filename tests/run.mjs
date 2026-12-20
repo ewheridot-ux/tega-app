@@ -777,6 +777,22 @@ const pale = await page.evaluate(async () => { const w = ms => new Promise(r => 
   paleToggle(); await w(100); r.closed = !document.querySelector('#palez canvas'); R.sboss = JSON.parse(keep) || undefined; if (!R.sboss) delete R.sboss; _mVer++; render(); return r; });
 ok('b436: the Pale — hidden until opened, 12 posts, lit per season boss, closes again', Object.values(pale).every(Boolean), JSON.stringify(pale));
 
+// b437: the later books — each waits for its date; the Gilded on the Map from Jul 2027; the Pale's ember after the 2027 Old Year; Book Two card in 2028 dims one district; the mirror hall behind the 12th post. Saves are stubbed so the fake dates never stick.
+const books = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, RD = Date, x0 = computeXP(), all0 = JSON.stringify(S), C0 = window.commit, L0 = window.saveLocal, D0 = window.scheduleDbWrite;
+  window.commit = () => { _mVer++; render(); }; window.saveLocal = () => {}; window.scheduleDbWrite = () => {};
+  const at = d => { const t = new RD(d + 'T12:00:00').getTime(); window.Date = class extends RD { constructor(...a) { a.length ? super(...a) : super(t); } static now() { return t; } }; refreshToday(); };
+  try {
+    go('map'); _mVer++; render(); await w(900); r.noGildedYet = !document.querySelector('#mapz .z-gild') && !gildedOn();
+    at('2027-07-10'); go('map'); _mVer++; render(); await w(1200); const g = document.querySelector('#mapz .z-gild'); r.gilded = !!g && g.getBoundingClientRect().width > 20; g && g.click(); r.gildedSays = !!story().seen.gilded;
+    r.noEmber = !emberYear(); R_().yboss = { 2027: '2027-12-20' }; at('2027-12-21'); _mVer++; render(); await w(900); r.ember = emberYear() === '2027' && !!story().seen.ember;
+    at('2028-01-02'); story().seen.open = '2026-12-01'; r.b2due = bookTwoDue(); bookTwo(); await w(100); const card = document.querySelector('.b2-card'); r.b2card = !!card && /ECHOES/.test(card.textContent) && !!DIST.find(d => d.k === story().dim.k); card && card.remove(); r.b2once = !bookTwoDue();
+    const R = R_(); R.sboss = {}; for (let i = 0; i < 12; i++) R.sboss[(2025 + (i >> 2)) + '-Q' + (1 + i % 4)] = '2025-01-01'; r.twelve = paleLit().length === 12; r.mirrorList = Array.isArray(mirrorItems());
+  } finally {
+    window.Date = RD; refreshToday(); window.commit = C0; window.saveLocal = L0; window.scheduleDbWrite = D0; document.querySelector('.b2-card')?.remove(); gSheetClose();
+    paleOpen = false; for (const k of Object.keys(S)) delete S[k]; Object.assign(S, JSON.parse(all0)); _mVer++; render(); }
+  await w(300); r.xp = computeXP() === x0; return r; });
+ok('b437: later books — Gilded from Jul 2027, ember after the 2027 Old Year, Book Two once in 2028 with a dimming district, mirror hall list, XP untouched', Object.values(books).every(Boolean), JSON.stringify(books));
+
 // b435: villains talk — every villain and boss has open/hit/low/fall/again lines; a hit shows a bubble in the fight and it leaves; the opening cut-in plays once per fight; lines never touch HP
 const vtalk = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), pf = R.pairsFrom, seen = JSON.stringify(story().seen);
   const keys = ['leak','warden','datum','hustle','content','social','mind','sb1','sb2','sb3','sb4','oldyear'];
