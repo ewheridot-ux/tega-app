@@ -760,6 +760,15 @@ const mp = await page.evaluate(async () => { const w = ms => new Promise(r => se
   go('gym'); render(); await w(1200); r.area = !!document.querySelector('#areaz .z-hd') && !!document.querySelector('#areaz .z-kr') && !!document.getElementById('view') && document.querySelector('.nav5 button.on')?.dataset.tab === 'map';
   go('today'); return r; });
 ok('Map: a flag per area in its universal district (Datum in Craft), villain, you and the season on the map; flags open the area; each area has its scene above its page', Object.values(mp).every(v => v === true), JSON.stringify(mp));
+// b436: your road's chapters — 5 roads × 4 seasons, each with scene/twist/milestone; the Map shows this season's chapter; marking reveals the twist and undo hides it; no XP moves
+const chp = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, st = story(), keep = JSON.stringify({ road: st.road, ms: st.ms || null }), xp = computeXP();
+  r.table = Object.keys(PATH_CH).length === 5 && Object.values(PATH_CH).every(c => c.length === 4 && c.every(x => x.length === 3 && x.every(Boolean)));
+  st.road[+THIS_Q.slice(0, 4)] = 'archive'; delete (st.ms || {})[THIS_Q]; _mVer++; go('map'); render(); await w(300);
+  const row = document.querySelector('#view .chrow'); r.row = !!row && row.textContent.includes(PATH_CH.archive[+THIS_Q.slice(-1) - 1][0]) && !row.querySelector('.ch-t');
+  chapterMark(true); await w(200); r.twist = !!document.querySelector('#view .chrow .ch-t'); r.xp = computeXP() === xp; chapterMark(false); await w(200); r.undo = !document.querySelector('#view .chrow .ch-t');
+  const k = JSON.parse(keep); st.road = k.road; if (k.ms) st.ms = k.ms; else delete st.ms; _mVer++; render(); return r; });
+ok('b436: road chapters — 20 chapters, Map row, milestone reveals the twist, undo, XP untouched', Object.values(chp).every(Boolean), JSON.stringify(chp));
+
 // b436: the Pale — hidden above the Map until its handle is tapped; 12 posts, one lit per season boss beaten; closing puts the Map back
 const pale = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), keep = JSON.stringify(R.sboss || null);
   R.sboss = { '2026-Q1': '2026-03-30', '2026-Q2': '2026-06-29' }; _mVer++; paleOpen = false; go('map'); render(); await w(600);

@@ -5223,6 +5223,16 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .pale-h{position:absolute;right:6px;top:60px;z-index:6;min-height:30px;padding:6px 8px;border:2px solid #0b0710;background:rgba(20,13,28,.78);box-shadow:0 2px 0 #0b0710;font:400 8px/1 var(--f-label);color:#f4f0fa;cursor:pointer}
 .palez.open .pale-h{position:relative;left:auto;top:auto;transform:none;display:block;margin:8px auto;}
 .pale-c{display:block;width:min(100%,546px);margin:0 auto;aspect-ratio:195/150;image-rendering:pixelated;cursor:pointer}
+/* b436: this season's chapter, under the Map's season panel */
+.chrow{margin:6px 10px 4px;background:#2a1a10;border:3px solid #c9a24a;box-shadow:0 3px 0 #0b0710;padding:10px 12px;color:#f4ead8}
+.ch-h{font:400 8px/1.4 var(--f-label);color:var(--c-gold)}
+.ch-s{margin:6px 0 0;font:400 19px/1.08 var(--f-msg)}
+.ch-t{margin:6px 0 0;font:400 18px/1.08 var(--f-msg);color:#ffe9a6}
+.ch-t b{font-weight:400;color:var(--c-gold)}
+.ch-m{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ch-m span{flex:1;min-width:0;font:400 17px/1.08 var(--f-msg);color:#e8c890}
+.ch-done{flex:none;min-height:40px;padding:0 12px;border:3px solid #0b0710;background:var(--c-gold);font:400 8px/1 var(--f-label);color:#2a1405;cursor:pointer}
+.ch-undo{flex:none;min-height:36px;padding:0 8px;border:2px solid #5a4a30;background:transparent;font:400 15px/1 var(--f-msg);color:#c8b890;cursor:pointer}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -6606,7 +6616,7 @@ function render(){
       return `<button class="p st" onclick="shopOpen()" aria-label="${st.daily} day streak, ${shieldsLeft()} of 3 shields"><b>🔥<span class="num">${st.daily}</span></b><small>STREAK</small></button><button class="p lv" onclick="levelRoadOpen()" aria-label="Level ${lvl}"><b class="num">${lvl}</b><small>LEVEL</small></button><button class="p gd" onclick="shopOpen()" aria-label="Gold ${g}"><b>💰<span class="num">${g}</span></b><small>GOLD</small></button><button class="p se" style="--sc:${se.c}" onclick="seasonOpen()" aria-label="Season ${se.no} · ${se.name}, week ${t} of 13"><b>${sd?'⚔️':se.ic}<span class="num">${t}/13</span></b><small>SEASON</small></button>`; })()}</div>
     ${S.travel&&S.travel.on?`<button class="hud4-tr" onclick="travelSheet()">✈️ ${esc(S.travel.city||'Away')}</button>`:''}
     ${navBar5()}
-    ${view==='today'?campHtml():view==='map'?mapHtml():view==='market'?marketHtml():view==='hall'?hallHtml():AREA_VIEW[view]?areaHtml(view):''}<div id="view">${AREA_VIEW[view]?mentorHtml(AREA_VIEW[view]):view==='hall'?harmonyRow():''}${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs():LIFE.some(([k])=>k===view)?(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')+lifeTabs():(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')}${({today:vToday,arena:vArena,map:vMap,market:vMarket,hall:vHall,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
+    ${view==='today'?campHtml():view==='map'?mapHtml():view==='market'?marketHtml():view==='hall'?hallHtml():AREA_VIEW[view]?areaHtml(view):''}<div id="view">${AREA_VIEW[view]?mentorHtml(AREA_VIEW[view]):view==='hall'?harmonyRow():view==='map'?chapterRow():''}${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs():LIFE.some(([k])=>k===view)?(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')+lifeTabs():(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')}${({today:vToday,arena:vArena,map:vMap,market:vMarket,hall:vHall,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
   try { rlSnap(); app.classList.toggle('on-camp', view==='today'||view==='map'||view==='market'||view==='hall'||!!AREA_VIEW[view]); if (view==='today'){ setTimeout(campMount,0); if (!navigator.webdriver&&storyOpenDue()&&!document.getElementById('story5')) setTimeout(()=>{ if (view==='today'&&storyOpenDue()&&!document.getElementById('story5')) storyOpening(); },900); } else if (view==='map') setTimeout(mapMount,0); else if (view==='market') setTimeout(marketMount,0); else if (view==='hall') setTimeout(hallMount,0); else if (AREA_VIEW[view]) setTimeout(areaMount,0); } catch(e){}   /* b421 */
   if (window.__avPaint==null) try { const p=document.querySelector('.pfp-sm img, .pfp-sm svg'); if (p){ const first=(window.__r1||0)===1, t=()=>{ if (window.__avPaint==null){ window.__avPaint=performance.now(); window.__avFirst=first; } }; if (p.tagName==='IMG'&&!p.complete){ const q=window.__pfpPre; if (q&&q.complete&&q.naturalWidth&&!q.isConnected&&q.src===p.src){ for (const a of p.attributes) if (a.name!=='src') q.setAttribute(a.name,a.value); p.replaceWith(q); } }   /* b362: use the picture already decoded at startup (WebKit won't call a fresh copy complete until a later task) */
     const p2=document.querySelector('.pfp-sm img, .pfp-sm svg')||p; if (p2.tagName!=='IMG'||p2.complete) t(); else p2.addEventListener('load',t,{once:true}); } } catch(e){}
@@ -17496,7 +17506,7 @@ const BOOKS=[['BOOK ONE','EMBERS'],['BOOK TWO','ECHOES'],['BOOK THREE','THE DOOR
 const CHAP={1:['FROST','st_frost','The first cold has reached the {d}. Something in the fog feeds on empty streets.'],2:['BLOOM','st_bloom','Spring in the {d}. Whatever you planted in the cold is ready to grow, if you tend it.'],
   3:['HEAT','st_heat','High summer. The {d} is loud and busy — the easiest season to drift. Keep your lantern lit.'],4:['HARVEST','st_harvest','Harvest in the {d}. The year shows what it grew. The long night is coming.']};
 function chapterOf(q){ q=q||THIS_Q; const y=+q.slice(0,4), n=+q.slice(-1), first=Math.min(...Object.keys(story().road||{}).map(Number).concat([y])), b=BOOKS[Math.min(BOOKS.length-1,Math.max(0,y-first))], C=CHAP[n], r=ROADS.find(x=>x.id===storyRoad(y))||ROADS[0];
-  return {book:b[0], title:b[1], chapter:`CHAPTER ${n}: ${C[0]}`, say:C[2].replace('{d}',r.d), bg:C[1]}; }
+  const rc=PATH_CH[storyRoad(y)]; return {book:b[0], title:b[1], chapter:`CHAPTER ${n}: ${C[0]}`, say:rc?rc[n-1][0]:C[2].replace('{d}',r.d), bg:C[1]}; }
 async function storyPick(){ if (!(window.PXK||{}).st_newyear) return toast('The story art is still loading'); const y=storyYear(); await STORYX.pickB(storyAssets(), -1, true, roadSuggest()); const el=STORYX.el; if (el){ el.dataset.year=y; addX(el); } }
 function addX(el){ const x=document.createElement('button'); x.className='st-x'; x.textContent='✕'; x.setAttribute('aria-label','Close'); x.onclick=e=>{ e.stopPropagation(); el.remove(); storyOpenPick=null; }; el.appendChild(x); }
 async function storyWalk(k){ const el=STORYX.el, y=+(el&&el.dataset.year)||storyYear(), r=ROADS[k]; if (!r) return; story().road[y]=r.id; _mVer++; commit({skipXp:true}); await STORYX.walkB();
@@ -17540,6 +17550,36 @@ function mentorHtml(a){ const M=mentorOf(a); if (!M) return ''; const fresh=!men
 function mentorMeet(a){ const M=mentorOf(a); if (!M||mentorMet(M)) return; story().seen['m_'+M.k]=TODAY; _mVer++; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); }   /* quiet: no redraw, no undo step */
 function harmonyRow(){ return `<section class="hm-hall" aria-label="Harmonies"><div class="hm-h">HARMONIES</div><div class="hm-grid">${MENTORS.map(M=>{ const on=mentorMet(M), a=Object.keys(AREA_DIST).find(x=>AREA_DIST[x]===M.dist&&areaOn(x)), v=a&&Object.keys(AREA_VIEW).find(v=>AREA_VIEW[v]===a);
   return `<button class="hm-plate${on?' on':''}" ${v?`onclick="go('${v}')"`:''}><b>${M.pair[0].toUpperCase()} + ${M.pair[1].toUpperCase()}</b><span>${M.n[0]+M.n.slice(1).toLowerCase()} · ${on?'learned':esc(M.place)}</span></button>`; }).join('')}</div></section>`; }
+/* b436: your road's chapters (Story Bible: spotlight paths) — four per road, one a season: what happens, the twist, and the real milestone it
+   asks for. You mark the milestone yourself (most can't be seen by the app); that reveals the twist. Story only: no XP, gold or unlock. */
+const PATH_CH={
+  iron:[['The Arena’s gates are rusted shut. Marrow trains you in the empty stands.','The gate isn’t locked. It’s frozen from the inside.','Your first full gym week cracks the gate.'],
+        ['Crowds return for exhibition bouts.','Marrow collapses. He never once rested.','A lifting PR raises the portcullis, and rest gets him walking.'],
+        ['The Warden bars the gate: only flawless nights pass.','The Warden is Marrow’s old armour, still enforcing his worst habit.','Keep your weeks going even when they’re not perfect.'],
+        ['The championship of the Iron Quarter.','The trophy is a lantern that points into the Pale.','Hit your season key results and your statue rises.']],
+  archive:[['The Spire’s books are fading to blank pages.','Each real study session re-inks a page.','Your first finished lesson or module.'],
+        ['The Archivist forgets her own name. You find it in a book.','She wrote that book about herself, so she couldn’t lose it.','A finished book or course restores a wing.'],
+        ['The Golem sits on the staircase, heavier every day you postpone.','It’s built from unopened books.','The smallest study step does the most damage. Take one.'],
+        ['The observatory at the top reopens.','Its telescope finds a path through the Pale.','A shipped project or certificate.']],
+  vault:[['The Gilt Ward drips. Hesper opens her ledger to you.','The ledger lists promises, not coins.','Set a budget and track your first bill.'],
+        ['Each counting-house reopens as a debt is paid.','The Leak has a nest inside the Vault itself.','Every real payment strikes a ledger line in gold.'],
+        ['The Leak heals from every untracked dollar.','The first leak was a promise Hesper couldn’t keep to the city.','Reach your emergency-fund target.'],
+        ['The Vault opens.','Inside is a promise in your handwriting.','A debt at $0.']],
+  garden:[['Every flower is closed. Wren plants only for an audience.','No one has watched in years.','Your first post of the season.'],
+        ['An audience arrives, then the Gilded steals the stage with borrowed blooms.','His flowers are paper.','A steady run of weeks posting.'],
+        ['The Spider’s webs stretch between the beds and steal your plays.','The webs are spun from watching other people’s gardens.','A finished project.'],
+        ['The Garden Festival: Wren plants for herself and the fountain runs.','A new seed sprouts at the Pale’s edge.','A launch or a collaboration.']],
+  city:[['Shuttered stalls, and a statue with no face in the square.','The Herald has forgotten how to call a name.','Your first outreach or casting of the season.'],
+        ['The Herald calls your name for the first time.','The crowd doesn’t recognise you yet.','Each booking fills a street. Land one.'],
+        ['The Hermit locks the city’s doors.','The Hermit is the Herald’s brother, who stopped going out after one bad day.','Reach out to people. It breaks the locks.'],
+        ['The statue’s face is carved.','It’s your face.','Your biggest booking or paid job of the year.']]};
+const ROAD_NAME={iron:'THE IRON ROAD',archive:'THE ARCHIVE',vault:'THE VAULT OF PROMISES',garden:'THE GARDEN STAGE',city:'THE LIT CITY'};
+function roadCh(q){ q=q||THIS_Q; const y=+q.slice(0,4), n=+q.slice(-1), r=storyRoad(y), C=r&&PATH_CH[r]; return C?{q, n, road:r, name:ROAD_NAME[r], scene:C[n-1][0], twist:C[n-1][1], goal:C[n-1][2], done:(story().ms||{})[q]||''}:null; }
+function chapterRow(){ const c=roadCh(); if (!c) return ''; const S4=['FROST','BLOOM','HEAT','HARVEST'][c.n-1];
+  return `<section class="chrow${c.done?' done':''}" aria-label="This season's chapter"><div class="ch-h">CH ${c.n} · ${S4} · ${c.name}</div><p class="ch-s">${esc(c.scene)}</p>
+    ${c.done?`<p class="ch-t"><b>The twist:</b> ${esc(c.twist)}</p><div class="ch-m"><span>Milestone done ${esc(nice(c.done))}: ${esc(c.goal)}</span><button class="ch-undo" onclick="chapterMark(false)">Undo</button></div>`
+      :`<div class="ch-m"><span>Milestone: ${esc(c.goal)}</span><button class="ch-done" onclick="chapterMark(true)">DONE</button></div>`}</section>`; }
+function chapterMark(on){ const c=roadCh(); if (!c) return; const m=(story().ms ||= {}); if (on) m[c.q]=TODAY; else delete m[c.q]; _mVer++; commit({skipXp:true}); if (on) toast(`Chapter ${c.n} milestone marked. The twist is yours.`); }
 /* ===================== b425: redesign stage 6 — Market and Hall as places. Each opens with its painted room (the approved mocks): the same top bar
    as Camp, the place's tabs, and the things you came for up front — Market: your next real reward and six rewards you can buy; Hall: your best card,
    title and banners on display, and your cards. The full shop and trophy room continue below. ===================== */

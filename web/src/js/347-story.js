@@ -172,7 +172,7 @@ const BOOKS=[['BOOK ONE','EMBERS'],['BOOK TWO','ECHOES'],['BOOK THREE','THE DOOR
 const CHAP={1:['FROST','st_frost','The first cold has reached the {d}. Something in the fog feeds on empty streets.'],2:['BLOOM','st_bloom','Spring in the {d}. Whatever you planted in the cold is ready to grow, if you tend it.'],
   3:['HEAT','st_heat','High summer. The {d} is loud and busy — the easiest season to drift. Keep your lantern lit.'],4:['HARVEST','st_harvest','Harvest in the {d}. The year shows what it grew. The long night is coming.']};
 function chapterOf(q){ q=q||THIS_Q; const y=+q.slice(0,4), n=+q.slice(-1), first=Math.min(...Object.keys(story().road||{}).map(Number).concat([y])), b=BOOKS[Math.min(BOOKS.length-1,Math.max(0,y-first))], C=CHAP[n], r=ROADS.find(x=>x.id===storyRoad(y))||ROADS[0];
-  return {book:b[0], title:b[1], chapter:`CHAPTER ${n}: ${C[0]}`, say:C[2].replace('{d}',r.d), bg:C[1]}; }
+  const rc=PATH_CH[storyRoad(y)]; return {book:b[0], title:b[1], chapter:`CHAPTER ${n}: ${C[0]}`, say:rc?rc[n-1][0]:C[2].replace('{d}',r.d), bg:C[1]}; }
 async function storyPick(){ if (!(window.PXK||{}).st_newyear) return toast('The story art is still loading'); const y=storyYear(); await STORYX.pickB(storyAssets(), -1, true, roadSuggest()); const el=STORYX.el; if (el){ el.dataset.year=y; addX(el); } }
 function addX(el){ const x=document.createElement('button'); x.className='st-x'; x.textContent='✕'; x.setAttribute('aria-label','Close'); x.onclick=e=>{ e.stopPropagation(); el.remove(); storyOpenPick=null; }; el.appendChild(x); }
 async function storyWalk(k){ const el=STORYX.el, y=+(el&&el.dataset.year)||storyYear(), r=ROADS[k]; if (!r) return; story().road[y]=r.id; _mVer++; commit({skipXp:true}); await STORYX.walkB();
@@ -216,3 +216,33 @@ function mentorHtml(a){ const M=mentorOf(a); if (!M) return ''; const fresh=!men
 function mentorMeet(a){ const M=mentorOf(a); if (!M||mentorMet(M)) return; story().seen['m_'+M.k]=TODAY; _mVer++; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); }   /* quiet: no redraw, no undo step */
 function harmonyRow(){ return `<section class="hm-hall" aria-label="Harmonies"><div class="hm-h">HARMONIES</div><div class="hm-grid">${MENTORS.map(M=>{ const on=mentorMet(M), a=Object.keys(AREA_DIST).find(x=>AREA_DIST[x]===M.dist&&areaOn(x)), v=a&&Object.keys(AREA_VIEW).find(v=>AREA_VIEW[v]===a);
   return `<button class="hm-plate${on?' on':''}" ${v?`onclick="go('${v}')"`:''}><b>${M.pair[0].toUpperCase()} + ${M.pair[1].toUpperCase()}</b><span>${M.n[0]+M.n.slice(1).toLowerCase()} · ${on?'learned':esc(M.place)}</span></button>`; }).join('')}</div></section>`; }
+/* b436: your road's chapters (Story Bible: spotlight paths) — four per road, one a season: what happens, the twist, and the real milestone it
+   asks for. You mark the milestone yourself (most can't be seen by the app); that reveals the twist. Story only: no XP, gold or unlock. */
+const PATH_CH={
+  iron:[['The Arena’s gates are rusted shut. Marrow trains you in the empty stands.','The gate isn’t locked. It’s frozen from the inside.','Your first full gym week cracks the gate.'],
+        ['Crowds return for exhibition bouts.','Marrow collapses. He never once rested.','A lifting PR raises the portcullis, and rest gets him walking.'],
+        ['The Warden bars the gate: only flawless nights pass.','The Warden is Marrow’s old armour, still enforcing his worst habit.','Keep your weeks going even when they’re not perfect.'],
+        ['The championship of the Iron Quarter.','The trophy is a lantern that points into the Pale.','Hit your season key results and your statue rises.']],
+  archive:[['The Spire’s books are fading to blank pages.','Each real study session re-inks a page.','Your first finished lesson or module.'],
+        ['The Archivist forgets her own name. You find it in a book.','She wrote that book about herself, so she couldn’t lose it.','A finished book or course restores a wing.'],
+        ['The Golem sits on the staircase, heavier every day you postpone.','It’s built from unopened books.','The smallest study step does the most damage. Take one.'],
+        ['The observatory at the top reopens.','Its telescope finds a path through the Pale.','A shipped project or certificate.']],
+  vault:[['The Gilt Ward drips. Hesper opens her ledger to you.','The ledger lists promises, not coins.','Set a budget and track your first bill.'],
+        ['Each counting-house reopens as a debt is paid.','The Leak has a nest inside the Vault itself.','Every real payment strikes a ledger line in gold.'],
+        ['The Leak heals from every untracked dollar.','The first leak was a promise Hesper couldn’t keep to the city.','Reach your emergency-fund target.'],
+        ['The Vault opens.','Inside is a promise in your handwriting.','A debt at $0.']],
+  garden:[['Every flower is closed. Wren plants only for an audience.','No one has watched in years.','Your first post of the season.'],
+        ['An audience arrives, then the Gilded steals the stage with borrowed blooms.','His flowers are paper.','A steady run of weeks posting.'],
+        ['The Spider’s webs stretch between the beds and steal your plays.','The webs are spun from watching other people’s gardens.','A finished project.'],
+        ['The Garden Festival: Wren plants for herself and the fountain runs.','A new seed sprouts at the Pale’s edge.','A launch or a collaboration.']],
+  city:[['Shuttered stalls, and a statue with no face in the square.','The Herald has forgotten how to call a name.','Your first outreach or casting of the season.'],
+        ['The Herald calls your name for the first time.','The crowd doesn’t recognise you yet.','Each booking fills a street. Land one.'],
+        ['The Hermit locks the city’s doors.','The Hermit is the Herald’s brother, who stopped going out after one bad day.','Reach out to people. It breaks the locks.'],
+        ['The statue’s face is carved.','It’s your face.','Your biggest booking or paid job of the year.']]};
+const ROAD_NAME={iron:'THE IRON ROAD',archive:'THE ARCHIVE',vault:'THE VAULT OF PROMISES',garden:'THE GARDEN STAGE',city:'THE LIT CITY'};
+function roadCh(q){ q=q||THIS_Q; const y=+q.slice(0,4), n=+q.slice(-1), r=storyRoad(y), C=r&&PATH_CH[r]; return C?{q, n, road:r, name:ROAD_NAME[r], scene:C[n-1][0], twist:C[n-1][1], goal:C[n-1][2], done:(story().ms||{})[q]||''}:null; }
+function chapterRow(){ const c=roadCh(); if (!c) return ''; const S4=['FROST','BLOOM','HEAT','HARVEST'][c.n-1];
+  return `<section class="chrow${c.done?' done':''}" aria-label="This season's chapter"><div class="ch-h">CH ${c.n} · ${S4} · ${c.name}</div><p class="ch-s">${esc(c.scene)}</p>
+    ${c.done?`<p class="ch-t"><b>The twist:</b> ${esc(c.twist)}</p><div class="ch-m"><span>Milestone done ${esc(nice(c.done))}: ${esc(c.goal)}</span><button class="ch-undo" onclick="chapterMark(false)">Undo</button></div>`
+      :`<div class="ch-m"><span>Milestone: ${esc(c.goal)}</span><button class="ch-done" onclick="chapterMark(true)">DONE</button></div>`}</section>`; }
+function chapterMark(on){ const c=roadCh(); if (!c) return; const m=(story().ms ||= {}); if (on) m[c.q]=TODAY; else delete m[c.q]; _mVer++; commit({skipXp:true}); if (on) toast(`Chapter ${c.n} milestone marked. The twist is yours.`); }

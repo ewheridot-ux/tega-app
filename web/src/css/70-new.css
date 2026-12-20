@@ -1500,4 +1500,14 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .pale-h{position:absolute;right:6px;top:60px;z-index:6;min-height:30px;padding:6px 8px;border:2px solid #0b0710;background:rgba(20,13,28,.78);box-shadow:0 2px 0 #0b0710;font:400 8px/1 var(--f-label);color:#f4f0fa;cursor:pointer}
 .palez.open .pale-h{position:relative;left:auto;top:auto;transform:none;display:block;margin:8px auto;}
 .pale-c{display:block;width:min(100%,546px);margin:0 auto;aspect-ratio:195/150;image-rendering:pixelated;cursor:pointer}
+/* b436: this season's chapter, under the Map's season panel */
+.chrow{margin:6px 10px 4px;background:#2a1a10;border:3px solid #c9a24a;box-shadow:0 3px 0 #0b0710;padding:10px 12px;color:#f4ead8}
+.ch-h{font:400 8px/1.4 var(--f-label);color:var(--c-gold)}
+.ch-s{margin:6px 0 0;font:400 19px/1.08 var(--f-msg)}
+.ch-t{margin:6px 0 0;font:400 18px/1.08 var(--f-msg);color:#ffe9a6}
+.ch-t b{font-weight:400;color:var(--c-gold)}
+.ch-m{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ch-m span{flex:1;min-width:0;font:400 17px/1.08 var(--f-msg);color:#e8c890}
+.ch-done{flex:none;min-height:40px;padding:0 12px;border:3px solid #0b0710;background:var(--c-gold);font:400 8px/1 var(--f-label);color:#2a1405;cursor:pointer}
+.ch-undo{flex:none;min-height:36px;padding:0 8px;border:2px solid #5a4a30;background:transparent;font:400 15px/1 var(--f-msg);color:#c8b890;cursor:pointer}
 /* @css-insert: new style blocks go right above this line */
