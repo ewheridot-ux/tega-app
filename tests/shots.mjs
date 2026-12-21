@@ -21,16 +21,17 @@ await ctx.route('https://tega.test/**', async r => {
 });
 await ctx.route(/^https:\/\/(?!tega\.test)/, r => r.abort());
 const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(String(e).slice(0, 160)));
-await page.clock.setFixedTime(new Date('2026-12-10T12:00:00'));
+await page.clock.install({ time: new Date('2026-12-10T11:59:00') });   // b438: a controlled clock — timers move only when the test says, so a slow build machine draws the same frame
 await page.goto('https://tega.test/app.html');
 await page.waitForFunction(() => typeof S !== 'undefined' && S && document.getElementById('view'), null, { timeout: 30000 }); await page.waitForTimeout(1500);
 await page.addScriptTag({ url: 'https://tega.test/fixture.js' }); await page.evaluate(() => tegaFixture());
 for (let i = 0; i < 4; i++) { try { await page.getByText('CONTINUE').first().click({ timeout: 800 }); await page.waitForTimeout(250); } catch { break; } }
+await page.clock.pauseAt(new Date('2026-12-10T12:00:00'));
 await page.addStyleTag({ content: '*,*::before,*::after,#app#app *,#app#app *::before,#app#app *::after{animation:none!important;transition:none!important;caret-color:transparent!important} .hp-i,#bootq,#toast,.toast,#confetti{display:none!important} #g-sheet .rp-h small{visibility:hidden!important} #app .fc-i{visibility:hidden!important}' });
 const views = await page.evaluate(() => (typeof NAV_ORDER !== 'undefined' ? NAV_ORDER.slice() : []).concat(['week', 'quarter', 'year', 'vision', 'evolve']).filter((v, i, a) => a.indexOf(v) === i));
 const sheets = [['sheet-stats', 'statSheetOpen()'], ['sheet-quests', 'questLogOpen()'], ['sheet-bestiary', 'bossAll()'], ['sheet-season', 'seasonOpen()'], ['sheet-vault', 'worldVault()'], ['sheet-hall', 'gSheetLive(trophiesBody)'], ['sheet-report', 'reportOpen()']];
 const names = [];
-const snap = async n => { await page.waitForTimeout(400); await page.waitForFunction(() => [...document.images].every(i => i.complete) && !document.querySelector('#g-sheet.loading, .ps-load'), null, { timeout: 4000 }).catch(() => {}); await page.waitForTimeout(n.startsWith('sheet-') ? 700 : 0); await page.screenshot({ path: path.join(OUT, n + '.png') }); names.push(n); };
+const snap = async n => { await page.clock.runFor(400); await page.waitForTimeout(400); await page.waitForFunction(() => [...document.images].every(i => i.complete) && !document.querySelector('#g-sheet.loading, .ps-load'), null, { timeout: 4000, polling: 100 }).catch(() => {}); await page.waitForTimeout(500); await page.clock.runFor(1200); await page.waitForTimeout(n.startsWith('sheet-') ? 700 : 0); await page.screenshot({ path: path.join(OUT, n + '.png') }); names.push(n); };
 for (const v of views) { await page.evaluate(v => { try { gSheetClose(); } catch (e) {} try { evoSnooze = true; } catch (e) {} document.querySelectorAll('.modal,#evo,#lvs,.rw,#bt,#vs-full').forEach(e => e.remove()); go(v); render(); scrollTo(0, 0); }, v); await snap('page-' + v); }
 for (const [n, fn] of sheets) { await page.evaluate(f => { try { gSheetClose(); } catch (e) {} try { evoSnooze = true; } catch (e) {} document.querySelectorAll('.modal,#evo,#lvs,.rw,#bt,#vs-full').forEach(e => e.remove()); go('today'); return eval(f); }, fn).catch(() => {}); await snap(n); }
 const build = (fs.readFileSync(path.join(root, 'web/src/js/000-seed.js'), 'utf8').match(/const BUILD='([^']+)'/) || [])[1] || '';
