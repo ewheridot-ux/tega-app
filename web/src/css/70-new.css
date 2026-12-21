@@ -1529,4 +1529,15 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .mh-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .mh-b button{min-height:44px;border:3px solid #0b0710;font:400 8px/1.2 var(--f-label);cursor:pointer}
 .mh-r{background:#ffbe3a;color:#2a1405}.mh-s{background:#4a5a7a;color:#fff}.mh-n{background:#2a1e40;color:#cdbbe6}
+/* b438: Account */
+.acct-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acct-b .btn,.acct-x .btn{min-height:44px;justify-content:center}
+@layer override{ .acct-del{background:var(--c-hurt)!important;color:#fff!important;border-color:#0b0710!important} .acct-b .acct-out{background:var(--c-card)!important;color:var(--c-text)!important} }
+.acct-x h2{margin:0 0 8px;font:400 18px/1.1 var(--f-title);color:var(--c-text)}
+.acct-x p{margin:0 0 10px;font:400 18px/1.15 var(--f-msg);color:var(--c-text-soft)}
+.acct-x label{display:block;margin:6px 0 4px;font:400 9px/1.4 var(--f-label);color:var(--c-muted)}
+.acct-x input{width:100%;box-sizing:border-box;min-height:44px;margin-bottom:10px;font:400 20px/1 var(--f-msg)}
+.acct-x .btn{width:100%}
+.acct-x .btn:disabled{opacity:.45}
+.acct-done{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#07040a;color:#f3e9ff;font:400 20px/1.2 VT323,monospace}
 /* @css-insert: new style blocks go right above this line */

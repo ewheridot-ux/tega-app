@@ -40,3 +40,20 @@ function dataCard(){ const on=navigator.onLine, cloud=typeof dbHandle!=='undefin
       <button onclick="dataPickOpen()">PICK A DAY<small>${cloud?'30 days of copies':'needs the cloud'}</small></button>
       <button onclick="backupSave()">EXPORT ALL<small>one file you own</small></button></div></div>`; }
 function dataPickOpen(){ gSheetLive(()=>`<h2 class="g-sh-t">Pick a day</h2><div class="help keep">Every copy below is your whole app at that moment. Restoring keeps today's version in the list too, so you can come back.</div>${cloudHist().replace('<details class="pc-edit"','<details class="pc-edit" open')}`); }
+
+/* b438: Account (App Store 5.1.1(v)) — who you're signed in as, sign out, and Delete account. Only on the phone build, where accounts exist. */
+function accountCard(){ const A=window.native&&window.native.account; if (!A) return '';
+  return `<div class="card sec acct"><div class="hdr"><h2>Account</h2><span class="sub">${esc(A.email()||'not signed in')}</span></div>
+    <div class="acct-b"><button class="btn acct-out" onclick="accountSignOut()">Sign out</button><button class="btn acct-del" onclick="accountDeleteAsk()">Delete account</button></div></div>`; }
+async function accountSignOut(){ if (!confirm('Sign out of Tega.exe on this phone? Your save stays in your account.')) return;
+  try { clearTimeout(writeTimer); if (dbRef) await dbRef.set(JSON.parse(JSON.stringify(S))); } catch(e){ if (!confirm('Your latest changes haven’t reached the cloud yet. Sign out anyway and lose them?')) return; }
+  window.native.account.signOut(); }
+function accountDeleteAsk(){ gSheet(`<div class="acct-x"><h2>Delete your account?</h2>
+  <p>This removes your account and everything in it, for good: your save, every past copy of it, your photos and clips, and your glitch reports. It can’t be undone.</p>
+  <p>Want a copy first? Use Your data → Take everything with you.</p>
+  <label for="acct-c">Type DELETE to confirm</label><input id="acct-c" autocomplete="off" autocapitalize="characters" oninput="document.getElementById('acct-go').disabled=this.value.trim()!=='DELETE'">
+  <button id="acct-go" class="btn acct-del" disabled onclick="accountDeleteGo()">Delete my account</button><p id="acct-e" role="status"></p></div>`); }
+async function accountDeleteGo(){ const b=document.getElementById('acct-go'), e=document.getElementById('acct-e'); b.disabled=true; b.textContent='Deleting…'; e.textContent='';
+  try { clearTimeout(writeTimer); dbRef=null; await window.native.account.deleteAccount();
+    document.body.innerHTML='<div class="acct-done" role="status"><h2>Your account is deleted.</h2><p>Everything in it has been removed. Thanks for playing.</p></div>'; setTimeout(()=>location.reload(),4000);
+  } catch(err){ b.disabled=false; b.textContent='Delete my account'; e.textContent=String(err&&err.message||'Delete failed. Nothing was removed; try again.'); } }

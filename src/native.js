@@ -105,7 +105,8 @@ function showLogin(msg) {
     <form id="tl-form"><input id="tl-email" type="email" autocomplete="email" placeholder="Email" required>
     <input id="tl-pass" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" required minlength="6">
     <button type="submit" id="tl-in">Sign in</button><button type="button" id="tl-up" class="ghost">Create account</button>
-    <div id="tl-err"></div></form></div>`;
+    <button type="button" id="tl-forgot" class="ghost">Forgot password?</button>
+    <div id="tl-err" role="status"></div></form></div>`;
   const go = async signup => {
     const email = document.getElementById('tl-email').value.trim(), password = document.getElementById('tl-pass').value;
     const err = document.getElementById('tl-err'); err.textContent = '';
@@ -117,6 +118,12 @@ function showLogin(msg) {
   };
   el.querySelector('#tl-form').onsubmit = e => { e.preventDefault(); go(false); };
   el.querySelector('#tl-up').onclick = () => go(true);
+  // b438: password reset by email (Supabase sends the link)
+  el.querySelector('#tl-forgot').onclick = async () => {
+    const email = document.getElementById('tl-email').value.trim(), err = document.getElementById('tl-err');
+    if (!email) { err.textContent = 'Type your email above first.'; return; }
+    try { await authCall('recover', { email }); err.textContent = 'If that email has an account, a reset link is on its way.'; } catch (e) { err.textContent = 'Couldn’t send the reset email. Try again in a minute.'; }
+  };
 }
 async function afterLogin() {
   try { await importIfFirstRun(); } catch (e) { console.warn('import failed', e); }
@@ -251,6 +258,16 @@ let remT = null, lastState = null;
 let vaultDir = '';
 const vaultDirP = Filesystem.getUri({ directory: Directory.Documents, path: 'TegaVault' }).then(r => { vaultDir = String(r.uri).replace(/\/?$/, '/'); try { window.dispatchEvent(new Event('tega-vault')); } catch (e) {} }).catch(() => {});
 window.native = {
+  // b438: the signed-in account (Settings → Account). Delete removes the save, its history, photos & clips and the account itself.
+  account: {
+    email() { return (auth && auth.user && auth.user.email) || ''; },
+    signOut() { saveAuth(null); try { localStorage.clear(); } catch (e) {} location.reload(); },
+    async deleteAccount() {
+      const r = await api('POST', '/functions/v1/delete-account', { confirm: 'DELETE' });
+      if (!r || !r.ok) throw new Error((r && r.error) || 'Delete failed');
+      saveAuth(null); try { localStorage.clear(); } catch (e) {} return true;
+    },
+  },
   async restAlarm(ts) {
     try {
       await LocalNotifications.cancel({ notifications: [{ id: 1001 }] });

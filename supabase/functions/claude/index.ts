@@ -3,10 +3,22 @@ const KEY = Deno.env.get('ANTHROPIC_API_KEY') ?? '';
 const MODEL = Deno.env.get('CLAUDE_MODEL') ?? 'claude-sonnet-5-5';
 const QUICK = Deno.env.get('CLAUDE_MODEL_QUICK') ?? 'claude-haiku-4-5-20251001';
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
+// b438: only a signed-in player (or the server's own key, for the daily check) may spend AI calls — the public app key alone is refused
+const SURL = Deno.env.get('SUPABASE_URL') ?? '', SERVICE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '', ANON = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
+async function allowed(req: Request) {
+  const t = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!t) return false;
+  if (SERVICE && t === SERVICE) return true;
+  const r = await fetch(SURL + '/auth/v1/user', { headers: { apikey: ANON || SERVICE, Authorization: 'Bearer ' + t } }).catch(() => null);
+  if (!r || !r.ok) return false;
+  const u = await r.json().catch(() => null);
+  return !!(u && u.id);
+}
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   try {
+    if (!(await allowed(req))) return new Response(JSON.stringify({ error: 'Sign in to use Tega’s AI.' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
     const { prompt, tier, json, image, web } = await req.json();
     const content = image && image.data ? [{ type: 'image', source: { type: 'base64', media_type: image.media_type || 'image/jpeg', data: image.data } }, { type: 'text', text: prompt }] : prompt;
     if (!prompt || typeof prompt !== 'string') return new Response(JSON.stringify({ error: 'no prompt' }), { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } });

@@ -5252,6 +5252,17 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .mh-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .mh-b button{min-height:44px;border:3px solid #0b0710;font:400 8px/1.2 var(--f-label);cursor:pointer}
 .mh-r{background:#ffbe3a;color:#2a1405}.mh-s{background:#4a5a7a;color:#fff}.mh-n{background:#2a1e40;color:#cdbbe6}
+/* b438: Account */
+.acct-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acct-b .btn,.acct-x .btn{min-height:44px;justify-content:center}
+@layer override{ .acct-del{background:var(--c-hurt)!important;color:#fff!important;border-color:#0b0710!important} .acct-b .acct-out{background:var(--c-card)!important;color:var(--c-text)!important} }
+.acct-x h2{margin:0 0 8px;font:400 18px/1.1 var(--f-title);color:var(--c-text)}
+.acct-x p{margin:0 0 10px;font:400 18px/1.15 var(--f-msg);color:var(--c-text-soft)}
+.acct-x label{display:block;margin:6px 0 4px;font:400 9px/1.4 var(--f-label);color:var(--c-muted)}
+.acct-x input{width:100%;box-sizing:border-box;min-height:44px;margin-bottom:10px;font:400 20px/1 var(--f-msg)}
+.acct-x .btn{width:100%}
+.acct-x .btn:disabled{opacity:.45}
+.acct-done{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#07040a;color:#f3e9ff;font:400 20px/1.2 VT323,monospace}
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -5266,7 +5277,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b437';
+const BUILD='b438';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -18855,7 +18866,7 @@ function vSettings(){ const sk=document.documentElement.getAttribute('data-skin'
     <button class="check ${lockOn()?'on':''}" style="width:100%" onclick="lockSet(${!lockOn()})"><div class="box">${lockOn()?'✓':''}</div><div class="txt">Face ID to open the app</div></button>
     <button class="check ${hwOn()?'on':''}" style="width:100%;margin-top:8px" onclick="hwSet(${!hwOn()})"><div class="box">${hwOn()?'✓':''}</div><div class="txt">Save workouts to Apple Health</div></button>
     <button class="check ${(()=>{ try { return localStorage.getItem('tega-cal')!=='off'; } catch(e){ return true; } })()?'on':''}" style="width:100%;margin-top:8px" onclick="calSet(${(()=>{ try { return localStorage.getItem('tega-cal')==='off'; } catch(e){ return false; } })()})"><div class="box">${(()=>{ try { return localStorage.getItem('tega-cal')!=='off'; } catch(e){ return true; } })()?'✓':''}</div><div class="txt">Put bookings and deadlines in my iPhone calendar</div></button></div>` : '';
-  return `${dataCard()}${modsCard()}${a11yCard()}${syncCard()}${reportCard()}${sfxCard()}${aiCard()}${fixCard()}${holdTrashCard()}${sageCard()}<div class="card sec"><div class="hdr"><h2>Appearance</h2></div><div class="seg" style="display:flex">${[['crt','Night CRT'],['classic','Classic'],['auto','Match iPhone']].map(([k,l])=>`<button class="${ap===k?'on':''}" style="flex:1" onclick="apprSet('${k}')">${l}</button>`).join('')}</div>
+  return `${dataCard()}${modsCard()}${a11yCard()}${syncCard()}${accountCard()}${reportCard()}${sfxCard()}${aiCard()}${fixCard()}${holdTrashCard()}${sageCard()}<div class="card sec"><div class="hdr"><h2>Appearance</h2></div><div class="seg" style="display:flex">${[['crt','Night CRT'],['classic','Classic'],['auto','Match iPhone']].map(([k,l])=>`<button class="${ap===k?'on':''}" style="flex:1" onclick="apprSet('${k}')">${l}</button>`).join('')}</div>
     <div class="tag" style="margin:12px 0 6px">Text size</div><div class="seg" style="display:flex">${[[.9,'S'],[1,'M'],[1.1,'L'],[1.2,'XL']].map(([z,l])=>`<button class="${Math.abs(zm-z)<.01?'on':''}" style="flex:1" onclick="zoomSet(${z})">${l}</button>`).join('')}</div>${sk==='crt'?`<div class="tag" style="margin:12px 0 6px">Character</div>`:''}${sk==='crt'?`<button class="check ${S.pxChar!==false?'on':''}" style="margin-top:10px;width:100%" onclick="pxToggle()"><div class="box">${S.pxChar!==false?'✓':''}</div><div class="txt">Pixel character</div></button>${S.pxChar!==false?`<button class="check ${S.sprite!==false?'on':''}" style="margin-top:8px;width:100%" onclick="sprToggle()"><div class="box">${S.sprite!==false?'✓':''}</div><div class="txt">Animated character</div></button>`:''}`:''}</div>${phone}<div class="card sec"><div class="hdr"><h2>Habits on Today</h2><span class="sub">${S.habits.length} shown</span></div>
     <div class="stack" style="gap:6px">${[...S.habits.map(h=>[h,1]),...(S.habitsOff||[]).map(h=>[h,0])].map(([h,on])=>`<div class="check ${on?'on':''}" onclick="habitRestore('${h.id}',${on?0:1})"><div class="box">${on?'✓':''}</div><div class="txt" style="text-decoration:none;color:var(--fg)">${h.icon} ${esc(h.name)}</div></div>`).join('')}</div>
     <div class="help" style="margin-top:8px">Hidden habits keep all their history.</div></div>${vBackup()}<div class="help sec keep" style="text-align:center">Tega.exe · build ${BUILD}</div>`; }
@@ -19137,6 +19148,23 @@ function dataCard(){ const on=navigator.onLine, cloud=typeof dbHandle!=='undefin
       <button onclick="dataPickOpen()">PICK A DAY<small>${cloud?'30 days of copies':'needs the cloud'}</small></button>
       <button onclick="backupSave()">EXPORT ALL<small>one file you own</small></button></div></div>`; }
 function dataPickOpen(){ gSheetLive(()=>`<h2 class="g-sh-t">Pick a day</h2><div class="help keep">Every copy below is your whole app at that moment. Restoring keeps today's version in the list too, so you can come back.</div>${cloudHist().replace('<details class="pc-edit"','<details class="pc-edit" open')}`); }
+
+/* b438: Account (App Store 5.1.1(v)) — who you're signed in as, sign out, and Delete account. Only on the phone build, where accounts exist. */
+function accountCard(){ const A=window.native&&window.native.account; if (!A) return '';
+  return `<div class="card sec acct"><div class="hdr"><h2>Account</h2><span class="sub">${esc(A.email()||'not signed in')}</span></div>
+    <div class="acct-b"><button class="btn acct-out" onclick="accountSignOut()">Sign out</button><button class="btn acct-del" onclick="accountDeleteAsk()">Delete account</button></div></div>`; }
+async function accountSignOut(){ if (!confirm('Sign out of Tega.exe on this phone? Your save stays in your account.')) return;
+  try { clearTimeout(writeTimer); if (dbRef) await dbRef.set(JSON.parse(JSON.stringify(S))); } catch(e){ if (!confirm('Your latest changes haven’t reached the cloud yet. Sign out anyway and lose them?')) return; }
+  window.native.account.signOut(); }
+function accountDeleteAsk(){ gSheet(`<div class="acct-x"><h2>Delete your account?</h2>
+  <p>This removes your account and everything in it, for good: your save, every past copy of it, your photos and clips, and your glitch reports. It can’t be undone.</p>
+  <p>Want a copy first? Use Your data → Take everything with you.</p>
+  <label for="acct-c">Type DELETE to confirm</label><input id="acct-c" autocomplete="off" autocapitalize="characters" oninput="document.getElementById('acct-go').disabled=this.value.trim()!=='DELETE'">
+  <button id="acct-go" class="btn acct-del" disabled onclick="accountDeleteGo()">Delete my account</button><p id="acct-e" role="status"></p></div>`); }
+async function accountDeleteGo(){ const b=document.getElementById('acct-go'), e=document.getElementById('acct-e'); b.disabled=true; b.textContent='Deleting…'; e.textContent='';
+  try { clearTimeout(writeTimer); dbRef=null; await window.native.account.deleteAccount();
+    document.body.innerHTML='<div class="acct-done" role="status"><h2>Your account is deleted.</h2><p>Everything in it has been removed. Thanks for playing.</p></div>'; setTimeout(()=>location.reload(),4000);
+  } catch(err){ b.disabled=false; b.textContent='Delete my account'; e.textContent=String(err&&err.message||'Delete failed. Nothing was removed; try again.'); } }
 (function(){ let RX=null; const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','CANVAS','svg','text','NOSCRIPT','CODE','PRE']);
   const build=()=>{ const keys=Object.keys(PXE); if (!keys.length) return null; keys.sort((a,b)=>b.length-a.length); return new RegExp(keys.map(k=>[...k].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\uFE0F?')+'\\uFE0F?').join('|'),'gu'); };
   const fix=root=>{ if (!RX) RX=build(); if (!RX) return; const w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode:n=>{ const p=n.parentNode; if (!p||SKIP.has(p.nodeName)||p.closest&&p.closest('svg,[contenteditable],.no-pxe')) return NodeFilter.FILTER_REJECT; RX.lastIndex=0; return RX.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP; } });

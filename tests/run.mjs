@@ -796,6 +796,16 @@ const books = await page.evaluate(async () => { const w = ms => new Promise(r =>
   await w(300); r.xp = computeXP() === x0; return r; });
 ok('b437: later books run from each player\'s start (late and spring joiners checked) — for a Dec 2026 start: Gilded from Jul 2027, ember after the 2027 Old Year, Book Two once in 2028 with a dimming district, mirror hall list, XP untouched', Object.values(books).every(Boolean), JSON.stringify(books));
 
+// b438: Account — only on the phone build; Settings shows who you are, Sign out, Delete account; delete needs DELETE typed and calls the phone layer once
+const acct = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}; r.hiddenOnWeb = accountCard() === '';
+  let calls = 0; const hadN = !!window.native; window.native = window.native || {}; const had = window.native.account; window.native.account = { email: () => 'player@example.com', signOut() {}, async deleteAccount() { calls++; throw new Error('test stop'); } };
+  r.card = /Delete account/.test(vSettings()) && /player@example\.com/.test(vSettings());
+  accountDeleteAsk(); await w(50); const go = document.getElementById('acct-go'), inp = document.getElementById('acct-c'); r.lockedFirst = !!go && go.disabled;
+  inp.value = 'delete'; inp.dispatchEvent(new Event('input')); r.caseMatters = go.disabled; inp.value = 'DELETE'; inp.dispatchEvent(new Event('input')); r.unlocks = !go.disabled;
+  await accountDeleteGo(); r.calledOnce = calls === 1; r.errorShown = /test stop/.test(document.getElementById('acct-e').textContent); r.stillThere = !!document.getElementById('app');
+  gSheetClose(); if (had) window.native.account = had; else delete window.native.account; if (!hadN) delete window.native; return r; });
+ok('b438: Account card on the phone build only; Delete account locked until DELETE is typed, calls the phone once, shows errors without wiping the app', Object.values(acct).every(Boolean), JSON.stringify(acct));
+
 // b435: villains talk — every villain and boss has open/hit/low/fall/again lines; a hit shows a bubble in the fight and it leaves; the opening cut-in plays once per fight; lines never touch HP
 const vtalk = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), pf = R.pairsFrom, seen = JSON.stringify(story().seen);
   const keys = ['leak','warden','datum','hustle','content','social','mind','sb1','sb2','sb3','sb4','oldyear'];

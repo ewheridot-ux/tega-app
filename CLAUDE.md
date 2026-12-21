@@ -33,6 +33,9 @@ The phone logs every error and sends "Report a glitch" (shake, or Settings) into
 the Reports workflow locks every report to that key and commits `ci/reports/out/*.bin` → `git fetch origin reports && git checkout origin/reports -- ci/reports/out`
 → `python3 scripts/reports.py open` (json + screenshot in /tmp/reports). The private key stays in /tmp; never commit it.
 
+## Accounts (b438) — App Store
+Phone accounts are Supabase email/password; each save is a `docs` row locked to its owner (RLS), with `docs_history`. Settings → Account: sign out, Delete account (types DELETE → `supabase/functions/delete-account`: blobs via `owned_blobs`, history, then the auth user; docs cascade). The `claude` function refuses the public key alone (signed-in user or service key only). Deploy server changes by touching `ci/run-supabase`. The App Store plan: Docs artifact PHWJJR1YPoPukFPLGZjGGT; every update follows its 'Rules every update follows' list.
+
 ## Checks
 `node tests/shots.mjs --out DIR [--base DIR]` — #45 visual regression (made-up data, fixed date). ios.yml compares every page and sheet with the last build's;
 a page that changed and is not listed for this build in `tests/shots-expect.txt` ("bNNN: page-x, sheet-y") stops the build. List the pages you meant to change.
