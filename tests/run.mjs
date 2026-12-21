@@ -26,7 +26,7 @@ for (let i = 0; i < 3; i++) { try { await page.getByText('CONTINUE').first().cli
 // 1. the page boots and every main page renders without a crash
 ok('app boots', errors.length === 0, errors[0]);
 const seed = await page.evaluate(() => typeof SEED_STUB !== 'undefined' ? SEED_STUB : null);
-if (process.env.CI) ok('private data is in this build', seed === 0);
+ok('b440 (App Store): no private data in this build — it loads from your account', seed === 1);
 const xp0 = await page.evaluate(() => computeXP());
 for (const v of ['today', 'money', 'model', 'gym', 'settings', 'social', 'datum', 'week']) {
   const n = errors.length; try { await page.evaluate(v => go(v), v); await page.waitForTimeout(300); } catch (e) { errors.push(v + ': ' + e.message.slice(0, 80)); }
