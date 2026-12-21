@@ -33,7 +33,7 @@ jobs:
           s, t = call('POST', '/auth/v1/token?grant_type=password', {'email': email, 'password': pw})
           tok = t.get('access_token') if isinstance(t, dict) else None; ok['test_user_signs_in'] = bool(tok)
           s, _ = call('POST', '/rest/v1/docs?on_conflict=user_id,path', [{'path': 'okr/state', 'data': {'days': {'2026-12-20': {}}}, 'user_id': uid}], tok=tok); ok['test_save_written'] = s in (200, 201)
-          s, j = call('POST', '/functions/v1/claude', {'prompt': 'Reply with the single word hi', 'tier': 'quick'}, tok=tok); ok['ai_allows_signed_in'] = s == 200
+          s, j = call('POST', '/functions/v1/claude', {'prompt': 'Reply with the single word hi', 'tier': 'quick'}, tok=tok); ok['ai_allows_signed_in'] = s == 200; print('ai signed-in answer:', s, str(j)[:160])
           s, j = call('POST', '/functions/v1/delete-account', {'confirm': 'nope'}, tok=tok); ok['delete_needs_confirm'] = s == 400
           s, j = call('POST', '/functions/v1/delete-account', {'confirm': 'DELETE'}, tok=tok); ok['delete_ok'] = s == 200 and isinstance(j, dict) and j.get('ok')
           s, j = call('GET', '/auth/v1/admin/users/' + str(uid), key=svc); ok['user_gone'] = s == 404
