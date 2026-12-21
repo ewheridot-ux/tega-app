@@ -1,4 +1,5 @@
 # Account check
+ai signed-in answer: 502 {"error":"invalid x-api-key"}
 - [x] ai_refuses_public_key
 - [x] made_test_user
 - [x] test_user_signs_in
