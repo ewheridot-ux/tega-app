@@ -1,6 +1,6 @@
-# Cloud database setup #10 — success
+# Cloud database setup #11 — success
 
-Wed Dec  2 21:04:04 UTC 2026
+Mon Dec 21 04:09:33 UTC 2026
 
 ```
 Warning: --project-ref is deprecated and will be removed in v4. Use --remote=<ref> instead
@@ -13,37 +13,46 @@ Warning: --project-ref is deprecated and will be removed in v4. Use --remote=<re
 Target: project tega (rlgoetbrlrsdijtlwnsb) · production
 Confirmed by --yes: Deploy 1 Function on project tega (rlgoetbrlrsdijtlwnsb) · production
 Bundling Function: claude
-v1.80.0: Pulling from supabase/edge-runtime
-65f3edd260aa: Pulling fs layer
+v1.82.0: Pulling from supabase/edge-runtime
 b32a6a2ae6c8: Pulling fs layer
-972115e5284a: Pulling fs layer
-b1dd3d113aab: Pulling fs layer
-850926842447: Pulling fs layer
+0a6037556585: Pulling fs layer
 3168c878309a: Pulling fs layer
+b1dd3d113aab: Pulling fs layer
+ba9a572c6843: Pulling fs layer
+c6a60aae0f61: Pulling fs layer
+0a6037556585: Download complete
 3168c878309a: Download complete
-4930c538efae: Download complete
-44136fa355b3: Already exists
-65f3edd260aa: Download complete
-b32a6a2ae6c8: Download complete
-972115e5284a: Download complete
 b1dd3d113aab: Download complete
+b32a6a2ae6c8: Download complete
+ba9a572c6843: Download complete
+44136fa355b3: Already exists
+c6a60aae0f61: Download complete
+94d58326acc1: Download complete
 b1dd3d113aab: Pull complete
-850926842447: Download complete
 3168c878309a: Pull complete
 b32a6a2ae6c8: Pull complete
-972115e5284a: Pull complete
-850926842447: Pull complete
-65f3edd260aa: Pull complete
-Digest: sha256:67d7012508f07b252223480ab6b32586a320b29fa92cf8f814b0a85e247f504e
-Status: Downloaded newer image for public.ecr.aws/supabase/edge-runtime:v1.80.0
-public.ecr.aws/supabase/edge-runtime:v1.80.0
-Deploying Function: claude (script size: 3.1 kB)
+ba9a572c6843: Pull complete
+c6a60aae0f61: Pull complete
+0a6037556585: Pull complete
+Digest: sha256:fbb04a1cd39e603ea1fd9da2277dd5ce45368ee069ded446a9e6601ee955ee22
+Status: Downloaded newer image for public.ecr.aws/supabase/edge-runtime:v1.82.0
+public.ecr.aws/supabase/edge-runtime:v1.82.0
+Deploying Function: claude (script size: 3.7 kB)
 Deployed Functions on project rlgoetbrlrsdijtlwnsb: claude
+You can inspect your deployment in the Dashboard: https://supabase.com/dashboard/project/rlgoetbrlrsdijtlwnsb/functions
+Warning: --project-ref is deprecated and will be removed in v4. Use --remote=<ref> instead
+Target: project tega (rlgoetbrlrsdijtlwnsb) · production
+Confirmed by --yes: Deploy 1 Function on project tega (rlgoetbrlrsdijtlwnsb) · production
+Bundling Function: delete-account
+Deploying Function: delete-account (script size: 2.3 kB)
+Deployed Functions on project rlgoetbrlrsdijtlwnsb: delete-account
 You can inspect your deployment in the Dashboard: https://supabase.com/dashboard/project/rlgoetbrlrsdijtlwnsb/functions
 Target: project tega (rlgoetbrlrsdijtlwnsb) · production
 Finished supabase link.
 Warning: --linked is deprecated and will be removed in v4. Use --remote instead
 Target: project tega (rlgoetbrlrsdijtlwnsb) · production
-Remote database is up to date.
+Confirmed by --yes: Apply 1 migration on project tega (rlgoetbrlrsdijtlwnsb) · production
+Applying migration 20261220000000_delete_account.sql...
+Finished supabase db push.
 ALL DONE
 ```
