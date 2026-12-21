@@ -1,6 +1,6 @@
-# iPhone build #231 — failure
+# iPhone build #232 — failure
 
-Mon Dec 21 04:09:49 UTC 2026
+Mon Dec 21 04:18:11 UTC 2026
 
 ```
 /Applications/Xcode_16.0.0.app
@@ -26,11 +26,12 @@ Mon Dec 21 04:09:49 UTC 2026
 Xcode 26.3
 Build version 17C529
 
-added 118 packages in 5s
+added 118 packages in 7s
 app.html matches web/src
 shots: 17 (b438)
-✗ page-map changed (49988 px) — not expected for b438
-✗ page-market changed (36092 px) — not expected for b438
-✗ sheet-stats changed (198 px) — not expected for b438
-3 page(s) changed without being expected — add them to tests/shots-expect.txt as "b438: …" if intended
+✗ page-today changed (43009 px) — not expected for b438
+~ page-map changed (expected)
+✗ page-hall changed (36075 px) — not expected for b438
+~ sheet-stats changed (expected)
+2 page(s) changed without being expected — add them to tests/shots-expect.txt as "b438: …" if intended
 ```
