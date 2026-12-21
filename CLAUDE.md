@@ -18,7 +18,7 @@
 The repo is public. Everything personal (modeling history, agents, ONE statement, bank seeds, bills, events) sits between
 `/*SEED:BEGIN*/` and `/*SEED:END*/`. In the repo that block is a **stub** (`SEED_STUB=1`); the real block is sealed in `ci/seed.bin`.
 
-- iPhone build (ios.yml) injects the real block with the Supabase key before building, and refuses to build without it.
+- **b440 (App Store): the iPhone build no longer injects the real block** — it must carry the stub. Your private data lives in your account as `okr/seed` (written by the one-off `seed-to-account.yml`, which merges and logs counts only) and the app swaps it in at sign-in (`seedApply`, cached as `tega-seed`). Cards and bills (`CARDS`, `BILL_ALERTS`) are empty in code and come from the account too. Never let a CI step print seed values: public logs.
 - **Publishing the web copy (artifact TvPMmYZGiDdFeLaHdWBNVs):** never publish the stub. Read the live artifact first
   (Artifact read → saved file), then:
   `python3 scripts/seed.py take <saved-live.html> web/app.html /tmp/publish.html` and publish `/tmp/publish.html` as index.html

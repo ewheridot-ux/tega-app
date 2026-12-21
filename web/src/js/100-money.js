@@ -176,13 +176,10 @@ const flexForCheck = c => { const s=S.money.s; return Math.max(0, Math.min(s.fle
 
 /* ===================== bills (amounts from Gmail + BofA, Oct 2026) ===================== */
 // key → amount comes from Money settings (feeds the waterfall). day = usual due day. re = how it shows up in the bank feed.
-const BILL_ALERTS = [
-  {id:'paypal', name:'PayPal negative balance', icon:'⚠️', amt:500, d:'2026-10-10', who:'PayPal', re:/paypal/i, url:GM('1877793529643289232'), src:'PayPal balance notice (Sep 30)', note:'−$500 for 36+ days — they\'re threatening collections. Clear this first.'},
-];
-const CARDS = [
-  {id:'cap1', name:'Savor minimum', icon:'💳', key:'minCap1', day:27, auto:true, re:/capital one/i, note:'Autopay covers the minimum on the 27th. $1,000 line · Oct statement $664.11 · min $25.'},
-  {id:'disc', name:'Discover minimum', icon:'💳', key:'minDisc', day:3, auto:false, re:/discover/i, note:'Due the 3rd · $3,000 line · Oct statement $2,984.77 · Nov min $0 (Sep payment covered it); estimate $35 after.'},
-];
+/* b440 (App Store): a player's own bills and cards come from their account (okr/seed → BILL_ALERTS, CARDS); a new player starts with none.
+   Shapes: BILL_ALERTS [{id, title, body, amt, due 'YYYY-MM-DD', until, url}] · CARDS [{id, name, re /regex/, key 'minX', day, limit?, apr?, …}] */
+const BILL_ALERTS = [];
+const CARDS = [];
 function billNext(day, from=TODAY){ const [y,m]=from.split('-').map(Number); const mk=(yy,mm)=>{ const last=new Date(yy,mm,0).getDate(); return `${yy}-${String(mm).padStart(2,'0')}-${String(Math.min(day,last)).padStart(2,'0')}`; };
   const a=mk(y,m); return a>=from ? a : (m===12?mk(y+1,1):mk(y,m+1)); }
 function billBank(re, days=40){ const since=addDays(TODAY,-days); return (S.money.budget?.txns||[]).filter(t=>t.amt<0 && t.d>=since && re.test(t.desc||'')).sort((a,b)=>b.d.localeCompare(a.d)); }

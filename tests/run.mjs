@@ -816,6 +816,15 @@ const sd = await page.evaluate(() => { const r = {}, keepME = { ...ME }, keepC =
   for (const k of Object.keys(ME)) delete ME[k]; Object.assign(ME, keepME); CARDS.splice(0, CARDS.length, ...keepC); DEADLINES_SEED.splice(0, DEADLINES_SEED.length, ...keepD); seedFrom = keepFrom; return r; });
 ok('b439: private data from your account swaps in place, revives regexes, ignores junk', Object.values(sd).every(Boolean), JSON.stringify(sd));
 
+// b440: a new player has no cards or bills; a player's own come from their account. Made-up ones loaded that way render on every page without errors.
+const e0 = errors.length;
+const cards = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}; r.emptyByDefault = CARDS.length === 0 && BILL_ALERTS.length === 0;
+  seedApply({ v: 1, data: { CARDS: [{ id: 'tc', name: 'Test card', re: { $re: ['testbank', 'i'] }, key: 'minT', day: 12, limit: 1000, apr: 0.2 }], BILL_ALERTS: [{ id: 'tb', title: 'Test bill', body: 'A made-up bill', amt: 40, due: addDays(TODAY, 3), until: addDays(TODAY, 30), url: '' }] } });
+  r.loaded = CARDS.length === 1 && BILL_ALERTS.length === 1;
+  for (const v of NAV_ORDER) { try { go(v); render(); await w(60); } catch (e) { r['throw_' + v] = false; } }
+  CARDS.splice(0); BILL_ALERTS.splice(0); go('today'); render(); return r; });
+ok('b440: no cards or bills by default; made-up ones from an account render on every page with no errors', Object.values(cards).every(Boolean) && errors.length === e0, JSON.stringify(cards) + ' ' + errors.slice(e0).join(' | ').slice(0, 300));
+
 // b435: villains talk — every villain and boss has open/hit/low/fall/again lines; a hit shows a bubble in the fight and it leaves; the opening cut-in plays once per fight; lines never touch HP
 const vtalk = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), pf = R.pairsFrom, seen = JSON.stringify(story().seen);
   const keys = ['leak','warden','datum','hustle','content','social','mind','sb1','sb2','sb3','sb4','oldyear'];

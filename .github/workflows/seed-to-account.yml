@@ -30,6 +30,8 @@ jobs:
           if not counts or counts[0][0] < 30 or (len(counts) > 1 and counts[1][0] >= 30):
               print('Stopped: could not tell which account is yours (needs exactly one save with 30+ days). Nothing written.'); sys.exit(1)
           uid = counts[0][1]; seed = json.load(open(path))
+          old = call('GET', '/rest/v1/docs?user_id=eq.' + uid + '&path=eq.okr%2Fseed&select=data')   # keep parts the code no longer carries (cards, bills)
+          if old and isinstance(old[0].get('data'), dict): seed['data'] = {**(old[0]['data'].get('data') or {}), **seed['data']}
           call('POST', '/rest/v1/docs?on_conflict=user_id,path', [{'user_id': uid, 'path': 'okr/seed', 'data': seed}], {'Prefer': 'resolution=merge-duplicates,return=minimal'})
           back = call('GET', '/rest/v1/docs?user_id=eq.' + uid + '&path=eq.okr%2Fseed&select=updated_at')
           print('written to the account with', counts[0][0], 'days:', 'ok' if back else 'NOT FOUND', '·', len(seed['data']), 'parts')

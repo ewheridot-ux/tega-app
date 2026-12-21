@@ -144,7 +144,7 @@ function seedApply(doc){ if (!doc || typeof doc!=='object' || doc.v!==1 || !doc.
   for (const [k,raw] of Object.entries(doc.data)){ const cur=T[k]; if (cur===undefined) continue; const val=seedRevive(raw);
     if (Array.isArray(cur) && Array.isArray(val)){ cur.splice(0, cur.length, ...val); n++; }
     else if (cur && typeof cur==='object' && !Array.isArray(cur) && val && typeof val==='object' && !Array.isArray(val)){ for (const x of Object.keys(cur)) delete cur[x]; Object.assign(cur, val); n++; } }
-  if (n) seedFrom='account'; return n>0; }
+  if (n){ seedFrom='account'; if (!S.hadSeed){ S.hadSeed=1; S.updatedAt=Date.now(); saveLocal(); } } return n>0; }   // b440: remembered, so a lost copy warns you — new players never see it
 try { const c=localStorage.getItem('tega-seed'); if (c) setTimeout(()=>{ if (seedApply(thaw(JSON.parse(c)))) { _mVer++; } },0); } catch(e){}
 async function initDb(){
   try {

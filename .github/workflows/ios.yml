@@ -42,12 +42,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'shots-${{ github.run_number }}', path: ci/shots/new, retention-days: 14 }
-      - name: Put your private data into the build (sealed in ci/seed.bin, never in the public code)
+      - name: Check no private data is in the build; add your walking sprites (moving to your account next)
         env: { SUPA_SERVICE: '${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}' }
         run: |
           python3 -m pip install -q cryptography --break-system-packages 2>/dev/null || python3 -m pip install -q cryptography
-          python3 scripts/seed.py inject web/app.html web/app.html 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
-          grep -q "SEED_STUB=0" web/app.html || { echo "Seed missing — refusing to build without your data" | tee -a "$RUNNER_TEMP/log.txt"; exit 1; }
+          # b440 (App Store): your private data is no longer built in — it loads from your account (okr/seed). The build must carry the public stub.
+          grep -q "SEED_STUB=1" web/app.html || { echo "Private data found in the build — refusing" | tee -a "$RUNNER_TEMP/log.txt"; exit 1; }
           python3 scripts/seed.py inject-me web/art/me.js 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
           grep -q "me_walk" web/art/me.js || { echo "Walker missing" | tee -a "$RUNNER_TEMP/log.txt"; exit 1; }
       - name: Automatic checks (XP never drops, bookings parse, yoga timer)

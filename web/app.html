@@ -5279,7 +5279,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b439';
+const BUILD='b440';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -5453,7 +5453,7 @@ function seedApply(doc){ if (!doc || typeof doc!=='object' || doc.v!==1 || !doc.
   for (const [k,raw] of Object.entries(doc.data)){ const cur=T[k]; if (cur===undefined) continue; const val=seedRevive(raw);
     if (Array.isArray(cur) && Array.isArray(val)){ cur.splice(0, cur.length, ...val); n++; }
     else if (cur && typeof cur==='object' && !Array.isArray(cur) && val && typeof val==='object' && !Array.isArray(val)){ for (const x of Object.keys(cur)) delete cur[x]; Object.assign(cur, val); n++; } }
-  if (n) seedFrom='account'; return n>0; }
+  if (n){ seedFrom='account'; if (!S.hadSeed){ S.hadSeed=1; S.updatedAt=Date.now(); saveLocal(); } } return n>0; }   // b440: remembered, so a lost copy warns you — new players never see it
 try { const c=localStorage.getItem('tega-seed'); if (c) setTimeout(()=>{ if (seedApply(thaw(JSON.parse(c)))) { _mVer++; } },0); } catch(e){}
 async function initDb(){
   try {
@@ -8805,13 +8805,10 @@ const flexForCheck = c => { const s=S.money.s; return Math.max(0, Math.min(s.fle
 
 /* ===================== bills (amounts from Gmail + BofA, Oct 2026) ===================== */
 // key → amount comes from Money settings (feeds the waterfall). day = usual due day. re = how it shows up in the bank feed.
-const BILL_ALERTS = [
-  {id:'paypal', name:'PayPal negative balance', icon:'⚠️', amt:500, d:'2026-10-10', who:'PayPal', re:/paypal/i, url:GM('1877793529643289232'), src:'PayPal balance notice (Sep 30)', note:'−$500 for 36+ days — they\'re threatening collections. Clear this first.'},
-];
-const CARDS = [
-  {id:'cap1', name:'Savor minimum', icon:'💳', key:'minCap1', day:27, auto:true, re:/capital one/i, note:'Autopay covers the minimum on the 27th. $1,000 line · Oct statement $664.11 · min $25.'},
-  {id:'disc', name:'Discover minimum', icon:'💳', key:'minDisc', day:3, auto:false, re:/discover/i, note:'Due the 3rd · $3,000 line · Oct statement $2,984.77 · Nov min $0 (Sep payment covered it); estimate $35 after.'},
-];
+/* b440 (App Store): a player's own bills and cards come from their account (okr/seed → BILL_ALERTS, CARDS); a new player starts with none.
+   Shapes: BILL_ALERTS [{id, title, body, amt, due 'YYYY-MM-DD', until, url}] · CARDS [{id, name, re /regex/, key 'minX', day, limit?, apr?, …}] */
+const BILL_ALERTS = [];
+const CARDS = [];
 function billNext(day, from=TODAY){ const [y,m]=from.split('-').map(Number); const mk=(yy,mm)=>{ const last=new Date(yy,mm,0).getDate(); return `${yy}-${String(mm).padStart(2,'0')}-${String(Math.min(day,last)).padStart(2,'0')}`; };
   const a=mk(y,m); return a>=from ? a : (m===12?mk(y+1,1):mk(y,m+1)); }
 function billBank(re, days=40){ const since=addDays(TODAY,-days); return (S.money.budget?.txns||[]).filter(t=>t.amt<0 && t.d>=since && re.test(t.desc||'')).sort((a,b)=>b.d.localeCompare(a.d)); }
@@ -13161,7 +13158,7 @@ async function icsSave(id){ const e=mAll().find(x=>x.id===id); if(!e) return; co
 // reminders the iPhone app schedules (the night before each booking)
 // the 9am "Start the day" notification on the phone carries a real brief, built from the phone's own data
 // a build without the private seed (the public repo copy) must never pass silently
-if (typeof SEED_STUB!=='undefined' && SEED_STUB) setTimeout(()=>{ if (seedFrom==='account') return; try { toast('⚠️ This copy is missing your private data — tell Claude to rebuild it'); } catch(e){} },3000);
+if (typeof SEED_STUB!=='undefined' && SEED_STUB) setTimeout(()=>{ if (seedFrom==='account' || !S.hadSeed) return; try { toast('⚠️ Couldn’t load your private data from your account — check you’re online and signed in'); } catch(e){} },3000);
 window.tegaBrief = function(k){ const L=[]; try {
     for (const e of mAll()) if (e.t==='job'&&e.s!=='cancelled'&&(e.d||[]).includes(k)) L.push(`📸 ${e.c} shoot${e.tm?' '+e.tm:''}`);
     const c=curCheck(); if (c&&c.split){ const left=Object.entries(c.split).filter(([x,v])=>v>0&&['tax','ef','cards','house','ret'].includes(x)&&!(c.done||{})[x]).reduce((a,[,v])=>a+v,0); if (left>=1) L.push(`💵 ${money0(left)} still to move from your last check`); }
