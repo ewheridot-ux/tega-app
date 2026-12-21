@@ -135,6 +135,17 @@ function scheduleDbWrite(){
     writeChain = writeChain.then(() => dbRef.set(snapshot)).then(() => { lastCloudSave = Date.now(); if (dbStatus === 'error') { dbStatus = 'cloud'; renderSync(); } }).catch(e => { dbStatus = 'error'; renderSync(); if (!window._saveErrShown) { window._saveErrShown = true; toast('Saved on this device, but cloud save failed: ' + String(e && e.message || e).slice(0,80)); } });
   }, 700);
 }
+/* b439 (App Store): private data — names, bills, cards, history — can come from your own account (okr/seed) instead of the build.
+   Values are swapped in place, so every part of the app that already holds them sees the new ones. Regexes travel as {"$re":[source, flags]}. */
+let seedFrom = typeof SEED_STUB!=='undefined' && SEED_STUB ? 'none' : 'build';
+function seedTargets(){ return { ME:typeof ME!=='undefined'?ME:undefined, SEED_ACCTS:typeof SEED_ACCTS!=='undefined'?SEED_ACCTS:undefined, DEADLINES_SEED:typeof DEADLINES_SEED!=='undefined'?DEADLINES_SEED:undefined, OKR_SUGGEST:typeof OKR_SUGGEST!=='undefined'?OKR_SUGGEST:undefined, YEAR_SUGGEST:typeof YEAR_SUGGEST!=='undefined'?YEAR_SUGGEST:undefined, MALIAS:typeof MALIAS!=='undefined'?MALIAS:undefined, MODEL_SEED:typeof MODEL_SEED!=='undefined'?MODEL_SEED:undefined, MODEL_PAY:typeof MODEL_PAY!=='undefined'?MODEL_PAY:undefined, MODEL_AGENTS:typeof MODEL_AGENTS!=='undefined'?MODEL_AGENTS:undefined, MODEL_FIX:typeof MODEL_FIX!=='undefined'?MODEL_FIX:undefined, MODEL_STMT_ADD:typeof MODEL_STMT_ADD!=='undefined'?MODEL_STMT_ADD:undefined, TRAVEL_ADD:typeof TRAVEL_ADD!=='undefined'?TRAVEL_ADD:undefined, HIST_SEED:typeof HIST_SEED!=='undefined'?HIST_SEED:undefined, FID_SEED:typeof FID_SEED!=='undefined'?FID_SEED:undefined, SOCIAL_SEED:typeof SOCIAL_SEED!=='undefined'?SOCIAL_SEED:undefined, BILLS:typeof BILLS!=='undefined'?BILLS:undefined, SEED_BOFA:typeof SEED_BOFA!=='undefined'?SEED_BOFA:undefined, SEED_DISC:typeof SEED_DISC!=='undefined'?SEED_DISC:undefined, ONE_STMT:typeof ONE_STMT!=='undefined'?ONE_STMT:undefined, CARDS:typeof CARDS!=='undefined'?CARDS:undefined, BILL_ALERTS:typeof BILL_ALERTS!=='undefined'?BILL_ALERTS:undefined }; }
+function seedRevive(v){ if (Array.isArray(v)) return v.map(seedRevive); if (v && typeof v==='object'){ if (Array.isArray(v.$re) && Object.keys(v).length===1){ try { return new RegExp(v.$re[0], v.$re[1]||''); } catch(e){ return /(?!)/; } } const o={}; for (const k in v) o[k]=seedRevive(v[k]); return o; } return v; }
+function seedApply(doc){ if (!doc || typeof doc!=='object' || doc.v!==1 || !doc.data) return false; const T=seedTargets(); let n=0;
+  for (const [k,raw] of Object.entries(doc.data)){ const cur=T[k]; if (cur===undefined) continue; const val=seedRevive(raw);
+    if (Array.isArray(cur) && Array.isArray(val)){ cur.splice(0, cur.length, ...val); n++; }
+    else if (cur && typeof cur==='object' && !Array.isArray(cur) && val && typeof val==='object' && !Array.isArray(val)){ for (const x of Object.keys(cur)) delete cur[x]; Object.assign(cur, val); n++; } }
+  if (n) seedFrom='account'; return n>0; }
+try { const c=localStorage.getItem('tega-seed'); if (c) setTimeout(()=>{ if (seedApply(thaw(JSON.parse(c)))) { _mVer++; } },0); } catch(e){}
 async function initDb(){
   try {
     const db = await claude.use('db'); dbHandle = db;
@@ -154,6 +165,7 @@ async function initDb(){
     } else if (S.updatedAt && !window._seeded) pushLocal = true;   // a brand-new blank device never writes first
     dbReady = true; window._seeded = false;
     try { prefsRef = db.doc('okr/prefs'); const ps = await prefsRef.get(); if (ps.exists){ const pr = thaw(ps.data()); let changed=false; if (!S.dbLook && pr.dbLook){ S.dbLook = pr.dbLook; changed=true; } if (!Object.keys(S.evo||{}).length && pr.evo && Object.keys(pr.evo).length){ S.evo = pr.evo; changed=true; } if (changed){ saveLocal(); render(); toast('Restored your character from backup'); pushLocal = true; } } } catch(e){}
+    try { const sd = await db.doc('okr/seed').get(); if (sd.exists && seedApply(thaw(sd.data()))) { try { localStorage.setItem('tega-seed', JSON.stringify(sd.data())); } catch(e){} _mVer++; } } catch(e){}   // b439: your private data, from your account
     if (pushLocal) { S.updatedAt = Math.max(S.updatedAt||0, Date.now()); saveLocal(); await dbRef.set(JSON.parse(JSON.stringify(S))); }
     else if (dbPendingWrite) { dbPendingWrite = false; scheduleDbWrite(); }
     dbStatus = 'cloud'; renderSync(); autoSnap(db);

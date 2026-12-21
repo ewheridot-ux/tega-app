@@ -806,6 +806,16 @@ const acct = await page.evaluate(async () => { const w = ms => new Promise(r => 
   gSheetClose(); if (had) window.native.account = had; else delete window.native.account; if (!hadN) delete window.native; return r; });
 ok('b438: Account card on the phone build only; Delete account locked until DELETE is typed, calls the phone once, shows errors without wiping the app', Object.values(acct).every(Boolean), JSON.stringify(acct));
 
+// b439: private data from the account (okr/seed) — swapped in place (readers holding the old object see it), regexes revived, junk ignored, source shown
+const sd = await page.evaluate(() => { const r = {}, keepME = { ...ME }, keepC = CARDS.slice(), keepD = DEADLINES_SEED.slice(), keepFrom = seedFrom;
+  r.junkIgnored = !seedApply({ v: 2, data: { ME: {} } }) && !seedApply(null);
+  const ok = seedApply({ v: 1, data: { ME: { client: 'Test Client', clientRe: { $re: ['test client', 'i'] } }, CARDS: [{ id: 'c1', name: 'Test card', key: 'minT', day: 5, re: { $re: ['testbank', 'i'] } }], DEADLINES_SEED: [['2027-01-05', 'Test deadline']], NOT_A_SEED: [1] } });
+  r.applied = ok && seedFrom === 'account'; r.inPlace = ME.client === 'Test Client' && ME.clientRe instanceof RegExp && ME.clientRe.test('TEST CLIENT ltd') && !('agency' in ME);
+  r.cards = CARDS.length === 1 && CARDS[0].re.test('TestBank payment'); r.alias = DEADLINES === DEADLINES_SEED && DEADLINES.length === 1;
+  r.noGlobal = typeof NOT_A_SEED === 'undefined';
+  for (const k of Object.keys(ME)) delete ME[k]; Object.assign(ME, keepME); CARDS.splice(0, CARDS.length, ...keepC); DEADLINES_SEED.splice(0, DEADLINES_SEED.length, ...keepD); seedFrom = keepFrom; return r; });
+ok('b439: private data from your account swaps in place, revives regexes, ignores junk', Object.values(sd).every(Boolean), JSON.stringify(sd));
+
 // b435: villains talk — every villain and boss has open/hit/low/fall/again lines; a hit shows a bubble in the fight and it leaves; the opening cut-in plays once per fight; lines never touch HP
 const vtalk = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), pf = R.pairsFrom, seen = JSON.stringify(story().seen);
   const keys = ['leak','warden','datum','hustle','content','social','mind','sb1','sb2','sb3','sb4','oldyear'];

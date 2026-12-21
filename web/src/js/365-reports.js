@@ -44,6 +44,7 @@ function dataPickOpen(){ gSheetLive(()=>`<h2 class="g-sh-t">Pick a day</h2><div 
 /* b438: Account (App Store 5.1.1(v)) — who you're signed in as, sign out, and Delete account. Only on the phone build, where accounts exist. */
 function accountCard(){ const A=window.native&&window.native.account; if (!A) return '';
   return `<div class="card sec acct"><div class="hdr"><h2>Account</h2><span class="sub">${esc(A.email()||'not signed in')}</span></div>
+    <div class="row between ss-r acct-src"><span>Private data</span><b>${({account:'from your account',build:'built into this app',none:'none yet'})[seedFrom]||seedFrom}</b></div>
     <div class="acct-b"><button class="btn acct-out" onclick="accountSignOut()">Sign out</button><button class="btn acct-del" onclick="accountDeleteAsk()">Delete account</button></div></div>`; }
 async function accountSignOut(){ if (!confirm('Sign out of Tega.exe on this phone? Your save stays in your account.')) return;
   try { clearTimeout(writeTimer); if (dbRef) await dbRef.set(JSON.parse(JSON.stringify(S))); } catch(e){ if (!confirm('Your latest changes haven’t reached the cloud yet. Sign out anyway and lose them?')) return; }

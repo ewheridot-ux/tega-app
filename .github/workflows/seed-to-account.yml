@@ -1,0 +1,38 @@
+name: Private data → your account (one-off, App Store phase 2)
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q cryptography
+      - env:
+          SUPA_SERVICE: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -e
+          T="$RUNNER_TEMP"
+          # the sealed block, opened here only; nothing of it is printed (public logs)
+          python3 -c "import sys; sys.argv=['seed.py']; exec(open('scripts/seed.py').read().split('cmd = sys.argv')[0]); open('$T/blk.js','w').write(open_sealed('ci/seed.bin'))"
+          node scripts/seed_to_account.js "$T/blk.js" "$T/seed.json"
+          URL=$(python3 -c "import json;print(json.load(open('config/public.json'))['supabaseUrl'])")
+          python3 - "$URL" "$T/seed.json" <<'PY' | tee ci/seed-to-account.md
+          import sys, os, json, urllib.request as U
+          url, path = sys.argv[1], sys.argv[2]; svc = os.environ['SUPA_SERVICE']
+          H = {'apikey': svc, 'Authorization': 'Bearer ' + svc, 'Content-Type': 'application/json'}
+          def call(m, p, body=None, extra={}):
+              r = U.Request(url + p, method=m, headers={**H, **extra}, data=None if body is None else json.dumps(body).encode())
+              with U.urlopen(r, timeout=60) as x: t = x.read().decode(); return json.loads(t) if t.strip() else None
+          rows = call('GET', '/rest/v1/docs?path=eq.okr%2Fstate&select=user_id,data->days')
+          counts = sorted(((len(r.get('days') or {}), r['user_id']) for r in rows), reverse=True)
+          print('# Private data → your account'); print('accounts with a save:', len(counts), '· days in each:', [c for c, _ in counts])
+          if not counts or counts[0][0] < 30 or (len(counts) > 1 and counts[1][0] >= 30):
+              print('Stopped: could not tell which account is yours (needs exactly one save with 30+ days). Nothing written.'); sys.exit(1)
+          uid = counts[0][1]; seed = json.load(open(path))
+          call('POST', '/rest/v1/docs?on_conflict=user_id,path', [{'user_id': uid, 'path': 'okr/seed', 'data': seed}], {'Prefer': 'resolution=merge-duplicates,return=minimal'})
+          back = call('GET', '/rest/v1/docs?user_id=eq.' + uid + '&path=eq.okr%2Fseed&select=updated_at')
+          print('written to the account with', counts[0][0], 'days:', 'ok' if back else 'NOT FOUND', '·', len(seed['data']), 'parts')
+          PY
+          git config user.name "tega-ci"; git config user.email "ci@users.noreply.github.com"
+          git add ci/seed-to-account.md; git commit -qm "ci: private data to account [skip ci]" || true; git pull --rebase -q origin main || true; git push -q origin HEAD:main || true

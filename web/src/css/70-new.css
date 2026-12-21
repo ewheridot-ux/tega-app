@@ -1540,4 +1540,6 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .acct-x .btn{width:100%}
 .acct-x .btn:disabled{opacity:.45}
 .acct-done{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#07040a;color:#f3e9ff;font:400 20px/1.2 VT323,monospace}
+.acct-src{margin:0 0 10px;font:400 18px/1.1 var(--f-msg);color:var(--c-text-soft)}
+.acct-src b{color:var(--c-text);font-weight:400}
 /* @css-insert: new style blocks go right above this line */

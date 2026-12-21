@@ -283,7 +283,7 @@ async function icsSave(id){ const e=mAll().find(x=>x.id===id); if(!e) return; co
 // reminders the iPhone app schedules (the night before each booking)
 // the 9am "Start the day" notification on the phone carries a real brief, built from the phone's own data
 // a build without the private seed (the public repo copy) must never pass silently
-if (typeof SEED_STUB!=='undefined' && SEED_STUB) setTimeout(()=>{ try { toast('⚠️ This copy is missing your private data — tell Claude to rebuild it'); } catch(e){} },3000);
+if (typeof SEED_STUB!=='undefined' && SEED_STUB) setTimeout(()=>{ if (seedFrom==='account') return; try { toast('⚠️ This copy is missing your private data — tell Claude to rebuild it'); } catch(e){} },3000);
 window.tegaBrief = function(k){ const L=[]; try {
     for (const e of mAll()) if (e.t==='job'&&e.s!=='cancelled'&&(e.d||[]).includes(k)) L.push(`📸 ${e.c} shoot${e.tm?' '+e.tm:''}`);
     const c=curCheck(); if (c&&c.split){ const left=Object.entries(c.split).filter(([x,v])=>v>0&&['tax','ef','cards','house','ret'].includes(x)&&!(c.done||{})[x]).reduce((a,[,v])=>a+v,0); if (left>=1) L.push(`💵 ${money0(left)} still to move from your last check`); }
