@@ -108,13 +108,6 @@ function rpgWeekCards(w){ if (w!==THIS_WEEK) return ''; try { const G=ghost(), s
   let sight=''; if (P.sight){ try { const T=tells(); const t=(T.found||[])[hashN(THIS_WEEK)%Math.max(1,(T.found||[]).length)]; if (t) sight=`<div class="help sec keep" style="margin:-4px 4px 10px">🔮 Second Sight · ${t.ic||''} ${esc(t.t||'')}</div>`; } catch(e){} }
   return `${hc}${sight}`; } catch(e){ return ''; } }
 
-/* ---------- data fill · what's already happened this season ---------- */
-function fillQ4(){ const C=(S.circle ||= {ev:[],people:[]}); C.ev ||= []; C.people ||= [];
-  const ev=[{id:'F1',d:'2026-10-03',name:'Teke’s birthday',where:'Teke · Chicago',src:'from your Top 3'},{id:'F2',d:'2026-10-09',name:'Hung with HS friends',where:'New York',src:'from your Top 3'},{id:'F3',d:'2026-10-11',name:'Movie night · Other Mommy',where:'Chicago',src:'ticket in your calendar'},{id:'F4',d:'2026-09-10',name:'Partiful event · J.M.',where:'J.M. Blay-Tofey · Chicago',src:'Partiful · paid via Cash App'}];
-  for (const e of ev) if (!C.ev.some(x=>x.id===e.id)) C.ev.push(e);
-  const ppl=[['Teke','2026-10-03',2],['Mia','2026-10-12',3],['Rohan','2026-10-10',2],['J.M. Blay-Tofey','2026-09-10',1]];
-  for (const [name,last,n] of ppl){ const p=C.people.find(p=>p.name.toLowerCase()===name.toLowerCase()); if (p){ if (last>p.last) p.last=last; } else C.people.push({name, first:'', last, n}); } }
-
 /* ===================== Year OKR suggestions + cascade · b127 ===================== */
 const isYr = k => /^\d{4}$/.test(String(k||''));
 /* YEAR_SUGGEST: in the private seed block (b330) */

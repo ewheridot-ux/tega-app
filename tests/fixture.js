@@ -2,6 +2,10 @@
 // (ci/health.md: ~21+ days, ~850 txns, 30 checks, gym + yoga logs). Run inside the page after boot.
 window.tegaFixture = function (n = { days: 60, txns: 1400, gym: 24, yoga: 20, wins: 30 }) {
   const D = ['WHOLE FOODS', 'UBER EATS', 'MTA*NYCT', 'SWEETGREEN', 'AMAZON MKTP', 'SPOTIFY', 'CVS', 'TRADER JOES', 'LYFT RIDE', 'BLUE BOTTLE', 'EQUINOX', 'APPLE.COM/BILL'];
+  // b442: the app now starts empty, so the fixture brings its own made-up established player: every area has a goal and a daily
+  delete S.fresh; S.hadSeed = 1;
+  S.habits = [['gym', 'Gym', '💪'], ['content', 'Post', '📱'], ['datum', 'Datum', '◆'], ['journal', 'Journal', '✍️'], ['guitar', 'Art / guitar', '🎸']].map(([id, name, icon]) => ({ id, name, icon }));
+  const Q0 = (S.quarters[THIS_Q] ||= { objectives: [], review: {} }); if (!Q0.objectives.length) Q0.objectives = TRACKS.map(t => ({ id: uid(), track: t.key, title: 'Goal', krs: [{ id: uid(), text: 'Key result', target: 10, current: 0, unit: '' }] }));
   const list = [];
   for (let i = 0; i < n.txns; i++) list.push({ d: addDays(TODAY, -(i % 120)), desc: D[i % D.length] + ' #' + i, amt: -(5 + (i * 37 % 140)), acct: i % 3 ? 'BofA' : 'Discover' });
   try { importTxns(list, S, true); } catch (e) { }

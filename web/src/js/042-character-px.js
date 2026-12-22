@@ -22,7 +22,11 @@ function pxAvatarSVG(level, mood, size, picks, extra, opts){ if (!PXA.me) return
   for (const sl of PXA_ORDER){ const it=eq[sl]; if (!it) continue; const k=pxaKey(it); if (k&&PXA[k]) L+=im(PXA[k], H-96, 96); }
   const flt=eq.filter?'filter:grayscale(1) contrast(1.1);':'', lock=opts.locked?'filter:brightness(0);opacity:.45;':'';
   return `<svg viewBox="0 0 96 ${H}" width="${size}" height="${Math.round(size*1.2)}" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Level ${level}" style="${flt}${lock}"><defs><clipPath id="pxac"><rect width="96" height="${H}" rx="13"/></clipPath></defs><g clip-path="url(#pxac)">${L}</g></svg>`; }
+/* b442: a new player's portrait is the townsperson they chose at the fire; the drawn portrait is yours */
+function lookSVG(size, opts={}){ const L=(S.me&&S.me.look)||'town0', s=PXW[L+'_se_walk']; if (!s) return ''; const n=s.n||1, w=s.w||48, cw=w*.42, cx=w*.29;   // head and shoulders of the first frame, as a background so the rest of the strip takes no room
+  return `<svg class="look-av" width="${size}" height="${Math.round(size*(opts.sq?1:1.2))}" viewBox="0 0 10 ${opts.sq?10:12}" preserveAspectRatio="none" style="background:url('${s.src}') ${(cx/(w*n-cw)*100).toFixed(3)}% 0/${(w*n/cw*100).toFixed(2)}% auto no-repeat;image-rendering:pixelated${opts.locked?';filter:brightness(0) opacity(.5)':''}" role="img" aria-label="Your character"></svg>`; }
 function avatarSVG(level, mood='neutral', size=160, picks={}, extra=null, opts={}){
+  if (typeof S!=='undefined' && S && S.fresh){ const o=lookSVG(size, opts); if (o) return o; }
   if (PXA.me){ const o=pxAvatarSVG(level, mood, size, picks, extra, opts); if (o) return o; }
   const key = dbLib ? `${level}|${mood}|${size}|${JSON.stringify(picks)}|${extra?extra.name:''}|${opts.locked?1:0}${opts.bare?'b':''}|${S.bg??''}|${JSON.stringify(S.dbLook||{})}` : null;
   if (key && avatarCache.has(key)) return avatarCache.get(key);

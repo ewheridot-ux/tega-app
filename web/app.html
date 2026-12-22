@@ -5283,6 +5283,12 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .su-say small{display:block;margin-top:6px;font:400 8px/1.4 var(--f-label);color:#7a4a1a}
 .su-s label{font:400 9px/1.4 var(--f-label);color:var(--c-muted)}
 .su-s input{min-height:48px;box-sizing:border-box;font:400 24px/1 var(--f-msg);padding:0 12px}
+.su-g{display:flex;flex-direction:column;gap:8px}
+.su-g button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:64px;padding:10px 12px;border:3px solid #3a2d4c;background:#1a1224;color:var(--c-text);text-align:left;cursor:pointer}
+.su-g button.on{border-color:var(--c-gold);background:#2a1e10}
+.su-g small{font:400 8px/1.4 var(--f-label);color:var(--c-gold)}
+.su-g b{font:400 22px/1 var(--f-msg)}
+.su-g span{font:400 18px/1 var(--f-msg);color:var(--c-muted)}
 .su-lk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .su-lk button{min-height:96px;border:3px solid #3a2d4c;background:#1a1224;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:6px}
 .su-lk button.on{border-color:var(--c-gold);background:#2a1e10}
@@ -5299,7 +5305,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 <script>/* b302: start decoding your saved avatar before the big script is even read, so it's ready for the first frame */try{var _pc=JSON.parse(localStorage.getItem('tega-pfp'));if(_pc&&_pc.url){window.__pfpPre=new Image();__pfpPre.decoding='sync';__pfpPre.src=_pc.url;}}catch(e){}</script>
 <!-- b366: sprite sheets live in web/art/ (built from web/src/art) and load before the app script --><script src="art/me.js"></script><script src="art/pxw-base.js"></script><script src="art/pxw-world.js"></script><script src="art/pxw-arena.js"></script><script src="art/pxb.js"></script><script src="art/pxc.js"></script><script src="art/pxm.js"></script><script src="art/pxn.js"></script><script src="art/pxa.js"></script><script src="art/dlogo.js"></script><script src="art/pxl.js"></script><script src="art/pxt.js"></script><script src="art/pxt2.js"></script><script src="art/pxe.js"></script>
 <script>
-/*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
+/*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, fresh:TODAY, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:[], review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'read',name:'Read',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'expense',name:'Log spend',icon:'💰'}], habitsV:1, weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
 const BUILD='b442';
@@ -5425,7 +5431,7 @@ function hustleRetire(st){ if (st.hustleOff) return; const lr=x=>{ if (x && x.tr
   st.hustleOff=new Date().toISOString().slice(0,10); }
 function migrate(st){ try { cadArchive(st); } catch(e){} try { hustleRetire(st); } catch(e){}
   try { if (st.rescueDone && !st.streakRescued){ st.shieldUsed ||= {}; for (const k of ['2026-10-18','2026-10-19']) if (!(st.days?.[k]&&(st.days[k].checkin))) st.shieldUsed[k]=1; st.streakRescued=1; } } catch(e){}
-  if (!st.habits.some(h=>h.id==='datum')) st.habits.splice(2,0,{id:'datum',name:'Bench session',icon:'◆'});
+  if (!st.fresh && !st.habits.some(h=>h.id==='datum')) st.habits.splice(2,0,{id:'datum',name:'Bench session',icon:'◆'});
   const d = seed();
   st.money ||= d.money; st.money.s = {...d.money.s, ...(st.money.s||{})}; st.money.checks ||= []; st.money.taxPaid ||= [];
   st.rewards = {...d.rewards, ...(st.rewards||{})};
@@ -5445,7 +5451,6 @@ function migrate(st){ try { cadArchive(st); } catch(e){} try { hustleRetire(st);
   if (!st.money.billsV){ Object.assign(st.money.s, SEED_ACCTS.bills||{}); st.money.billsV = 1;
     if (Array.isArray(st.dl)) for (const [d,text] of (SEED_ACCTS.dl||[])) if (!st.dl.some(x=>x.text===text)) st.dl.push({id:uid(), d, text, type:'money', done:''}); }
   st.money.billPaid ||= {};
-  if (!st.fillQ4){ st.fillQ4=1; const _S=S; try { S=st; fillQ4(); } catch(e){} S=_S; }
   if (!st.tplCut){ st.tplOld=st.weeklyTemplate||[]; st.weeklyTemplate=[]; st.tplCut=isoWeek(TODAY); }
   if (!st.habitsV){ const off=['expense','read','morning']; st.habitsOff=(st.habits||[]).filter(h=>off.includes(h.id)); st.habits=(st.habits||[]).filter(h=>!off.includes(h.id)); for (const h of st.habits){ if(h.id==='content') h.name='Post'; if(h.id==='datum') h.name='Datum'; if(h.id==='guitar') h.name='Art / guitar'; } st.habitsV=1; }
   syncDatumDeductibles(st);
@@ -6134,7 +6139,11 @@ function pxAvatarSVG(level, mood, size, picks, extra, opts){ if (!PXA.me) return
   for (const sl of PXA_ORDER){ const it=eq[sl]; if (!it) continue; const k=pxaKey(it); if (k&&PXA[k]) L+=im(PXA[k], H-96, 96); }
   const flt=eq.filter?'filter:grayscale(1) contrast(1.1);':'', lock=opts.locked?'filter:brightness(0);opacity:.45;':'';
   return `<svg viewBox="0 0 96 ${H}" width="${size}" height="${Math.round(size*1.2)}" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Level ${level}" style="${flt}${lock}"><defs><clipPath id="pxac"><rect width="96" height="${H}" rx="13"/></clipPath></defs><g clip-path="url(#pxac)">${L}</g></svg>`; }
+/* b442: a new player's portrait is the townsperson they chose at the fire; the drawn portrait is yours */
+function lookSVG(size, opts={}){ const L=(S.me&&S.me.look)||'town0', s=PXW[L+'_se_walk']; if (!s) return ''; const n=s.n||1, w=s.w||48, cw=w*.42, cx=w*.29;   // head and shoulders of the first frame, as a background so the rest of the strip takes no room
+  return `<svg class="look-av" width="${size}" height="${Math.round(size*(opts.sq?1:1.2))}" viewBox="0 0 10 ${opts.sq?10:12}" preserveAspectRatio="none" style="background:url('${s.src}') ${(cx/(w*n-cw)*100).toFixed(3)}% 0/${(w*n/cw*100).toFixed(2)}% auto no-repeat;image-rendering:pixelated${opts.locked?';filter:brightness(0) opacity(.5)':''}" role="img" aria-label="Your character"></svg>`; }
 function avatarSVG(level, mood='neutral', size=160, picks={}, extra=null, opts={}){
+  if (typeof S!=='undefined' && S && S.fresh){ const o=lookSVG(size, opts); if (o) return o; }
   if (PXA.me){ const o=pxAvatarSVG(level, mood, size, picks, extra, opts); if (o) return o; }
   const key = dbLib ? `${level}|${mood}|${size}|${JSON.stringify(picks)}|${extra?extra.name:''}|${opts.locked?1:0}${opts.bare?'b':''}|${S.bg??''}|${JSON.stringify(S.dbLook||{})}` : null;
   if (key && avatarCache.has(key)) return avatarCache.get(key);
@@ -6169,35 +6178,10 @@ const QC_ITEMS = ['Fit seats fully on model','Margins clean and even','No pits /
 const BUCKETS = ['Workspace','Lighting','Wax Work','Model Making','Measurement','Finishing','Safety','Practice','Production','Packaging','Other'];
 const ECATS = ['equipment','consumable','casting','metal','packaging','other'];
 
-function seedDatum(){
-  const ex = (name,bucket,cat,planned,status,actual,date,vendor,note,boughtFor) => ({id:uid(),name,bucket,cat,planned,status,actual:actual??null,date:date||'',vendor:vendor||'',note:note||'',boughtFor:boughtFor||'',phase:2});
+function seedDatum(){   // b442: starts empty — your own designs, prototypes and purchases live in your save
   return {
-    phases:{1:{status:'complete',tasks:{},gate:true},2:{status:'active',tasks:{},krs:{},gate:false},3:{status:'upcoming',tasks:{}},4:{status:'upcoming',tasks:{}},5:{status:'upcoming',tasks:{}},6:{status:'upcoming',tasks:{}}},
-    designs:[{id:'D-001',name:'OG',collection:'The Start',status:'in-prototype',date:'2026-08-21',concept:''}],
-    prototypes:[{id:'P-001',name:'OG',design:'D-001',collection:'The Start',status:'wax',started:'2026-08-21',completed:'',material:'wax',caster:'',hours:0,result:'',qc:{},log:[],problems:'',lessons:''}],
-    expenses:[
-      ex('Workbench (sturdy table)','Workspace','equipment',110,'purchased',130,'2026-08-21','Amazon','Stable surface for wax carving and later finishing'),
-      ex('Bench pin (solid block)','Workspace','equipment',10,'purchased',20,'2026-08-21','','Supports hand carving, filing, and shaping'),
-      ex('Workbench lamp','Lighting','consumable',22,'purchased',25,'2026-08-24','Home Depot',''),
-      ex('Electric wax pen','Wax Work','equipment',50,'purchased',50,'2026-08-21','Otto Frei','Heat, place, join, and smooth wax — starter adjustable dental waxer'),
-      ex('Jewelry / dental casting wax','Wax Work','consumable',26,'purchased',25,'2026-08-21','Otto Frei','Build the physical grill pattern that will be cast in metal'),
-      ex('X-Acto scalpel + blades','Wax Work','equipment',10,'planned',null,'','','Fine trimming and detail work'),
-      ex('Dental typodont teeth model','Practice','equipment',29,'purchased',29,'2026-08-21','DN Dental Supply','Fake customer for learning impressions safely'),
-      ex('Dental impression material + tray','Model Making','consumable',25,'purchased',35,'2026-08-24','DN Dental Supply','Negative impression of the practice teeth'),
-      ex('Dental vibration plate','Model Making','consumable',45,'purchased',45,'2026-08-24','',''),
-      ex('Dental stone','Model Making','consumable',20,'purchased',20,'2026-08-24','','Pour a durable positive working model from the impression','P-001'),
-      ex('Digital calipers','Measurement','equipment',23,'purchased',23,'2026-08-21','','Measure dimensions and wax thickness'),
-      ex('Dremel Stylo rotary tool','Finishing','equipment',40,'purchased',40,'2026-08-21','Dremel / ModusLink','Shape, sand, and polish cast metal pieces'),
-      ex('Needle file set','Finishing','equipment',7,'purchased',7,'2026-08-21','','Refine wax; later useful for metal cleanup'),
-      ex('Rotary burs + accessories','Finishing','consumable',20,'planned',null,'','','Grinding and detailed shaping of castings'),
-      ex('Sandpaper assortment','Finishing','consumable',10,'planned',null,'','','Progressive surface finishing'),
-      ex('Felt polishing wheels + cones','Finishing','consumable',10,'planned',null,'','','Carry polishing compound and reach small areas'),
-      ex('Sunshine polishing cloth','Finishing','consumable',3,'planned',null,'','','Final hand polish and touch-up'),
-      ex('Gloves','Safety','consumable',10,'purchased',10,'2026-08-24','',''),
-      ex('N95 respirators','Safety','consumable',31,'purchased',15,'','','Particle protection for dusty bench work'),
-      ex('First sterling casting fund','Production','casting',100,'planned',null,'','','Turn best wax prototype into a metal test piece — allowance; quote will vary'),
-    ],
-    orders:[], contacts:[], learning:[], runs:[],
+    phases:{1:{status:'active',tasks:{},krs:{},gate:false},2:{status:'upcoming',tasks:{},krs:{},gate:false},3:{status:'upcoming',tasks:{}},4:{status:'upcoming',tasks:{}},5:{status:'upcoming',tasks:{}},6:{status:'upcoming',tasks:{}}},
+    designs:[], prototypes:[], expenses:[], orders:[], contacts:[], learning:[], runs:[],
     pricing:{rate:40, margin:0.35, metal:60, casting:35, consum:10, hours:4},
   };
 }
@@ -8612,7 +8596,7 @@ function sbPage(q,Q,rows,el,lastWeek){ const n=+q.slice(-1), SB=seasonBoss(q), W
     <div class="sb-pass td1" data-i="${i0}">${W.map((w,j)=>{ const k=S0[j]; return `<button class="sb-t ${k}" onclick="curWeek='${w}';go('week')" ${k==='fut'?'disabled':''} aria-label="Week ${+w.split('-W')[1]}: ${k}"><span class="sb-b">${chest(k)?`<img src="${chest(k)}" alt="">`:''}${k==='won'?'<i>✓</i>':k==='esc'?'<i>✕</i>':''}</span><b>W${+w.split('-W')[1]}</b></button>`; }).join('')}<button class="sb-t boss" onclick="seasonFight('${q}')" aria-label="Season finale"><span class="sb-b">☠</span><b>FINAL</b></button></div>`;
   const nB=rows.filter(r=>r.st==='behind'||r.st==='well behind').length;
   const obj=rows.length?rows.map(r=>sbObj(r,el,`plOpen('q','${q}')`)).join('')
-    :`<button class="wb-empty td1" onclick="openOkrSug('${q}')">No objectives yet — see suggestions ›</button>`;
+    :S.fresh?`<button class="wb-empty td1" onclick="setupGoal()">No goals yet — set one with the Keeper ›</button>`:`<button class="wb-empty td1" onclick="openOkrSug('${q}')">No objectives yet — see suggestions ›</button>`;
   return `${nav}${boss}${pass}<div class="wb-lab td1"><b>OBJECTIVES</b><span>${nB?`${nB} need a push`:'all on pace'}</span><button class="wb-ed" onclick="plOpen('q','${q}')">EDIT</button></div>${obj}
     <div class="pb-pls">${q>=THIS_Q?pbPlaque('PLAN NEXT SEASON',nq,`openOkrSug('${nq}')`):''}${pbPlaque(`SEASON CLOSE${rv.closed?' ✓':''}`, rv.closed?'relive it':lastWeek?'open now':nice(addDays(qe,-3)), `openQClose('${q}')`)}</div>`; }
 function sbScroll(){ try { const p=document.querySelector('#view .sb-pass'); if (!p) return; const t=p.children[+p.dataset.i||0]; if (t) p.scrollLeft=Math.max(0,t.offsetLeft-p.clientWidth/2+t.offsetWidth/2); } catch(e){} }
@@ -10597,10 +10581,11 @@ function rpgFx(k){ return rpgC('fx:'+k,()=>{ const F=[], P=perksOn(k), d=S.days[
   for (const f of tFxDay(k)) add(f);
   // debuffs
   if (overspentOn(k)) add({id:'over',ic:'🧾',n:'Overspent',b:0,m:P.calm?-.05:-.1,t:`Over $${Math.round((+S.money.s.flexPerCheck||250)/2)} this week. Cure: a no-spend day`});
-  const quiet=(hid,n)=>!h[hid] && ![...Array(n)].some((_,i)=>S.days[ago(i+1)]?.habits?.[hid]);
+  const newFor=n=>!!S.fresh && k<addDays(S.fresh,n);   // b442: a new player isn't marked down for days before they started
+  const quiet=(hid,n)=>!newFor(n) && !h[hid] && ![...Array(n)].some((_,i)=>S.days[ago(i+1)]?.habits?.[hid]);
   if (S.habits.some(x=>x.id==='gym') && !P.secondwind && quiet('gym',7)) add({id:'rusty',ic:'🦴',n:'Rusty',b:0,m:-.05,st:{STR:-3},t:'No gym in 7 days. Cure: one session'});
   if (S.habits.some(x=>x.id==='datum') && !P.cobweb && quiet('datum',5)) add({id:'cob',ic:'🕸️',n:'Cobwebs',b:0,m:-.05,st:{DEX:-3},t:'No Datum in 5 days. Cure: any bench or road session'});
-  if (!P.neveralone && ![...Array(21)].some((_,i)=>H.has(ago(i)))) add({id:'hermit',ic:'🏚️',n:'Hermit',b:0,m:-.05,st:{CHA:-3},t:'No hangout in 3 weeks. Cure: log one'});
+  if (!P.neveralone && !newFor(21) && ![...Array(21)].some((_,i)=>H.has(ago(i)))) add({id:'hermit',ic:'🏚️',n:'Hermit',b:0,m:-.05,st:{CHA:-3},t:'No hangout in 3 weeks. Cure: log one'});
   if (!P.taxward && wyrmCursed(k)) add({id:'curse',ic:'🐉',n:'Wyrm’s Curse',b:0,m:-.1,t:'A check landed and no tax was set aside. Cure: feed the Wyrm'});
   return F; }); }
 function rpgMult(k){ const m=1+rpgFx(k).reduce((a,f)=>a+f.m,0); return Math.max(.5, Math.min(4, m)); }
@@ -11157,7 +11142,7 @@ function seasonHubMore(){ try { const Q=S.quarters?.[THIS_Q]||{objectives:[]}, K
       <div class="sub" style="font-size:12px;margin-top:6px">Hit all → a relic: +1 point, +5% XP.</div></div>
     ${B?`<button class="sh-goal" style="margin-top:10px" onclick="gSheetClose();go('bosses')"><b class="num">${B.up}</b><span>boss${B.up===1?'':'es'} awake of ${B.n} · fight them with real work ›</span></button>`:''}`; } catch(e){ return `<button class="btn ghost sm" style="margin-top:12px" onclick="gSheetClose();go('quarter')">This quarter’s goals ›</button>`; } }
 // ---- season recap: first open of a new quarter ----
-function seasonRecapCheck(force){ try { const R=R_(), [y,n]=THIS_Q.split('-Q').map(Number), prev=force||(n===1?`${y-1}-Q4`:`${y}-Q${n-1}`); if (!force && (R.recapSeen===prev || prev<quarterOf(GOLD_START))) return;
+function seasonRecapCheck(force){ try { const R=R_(), [y,n]=THIS_Q.split('-Q').map(Number), prev=force||(n===1?`${y-1}-Q4`:`${y}-Q${n-1}`); if (!force && (R.recapSeen===prev || prev<quarterOf(GOLD_START) || (S.fresh && prev<quarterOf(S.fresh)))) return;   /* b442: never a finale for a season before you joined */
   const T=seasonTrack(prev), SB=seasonBoss(prev), pn=+prev.split('-Q')[1], wks=qWeeks(prev), best=wks.map(w=>[w,weekXp(w)]).sort((a,b)=>b[1]-a[1])[0];
   R.recapSeen=prev; commit({skipXp:true}); swrOpen(prev); } catch(e){ console.warn('recap',e); } }
 
@@ -11333,13 +11318,6 @@ function rpgWeekCards(w){ if (w!==THIS_WEEK) return ''; try { const G=ghost(), s
   else if (mon) hc=`<div class="card sec hc"><div class="row between"><b>💀 Go Hardcore this week?</b><span class="sub">today only</span></div><div class="sub" style="font-size:12.5px;margin:6px 0 10px">3 habits · double XP · one miss ends it.</div><div class="hc-pick">${S.habits.map(h=>`<button class="${hcPick.includes(h.id)?'on':''}" onclick="hcPick.includes('${h.id}')?hcPick=hcPick.filter(x=>x!=='${h.id}'):hcPick.length<3&&hcPick.push('${h.id}');render()">${h.icon||''} ${esc(h.name)}</button>`).join('')}</div><button class="btn" style="width:100%;justify-content:center;margin-top:10px" onclick="hcStart()" ${hcPick.length===3?'':'disabled'}>Start Hardcore</button></div>`;
   let sight=''; if (P.sight){ try { const T=tells(); const t=(T.found||[])[hashN(THIS_WEEK)%Math.max(1,(T.found||[]).length)]; if (t) sight=`<div class="help sec keep" style="margin:-4px 4px 10px">🔮 Second Sight · ${t.ic||''} ${esc(t.t||'')}</div>`; } catch(e){} }
   return `${hc}${sight}`; } catch(e){ return ''; } }
-
-/* ---------- data fill · what's already happened this season ---------- */
-function fillQ4(){ const C=(S.circle ||= {ev:[],people:[]}); C.ev ||= []; C.people ||= [];
-  const ev=[{id:'F1',d:'2026-10-03',name:'Teke’s birthday',where:'Teke · Chicago',src:'from your Top 3'},{id:'F2',d:'2026-10-09',name:'Hung with HS friends',where:'New York',src:'from your Top 3'},{id:'F3',d:'2026-10-11',name:'Movie night · Other Mommy',where:'Chicago',src:'ticket in your calendar'},{id:'F4',d:'2026-09-10',name:'Partiful event · J.M.',where:'J.M. Blay-Tofey · Chicago',src:'Partiful · paid via Cash App'}];
-  for (const e of ev) if (!C.ev.some(x=>x.id===e.id)) C.ev.push(e);
-  const ppl=[['Teke','2026-10-03',2],['Mia','2026-10-12',3],['Rohan','2026-10-10',2],['J.M. Blay-Tofey','2026-09-10',1]];
-  for (const [name,last,n] of ppl){ const p=C.people.find(p=>p.name.toLowerCase()===name.toLowerCase()); if (p){ if (last>p.last) p.last=last; } else C.people.push({name, first:'', last, n}); } }
 
 /* ===================== Year OKR suggestions + cascade · b127 ===================== */
 const isYr = k => /^\d{4}$/.test(String(k||''));
@@ -12045,7 +12023,8 @@ function hidFold(k){ const H=hidStore(k), rows=[];
 // before the cloud copy loads, show a blank card instead of the default skin
 function avWait(size){ if (!AV_CLIPS) return _dbSettled ? '' : `<div class="av-ph" style="width:${size}px;height:${Math.round(size*1.2)}px"></div>`; if (_dbSettled || charSlot()) return ''; const c=avCache(); const st=`width:${size}px;height:${Math.round(size*1.2)}px`;
   return c.src && c.poster ? `<span class="av-stack" style="${st}"><img class="av-still" src="${c.poster}" alt=""><video class="anim av-v" src="${c.src}" ${avPoster(c.src)} preload="auto" autoplay muted loop playsinline style="${st}"></video></span>` : `<div class="av-ph" style="${st}"></div>`; }
-function pfpMini(stg){ const k=AV_CLIPS&&clipFor('char_idle'), r=k&&A_()[k], still=AV_CLIPS&&((r&&r.poster) || (avCache().poster));
+function pfpMini(stg){ if (S.fresh){ const o=lookSVG(36,{sq:1}); if (o) return o; }   /* b442 */
+  const k=AV_CLIPS&&clipFor('char_idle'), r=k&&A_()[k], still=AV_CLIPS&&((r&&r.poster) || (avCache().poster));
   if (still && (r || !_dbSettled)) return `<img class="pfp-v" src="${still}" alt="">`;
   const c=pfpCache();
   if (!_dbSettled) return c&&c.url ? `<img class="pfp-v pfp-b" src="${c.url}" decoding="sync" alt="">` : `<div class="av-ph pfp-ph"></div>`;
@@ -13871,7 +13850,7 @@ function ttFitModel(){ const M={reachout:['📸','Test Shoot',['tests',2],'cast'
 /* ===================== weekly goals: 7 repeating, one per area (b183) ===================== */
 const WK7=[['modeling','Reach out to 2 clients · log every deposit','outreach',2],['grillz','2 bench sessions (Mon + Fri)','benchn',2],['content','Post Tue + Fri','posts',2],['financial','Money check-in · log expenses',null,0],['fitness','Gym ×3','gym',3],['personal','Journal 5× · 1 hangout','habit:journal',5]];
 function wk7Migrate(){ if (S.wk7V) return; S.wk7V=1;
-  S.weeklyTemplate=WK7.map(([track,text,src,target])=>{ const i={id:uid(),track,text,srcTried:1}; if (src){ i.src=src; i.target=target; } return i; });
+  S.weeklyTemplate=(S.fresh?WK7.filter(([t])=>['financial','fitness','personal'].includes(t)):WK7).map(([track,text,src,target])=>{ const i={id:uid(),track,text,srcTried:1}; if (src){ i.src=src; i.target=target; } return i; });
   const wk=ensureWeek(THIS_WEEK); const gen=(wk.extra||[]).filter(x=>x.gen); if (gen.length){ wk.extraOld=(wk.extraOld||[]).concat(gen); wk.extra=wk.extra.filter(x=>!x.gen); } wk.movesAt=wk.movesAt||TODAY; }
 
 /* ===================== Plan the week with Tega (b183) ===================== */
@@ -15230,7 +15209,7 @@ function growthCard(){ const M=S.money, G=(M.growth ||= {target:10000}), v=invNo
 function fiRetMonthly(d){ try { if (S.fi){ const F=FI_(), k=ymDiff(F.from,String(d).slice(0,7)); if (k>=0) return fiMonthly(F,k); } } catch(e){} return +S.money.s.retMonthly||0; }
 // when your checks actually reach the investing step (after cards, tax catch-up and the emergency fund)
 function fiFundedFrom(){ try { const P=projection(); const r=P.rows.find(r=>r.ret>=1); return r?r.d:null; } catch(e){ return null; } }
-function FI_(){ if (!S.fi) S.fi={start:12000, from:'2026-11', monthly:1100, r:.07, infl:.03, target:1500000, age0:26, ageEnd:55, inv:[], bal:[]}; const F=S.fi; F.inv ||= []; F.bal ||= []; return F; }
+function FI_(){ if (!S.fi) S.fi={start:0, from:TODAY.slice(0,7), monthly:0, r:.07, infl:.03, target:1500000, age0:25, ageEnd:55, inv:[], bal:[]}; const F=S.fi; F.inv ||= []; F.bal ||= []; return F; }
 const ymAdd=(ym,n)=>{ const [y,m]=ym.split('-').map(Number), t=y*12+(m-1)+n; return `${Math.floor(t/12)}-${String(t%12+1).padStart(2,'0')}`; };
 const ymDiff=(a,b)=>{ const [ya,ma]=a.split('-').map(Number), [yb,mb]=b.split('-').map(Number); return (yb-ya)*12+(mb-ma); };
 function fiMonthly(F,k){ const yr=Math.floor(k/12); return F.monthly*Math.pow(1.1,Math.min(yr,15))*Math.pow(1.05,Math.max(0,yr-15)); }   // k = months since start (0-based)
@@ -15242,7 +15221,7 @@ function fiThisMonth(){ const F=FI_(), ym=TODAY.slice(0,7), k=Math.max(0,ymDiff(
 function fiInvest(e){ e.preventDefault(); const a=+e.target.amt.value||0; if (a<=0) return false; FI_().inv.push({id:uid(), d:TODAY, amt:a}); commit(); toast(`📈 ${money0(a)} invested`); return false; }
 function fiBal(e){ e.preventDefault(); const v=+e.target.v.value; if (!(v>=0)) return false; FI_().bal.push({id:uid(), d:TODAY, v}); commit({skipXp:true}); toast('Balance updated'); return false; }
 function fiSet(k,v){ const F=FI_(); if (k==='monthly') F.monthly=Math.max(0,+v||0); if (k==='start') F.start=Math.max(0,+v||0); if (k==='from' && /^\d{4}-\d{2}$/.test(v)) F.from=v; commit({skipXp:true}); }
-function fiMilestones(){ const F=FI_(), V=(S.vision ||= {milestones:[]}); V.milestones ||= []; if (V.milestones.some(m=>m.fi)) return 0; let n=0;
+function fiMilestones(){ const F=FI_(), V=(S.vision ||= {milestones:[]}); V.milestones ||= []; if (V.milestones.some(m=>m.fi) || !(F.start||F.monthly)) return 0; let n=0;   // b442: no plan set, no made-up milestones
   for (const y of [2027,2028,2029,2030,2031]){ const v=Math.round(fiPlanAt(y+'-12')/1000), mo=Math.round(fiMonthly(F,Math.max(0,ymDiff(F.from,y+'-06')))/10)*10; V.milestones.push({id:uid(), year:String(y), track:'financial', text:`Portfolio $${v}K · investing $${mo.toLocaleString()}/mo automatically (Mom's roadmap)`, done:false, fi:1}); n++; }
   (S.dl ||= []); for (const y of [2027,2028,2029,2030,2031]) if (!S.dl.some(x=>x.fi===y)) S.dl.push({id:uid(), d:`${y}-10-15`, text:'Yearly money check-in: raise monthly investing 10%, check emergency fund & debt, compare portfolio to the plan, review fees', type:'money', done:'', fi:y});
   return n; }
@@ -15499,8 +15478,7 @@ function payNoticeCard(){ const n=S.money.payNotice; if (!n || daysBetween(n.d,T
   return `<div class="card sec pn-card"><div class="tag">💸 Payment sent</div><b class="pn-t">${ME.ag} sent a payment ${nice(n.d)}</b><div class="sub">Lands in 1–2 business days.</div>${landForm()}${n.url?`<a class="sub" style="display:inline-block;margin-top:8px" href="${n.url}" target="_blank" rel="noopener">Open the email (breakdown attached) ›</a>`:''}</div>`; }
 function m221(){ const M=S.money; if (M.m221) return; M.m221=1;
   try { const has=M.checks.some(c=>c.got && (c.gotOn||c.d)>='2026-10-15');
-    if (!has){ window._quietPay=1; landCheck(3940, '2026-10-19'); window._quietPay=0; document.getElementById('payday')?.remove(); }
-    else { const c=M.checks.filter(c=>c.got).sort((a,b)=>(b.gotOn||b.d).localeCompare(a.gotOn||a.d))[0]; replanBiweekly(c, '2026-10-19', M.s.payAmt||c.amt); commit({skipXp:true}); } } catch(e){ console.warn('m221',e); } }
+    if (has){ const c=M.checks.filter(c=>c.got).sort((a,b)=>(b.gotOn||b.d).localeCompare(a.gotOn||a.d))[0]; replanBiweekly(c, '2026-10-19', M.s.payAmt||c.amt); commit({skipXp:true}); } } catch(e){ console.warn('m221',e); } }
 
 /* b222: card money split per card — smallest balance first, each paid to $0 before the next */
 function cardAllocFor(total){ let left=+total||0; const out=[]; for (const c of cardList()){ if (left<0.5) break; const a=Math.min(left, c.bal); out.push([c.name, Math.round(a*100)/100, a>=c.bal-0.5, Math.round(c.bal*100)/100]); left-=a; } return out; }
@@ -17701,7 +17679,7 @@ function mirrorShow(){ let days=0; for (let i=0;i<7;i++) if (actionsIn(addDays(T
 /* b442 (App Store, phase 2): a new player plays first and sets up through four first-day quests, in the Keeper's voice.
    Players who already have days (you) never see them. +10 XP each, counted from S.setup.q like every other XP source. */
 const SETUP_XP=10, HERO_LOOKS=['town0','town1','town2','town3','town4','town5'];
-function heroName(){ return String((S.me&&S.me.name)||ME.name||'Tega'); }
+function heroName(){ return String((S.me&&S.me.name)||ME.name||(S.fresh?'Newcomer':'Tega')); }
 function setupHistory(){ let xp=0; try { xp=computeXP0() - Object.keys((S.setup&&S.setup.q)||{}).length*SETUP_XP; } catch(e){}
   return Object.keys(S.days||{}).length>=3 || !!S.hadSeed || (S.wins||[]).length>=3 || Object.keys(S.weeks||{}).length>=2 || xp>=150; }   // any real history = an established player
 function setupState(){ return S.setup || {q:{}}; }   // nothing is saved until a quest is done, so an empty start-up state never marks anyone as new
@@ -17710,12 +17688,12 @@ function setupQuests(){ const st=setupState(), q=st.q||{}, lit=Object.values(S.d
     {k:'name', t:'Tell the Keeper your name', done:!!q.name, go:'setupName()'},
     {k:'look', t:'Choose your look at the fire', done:!!q.look, go:'setupLook()'},
     {k:'lit', t:'Light your first lantern: tick one card today', done:!!q.lit||lit, go:'setupLit()'},
-    {k:'goal', t:'Set your first goal for this season', done:!!q.goal||goal, go:"go('quarter');qAdd=true;render()"} ]; }
-function setupMark(k){ const st=(S.setup ||= {q:{}}); st.q ||= {}; if (st.q[k]) return; st.q[k]=TODAY; commit({skipXp:false}); toast(`+${SETUP_XP} XP · the Keeper nods`); }
+    {k:'goal', t:'Set your first goal for this season', done:!!q.goal||goal, go:'setupGoal()'} ]; }
+function setupMark(k){ const st=(S.setup ||= {q:{}}); st.q ||= {}; if (st.q[k]) return; st.q[k]=TODAY; commit({skipXp:false}); toast('The Keeper nods.'); }
 function setupCard(){ if (!dbReady) return ''; const st=setupState(); if (st.done || (!S.setup && setupHistory()) || Object.keys(S.days||{}).length>=3) return ''; const Q=setupQuests();
-  if (S.setup) for (const x of Q) if (x.done && !S.setup.q[x.k]) { S.setup.q[x.k]=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); }   // ticked by playing, once they've started
-  const n=Q.filter(x=>x.done).length; if (n===Q.length && S.setup){ S.setup.done=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); return ''; }
-  return `<section class="card sec su-c" aria-label="First-day quests"><div class="su-h"><b>FIRST-DAY QUESTS</b><span>${n} of ${Q.length}</span></div>
+  if (S.setup) for (const x of Q) if (x.done && !S.setup.q[x.k]) { S.setup.q[x.k]=TODAY; _mVer++; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); }   // ticked by playing, once they've started
+  const n=Q.filter(x=>x.done).length; if (n===Q.length && S.setup){ S.setup.done=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setTimeout(()=>toast('“Four flames on your first day. The road is yours now.” — the Keeper'),600); return ''; }
+  return `<section class="card sec su-c" aria-label="First-day quests"><div class="su-h"><b>FIRST-DAY QUESTS</b><span>${n} of ${Q.length} · +${SETUP_XP} XP each</span></div>
     ${Q.map(x=>x.done?`<div class="su-q su-done"><i aria-hidden="true">✓</i>${esc(x.t)}</div>`:`<button class="su-q su-go" onclick="${x.go}"><i aria-hidden="true"></i>${esc(x.t)}<em>GO</em></button>`).join('')}
     <p class="su-p">Everything else works already: log a day, fight tonight’s villain, open the Map.</p></section>`; }
 function setupName(){ gSheet(`<div class="su-s"><p class="su-say">“A new lamplighter. The fire likes you. What do they call you?”<small>THE KEEPER</small></p>
@@ -17725,11 +17703,26 @@ function setupNameSave(){ const v=(document.getElementById('su-n')?.value||'').t
 function lookFrame(L){ const s=PXW[L+'_se_walk']; if (!s) return ''; const n=s.n||1, w=s.w||48, h=s.h||48; return `<span class="su-lk-i" style="background-image:url('${s.src}');background-size:${n*100}% 100%;aspect-ratio:${w}/${h}" aria-hidden="true"></span>`; }
 function setupLook(){ const cur=(S.me&&S.me.look)||'town0'; gSheet(`<div class="su-s"><p class="su-say">“Look into the fire. Who looks back?”<small>THE KEEPER</small></p>
   <div class="su-lk" role="radiogroup" aria-label="Your look">${HERO_LOOKS.filter(L=>PXW[L+'_se_walk']).map((L,i)=>`<button role="radio" aria-checked="${L===cur}" aria-label="Look ${i+1}" class="${L===cur?'on':''}" onclick="setupLookPick('${L}')">${lookFrame(L)}</button>`).join('')}</div>
-  <button class="btn su-ok" onclick="gSheetClose();setupMark('look')">KEEP THIS LOOK</button></div>`); }
+  <button class="btn su-ok" onclick="setupLookKeep()">KEEP THIS LOOK</button></div>`); }
 function setupLookPick(L){ if (!HERO_LOOKS.includes(L)) return; (S.me ||= {}).look=L; lookApply(); S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setupLook(); }
+function setupLookKeep(){ (S.me ||= {}).look ||= 'town0'; lookApply(); gSheetClose(); setupMark('look'); }
 function lookApply(){ const L=S.me&&S.me.look, s=L&&PXW[L+'_se_walk']; if (!s) return; const town=HERO_LOOKS.some(x=>PXW.me_walk===PXW[x+'_se_walk']) || (PXW.me_walk && PXW.me_walk.src===PXW.town0_se_walk?.src); if (!town) return;   // your own sprites always win
   if (PXW.me_walk===s) return; PXW.me_walk=s; PXW.me_side=Object.assign({}, s, {n:1}); _mVer++; }
-function setupLit(){ toast('“Tick any card in TODAY below. One small flame is enough.” — the Keeper'); try { document.querySelector('.camp-today, .td-cards, #view')?.scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){} }
+function setupLit(){ window.scrollTo({top:0, behavior:'smooth'}); toast('“Tap any card under TODAY. One small flame is enough.” — the Keeper'); }
+/* your first goal: one small, countable aim that ticks itself from what you log; the number fits the days left in the season */
+const FIRST_GOALS=[
+  {k:'body', a:'BODY', track:'fitness', t:'Move every week', kr:'Gym sessions', src:'gym', per:3},
+  {k:'mind', a:'MIND', track:'personal', t:'Read most days', kr:'Days you read', src:'habit:read', per:4},
+  {k:'money', a:'MONEY', track:'financial', t:'Know where my money goes', kr:'Days you logged spending', src:'habit:expense', per:4} ];
+let suGoalPick='body';
+function suGoalDays(){ return Math.max(1, daysBetween(TODAY, qRange(THIS_Q)[1])+1); }
+function suGoalTarget(g){ return Math.max(1, Math.round(g.per*suGoalDays()/7)); }
+function setupGoal(){ const d=suGoalDays(); gSheet(`<div class="su-s"><p class="su-say">“Pick one thing to carry through this season. Small is fine. Small is how it starts.”<small>THE KEEPER</small></p>
+  <div class="su-g" role="radiogroup" aria-label="Your first goal">${FIRST_GOALS.map(g=>`<button role="radio" aria-checked="${g.k===suGoalPick}" class="${g.k===suGoalPick?'on':''}" onclick="suGoalPick='${g.k}';setupGoal()"><small>${g.a}</small><b>${esc(g.t)}</b><span>${esc(g.kr)}: ${suGoalTarget(g)} in ${d} day${d===1?'':'s'}</span></button>`).join('')}</div>
+  <button class="btn su-ok" onclick="setupGoalSave()">CARRY THIS ONE</button></div>`); }
+function setupGoalSave(){ const g=FIRST_GOALS.find(x=>x.k===suGoalPick)||FIRST_GOALS[0], Q=(S.quarters[THIS_Q] ||= {objectives:[], review:{}});
+  if (!Q.objectives.some(o=>o.first===g.k)) Q.objectives.push({id:uid(), first:g.k, track:g.track, title:g.t, krs:[{id:uid(), text:g.kr, target:suGoalTarget(g), current:0, unit:'', src:g.src}]});
+  gSheetClose(); if (S.setup&&S.setup.q&&S.setup.q.goal||S.setup&&S.setup.done) commit({skipXp:true}); else setupMark('goal'); }
 /* ===================== b425: redesign stage 6 — Market and Hall as places. Each opens with its painted room (the approved mocks): the same top bar
    as Camp, the place's tabs, and the things you came for up front — Market: your next real reward and six rewards you can buy; Hall: your best card,
    title and banners on display, and your cards. The full shop and trophy room continue below. ===================== */
@@ -18183,7 +18176,7 @@ async function cloudRestore(id,days){ if (!dbHandle?.restore) return; if (window
 
 /* b236: rescue copy — an encrypted copy of your history ships with the app; only the code from the chat opens it */
 const RESCUE={file:'rescue/2026-10-20.json', d:'2026-10-20', days:19, lvl:6};
-function rescueDue(){ return Object.keys(S.days||{}).length < 5 && !S.rescueDone; }
+function rescueDue(){ return !S.fresh && Object.keys(S.days||{}).length < 5 && !S.rescueDone; }
 function rescueCard(){ if (!rescueDue()) return ''; return `<div class="card sec" style="border-color:var(--good)"><div class="tag">🛟 Your history is here</div><h2 style="margin:6px 0 2px">${RESCUE.days} days · Level ${RESCUE.lvl} · ${nice(RESCUE.d)}</h2><div class="sub">Type the rescue code from the chat and it all comes back.</div><div class="row" style="gap:6px;margin-top:10px"><input class="inp" id="rsc-code" placeholder="rescue code" autocapitalize="none" autocorrect="off" spellcheck="false" style="flex:1;min-width:0"><button class="btn sm" onclick="rescueGo()">Restore</button></div></div>`; }
 async function rescueGo(){ const code=(document.getElementById('rsc-code')?.value||'').trim().toLowerCase().replace(/\s+/g,'-'); if(!code) return toast('Type the rescue code'); const btn=document.querySelector('#rsc-code+button'); if (btn) btn.textContent='…';
   try { const j=await fetch(RESCUE.file).then(r=>{ if(!r.ok) throw 1; return r.json(); }); const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));

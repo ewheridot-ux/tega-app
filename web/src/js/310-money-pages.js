@@ -62,7 +62,7 @@ function growthCard(){ const M=S.money, G=(M.growth ||= {target:10000}), v=invNo
 function fiRetMonthly(d){ try { if (S.fi){ const F=FI_(), k=ymDiff(F.from,String(d).slice(0,7)); if (k>=0) return fiMonthly(F,k); } } catch(e){} return +S.money.s.retMonthly||0; }
 // when your checks actually reach the investing step (after cards, tax catch-up and the emergency fund)
 function fiFundedFrom(){ try { const P=projection(); const r=P.rows.find(r=>r.ret>=1); return r?r.d:null; } catch(e){ return null; } }
-function FI_(){ if (!S.fi) S.fi={start:12000, from:'2026-11', monthly:1100, r:.07, infl:.03, target:1500000, age0:26, ageEnd:55, inv:[], bal:[]}; const F=S.fi; F.inv ||= []; F.bal ||= []; return F; }
+function FI_(){ if (!S.fi) S.fi={start:0, from:TODAY.slice(0,7), monthly:0, r:.07, infl:.03, target:1500000, age0:25, ageEnd:55, inv:[], bal:[]}; const F=S.fi; F.inv ||= []; F.bal ||= []; return F; }
 const ymAdd=(ym,n)=>{ const [y,m]=ym.split('-').map(Number), t=y*12+(m-1)+n; return `${Math.floor(t/12)}-${String(t%12+1).padStart(2,'0')}`; };
 const ymDiff=(a,b)=>{ const [ya,ma]=a.split('-').map(Number), [yb,mb]=b.split('-').map(Number); return (yb-ya)*12+(mb-ma); };
 function fiMonthly(F,k){ const yr=Math.floor(k/12); return F.monthly*Math.pow(1.1,Math.min(yr,15))*Math.pow(1.05,Math.max(0,yr-15)); }   // k = months since start (0-based)
@@ -74,7 +74,7 @@ function fiThisMonth(){ const F=FI_(), ym=TODAY.slice(0,7), k=Math.max(0,ymDiff(
 function fiInvest(e){ e.preventDefault(); const a=+e.target.amt.value||0; if (a<=0) return false; FI_().inv.push({id:uid(), d:TODAY, amt:a}); commit(); toast(`📈 ${money0(a)} invested`); return false; }
 function fiBal(e){ e.preventDefault(); const v=+e.target.v.value; if (!(v>=0)) return false; FI_().bal.push({id:uid(), d:TODAY, v}); commit({skipXp:true}); toast('Balance updated'); return false; }
 function fiSet(k,v){ const F=FI_(); if (k==='monthly') F.monthly=Math.max(0,+v||0); if (k==='start') F.start=Math.max(0,+v||0); if (k==='from' && /^\d{4}-\d{2}$/.test(v)) F.from=v; commit({skipXp:true}); }
-function fiMilestones(){ const F=FI_(), V=(S.vision ||= {milestones:[]}); V.milestones ||= []; if (V.milestones.some(m=>m.fi)) return 0; let n=0;
+function fiMilestones(){ const F=FI_(), V=(S.vision ||= {milestones:[]}); V.milestones ||= []; if (V.milestones.some(m=>m.fi) || !(F.start||F.monthly)) return 0; let n=0;   // b442: no plan set, no made-up milestones
   for (const y of [2027,2028,2029,2030,2031]){ const v=Math.round(fiPlanAt(y+'-12')/1000), mo=Math.round(fiMonthly(F,Math.max(0,ymDiff(F.from,y+'-06')))/10)*10; V.milestones.push({id:uid(), year:String(y), track:'financial', text:`Portfolio $${v}K · investing $${mo.toLocaleString()}/mo automatically (Mom's roadmap)`, done:false, fi:1}); n++; }
   (S.dl ||= []); for (const y of [2027,2028,2029,2030,2031]) if (!S.dl.some(x=>x.fi===y)) S.dl.push({id:uid(), d:`${y}-10-15`, text:'Yearly money check-in: raise monthly investing 10%, check emergency fund & debt, compare portfolio to the plan, review fees', type:'money', done:'', fi:y});
   return n; }
@@ -331,8 +331,7 @@ function payNoticeCard(){ const n=S.money.payNotice; if (!n || daysBetween(n.d,T
   return `<div class="card sec pn-card"><div class="tag">💸 Payment sent</div><b class="pn-t">${ME.ag} sent a payment ${nice(n.d)}</b><div class="sub">Lands in 1–2 business days.</div>${landForm()}${n.url?`<a class="sub" style="display:inline-block;margin-top:8px" href="${n.url}" target="_blank" rel="noopener">Open the email (breakdown attached) ›</a>`:''}</div>`; }
 function m221(){ const M=S.money; if (M.m221) return; M.m221=1;
   try { const has=M.checks.some(c=>c.got && (c.gotOn||c.d)>='2026-10-15');
-    if (!has){ window._quietPay=1; landCheck(3940, '2026-10-19'); window._quietPay=0; document.getElementById('payday')?.remove(); }
-    else { const c=M.checks.filter(c=>c.got).sort((a,b)=>(b.gotOn||b.d).localeCompare(a.gotOn||a.d))[0]; replanBiweekly(c, '2026-10-19', M.s.payAmt||c.amt); commit({skipXp:true}); } } catch(e){ console.warn('m221',e); } }
+    if (has){ const c=M.checks.filter(c=>c.got).sort((a,b)=>(b.gotOn||b.d).localeCompare(a.gotOn||a.d))[0]; replanBiweekly(c, '2026-10-19', M.s.payAmt||c.amt); commit({skipXp:true}); } } catch(e){ console.warn('m221',e); } }
 
 /* b222: card money split per card — smallest balance first, each paid to $0 before the next */
 function cardAllocFor(total){ let left=+total||0; const out=[]; for (const c of cardList()){ if (left<0.5) break; const a=Math.min(left, c.bal); out.push([c.name, Math.round(a*100)/100, a>=c.bal-0.5, Math.round(c.bal*100)/100]); left-=a; } return out; }

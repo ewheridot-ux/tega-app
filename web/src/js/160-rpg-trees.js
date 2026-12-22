@@ -381,10 +381,11 @@ function rpgFx(k){ return rpgC('fx:'+k,()=>{ const F=[], P=perksOn(k), d=S.days[
   for (const f of tFxDay(k)) add(f);
   // debuffs
   if (overspentOn(k)) add({id:'over',ic:'🧾',n:'Overspent',b:0,m:P.calm?-.05:-.1,t:`Over $${Math.round((+S.money.s.flexPerCheck||250)/2)} this week. Cure: a no-spend day`});
-  const quiet=(hid,n)=>!h[hid] && ![...Array(n)].some((_,i)=>S.days[ago(i+1)]?.habits?.[hid]);
+  const newFor=n=>!!S.fresh && k<addDays(S.fresh,n);   // b442: a new player isn't marked down for days before they started
+  const quiet=(hid,n)=>!newFor(n) && !h[hid] && ![...Array(n)].some((_,i)=>S.days[ago(i+1)]?.habits?.[hid]);
   if (S.habits.some(x=>x.id==='gym') && !P.secondwind && quiet('gym',7)) add({id:'rusty',ic:'🦴',n:'Rusty',b:0,m:-.05,st:{STR:-3},t:'No gym in 7 days. Cure: one session'});
   if (S.habits.some(x=>x.id==='datum') && !P.cobweb && quiet('datum',5)) add({id:'cob',ic:'🕸️',n:'Cobwebs',b:0,m:-.05,st:{DEX:-3},t:'No Datum in 5 days. Cure: any bench or road session'});
-  if (!P.neveralone && ![...Array(21)].some((_,i)=>H.has(ago(i)))) add({id:'hermit',ic:'🏚️',n:'Hermit',b:0,m:-.05,st:{CHA:-3},t:'No hangout in 3 weeks. Cure: log one'});
+  if (!P.neveralone && !newFor(21) && ![...Array(21)].some((_,i)=>H.has(ago(i)))) add({id:'hermit',ic:'🏚️',n:'Hermit',b:0,m:-.05,st:{CHA:-3},t:'No hangout in 3 weeks. Cure: log one'});
   if (!P.taxward && wyrmCursed(k)) add({id:'curse',ic:'🐉',n:'Wyrm’s Curse',b:0,m:-.1,t:'A check landed and no tax was set aside. Cure: feed the Wyrm'});
   return F; }); }
 function rpgMult(k){ const m=1+rpgFx(k).reduce((a,f)=>a+f.m,0); return Math.max(.5, Math.min(4, m)); }

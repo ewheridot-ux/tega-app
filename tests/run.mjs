@@ -256,12 +256,12 @@ const ph = await page.evaluate(() => { const D=ensureDatum(), A={id:'PXA',name:'
   return {ui, moved, notYet, gone, keptSession, back}; });
 ok('a photo on the wrong piece can be moved', ph.ui && ph.moved, JSON.stringify(ph));
 ok('photos delete on a second tap, keep the session, and Undo restores them', ph.notYet && ph.gone && ph.keptSession && ph.back, JSON.stringify(ph));
-// Mom's financial-independence roadmap: same math as her PDF, milestones added once, investing counts toward goals
-const fi = await page.evaluate(() => { const F=FI_(), keep=JSON.stringify(F); Object.assign(F,{start:60000, monthly:1000, from:'2026-11'}); const a30=Math.round(fiPlanAt('2030-10')), a55=Math.round(fiAt55().today);
+// Financial-independence plan: known totals on made-up numbers, milestones added once, investing counts toward goals
+const fi = await page.evaluate(() => { const F=FI_(), orig=JSON.stringify(F); if (S.fresh && (fiMilestones()!==0 || S.vision.milestones.some(m=>m.fi))) return {madeUp:1}; Object.assign(F,{start:5000, monthly:500, from:'2026-11', age0:26}); const keep=JSON.stringify(F); fiMilestones(); Object.assign(F,{start:60000, monthly:1000}); const a30=Math.round(fiPlanAt('2030-10')), a55=Math.round(fiAt55().today);
   Object.assign(F, JSON.parse(keep)); const ms=S.vision.milestones.filter(m=>m.fi).length; fiMilestones(); const ms2=S.vision.milestones.filter(m=>m.fi).length;
-  const n0=F.inv.length; F.inv.push({id:'fiT', d:'2026-11-15', amt:F.monthly}); const months=srcVal('fimonths','2026-11-01','2026-11-30'); F.inv=F.inv.filter(x=>x.id!=='fiT');
+  const n0=F.inv.length; F.inv.push({id:'fiT', d:'2026-11-15', amt:F.monthly}); const months=srcVal('fimonths','2026-11-01','2026-11-30'); F.inv=F.inv.filter(x=>x.id!=='fiT'); Object.assign(F, JSON.parse(orig));
   return {a30, a55, ms, ms2, months}; });
-ok('FI plan matches Mom’s PDF ($142,850 at 30, $1,529,615 at 55)', fi.a30===142850 && fi.a55===1529615, JSON.stringify(fi));
+ok('FI plan math: known totals; no plan set, no made-up milestones', fi.a30===142850 && fi.a55===1529615, JSON.stringify(fi));
 ok('FI milestones are in the 5-year plan once', fi.ms===5 && fi.ms2===5, JSON.stringify(fi));
 ok('investing on plan counts as a month for goals', fi.months===1, JSON.stringify(fi));
 // Money: filter any category over any period; subscriptions found from the bank feed
@@ -833,18 +833,19 @@ const spr = await page.evaluate(() => { const r = {}, keep = { ...PXW };
 ok('b441: walking sprites from your account — image data only, me_* names only', Object.values(spr).every(Boolean), JSON.stringify(spr));
 
 // b442: first-day quests — never for a player with days (you); a new player gets 4 quests, the name sticks everywhere, +10 XP each, a look is one of the six, your own sprites always win
-const su = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, all0 = JSON.stringify(S), C0 = window.commit, x0 = computeXP0(); window.commit = () => { _mVer++; render(); };
+const su = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, all0 = JSON.stringify(S), C0 = window.commit, db0 = dbReady; dbReady = true; window.commit = () => { _mVer++; render(); };
   try {
-    delete S.setup; r.hiddenForYou = setupCard() === '' && !S.setup;
-    S.days = {}; delete S.setup; S.me = {}; r.newGetsFour = (setupCard().match(/su-q/g) || []).length === 4;
+    delete S.setup; delete S.fresh; S.hadSeed = 1; r.hiddenForYou = setupCard() === '' && !S.setup;
+    delete S.hadSeed; for (const k of Object.keys(S)) delete S[k]; Object.assign(S, migrate(seed())); _mVer++; r.startsEmpty = computeXP0() === 0 && !S.quarters[THIS_Q].objectives.length;
+    r.newGetsFour = (setupCard().match(/su-q/g) || []).length === 4;
     setupName(); await w(50); const xa = computeXP0(); document.getElementById('su-n').value = '  Ada Lamp  '; setupNameSave(); const xb = computeXP0(); r.name = heroName() === 'Ada Lamp' && S.setup.q.name === TODAY;
     r.xp = xb - xa === 10;
     const own = PXW.me_walk; setupLookPick('town3'); r.ownWins = own === PXW.town0_se_walk || PXW.me_walk === own ? true : PXW.me_walk === PXW.town3_se_walk;
     setupLookPick('evil'); r.onlySix = S.me.look === 'town3';
     gSheetClose(); r.cardCounts = /1 of 4/.test(setupCard()) || /2 of 4/.test(setupCard());
-  } finally { window.commit = C0; gSheetClose(); for (const k of Object.keys(S)) delete S[k]; Object.assign(S, JSON.parse(all0)); _mVer++; render(); }
+  } finally { window.commit = C0; dbReady = db0; gSheetClose(); for (const k of Object.keys(S)) delete S[k]; Object.assign(S, JSON.parse(all0)); _mVer++; render(); }
   return r; });
-ok('b442: first-day quests — hidden for players with days; 4 for a new player; name sticks; look limited to six', Object.values(su).every(Boolean), JSON.stringify(su));
+ok('b442: first-day quests — hidden for players with days; a new save starts empty and gets 4; name sticks; look limited to six', Object.values(su).every(Boolean), JSON.stringify(su));
 
 // b435: villains talk — every villain and boss has open/hit/low/fall/again lines; a hit shows a bubble in the fight and it leaves; the opening cut-in plays once per fight; lines never touch HP
 const vtalk = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), pf = R.pairsFrom, seen = JSON.stringify(story().seen);
@@ -1609,7 +1610,7 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   const T = c => cardType(c); r.map = T({kind: 'main', l: 'x'}) === 'attack' && T({kind: 'gym', l: 'Gym'}) === 'focus' && T({kind: 'daily', l: 'Stretch 10 min'}) === 'rest' && T({armor: 1}) === 'break' && T({kind: 'counter'}) === 'attack';
   const B = wkBoss(), H = wkHand(B); r.typed = H.every(c => c.armor || c.ty); r.zero = H.filter(c => c.ty === 'focus' || c.ty === 'rest').every(c => c.dmg === 0);
   const el = document.createElement('div'); el.innerHTML = H.slice(0, 6).map((c, i) => btCard(c, i, 1, B)).join(''); r.gem = [...el.querySelectorAll('.btc')].every(b => b.querySelector('.ctg svg')) && [...el.querySelectorAll('.btc')].filter(b => !b.classList.contains('cs-x')).every(b => /cs-(str|dex|int|cha|wis|luck)/.test(b.className));
-  const f = H.find(c => c.ty === 'focus'), a = H.find(c => c.ty === 'attack'); if (f && a) { const P = (R.played ||= {}), hp0 = B.hp; P[f.key] = {on: TODAY, x: 1, t: 1}; P[a.key] = {on: TODAY, x: 1, t: 2}; window._mVer++; const B2 = wkBoss(); r.focus = Math.round(hp0 - B2.hp) === Math.round(a.dmg * 1.5 * (B.armor && !B.armorLeft ? RULES.brokenX : 1)) || B2.dead; delete P[f.key]; delete P[a.key]; } else r.focus = true;
+  const f = H.find(c => c.ty === 'focus'), a = H.find(c => c.ty === 'attack'); if (f && a) { const P = (R.played ||= {}), hp0 = B.hp; P[f.key] = {on: TODAY, x: 1, t: 1}; P[a.key] = {on: TODAY, x: 1, t: 2}; window._mVer++; const B2 = wkBoss(); r.focus = Math.round(hp0 - B2.hp) === Math.round(a.dmg * (1 + .5 * focusStep(VWEAK[B.k], TODAY)) * (VWEAK[B.k] === 'attack' ? 1.25 : 1) * (B.terrain === 'blaze' ? 1.15 : 1) * (a.st && sFocusOf(TODAY) === a.st ? 1.1 : 1) * (B.armor && !B.armorLeft ? RULES.brokenX : 1)) || B2.dead; delete P[f.key]; delete P[a.key]; } else r.focus = true;
   R.armorFrom = af; window._mVer++; const O = wkHand(wkBoss()); r.old = THIS_WEEK >= af || O.every(c => !c.ty); commit({skipXp: true}); return r; });
   ok('b395: card types — attack/break/focus/rest, focus +50% next attack, gems + class plates, old weeks untouched', Object.values(ct).every(Boolean), JSON.stringify(ct)); }
 // b394: losing the week gives an insight card — on the Sunday review's Know-your-enemy step when the villain is still up, built from your log; locking the review puts it in next Monday's deck once (×2 vs that villain)

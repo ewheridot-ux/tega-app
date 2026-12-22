@@ -38,12 +38,15 @@ Phone accounts are Supabase email/password; each save is a `docs` row locked to 
 
 ## Next session — start here (Dec 22)
 - **Decided:** ship to the App Store. One codebase, **two builds**: the current app (bundle `com.ewheridot.tegaexe`) becomes your **personal** build (TestFlight internal only) with Modeling, Datum, Content and the Gmail/bank syncs; a **new public** app ships the core (Body, Mind, Money by hand, the game). Strip the personal areas at build time (a flavor flag), never hide them behind an account check (Apple 2.3.1 hidden features, 2.5.2 no downloaded code).
-- **Unfinished:** branch `wip-b442` has the first-day quests (option C, Keeper voice): `setupCard/setupQuests/setupName/setupLook/lookApply/heroName` in 347-story.js; quests decide "new player" only after the save loads (`dbReady`) and save nothing until a quest is done. run.mjs passed before the last edit; re-run, then shots (page-today must not change for an established player).
+- **Phase 2 (new player) is built on `wip-b442`, not shipped:** a new save (`seed()` stub) is empty and carries `S.fresh` = the day it started; established saves never have it. With `S.fresh`: first-day quests (`setup*` in 347-story.js: name, look, first lantern, first goal), a townsperson portrait (`lookSVG`), no penalties for days before joining, no recap of a season they never played. Fillers with real people, purchases and pay were removed from code (they live in the user's save). Never put a real name, amount or date in a default.
+- **Next: phase 3 (syncs) and the two-build split.** Still visible to a new player and to be stripped by the public flavor: Modeling, Datum and Content on the Map, Hall and Season. Still in the bundle: `web/rescue/*.json` (sealed), card names (Savor/Discover), "Mom's" labels in 310-money-pages.js.
 - **Working rules (cost):** one TestFlight build per phase, not per step; run only the tests you touched locally and let CI run the full set; decide a phase's questions in one round; fresh session per phase.
 - **Open:** the Anthropic key (GitHub secret ANTHROPIC_API_KEY) is rejected since Dec 19 — Ask Tega, news and video picks are off until the user replaces it.
 
+## Checks
 `node tests/shots.mjs --out DIR [--base DIR]` — #45 visual regression (made-up data, fixed date). ios.yml compares every page and sheet with the last build's;
 a page that changed and is not listed for this build in `tests/shots-expect.txt` ("bNNN: page-x, sheet-y") stops the build. List the pages you meant to change.
+`node tests/fresh.mjs [--shots DIR]` — a brand-new account: nothing in it, the four first-day quests, then 8 made-up days, every page and sheet, no errors. Runs in ios.yml.
 `node tests/run.mjs [file]` — boots the app, renders every page, XP never drops, booking parser, yoga timer. Runs in ios.yml before every build.
 `node tests/perf.mjs [file] [--shots DIR]` — phone feel on a real-sized made-up state (tests/fixture.js), iPhone 13 profile: swipe never blank, one #view, no transform left on #view, Life pages get `data-look="street"`, avatar on the first render, render() < 100 ms per page, finger drags (next tab beside the finger, spring-back, a seen tab drags with no redraw), tab highlight slide, section dissolve. Drag checks need Touch, so they run in Chromium only. `PW_ENGINE=webkit` for WebKit; ios.yml runs both.
 

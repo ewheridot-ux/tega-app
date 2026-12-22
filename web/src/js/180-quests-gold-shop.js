@@ -183,7 +183,7 @@ function seasonHubMore(){ try { const Q=S.quarters?.[THIS_Q]||{objectives:[]}, K
       <div class="sub" style="font-size:12px;margin-top:6px">Hit all → a relic: +1 point, +5% XP.</div></div>
     ${B?`<button class="sh-goal" style="margin-top:10px" onclick="gSheetClose();go('bosses')"><b class="num">${B.up}</b><span>boss${B.up===1?'':'es'} awake of ${B.n} · fight them with real work ›</span></button>`:''}`; } catch(e){ return `<button class="btn ghost sm" style="margin-top:12px" onclick="gSheetClose();go('quarter')">This quarter’s goals ›</button>`; } }
 // ---- season recap: first open of a new quarter ----
-function seasonRecapCheck(force){ try { const R=R_(), [y,n]=THIS_Q.split('-Q').map(Number), prev=force||(n===1?`${y-1}-Q4`:`${y}-Q${n-1}`); if (!force && (R.recapSeen===prev || prev<quarterOf(GOLD_START))) return;
+function seasonRecapCheck(force){ try { const R=R_(), [y,n]=THIS_Q.split('-Q').map(Number), prev=force||(n===1?`${y-1}-Q4`:`${y}-Q${n-1}`); if (!force && (R.recapSeen===prev || prev<quarterOf(GOLD_START) || (S.fresh && prev<quarterOf(S.fresh)))) return;   /* b442: never a finale for a season before you joined */
   const T=seasonTrack(prev), SB=seasonBoss(prev), pn=+prev.split('-Q')[1], wks=qWeeks(prev), best=wks.map(w=>[w,weekXp(w)]).sort((a,b)=>b[1]-a[1])[0];
   R.recapSeen=prev; commit({skipXp:true}); swrOpen(prev); } catch(e){ console.warn('recap',e); } }
 

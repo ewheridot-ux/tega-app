@@ -55,6 +55,7 @@ jobs:
           set -o pipefail
           npm i --no-save --no-audit --no-fund playwright@1.48.2 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1
           CI=1 node tests/run.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+          node tests/fresh.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
       - name: Phone-feel checks (swipe never blank, one page, Life look, avatar on first paint, render time) — Chromium + WebKit
         run: |
           set -o pipefail

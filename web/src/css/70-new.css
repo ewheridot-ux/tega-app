@@ -1560,6 +1560,12 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .su-say small{display:block;margin-top:6px;font:400 8px/1.4 var(--f-label);color:#7a4a1a}
 .su-s label{font:400 9px/1.4 var(--f-label);color:var(--c-muted)}
 .su-s input{min-height:48px;box-sizing:border-box;font:400 24px/1 var(--f-msg);padding:0 12px}
+.su-g{display:flex;flex-direction:column;gap:8px}
+.su-g button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:64px;padding:10px 12px;border:3px solid #3a2d4c;background:#1a1224;color:var(--c-text);text-align:left;cursor:pointer}
+.su-g button.on{border-color:var(--c-gold);background:#2a1e10}
+.su-g small{font:400 8px/1.4 var(--f-label);color:var(--c-gold)}
+.su-g b{font:400 22px/1 var(--f-msg)}
+.su-g span{font:400 18px/1 var(--f-msg);color:var(--c-muted)}
 .su-lk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .su-lk button{min-height:96px;border:3px solid #3a2d4c;background:#1a1224;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:6px}
 .su-lk button.on{border-color:var(--c-gold);background:#2a1e10}
