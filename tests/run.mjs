@@ -825,6 +825,13 @@ const cards = await page.evaluate(async () => { const w = ms => new Promise(r =>
   CARDS.splice(0); BILL_ALERTS.splice(0); go('today'); render(); return r; });
 ok('b440: no cards or bills by default; made-up ones from an account render on every page with no errors', Object.values(cards).every(Boolean) && errors.length === e0, JSON.stringify(cards) + ' ' + errors.slice(e0).join(' | ').slice(0, 300));
 
+// b441: your walking sprites arrive with your private data — only me_* entries holding image data are taken, never code or other names
+const spr = await page.evaluate(() => { const r = {}, keep = { ...PXW };
+  seedApply({ v: 1, data: { PXW_ME: { me_walk: { src: 'data:image/png;base64,iVBORw0KGgo=', n: 2, w: 4, h: 4 }, me_side: { src: 'javascript:alert(1)' }, hq_door: { src: 'data:image/png;base64,AAAA' }, me_bad: { src: 'data:image/png;base64,<script>' } } } });
+  r.walk = PXW.me_walk && PXW.me_walk.n === 2; r.noScript = !PXW.me_side || PXW.me_side === keep.me_side; r.noOther = PXW.hq_door === keep.hq_door; r.noBad = !PXW.me_bad;
+  for (const k of Object.keys(PXW)) if (!(k in keep)) delete PXW[k]; Object.assign(PXW, keep); return r; });
+ok('b441: walking sprites from your account — image data only, me_* names only', Object.values(spr).every(Boolean), JSON.stringify(spr));
+
 // b435: villains talk — every villain and boss has open/hit/low/fall/again lines; a hit shows a bubble in the fight and it leaves; the opening cut-in plays once per fight; lines never touch HP
 const vtalk = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), pf = R.pairsFrom, seen = JSON.stringify(story().seen);
   const keys = ['leak','warden','datum','hustle','content','social','mind','sb1','sb2','sb3','sb4','oldyear'];

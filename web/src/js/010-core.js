@@ -144,8 +144,10 @@ function seedApply(doc){ if (!doc || typeof doc!=='object' || doc.v!==1 || !doc.
   for (const [k,raw] of Object.entries(doc.data)){ const cur=T[k]; if (cur===undefined) continue; const val=seedRevive(raw);
     if (Array.isArray(cur) && Array.isArray(val)){ cur.splice(0, cur.length, ...val); n++; }
     else if (cur && typeof cur==='object' && !Array.isArray(cur) && val && typeof val==='object' && !Array.isArray(val)){ for (const x of Object.keys(cur)) delete cur[x]; Object.assign(cur, val); n++; } }
+  const me=doc.data.PXW_ME;   // b441: your own walking sprites — image data only, never code
+  if (me && typeof me==='object' && !Array.isArray(me)) for (const [k,v] of Object.entries(me)) if (/^me_\w+$/.test(k) && v && typeof v.src==='string' && /^data:image\/(png|webp);base64,[A-Za-z0-9+/=]+$/.test(v.src)) { PXW[k]=v; n++; }
   if (n){ seedFrom='account'; if (!S.hadSeed){ S.hadSeed=1; S.updatedAt=Date.now(); saveLocal(); } } return n>0; }   // b440: remembered, so a lost copy warns you — new players never see it
-try { const c=localStorage.getItem('tega-seed'); if (c) setTimeout(()=>{ if (seedApply(thaw(JSON.parse(c)))) { _mVer++; } },0); } catch(e){}
+try { const c=localStorage.getItem('tega-seed'); if (c) setTimeout(()=>{ if (seedApply(thaw(JSON.parse(c)))) { _mVer++; try { if (document.getElementById('view')) render(); } catch(e){} } },0); } catch(e){}
 async function initDb(){
   try {
     const db = await claude.use('db'); dbHandle = db;

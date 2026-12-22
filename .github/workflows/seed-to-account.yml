@@ -14,8 +14,8 @@ jobs:
           set -e
           T="$RUNNER_TEMP"
           # the sealed block, opened here only; nothing of it is printed (public logs)
-          python3 -c "import sys; sys.argv=['seed.py']; exec(open('scripts/seed.py').read().split('cmd = sys.argv')[0]); open('$T/blk.js','w').write(open_sealed('ci/seed.bin'))"
-          node scripts/seed_to_account.js "$T/blk.js" "$T/seed.json"
+          python3 -c "import sys; sys.argv=['seed.py']; exec(open('scripts/seed.py').read().split('cmd = sys.argv')[0]); open('$T/blk.js','w').write(open_sealed('ci/seed.bin')); open('$T/me.js','w').write(open_sealed('ci/me.bin'))"
+          node scripts/seed_to_account.js "$T/blk.js" "$T/seed.json" "$T/me.js"
           URL=$(python3 -c "import json;print(json.load(open('config/public.json'))['supabaseUrl'])")
           python3 - "$URL" "$T/seed.json" <<'PY' | tee ci/seed-to-account.md
           import sys, os, json, urllib.request as U
