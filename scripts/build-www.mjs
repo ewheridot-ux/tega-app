@@ -5,14 +5,16 @@ import { build } from 'esbuild';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const www = path.join(root, 'www');
+const PUB = process.env.FLAVOR === 'public';   // b443: the App Store app — scripts/flavor.mjs removes everything personal first
+const web = PUB ? path.join(root, 'dist/public') : path.join(root, 'web'); if (PUB) { const { execFileSync } = await import('node:child_process'); execFileSync(process.execPath, [path.join(root, 'scripts/flavor.mjs')], { stdio: 'inherit' }); }
 fs.rmSync(www, { recursive: true, force: true });
 fs.mkdirSync(www, { recursive: true });
 
-await build({ entryPoints: [path.join(root, 'src/native.js')], bundle: true, format: 'iife', target: ['safari15'], outfile: path.join(www, 'native.js'), minify: true });
+await build({ entryPoints: [path.join(root, 'src/native.js')], bundle: true, format: 'iife', target: ['safari15'], outfile: path.join(www, 'native.js'), minify: true, define: { PUBLIC: String(PUB) } });
 
 const pub = JSON.parse(fs.readFileSync(path.join(root, 'config/public.json'), 'utf8'));
 const cfg = { url: process.env.SUPABASE_URL || pub.supabaseUrl || '', anon: process.env.SUPABASE_ANON_KEY || pub.supabaseAnonKey || '' };
-const app = fs.readFileSync(path.join(root, 'web/app.html'), 'utf8');
+const app = fs.readFileSync(path.join(web, 'app.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'src/native.css'), 'utf8');
 const head = `<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
@@ -22,18 +24,19 @@ const head = `<!doctype html><html><head><meta charset="utf-8">
 <script src="native.js"></script>
 </head><body>`;
 fs.writeFileSync(path.join(www, 'index.html'), head + app + '</body></html>');
-fs.cpSync(path.join(root, 'web/art'), path.join(www, 'art'), { recursive: true });   // b366: sprite sheets load as their own files
+fs.cpSync(path.join(web, 'art'), path.join(www, 'art'), { recursive: true });   // b366: sprite sheets load as their own files
 if (fs.existsSync(path.join(root, 'web/ex'))) fs.cpSync(path.join(root, 'web/ex'), path.join(www, 'ex'), { recursive: true });
-if (fs.existsSync(path.join(root, 'web/rescue'))) fs.cpSync(path.join(root, 'web/rescue'), path.join(www, 'rescue'), { recursive: true });
+if (!PUB && fs.existsSync(path.join(root, 'web/rescue'))) fs.cpSync(path.join(root, 'web/rescue'), path.join(www, 'rescue'), { recursive: true });
 fs.cpSync(path.join(root, 'fonts'), path.join(www, 'fonts'), { recursive: true });
 
 // one-time import bundle (the Claude version's data + files)
 const mig = path.join(root, 'migration');
-if (fs.existsSync(mig)) {
+if (!PUB && fs.existsSync(mig)) {
   fs.cpSync(mig, path.join(www, 'migration'), { recursive: true });
   fs.cpSync(path.join(root, 'fonts'), path.join(www, 'fonts'), { recursive: true });
   const assets = JSON.parse(fs.readFileSync(path.join(mig, 'assets.json'), 'utf8'));
   const docs = fs.readdirSync(path.join(mig, 'db/okr')).filter(f => f.endsWith('.json')).map(f => 'okr/' + f.replace(/\.json$/, ''));
   fs.writeFileSync(path.join(www, 'migration/manifest.json'), JSON.stringify({ assets, docs }));
 }
+if (PUB) { const { execFileSync } = await import('node:child_process'); execFileSync(process.execPath, [path.join(root, 'scripts/flavor.mjs'), '--scan', www], { stdio: 'inherit' }); }
 console.log('www built', cfg.url ? 'with Supabase config' : '(no Supabase config yet)');

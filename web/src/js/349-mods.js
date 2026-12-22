@@ -1,7 +1,9 @@
 /* ===================== b426: redesign stage 7 — personal modules become plug-ins ===================== */
 // The game works for anyone. What is only Tega's (Modeling, Datum, the bank feed, Gmail/Instagram, Tega Plan) is a plug-in:
 // on by default where its data is there (so this phone keeps everything), off for a fresh player. Off hides it everywhere.
-const MODS=[
+const MODS=PUBLIC?[{id:'plan', n:'Plan with Tega', d:'Talk the week through and add what comes out of it', open:'tegaPlanOpen()', has:()=>true},
+  {id:'health', n:'Apple Health', d:'Workouts, sleep, steps and weight fill themselves in. Your iPhone asks what to share', has:()=>false},
+  {id:'cal', n:'Calendar', d:'Plans in your calendar show up as hangouts. Your iPhone asks first', has:()=>false}]:[
   {id:'modeling', n:'Modeling',          d:'Castings, bookings and agencies, with booking emails read for you. Off: your work area is Gigs', area:'MODEL', view:'model', alt:'Gigs',
     has:()=>!!S.model && Object.keys(S.model).length>0},
   {id:'datum',    n:'Datum',             d:'Your grillz and CAD shop: orders, makes and money in. Off: your craft area is Projects', area:'DATUM', view:'datum', alt:'Projects',
@@ -12,7 +14,8 @@ const MODS=[
     has:()=>!!(S.ig && Object.keys(S.ig).length) || (!!S.model && Object.keys(S.model).length>0)},   // booking emails feed Modeling
   {id:'plan',     n:'Plan with Tega',    d:'Talk the week through and add what comes out of it', open:'tegaPlanOpen()',
     has:()=>true}];
-function modOn(id){ const M=MODS.find(m=>m.id===id); if (!M) return true; const v=S?.mods?.[id]; if (v!=null) return !!v; try { return !!M.has(); } catch(e){ return false; } }
+function modOn(id){ const M=MODS.find(m=>m.id===id); if (!M) return !PUBLIC;   // b443: the public app only has the plug-ins listed above
+  const v=S?.mods?.[id]; if (v!=null) return !!v; try { return !!M.has(); } catch(e){ return false; } }
 function areaOn(k){ return true; }   // b427: an area never disappears — with its plug-in off it runs its general version (Gigs, Projects)
 function areaMod(k){ return MODS.find(m=>m.area===k&&m.alt)||null; }
 function viewOn(v){ const a=(typeof AREA_VIEW!=='undefined')?AREA_VIEW[v]:null; return !a || areaOn(a); }
@@ -20,7 +23,7 @@ function modSet(id,on){ (S.mods ||= {})[id]=!!on;
   commit({skipXp:true}); modsOpen(); if (!viewOn(view)) go('map'); }
 
 /* areas are yours to name: the label changes everywhere the area is shown; the area itself (and its XP) stays */
-function areaName(k){ const n=S?.areaNames?.[k]; const A=AREAS.find(x=>x.k===k); const M=areaMod(k); return (n&&String(n).trim()) || (M&&!modOn(M.id)?M.alt:(A?A.n:k)); }
+function areaName(k){ if (PUBLIC) return String(S?.areaNames?.[k]||'').trim() || (AREAS.find(x=>x.k===k)||{}).n || k; const n=S?.areaNames?.[k]; const A=AREAS.find(x=>x.k===k); const M=areaMod(k); return (n&&String(n).trim()) || (M&&!modOn(M.id)?M.alt:(A?A.n:k)); }
 function areaRename(k){ const A=AREAS.find(x=>x.k===k); if (!A) return; const el=document.getElementById('mods-an-'+k); const v=String(el?el.value:'').trim().slice(0,18);
   (S.areaNames ||= {}); if (!v || v===A.n || v===areaMod(k)?.alt) delete S.areaNames[k]; else S.areaNames[k]=v; commit({skipXp:true}); toast?.(v?`Renamed to ${v}`:`Back to ${A.n}`); }
 
@@ -80,7 +83,7 @@ function vProjects(){ const [qs]=qRange(THIS_Q), P=projL();
     ${P.map(card).join('')||'<div class="card sec"><div class="empty">Start a project. Every session is a card tonight.</div></div>'}`; }
 
 // the work and craft pages run their general version while the plug-in is off
-{ const m0=vModel, d0=vDatum; vModel=function(){ return modOn('modeling')?m0():vGigs(); }; vDatum=function(){ return modOn('datum')?d0():vProjects(); }; }
+if (!PUBLIC){ const m0=vModel, d0=vDatum; vModel=function(){ return modOn('modeling')?m0():vGigs(); }; vDatum=function(){ return modOn('datum')?d0():vProjects(); }; }
 
 // b428: Plan with Tega has a door again — on Sunday and Monday, the top of Today offers to plan the week
 { const t0=vToday; vToday=function(){ const h=t0(), wd=new Date(TODAY+'T12:00').getDay(); if (!modOn('plan') || (wd!==0&&wd!==1)) return h;

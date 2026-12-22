@@ -11,6 +11,13 @@ set_str NSPhotoLibraryUsageDescription "Add photos from your library to Datum, y
 set_str NSPhotoLibraryAddUsageDescription "Save bench photos and cards to your Photos."
 set_str NSLocationWhenInUseUsageDescription "Find castings and casters near you."
 set_str NSLocationAlwaysAndWhenInUseUsageDescription "Tega.exe only uses your location while you have the app open, to find castings and casters near you."
+if [ "${FLAVOR:-}" = "public" ]; then   # b443: the App Store app describes only what it does
+  set_str NSCameraUsageDescription "Take photos of receipts, your projects, art and progress."
+  set_str NSPhotoLibraryUsageDescription "Add photos from your library to your projects, art wall and room."
+  set_str NSPhotoLibraryAddUsageDescription "Save cards and photos you make to your Photos."
+  set_str NSLocationWhenInUseUsageDescription "Tega.exe does not use your location today; a future feature would ask first."
+  set_str NSLocationAlwaysAndWhenInUseUsageDescription "Tega.exe does not use your location today; a future feature would ask first."
+fi
 set_str NSHealthShareUsageDescription "Tega.exe reads your workouts, sleep, steps and weight so the Gym, check-in and Stats fill themselves."
 set_str NSHealthUpdateUsageDescription "Tega.exe can save workouts you log in the app to Apple Health."
 set_str NSCalendarsUsageDescription "Tega.exe reads your calendar so bookings and hangouts show up without logging them."

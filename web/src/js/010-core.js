@@ -34,9 +34,10 @@ const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
 const daysBetween = (a,b) => Math.round((parseD(b)-parseD(a))/864e5);
 
 /* ===================== static config ===================== */
+const PUBLIC=false;   // b443: scripts/flavor.mjs turns this on for the App Store build and removes everything only the personal build uses
 const TRACKS = [
-  {key:'modeling',name:'Modeling',icon:'📸',color:'var(--modeling)'},
-  {key:'grillz',name:'Datum Grillz',icon:'🔥',color:'var(--grillz)'},
+  {key:'modeling',name:PUBLIC?'Gigs':'Modeling',icon:PUBLIC?'💼':'📸',color:'var(--modeling)'},
+  {key:'grillz',name:PUBLIC?'Projects':'Datum Grillz',icon:PUBLIC?'🛠️':'🔥',color:'var(--grillz)'},
   {key:'content',name:'Content',icon:'📱',color:'var(--content)'},
   {key:'financial',name:'Financial',icon:'💰',color:'var(--financial)'},
   {key:'personal',name:'Personal',icon:'🧠',color:'var(--personal)'},

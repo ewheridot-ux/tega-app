@@ -1,8 +1,8 @@
 /* ===================== one system (b185): 7 areas, one level each, shown the same everywhere ===================== */
 // Character sheet (last 30 days), HQ buildings, skill trees and goal tracks all use these seven.
 const AREAS=[
-  {k:'MODEL',st:'CHA',tracks:['modeling'],vil:{k:'gate',n:'The Gatekeeper',ic:'🚪',t:'Keeper of the Closed Door',lore:'It stands between you and the next booking and wins every week you send nothing out.'},n:'Modeling',track:'modeling',c:'#ff3df2',trees:['model'],go:"go('model')"},
-  {k:'DATUM',st:'DEX',tracks:['grillz','cad'],vil:{k:'datum'},n:'Datum',track:'grillz',c:'#ffe14d',trees:['datum'],go:"go('datum')"},
+  {k:'MODEL',st:'CHA',tracks:['modeling'],vil:{k:'gate',n:'The Gatekeeper',ic:'🚪',t:'Keeper of the Closed Door',lore:'It stands between you and the next booking and wins every week you send nothing out.'},n:PUBLIC?'Gigs':'Modeling',track:'modeling',c:'#ff3df2',trees:['model'],go:"go('model')"},
+  {k:'DATUM',st:'DEX',tracks:['grillz','cad'],vil:{k:'datum'},n:PUBLIC?'Projects':'Datum',track:'grillz',c:'#ffe14d',trees:['datum'],go:"go('datum')"},
   {k:'CONTENT',st:'DEX',tracks:['content'],vil:{k:'content'},n:'Content',track:'content',c:'#4dd8ff',trees:['content','draw','gtr'],go:"go('content')"},
   {k:'BODY',st:'STR',tracks:['fitness'],vil:{k:'warden',n:'The Iron Warden',ic:'🗿',t:'Keeper of the Gate',lore:'A stone sentinel that grows every week you skip the work. Every session chips it.'},n:'Body',track:'fitness',c:'#ff5a5a',trees:['body'],go:"go('gym')"},
   {k:'MONEY',st:'LUCK',tracks:['financial'],vil:{k:'leak',n:'The Leak',ic:'🕳️',t:'Drain of the Small Purchases',lore:'It lives in the gaps of your budget and drinks a little every day nobody looks.'},n:'Money',track:'financial',c:'#39ff9f',trees:['money'],go:"go('money')"},

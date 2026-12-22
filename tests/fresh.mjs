@@ -5,7 +5,8 @@
 import pw from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), WEB = path.join(root, 'web');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), wi = process.argv.indexOf('--web'), WEB = wi > 0 ? path.resolve(process.argv[wi + 1]) : path.join(root, 'web');
+const PUB = process.argv.includes('--public'), SEEN = [], DENY = PUB ? [...Object.values(JSON.parse(fs.readFileSync(path.join(root, 'config/public-deny.json'), 'utf8'))), 'cs:Bench (?:session|photo)|\\bDATUM\\b|\\bMODELING\\b', 'Instagram|Gmail|bank feed|bank of america', 'cs:\\bORD\\b|\\bLGA\\b'].map(s => s.startsWith('cs:') ? new RegExp(s.slice(3)) : new RegExp(s, 'i')) : [];
 const si = process.argv.indexOf('--shots'), SHOTS = si > 0 ? process.argv[si + 1] : null; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 let fails = 0; const ok = (n, c, x = '') => { console.log(`${c ? '✓' : '✗'} ${n}${x && !c ? ' — ' + x : ''}`); if (!c) fails++; };
 const browser = await pw.chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {});
@@ -22,11 +23,12 @@ const page = await ctx.newPage(); page.setDefaultTimeout(6000); const errors = [
 const boot = async () => { await page.goto('https://tega.test/app.html'); await page.waitForFunction(() => typeof S !== 'undefined' && dbReady && document.getElementById('view'), null, { timeout: 30000 }); await page.waitForTimeout(1500); await tidy(); };
 const tidy = () => page.evaluate(() => { try { gSheetClose(); } catch (e) {} try { evoSnooze = true; } catch (e) {} document.querySelectorAll('.modal,#evo,#lvs,.rw,#bt,#vs-full').forEach(e => e.remove()); });
 const shot = async n => { if (SHOTS) { await page.waitForTimeout(700); await page.screenshot({ path: path.join(SHOTS, n + '.png') }); } };
+const look = async where => { if (!PUB) return; const t = await page.evaluate(() => document.body.innerText + ' ' + [...document.querySelectorAll('[aria-label],[placeholder],[title]')].map(e => [e.ariaLabel, e.placeholder, e.title].join(' ')).join(' ')); for (const re of DENY) { const m = re.exec(t); if (m) SEEN.push(`${where}: “${t.slice(Math.max(0, m.index - 30), m.index + 40).replace(/\s+/g, ' ')}”`); } };
 const sweep = async tag => { const n0 = errors.length, bad = [];
-  const views = await page.evaluate(() => NAV_ORDER.concat(['week', 'quarter', 'year', 'vision', 'evolve']).filter((v, i, a) => a.indexOf(v) === i));
-  for (const v of views) { const n = errors.length; await page.evaluate(v => { go(v); render(); scrollTo(0, 0); }, v).catch(e => bad.push(v + ': ' + e.message.slice(0, 120))); await page.waitForTimeout(150); if (errors.length > n) bad.push(v + ': ' + errors[n]); await shot(tag + '-page-' + v); }
+  const views = await page.evaluate(() => NAV_ORDER.concat(['week', 'quarter', 'year', 'vision', 'evolve'], Object.keys(AREA_VIEW), ['deadlines', 'trophies', 'bosses', 'city']).filter((v, i, a) => a.indexOf(v) === i));
+  for (const v of views) { const n = errors.length; await page.evaluate(v => { go(v); render(); scrollTo(0, 0); }, v).catch(e => bad.push(v + ': ' + e.message.slice(0, 120))); await page.waitForTimeout(150); if (errors.length > n) bad.push(v + ': ' + errors[n]); await look(v); await shot(tag + '-page-' + v); }
   const sheets = await page.evaluate(() => Object.keys(window).filter(k => /(Open|Sheet|Library|More)$/.test(k) && typeof window[k] === 'function' && window[k].length === 0));
-  for (const s of sheets) { await page.evaluate(() => go('today')); const n = errors.length; await page.evaluate(async s => { await window[s](); }, s).catch(e => bad.push(s + ': ' + e.message.slice(0, 120))); await page.waitForTimeout(80); if (errors.length > n) bad.push(s + ': ' + errors[n]); await tidy(); }
+  for (const s of sheets) { await page.evaluate(() => go('today')); const n = errors.length; await page.evaluate(async s => { await window[s](); }, s).catch(e => bad.push(s + ': ' + e.message.slice(0, 120))); await page.waitForTimeout(80); await look(s); if (errors.length > n) bad.push(s + ': ' + errors[n]); await tidy(); }
   ok(`${tag}: ${views.length} pages and ${sheets.length} sheets open with no errors`, !bad.length && errors.length === n0, bad.slice(0, 8).join(' | ')); };
 
 await page.clock.install({ time: new Date('2027-02-08T09:00:00') });   // a Monday mid-season
@@ -56,7 +58,25 @@ for (let i = 1; i <= 7; i++) { await page.waitForTimeout(900); await page.clock.
   const r = await page.evaluate(i => { const d = ensureDay(TODAY); d.checkin = { feel: 1 + i % 3 }; d.habits.gym = i % 2 === 1; d.habits.read = i !== 4; d.habits.journal = i % 3 === 0; d.top3 = [0, 1, 2].map(j => ({ text: 'made-up task ' + j, track: '', done: j <= i % 3 })); commit(); return { days: Object.keys(S.days).length, xp: computeXP(), name: heroName(), card: !!document.querySelector('.su-c') }; }, i); await page.waitForTimeout(300);
   if (r.xp < last) drop += ` day ${i + 1}: ${last}→${r.xp}`; if (r.name !== 'Ada Lamp' || r.card) drop += ` day ${i + 1}: name ${r.name}, card ${r.card}`; last = r.xp; await tidy(); }
 ok('a week of play: XP only grows, the name stays, the quests stay done', !drop, drop);
+if (PUB) {   // b443: the public app's own pages do real work
+  const m = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), x0 = computeXP(), T = TODAY, us = T.slice(5, 7) + '/' + T.slice(8) + '/' + T.slice(0, 4);
+    go('money'); await w(100); const f = document.querySelector('form[onsubmit*=pubSpend]'); f.t.value = 'Coffee'; f.a.value = '4.50'; f.requestSubmit(); const t = S.money.budget.txns.find(t => t.desc === 'Coffee'); r.spend = !!t && t.amt === -4.5 && ensureDay(TODAY).habits.expense === true;
+    const b = document.querySelector('form[onsubmit*=pubBudgetSet]'); b.w.value = '100'; b.requestSubmit(); await w(100); r.budget = pubWeekly() === 100 && /\$96 left|\$95 left/.test(document.getElementById('view').innerText);
+    const rd = c => csvToTxns(c).txns || [], sum = L => +L.reduce((s, t) => s + t.amt, 0).toFixed(2);
+    const A = rd(`Account,123\n\nDate,Description,Amount,Running Bal.\n${us},"GROCERY, MAIN ST",-20.00,100\n${us},PAYROLL,500.00,600\n${us},BUS,-2.50,597`); r.signed = A.length === 3 && sum(A) === 477.5 && A[0].d === T && A[0].desc === 'GROCERY, MAIN ST';
+    const B = rd(`Transaction Date,Posted Date,Card No.,Description,Category,Debit,Credit\n${T},${T},1,TAQUERIA,Dining,12.00,\n${T},${T},1,REFUND SHOP,Merch,,5.00`); r.debitCredit = B.length === 2 && B[0].amt === -12 && B[1].amt === 5;
+    const C = rd(`Trans. Date,Post Date,Description,Amount,Category\n${us},${us},SHOES,60.00,Merch\n${us},${us},LUNCH,9.00,Dining\n${us},${us},PAYMENT THANK YOU,-50.00,Payment`); r.cardPositive = C.length === 3 && C[0].amt === -60 && C[2].amt === 50;
+    const E = rd(`Date;Payee;Paid out;Paid in\n25/12/2026;Cinema;8.00;\n26/12/2026;Gift;;30.00`); r.dayFirst = E.length === 2 && E[0].d === '2026-12-25' && E[0].amt === -8 && E[1].amt === 30;
+    pubCsvRead(`Date,Description,Amount\n${us},BOOKSHOP,-15.00\n${us},BUS,-3.00`); await w(100); r.preview = /Does this look right/.test(document.getElementById('g-sheet').innerText) && !S.money.budget.txns.some(t => t.desc === 'BOOKSHOP'); pubCsvSave(); const n = S.money.budget.txns.length; pubCsvRead(`Date,Description,Amount\n${us},BOOKSHOP,-15.00\n${us},BUS,-3.00`); pubCsvSave(); r.noTwice = S.money.budget.txns.length === n && S.money.budget.txns.filter(t => t.desc === 'BOOKSHOP').length === 1;
+    r.junk = !!csvToTxns('hello').err;
+    go('content'); await w(100); const p = document.querySelector('form[onsubmit*=pubPost]'); p.t.value = 'First song'; p.requestSubmit(); r.post = S.logs.some(l => l.kind === 'post' && l.a === 'First song');
+    go('model'); await w(100); const g = document.querySelector('.gg-f'); g.t.value = 'Logo for Sam'; g.requestSubmit(); gigNext(gigsL()[0].id); r.gig = gigsL()[0].st === 'pitched';
+    go('datum'); await w(100); const j = document.querySelector('form[onsubmit*=pjNew]'); j.n.value = 'Birdhouse'; j.requestSubmit(); r.project = projL().some(x => x.name === 'Birdhouse');
+    const asked = [], nk = window.native; window.native = { health: async () => (asked.push('health'), { ok: false }), calendar: async () => (asked.push('cal'), { ok: false }), locate: async () => (asked.push('loc'), '0,0'), haptic() {} }; await nativeSync(); r.asksNothing = !asked.length && !(S.travel && S.travel.on); modSet('health', true); await w(100); r.asksWhenOn = asked.join() === 'health'; modSet('health', false); gSheetClose(); window.native = nk;
+    r.noDead = !['bankAsk', 'vModel', 'vDatum', 'igCard', 'vMoneyTaxes'].some(k => typeof window[k] === 'function'); r.xp = computeXP() >= x0; go('today'); return r; });
+  ok('public pages: spending, budget, four bank layouts, preview, no doubles, post, gig, project', Object.values(m).every(x => x === true), JSON.stringify(m)); await tidy(); }
 const z = await page.evaluate(() => ({ days: Object.keys(S.days).length, lv: levelFor(computeXP()), xp: computeXP(), kr: S.quarters[THIS_Q].objectives[0].krs[0].current })); console.log('  after 8 days:', JSON.stringify(z));
 ok('all eight days are saved', z.days >= 8 && z.kr === 7); await sweep('day 8');
+if (PUB) ok('nothing personal on any screen', !SEEN.length, [...new Set(SEEN)].join('\n    '));
 ok('no page errors at all', !errors.length, [...new Set(errors)].slice(0, 5).join(' | '));
 await browser.close(); console.log(fails ? `\n${fails} check(s) failed` : '\nfresh player: all good'); process.exit(fails ? 1 : 0);

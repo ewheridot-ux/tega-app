@@ -12,6 +12,7 @@ jobs:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       DBPASS: ${{ secrets.SUPABASE_DB_PASSWORD }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      AI_UNCAPPED: ${{ secrets.AI_UNCAPPED }}
     steps:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
@@ -26,6 +27,8 @@ jobs:
           export SUPABASE_DB_PASSWORD="$DBPASS"   # newer CLIs read the database password from here, not -p
           # the AI key first, so a database hiccup can never block a key update
           if [ -n "$ANTHROPIC_API_KEY" ]; then supabase secrets set ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" --project-ref "$REF" --yes 2>&1 | tee -a $L; else echo "ANTHROPIC_API_KEY not added yet — AI coach waits for it" | tee -a $L; fi
+          # b443: accounts with no daily Ask Tega cap (the owner's id); everyone else gets 40 a day
+          [ -n "$AI_UNCAPPED" ] && supabase secrets set AI_UNCAPPED="$AI_UNCAPPED" --project-ref "$REF" --yes >/dev/null 2>&1 && echo "uncapped account set" | tee -a $L
           supabase functions deploy claude --project-ref "$REF" --yes 2>&1 | tee -a $L
           supabase functions deploy delete-account --project-ref "$REF" --yes 2>&1 | tee -a $L
           supabase link --project-ref "$REF" 2>&1 | tee -a $L

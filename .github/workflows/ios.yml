@@ -56,6 +56,10 @@ jobs:
           npm i --no-save --no-audit --no-fund playwright@1.48.2 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1
           CI=1 node tests/run.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
           node tests/fresh.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+          # b443: the App Store flavor must stay buildable, clean of personal data and playable from empty
+          node scripts/flavor.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+          node tests/fresh.mjs --web dist/public --public 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+          node tests/ai-cap.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
       - name: Phone-feel checks (swipe never blank, one page, Life look, avatar on first paint, render time) — Chromium + WebKit
         run: |
           set -o pipefail

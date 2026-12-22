@@ -202,10 +202,12 @@ const downloads = {
 };
 
 /* ---------------- Claude (via Edge Function, key stays on the server) ---------------- */
+// b443: when the server says no (daily cap, too long, resting), say why once instead of a silent miss
+const askAI = async body => { try { return await api('POST', '/functions/v1/claude', body); } catch (e) { if ([413, 429, 503].includes(e.status)) { try { const m = JSON.parse(e.message).error; if (m && window.toast) window.toast(m); } catch (x) {} } throw e; } };
 const sample = {
-  async json(prompt, opts) { const r = await api('POST', '/functions/v1/claude', { prompt, tier: (opts && opts.modelTier) || 'default', json: true, web: !!(opts && opts.web) }); const o = r && r.json !== undefined ? r.json : r; if (o && typeof o === 'object' && r) { try { if (r.sources) Object.defineProperty(o, '_sources', { value: r.sources, enumerable: false }); if (r.usage) Object.defineProperty(o, '_usage', { value: r.usage, enumerable: false }); } catch (e) {} } return o; },
-  async vision(prompt, image, opts) { const r = await api('POST', '/functions/v1/claude', { prompt, image, tier: (opts && opts.modelTier) || 'default', json: true }); return r && r.json !== undefined ? r.json : r; },
-  async text(prompt, opts) { const r = await api('POST', '/functions/v1/claude', { prompt, tier: (opts && opts.modelTier) || 'default', json: false }); return r && r.text; },
+  async json(prompt, opts) { const r = await askAI({ prompt, tier: (opts && opts.modelTier) || 'default', json: true, web: !!(opts && opts.web) }); const o = r && r.json !== undefined ? r.json : r; if (o && typeof o === 'object' && r) { try { if (r.sources) Object.defineProperty(o, '_sources', { value: r.sources, enumerable: false }); if (r.usage) Object.defineProperty(o, '_usage', { value: r.usage, enumerable: false }); } catch (e) {} } return o; },
+  async vision(prompt, image, opts) { const r = await askAI({ prompt, image, tier: (opts && opts.modelTier) || 'default', json: true }); return r && r.json !== undefined ? r.json : r; },
+  async text(prompt, opts) { const r = await askAI({ prompt, tier: (opts && opts.modelTier) || 'default', json: false }); return r && r.text; },
 };
 
 
@@ -215,7 +217,7 @@ const sample = {
 let feedCache = null, feedAt = 0;
 let feedStamps = {}, feedRowAt = null;
 async function feedCalls() { if (!feedCache || Date.now() - feedAt > 60000) { const row = await getDoc('feed/latest'); feedCache = row && row.data && row.data.calls; feedStamps = (row && row.data && row.data.stamps) || {}; feedRowAt = (row && row.data && row.data.at) || null; feedAt = Date.now(); } return feedCache; }
-const mcpFeed = {
+const mcpFeed = PUBLIC ? null : {   // b443: the App Store build has no connectors
   native: true,
   async callTool(server, tool, input = {}) {
     const C = await feedCalls(); if (!C) throw { code: 'no_feed' };

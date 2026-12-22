@@ -5372,9 +5372,10 @@ const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
 const daysBetween = (a,b) => Math.round((parseD(b)-parseD(a))/864e5);
 
 /* ===================== static config ===================== */
+const PUBLIC=false;   // b443: scripts/flavor.mjs turns this on for the App Store build and removes everything only the personal build uses
 const TRACKS = [
-  {key:'modeling',name:'Modeling',icon:'📸',color:'var(--modeling)'},
-  {key:'grillz',name:'Datum Grillz',icon:'🔥',color:'var(--grillz)'},
+  {key:'modeling',name:PUBLIC?'Gigs':'Modeling',icon:PUBLIC?'💼':'📸',color:'var(--modeling)'},
+  {key:'grillz',name:PUBLIC?'Projects':'Datum Grillz',icon:PUBLIC?'🛠️':'🔥',color:'var(--grillz)'},
   {key:'content',name:'Content',icon:'📱',color:'var(--content)'},
   {key:'financial',name:'Financial',icon:'💰',color:'var(--financial)'},
   {key:'personal',name:'Personal',icon:'🧠',color:'var(--personal)'},
@@ -6671,7 +6672,7 @@ function render(){
       return `<button class="p st" onclick="shopOpen()" aria-label="${st.daily} day streak, ${shieldsLeft()} of 3 shields"><b>🔥<span class="num">${st.daily}</span></b><small>STREAK</small></button><button class="p lv" onclick="levelRoadOpen()" aria-label="Level ${lvl}"><b class="num">${lvl}</b><small>LEVEL</small></button><button class="p gd" onclick="shopOpen()" aria-label="Gold ${g}"><b>💰<span class="num">${g}</span></b><small>GOLD</small></button><button class="p se" style="--sc:${se.c}" onclick="seasonOpen()" aria-label="Season ${se.no} · ${se.name}, week ${t} of 13"><b>${sd?'⚔️':se.ic}<span class="num">${t}/13</span></b><small>SEASON</small></button>`; })()}</div>
     ${S.travel&&S.travel.on?`<button class="hud4-tr" onclick="travelSheet()">✈️ ${esc(S.travel.city||'Away')}</button>`:''}
     ${navBar5()}
-    ${view==='today'?campHtml():view==='map'?mapHtml():view==='market'?marketHtml():view==='hall'?hallHtml():AREA_VIEW[view]?areaHtml(view):''}<div id="view">${view==='today'?setupCard():''}${AREA_VIEW[view]?mentorHtml(AREA_VIEW[view]):view==='hall'?harmonyRow():view==='map'?chapterRow():''}${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs():LIFE.some(([k])=>k===view)?(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')+lifeTabs():(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')}${({today:vToday,arena:vArena,map:vMap,market:vMarket,hall:vHall,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
+    ${view==='today'?campHtml():view==='map'?mapHtml():view==='market'?marketHtml():view==='hall'?hallHtml():AREA_VIEW[view]?areaHtml(view):''}<div id="view">${view==='today'?setupCard():''}${AREA_VIEW[view]?mentorHtml(AREA_VIEW[view]):view==='hall'?harmonyRow():view==='map'?chapterRow():''}${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs():LIFE.some(([k])=>k===view)?(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')+lifeTabs():(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')}${({today:vToday,arena:vArena,map:vMap,market:vMarket,hall:vHall,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:PUBLIC?vProjects:vDatum,model:PUBLIC?vGigs:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
   try { rlSnap(); app.classList.toggle('on-camp', view==='today'||view==='map'||view==='market'||view==='hall'||!!AREA_VIEW[view]); if (view==='today'){ setTimeout(campMount,0); if (!navigator.webdriver&&bookTwoDue()&&!document.querySelector('.b2-card')) setTimeout(()=>{ if (view==='today'&&bookTwoDue()) bookTwo(); },400); if (!navigator.webdriver&&storyOpenDue()&&!document.getElementById('story5')) setTimeout(()=>{ if (view==='today'&&storyOpenDue()&&!document.getElementById('story5')) storyOpening(); },900); } else if (view==='map') setTimeout(mapMount,0); else if (view==='market') setTimeout(marketMount,0); else if (view==='hall') setTimeout(hallMount,0); else if (AREA_VIEW[view]) setTimeout(areaMount,0); } catch(e){}   /* b421 */
   if (window.__avPaint==null) try { const p=document.querySelector('.pfp-sm img, .pfp-sm svg'); if (p){ const first=(window.__r1||0)===1, t=()=>{ if (window.__avPaint==null){ window.__avPaint=performance.now(); window.__avFirst=first; } }; if (p.tagName==='IMG'&&!p.complete){ const q=window.__pfpPre; if (q&&q.complete&&q.naturalWidth&&!q.isConnected&&q.src===p.src){ for (const a of p.attributes) if (a.name!=='src') q.setAttribute(a.name,a.value); p.replaceWith(q); } }   /* b362: use the picture already decoded at startup (WebKit won't call a fresh copy complete until a later task) */
     const p2=document.querySelector('.pfp-sm img, .pfp-sm svg')||p; if (p2.tagName!=='IMG'||p2.complete) t(); else p2.addEventListener('load',t,{once:true}); } } catch(e){}
@@ -14396,8 +14397,8 @@ function logoSVG(h){ h=h||26; const F=[]; let cx=1;
 /* ===================== one system (b185): 7 areas, one level each, shown the same everywhere ===================== */
 // Character sheet (last 30 days), HQ buildings, skill trees and goal tracks all use these seven.
 const AREAS=[
-  {k:'MODEL',st:'CHA',tracks:['modeling'],vil:{k:'gate',n:'The Gatekeeper',ic:'🚪',t:'Keeper of the Closed Door',lore:'It stands between you and the next booking and wins every week you send nothing out.'},n:'Modeling',track:'modeling',c:'#ff3df2',trees:['model'],go:"go('model')"},
-  {k:'DATUM',st:'DEX',tracks:['grillz','cad'],vil:{k:'datum'},n:'Datum',track:'grillz',c:'#ffe14d',trees:['datum'],go:"go('datum')"},
+  {k:'MODEL',st:'CHA',tracks:['modeling'],vil:{k:'gate',n:'The Gatekeeper',ic:'🚪',t:'Keeper of the Closed Door',lore:'It stands between you and the next booking and wins every week you send nothing out.'},n:PUBLIC?'Gigs':'Modeling',track:'modeling',c:'#ff3df2',trees:['model'],go:"go('model')"},
+  {k:'DATUM',st:'DEX',tracks:['grillz','cad'],vil:{k:'datum'},n:PUBLIC?'Projects':'Datum',track:'grillz',c:'#ffe14d',trees:['datum'],go:"go('datum')"},
   {k:'CONTENT',st:'DEX',tracks:['content'],vil:{k:'content'},n:'Content',track:'content',c:'#4dd8ff',trees:['content','draw','gtr'],go:"go('content')"},
   {k:'BODY',st:'STR',tracks:['fitness'],vil:{k:'warden',n:'The Iron Warden',ic:'🗿',t:'Keeper of the Gate',lore:'A stone sentinel that grows every week you skip the work. Every session chips it.'},n:'Body',track:'fitness',c:'#ff5a5a',trees:['body'],go:"go('gym')"},
   {k:'MONEY',st:'LUCK',tracks:['financial'],vil:{k:'leak',n:'The Leak',ic:'🕳️',t:'Drain of the Small Purchases',lore:'It lives in the gaps of your budget and drinks a little every day nobody looks.'},n:'Money',track:'financial',c:'#39ff9f',trees:['money'],go:"go('money')"},
@@ -17765,7 +17766,9 @@ async function hallMount(){ try { await MAPZ.scene('hlz', 300, async ({place, K}
 /* ===================== b426: redesign stage 7 — personal modules become plug-ins ===================== */
 // The game works for anyone. What is only Tega's (Modeling, Datum, the bank feed, Gmail/Instagram, Tega Plan) is a plug-in:
 // on by default where its data is there (so this phone keeps everything), off for a fresh player. Off hides it everywhere.
-const MODS=[
+const MODS=PUBLIC?[{id:'plan', n:'Plan with Tega', d:'Talk the week through and add what comes out of it', open:'tegaPlanOpen()', has:()=>true},
+  {id:'health', n:'Apple Health', d:'Workouts, sleep, steps and weight fill themselves in. Your iPhone asks what to share', has:()=>false},
+  {id:'cal', n:'Calendar', d:'Plans in your calendar show up as hangouts. Your iPhone asks first', has:()=>false}]:[
   {id:'modeling', n:'Modeling',          d:'Castings, bookings and agencies, with booking emails read for you. Off: your work area is Gigs', area:'MODEL', view:'model', alt:'Gigs',
     has:()=>!!S.model && Object.keys(S.model).length>0},
   {id:'datum',    n:'Datum',             d:'Your grillz and CAD shop: orders, makes and money in. Off: your craft area is Projects', area:'DATUM', view:'datum', alt:'Projects',
@@ -17776,7 +17779,8 @@ const MODS=[
     has:()=>!!(S.ig && Object.keys(S.ig).length) || (!!S.model && Object.keys(S.model).length>0)},   // booking emails feed Modeling
   {id:'plan',     n:'Plan with Tega',    d:'Talk the week through and add what comes out of it', open:'tegaPlanOpen()',
     has:()=>true}];
-function modOn(id){ const M=MODS.find(m=>m.id===id); if (!M) return true; const v=S?.mods?.[id]; if (v!=null) return !!v; try { return !!M.has(); } catch(e){ return false; } }
+function modOn(id){ const M=MODS.find(m=>m.id===id); if (!M) return !PUBLIC;   // b443: the public app only has the plug-ins listed above
+  const v=S?.mods?.[id]; if (v!=null) return !!v; try { return !!M.has(); } catch(e){ return false; } }
 function areaOn(k){ return true; }   // b427: an area never disappears — with its plug-in off it runs its general version (Gigs, Projects)
 function areaMod(k){ return MODS.find(m=>m.area===k&&m.alt)||null; }
 function viewOn(v){ const a=(typeof AREA_VIEW!=='undefined')?AREA_VIEW[v]:null; return !a || areaOn(a); }
@@ -17784,7 +17788,7 @@ function modSet(id,on){ (S.mods ||= {})[id]=!!on;
   commit({skipXp:true}); modsOpen(); if (!viewOn(view)) go('map'); }
 
 /* areas are yours to name: the label changes everywhere the area is shown; the area itself (and its XP) stays */
-function areaName(k){ const n=S?.areaNames?.[k]; const A=AREAS.find(x=>x.k===k); const M=areaMod(k); return (n&&String(n).trim()) || (M&&!modOn(M.id)?M.alt:(A?A.n:k)); }
+function areaName(k){ if (PUBLIC) return String(S?.areaNames?.[k]||'').trim() || (AREAS.find(x=>x.k===k)||{}).n || k; const n=S?.areaNames?.[k]; const A=AREAS.find(x=>x.k===k); const M=areaMod(k); return (n&&String(n).trim()) || (M&&!modOn(M.id)?M.alt:(A?A.n:k)); }
 function areaRename(k){ const A=AREAS.find(x=>x.k===k); if (!A) return; const el=document.getElementById('mods-an-'+k); const v=String(el?el.value:'').trim().slice(0,18);
   (S.areaNames ||= {}); if (!v || v===A.n || v===areaMod(k)?.alt) delete S.areaNames[k]; else S.areaNames[k]=v; commit({skipXp:true}); toast?.(v?`Renamed to ${v}`:`Back to ${A.n}`); }
 
@@ -17844,7 +17848,7 @@ function vProjects(){ const [qs]=qRange(THIS_Q), P=projL();
     ${P.map(card).join('')||'<div class="card sec"><div class="empty">Start a project. Every session is a card tonight.</div></div>'}`; }
 
 // the work and craft pages run their general version while the plug-in is off
-{ const m0=vModel, d0=vDatum; vModel=function(){ return modOn('modeling')?m0():vGigs(); }; vDatum=function(){ return modOn('datum')?d0():vProjects(); }; }
+if (!PUBLIC){ const m0=vModel, d0=vDatum; vModel=function(){ return modOn('modeling')?m0():vGigs(); }; vDatum=function(){ return modOn('datum')?d0():vProjects(); }; }
 
 // b428: Plan with Tega has a door again — on Sunday and Monday, the top of Today offers to plan the week
 { const t0=vToday; vToday=function(){ const h=t0(), wd=new Date(TODAY+'T12:00').getDay(); if (!modOn('plan') || (wd!==0&&wd!==1)) return h;
