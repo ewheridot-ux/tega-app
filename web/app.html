@@ -5265,6 +5265,29 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 .acct-done{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#07040a;color:#f3e9ff;font:400 20px/1.2 VT323,monospace}
 .acct-src{margin:0 0 10px;font:400 18px/1.1 var(--f-msg);color:var(--c-text-soft)}
 .acct-src b{color:var(--c-text);font-weight:400}
+/* b442: first-day quests */
+.su-c{display:flex;flex-direction:column;gap:8px}
+.su-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.su-h b{font:400 10px/1.4 var(--f-label);color:var(--c-gold)}
+.su-h span{font:400 18px/1 var(--f-msg);color:var(--c-muted)}
+.su-q{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 10px;border:3px solid #0b0710;font:400 20px/1.05 var(--f-msg);text-align:left;width:100%;box-sizing:border-box}
+.su-q i{flex:0 0 24px;height:24px;box-sizing:border-box;border:3px solid currentColor;font:400 10px/18px var(--f-label);font-style:normal;text-align:center}
+.su-done{background:#163024;color:#e8fff1}
+.su-done i{background:var(--c-good);border-color:var(--c-good);color:#0b2a18}
+.su-go{background:#2a1e10;color:#fff1d6;border-color:var(--c-gold);cursor:pointer}
+.su-go i{color:var(--c-gold)}
+.su-go em{margin-left:auto;font:400 10px/1 var(--f-label);font-style:normal;color:var(--c-gold)}
+.su-p{margin:2px 0 0;font:400 17px/1.1 var(--f-msg);color:var(--c-muted)}
+.su-s{display:flex;flex-direction:column;gap:12px}
+.su-say{margin:0;background:#f4ead8;border:3px solid #0b0710;box-shadow:4px 4px 0 #0b0710;padding:10px 12px;font:400 21px/1.1 var(--f-msg);color:#2a1405}
+.su-say small{display:block;margin-top:6px;font:400 8px/1.4 var(--f-label);color:#7a4a1a}
+.su-s label{font:400 9px/1.4 var(--f-label);color:var(--c-muted)}
+.su-s input{min-height:48px;box-sizing:border-box;font:400 24px/1 var(--f-msg);padding:0 12px}
+.su-lk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.su-lk button{min-height:96px;border:3px solid #3a2d4c;background:#1a1224;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:6px}
+.su-lk button.on{border-color:var(--c-gold);background:#2a1e10}
+.su-lk-i{display:block;height:84px;background-repeat:no-repeat;background-position:0 0;image-rendering:pixelated}
+@layer override{ .su-ok{min-height:52px!important;justify-content:center!important;background:var(--c-gold)!important;color:#2a1405!important} }
 /* @css-insert: new style blocks go right above this line */
 </style>
 
@@ -5279,7 +5302,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:['modeling','grillz','content','financial','personal','relationships','fitness','learning'].map(t=>obj(t,'Goal',[kr('Key result',10,'')])), review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'content',name:'Filmed / posted',icon:'📱'},{id:'expense',name:'Logged expenses',icon:'💰'},{id:'datum',name:'Bench session',icon:'◆'},{id:'read',name:'Read 30 min',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'morning',name:'Morning routine',icon:'🌅'},{id:'guitar',name:'Guitar / art',icon:'🎸'}], weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b441';
+const BUILD='b442';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -5598,6 +5621,7 @@ function computeXP0(){
   let xp=0;
   for (const [dk,d] of Object.entries(S.days)) { const t=d.top3.filter(x=>x.done).length, h=Object.values(d.habits).filter(Boolean).length, base=t*XP.top3 + h*XP.habit + (h>=habitNeed(d) && S.habits.length? XP.dayBonus:0) + (d.checkin?XP.checkin:0); xp += base + rareXp(dk, base) + rpgAdj(dk, base); }
   xp += S.wins.length*XP.win;
+  xp += Object.keys((S.setup&&S.setup.q)||{}).length*10;   // b442: first-day quests
   xp += (S.art||[]).length*ART_XP + gtrXP();
   for (const [w,wk] of Object.entries(S.weeks)) { xp += Object.values(wk.inits||{}).filter(Boolean).length*XP.init + (wk.review?.done? XP.review+(+wk.review.bonus||0):0); }
   xp += allKRs().filter(k=>k.target && k.current>=k.target).length*XP.kr;
@@ -6651,6 +6675,7 @@ function render(){
   if (view==='trophies'){ view='evolve'; stMode='settings'; setTab='trophies'; }
   const stg = stageOf(lvl);
   const _oldV=document.getElementById('view'), _oldR=(_oldV && _pgLast && _pgLast!==view && !_swAnim && secOf(_pgLast)!==secOf(view)) ? _oldV.getBoundingClientRect() : null;   // b302: for the section dissolve
+  try { lookApply(); } catch(e){}   // b442: a new player's chosen look (your own sprites always win)
   app.innerHTML = `
     <div class="topbar">
       <div class="brand"><button class="pfp-sm ${view==='city'||view==='evolve'?'on':''}" style="--ringc:${ringCss(lvl)}" onclick="charGo('overview')" aria-label="Your character">${pfpMini(stg)}</button><button class="iconbtn tg-ask" onclick="coachOpen()" title="Ask Tega" aria-label="Ask Tega"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="3"/></svg></button></div>
@@ -6662,7 +6687,7 @@ function render(){
       return `<button class="p st" onclick="shopOpen()" aria-label="${st.daily} day streak, ${shieldsLeft()} of 3 shields"><b>🔥<span class="num">${st.daily}</span></b><small>STREAK</small></button><button class="p lv" onclick="levelRoadOpen()" aria-label="Level ${lvl}"><b class="num">${lvl}</b><small>LEVEL</small></button><button class="p gd" onclick="shopOpen()" aria-label="Gold ${g}"><b>💰<span class="num">${g}</span></b><small>GOLD</small></button><button class="p se" style="--sc:${se.c}" onclick="seasonOpen()" aria-label="Season ${se.no} · ${se.name}, week ${t} of 13"><b>${sd?'⚔️':se.ic}<span class="num">${t}/13</span></b><small>SEASON</small></button>`; })()}</div>
     ${S.travel&&S.travel.on?`<button class="hud4-tr" onclick="travelSheet()">✈️ ${esc(S.travel.city||'Away')}</button>`:''}
     ${navBar5()}
-    ${view==='today'?campHtml():view==='map'?mapHtml():view==='market'?marketHtml():view==='hall'?hallHtml():AREA_VIEW[view]?areaHtml(view):''}<div id="view">${AREA_VIEW[view]?mentorHtml(AREA_VIEW[view]):view==='hall'?harmonyRow():view==='map'?chapterRow():''}${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs():LIFE.some(([k])=>k===view)?(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')+lifeTabs():(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')}${({today:vToday,arena:vArena,map:vMap,market:vMarket,hall:vHall,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
+    ${view==='today'?campHtml():view==='map'?mapHtml():view==='market'?marketHtml():view==='hall'?hallHtml():AREA_VIEW[view]?areaHtml(view):''}<div id="view">${view==='today'?setupCard():''}${AREA_VIEW[view]?mentorHtml(AREA_VIEW[view]):view==='hall'?harmonyRow():view==='map'?chapterRow():''}${view==='today'?goalsTabs():GOALS.some(([k])=>k===view)?goalsTabs():LIFE.some(([k])=>k===view)?(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')+lifeTabs():(AREA_VIEW[view]?zoneHud(AREA_VIEW[view]):'')}${({today:vToday,arena:vArena,map:vMap,market:vMarket,hall:vHall,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:vDatum,model:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
   try { rlSnap(); app.classList.toggle('on-camp', view==='today'||view==='map'||view==='market'||view==='hall'||!!AREA_VIEW[view]); if (view==='today'){ setTimeout(campMount,0); if (!navigator.webdriver&&bookTwoDue()&&!document.querySelector('.b2-card')) setTimeout(()=>{ if (view==='today'&&bookTwoDue()) bookTwo(); },400); if (!navigator.webdriver&&storyOpenDue()&&!document.getElementById('story5')) setTimeout(()=>{ if (view==='today'&&storyOpenDue()&&!document.getElementById('story5')) storyOpening(); },900); } else if (view==='map') setTimeout(mapMount,0); else if (view==='market') setTimeout(marketMount,0); else if (view==='hall') setTimeout(hallMount,0); else if (AREA_VIEW[view]) setTimeout(areaMount,0); } catch(e){}   /* b421 */
   if (window.__avPaint==null) try { const p=document.querySelector('.pfp-sm img, .pfp-sm svg'); if (p){ const first=(window.__r1||0)===1, t=()=>{ if (window.__avPaint==null){ window.__avPaint=performance.now(); window.__avFirst=first; } }; if (p.tagName==='IMG'&&!p.complete){ const q=window.__pfpPre; if (q&&q.complete&&q.naturalWidth&&!q.isConnected&&q.src===p.src){ for (const a of p.attributes) if (a.name!=='src') q.setAttribute(a.name,a.value); p.replaceWith(q); } }   /* b362: use the picture already decoded at startup (WebKit won't call a fresh copy complete until a later task) */
     const p2=document.querySelector('.pfp-sm img, .pfp-sm svg')||p; if (p2.tagName!=='IMG'||p2.complete) t(); else p2.addEventListener('load',t,{once:true}); } } catch(e){}
@@ -6831,7 +6856,7 @@ function renderCheckin(){
   const seg=(v,col,set,lab)=>`<span class="rt-seg" data-k="${set}">${[0,1,2,3,4].map(i=>`<button class="${v!=null&&i<=v?'f':''}" style="--c:${col}" onclick="ciSet('${set}',${i})" aria-label="${lab[i]}"></button>`).join('')}</span>`;
   m.className='modal rt'; m.innerHTML=`<div class="rt-c td1">
     <div class="rt-hd" style="--bg:url(${(PXW.arena_forest||{}).src||''})"><button class="rt-x" onclick="closeCheckin()" aria-label="Close">✕</button>
-      <div class="rt-id"><b class="rt-nm">${esc((ME.name||'Tega').toUpperCase())}</b><span class="rt-tl">${esc(String(titleNow()||titleOf(lvl)).toUpperCase())} · LV <span class="num">${lvl}</span></span>${st>1?`<span class="rt-st">${pxImg('ck_daily','px-i')}${st}-DAY STREAK</span>`:''}<small>${now.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase()} · ${now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toUpperCase()}</small></div>
+      <div class="rt-id"><b class="rt-nm">${esc(heroName().toUpperCase())}</b><span class="rt-tl">${esc(String(titleNow()||titleOf(lvl)).toUpperCase())} · LV <span class="num">${lvl}</span></span>${st>1?`<span class="rt-st">${pxImg('ck_daily','px-i')}${st}-DAY STREAK</span>`:''}<small>${now.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase()} · ${now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toUpperCase()}</small></div>
       <div class="rt-pic">${meArt(92)}</div></div>
     <div class="rt-box"><div class="rt-bh"><b>STATUS</b><small>tap to set</small></div>
       <div class="rt-bar"><em>EN</em>${seg(ciFeel,'#7dffa8','ciFeel',CI_EN)}<b>${ciFeel!=null?CI_EN[ciFeel]:'—'}</b></div>
@@ -7111,7 +7136,7 @@ function levelScene(lvl){ pxNeed(); sprPlay('levelup'); try { SFX.play('level');
   const top=STATS.map(([k])=>[k,Math.round(+statNow(k)||0)]).sort((a,b)=>b[1]-a[1]);
   m.className='lvs rw td1'; m.onclick=null; m.dataset.at=Date.now(); m.style.setProperty('--rc','#f5c542');
   m.innerHTML=`<div class="rw-in"><h2 class="rw-h">${lvl>=MAXLVL?'MAX LEVEL!':evo?'EVOLVED!':'LEVEL UP!'}</h2>
-    <div class="rw-c rw-lvc">${rwCard(3, `<span class="btc-a rw-me">${lvsAvatar(stage)}</span>`, (ME.name||'Tega').toUpperCase(), `<b class="rw-tt">${esc(String(titleOf(lvl)).toUpperCase())}</b><small>LV <span class="num">${lvl}</span> · ${top[0][0]} <span class="num">${top[0][1]}</span></small>`, '', 'rw-lv')}</div>
+    <div class="rw-c rw-lvc">${rwCard(3, `<span class="btc-a rw-me">${lvsAvatar(stage)}</span>`, heroName().toUpperCase(), `<b class="rw-tt">${esc(String(titleOf(lvl)).toUpperCase())}</b><small>LV <span class="num">${lvl}</span> · ${top[0][0]} <span class="num">${top[0][1]}</span></small>`, '', 'rw-lv')}</div>
     ${un.length?`<div class="rw-box rw-un">${un.join('')}</div>`:''}
     <p class="rw-q">${esc(pick(lvl>=MAXLVL?['there is no next level. you finished the game. log off.']:evo?['new form unlocked. don’t make it weird.','he evolved. the group chat is not ready.','character development. literally.']:['number went up. that’s the whole plot.','level '+lvl+'. act like you’ve been here before.','ok ok ok. we see you.','he’s him. slightly more than yesterday.'],lvl))}</p>
     <div class="rw-row">${evo&&!(S.evo||{})[stage]?`<button class="rw-go dk" onclick="document.getElementById('lvs').remove();openEvo(${stage})">EVOLVE</button>`:''}<button class="rw-go lvs-go" onclick="lvsClose()">CONTINUE ▶</button></div></div>`;
@@ -8244,7 +8269,7 @@ function vToday(){
   <div class="hud td1 sec ${pxc('ui_hpbox')} ${isToday&&!d.checkin?'wants':''}">
     <div class="hud-pic fr-${frTier(lvl)}" onclick="statSheetOpen()" role="button" aria-label="Your stats" title="${isToday&&!d.checkin?'Start the day':`${Math.round(pctLvl*100)}% to Lv ${lvl+1}`}">${charAnim(72)||avWait(72)||avatarSVG(stg, mood, 72, S.evo||{})}${idleEmote(mood,isToday,d)}</div>
     <div class="hud-m">
-      <div class="hud-n"><button class="tdc-h" onclick="statSheetOpen()" aria-label="Your character sheet"><b>${esc((ME.name||'Tega').toUpperCase())}</b><span>${isToday?esc(String(titleNow()||titleOf(lvl)).toUpperCase()):niceLong(curDay)}</span></button>${sh?`<button class="hud-sh ${sh.diff>=0?'up':'dn'}" onclick="stMode='progress';go('evolve')" aria-label="Your Shadow is level ${sh.lvl}, ${sh.diff>=0?`${sh.diff} XP behind you`:`${-sh.diff} XP ahead of you`}"><small>SHADOW</small><b class="num">${sh.diff>=0?'+':'−'}${shk(Math.abs(sh.diff))}</b></button>`:''}</div>
+      <div class="hud-n"><button class="tdc-h" onclick="statSheetOpen()" aria-label="Your character sheet"><b>${esc(heroName().toUpperCase())}</b><span>${isToday?esc(String(titleNow()||titleOf(lvl)).toUpperCase()):niceLong(curDay)}</span></button>${sh?`<button class="hud-sh ${sh.diff>=0?'up':'dn'}" onclick="stMode='progress';go('evolve')" aria-label="Your Shadow is level ${sh.lvl}, ${sh.diff>=0?`${sh.diff} XP behind you`:`${-sh.diff} XP ahead of you`}"><small>SHADOW</small><b class="num">${sh.diff>=0?'+':'−'}${shk(Math.abs(sh.diff))}</b></button>`:''}</div>
       <button class="tdc-xp" onclick="go('evolve')" aria-label="${mx?'Max level':`${Math.max(0,need-xp)} XP to level ${lvl+1}`}"><em class="num">LV${lvl}</em><i>${[...Array(20)].map((_,k)=>`<u class="${k<segs?'f':''}"></u>`).join('')}</i></button>
       <div class="hud-xt"><span class="num">${mx?'MAX LEVEL':`${Math.max(0,need-xp).toLocaleString()} XP TO LV ${lvl+1}`}</span>${xpT?`<b class="num">+${xpT} TODAY</b>`:''}</div>
       ${isToday?wlHud():''}
@@ -10736,7 +10761,7 @@ function gearPanel(){ gSeed(); const G=GR_(), xp=computeXP(), lv=levelFor(xp), T
   const slot=(s,l)=>{ const it=gItem(G.worn[s]); return it?`<button class="gr-s r${GEAR_R[it.r].l}" onclick="gItemOpen('${it.id}')" aria-label="${esc(grName(it))}"><i>${gIcon(it)}</i><span>${l.toUpperCase()}</span><b class="num">LV ${gLv(it)}</b></button>`
     :`<button class="gr-s empty" onclick="gBagFocus('${s}')" aria-label="Empty ${l} slot"><i></i><span>${l.toUpperCase()}</span><b>EMPTY</b></button>`; };
   const bag=G.bag.filter(it=>!Object.values(G.worn).includes(it.id)), ch=chestsWaiting().length;
-  return `<div class="gr td1 sec ${pxc('ui_dialog')}"><div class="gr-head"><i></i><div><b>${esc((ME.name||'Tega').toUpperCase())}</b><span>${esc(String(titleNow()||titleOf(lv)).toUpperCase())} · LV ${lv}</span></div><button class="ch-gear" onclick="stMode='settings';setTab='app';render();window.scrollTo(0,0)" aria-label="Settings">⚙️</button></div>
+  return `<div class="gr td1 sec ${pxc('ui_dialog')}"><div class="gr-head"><i></i><div><b>${esc(heroName().toUpperCase())}</b><span>${esc(String(titleNow()||titleOf(lv)).toUpperCase())} · LV ${lv}</span></div><button class="ch-gear" onclick="stMode='settings';setTab='app';render();window.scrollTo(0,0)" aria-label="Settings">⚙️</button></div>
     <div class="gr-doll"><div class="gr-col">${slot('head','Head')}${slot('body','Body')}${slot('hands','Hands')}</div>
       <div class="gr-mid"><button class="gr-pic" onclick="levelScene(${lv})" aria-label="Replay your level-up">${charAnim(124)||avWait(124)||avatarSVG(stageOf(lv),'neutral',124,S.evo||{})}</button></div>
       <div class="gr-col">${slot('tool','Tool')}${slot('acc','Accessory')}${slot('feet','Feet')}</div></div>
@@ -10975,7 +11000,7 @@ function bigStill(k){ const sp=BOSS_SPR[k]||k, P=PXW[sp+'_still']; return P?P.sr
 /* b361: the hand always fits between the dialog and the buttons — card size comes from the room it has */
 window.addEventListener('resize',()=>{ try { btFit(); } catch(e){} });
 function btFit(){ const h=document.querySelector('#bt .bt-hand'); if (!h) return; h.style.removeProperty('--w'); const H=h.getBoundingClientRect().height, w=Math.max(52,Math.min(84,(innerWidth-44)/4,(H-32)/1.4)); h.style.setProperty('--w',w.toFixed(1)+'px'); }
-function bigArena(o){ pxNeed(); const d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, hN=(S.habits||[]).length||1, x=chargeX(), lv=levelFor(computeXP()), me=esc(ME.name||'Tega'), F=o.foe;
+function bigArena(o){ pxNeed(); const d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, hN=(S.habits||[]).length||1, x=chargeX(), lv=levelFor(computeXP()), me=esc(heroName()), F=o.foe;
   const card=c=>{ const L='CREL'[c.r]; return cfDress(`<span class="btc r-${L} ${pxc('card2_'+L)}">${c.art?`<img class="btc-a" src="${c.art}" alt="">`:''}<b class="btc-p num">${c.p}</b><span class="btc-n">${esc(c.name)}</span><span class="btc-d">${c.txt}</span><span class="btc-s">${c.plate}</span></span>`, L, null, 1); };
   const ALL=o.cards||[], MAXH=7, H=ALL.slice(0,ALL.length>MAXH?MAXH-1:MAXH), more=ALL.length-H.length, html=`<div class="bt big ${o.last?'hit':''}" style="--c:${o.c}">
     <div class="bt-ar ${pxc(PXW[o.ar]?o.ar:'arena_night')}"><div class="bt-stage">
@@ -10997,7 +11022,7 @@ function seasonFight(q, last){ q=q||(()=>{ const pq=quarterOf(addDays(TODAY,-14)
   const blk=SB.fight&&!SB.dead?sbBlock(q,D):null, isAlly=c=>/^wb-/.test(c.k.id), blocked=c=>blk&&((blk==='ALLY')===isAlly(c));   /* b416 */
   const ph=Math.min(MV.segs,1+Math.floor(used/need*MV.segs)), vn=esc(String(SB.n).replace(/^The /,'')), next=SB.krs.filter(k=>!krHit(k)).sort((a,b)=>(b.current/b.target)-(a.current/a.target))[0];
   const al=(()=>{ try { const [a,b]=qBounds(q); return wkKills(a<WEEKLY_START?WEEKLY_START:a, b).map(B=>({k:B.k, n:vilShort(B)})); } catch(e){ return []; } })();
-  const msg=last?`${esc((ME.name||'Tega').toUpperCase())} played <y>${last>1?last+' cards':'a card'}</y>! −${last}${sbHealNow?` · ${vn} <y>heals</y> +1!`:''}`
+  const msg=last?`${esc(heroName().toUpperCase())} played <y>${last>1?last+' cards':'a card'}</y>! −${last}${sbHealNow?` · ${vn} <y>heals</y> +1!`:''}`
     :SB.dead?`${vn} is beaten. Its card is in your collection.`:!SB.cards?`This season is scored by the numbers: <y>${SB.hits}/${SB.need}</y> key results.`
     :!SB.fight?`Showdown opens <y>${esc(nice(addDays(end,-6)))}</y>. Every key result you hit is a card.`
     :blk?`${vn} blocks your <y>${blk} cards</y> today. Back tomorrow.`:MV.heal&&R_().sbheal?.[q]===TODAY?`${vn} <y>heals</y>! +1 HP.`
@@ -11238,7 +11263,7 @@ function vCity(){ const D=hqData(), CY=hqCity(D), B=cityBosses(), Q=questLogData
     box.innerHTML=cityMarks(D,B,Q); },60);
   const PIC={shop:'hd_place_shop',vault:'hd_place_vault',titles:'hd_place_titles',season:'hd_place_season'}, W=(()=>{ try { return wkBoss(); } catch(e){ return {none:1}; } })(), SB=seasonBoss(), Y=yearBoss(), n=+THIS_Q.slice(-1);
   const bc=(art,nm,tag,p,foot,act,c)=>`<button class="wa-b" style="--c:${c}" onclick="${act}">${art?`<img src="${art}" alt="">`:''}<b>${esc(nm)}</b><small>${tag}</small><i><u style="width:${Math.max(0,Math.min(100,Math.round(p*100)))}%"></u></i><em>${foot}</em></button>`;
-  return `<div class="card sec cy-card wa td1"><div class="wa-hd"><b class="wa-n">${esc((ME.name||'Tega').toUpperCase())} CITY</b><span class="wa-s">${esc(String(CY.eraName).toUpperCase())} · YEAR ${CY.year} OF 5</span></div>
+  return `<div class="card sec cy-card wa td1"><div class="wa-hd"><b class="wa-n">${esc(heroName().toUpperCase())} CITY</b><span class="wa-s">${esc(String(CY.eraName).toUpperCase())} · YEAR ${CY.year} OF 5</span></div>
     <div class="cy-wrap">${hqLive()}<div id="cy-mk" class="cy-mk"></div></div>
     <div class="cy-pls wa-pls">${Object.entries(HQ_PLACE).map(([k,pl])=>{ const c=k==='vault'?chestsWaiting().length:0, P=hqK(String(PIC[k]||'').replace(/^hd_/,'')); return `<button class="cy-pi" onclick="hqPlaceFlash('${k}');${pl.go}">${P&&PXT[P]?`<img src="${PXT[P].src}" alt="">`:`<span>${k==='season'?season().ic:pl.ic}</span>`}<b>${esc(pl.n.toUpperCase())}</b>${c?`<i>${c}</i>`:''}</button>`; }).join('')}</div>
     </div>
@@ -15644,10 +15669,10 @@ function statSheetOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv)
   /* b374: flashier — flash-in, light rays behind you, chunky name, power level, radar that bursts out with stat icons, tiles that slam in, numbers that count up */
   gSheet(`<div class="cs cs2 cs3 cs4 td1">
     <div class="cs-hero" style="${bg}"><div class="cs-rays" aria-hidden="true"></div><div class="cs-pic hud-pic fr-${frTier(lv)}">${av}</div>
-      <div class="cs-id"><b class="cs-n" data-t="${esc((ME.name||'Tega').toUpperCase())}">${esc((ME.name||'Tega').toUpperCase())}</b><span class="cs-t">${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</span>
+      <div class="cs-id"><b class="cs-n" data-t="${esc(heroName().toUpperCase())}">${esc(heroName().toUpperCase())}</b><span class="cs-t">${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</span>
         <div class="cs-lvr"><span class="cs-gem"><small>LV</small><b class="num">${lv}</b></span><span class="cs-xpw"><i class="cs-xp"><u style="width:${Math.round(pct*100)}%"></u></i><small class="num">${lv>=MAXLVL?'MAX LEVEL':`${(hi-xp).toLocaleString()} XP TO LV ${lv+1}`}</small></span></div></div>
 </div>
-    <div class="cs-say" role="button" onclick="sageNext()" data-hold="sage:${SAGE.indexOf(q)}"><small>${esc((ME.name||'Tega').toUpperCase())} SAYS</small><p id="quip">${sageHtml(q)}</p><i>▼</i></div>
+    <div class="cs-say" role="button" onclick="sageNext()" data-hold="sage:${SAGE.indexOf(q)}"><small>${esc(heroName().toUpperCase())} SAYS</small><p id="quip">${sageHtml(q)}</p><i>▼</i></div>
     <div class="cs-sts cs-areas">${V.map((x,i)=>`<button class="cs-s" style="--i:${i};--c:${x.c}" onclick="gSheetClose();areaOpen('${x.a}')"><b>${esc(x.k)}</b><span class="num cs-cnt" data-n="${x.v}">${x.v}</span><em>${esc(x.r)}</em></button>`).join('')}</div>
     <div class="cs-btns"><button onclick="profileOpen()">CARD &amp; COLLECTION ›</button><button onclick="gSheetClose();charGo('overview')">AREAS ›</button></div></div>`);
   csCount(); }
@@ -15664,7 +15689,7 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
   const PF=(R_().pf ||= {pins:[]}), FR=pfFrames(), fr=FR.find(f=>f.k===PF.frame)||FR[0], seg=Math.round(pct*16);
   gSheet(`<div class="pf pf2">
     <div class="pfc-wrap"><div class="pfc-aura" style="background:${fr.bg}"></div><div class="pfc"><img class="pfc-f" src="${cfImg('L','X')}" alt="">
-      <div class="pfc-nm"><b>${esc(ME.name||'Tega')}</b><em>LV ${lv}</em></div><div class="pfc-art">${av}</div><div class="pfc-ty">${esc(String(cur||titleOf(lv)).toUpperCase())}</div>
+      <div class="pfc-nm"><b>${esc(heroName())}</b><em>LV ${lv}</em></div><div class="pfc-art">${av}</div><div class="pfc-ty">${esc(String(cur||titleOf(lv)).toUpperCase())}</div>
       <div class="pfc-rb"><div class="pfc-xr"><span>XP</span><span>${lv>=MAXLVL?'max level':(hi-xp).toLocaleString()+' to LV '+(lv+1)}</span></div><div class="pfc-seg" role="progressbar" aria-valuenow="${Math.round(pct*100)}">${[...Array(16)].map((_,k)=>`<i class="${k<seg?'f':''}"></i>`).join('')}</div>
         <div class="pfc-st"><div><b>${dailyStreak()}</b>streak</div><div><b>${se.no||se.n}</b>season</div><div><b>${killed}</b>bosses</div></div></div>
       <div class="pfc-ft"><span>PLAYER CARD</span><span>${TODAY.slice(0,4)}</span></div></div></div>
@@ -15911,7 +15936,7 @@ function btSeen(B){ try { localStorage.setItem('tg.bt', JSON.stringify({w:B.w, h
 function btHealed(B){ try { const o=JSON.parse(localStorage.getItem('tg.bt')||'null'); return o&&o.w===B.w&&!B.dead&&B.hp>o.hp+.5?Math.round(B.hp-o.hp):0; } catch(e){ return 0; } }
 function fightStart(last){ pxNeed(); const B=wkBoss(); if (B.none) return wkFightOpen();
   const H=wkHand(B), x=B.NEW?1:chargeX(), d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, hN=(S.habits||[]).length||1, lv=levelFor(computeXP());
-  const L=last&&typeof last==='object'?last:null, heal=L?0:btHealed(B), vn=esc(vilShort(B)), me=esc(ME.name||'Tega'), all=H.reduce((a,c)=>a+Math.round(c.dmg*Math.min(RULES.cap,cardFade(c.d)*x*gCardX(c.st)*wlCardX()*(c.st===B.st?RULES.weak:1))*(c.armor?0:B.broken?RULES.brokenX:1)),0);
+  const L=last&&typeof last==='object'?last:null, heal=L?0:btHealed(B), vn=esc(vilShort(B)), me=esc(heroName()), all=H.reduce((a,c)=>a+Math.round(c.dmg*Math.min(RULES.cap,cardFade(c.d)*x*gCardX(c.st)*wlCardX()*(c.st===B.st?RULES.weak:1))*(c.armor?0:B.broken?RULES.brokenX:1)),0);
   const msg=L&&L.killed?`${vn} is down! <g>+${B.bounty||RULES.wkXP} XP</g>, a chest and a trophy.`
     :L?`${L.tm?`<y>${L.tm>=1.5?'PERFECT':L.tm>=1.2?'GOOD':'MISS'}</y> · `:''}${me.toUpperCase()} played <y>${L.n>1?L.n+' cards':esc(String(L.c.l||'').slice(0,26))}</y>!${L.c&&B.NEW&&L.c.ty==='focus'?`<br><c>Focused!</c> Next Attack +${50*(B.primed||0)}%.`:L.c&&B.NEW&&L.c.ty==='rest'?'<br><c>Rested.</c> No heal tonight or tomorrow.':L.c&&L.c.armor?'<br><c>Armor cracked!</c>':L.weak?'<br><g>It’s super effective!</g>':L.crit?`<br><y>${(()=>{ try { return L.c&&gLegCrit(L.c)?'★ '+esc(gearSet(L.c.area).leg.n)+'! ':''; } catch(e){ return ''; } })()}Critical hit!</y>`:''}`
     :B.dead?`${vn} is beaten. Next villain Monday.`
@@ -15941,7 +15966,7 @@ function vsHtml(B, play){ const lv=levelFor(computeXP()), sky=meSky(), n=wkHand(
     <div class="vs-foe ${pxc(ar)}">${ar==='arena_forest'?[20,45,70,88].map((l,i)=>`<i class="bt-leaf" style="left:${l}%;animation-delay:${i*1.4}s"></i>`).join(''):''}</div>
     <i class="vs-seam"></i><i class="vs-rays"></i><b class="vs-vs">VS</b>
     <div class="vs-pic">${meArt(104)}</div>
-    <div class="vs-np me"><b>${esc((ME.name||'Tega').toUpperCase())}</b><span>${esc(String(titleNow()||titleOf(lv)).toUpperCase())} · LV${lv}</span></div>
+    <div class="vs-np me"><b>${esc(heroName().toUpperCase())}</b><span>${esc(String(titleNow()||titleOf(lv)).toUpperCase())} · LV${lv}</span></div>
     <div class="vs-boss">${btBoss(B)}</div>
     <div class="vs-np foe"><b>${esc(String(B.n||'').toUpperCase())}</b><span>${esc(String(B.t||'').toUpperCase())}</span><i class="vs-hp"><u style="width:${Math.max(B.dead?0:1,Math.round(B.pct*100))}%"></u></i></div>
     <span class="vs-go">${B.dead?'BEATEN ✓':`FIGHT ▶${n?` · ${n}`:''}`}</span></div>`; }
@@ -15963,7 +15988,7 @@ function yearBoss(y){ y=y||yearOf(); return rpgC('yb:'+y,()=>{ const Y=(S.years|
 function yearBossXP(){ return Object.keys(R_().yboss||{}).length*RULES.yrXP; }
 function yearFight(last){ const Y=yearBoss(), P=((R_().yplay||{})[Y.y])||{}, H=Y.deck.filter(c=>!P[c.id]), need=Math.max(1,Y.need), qs=[1,2,3,4].map(i=>Y.y+'-Q'+i), seals=qs.filter(q=>{ try { return seasonBoss(q).dead; } catch(e){ return false; } });
   const al=seals.map(q=>({k:SEASON_SK[+q.slice(-1)], n:String(SEASON_BOSS[+q.slice(-1)].n).replace(/^The /,'')})), close=(+Y.y+1)+'-'+RULES.yearWin[1];
-  const msg=last?`${esc((ME.name||'Tega').toUpperCase())} played <y>${last>1?last+' cards':'a card'}</y>! −${last}`:Y.dead?`The Old Year is beaten. ${Y.y} Conqueror.`
+  const msg=last?`${esc(heroName().toUpperCase())} played <y>${last>1?last+' cards':'a card'}</y>! −${last}`:Y.dead?`The Old Year is beaten. ${Y.y} Conqueror.`
     :Y.open?`The Old Year counts the sands. <y>${Y.hp}</y> card${Y.hp===1?'':'s'} to win.`:`Showdown opens <y>${esc(nice(Y.opens))}</y>. Build the deck all year.`;
   const cards=H.map(c=>{ const sq=/^sq-/.test(c.id), ms=/^ms-/.test(c.id), k=sq?SEASON_SK[+c.id.split('-Q')[1]?.[0]]:''; return {r:sq?3:ms?2:3, art:(sq&&bigStill(k))||(PXW.cart_main||{}).src, p:1, name:c.text.replace(/ · Q\d$/,''), txt:sq?'season kill':ms?'milestone':'yearly goal', plate:sq?'ALLY':ms?'MILESTONE':'GOAL', act:`yearPlay('${esc(c.id)}')`}; });
   bigArena({c:Y.c, ar:'arena_night', last, empty:'Season kills, yearly goals and milestones become cards.', open:Y.open&&!Y.dead,
@@ -17105,7 +17130,7 @@ const CAMP=(()=>{
       if (due){ const b=cv(10,10), q=b.getContext('2d'); btn(q,0,0,10,10,'#e8344c',2); t3(q,'!',4,2,'#fff'); place(b,124,(372-L.height*2.2)/S-8|0,'z-keepb').onclick=()=>storyOpen(); } } } catch(e){}
     // top bar: level, name + XP, gold, quick add, settings
     const top=cv(187,24), t=top.getContext('2d');
-    btn(t,22,3,70,18,PAL.plum); const nm=String(ME.name||'Tega').toUpperCase().slice(0,10); t5(t,nm,28,5,'#fff',OUT); px(t,28,14,58,4,OUT); px(t,29,15,56,2,'#1a1028'); px(t,29,15,Math.round(56*pct),2,'#6aa8ff'); px(t,29,15,Math.round(56*pct),1,'#a8d0ff');
+    btn(t,22,3,70,18,PAL.plum); const nm=heroName().toUpperCase().slice(0,10); t5(t,nm,28,5,'#fff',OUT); px(t,28,14,58,4,OUT); px(t,29,15,56,2,'#1a1028'); px(t,29,15,Math.round(56*pct),2,'#6aa8ff'); px(t,29,15,Math.round(56*pct),1,'#a8d0ff');
     px(t,1,0,22,20,OUT); px(t,0,1,24,18,OUT); for (let y=0;y<6;y++) px(t,2+y,18+y,20-2*y,1,OUT); for (let y=1;y<19;y++) px(t,1,y,22,1,y<4?'#8ac0ff':'#3a7ad8'); for (let y=0;y<5;y++) px(t,3+y,19+y,18-2*y,1,'#2a5ab8'); const ls=String(lv); t5(t,ls,12-(w5(ls)/2|0),7,'#fff',OUT);
     btn(t,100,3,56,18,PAL.plum); if (A.ic_coin) t.drawImage(await load(A.ic_coin),0,0,32,32,102,4,16,16); const gs=gold>=10000?Math.round(gold/1000)+'K':gold.toLocaleString('en-US'); t5(t,gs,120,8,'#ffe08a',OUT);
     btn(t,158,3,12,18,'#3fbf5f',2); px(t,163,7,2,8,'#fff'); px(t,160,10,8,2,'#fff');
@@ -17294,7 +17319,7 @@ const MAPZ=(()=>{
   const host=(id,h)=>{ const H=document.getElementById(id); if (!H) return null; H.innerHTML=''; const hh=sceneH(h), k=hh/(h*K().S); el=document.createElement('div'); el.className='cz'; el.style.transform=`scale(${k})`; el.style.left=Math.max(0,(innerWidth-390*k)/2|0)+'px';   /* b428: on a short phone the scene shrinks (centred) so the page still starts on screen */ H.style.height=hh+'px'; H.appendChild(el); return H; };
   const art=k=>(window.PXC||{})[k]||(window.PXK||{})[k];
   async function topBar(){ const root=el; const {cv,btn,px,t5,PAL,OUT,load}=K(), A=window.PXC||{}, lv=levelFor(computeXP()), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:Math.max(0,Math.min(1,(computeXP()-lo)/Math.max(1,hi-lo))), gold=(()=>{ try { return goldNow(); } catch(e){ return 0; } })();
-    const top=cv(187,24), t=top.getContext('2d'); btn(t,22,3,70,18,PAL.plum); t5(t,String(ME.name||'Tega').toUpperCase().slice(0,10),28,5,'#fff',OUT); px(t,28,14,58,4,OUT); px(t,29,15,56,2,'#1a1028'); px(t,29,15,Math.round(56*pct),2,'#6aa8ff');
+    const top=cv(187,24), t=top.getContext('2d'); btn(t,22,3,70,18,PAL.plum); t5(t,heroName().toUpperCase().slice(0,10),28,5,'#fff',OUT); px(t,28,14,58,4,OUT); px(t,29,15,56,2,'#1a1028'); px(t,29,15,Math.round(56*pct),2,'#6aa8ff');
     px(t,1,0,22,20,OUT); px(t,0,1,24,18,OUT); for (let y=0;y<6;y++) px(t,2+y,18+y,20-2*y,1,OUT); for (let y=1;y<19;y++) px(t,1,y,22,1,y<4?'#8ac0ff':'#3a7ad8'); for (let y=0;y<5;y++) px(t,3+y,19+y,18-2*y,1,'#2a5ab8'); const ls=String(lv); t5(t,ls,12-(K().w5(ls)/2|0),7,'#fff',OUT);
     btn(t,100,3,56,18,PAL.plum); if (A.ic_coin) t.drawImage(await load(A.ic_coin),0,0,32,32,102,4,16,16); t5(t,gold>=10000?Math.round(gold/1000)+'K':gold.toLocaleString('en-US'),120,8,'#ffe08a',OUT);
     btn(t,158,3,12,18,'#3fbf5f',2); px(t,163,7,2,8,'#fff'); px(t,160,10,8,2,'#fff'); btn(t,171,3,16,18,PAL.plum); ['..#.#..','.#####.','##...##','.#.#.#.','##...##','.#####.','..#.#..'].forEach((r,y)=>[...r].forEach((ch,x)=>{ if (ch==='#') px(t,175+x,7+y,1,1,'#d8d0e8'); }));
@@ -17672,6 +17697,39 @@ function mirrorPick(i,c){ const it=mirrorItems()[i]; if (!it) return; (story().m
 function mirrorShow(){ let days=0; for (let i=0;i<7;i++) if (actionsIn(addDays(TODAY,-i),addDays(TODAY,-i)).length) days++;
   if (days<2) return toast('The door stays shut in a hard stretch. Come back after a few good days.');
   const L=mirrorItems(); gSheet(`<div class="mh"><h2 class="mh-t">THE MIRROR HALL</h2><p class="mh-p">A figure made of cold light stands where you do. Each lantern here is something from your years.</p>${L.length?L.map((x,i)=>`<section class="mh-l"><b>${esc(x.t)}</b><p>${esc(x.s)}</p><div class="mh-b"><button class="mh-r" onclick="mirrorPick(${i},'r')">RELIGHT</button><button class="mh-s" onclick="mirrorPick(${i},'l')">LET IT REST</button><button class="mh-n" onclick="mirrorPick(${i},'n')">NOT YET</button></div></section>`).join(''):'<p class="mh-p">Every lantern here is lit or resting.</p>'}</div>`); }
+
+/* b442 (App Store, phase 2): a new player plays first and sets up through four first-day quests, in the Keeper's voice.
+   Players who already have days (you) never see them. +10 XP each, counted from S.setup.q like every other XP source. */
+const SETUP_XP=10, HERO_LOOKS=['town0','town1','town2','town3','town4','town5'];
+function heroName(){ return String((S.me&&S.me.name)||ME.name||'Tega'); }
+function setupHistory(){ let xp=0; try { xp=computeXP0() - Object.keys((S.setup&&S.setup.q)||{}).length*SETUP_XP; } catch(e){}
+  return Object.keys(S.days||{}).length>=3 || !!S.hadSeed || (S.wins||[]).length>=3 || Object.keys(S.weeks||{}).length>=2 || xp>=150; }   // any real history = an established player
+function setupState(){ return S.setup || {q:{}}; }   // nothing is saved until a quest is done, so an empty start-up state never marks anyone as new
+function setupQuests(){ const st=setupState(), q=st.q||{}, lit=Object.values(S.days||{}).some(d=>(d.top3||[]).some(x=>x.done)||Object.values(d.habits||{}).some(Boolean)), goal=((S.quarters||{})[THIS_Q]?.objectives||[]).length>0;
+  return [
+    {k:'name', t:'Tell the Keeper your name', done:!!q.name, go:'setupName()'},
+    {k:'look', t:'Choose your look at the fire', done:!!q.look, go:'setupLook()'},
+    {k:'lit', t:'Light your first lantern: tick one card today', done:!!q.lit||lit, go:'setupLit()'},
+    {k:'goal', t:'Set your first goal for this season', done:!!q.goal||goal, go:"go('quarter');qAdd=true;render()"} ]; }
+function setupMark(k){ const st=(S.setup ||= {q:{}}); st.q ||= {}; if (st.q[k]) return; st.q[k]=TODAY; commit({skipXp:false}); toast(`+${SETUP_XP} XP · the Keeper nods`); }
+function setupCard(){ if (!dbReady) return ''; const st=setupState(); if (st.done || (!S.setup && setupHistory()) || Object.keys(S.days||{}).length>=3) return ''; const Q=setupQuests();
+  if (S.setup) for (const x of Q) if (x.done && !S.setup.q[x.k]) { S.setup.q[x.k]=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); }   // ticked by playing, once they've started
+  const n=Q.filter(x=>x.done).length; if (n===Q.length && S.setup){ S.setup.done=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); return ''; }
+  return `<section class="card sec su-c" aria-label="First-day quests"><div class="su-h"><b>FIRST-DAY QUESTS</b><span>${n} of ${Q.length}</span></div>
+    ${Q.map(x=>x.done?`<div class="su-q su-done"><i aria-hidden="true">✓</i>${esc(x.t)}</div>`:`<button class="su-q su-go" onclick="${x.go}"><i aria-hidden="true"></i>${esc(x.t)}<em>GO</em></button>`).join('')}
+    <p class="su-p">Everything else works already: log a day, fight tonight’s villain, open the Map.</p></section>`; }
+function setupName(){ gSheet(`<div class="su-s"><p class="su-say">“A new lamplighter. The fire likes you. What do they call you?”<small>THE KEEPER</small></p>
+  <label for="su-n">Your name</label><input id="su-n" maxlength="18" autocomplete="nickname" value="${esc((S.me&&S.me.name)||'')}" placeholder="Your name">
+  <button class="btn su-ok" onclick="setupNameSave()">THAT’S ME</button></div>`); setTimeout(()=>{ try { document.getElementById('su-n').focus(); } catch(e){} },300); }
+function setupNameSave(){ const v=(document.getElementById('su-n')?.value||'').trim().slice(0,18); if (!v) return toast('The Keeper waits for a name.'); (S.me ||= {}).name=v; gSheetClose(); setupMark('name'); }
+function lookFrame(L){ const s=PXW[L+'_se_walk']; if (!s) return ''; const n=s.n||1, w=s.w||48, h=s.h||48; return `<span class="su-lk-i" style="background-image:url('${s.src}');background-size:${n*100}% 100%;aspect-ratio:${w}/${h}" aria-hidden="true"></span>`; }
+function setupLook(){ const cur=(S.me&&S.me.look)||'town0'; gSheet(`<div class="su-s"><p class="su-say">“Look into the fire. Who looks back?”<small>THE KEEPER</small></p>
+  <div class="su-lk" role="radiogroup" aria-label="Your look">${HERO_LOOKS.filter(L=>PXW[L+'_se_walk']).map((L,i)=>`<button role="radio" aria-checked="${L===cur}" aria-label="Look ${i+1}" class="${L===cur?'on':''}" onclick="setupLookPick('${L}')">${lookFrame(L)}</button>`).join('')}</div>
+  <button class="btn su-ok" onclick="gSheetClose();setupMark('look')">KEEP THIS LOOK</button></div>`); }
+function setupLookPick(L){ if (!HERO_LOOKS.includes(L)) return; (S.me ||= {}).look=L; lookApply(); S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setupLook(); }
+function lookApply(){ const L=S.me&&S.me.look, s=L&&PXW[L+'_se_walk']; if (!s) return; const town=HERO_LOOKS.some(x=>PXW.me_walk===PXW[x+'_se_walk']) || (PXW.me_walk && PXW.me_walk.src===PXW.town0_se_walk?.src); if (!town) return;   // your own sprites always win
+  if (PXW.me_walk===s) return; PXW.me_walk=s; PXW.me_side=Object.assign({}, s, {n:1}); _mVer++; }
+function setupLit(){ toast('“Tick any card in TODAY below. One small flame is enough.” — the Keeper'); try { document.querySelector('.camp-today, .td-cards, #view')?.scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){} }
 /* ===================== b425: redesign stage 6 — Market and Hall as places. Each opens with its painted room (the approved mocks): the same top bar
    as Camp, the place's tabs, and the things you came for up front — Market: your next real reward and six rewards you can buy; Hall: your best card,
    title and banners on display, and your cards. The full shop and trophy room continue below. ===================== */

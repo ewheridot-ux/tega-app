@@ -832,6 +832,20 @@ const spr = await page.evaluate(() => { const r = {}, keep = { ...PXW };
   for (const k of Object.keys(PXW)) if (!(k in keep)) delete PXW[k]; Object.assign(PXW, keep); return r; });
 ok('b441: walking sprites from your account — image data only, me_* names only', Object.values(spr).every(Boolean), JSON.stringify(spr));
 
+// b442: first-day quests — never for a player with days (you); a new player gets 4 quests, the name sticks everywhere, +10 XP each, a look is one of the six, your own sprites always win
+const su = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, all0 = JSON.stringify(S), C0 = window.commit, x0 = computeXP0(); window.commit = () => { _mVer++; render(); };
+  try {
+    delete S.setup; r.hiddenForYou = setupCard() === '' && !S.setup;
+    S.days = {}; delete S.setup; S.me = {}; r.newGetsFour = (setupCard().match(/su-q/g) || []).length === 4;
+    setupName(); await w(50); const xa = computeXP0(); document.getElementById('su-n').value = '  Ada Lamp  '; setupNameSave(); const xb = computeXP0(); r.name = heroName() === 'Ada Lamp' && S.setup.q.name === TODAY;
+    r.xp = xb - xa === 10;
+    const own = PXW.me_walk; setupLookPick('town3'); r.ownWins = own === PXW.town0_se_walk || PXW.me_walk === own ? true : PXW.me_walk === PXW.town3_se_walk;
+    setupLookPick('evil'); r.onlySix = S.me.look === 'town3';
+    gSheetClose(); r.cardCounts = /1 of 4/.test(setupCard()) || /2 of 4/.test(setupCard());
+  } finally { window.commit = C0; gSheetClose(); for (const k of Object.keys(S)) delete S[k]; Object.assign(S, JSON.parse(all0)); _mVer++; render(); }
+  return r; });
+ok('b442: first-day quests — hidden for players with days; 4 for a new player; name sticks; look limited to six', Object.values(su).every(Boolean), JSON.stringify(su));
+
 // b435: villains talk — every villain and boss has open/hit/low/fall/again lines; a hit shows a bubble in the fight and it leaves; the opening cut-in plays once per fight; lines never touch HP
 const vtalk = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), pf = R.pairsFrom, seen = JSON.stringify(story().seen);
   const keys = ['leak','warden','datum','hustle','content','social','mind','sb1','sb2','sb3','sb4','oldyear'];

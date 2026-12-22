@@ -89,7 +89,7 @@ const CAMP=(()=>{
       if (due){ const b=cv(10,10), q=b.getContext('2d'); btn(q,0,0,10,10,'#e8344c',2); t3(q,'!',4,2,'#fff'); place(b,124,(372-L.height*2.2)/S-8|0,'z-keepb').onclick=()=>storyOpen(); } } } catch(e){}
     // top bar: level, name + XP, gold, quick add, settings
     const top=cv(187,24), t=top.getContext('2d');
-    btn(t,22,3,70,18,PAL.plum); const nm=String(ME.name||'Tega').toUpperCase().slice(0,10); t5(t,nm,28,5,'#fff',OUT); px(t,28,14,58,4,OUT); px(t,29,15,56,2,'#1a1028'); px(t,29,15,Math.round(56*pct),2,'#6aa8ff'); px(t,29,15,Math.round(56*pct),1,'#a8d0ff');
+    btn(t,22,3,70,18,PAL.plum); const nm=heroName().toUpperCase().slice(0,10); t5(t,nm,28,5,'#fff',OUT); px(t,28,14,58,4,OUT); px(t,29,15,56,2,'#1a1028'); px(t,29,15,Math.round(56*pct),2,'#6aa8ff'); px(t,29,15,Math.round(56*pct),1,'#a8d0ff');
     px(t,1,0,22,20,OUT); px(t,0,1,24,18,OUT); for (let y=0;y<6;y++) px(t,2+y,18+y,20-2*y,1,OUT); for (let y=1;y<19;y++) px(t,1,y,22,1,y<4?'#8ac0ff':'#3a7ad8'); for (let y=0;y<5;y++) px(t,3+y,19+y,18-2*y,1,'#2a5ab8'); const ls=String(lv); t5(t,ls,12-(w5(ls)/2|0),7,'#fff',OUT);
     btn(t,100,3,56,18,PAL.plum); if (A.ic_coin) t.drawImage(await load(A.ic_coin),0,0,32,32,102,4,16,16); const gs=gold>=10000?Math.round(gold/1000)+'K':gold.toLocaleString('en-US'); t5(t,gs,120,8,'#ffe08a',OUT);
     btn(t,158,3,12,18,'#3fbf5f',2); px(t,163,7,2,8,'#fff'); px(t,160,10,8,2,'#fff');

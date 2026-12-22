@@ -37,7 +37,7 @@ function vCity(){ const D=hqData(), CY=hqCity(D), B=cityBosses(), Q=questLogData
     box.innerHTML=cityMarks(D,B,Q); },60);
   const PIC={shop:'hd_place_shop',vault:'hd_place_vault',titles:'hd_place_titles',season:'hd_place_season'}, W=(()=>{ try { return wkBoss(); } catch(e){ return {none:1}; } })(), SB=seasonBoss(), Y=yearBoss(), n=+THIS_Q.slice(-1);
   const bc=(art,nm,tag,p,foot,act,c)=>`<button class="wa-b" style="--c:${c}" onclick="${act}">${art?`<img src="${art}" alt="">`:''}<b>${esc(nm)}</b><small>${tag}</small><i><u style="width:${Math.max(0,Math.min(100,Math.round(p*100)))}%"></u></i><em>${foot}</em></button>`;
-  return `<div class="card sec cy-card wa td1"><div class="wa-hd"><b class="wa-n">${esc((ME.name||'Tega').toUpperCase())} CITY</b><span class="wa-s">${esc(String(CY.eraName).toUpperCase())} · YEAR ${CY.year} OF 5</span></div>
+  return `<div class="card sec cy-card wa td1"><div class="wa-hd"><b class="wa-n">${esc(heroName().toUpperCase())} CITY</b><span class="wa-s">${esc(String(CY.eraName).toUpperCase())} · YEAR ${CY.year} OF 5</span></div>
     <div class="cy-wrap">${hqLive()}<div id="cy-mk" class="cy-mk"></div></div>
     <div class="cy-pls wa-pls">${Object.entries(HQ_PLACE).map(([k,pl])=>{ const c=k==='vault'?chestsWaiting().length:0, P=hqK(String(PIC[k]||'').replace(/^hd_/,'')); return `<button class="cy-pi" onclick="hqPlaceFlash('${k}');${pl.go}">${P&&PXT[P]?`<img src="${PXT[P].src}" alt="">`:`<span>${k==='season'?season().ic:pl.ic}</span>`}<b>${esc(pl.n.toUpperCase())}</b>${c?`<i>${c}</i>`:''}</button>`; }).join('')}</div>
     </div>

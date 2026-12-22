@@ -158,10 +158,10 @@ function statSheetOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv)
   /* b374: flashier — flash-in, light rays behind you, chunky name, power level, radar that bursts out with stat icons, tiles that slam in, numbers that count up */
   gSheet(`<div class="cs cs2 cs3 cs4 td1">
     <div class="cs-hero" style="${bg}"><div class="cs-rays" aria-hidden="true"></div><div class="cs-pic hud-pic fr-${frTier(lv)}">${av}</div>
-      <div class="cs-id"><b class="cs-n" data-t="${esc((ME.name||'Tega').toUpperCase())}">${esc((ME.name||'Tega').toUpperCase())}</b><span class="cs-t">${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</span>
+      <div class="cs-id"><b class="cs-n" data-t="${esc(heroName().toUpperCase())}">${esc(heroName().toUpperCase())}</b><span class="cs-t">${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</span>
         <div class="cs-lvr"><span class="cs-gem"><small>LV</small><b class="num">${lv}</b></span><span class="cs-xpw"><i class="cs-xp"><u style="width:${Math.round(pct*100)}%"></u></i><small class="num">${lv>=MAXLVL?'MAX LEVEL':`${(hi-xp).toLocaleString()} XP TO LV ${lv+1}`}</small></span></div></div>
 </div>
-    <div class="cs-say" role="button" onclick="sageNext()" data-hold="sage:${SAGE.indexOf(q)}"><small>${esc((ME.name||'Tega').toUpperCase())} SAYS</small><p id="quip">${sageHtml(q)}</p><i>▼</i></div>
+    <div class="cs-say" role="button" onclick="sageNext()" data-hold="sage:${SAGE.indexOf(q)}"><small>${esc(heroName().toUpperCase())} SAYS</small><p id="quip">${sageHtml(q)}</p><i>▼</i></div>
     <div class="cs-sts cs-areas">${V.map((x,i)=>`<button class="cs-s" style="--i:${i};--c:${x.c}" onclick="gSheetClose();areaOpen('${x.a}')"><b>${esc(x.k)}</b><span class="num cs-cnt" data-n="${x.v}">${x.v}</span><em>${esc(x.r)}</em></button>`).join('')}</div>
     <div class="cs-btns"><button onclick="profileOpen()">CARD &amp; COLLECTION ›</button><button onclick="gSheetClose();charGo('overview')">AREAS ›</button></div></div>`);
   csCount(); }
@@ -178,7 +178,7 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
   const PF=(R_().pf ||= {pins:[]}), FR=pfFrames(), fr=FR.find(f=>f.k===PF.frame)||FR[0], seg=Math.round(pct*16);
   gSheet(`<div class="pf pf2">
     <div class="pfc-wrap"><div class="pfc-aura" style="background:${fr.bg}"></div><div class="pfc"><img class="pfc-f" src="${cfImg('L','X')}" alt="">
-      <div class="pfc-nm"><b>${esc(ME.name||'Tega')}</b><em>LV ${lv}</em></div><div class="pfc-art">${av}</div><div class="pfc-ty">${esc(String(cur||titleOf(lv)).toUpperCase())}</div>
+      <div class="pfc-nm"><b>${esc(heroName())}</b><em>LV ${lv}</em></div><div class="pfc-art">${av}</div><div class="pfc-ty">${esc(String(cur||titleOf(lv)).toUpperCase())}</div>
       <div class="pfc-rb"><div class="pfc-xr"><span>XP</span><span>${lv>=MAXLVL?'max level':(hi-xp).toLocaleString()+' to LV '+(lv+1)}</span></div><div class="pfc-seg" role="progressbar" aria-valuenow="${Math.round(pct*100)}">${[...Array(16)].map((_,k)=>`<i class="${k<seg?'f':''}"></i>`).join('')}</div>
         <div class="pfc-st"><div><b>${dailyStreak()}</b>streak</div><div><b>${se.no||se.n}</b>season</div><div><b>${killed}</b>bosses</div></div></div>
       <div class="pfc-ft"><span>PLAYER CARD</span><span>${TODAY.slice(0,4)}</span></div></div></div>

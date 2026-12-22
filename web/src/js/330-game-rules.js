@@ -201,7 +201,7 @@ function btSeen(B){ try { localStorage.setItem('tg.bt', JSON.stringify({w:B.w, h
 function btHealed(B){ try { const o=JSON.parse(localStorage.getItem('tg.bt')||'null'); return o&&o.w===B.w&&!B.dead&&B.hp>o.hp+.5?Math.round(B.hp-o.hp):0; } catch(e){ return 0; } }
 function fightStart(last){ pxNeed(); const B=wkBoss(); if (B.none) return wkFightOpen();
   const H=wkHand(B), x=B.NEW?1:chargeX(), d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, hN=(S.habits||[]).length||1, lv=levelFor(computeXP());
-  const L=last&&typeof last==='object'?last:null, heal=L?0:btHealed(B), vn=esc(vilShort(B)), me=esc(ME.name||'Tega'), all=H.reduce((a,c)=>a+Math.round(c.dmg*Math.min(RULES.cap,cardFade(c.d)*x*gCardX(c.st)*wlCardX()*(c.st===B.st?RULES.weak:1))*(c.armor?0:B.broken?RULES.brokenX:1)),0);
+  const L=last&&typeof last==='object'?last:null, heal=L?0:btHealed(B), vn=esc(vilShort(B)), me=esc(heroName()), all=H.reduce((a,c)=>a+Math.round(c.dmg*Math.min(RULES.cap,cardFade(c.d)*x*gCardX(c.st)*wlCardX()*(c.st===B.st?RULES.weak:1))*(c.armor?0:B.broken?RULES.brokenX:1)),0);
   const msg=L&&L.killed?`${vn} is down! <g>+${B.bounty||RULES.wkXP} XP</g>, a chest and a trophy.`
     :L?`${L.tm?`<y>${L.tm>=1.5?'PERFECT':L.tm>=1.2?'GOOD':'MISS'}</y> · `:''}${me.toUpperCase()} played <y>${L.n>1?L.n+' cards':esc(String(L.c.l||'').slice(0,26))}</y>!${L.c&&B.NEW&&L.c.ty==='focus'?`<br><c>Focused!</c> Next Attack +${50*(B.primed||0)}%.`:L.c&&B.NEW&&L.c.ty==='rest'?'<br><c>Rested.</c> No heal tonight or tomorrow.':L.c&&L.c.armor?'<br><c>Armor cracked!</c>':L.weak?'<br><g>It’s super effective!</g>':L.crit?`<br><y>${(()=>{ try { return L.c&&gLegCrit(L.c)?'★ '+esc(gearSet(L.c.area).leg.n)+'! ':''; } catch(e){ return ''; } })()}Critical hit!</y>`:''}`
     :B.dead?`${vn} is beaten. Next villain Monday.`
@@ -231,7 +231,7 @@ function vsHtml(B, play){ const lv=levelFor(computeXP()), sky=meSky(), n=wkHand(
     <div class="vs-foe ${pxc(ar)}">${ar==='arena_forest'?[20,45,70,88].map((l,i)=>`<i class="bt-leaf" style="left:${l}%;animation-delay:${i*1.4}s"></i>`).join(''):''}</div>
     <i class="vs-seam"></i><i class="vs-rays"></i><b class="vs-vs">VS</b>
     <div class="vs-pic">${meArt(104)}</div>
-    <div class="vs-np me"><b>${esc((ME.name||'Tega').toUpperCase())}</b><span>${esc(String(titleNow()||titleOf(lv)).toUpperCase())} · LV${lv}</span></div>
+    <div class="vs-np me"><b>${esc(heroName().toUpperCase())}</b><span>${esc(String(titleNow()||titleOf(lv)).toUpperCase())} · LV${lv}</span></div>
     <div class="vs-boss">${btBoss(B)}</div>
     <div class="vs-np foe"><b>${esc(String(B.n||'').toUpperCase())}</b><span>${esc(String(B.t||'').toUpperCase())}</span><i class="vs-hp"><u style="width:${Math.max(B.dead?0:1,Math.round(B.pct*100))}%"></u></i></div>
     <span class="vs-go">${B.dead?'BEATEN ✓':`FIGHT ▶${n?` · ${n}`:''}`}</span></div>`; }
@@ -253,7 +253,7 @@ function yearBoss(y){ y=y||yearOf(); return rpgC('yb:'+y,()=>{ const Y=(S.years|
 function yearBossXP(){ return Object.keys(R_().yboss||{}).length*RULES.yrXP; }
 function yearFight(last){ const Y=yearBoss(), P=((R_().yplay||{})[Y.y])||{}, H=Y.deck.filter(c=>!P[c.id]), need=Math.max(1,Y.need), qs=[1,2,3,4].map(i=>Y.y+'-Q'+i), seals=qs.filter(q=>{ try { return seasonBoss(q).dead; } catch(e){ return false; } });
   const al=seals.map(q=>({k:SEASON_SK[+q.slice(-1)], n:String(SEASON_BOSS[+q.slice(-1)].n).replace(/^The /,'')})), close=(+Y.y+1)+'-'+RULES.yearWin[1];
-  const msg=last?`${esc((ME.name||'Tega').toUpperCase())} played <y>${last>1?last+' cards':'a card'}</y>! −${last}`:Y.dead?`The Old Year is beaten. ${Y.y} Conqueror.`
+  const msg=last?`${esc(heroName().toUpperCase())} played <y>${last>1?last+' cards':'a card'}</y>! −${last}`:Y.dead?`The Old Year is beaten. ${Y.y} Conqueror.`
     :Y.open?`The Old Year counts the sands. <y>${Y.hp}</y> card${Y.hp===1?'':'s'} to win.`:`Showdown opens <y>${esc(nice(Y.opens))}</y>. Build the deck all year.`;
   const cards=H.map(c=>{ const sq=/^sq-/.test(c.id), ms=/^ms-/.test(c.id), k=sq?SEASON_SK[+c.id.split('-Q')[1]?.[0]]:''; return {r:sq?3:ms?2:3, art:(sq&&bigStill(k))||(PXW.cart_main||{}).src, p:1, name:c.text.replace(/ · Q\d$/,''), txt:sq?'season kill':ms?'milestone':'yearly goal', plate:sq?'ALLY':ms?'MILESTONE':'GOAL', act:`yearPlay('${esc(c.id)}')`}; });
   bigArena({c:Y.c, ar:'arena_night', last, empty:'Season kills, yearly goals and milestones become cards.', open:Y.open&&!Y.dead,

@@ -26,7 +26,7 @@ function bigStill(k){ const sp=BOSS_SPR[k]||k, P=PXW[sp+'_still']; return P?P.sr
 /* b361: the hand always fits between the dialog and the buttons — card size comes from the room it has */
 window.addEventListener('resize',()=>{ try { btFit(); } catch(e){} });
 function btFit(){ const h=document.querySelector('#bt .bt-hand'); if (!h) return; h.style.removeProperty('--w'); const H=h.getBoundingClientRect().height, w=Math.max(52,Math.min(84,(innerWidth-44)/4,(H-32)/1.4)); h.style.setProperty('--w',w.toFixed(1)+'px'); }
-function bigArena(o){ pxNeed(); const d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, hN=(S.habits||[]).length||1, x=chargeX(), lv=levelFor(computeXP()), me=esc(ME.name||'Tega'), F=o.foe;
+function bigArena(o){ pxNeed(); const d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, hN=(S.habits||[]).length||1, x=chargeX(), lv=levelFor(computeXP()), me=esc(heroName()), F=o.foe;
   const card=c=>{ const L='CREL'[c.r]; return cfDress(`<span class="btc r-${L} ${pxc('card2_'+L)}">${c.art?`<img class="btc-a" src="${c.art}" alt="">`:''}<b class="btc-p num">${c.p}</b><span class="btc-n">${esc(c.name)}</span><span class="btc-d">${c.txt}</span><span class="btc-s">${c.plate}</span></span>`, L, null, 1); };
   const ALL=o.cards||[], MAXH=7, H=ALL.slice(0,ALL.length>MAXH?MAXH-1:MAXH), more=ALL.length-H.length, html=`<div class="bt big ${o.last?'hit':''}" style="--c:${o.c}">
     <div class="bt-ar ${pxc(PXW[o.ar]?o.ar:'arena_night')}"><div class="bt-stage">
@@ -48,7 +48,7 @@ function seasonFight(q, last){ q=q||(()=>{ const pq=quarterOf(addDays(TODAY,-14)
   const blk=SB.fight&&!SB.dead?sbBlock(q,D):null, isAlly=c=>/^wb-/.test(c.k.id), blocked=c=>blk&&((blk==='ALLY')===isAlly(c));   /* b416 */
   const ph=Math.min(MV.segs,1+Math.floor(used/need*MV.segs)), vn=esc(String(SB.n).replace(/^The /,'')), next=SB.krs.filter(k=>!krHit(k)).sort((a,b)=>(b.current/b.target)-(a.current/a.target))[0];
   const al=(()=>{ try { const [a,b]=qBounds(q); return wkKills(a<WEEKLY_START?WEEKLY_START:a, b).map(B=>({k:B.k, n:vilShort(B)})); } catch(e){ return []; } })();
-  const msg=last?`${esc((ME.name||'Tega').toUpperCase())} played <y>${last>1?last+' cards':'a card'}</y>! −${last}${sbHealNow?` · ${vn} <y>heals</y> +1!`:''}`
+  const msg=last?`${esc(heroName().toUpperCase())} played <y>${last>1?last+' cards':'a card'}</y>! −${last}${sbHealNow?` · ${vn} <y>heals</y> +1!`:''}`
     :SB.dead?`${vn} is beaten. Its card is in your collection.`:!SB.cards?`This season is scored by the numbers: <y>${SB.hits}/${SB.need}</y> key results.`
     :!SB.fight?`Showdown opens <y>${esc(nice(addDays(end,-6)))}</y>. Every key result you hit is a card.`
     :blk?`${vn} blocks your <y>${blk} cards</y> today. Back tomorrow.`:MV.heal&&R_().sbheal?.[q]===TODAY?`${vn} <y>heals</y>! +1 HP.`

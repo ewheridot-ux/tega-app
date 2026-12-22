@@ -52,7 +52,7 @@ function levelScene(lvl){ pxNeed(); sprPlay('levelup'); try { SFX.play('level');
   const top=STATS.map(([k])=>[k,Math.round(+statNow(k)||0)]).sort((a,b)=>b[1]-a[1]);
   m.className='lvs rw td1'; m.onclick=null; m.dataset.at=Date.now(); m.style.setProperty('--rc','#f5c542');
   m.innerHTML=`<div class="rw-in"><h2 class="rw-h">${lvl>=MAXLVL?'MAX LEVEL!':evo?'EVOLVED!':'LEVEL UP!'}</h2>
-    <div class="rw-c rw-lvc">${rwCard(3, `<span class="btc-a rw-me">${lvsAvatar(stage)}</span>`, (ME.name||'Tega').toUpperCase(), `<b class="rw-tt">${esc(String(titleOf(lvl)).toUpperCase())}</b><small>LV <span class="num">${lvl}</span> · ${top[0][0]} <span class="num">${top[0][1]}</span></small>`, '', 'rw-lv')}</div>
+    <div class="rw-c rw-lvc">${rwCard(3, `<span class="btc-a rw-me">${lvsAvatar(stage)}</span>`, heroName().toUpperCase(), `<b class="rw-tt">${esc(String(titleOf(lvl)).toUpperCase())}</b><small>LV <span class="num">${lvl}</span> · ${top[0][0]} <span class="num">${top[0][1]}</span></small>`, '', 'rw-lv')}</div>
     ${un.length?`<div class="rw-box rw-un">${un.join('')}</div>`:''}
     <p class="rw-q">${esc(pick(lvl>=MAXLVL?['there is no next level. you finished the game. log off.']:evo?['new form unlocked. don’t make it weird.','he evolved. the group chat is not ready.','character development. literally.']:['number went up. that’s the whole plot.','level '+lvl+'. act like you’ve been here before.','ok ok ok. we see you.','he’s him. slightly more than yesterday.'],lvl))}</p>
     <div class="rw-row">${evo&&!(S.evo||{})[stage]?`<button class="rw-go dk" onclick="document.getElementById('lvs').remove();openEvo(${stage})">EVOLVE</button>`:''}<button class="rw-go lvs-go" onclick="lvsClose()">CONTINUE ▶</button></div></div>`;
