@@ -1,0 +1,15 @@
+name: Retry when no Mac was free
+# b446: GitHub sometimes has no Mac to give; the job then ends with zero steps run. Try again (up to 8 times). Real failures are left alone.
+on:
+  workflow_run: { workflows: ["iPhone build → TestFlight"], types: [completed] }
+permissions: { actions: write }
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt < 8
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", RUN: "${{ github.event.workflow_run.id }}", REPO: "${{ github.repository }}" }
+        run: |
+          n=$(gh api "repos/$REPO/actions/runs/$RUN/jobs" -q '[.jobs[].steps | length] | add // 0')
+          latest=$(gh run list -R "$REPO" --workflow ios.yml -L 1 --json databaseId -q '.[0].databaseId')
+          if [ "$n" = "0" ] && [ "$latest" = "$RUN" ]; then sleep 600; gh run rerun "$RUN" -R "$REPO"; else echo "steps ran or a newer build exists: nothing to do"; fi

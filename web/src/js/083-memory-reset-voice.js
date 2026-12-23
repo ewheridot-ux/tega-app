@@ -204,7 +204,7 @@ function voiceCard(){
 const RARE_FROM='2026-10-05';
 const RARE_CH=['Send the one message you have been avoiding','Twenty minutes at the bench before anything else','Post something unpolished','Walk for thirty minutes with no phone','Clear the oldest quest on your list','Text someone you have not spoken to in a month','Put every tool on the bench back in its place'];
 function dayHash(k){ let h=7; for (let i=0;i<k.length;i++) h=(h*31+k.charCodeAt(i))>>>0; return h; }
-function rareDay(k){ if (k<RARE_FROM) return null; const h=dayHash(k)%9; if (h===0) return {type:'double'}; if (h===4) return {type:'challenge', text:RARE_CH[dayHash(k+'c')%RARE_CH.length]}; return null; }
+function rareDay(k){ if (k<RARE_FROM) return null; const h=dayHash(k)%9; if (h===0 && !honestOn(k)) return {type:'double'}; if (h===4) return {type:'challenge', text:RARE_CH[dayHash(k+'c')%RARE_CH.length]}; return null; }
 function rareXp(k, base){ const r=rareDay(k); if(!r) return 0; return r.type==='double' ? base : (S.days[k]?.rareDone ? 50 : 0); }
 function toggleRare(){ const d=ensureDay(TODAY); d.rareDone=!d.rareDone; commit(); if (d.rareDone) confetti(); }
 function rareBanner(){ const r=rareDay(TODAY); if(!r) return ''; const d=S.days[TODAY];

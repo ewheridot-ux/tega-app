@@ -16,14 +16,8 @@ list every screen it touches (see "Where each rule shows up") and update them al
 - Few words, phone-first, no number shown twice on a screen. Render and look before showing; fix overlaps and centring first.
 - Options must differ in structure, but EVERY option must already obey this page.
 
-## 2. Game rules (the designs must show these, never contradict them)
-- One action → one card, XP once. XP and level never drop; earned XP is never taken.
-- Villains per stat: STR Warden · DEX Golem · INT Spider · WIS Fog · CHA Hermit · LUCK Leak. Weekly villain = weakest stat. Season bosses Frost/Thorn/Sun/Reaper; year = the Old Year.
-- Weekly fight: hand of cards, timing hits (×1.5 / ×1.2 / ×1, never less), BLOCK on its turn, intents with the real action that stops them, bounty (grows, lost if it escapes).
-- Boss turn: Heal / Shield / Feast / Enrage + one signature move; touches the fight only.
-- Season/Year fight: boss fills the top, HP in phases (goals / seals), countdown + raid log, beaten villains become ally cards.
-- City: districts grow by tiers 1–5; area rank = the district's building tier. No combo. Money goals are quests, not bosses.
-- Out of the game: Ask Tega, Tega Plan, morning brief, financial plan; measurements one tap from Profile.
+## 2. Game rules
+Moved to `docs/rulebook.md` (b446). That page is the only one that counts; sections below about gear, trees, HP, buffs and timed hits are history.
 
 ## 3. Screens picked (layout)
 - Today (V1 HUD, b352): status card (portrait, segmented XP, buffs + ×mult, stats, week) → quest log in the gold dialog (Today / Week tabs) → dailies hotbar + wins → versus arena (plays once per new villain) → loot banner → calendar → bounties → stretch/learning. Top bar hides Lv on Today; a landed check shows only in the loot banner.

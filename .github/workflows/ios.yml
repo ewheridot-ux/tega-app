@@ -56,6 +56,7 @@ jobs:
           npm i --no-save --no-audit --no-fund playwright@1.48.2 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1
           CI=1 node tests/run.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
           node tests/fresh.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+          node tests/rules.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b446: one rulebook
           node tests/monkey.mjs --n 300 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b445: random taps, no glitches
           # b443: the App Store flavor must stay buildable, clean of personal data and playable from empty
           node scripts/flavor.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"

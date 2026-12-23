@@ -656,7 +656,7 @@ const tt = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ rpg
   const realMet = tMet; tMet = () => ({ ...realMet(), gym: 0 }); tLearn('grip'); r.needsDeed = T.log.length === n0;
   tMet = () => ({ ...realMet(), gym: 1e6, gymWeeks: 1e6, prs: 1e6, yoga: 1e6, active: 1e6 });
   tLearn('ironlungs'); r.needsTier = T.log.length === n0;   // tier 3 with nothing in the tree
-  const xpY0 = computeXP0(), dayY0 = rpgMult(y);
+  const hf0 = honestFrom(); R_().honestFrom = '9999-12-31'; _mVer++; const xpY0 = computeXP0(), dayY0 = rpgMult(y);
   tLearn('grip'); r.learned = tRank('grip') === 1 && tFree('BODY') === 39;
   r.todayOnly = rpgMult(y) === dayY0 && rpgFx(TODAY).some(f => f.id === 't_grip');   // yesterday's gym day isn't boosted retroactively
   tLearn('grip'); tLearn('grip'); r.maxed = tRank('grip') === 3 && tState('grip').cls === 'max';
@@ -920,11 +920,11 @@ const sea = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ rp
   const Q = S.quarters[THIS_Q] ||= { objectives: [] }; Q.objectives ||= []; const o = { id: 'tsea', track: 'fitness', text: 'test', krs: [{ id: 'k1', text: 'Gym 10', target: 10, current: 3, unit: '' }, { id: 'k2', text: 'Stretch 5', target: 5, current: 5, unit: '' }] };
   Q.objectives.push(o); const T = TT_(); T.relics = (T.relics || []).filter(x => !(x.q === THIS_Q && x.a === 'BODY'));
   const s0 = tSeason('BODY'); r.nodes = s0.nodes.length >= 2 && !s0.done; const f0 = tFree('BODY'), xp0 = computeXP0(), y = addDays(TODAY, -1);
-  S.days[TODAY] ||= day(TODAY); S.days[TODAY].habits.gym = true; S.days[y] ||= day(y); S.days[y].habits.gym = true; const my0 = rpgMult(y);
+  S.days[TODAY] ||= day(TODAY); S.days[TODAY].habits.gym = true; S.days[y] ||= day(y); S.days[y].habits.gym = true; const hf0 = honestFrom(); R_().honestFrom = '9999-12-31'; _mVer++; const my0 = rpgMult(y);
   for (const x of Q.objectives.filter(z => tTrackArea(z.track) === 'BODY')) for (const k of x.krs) k.current = Math.max(+k.current || 0, +k.target || 1), k.target ||= 1;
   commit({ skipXp: true }); r.relic = tRelics('BODY').filter(x => x.q === THIS_Q).length === 1 && tFree('BODY') === f0 + 1;
   commit({ skipXp: true }); r.once = tRelics('BODY').filter(x => x.q === THIS_Q).length === 1;
-  r.fx = rpgFx(TODAY).some(f => f.id.startsWith('t_relic_')) && rpgMult(y) === my0 && computeXP0() >= xp0;
+  r.fx = rpgFx(TODAY).some(f => f.id.startsWith('t_relic_')) && rpgMult(y) === my0 && computeXP0() >= xp0; R_().honestFrom = hf0; _mVer++; 
   r.panel = /Relic won/.test(tSeaHtml('BODY'));
   const K = JSON.parse(keep); S.rpg = K.rpg; S.quarters[THIS_Q] = K.q; S.wins = S.wins.slice(0, K.wins); commit({ skipXp: true }); go('today'); return r; });
 ok('season branch: KRs become nodes, all hit → one relic (+1 point, +5% XP from that day only), never twice', Object.values(sea).every(Boolean), JSON.stringify(sea));
@@ -1174,7 +1174,7 @@ ok('card depth: habit tiers, keywords with rules that fit the card, COMBO, count
 // b356: wellness — days off build Rested XP for the next active day (+15% a day, max 3), 3+ days off = welcome-back chest; gentle day = streak-safe, boss rests, one quest shown; HP 0–100 from sleep/energy/care/showing up, high HP adds 5% card power, never costs XP
 const b356 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSON.stringify({ well: R.well || null, days: [1, 2, 3].map(i => [addDays(TODAY, -i), S.days[addDays(TODAY, -i)] || null]), t: S.days[TODAY] || null, ch: R.chests });
   const x0 = computeXP(); R.well = { from: addDays(TODAY, -4) }; for (const i of [1, 2, 3]) delete S.days[addDays(TODAY, -i)]; day(TODAY).checkin = day(TODAY).checkin || { at: '08:00', feel: 2 }; _mVer++;
-  r.rested = wlRested(TODAY) === 3 && rpgFx(TODAY).some(f => f.id === 'rest' && Math.abs(f.m - .45) < .001);
+  { const hf0 = honestFrom(); R_().honestFrom = '9999-12-31'; _mVer++; r.rested = wlRested(TODAY) === 3 && rpgFx(TODAY).some(f => f.id === 'rest' && Math.abs(f.m - .45) < .001); R_().honestFrom = hf0; _mVer++; r.honest = !rpgFx(TODAY).length || hcOn(TODAY); }   // b446: from the day after this build, XP is the plain amount
   r.oldDays = wlRested(addDays(TODAY, -10)) === 0;
   const n0 = Object.keys(R.chests).length; wlComeback(); r.comeback = !!R.chests['cb:' + TODAY] && Object.keys(R.chests).length === n0 + 1; wlComeback(); r.once = Object.keys(R.chests).length === n0 + 1;
   const k = addDays(TODAY, -2); S.days[k] = { top3: [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }], habits: {}, gentle: 1 }; _mVer++; r.gentleActive = dayActive(k);
@@ -1485,8 +1485,8 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   ok('b407: adaptive villain, earned season tiers, daily clear = gold', Object.values(ec).every(Boolean), JSON.stringify(ec)); }
 // b404: SEASON WRAPPED (most-played card, biggest hit, villains, class mix, pick next season's focus: +10% for that class) + haptic hits by kind (light/medium/heavy/double/rumble, quiet silences)
 { const sw = await page.evaluate(async () => { const r = {}, D = swrData(THIS_Q); r.data = D.weeks > 0 && D.mix && SW_ST.every(s => D.mix[s] >= 0); swrOpen(THIS_Q); await new Promise(z => setTimeout(z, 100));
-  const m = document.getElementById('swr'); r.open = !!m && !!m.querySelector('.sw-cold'); swrNext(); r.title = !!m.querySelector('.sw-big') && !!m.querySelector('.sw-burst'); r.trophy = SW_MED.length === 4 && swrMedal(9)[1] === 'GOLD' && swrMedal(13)[1] === 'LEGEND'; let guard = 0; while (!m.querySelector('.sw-pk') && guard++ < 8) { swrI++; swrRender(); } r.pickSlide = !!m.querySelector('.sw-pk') && m.querySelectorAll('.sw-pk button').length === 6;
-  const R = R_(), nq = nextQ(THIS_Q), keep = JSON.stringify(R.sFocus || null); swrPick('INT'); await new Promise(z => setTimeout(z, 1300)); r.saved = (R.sFocus || {})[nq] === 'INT' && !!document.querySelector('#swr .sw-go') && !!document.querySelector('#swr .sw-fall'); r.focusOf = sFocusOf(qBounds(nq)[0]) === 'INT';
+  const m = document.getElementById('swr'); r.open = !!m && !!m.querySelector('.sw-cold'); swrNext(); r.title = !!m.querySelector('.sw-big') && !!m.querySelector('.sw-burst'); r.trophy = SW_MED.length === 4 && swrMedal(9)[1] === 'GOLD' && swrMedal(13)[1] === 'LEGEND'; let guard = 0; while (!m.querySelector('.sw-radar') && guard++ < 8) { swrI++; swrRender(); } r.types = m.querySelectorAll('.sw-radar .ax').length === 7; guard = 0; while (!m.querySelector('.sw-go') && guard++ < 8) { swrI++; swrRender(); } r.next = !!m.querySelector('.sw-go') && !!m.querySelector('.sw-fall') && !/[+]10%|STR|DEX/.test(m.innerText);
+  const R = R_(), nq = nextQ(THIS_Q), keep = JSON.stringify(R.sFocus || null); 
   const k = JSON.parse(keep); if (k) R.sFocus = k; else delete R.sFocus; swrClose(); r.closed = !document.getElementById('swr');
   const B = {hp: 50, armor: 0, armorLeft: 0, st: 'STR', NEW: true, k: 'leak', syn: {x: 1}}; r.hk = hapKind(B, {dead: true}, []) === 'kill' && hapKind({...B, armor: 3, armorLeft: 1}, {armorLeft: 0}, []) === 'break' && hapKind(B, {}, [{ty: 'focus'}]) === 'light' && hapKind(B, {}, [{ty: 'attack', st: 'DEX'}]) === 'medium' && hapKind(B, {}, [{ty: 'attack', st: 'STR'}]) === 'heavy';
   commit({skipXp: true}); return r; });

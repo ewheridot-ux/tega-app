@@ -1,7 +1,7 @@
 /* ===================== b349: the game — one rules table, an action stream, the weekly / season / yearly ladder =====================
    Every log in the app is an action with an area and a power (the action table below). XP is paid by the action itself (unchanged);
    the card is the action's second life: you play it against this week's villain. Money goals are money quests, not bosses. */
-const RULES={ dailyP:3, checkinP:2, closeP:2, winP:4, mainP:15, weeklyP:10, sideP:{S:5,M:15,B:40}, gymP:12, prP:5, deadlineP:10, castP:8, optP:10, jobP:35,
+const RULES={ bombP:25, dailyP:3, checkinP:2, closeP:2, winP:4, mainP:15, weeklyP:10, sideP:{S:5,M:15,B:40}, gymP:12, prP:5, deadlineP:10, castP:8, optP:10, jobP:35,
   hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, p3Hp:.36, finP:10, finAlly:6, healPct:.05, armorMax:8, brokenX:2, mainHp:1.1, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
 const YEAR_BOSS={n:'The Old Year', ic:'⌛', c:'#ffd36b', t:'Everything you said you would do'};
 function areaOfTrack(t){ const a=AREAS.find(x=>(x.tracks||[x.track]).includes(t)); return a?a.k:'MIND'; }

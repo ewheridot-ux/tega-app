@@ -21,7 +21,7 @@ async function year(p) {
   await page.goto('https://tega.test/app.html'); await page.waitForTimeout(2500);
   const res = await page.evaluate(p => {
     let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
-    const R = R_(); S.days = {}; S.weeks = {}; S.wins = []; S.quests = []; R.played = {}; R.chests = {}; R.loot = []; R.spent = []; R.armorFrom = '2027-W01'; R.econFrom = '2026-W52'; R.pairsFrom = '2027-W01'; R.leanFrom = '2027-01-01'; R.n3 = {};   // b419: the nightly turn and the lean game run all of 2027   // as on the phone: the cutover lands before the year, so every 2027 season is under the new rules R.looks = { own: [], back: 'classic', skin: '' };
+    const R = R_(); S.days = {}; S.weeks = {}; S.wins = []; S.quests = []; R.played = {}; R.chests = {}; R.loot = []; R.spent = []; R.armorFrom = '2027-W01'; R.econFrom = '2026-W52'; R.pairsFrom = '2027-W01'; R.leanFrom = '2027-01-01'; R.honestFrom = '2027-01-01'; R.n3 = {};   // b419: the nightly turn and the lean game run all of 2027   // as on the phone: the cutover lands before the year, so every 2027 season is under the new rules R.looks = { own: [], back: 'classic', skin: '' };
     try { G_().sessions = []; } catch (e) {}
     const habits = S.habits.map(h => h.id), months = [], bump = () => { window._mVer = (window._mVer || 0) + 1; };
     let d = '2027-01-01', wkSeen = new Set(), kills = 0, wks = 0;

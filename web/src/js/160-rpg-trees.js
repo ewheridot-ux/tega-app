@@ -4,6 +4,10 @@ const DEAD_S=['cancelled','released','declined','nobook'];
 /* b418: lean game — talents, stats, gear bonuses and classes stop counting from the day this build first runs (saved, so it never moves).
    Days before it keep exactly the XP they had; nothing already earned is taken back. */
 function leanFrom(){ const R=R_(); return R.leanFrom ||= addDays(TODAY,1); }
+/* b446: one rulebook. From this day XP is the plain amount: no buffs, debuffs, random or bought multipliers. Only a Hardcore week you chose doubles it.
+   Days before it keep every bonus they had. A new player starts under it. */
+function honestFrom(){ const R=R_(); return R.honestFrom ||= (S.fresh&&S.fresh>=TODAY?TODAY:addDays(TODAY,1)); }
+function honestOn(k){ return !!k && k>=honestFrom(); }
 function leanOn(k){ return !!k && k>=leanFrom(); }
 function R_(){ const R=(S.rpg ||= {}); R.pts ||= {}; R.cls ||= {}; R.hc ||= {}; R.chests ||= {}; R.loot ||= []; R.dream ||= []; R.wyrm ||= []; R.recipe ||= {}; return R; }
 function hashN(s){ let h=2166136261; for (const c of String(s)){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return h>>>0; }
@@ -363,7 +367,8 @@ function bondOf(p){ let i=0; while (i<BONDS.length-1 && (p.n||1)>=BONDS[i+1][0])
 function partyOn(k){ const P=(S.circle?.people||[]).filter(p=>bondOf(p).i>=2); if (!P.length) return false; let E=[]; try { E=socAll().filter(e=>e.d===k); } catch(e){} return E.some(e=>P.some(p=>(e.where+' '+e.name).toLowerCase().includes(p.name.toLowerCase()))); }
 
 /* ---------- buffs & debuffs ---------- */
-function rpgFx(k){ return rpgC('fx:'+k,()=>{ const F=[], P=perksOn(k), d=S.days[k]||{}, h=d.habits||{}, ago=n=>addDays(k,-n), add=o=>F.push(o);
+function rpgFx(k){ return rpgC('fx:'+k,()=>{ if (honestOn(k)) return hcOn(k)?[{id:'hc',ic:'💀',n:'Hardcore',b:1,m:1,t:'Double XP while the week stays clean'}]:[];
+  const F=[], P=perksOn(k), d=S.days[k]||{}, h=d.habits||{}, ago=n=>addDays(k,-n), add=o=>F.push(o);
   if (travelDay(k)||travelDay(ago(1))) add({id:'jet',ic:'✈️',n:'Jet-lagged',b:1,m:0,t:'Travel day — one habit keeps your streak'});
   if (jobDay(k)) add({id:'set',ic:'📸',n:'On Set',b:1,m:P.headliner?.2:.1,t:'Shoot day — streak is safe automatically'});
   const payN=P.fortune?3:1; if (S.money.checks.some(c=>c.got&&c.gotOn&&c.gotOn<=k&&c.gotOn>ago(payN))) add({id:'pay',ic:'💸',n:'Payday',b:1,m:.1,t:'A check landed'});

@@ -51,6 +51,7 @@ html body{background:#0b0710!important}
 #bt,.bt-full{background-color:#0b0710!important}
 #app #view .g-ex,#app #view :is(.bl-s,.infold,.ml,.vf-b2){border-color:#4a3466!important}#app #view .a-tagq{border-color:#ffbe3a!important;color:#ffbe3a!important;box-shadow:none!important;text-shadow:none!important;margin-right:8px!important}
 html body .bt.big .bt-int{top:calc(env(safe-area-inset-top) + 122px)!important}
+#bt.p3 :is(.bt-int,.bt-al,.bt-more,.bt-box,.bt-me,.bt-sh.me,.bt-dlg,.bt-hand,.bt-btns,.bt-fly,.bt-blk,.bt-shl){display:none!important}   /* the old fight never sits under the new one */
 /* what the scenes now say, said once */
 #app.on-camp #view :is(.pb-hd,.wb-boss,.sb-boss),#app[data-v="settings"] #view .st-hd{display:none!important}
 }

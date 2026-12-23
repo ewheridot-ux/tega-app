@@ -1,0 +1,66 @@
+# The rulebook
+
+This is the only place the game's rules are written. When a rule changes, change it here, in `rulesOpen` (How to Play) and in the code,
+in the same update. `node tests/rules.mjs` reads every screen and fails if one mentions a system that is out, or if the maths disagrees.
+Where the Game System Design doc, `decisions.md` or an old comment says something else, this page wins. The story lives in the Story Bible.
+
+## What you do
+1. **One real thing = one card + its XP, once.** Playing or losing a card never changes XP.
+2. **XP and level only go up.** XP is the plain amount: no buffs, debuffs, random or bought multipliers. The one exception is a Hardcore week you
+   chose on a Monday (double while it stays clean). Days before `honestFrom` keep the bonuses they were given.
+3. **Rest counts.** Good sleep and a rest day each give a Rest card; one rest day a week keeps the streak and the villain doesn't heal.
+   Three or more days away gives a welcome-back chest. A missed day takes nothing back.
+
+## Cards
+| Action | Power |
+|---|---|
+| Check-in, close the day | 2 |
+| Daily, slept well, rest day | 3 |
+| A win | 4 |
+| Personal record | 5 |
+| Weekly quest | 10 |
+| Workout | 12 |
+| Top 3 | 15 |
+| Side quest S / M / Boss | 5 / 15 / 40 |
+| Bomb card (Market, 350 gold, one a week) | 25 |
+
+- Rarity follows power: under 6 Common, 6-14 Rare, 15-29 Epic, 30+ Legendary. Never set by hand.
+- Seven types: Action, Rest, Money, Make, Social, Mind, Work. The area decides the type; rest is always Rest.
+- A card 3 or more days old plays at half. The bomb doesn't fade.
+
+## The night
+- One turn a night: draw 5 from this week's deck, play up to 3, hold 1 for tomorrow. Unplayed cards stay in the deck.
+- Hit = the played numbers added up × (1 + pairs). Pairs: Action + Rest, Make + Social, Money + Mind.
+- The villain shows tonight's move: **Heal** (5% of its HP overnight) or **Block** (your hit is halved). One card of its weak type stops it.
+
+## Villains
+| Villain | Arrives when you skip | Weak to |
+|---|---|---|
+| Iron Warden | training | Action |
+| Molten Golem | hands-on work | Make |
+| Someday Spider | study | Work |
+| The Fog | reflection | Mind |
+| Hermit King | people | Social |
+| The Leak | money care | Money |
+
+- One a week, Monday to Sunday night: the pattern most in your way over the last two weeks.
+- HP is sized to you: your best three cards a night over the last four weeks. After a win the next is 10% tougher, after an escape 15% easier.
+- Season boss: last week of the season; key results you hit hurt it. The Old Year: December 15 to January 14.
+
+## Sunday and relics
+- Your deck grows by choice: on Sunday add a card, upgrade one, or retire one.
+- Three relic slots, swapped on Sundays. Relics come from the season bosses, your yearly road, and levels 5, 10 and 15. None are sold.
+
+## What each reward is for
+| | From | For |
+|---|---|---|
+| XP | every real action, wins over villains | level |
+| Level | XP | card frames (5, 15, 30), relics (5, 10, 15), card looks (8) |
+| Area level | that area's actions | new Sunday cards for it |
+| Gold | villains, chests, season tiers | the Market: real rewards first, then looks, shields, a chest, a re-roll, a bomb |
+| Chests | villains, reviews, milestones | loot and clothes; clothes are looks only |
+| Season tiers | weeks played and villains beaten | the season track |
+
+## Out of the game
+Talent trees, stats, classes, gear bonuses, Forge, HP, buffs and debuffs, the Shadow, the old city, hand slots, daily charge, Double XP,
+timed hits, damage from worn titles. Fights from before the nightly turn keep the rules they were played under, so no past win changes.
