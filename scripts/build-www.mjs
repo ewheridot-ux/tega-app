@@ -29,13 +29,13 @@ fs.writeFileSync(path.join(www, 'index.html'), head + app + '</body></html>');
 fs.cpSync(path.join(web, 'art'), path.join(www, 'art'), { recursive: true });   // b366: sprite sheets load as their own files
 if (fs.existsSync(path.join(root, 'web/ex'))) fs.cpSync(path.join(root, 'web/ex'), path.join(www, 'ex'), { recursive: true });
 if (!PUB && fs.existsSync(path.join(root, 'web/rescue'))) fs.cpSync(path.join(root, 'web/rescue'), path.join(www, 'rescue'), { recursive: true });
-fs.cpSync(path.join(root, 'fonts'), path.join(www, 'fonts'), { recursive: true });
+fs.cpSync(path.join(root, 'fonts'), path.join(www, 'fonts'), { recursive: true }); fs.cpSync(path.join(web, 'fonts'), path.join(www, 'fonts'), { recursive: true });
 
 // one-time import bundle (the Claude version's data + files)
 const mig = path.join(root, 'migration');
 if (!PUB && fs.existsSync(mig)) {
   fs.cpSync(mig, path.join(www, 'migration'), { recursive: true });
-  fs.cpSync(path.join(root, 'fonts'), path.join(www, 'fonts'), { recursive: true });
+  fs.cpSync(path.join(root, 'fonts'), path.join(www, 'fonts'), { recursive: true }); fs.cpSync(path.join(web, 'fonts'), path.join(www, 'fonts'), { recursive: true });
   const assets = JSON.parse(fs.readFileSync(path.join(mig, 'assets.json'), 'utf8'));
   const docs = fs.readdirSync(path.join(mig, 'db/okr')).filter(f => f.endsWith('.json')).map(f => 'okr/' + f.replace(/\.json$/, ''));
   fs.writeFileSync(path.join(www, 'migration/manifest.json'), JSON.stringify({ assets, docs }));

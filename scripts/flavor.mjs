@@ -58,7 +58,7 @@ js = items.filter(it => live.has(it)).map(it => it.kind ? `${it.kind} ${it.text}
 new Function(js);   // must still parse
 const page = brand(html.slice(0, a)) + '/*public build*/\n' + js.replace(/<\/script/gi, '<\\/script') + brand(html.slice(z));
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, 'app.html'), page);
-for (const d of ['art', 'ex']) fs.cpSync(path.join(root, 'web', d), path.join(OUT, d), { recursive: true });
+for (const d of ['art', 'ex', 'fonts']) fs.cpSync(path.join(root, 'web', d), path.join(OUT, d), { recursive: true });
 // b444: art that is you or your brand never ships: the drawn portrait and its moods, and the Datum logo
 for (const [f, g] of [['pxl.js', 'PXL'], ['dlogo.js', 'DLOGO']]) { fs.accessSync(path.join(OUT, 'art', f)); fs.writeFileSync(path.join(OUT, 'art', f), `window.${g}={};\n`); }
 { const f = path.join(OUT, 'art/pxa.js'), s = fs.readFileSync(f, 'utf8'), c = s.replace(/["']?mood_\w+["']?\s*:\s*(["'])data:[^"']*\1,?/g, ''); if (c === s) { bad++; console.log('✗ pxa.js: the portrait’s moods were not found'); } new Function(c); fs.writeFileSync(f, c); }

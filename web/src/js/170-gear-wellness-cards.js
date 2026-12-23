@@ -72,9 +72,9 @@ function gearPanel(){ gSeed(); const G=GR_(), xp=computeXP(), lv=levelFor(xp), T
       <div class="gr-mid"><button class="gr-pic" onclick="levelScene(${lv})" aria-label="Replay your level-up">${charAnim(124)||avWait(124)||avatarSVG(stageOf(lv),'neutral',124,S.evo||{})}</button></div>
       <div class="gr-col">${slot('tool','Tool')}${slot('acc','Accessory')}${slot('feet','Feet')}</div></div>
     <div class="gr-tot"><span><small>GEAR</small><b>Looks for your character</b></span></div></div>
-  <div class="gr-h td1 sec"><b>BAG</b><span class="num">${bag.length} · ${G.shards} ◆</span></div>
+  <div class="gr-h td1 sec"><b>YOUR GEAR</b><span class="num">${bag.length}</span></div>
   <div class="gr-bag td1 sec" id="gr-bag">${bag.map(it=>`<button class="gr-b r${GEAR_R[it.r].l}" data-s="${it.s}" onclick="gItemOpen('${it.id}')" aria-label="${esc(grName(it))}">${gIcon(it)}<b class="num">LV ${gLv(it)}</b></button>`).join('')||'<span class="gr-none">Open chests and win fights for gear</span>'}</div>
-  <div class="gr-src td1 sec"><button onclick="${ch?`chestOpen('${chestsWaiting()[0][0]}')`:"toast('Beat bosses and level up for chests')"}">${pxImg('chest_C','gr-si')}<span><b>${ch} CHEST${ch===1?'':'S'}</b><small>${ch?'open for gear':'none waiting'}</small></span><u>›</u></button><button onclick="gForgeOpen()">${pxImg('ck_bench','gr-si')||'⚒️'}<span><b>FORGE</b><small>${G.shards} shards</small></span><u>›</u></button></div>`; }
+  <div class="gr-src td1 sec"><button onclick="${ch?`chestOpen('${chestsWaiting()[0][0]}')`:"toast('Beat bosses and level up for chests')"}">${pxImg('chest_C','gr-si')}<span><b>${ch} CHEST${ch===1?'':'S'}</b><small>${ch?'open for gear':'none waiting'}</small></span><u>›</u></button></div>`; }
 
 /* b354: every skill tree's Forge row — what the tree has unlocked for this area's gear, and how much of the set you own */
 function gForgeStrip(a){ const S0=gearSet(a), mx=gMaxR(a), inv=tInvested(a), own=new Set(GR_().bag.filter(it=>it.a===a).map(it=>it.s)), need=['','3 points in this tree','8 points in this tree','the capstone'];
@@ -165,12 +165,12 @@ function codexScout(st){ return rpgC('scout:'+st,()=>{ const a=addDays(TODAY,-55
 function codexOpen(st){ if (st){ const i=CODEX_ORDER.indexOf(st); if (i>=0) cxI=i; } const N=CODEX_ORDER.length, s0=CODEX_ORDER[(cxI%N+N)%N], V=villain(s0), C=codexOf(V.k), R=codexRec(s0), met=R.met, A=areaOf(V.area), mine=(R_().counters||[]).filter(x=>x.k===V.k).slice(-1)[0];
   gSheet(`<div class="cx td1 ${pxc('ui_hpbox')}"><div class="cx-top"><button onclick="cxI--;codexOpen()" aria-label="Previous">‹</button><span>NO. ${String(cxI%N+1).padStart(2,'0')} · ${cxI%N+1} / ${N}</span><button onclick="cxI++;codexOpen()" aria-label="Next">›</button></div>
     <div class="cx-art ${met?'':'unk'}">${vilArt(V,1,false)}</div><b class="cx-n">${esc(V.n.toUpperCase())}</b>${met?'':'<span class="cx-t">NOT MET YET · SEEN IN YOUR LOG</span>'}<span class="cxg-tag"><small>PATTERN</small>${esc(vPat(V.k).toUpperCase())}</span>${VWEAK[V.k]?`<div class="cxg-wk">${ctGem(VWEAK[V.k])}<span><b>WEAK TO ${CT[VWEAK[V.k]].n}</b>${esc(VWEAK_T[VWEAK[V.k]])}</span></div>`:''}
-    <div class="cx-st"><span><small>SUPER EFF.</small><b>${V.st}</b></span><span><small>MET</small><b class="num">${R.met}×</b></span><span><small>BEATEN</small><b class="num">${R.beat}×</b></span><span><small>GOT AWAY</small><b class="num">${R.away}×</b></span></div>
+    <div class="cx-st"><span><small>MET</small><b class="num">${R.met}×</b></span><span><small>BEATEN</small><b class="num">${R.beat}×</b></span><span><small>GOT AWAY</small><b class="num">${R.away}×</b></span></div>
     <div class="cxg-say ${pxc('ui_dialog')}"><small>IT SAYS</small><p>${esc(C.feeds)}</p></div>
     <div class="cxg-h">SHOWS UP WHEN · FROM YOUR LOG</div><div class="cxg-sc">${codexScout(s0).map(([ic,t,sub])=>`<div><i>${ic}</i><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></div>`).join('')}</div>
     <div class="cxg-h">WHAT BEATS IT</div><div class="cxg-w">${C.weak.map(w=>`<span>▸ ${esc(w)}</span>`).join('')}${mine?`<span class="me">🛡️ Your answer: “${esc(mine.text)}”</span>`:''}</div>
     <button class="ctr-go" onclick="ctrOpen('${s0}')">🛡️ ${mine?'ANSWER IT AGAIN':'ANSWER IT'} · COUNTER CARD</button></div>`); }
-function gBagFocus(s){ const b=document.getElementById('gr-bag'); if (!b) return; b.scrollIntoView({behavior:'smooth',block:'center'}); b.querySelectorAll('.gr-b').forEach(x=>x.classList.toggle('hl',x.dataset.s===s)); if (!b.querySelector(`.gr-b[data-s="${s}"]`)) toast('No '+s+' in your bag yet — chests and the Forge'); }
+function gBagFocus(s){ const b=document.getElementById('gr-bag'); if (!b) return; b.scrollIntoView({behavior:'smooth',block:'center'}); b.querySelectorAll('.gr-b').forEach(x=>x.classList.toggle('hl',x.dataset.s===s)); if (!b.querySelector(`.gr-b[data-s="${s}"]`)) toast('No '+s+' yet. Chests have it'); }
 
 function rpgSync(){ if (!richness(S)) return 0; const R=R_(); let n=0; try { gSeed(); if (gWorn().length||Object.keys(GR_().hist).length) gStamp(); } catch(e){} n+=wlComeback(); if (R.lvl0==null) R.lvl0=levelFor(computeXP());
   const lv=levelFor(computeXP()); for (let l=R.lvl0+1; l<=lv; l++) n+=chestGive('lvl:'+l, `Reached level ${l}`);
@@ -224,7 +224,7 @@ function titlesAll(){ const R=R_(), W=world(), F=factions().list, T=[['Rookie','
   T.push(['Frequent Flyer','Unlock 5 cities',Object.values(W).filter(z=>z.open).length>=5]);
   for (const z of Object.values(W)) if (z.open) T.push([`Made It in ${z.n}`,`Clear every ${z.n} quest`,z.done]);
   T.push(['Hardcore','3 clean Hardcore weeks',hcClean()>=3], ['Masterwork Smith','Craft a Masterwork',ensureDatum().prototypes.some(p=>craftQ(p).mw)], ['Ride or Die','A friend at bond level 4',(S.circle?.people||[]).some(p=>bondOf(p).i===3)], ['Ghostbuster','Beat your ghost 4 weeks',ghostWins()>=4]);
-  for (const [k,c] of Object.entries(CLASSES)) T.push([`${c.name} ★`,`Finish a season as ${c.name}`,classMastery(k)>0]);
+  for (const [k,c] of Object.entries(CLASSES)) if (classMastery(k)>0) T.push([`${c.name} ★`,`Finished a season as ${c.name}`,1]);   /* b445: classes are gone; the titles you earned stay */
   try { for (const q of seasonsSeen()){ const n=+q.split('-Q')[1], nm=SEASON_T[n].name, y=q.slice(0,4); T.push([`${nm} ${y} Legend`,`Reach tier 13 in ${nm} ${y}`,seasonTrack(q).tier>=13]); { const nm2=SEASON_BOSS[n].n.replace(/^The /,'')+(sbLv(q)>1?' '+SB_NUM[sbLv(q)]:''); T.push([`${nm2} Slayer`,`Defeat The ${nm2} (${q.replace('-',' ')})`,!!R.sboss?.[q]]); }   /* b416: numbered once it evolves */ } } catch(e){}
   return T; }
 function titleSet(t){ R_().title=t; commit({skipXp:true}); toast(`Title: ${t}`); }

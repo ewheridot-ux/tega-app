@@ -228,7 +228,7 @@ function wmCity(W){ const z=W[wmSel]||W.chi, nx=ZLV.find(l=>l>z.n_), prev=[...ZL
   return `<div class="wm2-city" id="wm2city" style="--c:${WM_COL[z.k]}"><div class="wm2-ring" style="--p:${Math.round(pct*100)}"><span>${z.ic}</span><b class="num">${z.lvl}</b></div>
     <div class="wm2-ci"><div class="row between" style="gap:6px"><b style="font-size:18px">${esc(z.n)}</b>${z.done?'<span class="chip" style="background:var(--gold);color:#1a1200">Cleared</span>':''}</div>
       <div class="wm2-cs"><span><b class="num">${z.n_}</b> days</span><span><b class="num">${z.jobs}</b> jobs</span><span><b class="num">${z.nights}</b> nights out</span>${!z.home&&z.n_?`<span><b class="num">${wmTrips(z)}</b> trips</span>`:''}</div>
-      <div class="sub" style="font-size:11.5px">${first?`First here ${nice(first)} ’${first.slice(2,4)}`:''}${nx?` · ${nx-z.n_} more day${nx-z.n_===1?'':'s'} to Lv ${z.lvl+1}`:' · max level'}</div>
+      <div class="sub" style="font-size:13px">${first?`First here ${nice(first)} ’${first.slice(2,4)}`:''}${nx?` · ${nx-z.n_} more day${nx-z.n_===1?'':'s'} to Lv ${z.lvl+1}`:' · max level'}</div>
       <div class="wm2-qs">${z.quests.map(([t,ok])=>`<span class="${ok?'on':''}">${ok?'✓':'○'} ${esc(t)}</span>`).join('')}</div></div></div>`; }
 function wmPassport(W){ const Z=Object.values(W).filter(z=>!z.home);
   return `<div class="card sec"><div class="hdr"><h2>Passport</h2><span class="sub">${Z.filter(z=>z.open).length}/${Z.length} stamps</span></div><div class="pp-grid">${Z.map(z=>{ const first=[...z.days].sort()[0], rot=(hashN(z.k)%17)-8;

@@ -166,7 +166,7 @@ function mCardStats(){ const E=mAll(), jobs=E.filter(e=>e.t==='job'&&!['cancelle
 function mCardView(){ const K=mCard(), M=mState(), st=mCardStats();
   return `<div class="cc sec"><div class="cc-imgs">${[0,1,2,3].map(i=>K.imgs[i]?`<div class="cc-i" style="background-image:url('${BLOBURL}${K.imgs[i]}')"><button class="x" onclick="mCardDel(${i})" aria-label="Remove photo">✕</button></div>`:`<label class="cc-i cc-add">＋<span>Photo</span><input type="file" accept="image/*" hidden onchange="mCardUp(${i},this)"></label>`).join('')}</div>
     <div class="cc-name">${esc(K.name||'TEGA')}</div><div class="cc-agency">${esc(K.agency||(ME.agency))}</div>
-    <div class="cc-meas">${MEAS_KEYS.filter(([k])=>M.meas[k]).map(([k,l])=>`<div><small>${l}</small><b>${esc(M.meas[k])}</b></div>`).join('')||'<div class="sub" style="font-size:12px">Add measurements below</div>'}</div>
+    <div class="cc-meas">${MEAS_KEYS.filter(([k])=>M.meas[k]).map(([k,l])=>`<div><small>${l}</small><b>${esc(M.meas[k])}</b></div>`).join('')||'<div class="sub" style="font-size:13px">Add measurements below</div>'}</div>
     <div class="cc-stats"><div><b class="num">${st.days}</b><small>days on set</small></div><div><b class="num">${st.clients.length}</b><small>clients</small></div></div>
     ${st.clients.length?`<div class="cc-cl">${st.clients.slice(0,8).map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}</div>
   <div class="row sec" style="gap:8px"><button class="btn" onclick="mCardSave()">Save card</button><button class="btn ghost" onclick="mCardCopy()">Copy text</button></div>
@@ -181,9 +181,9 @@ async function mCardSave(){ const K=mCard(), M=mState(), st=mCardStats(), c=docu
   const load=id=>new Promise(res=>{ if(!id) return res(null); const im=new Image(); im.crossOrigin='anonymous'; im.onload=()=>res(im); im.onerror=()=>res(null); im.src=BLOBURL+id; });
   const ims=await Promise.all([0,1,2,3].map(i=>load(K.imgs[i])));
   ims.forEach((im,i)=>{ const X=40+(i%2)*510, Y=40+Math.floor(i/2)*510, W=490, H=490; x.fillStyle='#1c1c20'; x.fillRect(X,Y,W,H); if(im){ const s=Math.max(W/im.width,H/im.height), w=im.width*s, h=im.height*s; x.save(); x.beginPath(); x.rect(X,Y,W,H); x.clip(); x.drawImage(im,X+(W-w)/2,Y+(H-h)/2,w,h); x.restore(); } });
-  x.fillStyle='#fff'; x.font='800 96px Inter, sans-serif'; x.fillText((K.name||'TEGA').toUpperCase(),40,1160); x.fillStyle='rgba(255,255,255,.6)'; x.font='500 34px Inter, sans-serif'; x.fillText(K.agency||(ME.agency),44,1215);
-  const ms=MEAS_KEYS.filter(([k])=>M.meas[k]); x.font='600 30px Inter, sans-serif'; ms.forEach(([k,l],i)=>{ const X=44+(i%3)*340, Y=1290+Math.floor(i/3)*70; x.fillStyle='rgba(255,255,255,.5)'; x.fillText(l.toUpperCase(),X,Y); x.fillStyle='#fff'; x.fillText(String(M.meas[k]),X+(l.length>5?150:130),Y); });
-  x.fillStyle='rgba(255,255,255,.5)'; x.font='500 28px Inter, sans-serif'; x.fillText(`${st.days} days on set${st.clients.length?' · '+st.clients.slice(0,4).join(' · '):''}`,44,1470);
+  x.fillStyle='#fff'; x.font='800 96px "Jersey 15", sans-serif'; x.fillText((K.name||'TEGA').toUpperCase(),40,1160); x.fillStyle='rgba(255,255,255,.6)'; x.font='500 34px "Jersey 15", sans-serif'; x.fillText(K.agency||(ME.agency),44,1215);
+  const ms=MEAS_KEYS.filter(([k])=>M.meas[k]); x.font='600 30px "Jersey 15", sans-serif'; ms.forEach(([k,l],i)=>{ const X=44+(i%3)*340, Y=1290+Math.floor(i/3)*70; x.fillStyle='rgba(255,255,255,.5)'; x.fillText(l.toUpperCase(),X,Y); x.fillStyle='#fff'; x.fillText(String(M.meas[k]),X+(l.length>5?150:130),Y); });
+  x.fillStyle='rgba(255,255,255,.5)'; x.font='500 28px "Jersey 15", sans-serif'; x.fillText(`${st.days} days on set${st.clients.length?' · '+st.clients.slice(0,4).join(' · '):''}`,44,1470);
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));
   if (await shareCanvas(c, 'tega-comp-card.png', 'Comp card')) return;
   try { if (!dlLib) throw 0; await dlLib.save({filename:'tega-comp-card.png', data:blob}); toast('Card saved'); }
@@ -375,7 +375,7 @@ const PICON={TikTok:'🎵',Instagram:'📷','Instagram collab':'🤝',YouTube:'�
 function postedCard(){ const L=(S.logs||[]).filter(l=>l.kind==='post').sort((a,b)=>b.d.localeCompare(a.d)), mo=L.filter(l=>l.d.slice(0,7)===TODAY.slice(0,7)).length, show=L.slice(0,12);
   const k=n=>n>=1000?(Math.round(n/100)/10)+'k':String(n);
   return `<details class="card sec fold pd" ${pdOpen?'open':''} ontoggle="pdOpen=this.open"><summary><span>Posted</span><span class="sub">${mo} this month ›</span></summary>
-    ${show.length?`<div class="pd-list">${show.map(l=>`<button class="pd-row" onclick="postEdit('${l.id}')"><span>${PICON[l.a]||'📱'}</span><b>${nice(l.d)}</b><small>${esc(l.a)}${l.auto?' · auto':''}</small><em>${l.views?`👁 ${k(l.views)} `:''}${l.likes?`♥ ${k(l.likes)}`:''}</em></button>`).join('')}</div>${L.length>12?`<div class="sub" style="font-size:12px;margin-top:6px">Showing the latest 12 of ${L.length}</div>`:''}`:`<div class="help keep note">Nothing logged yet.</div>`}</details>`; }
+    ${show.length?`<div class="pd-list">${show.map(l=>`<button class="pd-row" onclick="postEdit('${l.id}')"><span>${PICON[l.a]||'📱'}</span><b>${nice(l.d)}</b><small>${esc(l.a)}${l.auto?' · auto':''}</small><em>${l.views?`👁 ${k(l.views)} `:''}${l.likes?`♥ ${k(l.likes)}`:''}</em></button>`).join('')}</div>${L.length>12?`<div class="sub" style="font-size:13px;margin-top:6px">Showing the latest 12 of ${L.length}</div>`:''}`:`<div class="help keep note">Nothing logged yet.</div>`}</details>`; }
 function postEdit(id){ const l=(S.logs||[]).find(x=>x.id===id); if(!l) return; const opts=LOGK.post.opts.includes(l.a)?LOGK.post.opts:[l.a,...LOGK.post.opts];
   gSheet(`<h2 class="g-sh-t">${PICON[l.a]||'📱'} Post</h2><div class="stack" style="gap:8px">
     <div class="row" style="gap:8px;flex-wrap:nowrap"><select id="pe-a" class="inp" style="flex:1;min-width:0">${opts.map(o=>`<option ${o===l.a?'selected':''}>${esc(o)}</option>`).join('')}</select><input id="pe-d" class="inp" type="date" style="flex:1;min-width:0" value="${l.d}" max="${TODAY}"></div>

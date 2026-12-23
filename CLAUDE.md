@@ -12,7 +12,7 @@
 - The sprite sheets are parts with `out`: pack writes them to `web/art/*.js`, loaded by `<script src>` before the app script (build-www copies web/art). Never read web/src/art.
 - Your own walking sprites (`me_*`) are private: sealed in `ci/me.bin`. **b441:** they travel in your account's `okr/seed` as `PXW_ME` (image data only) and the build carries only the stub me.js; without them a townsperson walks instead.
 - Find code with grep in web/src/js and web/src/css.
-- **CSS (b367):** everything up to b366 is inside `@layer legacy`. New CSS goes in `css/70-new.css` above the `/* @css-insert` marker, unlayered: plain selectors win, no `:not(#z)` tricks. To beat an old `!important`, use `@layer override{ … !important }`. Use the tokens: `var(--c-ink|panel|card|line|text|text-soft|muted|gold|good|hurt|fire|cyan|blue|magic)` and `var(--f-title|label|msg|num|body)` (Bungee, Press Start 2P, VT323, Jersey 25, Pixelify Sans). Canvas code can't use var().
+- **CSS (b367):** everything up to b366 is inside `@layer legacy`. New CSS goes in `css/80-one.css` (b445; the one style) or, for one feature, `css/70-new.css` above the `/* @css-insert` marker, unlayered: plain selectors win, no `:not(#z)` tricks. To beat an old `!important`, use `@layer override{ … !important }`. Use the tokens: `var(--c-ink|panel|card|line|text|text-soft|muted|gold|good|hurt|fire|cyan|blue|magic)` and `var(--f-title|label|msg|num|body)` (all Jersey 15 since b445). Canvas code can't use var().
 
 ## Private data is NOT in web/app.html
 The repo is public. Everything personal (modeling history, agents, ONE statement, bank seeds, bills, events) sits between
@@ -22,7 +22,7 @@ The repo is public. Everything personal (modeling history, agents, ONE statement
 - **Publishing the web copy (artifact TvPMmYZGiDdFeLaHdWBNVs):** never publish the stub. Read the live artifact first
   (Artifact read → saved file), then:
   `python3 scripts/seed.py take <saved-live.html> web/app.html /tmp/publish.html` and publish `/tmp/publish.html` as index.html
-  together with every web/art/*.js as art/*.js (publish_files). For art/me.js use `python3 scripts/seed.py take-me <saved-live.html or its art/me.js> /tmp/me.js`.
+  together with every web/art/*.js as art/*.js and web/fonts/Jersey15.ttf as fonts/Jersey15.ttf (publish_files). For art/me.js use `python3 scripts/seed.py take-me <saved-live.html or its art/me.js> /tmp/me.js`.
   If you changed the seed data itself, edit it in that full copy, then `cp` it over web/app.html and run
   `python3 scripts/seed.py split web/app.html` (re-seals ci/seed.bin and puts the stub back), then `node scripts/app-src.mjs unpack`. Commit all.
 - The app shows a warning toast if it ever runs with the stub.
@@ -40,6 +40,7 @@ Phone accounts are Supabase email/password; each save is a `docs` row locked to 
 The user oversees finished stages; they don't want step-by-step questions. Decide small things from the Story Bible (Docs 7w7WD3f7hFqEtMLPjH3D54), Game System Design (Docs EK5J7QPAGACr6hdgoXzas6) and docs/decisions.md. When they disagree, the newest dated decision wins (Dec 16: deck + relics only; no stats, talents, classes, gear bonuses). Work on `game-first`; one build per finished stage, asked for once.
 Audit at true phone width, Dec 23: the app is three designs at once.
 1. **One app.** Old header + four boxes still on Arena, Week, Season, Year, 5-Year, Character, old city. Area pages = new scene, then the old area banner (second name + level), then the old tool in its own fonts (11+ font families in all). Cards in two designs; Today shows Top 3 a second time as big cards. Removed systems still on screen: Forge "+3% XP", buffs/debuffs ×1.05, HP, "Dexterity", skill tree text, stats in How to play. The old Tega City duplicates the Map. Cut names (MOLTEN GOL, GYM SESSIO). Up to 50 texts under 10 px on a page.
+   **Built (b445, on `game-first`).** Scenes for the pages that had none are in `js/351-one.js`; the one style is `css/80-one.css` (loaded last, override layer: change looks there, not in the old sheets). `web/fonts/` ships in both builds; publish it with the web copy too. Removed from the screens: old header, Tega City, World tab, Forge, HP, buffs, Shadow, stats, classic/light looks. Still in the maths, for stage 2 to settle: XP multipliers (`xpMult`) and shop power-ups. `node tests/look.mjs --out DIR [pages|fn()]` photographs any screen; `node tests/monkey.mjs --n 500 --seed N` taps at random and reports glitches.
 2. **One rulebook.** Merge the design docs, remove contradictions, one rule per thing.
 3. **A fight worth playing.** Real choices each night, villains that play differently, checked by simulation and by playing.
 4. **The story in the game.** Book One, chapter by chapter, spoken by the cast in the five places.

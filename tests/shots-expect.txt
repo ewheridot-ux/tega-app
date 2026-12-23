@@ -38,3 +38,4 @@ b437: page-today, sheet-stats
 b438: page-map, page-market, page-today, page-hall, sheet-stats
 
 b442: page-today, page-arena, page-map, page-market, page-hall, page-week, page-vision, page-evolve, sheet-stats, sheet-quests, sheet-bestiary, sheet-season, sheet-vault, sheet-hall
+b445: *

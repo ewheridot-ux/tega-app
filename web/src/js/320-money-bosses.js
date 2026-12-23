@@ -12,7 +12,7 @@ function bossesCard(){ const B=cardBosses(); if (!B.length) return ''; const liv
     ${B.map(b=>{ const on=b===cur, ph=b.dead?'Slain':b.pct>.66?'Full power':b.pct>.33?'Wounded':'Cornered';
       return `<div class="cb-b ${on?'on':''} ${b.dead?'dead':''}"><div class="cb-ic">${b.dead?'💀':b.ic}</div><div class="cb-m"><div class="row between"><b>${esc(b.name)} <span class="sub" style="font-weight:500">· ${b.title}</span></b><span class="chip">${on?'⚔️ fighting':b.dead?'🏆':'waiting'}</span></div>
         <div class="hp"><b style="width:${Math.max(b.dead?0:2,Math.round(b.pct*100))}%"></b><span class="num">${b.dead?'$0':money0(b.hp)} / ${money0(b.max)}</span></div>
-        <div class="sub" style="font-size:12px">${b.dead?`Paid off 💀`:`${b.lim&&b.hp>b.lim+1?`<b style="color:var(--bad)">over its ${money0(b.lim)} limit</b> · `:''}${ph}${b.hits.length?` · last hit ${money0(b.hits[0].amt)} ${nice(b.hits[0].d)}`:''}`}</div></div></div>`; }).join('')}
+        <div class="sub" style="font-size:13px">${b.dead?`Paid off 💀`:`${b.lim&&b.hp>b.lim+1?`<b style="color:var(--bad)">over its ${money0(b.lim)} limit</b> · `:''}${ph}${b.hits.length?` · last hit ${money0(b.hits[0].amt)} ${nice(b.hits[0].d)}`:''}`}</div></div></div>`; }).join('')}
     <div class="sub" style="margin-top:8px">Every card payment you tick is a hit. 10 XP per $100 · 500 XP per kill. Smallest boss first.</div></div>`; }
 // clean check: every move ticked within 48h of landing. Chain them for a combo.
 function cleanChain(){ const L=S.money.checks.filter(c=>c.got && c.split && (c.gotOn||'')>='2026-10-19').sort((a,b)=>(a.gotOn||a.d).localeCompare(b.gotOn||b.d)); let run=0, best=0, xp=0; const res=[];

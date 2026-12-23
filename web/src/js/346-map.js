@@ -65,7 +65,7 @@ const MAPZ=(()=>{
     let hit=0, all=0; for (const o of S.quarters?.[THIS_Q]?.objectives||[]) for (const k of o.krs||[]) if (+k.target>0){ all++; if (krHit(k)) hit++; }
     const SB=(()=>{ try { return seasonBoss(THIS_Q); } catch(e){ return null; } })(), sp2=cv(187,50), s=sp2.getContext('2d'); btn(s,0,0,187,50,SS[2]); if (A[SS[1]]||(window.PXK||{})[SS[1]]) s.drawImage(await load(A[SS[1]]||(window.PXK||{})[SS[1]]),3,3,32,32,4,6,32,32);
     t5(s,SS[0]+' SEASON',40,5,'#fff',OUT); btn(s,128,3,24,11,'#0b1a2a',2); t3(s,dl+'D',132,6,'#d8f4ff'); t3(s,'KEY RESULTS',40,17,'#d8f4ff'); px(s,40,24,106,6,OUT); px(s,41,25,104,4,'#0b1a2a'); px(s,41,25,Math.round(104*(all?hit/all:0)),4,'#8ad8ff'); t3(s,hit+'/'+all,150,25,'#fff',OUT);
-    if (SB){ const nm=String(SB.n||'').replace(/^The /,'').toUpperCase().slice(0,12); t3(s,nm,40,35,'#ffb0c0'); px(s,88,36,58,4,OUT); px(s,89,37,56,2,'#3a0e18'); px(s,89,37,Math.round(56*(SB.dead?0:SB.pct!=null?SB.pct:1)),2,'#e8344c'); }
+    if (SB){ const nm=fitName(SB.n,46,w3); t3(s,nm,40,35,'#ffb0c0'); px(s,88,36,58,4,OUT); px(s,89,37,56,2,'#3a0e18'); px(s,89,37,Math.round(56*(SB.dead?0:SB.pct!=null?SB.pct:1)),2,'#e8344c'); }
     btn(s,152,34,32,12,'#ffbe3a',2); t3(s,'GOALS',156,37,'#2a1405'); const spp=place(sp2,4,246,'z-season'); spp.setAttribute('role','button'); spp.setAttribute('aria-label','This season: goals'); spp.onclick=()=>go('quarter');
     if (el===root) await topBar(); }
   /* an area's scene */
@@ -81,11 +81,11 @@ const MAPZ=(()=>{
     t3(h,'TO LV '+(I.lvl+1),6,24,'#ffe0c0'); px(h,36,23,60,6,OUT); px(h,37,24,58,4,'#0b071080'); px(h,37,24,Math.round(58*toN),4,'#ffd36b'); t3(h,Math.round(toN*100)+'%',99,24,'#fff',OUT);
     btn(h,120,4,64,26,'#ffbe3a',4); t5(h,act[0],152-(w5(act[0])/2|0),7,'#fff',OUT); t3(h,act[1],152-(K().w3(act[1])/2|0),18,'#4a2008');
     const hp=place(hd,4,4,'z-hd'); hp.onclick=e=>{ const x=(e.offsetX/K().S)|0; if (x<20) return go('map'); if (x>=120){ if (a==='BODY') document.getElementById('view')?.scrollIntoView({behavior:'smooth'}); else openQuick(); } };
-    const L=areaSeason(a).slice(0,3), kr=cv(187,14+Math.max(1,L.length)*10), k=kr.getContext('2d'); btn(k,0,0,187,kr.height,PAL.plum); t5(k,'THIS SEASON',6,4,'#fff',OUT);
-    if (!L.length) t3(k,'NO GOALS HERE THIS SEASON',72,6,'#c8b8e0'); L.forEach((r,i)=>{ const y=16+i*10; t3(k,r.n,6,y,'#f4ead8'); px(k,72,y-1,68,6,OUT); px(k,73,y,66,4,'#1a1028'); px(k,73,y,Math.round(66*r.now/Math.max(1,r.of)),4,T3C[T3AREA[a]||'mind']); t3(k,r.now+'/'+r.of,144,y,'#fff',OUT); });
-    place(kr,4,150-Math.max(0,L.length-1)*10,'z-kr');
+    const L=areaSeason(a).slice(0,3), kr=cv(187,L.length?17+L.length*10:22), k=kr.getContext('2d'); btn(k,0,0,187,kr.height,PAL.plum); t5(k,'THIS SEASON',6,4,'#fff',OUT);
+    if (!L.length) t3(k,'NO GOALS HERE THIS SEASON',80,7,'#c8b8e0'); L.forEach((r,i)=>{ const y=16+i*10; t3(k,r.n,6,y,'#f4ead8'); px(k,72,y-1,68,6,OUT); px(k,73,y,66,4,'#1a1028'); px(k,73,y,Math.round(66*r.now/Math.max(1,r.of)),4,T3C[T3AREA[a]||'mind']); t3(k,r.now+'/'+r.of,144,y,'#fff',OUT); });
+    place(kr,4,177-kr.height,'z-kr');
     const cards=deckKinds().filter(d=>d.area===a).slice(0,4), lab=cv(120,10), l=lab.getContext('2d'); t5(l,nm+' CARDS',1,1,'#fff',OUT); place(lab,6,184,'z-lab');
-    for (let i=0;i<cards.length;i++){ const d=cards[i], c=await K().card({id:d.k, l:String(d.l).replace(/^(Top 3|Weekly) · /,'').slice(0,10), p:Math.round((d.dmg||RULES.dailyP)*(1+DK_UP*(d.ups||0))), suit:d.t3, art:cartOf({l:d.l, area:d.area, kind:d.kind}), pair:T3PAIR[d.t3]}, d.last===TODAY); place(c,2+i*48,194,'z-card'); }
+    for (let i=0;i<cards.length;i++){ const d=cards[i], c=await K().card({id:d.k, l:String(d.l).replace(/^(Top 3|Weekly) · /,''), p:Math.round((d.dmg||RULES.dailyP)*(1+DK_UP*(d.ups||0))), suit:d.t3, art:cartOf({l:d.l, area:d.area, kind:d.kind}), pair:T3PAIR[d.t3]}, d.last===TODAY); place(c,2+i*48,194,'z-card'); }
     if (!cards.length){ const c=cv(180,20), q=c.getContext('2d'); t3(q,'LOG SOMETHING HERE AND IT BECOMES A CARD',2,6,'#c8b8e0',OUT); place(c,6,200,'z-none'); } }
   async function scene(id,h,fn){ if (!host(id,h)) return; const root=el, place=(n,x,y,cls)=>{ const s2=K().S; n.style.position='absolute'; n.style.left=x*s2+'px'; n.style.top=y*s2+'px'; if (cls) n.className=cls; if (root.isConnected&&el===root) root.appendChild(n); return n; };   /* b434: a scene draws only into itself, even after you've moved on */ await fn({place, K:K(), art}); if (el===root) await topBar(); }   /* b425: Market and Hall use the same stage */
   return { mountMap, mountArea, scene };

@@ -206,7 +206,7 @@ function vBills(){
     <div class="row between" style="align-items:baseline;margin-top:4px"><h2 class="num" style="font-size:36px;font-weight:800;letter-spacing:-.04em">${money0(fixedBills)}</h2><span class="sub num">+ ${money0(groc)} groceries = ${money0(fixedMo())}</span></div>
     <div class="sub" style="margin-top:4px"><b class="num">${money0(fixedMo()/perMo())}</b> held per check · ${dueSoon.length?`<b>${dueSoon.length}</b> due in 10 days`:'nothing due in 10 days'}</div>
   </div>
-  <div class="card sec" style="padding:6px 8px"><div class="row between" style="padding:8px 10px 4px"><span class="tag">Bills · ${money0(fixedMo())}/mo</span><span class="sub" style="font-size:12px">${dueSoon.length?dueSoon.length+' due in 10 days':''}</span></div>
+  <div class="card sec" style="padding:6px 8px"><div class="row between" style="padding:8px 10px 4px"><span class="tag">Bills · ${money0(fixedMo())}/mo</span><span class="sub" style="font-size:13px">${dueSoon.length?dueSoon.length+' due in 10 days':''}</span></div>
     ${rows.map(b=>{ const dd=daysBetween(TODAY,b.next), open=billOpen===b.id;
       const right = b.paid ? `<em class="bil-ok">✓ paid ${nice(b.paid.d)}</em>` : b.late ? `<em class="bil-hot">${b.auto?'not seen yet':'was due '+nice(b.due)}</em>` : `<em class="${dd<=3?'bil-hot':''}">${dd===0?'today':dd===1?'tomorrow':'in '+dd+'d'}</em>`;
       if (b.rb){ const recentR=(S.money.budget?.txns||[]).filter(t=>t.amt<0&&merchKey(t.desc)===b.k).sort((a,c)=>c.d.localeCompare(a.d)).slice(0,3);
@@ -285,7 +285,7 @@ function vTips(){
       <div class="row between" style="align-items:baseline"><span class="tag">Savings tally</span><span class="sub num">${nDoing} of ${tips.filter(t=>t.save>=5).length} moves</span></div>
       <div class="tally-n"><b class="num">${money0(doing)}</b><span class="num">/ ${money0(possible)} a month</span></div>
       ${bar(possible?doing/possible:0,'var(--good)')}
-      <div class="sub num" style="font-size:12px">${doing?`≈ ${money0(perCheck(doing))} back per check · ${money0(doing*12)} a year`:'Tap + on a move to add it.'}</div>
+      <div class="sub num" style="font-size:13px">${doing?`≈ ${money0(perCheck(doing))} back per check · ${money0(doing*12)} a year`:'Tap + on a move to add it.'}</div>
     </div>
     <div class="stack" style="gap:8px;margin-top:12px">${tips.length?tips.slice(0,4).map(tipHtml).join('')+(tips.length>4?`<details class="tipmore"><summary>${tips.length-4} more</summary><div class="stack" style="gap:8px;margin-top:8px">${tips.slice(4).map(tipHtml).join('')}</div></details>`:''):'<div class="empty">📊 Needs a few more days of data</div>'}</div>
   </div>`;

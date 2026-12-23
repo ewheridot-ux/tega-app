@@ -6,7 +6,7 @@ function questRow(q, k){
   const z = QSIZE[q.size]||QSIZE.S;
   return `<div class="check ${q.done?'on':''} ${q.size==='B'?'qb':''}" data-hold="quest:${q.id}" style="${q.size==='B'?'border-color:var(--bad)':''}">
     <div class="box" onclick="${q.done?`questUndo('${q.id}')`:`questDone('${q.id}','${k}')`}">${q.done?'✓':''}</div>
-    <div class="txt"><div>${esc(q.text)}</div>${q.defn?`<div class="sub" style="font-size:12px;margin-top:2px">Done means: ${esc(q.defn)}</div>`:''}${q.done?`<div class="sub" style="font-size:11px">cleared ${nice(q.done)}</div>`:''}
+    <div class="txt"><div>${esc(q.text)}</div>${q.defn?`<div class="sub" style="font-size:13px;margin-top:2px">Done means: ${esc(q.defn)}</div>`:''}${q.done?`<div class="sub" style="font-size:13px">cleared ${nice(q.done)}</div>`:''}
       <div class="q-meta"><span class="chip" style="${q.size==='B'?'background:var(--bad);color:#fff':q.size==='M'?'background:var(--accent);color:#fff':''}">${z.icon}</span>${q.track?trackChip(q.track):''}</div></div>
     <button class="btn danger sm" style="padding:2px 7px" onclick="questDel('${q.id}')" title="remove">✕</button>
   </div>`;
@@ -32,6 +32,7 @@ function renderQuick(text, defn, fresh, added){
   let m=document.getElementById('qs'); if(!m){ m=document.createElement('div'); m.id='qs'; m.addEventListener('click', e=>{ if(e.target===m) closeQuick(); }); document.body.appendChild(m); }
   const blocked=!!activeBoss(), n=openQuests().length;
   m.className='modal'; m.innerHTML=`<div class="card" style="${fresh?'':'animation:none'}"><div class="row between" style="margin-bottom:12px"><h2 style="font-size:20px">New quest</h2><button class="x" onclick="closeQuick()" aria-label="Close">✕</button></div>
+    <div class="on-qk"><button type="button" class="btn ghost sm" onclick="closeQuick();capOpen()">Log something</button><button type="button" class="btn ghost sm" onclick="closeQuick();searchOpen()">Search</button><button type="button" class="btn ghost sm" onclick="closeQuick();coachOpen()">Ask Tega</button></div>
     <button type="button" class="tx-cta" onclick="closeQuick();rdOpen()"><span>📋</span><b>Add from a text</b><small>booking, plan, bill…</small></button>
     <form onsubmit="return quickAdd(event)" class="stack" style="gap:10px">
       <input id="qsText" class="inp" style="font-size:17px;padding:14px 16px" placeholder="${qsSize==='B'?'Name the boss…':'What needs doing?'}" autocomplete="off" enterkeyhint="done" value="${esc(text||'')}">
@@ -141,13 +142,13 @@ function vStats(){
   <div class="card sec"><div class="hdr" style="align-items:center"><h2>Consistency</h2><div class="row" style="gap:6px;align-items:center;flex-wrap:nowrap"><button class="btn ghost sm" onclick="statMonthShift(-1)" aria-label="Previous month">‹</button><b style="min-width:92px;text-align:center;font-size:14px">${new Date(sy,smo-1,1).toLocaleDateString('en-US',{month:'short',year:'numeric'})}</b><button class="btn ghost sm" onclick="statMonthShift(1)" ${sm>=TODAY.slice(0,7)?'disabled':''} aria-label="Next month">›</button></div></div>
     <div class="cal cal-h">${['M','T','W','T','F','S','S'].map(x=>`<span>${x}</span>`).join('')}</div>
     <div class="cal">${heat}</div>
-    <div class="row between" style="margin-top:10px;flex-wrap:nowrap"><span class="sub" style="font-size:12px;min-width:0">${statDay?`<b style="color:var(--fg)">${nice(statDay)}</b> · ${sd?`${sd.top3.filter(t=>t.done).length}/3 Top 3 · ${Object.values(sd.habits||{}).filter(Boolean).length} habits${sd.checkin?' · checked in':''}`:'nothing logged'}${sdq?` · ${sdq} quest${sdq===1?'':'s'}`:''}`:'Tap a day for what you did'}</span><span class="row" style="gap:3px;flex-wrap:nowrap;font-size:11px;color:var(--muted)">less ${op.map((o,i)=>`<i class="hm-c" style="width:10px;height:10px;${i?`background:var(--good);opacity:${o}`:''}"></i>`).join('')} more</span></div>
+    <div class="row between" style="margin-top:10px;flex-wrap:nowrap"><span class="sub" style="font-size:13px;min-width:0">${statDay?`<b style="color:var(--fg)">${nice(statDay)}</b> · ${sd?`${sd.top3.filter(t=>t.done).length}/3 Top 3 · ${Object.values(sd.habits||{}).filter(Boolean).length} habits${sd.checkin?' · checked in':''}`:'nothing logged'}${sdq?` · ${sdq} quest${sdq===1?'':'s'}`:''}`:'Tap a day for what you did'}</span><span class="row" style="gap:3px;flex-wrap:nowrap;font-size:13px;color:var(--muted)">less ${op.map((o,i)=>`<i class="hm-c" style="width:10px;height:10px;${i?`background:var(--good);opacity:${o}`:''}"></i>`).join('')} more</span></div>
     <div class="tag" style="margin:16px 0 8px">Habits · last 7 days</div>
     <div class="dgrid"><span></span>${d7.map(k=>`<span class="dg-h ${k===TODAY?'today':''}" style="padding:4px 0"><b>${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</b><small class="num">${+k.slice(8)}</small></span>`).join('')}
       ${S.habits.map(h=>`<span class="dg-l">${h.icon} ${esc(hShort(h))}</span>${d7.map(k=>`<span class="dg-c">${S.days[k]?.habits?.[h.id]?'<i class="on"></i>':'<i></i>'}</span>`).join('')}`).join('')}</div>
   </div>
   <div class="card sec"><div class="hdr"><h2>Furthest behind</h2><span class="sub">${THIS_Q} is ${Math.round(pace*100)}% gone</span></div>
-    ${worst.length?`<div class="stack" style="gap:12px;grid-template-columns:minmax(0,1fr)">${worst.map(({t,p})=>{ const gap=p-pace, lab=gap>=-.05?'on pace':gap>=-.2?'behind':'well behind'; return `<div><div class="row between" style="gap:8px;flex-wrap:nowrap"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.icon} ${t.name}</span><span class="sub" style="white-space:nowrap;font-size:12px">${lab} · <b class="num" style="color:var(--fg)">${Math.round(p*100)}%</b></span></div><div class="pace"><div class="bar" style="height:6px"><b style="width:${Math.round(p*100)}%;background:${t.color}"></b></div><i style="left:${Math.round(pace*100)}%"></i></div></div>`; }).join('')}</div>`:'<div class="empty">🏆 Every goal cleared</div>'}
+    ${worst.length?`<div class="stack" style="gap:12px;grid-template-columns:minmax(0,1fr)">${worst.map(({t,p})=>{ const gap=p-pace, lab=gap>=-.05?'on pace':gap>=-.2?'behind':'well behind'; return `<div><div class="row between" style="gap:8px;flex-wrap:nowrap"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.icon} ${t.name}</span><span class="sub" style="white-space:nowrap;font-size:13px">${lab} · <b class="num" style="color:var(--fg)">${Math.round(p*100)}%</b></span></div><div class="pace"><div class="bar" style="height:6px"><b style="width:${Math.round(p*100)}%;background:${t.color}"></b></div><i style="left:${Math.round(pace*100)}%"></i></div></div>`; }).join('')}</div>`:'<div class="empty">🏆 Every goal cleared</div>'}
     <button class="btn ghost sm" style="margin-top:12px;width:100%;justify-content:center" onclick="go('quarter')">See all goals →</button>
   </div>
   <div class="card sec"><div class="hdr"><h2>Money</h2><span class="sub">${THIS_Y}</span></div>
@@ -177,7 +178,7 @@ function vCharacter(){
       <div style="min-width:0"><h2>Lv ${real} · ${titleOf(real)}</h2>${titleNow()?`<div class="ttl-now">« ${esc(titleNow())} »</div>`:''}<div class="sub" style="margin-top:4px">${real<45?`${(xpForLevel(lvl*5)-xp).toLocaleString()} XP to the next evolution at Lv ${lvl*5}`:real<MAXLVL?`${(xpForLevel(MAXLVL)-xp).toLocaleString()} XP to Apex`:'Max level'}</div></div></div>
     ${infold('cbuild','Your build',`${[2,3,4,5,6,7,8,9,10].filter(x=>(S.evo||{})[x]).length}/9 picked`,`<div class="stack" style="gap:4px">${[2,3,4,5,6,7,8,9,10].map(l=>{const pk=(S.evo||{})[l]; const it=pk&&EVO[l][pk]; return `<div class="row between" style="font-size:13px;${l>lvl?'opacity:.45':''}"><span>Lv ${evoLevel(l)} · ${it?`${PATHS[pk].icon} <b>${esc(it.name)}</b>`:l<=lvl?'<span class="chip" style="background:var(--gold);color:#1a1200">choose now</span>':`🔒 ${Object.values(EVO[l]).map(o=>o.name).join(' / ')}`}</span>${l<=lvl&&!it?`<button class="btn sm" onclick="openEvo(${l})">pick</button>`:''}</div>`;}).join('')}</div>`)}
   </div>`)+`
-  ${ME_MERGED?'':`<div class="seg sec" style="display:flex;width:100%;overflow:hidden">${tabs.map(([k,t])=>`<button class="${chMode===k?'on':''}" style="flex:1;min-width:0;padding:9px 1px;font-size:12px;letter-spacing:-.01em" onclick="chMode='${k}';render()">${t}</button>`).join('')}</div>`}`;
+  ${ME_MERGED?'':`<div class="seg sec" style="display:flex;width:100%;overflow:hidden">${tabs.map(([k,t])=>`<button class="${chMode===k?'on':''}" style="flex:1;min-width:0;padding:9px 1px;font-size:13px;letter-spacing:-.01em" onclick="chMode='${k}';render()">${t}</button>`).join('')}</div>`}`;
   if (chMode==='custom') return top + `
 
   <div class="card sec"><div class="hdr"><h2>Rings</h2><span class="sub">${have.length}/${RINGS.length} unlocked</span></div>
@@ -195,9 +196,9 @@ function vCharacter(){
   </div>`;
   return top + `
   <div class="card sec"><div class="hdr"><h2>Route builder</h2><span class="sub">preview any build</span></div>
-    <div class="row between" style="flex-wrap:nowrap;gap:8px;margin-bottom:10px"><button class="btn ghost sm" onclick="routeEd=${l-1};render()" ${l<=2?'disabled':''} aria-label="Previous evolution">‹</button><div style="text-align:center"><b>Lv ${evoLevel(l)} · ${LEVELS[l-1]}</b><div class="sub" style="font-size:11px">evolution ${l-1} of 9${l>lvl?' · 🔒 not reached':''}${locked?' · locked in':''}</div></div><button class="btn ghost sm" onclick="routeEd=${l+1};render()" ${l>=10?'disabled':''} aria-label="Next evolution">›</button></div>
+    <div class="row between" style="flex-wrap:nowrap;gap:8px;margin-bottom:10px"><button class="btn ghost sm" onclick="routeEd=${l-1};render()" ${l<=2?'disabled':''} aria-label="Previous evolution">‹</button><div style="text-align:center"><b>Lv ${evoLevel(l)} · ${LEVELS[l-1]}</b><div class="sub" style="font-size:13px">evolution ${l-1} of 9${l>lvl?' · 🔒 not reached':''}${locked?' · locked in':''}</div></div><button class="btn ghost sm" onclick="routeEd=${l+1};render()" ${l>=10?'disabled':''} aria-label="Next evolution">›</button></div>
     <div class="evo-row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${Object.entries(PATHS).map(([k,p])=>`<button class="evo-opt ${sel===k?'on':''} ${locked?'fixed':''}" onclick="routeSet(${l},'${k}')" title="${esc(EVO[l][k].name)}" ${locked&&sel!==k?'disabled':''}>
-      <span class="mini">${avatarSVG(l,'smile',64,{...upto,[l]:k})}</span><span class="lbl">${p.icon} ${esc(EVO[l][k].name)}</span>${locked&&sel===k?'<span class="chip" style="background:var(--gold);color:#1a1200;font-size:10px">locked</span>':''}</button>`).join('')}</div>
+      <span class="mini">${avatarSVG(l,'smile',64,{...upto,[l]:k})}</span><span class="lbl">${p.icon} ${esc(EVO[l][k].name)}</span>${locked&&sel===k?'<span class="chip" style="background:var(--gold);color:#1a1200;font-size:13px">locked</span>':''}</button>`).join('')}</div>
     <div class="row" style="gap:6px;margin:12px 0;flex-wrap:nowrap"><span class="tag" style="white-space:nowrap">Fill all:</span>${Object.entries(PATHS).map(([k,p])=>`<button class="btn ghost sm" style="flex:1;min-width:0" onclick="routeAll('${k}')">${p.icon} ${p.name}</button>`).join('')}</div>
     <div class="evo-preview" style="position:static">
       <div class="tag" id="routeTag" style="margin-bottom:6px">This route at Lv ${evoLevel(routeLvl)}</div>
@@ -246,7 +247,7 @@ function vSettings(){ const sk=document.documentElement.getAttribute('data-skin'
     <button class="check ${lockOn()?'on':''}" style="width:100%" onclick="lockSet(${!lockOn()})"><div class="box">${lockOn()?'✓':''}</div><div class="txt">Face ID to open the app</div></button>
     <button class="check ${hwOn()?'on':''}" style="width:100%;margin-top:8px" onclick="hwSet(${!hwOn()})"><div class="box">${hwOn()?'✓':''}</div><div class="txt">Save workouts to Apple Health</div></button>
     <button class="check ${(()=>{ try { return localStorage.getItem('tega-cal')!=='off'; } catch(e){ return true; } })()?'on':''}" style="width:100%;margin-top:8px" onclick="calSet(${(()=>{ try { return localStorage.getItem('tega-cal')==='off'; } catch(e){ return false; } })()})"><div class="box">${(()=>{ try { return localStorage.getItem('tega-cal')!=='off'; } catch(e){ return true; } })()?'✓':''}</div><div class="txt">Put bookings and deadlines in my iPhone calendar</div></button></div>` : '';
-  return `${dataCard()}${modsCard()}${a11yCard()}${syncCard()}${accountCard()}${reportCard()}${sfxCard()}${aiCard()}${fixCard()}${holdTrashCard()}${sageCard()}<div class="card sec"><div class="hdr"><h2>Appearance</h2></div><div class="seg" style="display:flex">${[['crt','Night CRT'],['classic','Classic'],['auto','Match iPhone']].map(([k,l])=>`<button class="${ap===k?'on':''}" style="flex:1" onclick="apprSet('${k}')">${l}</button>`).join('')}</div>
+  return `${dataCard()}${modsCard()}${a11yCard()}${syncCard()}${accountCard()}${reportCard()}${sfxCard()}${aiCard()}${fixCard()}${holdTrashCard()}${sageCard()}<div class="card sec"><div class="hdr"><h2>Appearance</h2></div>
     <div class="tag" style="margin:12px 0 6px">Text size</div><div class="seg" style="display:flex">${[[.9,'S'],[1,'M'],[1.1,'L'],[1.2,'XL']].map(([z,l])=>`<button class="${Math.abs(zm-z)<.01?'on':''}" style="flex:1" onclick="zoomSet(${z})">${l}</button>`).join('')}</div>${sk==='crt'?`<div class="tag" style="margin:12px 0 6px">Character</div>`:''}${sk==='crt'?`<button class="check ${S.pxChar!==false?'on':''}" style="margin-top:10px;width:100%" onclick="pxToggle()"><div class="box">${S.pxChar!==false?'✓':''}</div><div class="txt">Pixel character</div></button>${S.pxChar!==false?`<button class="check ${S.sprite!==false?'on':''}" style="margin-top:8px;width:100%" onclick="sprToggle()"><div class="box">${S.sprite!==false?'✓':''}</div><div class="txt">Animated character</div></button>`:''}`:''}</div>${phone}<div class="card sec"><div class="hdr"><h2>Habits on Today</h2><span class="sub">${S.habits.length} shown</span></div>
     <div class="stack" style="gap:6px">${[...S.habits.map(h=>[h,1]),...(S.habitsOff||[]).map(h=>[h,0])].map(([h,on])=>`<div class="check ${on?'on':''}" onclick="habitRestore('${h.id}',${on?0:1})"><div class="box">${on?'✓':''}</div><div class="txt" style="text-decoration:none;color:var(--fg)">${h.icon} ${esc(h.name)}</div></div>`).join('')}</div>
     <div class="help" style="margin-top:8px">Hidden habits keep all their history.</div></div>${vBackup()}<div class="help sec keep" style="text-align:center">Tega.exe · build ${BUILD}</div>`; }
@@ -326,30 +327,25 @@ function charLookTab(){ chMode='custom'; ME_MERGED=true; try { return lookEvo()+
 function lookEvo(){ const real=levelFor(computeXP()), E=S.evo||{}, L=[2,3,4,5,6,7,8,9,10], nxt=L.find(l=>!E[l]);
   const slot=l=>{ const pk=E[l], cur=l===nxt; return `<button class="lk-s ${pk?'on':''} ${cur?'cur':''}" onclick="lookPick(${l})" aria-label="Evolution at level ${evoLevel(l)}${pk?', '+esc(EVO[l][pk].name):''}"><span class="mini">${pk?avatarSVG(l,'smile',44,E):'<b>?</b>'}</span><small>Lv ${evoLevel(l)}</small></button>`; };
   return `<div class="card sec lk"><div class="hdr"><h2>Evolutions</h2><span class="sub">${L.filter(l=>E[l]).length}/9</span></div><div class="lk-strip">${L.map(slot).join('')}</div>
-    ${nxt?`<div class="sub" style="font-size:12.5px;margin-top:8px">${real>=evoLevel(nxt)?`Lv ${evoLevel(nxt)} evolution ready`:`Next at Lv ${evoLevel(nxt)} · ${Math.max(0,xpForLevel(evoLevel(nxt))-computeXP()).toLocaleString()} XP away`}</div>`:''}</div>`; }
+    ${nxt?`<div class="sub" style="font-size:13px;margin-top:8px">${real>=evoLevel(nxt)?`Lv ${evoLevel(nxt)} evolution ready`:`Next at Lv ${evoLevel(nxt)} · ${Math.max(0,xpForLevel(evoLevel(nxt))-computeXP()).toLocaleString()} XP away`}</div>`:''}</div>`; }
 function lookPick(l){ const E=S.evo||{}, pk=E[l], real=levelFor(computeXP());
   gSheet(`<div class="hdr"><h2>Lv ${evoLevel(l)} · ${esc(LEVELS[l-1]||'')}</h2><span class="sub">${pk?'picked':real>=evoLevel(l)?'ready':'preview'}</span></div>
     <div class="lk-opts">${Object.entries(PATHS).map(([k,p])=>`<div class="lk-o ${pk===k?'on':''} ${pk&&pk!==k?'off':''}"><span class="mini">${avatarSVG(l,'smile',96,{...E,[l]:k})}</span><b>${p.icon} ${esc(EVO[l][k].name)}</b><small>${esc(p.name)}</small></div>`).join('')}</div>
     <div class="sub" style="margin-top:10px">${pk?'Locked in.':`You pick when you reach Lv ${evoLevel(l)}.`}</div>`); }
-function charCollTab(){ const ch=(()=>{ try { return chestsWaiting().length; } catch(e){ return 0; } })(), Q=(()=>{ try { return questLogData(); } catch(e){ return {}; } })();
-  const b=(ic,t,sub,on,badge)=>`<button class="ch-tile" onclick="${on}"><span>${ic}</span><b>${t}</b><small>${sub}</small>${badge?`<i>${badge}</i>`:''}</button>`;
-  const grid=`<div class="ch-tiles sec">${b('🏆','Trophies & titles',`${titlesAll().filter(t=>t[2]).length} titles`,'gSheetLive(trophiesBody)')}${b('📜','Quest log',`${Q.t3d||0}/3 today`,'questLogOpen()')}${b('💰','Shop',`${(()=>{ try { return goldNow(); } catch(e){ return 0; } })()} gold`,'shopOpen()')}${b(season().ic,'Season',`tier ${(()=>{ try { return seasonTrack().tier; } catch(e){ return 0; } })()}/13`,'seasonOpen()')}${b('⚔️','Bosses','who’s awake',"go('bosses')")}${b('🏙️','Your City','year by year',"go('city')")}</div>`;
-  chMode='trophies'; ME_MERGED=true; try { return grid+(ch?`<div class="help note" style="margin:2px 4px 8px">🎁 ${ch} chest${ch===1?'':'s'} waiting below</div>`:'')+vCharacter(); } finally { ME_MERGED=false; } }
+/* b445: chests, loot and badges open from the Hall */
+function badgesBody(){ chMode='trophies'; ME_MERGED=true; try { return `<h2 class="g-sh-t">Loot and badges</h2>`+vCharacter(); } finally { ME_MERGED=false; } }
+function badgesOpen(){ gSheetLive(badgesBody); }
 function vEvolve(){
   if (stMode==='art'){ stMode='progress'; ctTab='create'; setTimeout(()=>go('content'),0); }
   if (stMode==='backup') stMode='settings';
   if (stMode==='circle'){ stMode='progress'; setTimeout(()=>go('social'),0); }
   if (stMode==='settings' && (setTab==='build'||setTab==='custom')){ chTab='look'; chMode=setTab; stMode='progress'; setTab='app'; }
-  if (stMode==='settings' && setTab==='trophies'){ chTab='collection'; stMode='progress'; setTab='app'; }
+  if (stMode==='settings' && setTab==='trophies'){ stMode='progress'; setTab='app'; setTimeout(()=>go('hall'),0); }
   if (!['progress','settings'].includes(stMode)) stMode='progress';
-  if (stMode==='settings') return `<div class="row between sec" style="margin-bottom:6px"><button class="linkbtn" onclick="stMode='progress';render();window.scrollTo(0,0)">‹ Character</button><span class="st-hd">${bldSrc('place_vault')?`<img class="pb-bld sm" src="${bldSrc('place_vault')}" alt="">`:''}<span class="tag">Settings</span></span></div>`+vSettings();
-  if (chTab==='collection') chTab='world'; if (!['overview','look','world'].includes(chTab)) chTab='overview';
-  const T=[['overview','Overview'],['look','Look'],['world','World']]; if (chTab==='collection') chTab='world';
-  const seg=`<div class="seg sec ch-tabs" role="tablist" style="display:flex;width:100%;overflow:hidden">${T.map(([k,l])=>`<button role="tab" aria-selected="${chTab===k}" class="${chTab===k?'on':''}" style="flex:1 1 auto;min-width:0;padding:9px 4px;font-size:12px" onclick="chTab='${k}';render();window.scrollTo(0,0)">${l}</button>`).join('')}</div>`;
-  const body = chTab==='look'?'<div class="evp evl">'+charLookTab()+'</div>':chTab==='world'?vCity():
-    gearPanel()+'<div class="evp">'+charAreas()+actFeed()+foldCards(statDrop(vStats(),['Furthest behind','Money','Bench time'])+tellsCard()+rivalCard(), ['Consistency','XP per week','Shadow','Your tells','Records'], '', {Consistency:`${[...Array(30)].filter((_,i)=>dayActive(addDays(TODAY,-i))).length} of the last 30 days`, Records:`best streak ${bestDailyStreak()}`})+'</div>'
-    +`<button class="btn ghost sm sec" style="width:100%;justify-content:center;margin-top:4px" onclick="stMode='settings';setTab='app';render();window.scrollTo(0,0)">⚙️ Settings</button>`;
-  return seg+body;
+  if (stMode==='settings') return vSettings();
+  if (!['overview','look'].includes(chTab)) chTab='overview';   /* b445: the old city is gone; the Map is the one world */
+  if (chTab==='look') return `<button class="btn ghost sm sec" onclick="chTab='overview';render();window.scrollTo(0,0)">‹ Back</button>`+gearPanel()+charLookTab();
+  return charAreas()+actFeed()+foldCards(statDrop(vStats(),['Furthest behind','Money','Bench time'])+tellsCard(), ['Consistency','XP per week','Your tells','Records'], '', {Consistency:`${[...Array(30)].filter((_,i)=>dayActive(addDays(TODAY,-i))).length} of the last 30 days`, Records:`best streak ${bestDailyStreak()}`})+cityMore();
 }
 function vTrophies(){ stMode='settings'; setTab='trophies'; return vEvolve(); }
 /* ---------- backup: a file you keep + a weekly cloud snapshot ---------- */
@@ -406,7 +402,7 @@ function delLog(id){ if(lgDelArmed!==id){ lgDelArmed=id; toast('Tap ✕ again to
 function logsCard(){ const c=logCounts(THIS_Q), recent=(S.logs||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,5);
   return `<div class="card sec"><div class="hdr"><h2>📝 Log</h2><span class="sub">${[c.post&&`${c.post} posts`,c.proposal&&`${c.proposal} pitches`,c.outreach&&`${c.outreach} outreach`].filter(Boolean).join(' · ')||THIS_Q}</span></div>
     <div class="row" style="gap:6px">${Object.entries(LOGK).map(([k,K])=>`<button class="btn ghost sm" style="flex:1" onclick="openLog('${k}')">${K.icon} ${K.label}</button>`).join('')}</div>
-    ${recent.length?`<div class="stack" style="margin-top:10px;gap:6px;grid-template-columns:minmax(0,1fr)">${recent.map(l=>{ const K=LOGK[l.kind]||LOGK.post, u=safeUrl(l.b); return `<div class="row between" style="gap:10px;flex-wrap:nowrap;font-size:14px;padding:10px 12px;border-radius:var(--r2);background:var(--card2)"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${K.icon} <b>${esc(l.a)}</b> <span class="sub">· ${nice(l.d)}${l.b&&!u?' · '+esc(l.b):''}</span></span><span class="row" style="gap:8px;flex-wrap:nowrap">${u?`<a href="${esc(u)}" target="_blank" rel="noopener" style="font-size:12px">open</a>`:''}<button class="x" onclick="delLog('${l.id}')" aria-label="Remove">✕</button></span></div>`; }).join('')}</div>`:`<div class="help" style="margin-top:10px">Log a post, a proposal or an outreach and the matching goal on the Quarter tab moves by itself.</div>`}</div>`; }
+    ${recent.length?`<div class="stack" style="margin-top:10px;gap:6px;grid-template-columns:minmax(0,1fr)">${recent.map(l=>{ const K=LOGK[l.kind]||LOGK.post, u=safeUrl(l.b); return `<div class="row between" style="gap:10px;flex-wrap:nowrap;font-size:14px;padding:10px 12px;border-radius:var(--r2);background:var(--card2)"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${K.icon} <b>${esc(l.a)}</b> <span class="sub">· ${nice(l.d)}${l.b&&!u?' · '+esc(l.b):''}</span></span><span class="row" style="gap:8px;flex-wrap:nowrap">${u?`<a href="${esc(u)}" target="_blank" rel="noopener" style="font-size:13px">open</a>`:''}<button class="x" onclick="delLog('${l.id}')" aria-label="Remove">✕</button></span></div>`; }).join('')}</div>`:`<div class="help" style="margin-top:10px">Log a post, a proposal or an outreach and the matching goal on the Quarter tab moves by itself.</div>`}</div>`; }
 
 /* ---------- bucket history: one point per day the balances change ---------- */
 function recordBuckets(){ const M=S.money, s=M.s; M.hist ||= []; const A=(M.budget.accounts||[]).filter(a=>a.bal!=null);
@@ -421,7 +417,7 @@ function bucketChart(){ const H=(S.money.hist||[]); if (H.length<2) return `<div
   let dp=''; H.forEach((p,i)=>{ const X=x(p.d).toFixed(1), Y=y(setAside(p)).toFixed(1); dp += i ? ` H${X} V${Y}` : `M${X} ${Y}`; }); dp += ` H${(W-pad).toFixed(1)}`;
   const lastP=H[H.length-1];
   return `<svg viewBox="0 0 ${W} ${Ht}" style="width:100%;height:auto;display:block" role="img" aria-label="Money set aside over time, now ${money0(setAside(lastP))}"><line x1="${pad}" y1="${Ht-pad}" x2="${W-pad}" y2="${Ht-pad}" stroke="var(--line)" stroke-width="1"/><path d="${dp}" fill="none" stroke="var(--good)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${H.map(p=>`<circle cx="${x(p.d).toFixed(1)}" cy="${y(setAside(p)).toFixed(1)}" r="7" fill="transparent"><title>${nice(p.d)} · ${money0(setAside(p))}</title></circle>`).join('')}<circle cx="${(W-pad).toFixed(1)}" cy="${y(setAside(lastP)).toFixed(1)}" r="4" fill="var(--good)" stroke="var(--card)" stroke-width="2"/></svg>
-    <div class="row between" style="font-size:11px;color:var(--muted);margin-top:4px"><span>${nice(H[0].d)} · ${money0(setAside(H[0]))}</span><span>today · <b class="num" style="color:var(--fg)">${money0(setAside(lastP))}</b></span></div>`; }
+    <div class="row between" style="font-size:13px;color:var(--muted);margin-top:4px"><span>${nice(H[0].d)} · ${money0(setAside(H[0]))}</span><span>today · <b class="num" style="color:var(--fg)">${money0(setAside(lastP))}</b></span></div>`; }
 
 /* ---------- weekly recap ---------- */
 function weekRecap(w){
@@ -460,10 +456,10 @@ let resetArmed=false; function resetAll(){ if(!resetArmed){ resetArmed=true; toa
 
 /* ---------- theme ---------- */
 function toggleTheme(){ const r=document.documentElement; const dark = r.getAttribute('data-theme')==='dark' || (!r.getAttribute('data-theme') && !matchMedia('(prefers-color-scheme: light)').matches); r.setAttribute('data-theme', dark?'light':'dark'); try{localStorage.setItem('okrquest-theme', dark?'light':'dark');}catch(e){} }
-try{ const t=localStorage.getItem('okrquest-theme'); if(t) document.documentElement.setAttribute('data-theme',t); }catch(e){}
-function skinGet(){ let k=null; try{ k=localStorage.getItem('okrquest-skin'); }catch(e){} return k || (S&&S.skin) || 'crt'; }
+document.documentElement.setAttribute('data-theme','dark');   // b445: one look
+function skinGet(){ return 'crt'; }
 function skinSet(k){ document.documentElement.setAttribute('data-skin',k); try{ localStorage.setItem('okrquest-skin',k); }catch(e){} if (S){ S.skin=k; commit({skipXp:true}); } else render(); }
-try{ document.documentElement.setAttribute('data-skin', (localStorage.getItem('okrquest-skin'))||'crt'); }catch(e){ document.documentElement.setAttribute('data-skin','crt'); }
+document.documentElement.setAttribute('data-skin','crt');
 
 /* ---------- boot ---------- */
 evalBadges();

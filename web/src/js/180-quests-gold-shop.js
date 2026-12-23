@@ -139,8 +139,9 @@ function trophiesBody(){ const T=titlesAll(), U=T.filter(t=>t[2]), MR=(()=>{ try
   return plHead('hall',`${U.length} TITLE${U.length===1?'':'S'} · ${Object.keys(S.badges||{}).length} BADGES`, WB.none||WB.dead?`${U.length} pedestal${U.length===1?'':'s'} filled. A new villain comes Monday.`:`${U.length} pedestal${U.length===1?'':'s'} filled. Beat <y>${esc(vilShort(WB))}</y> by Sunday for the next.`)+`<div class="pl-b td1">
     <div class="tag" style="margin:12px 0 6px">Ranks</div><div class="tr-l">${MR?`<div class="tr-r" style="--c:#39ff9f"><span>Money rank</span><b>${MR.r[0]} ${esc(MR.r[1])}</b><em>${MR.i+1}/${MRANKS.length}</em></div>`:''}${ranks}</div>
     <div class="tag" style="margin:14px 0 6px">Titles</div>
-    <div class="tr-t">${T.map(([t,how,ok])=>`<button class="ttl ${ok?'':'lock'} ${cur===t?'on':''}" ${ok?`onclick="titleSet(${JSON.stringify(t).replace(/"/g,'&quot;')})"`:'disabled'}><i class="ttl-p" aria-hidden="true"></i><b>${ok?esc(t):'???'}</b><small>${esc(how)}</small>${cur===t?'<em>WORN</em>':''}</button>`).join('')}</div>
-    <div class="row" style="gap:8px;margin-top:12px"><button class="btn ghost sm" onclick="gSheetClose();stMode='settings';setTab='trophies';render()">🃏 Cards & badges ›</button><button class="btn ghost sm" onclick="codexOpen()">📖 Codex ›</button></div></div>`; }
+    <div class="tr-t">${T.filter(t=>t[2]).map(([t,how])=>`<button class="ttl ${cur===t?'on':''}" onclick="titleSet(${JSON.stringify(t).replace(/"/g,'&quot;')})"><i class="ttl-p" aria-hidden="true"></i><b>${esc(t)}</b><small>${esc(how)}</small>${cur===t?'<em>WORN</em>':''}</button>`).join('')}</div>
+    <details class="tr-lk"><summary>${T.filter(t=>!t[2]).length} still to earn</summary>${T.filter(t=>!t[2]).map(([,how])=>`<p>${esc(how)}</p>`).join('')}</details>
+    <div class="row" style="gap:8px;margin-top:12px"><button class="btn ghost sm" onclick="badgesOpen()">Loot and badges ›</button><button class="btn ghost sm" onclick="codexOpen()">📖 Codex ›</button></div></div>`; }
 function questLogOpen(){ gSheetLive(questLogBody); }
 function questLogBody(){ const Q=questLogData(), d=ensureDay(TODAY), WL=weekInits(THIS_WEEK), wk=week(THIS_WEEK), T=seasonTrack(), SB=seasonBoss(), cq=classQuest(THIS_Q), cl=classFor(THIS_Q), se=season();
   const row=(on,txt,act,sub)=>`<button class="ql-r ${on?'on':''}" onclick="${act}"><span class="ql-b">${on?'✓':''}</span><span class="ql-t">${txt}${sub?`<small>${sub}</small>`:''}</span></button>`;
@@ -180,7 +181,7 @@ function seasonHubMore(){ try { const Q=S.quarters?.[THIS_Q]||{objectives:[]}, K
   return `<div class="sh-sec"><div class="row between"><span class="tag">Goals</span><button class="linkbtn" onclick="gSheetClose();go('quarter')">Quarterly ›</button></div>
       <button class="sh-goal" onclick="gSheetClose();go('quarter')"><b class="num">${avg}%</b><span>${hit} of ${K.length} key results hit · ${(Q.objectives||[]).length} goals</span></button></div>
     <div class="sh-sec"><div class="row between"><span class="tag">Season branches</span><span class="sub">${rel} relic${rel===1?'':'s'} this season</span></div><div class="sh-rows">${rows}</div>
-      <div class="sub" style="font-size:12px;margin-top:6px">Hit all → a relic: +1 point, +5% XP.</div></div>
+      <div class="sub" style="font-size:13px;margin-top:6px">Hit all → a relic: +1 point, +5% XP.</div></div>
     ${B?`<button class="sh-goal" style="margin-top:10px" onclick="gSheetClose();go('bosses')"><b class="num">${B.up}</b><span>boss${B.up===1?'':'es'} awake of ${B.n} · fight them with real work ›</span></button>`:''}`; } catch(e){ return `<button class="btn ghost sm" style="margin-top:12px" onclick="gSheetClose();go('quarter')">This quarter’s goals ›</button>`; } }
 // ---- season recap: first open of a new quarter ----
 function seasonRecapCheck(force){ try { const R=R_(), [y,n]=THIS_Q.split('-Q').map(Number), prev=force||(n===1?`${y-1}-Q4`:`${y}-Q${n-1}`); if (!force && (R.recapSeen===prev || prev<quarterOf(GOLD_START) || (S.fresh && prev<quarterOf(S.fresh)))) return;   /* b442: never a finale for a season before you joined */

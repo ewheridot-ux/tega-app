@@ -37,7 +37,7 @@ const STORYX = (() => {
     const vg = g.createLinearGradient(0, 0, 0, 405); stops.forEach(([p, col]) => vg.addColorStop(p, col)); g.fillStyle = vg; g.fillRect(0, 0, 195, 405); place(c, 0, 0, 'z-bg'); return c; };
   // gold-framed panel
   const panel = (g, x, y, w, h, base = '#2a1a40') => { btn(g, x, y, w, h, base, 3); px(g, x + 3, y + 3, w - 6, 1, GOLD); px(g, x + 3, y + h - 7, w - 6, 1, '#8a5a1a'); px(g, x + 3, y + 3, 1, h - 9, GOLD); px(g, x + w - 4, y + 3, 1, h - 9, '#8a5a1a'); };
-  const text = (x, y, w, s, size = 19, col = '#f4ead8', cls = 'z-txt') => { const d = document.createElement('div'); d.textContent = s; d.style.cssText = `position:absolute;left:${x * S}px;top:${y * S}px;width:${w * S}px;font:${size}px/1.05 VT323,monospace;color:${col};text-shadow:2px 2px 0 #0b0710;letter-spacing:.3px`; d.className = cls; el.appendChild(d); return d; };
+  const text = (x, y, w, s, size = 19, col = '#f4ead8', cls = 'z-txt') => { const d = document.createElement('div'); d.textContent = s; d.style.cssText = `position:absolute;left:${x * S}px;top:${y * S}px;width:${w * S}px;font:${size}px/1.05 'Jersey 15',monospace;color:${col};text-shadow:2px 2px 0 #0b0710;letter-spacing:.3px`; d.className = cls; el.appendChild(d); return d; };
   // dialogue box: portrait, name tag, words
   async function dlg(y, h, name, words, por) { const c = cv(187, h), g = c.getContext('2d'); panel(g, 0, 6, 187, h - 6);
     btn(g, 6, 0, w5(name) + 12, 13, GOLD, 2); t5(g, name, 12, 3, '#fff', OUT);
@@ -215,7 +215,7 @@ function mentorSprite(M,sc){ const c=document.createElement('canvas'), g=c.getCo
   else { c.width=16; c.height=27; M.px.forEach(([x,y,w,h,col])=>{ g.fillStyle=col; g.fillRect(x,y,w,h); }); }
   c.className='z-mentor'; c.style.cssText=`width:${c.width*sc}px;height:${c.height*sc}px;image-rendering:pixelated`; c.setAttribute('role','img'); c.setAttribute('aria-label',M.n.toLowerCase()); return c; }
 const pairCard=t=>`<span class="hm-card" style="background:${T3COL[t]}"><b>${t.toUpperCase()}</b>${(typeof BADGES3!=='undefined'&&BADGES3['I'+t])?`<img src="${BADGES3['I'+t]}" alt="">`:''}</span>`;
-function mentorHtml(a){ const M=mentorOf(a); if (!M) return ''; const fresh=!mentorMet(M);
+function mentorHtml(a){ const M=mentorOf(a); if (!M) return ''; const fresh=!mentorMet(M); if (!fresh) return '';   /* b445: learned lessons live in the Hall */
   return `<section class="hm-lesson${fresh?' fresh':''}" aria-label="${M.n.toLowerCase()}'s lesson"><div class="hm-h">${esc(M.place.toUpperCase())} · ${M.n}'S LESSON${fresh?' <i>NEW</i>':''}</div>
     <div class="hm-row">${pairCard(M.pair[0])}<span class="hm-x">+<small>×2</small></span>${pairCard(M.pair[1])}<p>“${esc(M.say)}”</p></div>
     <div class="hm-f">${fresh?'Learned now':'Learned'}. Play ${an(M.pair[0])} and ${an(M.pair[1])} card the same night and the hit doubles.</div></section>`; }

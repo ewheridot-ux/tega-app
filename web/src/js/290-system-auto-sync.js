@@ -167,7 +167,7 @@ function vSocial(){ return vCircle() + buddyCard(); }
 // Settings: the app, plus the character's Build / Style / Cards
 let setTab='app';
 function vSettingsAll(){ const T=[['app','App'],['build','Build'],['custom','Style'],['trophies','Cards']]; if (!T.some(([k])=>k===setTab)) setTab='app';
-  const seg=`<div class="seg sec" style="display:flex;width:100%;overflow:hidden">${T.map(([k,l])=>`<button class="${setTab===k?'on':''}" style="flex:1;min-width:0;padding:8px 2px;font-size:12px" onclick="setTab='${k}';render()">${l}</button>`).join('')}</div>`;
+  const seg=`<div class="seg sec" style="display:flex;width:100%;overflow:hidden">${T.map(([k,l])=>`<button class="${setTab===k?'on':''}" style="flex:1;min-width:0;padding:8px 2px;font-size:13px" onclick="setTab='${k}';render()">${l}</button>`).join('')}</div>`;
   if (setTab==='app') return seg+vSettings();
   chMode=setTab; ME_MERGED=true; try { return seg+vCharacter(); } finally { ME_MERGED=false; } }
 // deadlines: only in Today's calendar. Overdue ones sit on the card; the full list opens as a sheet.
@@ -216,7 +216,7 @@ function wardenArt(B){ const pct=B.max?B.hp/B.max:1, dmg=1-pct, C={k:'#140b22',l
 function wardenCard(){ try { const B=aBoss(); if (!B.max) return ''; const pct=B.hp/B.max, ph=wardenPhase(pct), u=gU(), w=v=>Math.round(gShowW(v)).toLocaleString();
   const hits=B.hits.slice().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,5);
   return `<div class="card sec boss warden"><div class="row between"><span class="tag">Raid boss · ${MON3[+B.m.slice(5)-1]}</span><span class="chip">${ph[2]} ${ph[1]}</span></div>
-    <h2 style="margin:6px 0 2px">The Iron Warden</h2><div class="sub" style="font-size:12.5px">Every ${u} you lift is damage. PRs crit. New gate every month.</div>
+    <h2 style="margin:6px 0 2px">The Iron Warden</h2><div class="sub" style="font-size:13px">Every ${u} you lift is damage. PRs crit. New gate every month.</div>
     <div class="arena">${PXW.warden_idle?(pxOn()?bossSprite('warden',{hp:B.hp,max:B.max,pct:B.hp/B.max},false):`<img class="bossimg ${B.dead?'dead':''}" src="${PXW.warden_still.src}" alt="The Iron Warden">`):wardenArt(B)}</div>
     <div class="hp big"><b style="width:${Math.max(B.hp>0?1:0,Math.round(pct*100))}%"></b><span class="num">${w(B.hp)} / ${w(B.max)} ${u}</span></div>
     ${hits.length?`<div class="hits">${hits.map(h=>`<div><span class="sub num">${nice(h.d)}</span><b class="num" style="color:var(--good)">−${w(h.dmg)}</b>${h.crit?`<small class="sub">${h.crit} crit${h.crit>1?'s':''}</small>`:''}</div>`).join('')}</div>`:`<div class="help keep note" style="margin-top:8px">No hits this month yet.</div>`}
@@ -245,7 +245,7 @@ function xpMult(k){ const parts=[]; const r=rareDay(k); if (r&&r.type==='double'
   const raw=1+parts.reduce((a,p)=>a+p.m,0); return {parts, total:Math.max(.5,Math.min(5,raw))}; }
 function xpSheet(){ const X=xpMult(TODAY), pc=m=>`${m>0?'+':'−'}${Math.round(Math.abs(m)*100)}%`;
   gSheet(`<h2 class="g-sh-t">XP ×${X.total.toFixed(2).replace(/\.?0+$/,'')} today</h2>
-    <div class="sub" style="font-size:12.5px">Applies to today's Top 3, habits and check-in.</div>
+    <div class="sub" style="font-size:13px">Applies to today's Top 3, habits and check-in.</div>
     <div class="xp-rows">${X.parts.length?X.parts.map(p=>`<div class="xp-row"><span>${p.ic}</span><div><b>${esc(p.n)}</b><small>${esc(p.t||'')}</small></div><em class="num ${p.m>0?'up':'down'}">${pc(p.m)}</em></div>`).join(''):'<div class="empty">😐 No buffs today</div>'}
     <div class="xp-row tot"><span>＝</span><div><b>Total</b></div><em class="num">×${X.total.toFixed(2).replace(/\.?0+$/,'')}</em></div></div>`); }
 // bosses hover over their buildings in the town, HP live

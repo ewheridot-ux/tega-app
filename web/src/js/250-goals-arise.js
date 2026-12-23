@@ -131,7 +131,7 @@ function wkEditHTML(w){ const tplIds=new Set((S.weeklyTemplate||[]).map(i=>i.id)
   <div class="stack" style="gap:8px">${list.map(i=>`<div class="wk-ed">
     <div class="row" style="gap:6px;flex-wrap:nowrap"><textarea class="inp grow" rows="1" style="flex:1;min-width:0" onchange="setInit('${w}','${i.id}','text',this.value)">${esc(i.text)}</textarea><button class="x" onclick="delInit('${w}','${i.id}')" aria-label="Remove">✕</button></div>
     <div class="row" style="gap:6px;flex-wrap:nowrap"><select class="inp wk-tr" onchange="setInit('${w}','${i.id}','track',this.value)" aria-label="Track">${TRACKS.map(t=>`<option value="${t.key}" ${t.key===i.track?'selected':''}>${t.icon}</option>`).join('')}</select><select class="inp" style="flex:1;min-width:0" onchange="setInit('${w}','${i.id}','src',this.value)" aria-label="Updates from">${srcOpts(i.src)}</select>${i.src?`<input class="inp wk-n num" type="number" min="1" value="${wkTargetOf(i)}" onchange="setInit('${w}','${i.id}','target',this.value)" aria-label="Target">`:''}</div>
-    <div class="sub" style="font-size:11px">${tplIds.has(i.id)?'Every week':'This week only'}</div></div>`).join('')}</div>
+    <div class="sub" style="font-size:13px">${tplIds.has(i.id)?'Every week':'This week only'}</div></div>`).join('')}</div>
   <form class="wk-ed" style="margin-top:10px" onsubmit="return addInit2(event,'${w}')">
     <input class="inp" name="t" placeholder="new weekly goal" required>
     <div class="row" style="gap:6px;flex-wrap:nowrap"><select class="inp wk-tr" name="tr" aria-label="Track">${TRACKS.map(t=>`<option value="${t.key}">${t.icon}</option>`).join('')}</select><select class="inp" name="src" style="flex:1;min-width:0" aria-label="Updates from">${srcOpts('')}</select><input class="inp wk-n num" name="n" type="number" min="1" value="1" aria-label="Target"></div>
@@ -196,7 +196,7 @@ function aStatInfo(k){ const st=aStats(), m=ASTAT.find(x=>x[0]===k); gSheet(`<di
   <div class="a-dim" style="margin-top:10px;font-size:13px">${k==='STR'?`Strength score ${st.sc}. Rank ${st.rank}${aNextAt(st.sc)?` · ${aNextAt(st.sc)-st.sc} to ${ARANK[ARANK.indexOf(st.rank)+1]}`:' · max rank'}`:k==='VIT'?'Hit your days per week and keep ~15 hard sets per workout.':k==='AGI'?'Add cardio or stretches to workouts. A 20-min walk on rest days counts.':'Train fresh muscles and log sleep in your check-in.'}</div></div>`); }
 function aRankCheck(st){ const g=G_(); if (!g.sessions.length) return; if (!g.rank){ g.rank=st.rank; return; } if (ARANK.indexOf(st.rank)>ARANK.indexOf(g.rank)){ g.rank=st.rank; setTimeout(()=>{ commit({skipXp:true}); aSys('RANK UP',`You are now ${st.rank}-Rank.`,st.rank); confetti(); },300); } }
 function aSys(title, body, big){ document.getElementById('a-pop')?.remove(); const m=document.createElement('div'); m.id='a-pop'; m.className='a-pop'; m.onclick=()=>m.remove();
-  m.innerHTML=`<div class="a-sys a-popw"><div class="a-hd"><span>◆ SYSTEM NOTICE</span></div>${big?`<div class="a-big" style="color:${ARCOL[big]}">${big}</div>`:''}<b class="a-pt">${esc(title)}</b><div class="a-dim">${esc(body)}</div><div class="a-dim" style="margin-top:10px;font-size:11px">tap to close</div></div>`;
+  m.innerHTML=`<div class="a-sys a-popw"><div class="a-hd"><span>◆ SYSTEM NOTICE</span></div>${big?`<div class="a-big" style="color:${ARCOL[big]}">${big}</div>`:''}<b class="a-pt">${esc(title)}</b><div class="a-dim">${esc(body)}</div><div class="a-dim" style="margin-top:10px;font-size:13px">tap to close</div></div>`;
   document.body.appendChild(m); try { window.native?.haptic?.(); } catch(e){} setTimeout(()=>m.remove(),6000); }
 
 /* ---------- potential: 90-day projection ---------- */
@@ -208,11 +208,11 @@ function aPotential(){ const g=G_(), sc=gScore(), pts=[56,42,28,14,0].map(n=>gSc
   const last=bl[bl.length-1]||{}, lastW=(g.wLog||[]).slice(-1)[0]||{};
   gSheet(`<div class="a-sys" style="margin:0"><div class="a-hd"><span>◆ POTENTIAL · 90 DAYS</span></div>
     <div class="a-pot"><div><small>NOW</small><b style="color:${ARCOL[aRank(sc)]}">${aRank(sc)}</b><span class="num">${sc}</span></div><i>→</i><div><small>DAY 90</small><b style="color:${ARCOL[aRank(p90)]}">${aRank(p90)}</b><span class="num">${p90}</span></div></div>
-    <div class="a-dim" style="font-size:12.5px;margin:6px 0 12px">Strength score projected from your last 8 weeks${pts.length<2?' (not enough history yet, so this uses a beginner pace)':''}. Estimate, not a promise.</div>
+    <div class="a-dim" style="font-size:13px;margin:6px 0 12px">Strength score projected from your last 8 weeks${pts.length<2?' (not enough history yet, so this uses a beginner pace)':''}. Estimate, not a promise.</div>
     <div style="font-size:13.5px;line-height:1.45">${wTxt}</div>
     <form class="a-wf" onsubmit="return aLogBody(event)"><input class="inp num" name="w" type="number" step="0.1" inputmode="decimal" placeholder="weight ${gU()}" value=""><input class="inp num" name="wa" type="number" step="0.1" inputmode="decimal" placeholder="waist in"><button class="btn sm">Log</button></form>
-    <div class="a-dim" style="font-size:11.5px">${last.d?`Last weight ${gShowW(last.lb)} ${gU()} · ${nice(last.d)}`:''}${lastW.d?` · waist ${lastW.in}" · ${nice(lastW.d)}`:''}</div>
-    <div class="a-dim" style="margin-top:12px;font-size:12px">Muscle ranks</div><div class="a-mr">${Object.entries(gMStrength()).filter(([,v])=>v).sort((a,b)=>b[1]-a[1]).map(([m,v])=>`<span style="--rc:${ARCOL[aMRank(v)]}"><b>${aMRank(v)}</b>${GMUS[m]}</span>`).join('')||'<span class="a-dim">Train to unlock</span>'}</div></div>`); }
+    <div class="a-dim" style="font-size:13px">${last.d?`Last weight ${gShowW(last.lb)} ${gU()} · ${nice(last.d)}`:''}${lastW.d?` · waist ${lastW.in}" · ${nice(lastW.d)}`:''}</div>
+    <div class="a-dim" style="margin-top:12px;font-size:13px">Muscle ranks</div><div class="a-mr">${Object.entries(gMStrength()).filter(([,v])=>v).sort((a,b)=>b[1]-a[1]).map(([m,v])=>`<span style="--rc:${ARCOL[aMRank(v)]}"><b>${aMRank(v)}</b>${GMUS[m]}</span>`).join('')||'<span class="a-dim">Train to unlock</span>'}</div></div>`); }
 function aLogBody(e){ e.preventDefault(); const g=G_(), w=+e.target.w.value, wa=+e.target.wa.value; if (!w && !wa) return false;
   if (w){ const lb=gFromU(w); g.bwLog=(g.bwLog||[]).filter(x=>x.d!==TODAY); g.bwLog.push({d:TODAY, lb}); g.setup.bw=w; }
   if (wa){ g.wLog=(g.wLog||[]).filter(x=>x.d!==TODAY); g.wLog.push({d:TODAY, in:wa}); }

@@ -251,59 +251,26 @@ function vJourney(){
 function beforeAfter(p){ const ph=(p.log||[]).filter(l=>l.photo); if (ph.length<2) return ''; const a=ph[0], b=ph[ph.length-1]; const cell=(l,lab)=>`<button class="ba" data-hold="dph:${l.photo}" onclick="openPhoto('${l.photo}',${JSON.stringify(nice(l.d)+(l.t?' · '+l.t:'')).replace(/"/g,'&quot;')})"><img src="${BLOBURL}${l.photo}" alt="${lab}" loading="lazy"><span>${lab} · ${nice(l.d)}</span></button>`; return `<div class="bapair">${cell(a,'Before')}${cell(b,'After')}</div>`; }
 function galleryHtml(){ const D=ensureDatum(), ps=D.prototypes.filter(p=>(p.log||[]).some(l=>l.photo)); if(!ps.length) return '<div class="empty">📸 No photos yet</div>';
   return ps.map(p=>{ const ph=(p.log||[]).filter(l=>l.photo); return `<div style="margin-bottom:16px"><div class="row between" style="margin-bottom:8px"><b>${p.id} · ${esc(p.name)}</b><span class="sub">${ph.length} photo${ph.length===1?'':'s'} · ${PSTAGES.find(x=>x[0]===p.status)?.[1]||p.status}</span></div>${beforeAfter(p)}<div class="gal">${ph.slice().reverse().map(l=>`<button data-hold="dph:${l.photo}" onclick="openPhoto('${l.photo}',${JSON.stringify(nice(l.d)+(l.t?' · '+l.t:'')).replace(/"/g,'&quot;')})" aria-label="Photo from ${nice(l.d)}"><img src="${BLOBURL}${l.photo}" alt="" loading="lazy"></button>`).join('')}</div></div>`; }).join(''); }
+/* b445: Today, once. The camp above holds the hero, the villain and today's cards; here you write the plan, undo a tap, log a win, rest or close the day.
+   The second villain, second profile card, second set of Top 3 cards, HP, buffs and Shadow that used to repeat the camp are gone. */
 function vToday(){
-  idleStart();
-  if (curDay===TODAY && shelterOn() && !window._shFull) return shelterView();
-  const xp=computeXP(), lvl=levelFor(xp), d=day(curDay), w=isoWeek(curDay), wk=week(w);
-  const need = lvl<MAXLVL ? xpForLevel(lvl+1) : xp, base = xpForLevel(lvl), stg = stageOf(lvl);
-  const pctLvl = lvl<MAXLVL ? clamp((xp-base)/(need-base),0,1) : 1;
-  const t3done = d.top3.filter(t=>t.done).length, hdone = Object.values(d.habits).filter(Boolean).length;
-  const qObjs = (S.quarters[THIS_Q]?.objectives||[]);
-  const qPct = qObjs.length ? qObjs.reduce((s,o)=>s+objPct(o),0)/qObjs.length : 0;
-  const inits = weekInits(w), initsDone = inits.filter(i=>wk.inits[i.id]).length;
-  const isToday = curDay===TODAY, hr=new Date().getHours();
-  const landedNow = S.money.checks.some(c=>c.got && c.gotOn===TODAY);
-  const mood = isToday && (t3done===3 || landedNow) ? 'hype' : moodFor(curDay);
-  const vibe = vibeFor(curDay), dots = weekDays(w);
-  const winsBlock = `<div class="tag" style="margin:14px 0 6px">Win from ${isToday?'today':'this day'}</div>
-      <form class="inline" onsubmit="return addWin(event)"><input class="inp" id="winInput" maxlength="140" placeholder="What did you win?" autocomplete="off"><button class="btn">+ Win</button></form>
-      <div class="stack" style="margin-top:8px">${S.wins.filter(x=>x.d===curDay).map(x=>`<div class="check on" style="cursor:default" data-hold="win:${x.id}"><div class="box">★</div><div class="txt" style="text-decoration:none;color:var(--fg)">${esc(x.text)}</div><button class="x" onclick="delWin('${x.id}')">✕</button></div>`).join('')}</div>`;
-  const habitsBlock = `${qHead('daily','🔁','Dailies',`${hdone}/${S.habits.length}${hdone===S.habits.length&&hdone?' ✨':''}`)}
-      <div class="hrow">${S.habits.filter(h=>!travelPaused(d).includes(h.id)).map(h=>{ const road=h.id==='datum'&&awayOn(curDay); return `<button class="hdot ${d.habits[h.id]?'on':''}" onclick="${road&&!d.habits[h.id]?'roadOpen()':`toggleHabit('${h.id}')`}" aria-pressed="${!!d.habits[h.id]}" aria-label="${esc(h.name)}"><i>${road?'✈️':h.icon}</i><small>${road?'Road':esc(hShort(h))}</small></button>`; }).join('')}</div>`;
-  const tr=t=>{ const T0=T[t]; return T0?`${T0.icon} ${esc(T0.name.split(' ')[0])}`:'＋ area'; }, xc=chargeX(), hn=S.habits.filter(h=>d.habits[h.id]).length;
-  const Q=questLogData(), tab=isToday?(homeOpen.qtab||'t3'):'t3', W=isToday?wkBoss():{none:1}, xpT=dayXpFor(curDay), mx=lvl>=MAXLVL;
-  const t3Body=`
-    ${wlGentle(curDay)?'<div class="wl-note">🌙 Rest day — one thing is enough.</div>':''}<div class="top3 ql-rows">${(wlGentle(curDay)?d.top3.slice(0,1):d.top3).map((t,i)=>`
-      <div class="t3 ${t.done?'on':''}">
-        <button class="n" data-hold="t3:${i}" onclick="toggleTop3(${i})" aria-label="${t.done?'Undo':'Done'}">${t.done?'✓':''}</button><em>${['I','II','III'][i]}</em>
-        <textarea class="t3in" rows="1" placeholder="${['Money move','Build','Life'][i]}" onchange="setTop3(${i},this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">${esc(t.text)}</textarea>
-        <label class="mq-tr" aria-label="Area">${T[t.track]?T[t.track].icon:'＋'}${trackSelect(t.track,`setTop3Track(${i},this.value)`)}</label><span class="mq-p num">+${RULES.mainP}</span>
-      </div>`).join('')}</div>`;
-  const dailies=`<div class="td1 td-daily sec"><div class="td-h"><b>ENERGY · DAILIES <span class="num">${hdone}/${S.habits.length}</span></b></div>
-    <div class="hrow">${S.habits.filter(h=>!travelPaused(d).includes(h.id)).map(h=>{ const road=h.id==='datum'&&awayOn(curDay); return `<button class="hdot ${d.habits[h.id]?'on':''}" onclick="${road&&!d.habits[h.id]?'roadOpen()':`toggleHabit('${h.id}')`}" aria-pressed="${!!d.habits[h.id]}" aria-label="${esc(h.name)}"><i>${road?'✈️':h.icon}</i><small>${road?'Road':esc(hShort(h))}</small></button>`; }).join('')}</div>
-    ${homeWins(isToday)}${isToday && hr>=17 ? `<button class="btn ${d.close?.at?'ghost':''} td-close" onclick="closeDayOpen()">${d.close?.at?'🌙 Day closed · edit':'🌙 Close the day'}</button>` : ''}</div>`;
-  const sh=isToday?rival():null, shk=n=>n>=1000?(Math.round(n/100)/10)+'k':n;
-  const segs=Math.round(pctLvl*20), streak=(typeof curStreak==='function'?curStreak():0);
-  /* b370: Today = the fight first (tap → the intro → the fight), one line on what matters, then your hand of three battle cards and your energy */
+  idleStart(); if (curDay===TODAY && shelterOn() && !window._shFull) return shelterView();
+  const d=day(curDay), isToday=curDay===TODAY, w=isoWeek(curDay), hr=new Date().getHours(), rest=wlGentle(curDay), hdone=Object.values(d.habits).filter(Boolean).length, wins=S.wins.filter(x=>x.d===curDay);
+  const box=on=>`<i class="on-box ${on?'on':''}" aria-hidden="true"></i>`;
+  const rows=(rest?d.top3.slice(0,1):d.top3).map((t,i)=>`<div class="on-r ${t.done?'on':''}"><button class="on-ck" data-hold="t3:${i}" onclick="toggleTop3(${i})" ${t.text?'':'disabled'} aria-label="${t.done?'Undo':'Done'}: ${esc(t.text||['Money move','Build','Life'][i])}">${box(t.done)}</button>
+      <textarea class="t3in" rows="1" placeholder="${['One money move','One thing to build','One for your life'][i]}" onchange="setTop3(${i},this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}" aria-label="Priority ${i+1}">${esc(t.text)}</textarea>
+      <label class="on-ar" style="--c:${T[t.track]?tColor(t.track):'#6a5a86'}"><b>${T[t.track]?esc(T[t.track].name.split(' ')[0]):'Area'}</b>${trackSelect(t.track,`setTop3Track(${i},this.value)`)}</label></div>`).join('');
+  const habits=S.habits.filter(h=>!travelPaused(d).includes(h.id)).map(h=>{ const road=h.id==='datum'&&awayOn(curDay), on=!!d.habits[h.id]; return `<button class="on-hb ${on?'on':''}" onclick="${road&&!on?'roadOpen()':`toggleHabit('${h.id}')`}" aria-pressed="${on}">${box(on)}<span>${esc(road?'Road':h.name||h.id)}</span></button>`; }).join('');
   return `${rescueCard()}
-  ${isToday?tdBoss(W):''}
-  ${isToday && !d.checkin ? `<button class="btn pulse td-start" onclick="openCheckin()">☀️ Start the day</button>` : ''}
-  <div class="hud td1 sec ${pxc('ui_hpbox')} ${isToday&&!d.checkin?'wants':''}">
-    <div class="hud-pic fr-${frTier(lvl)}" onclick="statSheetOpen()" role="button" aria-label="Your stats" title="${isToday&&!d.checkin?'Start the day':`${Math.round(pctLvl*100)}% to Lv ${lvl+1}`}">${charAnim(72)||avWait(72)||avatarSVG(stg, mood, 72, S.evo||{})}${idleEmote(mood,isToday,d)}</div>
-    <div class="hud-m">
-      <div class="hud-n"><button class="tdc-h" onclick="statSheetOpen()" aria-label="Your character sheet"><b>${esc(heroName().toUpperCase())}</b><span>${isToday?esc(String(titleNow()||titleOf(lvl)).toUpperCase()):niceLong(curDay)}</span></button>${sh?`<button class="hud-sh ${sh.diff>=0?'up':'dn'}" onclick="stMode='progress';go('evolve')" aria-label="Your Shadow is level ${sh.lvl}, ${sh.diff>=0?`${sh.diff} XP behind you`:`${-sh.diff} XP ahead of you`}"><small>SHADOW</small><b class="num">${sh.diff>=0?'+':'−'}${shk(Math.abs(sh.diff))}</b></button>`:''}</div>
-      <button class="tdc-xp" onclick="go('evolve')" aria-label="${mx?'Max level':`${Math.max(0,need-xp)} XP to level ${lvl+1}`}"><em class="num">LV${lvl}</em><i>${[...Array(20)].map((_,k)=>`<u class="${k<segs?'f':''}"></u>`).join('')}</i></button>
-      <div class="hud-xt"><span class="num">${mx?'MAX LEVEL':`${Math.max(0,need-xp).toLocaleString()} XP TO LV ${lvl+1}`}</span>${xpT?`<b class="num">+${xpT} TODAY</b>`:''}</div>
-      ${isToday?wlHud():''}
-    </div>
-    ${isToday?rpgStrip():''}
-    <div class="wkdots" aria-label="This week">${dots.map(k=>`<button class="${dayActive(k)?'on':''} ${k===curDay?'cur':''}" ${k>TODAY?'disabled':''} onclick="curDay='${k}';render()" aria-label="${nice(k)}${dayActive(k)?', active':''}">${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</button>`).join('')}${isToday?'':`<button class="td-back" onclick="curDay=TODAY;render()">Today ›</button>`}</div>
-  </div>
-  ${wlGentle(curDay)?'<div class="wl-note">🌙 Rest day — one card is enough.</div>':''}
-  <div class="td-hh"><b>YOUR HAND <span class="num">${t3done}/3</span></b><span>tap a card to play it · ✎ to edit</span></div>
-  <div class="td-hand">${(wlGentle(curDay)?d.top3.slice(0,1):d.top3).map((t,i)=>tdCard(t,i,W,w)).join('')}</div>
-  ${dailies}
-  ${isToday?(()=>{ const ms=homeStrips(); return (ms?`<div class="td1 td-loot ${pxc('ui_btn_dark')}">${ms}</div>`:'')+bountyChip(); })():''}${S.datum&&S.datum.session?benchCard():''}`;
+  ${isToday&&!d.checkin?`<button class="btn on-start sec" onclick="openCheckin()">Start the day</button>`:''}
+  <div class="on-days sec" aria-label="This week">${weekDays(w).map(k=>`<button class="${dayActive(k)?'on':''} ${k===curDay?'cur':''}" ${k>TODAY?'disabled':''} onclick="curDay='${k}';render()" aria-label="${nice(k)}${dayActive(k)?', active':''}"><small>${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</small><b>${parseD(k).getDate()}</b></button>`).join('')}</div>
+  ${isToday&&streaks().daily>1?`<p class="on-st">${streaks().daily}-day streak</p>`:''}
+  <section class="card sec on-plan"><div class="hdr"><h2>${isToday?'Top 3':esc(niceLong(curDay))}</h2>${isToday?`<span class="sub">each one is a ${RULES.mainP}-power card</span>`:`<button class="btn ghost sm" onclick="curDay=TODAY;render()">Back to today</button>`}</div>${rest?'<p class="sub">Rest day. One thing is enough.</p>':''}<div class="on-l">${rows}</div></section>
+  <section class="card sec on-dl"><div class="hdr"><h2>Dailies</h2><span class="sub">${hdone}/${S.habits.length}</span></div><div class="on-hbs">${habits}</div></section>
+  <section class="card sec on-win"><div class="hdr"><h2>Wins</h2></div><form class="inline" onsubmit="return addWin(event)"><input class="inp" id="winInput" maxlength="140" placeholder="What went well?" autocomplete="off"><button class="btn">Add</button></form>
+    ${wins.map(x=>`<div class="on-w" data-hold="win:${x.id}"><span>${esc(x.text)}</span><button class="x" onclick="delWin('${x.id}')" aria-label="Remove">✕</button></div>`).join('')}</section>
+  ${isToday?`<div class="on-end sec">${hr>=17?`<button class="btn td-close" onclick="closeDayOpen()">${d.close?.at?'Day closed. Edit':'Close the day'}</button>`:''}<button class="btn ghost" onclick="wlGentleSet(${!rest})" ${!rest&&!restLeft()?'disabled':''}>${rest?'End rest day':restLeft()?'Take a rest day':'Rest day used this week'}</button></div>
+  ${(()=>{ const ms=homeStrips(); return ms?`<div class="td-loot sec">${ms}</div>`:''; })()}${bountyChip()}`:''}${S.datum&&S.datum.session?benchCard():''}`;
 }
 /* b338: the hero shows the climb (XP bar to the next level, today's gain) and the fight (the boss closest to falling this month) */
 function homeXpBar(xp, lvl, base, need, pct){ const today=dayXpFor(curDay), left=Math.max(0,need-xp), max=lvl>=MAXLVL;

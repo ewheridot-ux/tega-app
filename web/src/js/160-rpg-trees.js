@@ -17,6 +17,8 @@ function hangDays(){ return rpgC('hang',()=>{ const s=new Set(); try { socAll().
 function spendOn(d){ return fact('spent',d,d); }
 function overspentOn(k){ return rpgC('os:'+k,()=>{ const wb=(+S.money.s.flexPerCheck||250)/2; let run=0, over=false; for (const d of weekDays(isoWeek(k))){ if (d>k) break; const sp=spendOn(d); run+=sp; if (sp>0 && run>wb) over=true; else if (sp===0 && over && d<TODAY && d<k) over=false; } return over; }); }
 
+/* b445: stats are gone from the rules; where an old line named one, it says the real thing instead */
+const ST_WORD={STR:'training',DEX:'hands-on work',INT:'study',WIS:'reflection',CHA:'people',LUCK:'money care'}, stW=k=>ST_WORD[k]||String(k||'').toLowerCase();
 /* ---------- stats & perks ---------- */
 const STATS=[['STR','💪','Strength','Gym days + gym rank'],['CHA','✨','Charisma','Bookings, nights out, followers'],['DEX','🖐️','Dexterity','Bench hours, Datum days'],['INT','🧠','Intellect','Things you studied, practice'],['WIS','🦉','Wisdom','Journaling, reviews, check-ins'],['LUCK','🍀','Luck','How often castings turn into bookings']];
 const PERKS={

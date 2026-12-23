@@ -4,8 +4,9 @@ Full history: docs/decisions-log.md. This page is the current state only. When o
 list every screen it touches (see "Where each rule shows up") and update them all in the same pass.
 
 ## 1. Look (applies to every screen)
-- Base: Today's style — dark plum #120c16, panels #1d1424, rounded panels, thin borders.
-- Type = variety by role (user's call): Bungee = big titles · Press Start 2P = VS nameplates + VS (intro and Today arena) · Press Start 2P = small labels/caps · VT323 = game message boxes + card text · Jersey 25 = HUD numbers, buttons · Pixelify/Jersey 15 = body. Places (shop, hall, war room, guild, library) use T3 (Jersey 25 / Silkscreen / Jersey 15) by the user's pick. Each face only in its role.
+- **Dec 23 (b445), one look:** every page opens with a painted scene and the same top bar; everything under it is one kit in `web/src/css/80-one.css`: plum panels #231733 with stepped corners and a dark outline, gold #ffbe3a for what you tap or have chosen, plum for the second choice, no rounded corners.
+- **One typeface: Jersey 15** (`web/fonts/`, ships with the app), nothing under 13 px. This follows the Dec design doc's "one font" and replaces the old five-font role list. Pixelify Sans was tried first and dropped: its 5 reads as an S.
+- Each thing appears once. Today: the camp holds the hero, villain and cards; below it you write the Top 3, tick dailies, log a win, rest, close the day.
 - Plates: the N1 skewed nameplate shape for names/titles.
 - Game colours mean things: gold = main quests / level / legendary · purple = weekly / epic · red = villain HP · green = done. Area colours (Model pink, Datum gold, Content cyan, Body coral, Money green, Social lilac, Mind purple) tint area things only.
 - Places get one accent each (shop, hall, war room, guild, library) on their chrome only.

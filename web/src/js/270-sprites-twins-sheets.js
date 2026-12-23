@@ -286,12 +286,12 @@ function vHQ(){
   const W=(()=>{ try { return world(); } catch(e){ return null; } })(), ws=W?wmStats(W):null, lm=(()=>{ try { return landmarks(); } catch(e){ return {done:[],todo:[]}; } })(), an=(()=>{ try { return annToday().length; } catch(e){ return 0; } })();
   const bossSub=(()=>{ let Wd={}; try { Wd=aBoss(); } catch(e){} const n=(V.max&&V.hp>0?1:0)+(Wy.max&&Wy.need>1&&Wy.hp>0?1:0)+(Wd.max&&!Wd.dead?1:0); return n?`${n} awake`:'none awake'; })();
   const Dd=hqData(), CY=hqCity(Dd), nx=CY.next, base=HQ_ERA[CY.era][0], pctE=nx?Math.round((CY.sum-base)/(nx[0]-base)*100):100;
-  return `<div class="card sec hq-card"><div class="row between" style="padding:0 2px 6px;gap:8px"><span class="tag">HQ · Year ${CY.year} of 5</span><span class="sub" style="font-size:11.5px">${CY.eraName}${nx?` → ${nx[1]} at ${nx[0]} levels`:' · max'}</span></div>
+  return `<div class="card sec hq-card"><div class="row between" style="padding:0 2px 6px;gap:8px"><span class="tag">HQ · Year ${CY.year} of 5</span><span class="sub" style="font-size:13px">${CY.eraName}${nx?` → ${nx[1]} at ${nx[0]} levels`:' · max'}</span></div>
     <div class="hq-era"><i><u style="width:${pctE}%"></u></i><span class="num">${CY.sum}/35</span></div>${hqLive()}</div>
   <div class="card sec hq-more" style="padding-top:6px;padding-bottom:6px">
         ${W?lazyFold('hq_world','✈️ World',`${ws.cities} cities · ${ws.countries} countries`,()=>wmCard(W)+wmPassport(W)):''}
 
-    ${lazyFold('hq_dates','📅 Dates he’s keeping',an?`${an} today`:'next up',()=>annCard())}
+    ${lazyFold('hq_dates','📅 Dates to remember',an?`${an} today`:'next up',()=>annCard())}
     ${lazyFold('hq_map','🗺️ Landmarks',`${lm.done.length} of ${lm.done.length+lm.todo.length}`,()=>{ const h=vJourney(); const t=document.createElement('template'); t.innerHTML=h; const c=[...t.content.children].find(e=>/The map/.test(e.querySelector('h2')?.textContent||'')); return c?c.outerHTML:''; })}
   </div>`; }
 const hShort=h=>String(h.name||'').split(/[\s\/·]+/)[0];

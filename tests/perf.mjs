@@ -75,11 +75,11 @@ let tapT = tap; if (tapT >= 2 * BUDGET) tapT = Math.min(tapT, await page.evaluat
   for (let i = 0; i < 7; i++) { const a = performance.now(); commit({ skipXp: true }); t.push(performance.now() - a); await new Promise(r => setTimeout(r, 80)); } return t.sort((x, y) => x - y)[3]; }));
 ok(`a tap that saves data (commit) on Today < ${2 * BUDGET} ms`, tapT < 2 * BUDGET, Math.round(tapT) + ' ms' + (tapT !== tap ? ` (first look ${Math.round(tap)})` : ''));
 
-// Life look: every Life entry (nav icon + each tab) shows Streetwear · Safety Orange
+// b445: one look — the Life pages wear the same skin as everything else
 for (const v of ['life', 'social', 'learn']) {
   const a = await page.evaluate(async v => { location.hash = 'today'; await new Promise(r => setTimeout(r, 200)); location.hash = v; await new Promise(r => setTimeout(r, 300));
     const h = document.documentElement; return { skin: h.dataset.skin, look: h.dataset.look, hl: getComputedStyle(document.querySelector('.nav button.on')).backgroundColor }; }, v);
-  ok(`Life look via #${v}`, a.skin === 'study' && a.look === 'street', `${a.skin}/${a.look}`);
+  ok(`one look via #${v}`, a.skin === 'crt' && !a.look, `${a.skin}/${a.look}`);
 }
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -90,7 +90,7 @@ const swipe = async (v, dir) => {
   return page.evaluate(async dir => {
     const S0 = { minOp: 1, maxViews: 0, blank: 0, frames: 0, stuckTransform: '', fixedShift: 0, contentShift: 0 };
     // what stays the same between tabs (everything up to the tab bar) must hold still; what comes after it slides
-    const pos = () => { const v = document.getElementById('view'), bar = swBar(); if (!v || !bar) return null; const after = swParts(v, bar)[0];
+    const pos = () => { const v = document.getElementById('view'), bar = swBar(); if (!v || !bar) return null; const after = swParts(v, bar).find(e => e.getClientRects().length);
       return { bar: bar.getBoundingClientRect().left, top: v.firstElementChild.getBoundingClientRect().left, after: after ? after.getBoundingClientRect().left : null }; };
     const p0 = pos();
     let on = true; const tick = () => { if (!on) return; const vs = document.querySelectorAll('#view'); S0.maxViews = Math.max(S0.maxViews, vs.length);
