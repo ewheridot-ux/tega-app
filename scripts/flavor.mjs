@@ -24,6 +24,7 @@ const a = html.indexOf('<script>\n/*SEED:BEGIN*/') + 9, z = html.indexOf('</scri
 let js = html.slice(a, z); const FLAG = 'const PUBLIC=false;'; if (js.split(FLAG).length !== 2) throw new Error('PUBLIC flag not found once');
 js = js.replace(FLAG, '');
 // web/src/public: rows dropped, text reworded, then whole functions and tables replaced by name
+const { APP, brand } = await import(new URL('./public-app.mjs', import.meta.url));   // b444: its own name
 const { rows, text } = await import(new URL('../web/src/public/public.mjs', import.meta.url)); const stale = [];
 const edit = (s, cuts) => cuts.sort((x, y) => y[0] - x[0]).reduce((o, [b, e, t]) => o.slice(0, b) + t + o.slice(e), s);
 { const t = acorn.parse(js, { ecmaVersion: 'latest' }), cuts = [], seen = new Set(); for (const n of t.body) if (n.type === 'VariableDeclaration') for (const d of n.declarations) { const re = rows[d.id.name]; if (!re || d.init?.type !== 'ArrayExpression') continue; const E = d.init.elements, keep = E.map(x => js.slice(x.start, x.end)).filter(x => !re.test(x)); if (keep.length < E.length) seen.add(d.id.name); cuts.push([d.init.start, d.init.end, '[' + keep.join(',\n') + ']']); } for (const k in rows) if (!seen.has(k)) stale.push('rows ' + k); js = edit(js, cuts); }
@@ -31,12 +32,13 @@ for (const [re, to, only] of text) { let hit = false;   // third value: only ins
   if (!only) { const b = js; js = js.replace(re, to); hit = js !== b; }
   else { const T = acorn.parse(js, { ecmaVersion: 'latest' }), cuts = []; for (const n of T.body) if (n.type === 'FunctionDeclaration' && only.includes(n.id.name)) { const b = js.slice(n.start, n.end), c = b.replace(re, to); if (c !== b) { hit = true; cuts.push([n.start, n.end, c]); } } js = edit(js, cuts); }
   if (!hit) stale.push('text ' + String(re).slice(0, 90)); }
-{ const ov = fs.readFileSync(path.join(root, 'web/src/public/overlay.js'), 'utf8'), names = n => n.type === 'FunctionDeclaration' ? [n.id.name] : n.type === 'VariableDeclaration' ? n.declarations.map(d => d.id.name) : [], put = new Map(), O = acorn.parse(ov, { ecmaVersion: 'latest' });
+{ const ov = fs.readFileSync(path.join(root, 'web/src/public/overlay.js'), 'utf8').replace(/\{\{(\w+)\}\}/g, (m, k) => APP[k].replace(/'/g, "\\'")), names = n => n.type === 'FunctionDeclaration' ? [n.id.name] : n.type === 'VariableDeclaration' ? n.declarations.map(d => d.id.name) : [], put = new Map(), O = acorn.parse(ov, { ecmaVersion: 'latest' });
   for (const n of O.body) { if (n.type === 'FunctionDeclaration') put.set(n.id.name, ov.slice(n.start, n.end)); else if (n.type === 'VariableDeclaration') for (const d of n.declarations) put.set(d.id.name, `${n.kind} ${ov.slice(d.start, d.end)};`); else throw new Error('overlay.js holds only functions and tables'); }
   const T = acorn.parse(js, { ecmaVersion: 'latest' }), cuts = [], done = new Set();
   for (const n of T.body) { if (n.type === 'FunctionDeclaration' && put.has(n.id.name)) { cuts.push([n.start, n.end, put.get(n.id.name)]); done.add(n.id.name); } else if (n.type === 'VariableDeclaration' && n.declarations.some(d => put.has(d.id.name))) { cuts.push([n.start, n.end, n.declarations.map(d => put.has(d.id.name) ? (done.add(d.id.name), put.get(d.id.name)) : `${n.kind} ${js.slice(d.start, d.end)};`).join(' ')]); } }
-  js = edit(js, cuts) + '\n' + [...put].filter(([k]) => !done.has(k)).map(([, v]) => v).join('\n'); const fresh = [...put.keys()].filter(k => !done.has(k) && !/^pub/.test(k)); if (fresh.length) stale.push('overlay replaces nothing: ' + fresh.join(', ')); }
+  js = edit(js, cuts) + '\n' + [...put].filter(([k]) => !done.has(k)).map(([, v]) => v).join('\n'); const fresh = [...put.keys()].filter(k => !done.has(k) && !/^pub/i.test(k)); if (fresh.length) stale.push('overlay replaces nothing: ' + fresh.join(', ')); }
 if (stale.length) { console.log('✗ rules that no longer match:\n  ' + stale.join('\n  ')); if (!process.argv.includes('--where')) process.exit(1); }
+js = brand(js);
 js = esbuild.transformSync(js, { define: { PUBLIC: 'true' }, minifySyntax: true, legalComments: 'none', charset: 'utf8', target: 'safari15' }).code;
 
 const outside = [html.slice(0, a), html.slice(z)]; for (const d of ['src', 'native/ios/App', 'native/ios/Share', 'native/ios/Widgets']) if (fs.existsSync(path.join(root, d))) for (const f of fs.readdirSync(path.join(root, d))) if (/\.(js|swift)$/.test(f)) outside.push(fs.readFileSync(path.join(root, d, f), 'utf8'));
@@ -54,9 +56,13 @@ for (const s of outside) touch(words(s)); while (q.length) touch(q.pop().w);
 const gone = items.filter(it => !live.has(it));
 js = items.filter(it => live.has(it)).map(it => it.kind ? `${it.kind} ${it.text};` : it.text).join('\n') + '\n';
 new Function(js);   // must still parse
-const page = html.slice(0, a) + '/*public build*/\n' + js.replace(/<\/script/gi, '<\\/script') + html.slice(z);
+const page = brand(html.slice(0, a)) + '/*public build*/\n' + js.replace(/<\/script/gi, '<\\/script') + brand(html.slice(z));
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, 'app.html'), page);
 for (const d of ['art', 'ex']) fs.cpSync(path.join(root, 'web', d), path.join(OUT, d), { recursive: true });
+// b444: art that is you or your brand never ships: the drawn portrait and its moods, and the Datum logo
+for (const [f, g] of [['pxl.js', 'PXL'], ['dlogo.js', 'DLOGO']]) { fs.accessSync(path.join(OUT, 'art', f)); fs.writeFileSync(path.join(OUT, 'art', f), `window.${g}={};\n`); }
+{ const f = path.join(OUT, 'art/pxa.js'), s = fs.readFileSync(f, 'utf8'), c = s.replace(/["']?mood_\w+["']?\s*:\s*(["'])data:[^"']*\1,?/g, ''); if (c === s) { bad++; console.log('✗ pxa.js: the portrait’s moods were not found'); } new Function(c); fs.writeFileSync(f, c); }
+if (/PXL\.idleHD\s*=/.test(page)) { bad++; console.log('✗ your drawn portrait is still in the page'); }
 console.log(`public build: ${gone.length} personal or unused pieces removed (${Math.round(gone.reduce((s, x) => s + x.text.length, 0) / 1024)} KB)`);
 if (process.argv.includes('--list')) console.log(gone.map(x => x.names.join(',')).join(' '));
 

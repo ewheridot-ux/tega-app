@@ -1,5 +1,6 @@
 # GitHub job: open the sealed feed, put it in the app's database, publish the chase list. Never prints data.
 import os, sys, json, base64, hashlib, subprocess, requests
+from owner import owner_id
 from nacl.public import PrivateKey, SealedBox
 KEY = os.environ.get('SUPA_SERVICE', ''); URL = os.environ.get('SUPA_URL', '').rstrip('/')
 if not KEY: print('MISSING SECRET: SUPABASE_SERVICE_ROLE_KEY'); open('ci/feed/status.md','w').write('Missing GitHub secret SUPABASE_SERVICE_ROLE_KEY\n'); sys.exit(0)
@@ -8,9 +9,10 @@ pub = base64.b64encode(bytes(sk.public_key)).decode()
 if not os.path.exists('ci/feed/pubkey.txt') or open('ci/feed/pubkey.txt').read().strip() != pub:
     open('ci/feed/pubkey.txt', 'w').write(pub + '\n'); print('pubkey published')
 H = {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'}
-rows = requests.get(f'{URL}/rest/v1/docs?select=user_id,data&path=eq.okr/state', headers=H, timeout=60).json()
+uid = owner_id(URL, H)   # b444: only ever the owner's account
+rows = requests.get(f'{URL}/rest/v1/docs?select=user_id,data&path=eq.okr/state&user_id=eq.{uid}', headers=H, timeout=60).json()
 if not rows: print('no app state yet'); sys.exit(0)
-uid = rows[0]['user_id']; state = rows[0].get('data') or {}
+state = rows[0].get('data') or {}
 status = []
 if os.path.exists('ci/feed/feed.bin'):
     try:

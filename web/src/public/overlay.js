@@ -122,7 +122,7 @@ function csvToTxns(text, acctHint){ let rows=parseCSV(text); if (rows.length&&ro
   if (iA>=0&&!(iO>=0&&iI>=0)&&out.filter(t=>t.amt>0).length>out.length/2) for (const t of out) t.amt=-t.amt;   // card statements list what you bought as positive
   return {txns:out, bad}; }
 let pubCsv=null;
-function pubCsvOpen(){ pubCsv=null; gSheet(`<h2 class="g-sh-t">Import a statement</h2><div class="help keep">Download a CSV from your bank’s website, then choose it here. It’s read on this phone and saved to your account only.</div>
+function pubCsvOpen(){ pubCsv=null; gSheet(`<h2 class="g-sh-t">Import a statement</h2><div class="help keep note">Download a CSV from your bank’s website, then choose it here. It’s read on this phone and saved to your account only.</div>
   <label class="btn" style="justify-content:center;margin-top:10px">Choose file<input type="file" accept=".csv,text/csv,text/plain" hidden onchange="pubCsvFile(this)"></label>
   <textarea id="pc-t" class="inp" rows="4" style="width:100%;margin-top:10px" placeholder="Or paste the file here" aria-label="Paste CSV"></textarea><button class="btn ghost" style="width:100%;justify-content:center;margin-top:8px" onclick="pubCsvRead(document.getElementById('pc-t').value)">Read it</button>`); }
 async function pubCsvFile(i){ const f=i.files&&i.files[0]; if (f) pubCsvRead(await f.text()); }
@@ -135,7 +135,7 @@ function pubCsvShow(){ const T=pubCsv.txns, o=T.filter(t=>t.amt<0), n=T.filter(t
 function pubCsvSave(){ const b=S.money.budget.txns.length; importTxns(pubCsv.txns, S, true); const n=S.money.budget.txns.length-b, k=pubCsv.txns.length-n; pubCsv=null; gSheetClose(); commit({skipXp:true}); toast(`${n} imported${k?` · ${k} already here`:''}`); }
 
 /* receipts are spending here, not write-offs */
-function receiptOpen(){ rcDraft=null; gSheet(`<span class="tag">🧾 Receipt</span><h2 class="g-sh-t">Snap a receipt</h2><div class="help keep">Add the photo and check the amount. It’s saved as spending.</div>
+function receiptOpen(){ rcDraft=null; gSheet(`<span class="tag">🧾 Receipt</span><h2 class="g-sh-t">Snap a receipt</h2><div class="help keep note">Add the photo and check the amount. It’s saved as spending.</div>
   <label class="btn" style="justify-content:center;margin-top:8px">📷 Take or choose photo<input type="file" accept="image/*" capture="environment" hidden onchange="receiptFile(this)"></label><button class="btn ghost" style="justify-content:center" onclick="rcDraft={d:TODAY};receiptForm()">Type it in instead</button>`); }
 async function receiptFile(input){ const f=input.files&&input.files[0]; input.value=''; if (!f) return; gSheet(`<h2 class="g-sh-t">Reading receipt…</h2>`); rcDraft={d:TODAY};
   try { const sh=await rcShrink(f); if (sampleLib && sampleLib.vision){ const j=await sampleLib.vision(`Read this receipt. Return JSON {"vendor": string, "date": "YYYY-MM-DD" or null, "total": number (final amount paid)}. Today is ${TODAY}.`, {media_type:'image/jpeg', data:sh.data})||{}; Object.assign(rcDraft,{desc:j.vendor||'', amt:+j.total||'', d:/^\d{4}-\d{2}-\d{2}$/.test(j.date||'')?j.date:TODAY}); } } catch(e){ toast('Couldn’t read it. Fill it in.'); }
@@ -143,3 +143,46 @@ async function receiptFile(input){ const f=input.files&&input.files[0]; input.va
 function receiptForm(){ const R=rcDraft||{d:TODAY}; gSheet(`<span class="tag">🧾 Receipt</span><h2 class="g-sh-t">Check it</h2><div class="o-grid"><label class="wide">Store<input class="inp" id="rc-desc" value="${esc(R.desc||'')}" placeholder="Where"></label><label>Amount $<input class="inp" id="rc-amt" inputmode="decimal" value="${R.amt||''}"></label><label>Date<input class="inp" id="rc-d" type="date" value="${R.d||TODAY}"></label></div><button class="btn" style="margin-top:10px;width:100%;justify-content:center" onclick="receiptSave()">Save</button>`); }
 function receiptSave(){ const v=k=>document.getElementById(k).value.trim(), a=Math.abs(num(v('rc-amt'))); if (!(a>0)) return toast('Add the amount'); importTxns([{d:v('rc-d')||TODAY, desc:v('rc-desc')||'Receipt', amt:-a, acct:'Cash'}], S, true); if (S.habits.some(h=>h.id==='expense')) ensureDay(TODAY).habits.expense=true; rcDraft=null; gSheetClose(); commit(); toast('Saved'); }
 function agMoney(){ const W=pubWeekly(), wk=weekMonday(THIS_WEEK), s=(S.money.budget.txns||[]).filter(t=>t.d>=wk&&t.amt<0&&t.cat==='flex').reduce((a,t)=>a-t.amt,0); return `Spending this week: ${money0(s)}${W?` of a ${money0(W)} budget`:', no budget set'}. This is logged by hand or from statements. Never give tax or investment advice.`; }
+
+/* ===== b444: phase 4 — the public app's name, AI permission, reminders, and nothing loaded as code from the internet */
+// (functions, not constants: the page draws itself before a constant down here would exist)
+function pubSite(){ return '{{site}}'; }
+function pubLabel(){ return '{{label}}'; }
+function pubGuide(){ return '{{guide}}'; }
+// a 5×7 pixel alphabet, so the logo is whatever the app is called (each number is a row, 5 bits)
+function pubAbc(){ return {A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[15,16,16,16,16,16,15],D:[30,17,17,17,17,17,30],E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],G:[15,16,16,19,17,17,15],H:[17,17,17,31,17,17,17],I:[31,4,4,4,4,4,31],J:[7,2,2,2,2,18,12],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],M:[17,27,21,21,17,17,17],N:[17,25,21,19,17,17,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],Q:[14,17,17,17,21,18,13],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],T:[31,4,4,4,4,4,4],U:[17,17,17,17,17,17,14],V:[17,17,17,17,17,10,4],W:[17,17,17,21,21,27,17],X:[17,17,10,4,10,17,17],Y:[17,17,10,4,4,4,4],Z:[31,1,2,4,8,16,31],0:[14,17,19,21,25,17,14],1:[4,12,4,4,4,4,14],2:[14,17,1,6,8,16,31],3:[30,1,1,14,1,1,30],4:[17,17,17,31,1,1,1],5:[31,16,30,1,1,17,14],6:[14,16,16,30,17,17,14],7:[31,1,2,4,4,4,4],8:[14,17,17,14,17,17,14],9:[14,17,17,15,1,1,14],'.':[0,0,0,0,0,12,12],':':[0,12,12,0,12,12,0],'-':[0,0,0,31,0,0,0],'!':[4,4,4,4,4,0,4]}; }
+function logoSVG(h){ h=h||26; const L=pubLabel().toUpperCase(), ABC=pubAbc(), on=new Set(); let x=1;
+  for (const c of L){ const g=ABC[c]; if (!g){ x+=3; continue; } g.forEach((r,y)=>{ for (let i=0;i<5;i++) if (r>>(4-i)&1) on.add((x+i)+','+(y+1)); }); x+=6; }
+  const W=x+1, H=11, mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)), hue=x=>{ const t=x/W; return t<.5?mix([255,61,242],[180,107,255],t*2):mix([180,107,255],[77,216,255],t*2-1); }, P=(x,y,c)=>`<rect x="${x}" y="${y}" width="1" height="1" fill="rgb(${c})"/>`, under=new Map();
+  for (const k of on){ const [a,b]=k.split(',').map(Number); for (const [i,j] of [[1,0],[-1,0],[0,1],[0,-1],[2,1],[1,2]]) { const q=(a+i)+','+(b+j); if (!on.has(q)&&!under.has(q)) under.set(q,[10,6,20]); } } for (const k of on){ const [a,b]=k.split(',').map(Number), q=(a+1)+','+(b+1); if (!on.has(q)) under.set(q,mix(hue(a),[10,4,24],.6)); }
+  let s=''; for (const [k,c] of under){ const [a,b]=k.split(','); s+=P(a,b,c); } for (const k of on){ const [a,b]=k.split(',').map(Number); s+=P(a,b,on.has(a+','+(b-1))?hue(a):mix(hue(a),[255,255,255],.45)); }
+  return `<svg class="logo-svg" viewBox="0 0 ${W} ${H}" height="${h}" width="${Math.round(h*W/H)}" shape-rendering="crispEdges" role="img" aria-label="${esc(pubLabel())}">${s}</svg>`; }
+const DLOGO={};
+const dlogo=()=>'';
+function openLook(){}
+// the page is complete as shipped: no library is fetched and run from the internet (Apple 2.5.2)
+async function loadDiceBear(){ dbLoadState='error'; }
+function lottieLib(){ return Promise.reject(new Error('not in this build')); }
+
+/* AI: nothing is sent to Anthropic until the player says yes (Apple 5.1.2(i)). Every AI call goes through this one door. */
+let pubAiWait=null;
+function pubAiGate(lib){ if (!lib) return lib; const o={}; for (const k of ['json','vision','text']) if (typeof lib[k]==='function') o[k]=async (...a)=>{ if (!(await pubAiOk())) throw new Error('AI is off'); return lib[k](...a); }; return o; }
+function pubAiOn(){ return !!(S.ai&&S.ai.ok); }
+function pubAiOk(){ if (pubAiOn()) return Promise.resolve(true); return pubAiWait ||= new Promise(done=>{ const m=document.createElement('div'); m.className='modal g-modal'; m.id='ai-ask'; m.setAttribute('role','dialog'); m.setAttribute('aria-labelledby','ai-ask-t');
+  const end=v=>{ pubAiWait=null; m.remove(); if (v) pubAiSet(true); else toast('Nothing was sent'); done(v); };
+  m.innerHTML=`<div class="card ci-card g-sheet"><h2 class="g-sh-t" id="ai-ask-t">Let ${esc(pubGuide())} use AI?</h2>${pubAiWhat()}<button class="btn" id="ai-yes" style="width:100%;justify-content:center;margin-top:14px">Allow</button><button class="btn ghost" id="ai-no" style="width:100%;justify-content:center;margin-top:8px">Not now</button></div>`;
+  m.querySelector('#ai-yes').onclick=()=>end(true); m.querySelector('#ai-no').onclick=()=>end(false); m.onclick=e=>{ if (e.target===m) end(false); }; document.body.appendChild(m); m.querySelector('#ai-no').focus(); }); }
+function pubAiWhat(){ return `<div class="help keep note"><p>Answers are written by Claude, an AI made by the company <b>Anthropic</b>. When you ask for one, the app sends Anthropic:</p>
+  <p>• what you type, or the photo you pick<br>• parts of your save it needs: your name here, goals, habits, top 3, check-in, deadlines, plans, gigs, projects, workouts and spending totals<br>• if Apple Health is on, habits and goals it filled in</p>
+  <p>Nothing is sent until you allow it, and everything else works without it. You can turn it off in Settings. <a href="${pubSite()}/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p></div>`; }
+function pubAiSet(on){ S.ai=on?{ok:1,at:new Date().toISOString()}:{ok:0,at:new Date().toISOString()}; commit({skipXp:true}); if (!on) toast('AI is off'); }
+
+/* reminders: asked for when a deadline or a rest timer needs them, or from Settings. Never at launch. */
+async function pubRemindOn(){ const r=window.native&&window.native.notif?await window.native.notif(true):''; if (r==='granted'){ try { localStorage.setItem('tega-remind','1'); } catch(e){} window.native.syncReminders(S); toast('Reminders are on'); gSheetClose(); } else toast(r?'Turn on notifications for this app in iPhone Settings':'This works in the iPhone app'); }
+async function pubRemindAsk(){ if (!window.native||!window.native.notif) return; try { if (localStorage.getItem('tega-remind')) return; localStorage.setItem('tega-remind','1'); } catch(e){ return; } if (await window.native.notif(false)!=='prompt') return;
+  gSheet(`<h2 class="g-sh-t">Want a reminder?</h2><p class="sub" style="font-size:14px;line-height:1.45">Get a note the day before a deadline and on the day, plus a morning start and the Sunday review.</p><button class="btn" style="width:100%;justify-content:center;margin-top:12px" onclick="pubRemindOn()">Remind me</button><button class="btn ghost" style="width:100%;justify-content:center;margin-top:8px" onclick="gSheetClose()">No thanks</button>`); }
+// saving workouts to Apple Health and writing to the calendar are off until turned on
+async function hwSet(on){ try { localStorage.setItem('tega-hw', on?'on':'off'); } catch(e){} render(); if (on&&window.native&&window.native.health) try { await window.native.health(1); } catch(e){} }
+function aiCard(){ const on=pubAiOn(); return `<div class="card sec"><div class="hdr"><h2>AI</h2><span class="sub">${on?'on':'off'}</span></div><button class="check ${on?'on':''}" style="width:100%" onclick="${on?'pubAiSet(false)':'pubAiOk()'}"><div class="box">${on?'✓':''}</div><div class="txt">Let ${esc(pubGuide())} use AI (Claude, by Anthropic)</div></button></div>
+  ${IS_APP()?`<div class="card sec"><div class="hdr"><h2>Reminders</h2></div><button class="btn ghost sm" onclick="pubRemindOn()">Turn on reminders ›</button></div>`:''}
+  <div class="card sec"><div class="hdr"><h2>Privacy & help</h2></div><div class="row" style="gap:8px"><a class="btn ghost sm" href="${pubSite()}/privacy.html" target="_blank" rel="noopener">Privacy policy</a><a class="btn ghost sm" href="${pubSite()}/support.html" target="_blank" rel="noopener">Support</a></div></div>`; }

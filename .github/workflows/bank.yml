@@ -16,6 +16,7 @@ jobs:
         env:
           ERA_API_KEY: ${{ secrets.ERA_API_KEY }}
           SUPA_SERVICE: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TEGA_OWNER: ${{ secrets.TEGA_OWNER }}
           SUPA_URL: https://rlgoetbrlrsdijtlwnsb.supabase.co
         run: python scripts/era_pull.py
       - name: Save status

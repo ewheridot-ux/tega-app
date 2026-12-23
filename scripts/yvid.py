@@ -1,13 +1,14 @@
 # GitHub job: find one short, clear YouTube demo for every stretch in the app and save it for the ▶ button (docs: yoga/videos).
 # Claude searches; YouTube's oEmbed confirms each video exists and is embeddable. Prints counts only.
 import os, sys, json, re, requests
+from owner import owner_id
 KEY = os.environ.get('SUPA_SERVICE', ''); URL = os.environ.get('SUPA_URL', '').rstrip('/'); AK = os.environ.get('ANTHROPIC_API_KEY', '')
 MODEL = os.environ.get('CLAUDE_MODEL', 'claude-sonnet-5-5')
 if not KEY or not AK: print('missing secret'); sys.exit(0)
 H = {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'}
-rows = requests.get(f'{URL}/rest/v1/docs?select=user_id&path=eq.okr/state', headers=H, timeout=60).json()
+uid = owner_id(URL, H)   # b444: only ever the owner's account
+rows = requests.get(f'{URL}/rest/v1/docs?select=user_id&path=eq.okr/state&user_id=eq.{uid}', headers=H, timeout=60).json()
 if not rows: print('no app state'); sys.exit(0)
-uid = rows[0]['user_id']
 # the pose list comes from the app itself, so a new pose gets a video without editing anything here (ci/poses.json is the fallback)
 def app_poses():
     try:

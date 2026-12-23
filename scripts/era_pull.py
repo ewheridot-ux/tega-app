@@ -1,6 +1,7 @@
 # GitHub job: pull bank data straight from Era's REST API (no Claude run needed) and merge it into the app's feed.
 # Never prints amounts, names or descriptions — only counts and field names.
 import os, sys, json, datetime, requests
+from owner import owner_id
 KEY = os.environ.get('ERA_API_KEY', '').strip(); SK = os.environ.get('SUPA_SERVICE', ''); URL = os.environ.get('SUPA_URL', '').rstrip('/')
 out = []
 def done(msg):
@@ -52,9 +53,9 @@ if T: out.append('tx fields: ' + ','.join(sorted(T[0].keys())))
 bad = sum(1 for t in feed['calls']['era_tx']['transactions'] if not t['transaction_id'] or not t['date'] or t['amount'] is None)
 if bad: out.append(f'WARNING: {bad} transactions missing id/date/amount — field mapping needs a fix')
 H = {'apikey': SK, 'Authorization': 'Bearer ' + SK, 'Content-Type': 'application/json'}
-rows = requests.get(f'{URL}/rest/v1/docs?select=user_id&path=eq.okr/state', headers=H, timeout=60).json()
+uid = owner_id(URL, H)   # b444: only ever the owner's account
+rows = requests.get(f'{URL}/rest/v1/docs?select=user_id&path=eq.okr/state&user_id=eq.{uid}', headers=H, timeout=60).json()
 if not rows: done('no app state yet')
-uid = rows[0]['user_id']
 old = requests.get(f'{URL}/rest/v1/docs?select=data&path=eq.feed/latest&user_id=eq.{uid}', headers=H, timeout=60).json()
 oc = ((old[0].get('data') or {}).get('calls') or {}) if old else {}
 os_ = ((old[0].get('data') or {}).get('stamps') or {}) if old else {}

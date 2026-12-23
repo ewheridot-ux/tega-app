@@ -1,0 +1,89 @@
+name: App Store app (public) → TestFlight
+# b444: the public app, built from the same code by scripts/flavor.mjs. Started by hand only; pushes never build it.
+# upload off = a practice run: compiles everything, registers nothing with Apple, uploads nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      upload: { type: boolean, default: false, description: 'Upload to TestFlight (needs the name, support email and App Store Connect record)' }
+concurrency: { group: ios-public, cancel-in-progress: true }
+permissions: { contents: write }
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Xcode 26
+        run: X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s "$X/Contents/Developer"; xcodebuild -version | tee "$RUNNER_TEMP/log.txt"
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Ready to upload? (name confirmed, support email, bundle id)
+        if: inputs.upload
+        run: set -o pipefail; node scripts/public-app.mjs check 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+      - name: Public settings (no location plugin, own Swift copies, own name and id)
+        run: |
+          set -eo pipefail
+          node -e "const f=require('fs'),p=JSON.parse(f.readFileSync('package.json'));delete p.dependencies['@capacitor/geolocation'];f.writeFileSync('package.json',JSON.stringify(p,null,2))"
+          node scripts/public-app.mjs native "$RUNNER_TEMP/native" 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+          cp "$RUNNER_TEMP/native/capacitor.config.json" capacitor.config.json
+          npm install --no-audit --no-fund 2>&1 | tail -3 | tee -a "$RUNNER_TEMP/log.txt"
+      - name: Build the page and play it from empty
+        run: |
+          set -eo pipefail
+          node scripts/app-src.mjs check
+          FLAVOR=public npm run build 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+          npm i --no-save --no-audit --no-fund playwright@1.48.2 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1
+          node tests/fresh.mjs --web dist/public --public 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+          node tests/store.mjs --out "$RUNNER_TEMP/store" 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'store-screenshots-${{ github.run_number }}', path: '${{ runner.temp }}/store/*.png', retention-days: 30 }
+      - name: Create the iPhone project
+        run: |
+          set -eo pipefail; . "$RUNNER_TEMP/native/env.sh"
+          npx cap add ios 2>&1 | tail -16 | tee -a "$RUNNER_TEMP/log.txt"
+          if grep -rqi "geolocation" ios/App/Podfile; then echo "location plugin found — refusing" | tee -a "$RUNNER_TEMP/log.txt"; exit 1; fi
+          npx --yes @capacitor/assets@3 generate --ios --assetPath assets-public --iconBackgroundColor '#120b28' --splashBackgroundColor '#000000' --splashBackgroundColorDark '#000000'
+          bash scripts/ios-config.sh
+      - name: App Store Connect key
+        if: inputs.upload
+        env: { KEY: '${{ secrets.ASC_KEY_P8 }}', KID: '${{ secrets.ASC_KEY_ID }}', ISS: '${{ secrets.ASC_ISSUER_ID }}' }
+        run: |
+          mkdir -p ~/.appstoreconnect/private_keys; printf '%s' "$KEY" > ~/.appstoreconnect/private_keys/AuthKey_$KID.p8
+          echo "KEYPATH=$HOME/.appstoreconnect/private_keys/AuthKey_$KID.p8" >> $GITHUB_ENV
+          . "$RUNNER_TEMP/native/env.sh"; pip3 install -q --break-system-packages pyjwt cryptography 2>/dev/null || pip3 install -q pyjwt cryptography
+          python3 scripts/asc_caps.py 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+      - name: Compile
+        env: { TEAM: '${{ secrets.APPLE_TEAM_ID }}' }
+        run: |
+          set -eo pipefail; . "$RUNNER_TEMP/native/env.sh"
+          bash scripts/ios-native.sh yes yes 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+          A="$RUNNER_TEMP/App.xcarchive"   # one full build, no fallbacks: the store app is complete or it isn't built
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$A" CURRENT_PROJECT_VERSION=${{ github.run_number }} MARKETING_VERSION="$APP_VERSION" DEVELOPMENT_TEAM="$TEAM" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive > "$RUNNER_TEMP/a.txt" 2>&1 || { grep -E "error:|\*\* ARCHIVE" "$RUNNER_TEMP/a.txt" | sort -u | head -20 | tee -a "$RUNNER_TEMP/log.txt"; exit 1; }
+          APP=$(ls -d "$A"/Products/Applications/*.app | head -1); echo "ARCHIVE SUCCEEDED" | tee -a "$RUNNER_TEMP/log.txt"
+          P=/usr/libexec/PlistBuddy; ok(){ echo "  $1" | tee -a "$RUNNER_TEMP/log.txt"; }
+          test "$($P -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "$APP_BUNDLE"; ok "bundle id $APP_BUNDLE"
+          test -f "$APP/PrivacyInfo.xcprivacy"; plutil -lint "$APP/PrivacyInfo.xcprivacy"; ok "privacy manifest inside"
+          ! $P -c 'Print :NSLocationWhenInUseUsageDescription' "$APP/Info.plist" 2>/dev/null; ok "no location text"
+          ! grep -qa "TegaVault\|com.ewheridot.tegaexe" "$APP/$($P -c 'Print :CFBundleExecutable' "$APP/Info.plist")"; ok "no tape vault, no personal app id"
+          node scripts/flavor.mjs --scan "$APP/public" 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+      - name: Sign and upload to TestFlight
+        if: inputs.upload
+        env: { TEAM: '${{ secrets.APPLE_TEAM_ID }}', KID: '${{ secrets.ASC_KEY_ID }}', ISS: '${{ secrets.ASC_ISSUER_ID }}' }
+        run: |
+          set -eo pipefail; A="$RUNNER_TEMP/App.xcarchive"; APP=$(ls -d "$A"/Products/Applications/*.app | head -1)
+          ent(){ sed "s/\$(DEVELOPMENT_TEAM)/$TEAM/g" "$1" > "$2"; }
+          for f in "$APP"/Frameworks/*; do [ -e "$f" ] && codesign -f -s - "$f" >/dev/null 2>&1; done
+          for x in "$APP"/PlugIns/*.appex; do n=$(basename "$x" .appex); ent "ios/App/$n/$n.entitlements" "$RUNNER_TEMP/$n.ent"; codesign -f -s - --entitlements "$RUNNER_TEMP/$n.ent" "$x"; done
+          ent ios/App/App/App.entitlements "$RUNNER_TEMP/app.ent"; codesign -f -s - --entitlements "$RUNNER_TEMP/app.ent" "$APP"
+          sed "s/TEAM_ID/$TEAM/" scripts/ExportOptions.plist > "$RUNNER_TEMP/ExportOptions.plist"
+          xcodebuild -exportArchive -archivePath "$A" -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/out" -allowProvisioningUpdates -authenticationKeyPath "$KEYPATH" -authenticationKeyID "$KID" -authenticationKeyIssuerID "$ISS" > "$RUNNER_TEMP/x.txt" 2>&1 || { grep -iE "error|fail" "$RUNNER_TEMP/x.txt" | head -12 | tee -a "$RUNNER_TEMP/log.txt"; exit 1; }
+          xcrun altool --upload-app -f "$RUNNER_TEMP"/out/*.ipa -t ios --apiKey "$KID" --apiIssuer "$ISS" 2>&1 | tee "$RUNNER_TEMP/up.txt" | tee -a "$RUNNER_TEMP/log.txt"
+          ! grep -q "UPLOAD FAILED\|ERROR:" "$RUNNER_TEMP/up.txt"
+      - name: Report status to the repo
+        if: always()
+        run: |
+          { echo "# Public app build #${{ github.run_number }} — ${{ job.status }} (upload: ${{ inputs.upload }})"; echo; date -u; echo; echo '```'; tail -120 "$RUNNER_TEMP/log.txt" 2>/dev/null; echo '```'; } > /tmp/s.md
+          git checkout -q -- . ; mv /tmp/s.md ci/ios-public-status.md
+          git config user.name "tega-ci"; git config user.email "ci@users.noreply.github.com"
+          git add ci/ios-public-status.md; git commit -m "ci: public app build #${{ github.run_number }} ${{ job.status }} [skip ci]" || true
+          git pull --rebase -q origin "$GITHUB_REF_NAME" || true; git push -q origin "HEAD:$GITHUB_REF_NAME" || true

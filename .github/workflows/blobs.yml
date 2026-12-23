@@ -12,6 +12,7 @@ jobs:
       - run: pip install -q requests
       - env:
           SUPA_SERVICE: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TEGA_OWNER: ${{ secrets.TEGA_OWNER }}
           SUPA_URL: https://rlgoetbrlrsdijtlwnsb.supabase.co
         run: |
           python scripts/blobs_restore.py | tee ci/blobs.md

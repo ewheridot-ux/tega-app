@@ -1,0 +1,17 @@
+name: App Review demo account
+# b444: makes (or refills) the account Apple's reviewer signs in with. Run it again if a reviewer deletes it.
+# GitHub secrets: DEMO_EMAIL, DEMO_PASSWORD. Nothing about the account is printed or saved here.
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save --no-audit --no-fund playwright@1.48.2 acorn@8 esbuild@0.24 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+      - run: node scripts/flavor.mjs && node tests/store.mjs --out "$RUNNER_TEMP/store"
+      - env: { SUPA_SERVICE: '${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}', DEMO_EMAIL: '${{ secrets.DEMO_EMAIL }}', DEMO_PASSWORD: '${{ secrets.DEMO_PASSWORD }}' }
+        run: python3 scripts/demo_account.py "$RUNNER_TEMP/store/demo-state.json"

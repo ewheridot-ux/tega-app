@@ -6,5 +6,6 @@
  "your family": "\\bMom[’']s|\\bcall(?:ed)? home\\b",
  "written about you": "\\bhe(?:['’]s| is) (?:a|the)\\b.{0,30}\\b(?:model|founder)|call them season goals.{0,20}for Tega|Tega['’]s mini-me",
  "personal connections": "from your Gmail|instagram_insights|instagram_|chicago\\|chi",
+ "the old name": "cs:\\bTega\\b|\\bTEGA\\b",
  "your areas by name": "cs:\\bModeling\\b|\\bDatum\\b|modeling work|grillz\\b(?!=)"
 }

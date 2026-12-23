@@ -8,6 +8,18 @@ export const rows = {
 };
 const AI = ['okrAsk', 'okrSend', 'coachSend', 'tpSend', 'agMoney'];
 export const text = [
+  // ---- b444 phase 4: AI only with permission; reminders, calendar and Health writing only when turned on; no portrait of the owner
+  [/sampleLib = await claude\.use\('sample'\)/, "sampleLib = pubAiGate(await claude.use('sample'))"],
+  [/toast\('Deadline added'\);/, "toast('Deadline added'); pubRemindAsk();"],
+  [/localStorage\.getItem\('tega-cal'\)!=='off'/g, "localStorage.getItem('tega-cal')==='on'"], [/localStorage\.getItem\('tega-cal'\)==='off'/g, "localStorage.getItem('tega-cal')!=='on'"],
+  [/localStorage\.getItem\('tega-hw'\)!=='off'/g, "localStorage.getItem('tega-hw')==='on'"],
+  [/Put bookings and deadlines in my iPhone calendar/, 'Put deadlines in my iPhone calendar'],
+  [/<div class="row between ss-r acct-src">[\s\S]*?<\/div>/, '', ['accountCard']],
+  [/PXL\.idleHD\s*=\s*\{[^}]*\};?/, ''],
+  [/Sent — thanks\. I’ll see it next session\./, 'Sent. Thank you.'],
+  // where “Tega” meant the player or the app, not the guide (the rest is renamed by config/public-app.json)
+  [/'Tega'\s*:\s*'Coach'/g, "'Player':'Coach'"], [/You are Tega's goals coach/g, "You are the player's goals coach"], [/\binto Tega\b/g, 'into Tega.exe'], [/isn\\'t an? Tega\.exe backup/g, 'isn’t a backup from this app'],
+  [/'Newcomer':'Tega'/, "'Newcomer':'Player'"], [/>TEGA<\/text>/g, '>XP</text>'], [/Tega Classic/, 'Classic'],
   // ---- AI prompts: about whoever is playing, never about the owner
   [/You are a goals coach for Tega \(([^)]*)\), a 20-something[\s\S]*?getting his finances in order\.\$\{mOutreachMine\(\)\?''[\s\S]*?on set, income\.`\}/, 'You are a goals coach inside a life-planning game ($1). Write for the player described below.', ['okrAsk']],
   [/— the agent living inside Tega\.exe, his life-OS app\. He's a young fashion model[\s\S]*?goes to the tax buffer\)\./, '— the guide living inside Tega.exe, a game built on the player’s real life.', ['coachSend']],

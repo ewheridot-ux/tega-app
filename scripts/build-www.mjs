@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { build } from 'esbuild';
+import { APP } from './public-app.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const www = path.join(root, 'www');
@@ -10,7 +11,8 @@ const web = PUB ? path.join(root, 'dist/public') : path.join(root, 'web'); if (P
 fs.rmSync(www, { recursive: true, force: true });
 fs.mkdirSync(www, { recursive: true });
 
-await build({ entryPoints: [path.join(root, 'src/native.js')], bundle: true, format: 'iife', target: ['safari15'], outfile: path.join(www, 'native.js'), minify: true, define: { PUBLIC: String(PUB) } });
+await build({ entryPoints: [path.join(root, 'src/native.js')], bundle: true, format: 'iife', target: ['safari15'], outfile: path.join(www, 'native.js'), minify: true, define: { PUBLIC: String(PUB), BRAND: JSON.stringify(PUB ? APP.label : 'Tega.exe'), GUIDE: JSON.stringify(PUB ? APP.guide : 'Tega'), SITE: JSON.stringify(APP.site), MIN_AGE: String(APP.minimumAge) },
+  plugins: PUB ? [{ name: 'no-location', setup(b) { b.onResolve({ filter: /^@capacitor\/geolocation$/ }, () => ({ path: 'none', namespace: 'none' })); b.onLoad({ filter: /.*/, namespace: 'none' }, () => ({ contents: 'export const Geolocation = {};' })); } }] : [] });   // b444
 
 const pub = JSON.parse(fs.readFileSync(path.join(root, 'config/public.json'), 'utf8'));
 const cfg = { url: process.env.SUPABASE_URL || pub.supabaseUrl || '', anon: process.env.SUPABASE_ANON_KEY || pub.supabaseAnonKey || '' };
