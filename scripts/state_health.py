@@ -1,7 +1,8 @@
 # numbers only: how much history each cloud copy holds (phone state, weekly auto-backup, any other docs)
 import os, json, requests
+from owner import owner_id
 K=os.environ['SUPA_SERVICE']; U=os.environ['SUPA_URL'].rstrip('/'); H={'apikey':K,'Authorization':'Bearer '+K}
-rows=requests.get(f'{U}/rest/v1/docs?select=path,data,updated_at',headers=H,timeout=60).json()
+rows=requests.get(f'{U}/rest/v1/docs?select=path,data,updated_at&user_id=eq.{owner_id(U,H)}',headers=H,timeout=60).json()
 def rich(d):
     if not isinstance(d,dict): return {}
     return {'days':len(d.get('days') or {}),'wins':len(d.get('wins') or []),'weeks':len(d.get('weeks') or {}),'quests':len(d.get('quests') or []),

@@ -32,6 +32,7 @@ function computeXP0(){
   let xp=0;
   for (const [dk,d] of Object.entries(S.days)) { const t=d.top3.filter(x=>x.done).length, h=Object.values(d.habits).filter(Boolean).length, base=t*XP.top3 + h*XP.habit + (h>=habitNeed(d) && S.habits.length? XP.dayBonus:0) + (d.checkin?XP.checkin:0); xp += base + rareXp(dk, base) + rpgAdj(dk, base); }
   xp += S.wins.length*XP.win;
+  xp += Object.keys((S.setup&&S.setup.q)||{}).length*10;   // b442: first-day quests
   xp += (S.art||[]).length*ART_XP + gtrXP();
   for (const [w,wk] of Object.entries(S.weeks)) { xp += Object.values(wk.inits||{}).filter(Boolean).length*XP.init + (wk.review?.done? XP.review+(+wk.review.bonus||0):0); }
   xp += allKRs().filter(k=>k.target && k.current>=k.target).length*XP.kr;

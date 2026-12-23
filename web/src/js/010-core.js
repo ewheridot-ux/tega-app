@@ -34,9 +34,10 @@ const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
 const daysBetween = (a,b) => Math.round((parseD(b)-parseD(a))/864e5);
 
 /* ===================== static config ===================== */
+const PUBLIC=false;   // b443: scripts/flavor.mjs turns this on for the App Store build and removes everything only the personal build uses
 const TRACKS = [
-  {key:'modeling',name:'Modeling',icon:'📸',color:'var(--modeling)'},
-  {key:'grillz',name:'Datum Grillz',icon:'🔥',color:'var(--grillz)'},
+  {key:'modeling',name:PUBLIC?'Gigs':'Modeling',icon:PUBLIC?'💼':'📸',color:'var(--modeling)'},
+  {key:'grillz',name:PUBLIC?'Projects':'Datum Grillz',icon:PUBLIC?'🛠️':'🔥',color:'var(--grillz)'},
   {key:'content',name:'Content',icon:'📱',color:'var(--content)'},
   {key:'financial',name:'Financial',icon:'💰',color:'var(--financial)'},
   {key:'personal',name:'Personal',icon:'🧠',color:'var(--personal)'},
@@ -93,7 +94,7 @@ function hustleRetire(st){ if (st.hustleOff) return; const lr=x=>{ if (x && x.tr
   st.hustleOff=new Date().toISOString().slice(0,10); }
 function migrate(st){ try { cadArchive(st); } catch(e){} try { hustleRetire(st); } catch(e){}
   try { if (st.rescueDone && !st.streakRescued){ st.shieldUsed ||= {}; for (const k of ['2026-10-18','2026-10-19']) if (!(st.days?.[k]&&(st.days[k].checkin))) st.shieldUsed[k]=1; st.streakRescued=1; } } catch(e){}
-  if (!st.habits.some(h=>h.id==='datum')) st.habits.splice(2,0,{id:'datum',name:'Bench session',icon:'◆'});
+  if (!st.fresh && !st.habits.some(h=>h.id==='datum')) st.habits.splice(2,0,{id:'datum',name:'Bench session',icon:'◆'});
   const d = seed();
   st.money ||= d.money; st.money.s = {...d.money.s, ...(st.money.s||{})}; st.money.checks ||= []; st.money.taxPaid ||= [];
   st.rewards = {...d.rewards, ...(st.rewards||{})};
@@ -113,7 +114,6 @@ function migrate(st){ try { cadArchive(st); } catch(e){} try { hustleRetire(st);
   if (!st.money.billsV){ Object.assign(st.money.s, SEED_ACCTS.bills||{}); st.money.billsV = 1;
     if (Array.isArray(st.dl)) for (const [d,text] of (SEED_ACCTS.dl||[])) if (!st.dl.some(x=>x.text===text)) st.dl.push({id:uid(), d, text, type:'money', done:''}); }
   st.money.billPaid ||= {};
-  if (!st.fillQ4){ st.fillQ4=1; const _S=S; try { S=st; fillQ4(); } catch(e){} S=_S; }
   if (!st.tplCut){ st.tplOld=st.weeklyTemplate||[]; st.weeklyTemplate=[]; st.tplCut=isoWeek(TODAY); }
   if (!st.habitsV){ const off=['expense','read','morning']; st.habitsOff=(st.habits||[]).filter(h=>off.includes(h.id)); st.habits=(st.habits||[]).filter(h=>!off.includes(h.id)); for (const h of st.habits){ if(h.id==='content') h.name='Post'; if(h.id==='datum') h.name='Datum'; if(h.id==='guitar') h.name='Art / guitar'; } st.habitsV=1; }
   syncDatumDeductibles(st);

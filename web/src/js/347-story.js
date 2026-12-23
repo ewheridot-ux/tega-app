@@ -290,3 +290,51 @@ function mirrorPick(i,c){ const it=mirrorItems()[i]; if (!it) return; (story().m
 function mirrorShow(){ let days=0; for (let i=0;i<7;i++) if (actionsIn(addDays(TODAY,-i),addDays(TODAY,-i)).length) days++;
   if (days<2) return toast('The door stays shut in a hard stretch. Come back after a few good days.');
   const L=mirrorItems(); gSheet(`<div class="mh"><h2 class="mh-t">THE MIRROR HALL</h2><p class="mh-p">A figure made of cold light stands where you do. Each lantern here is something from your years.</p>${L.length?L.map((x,i)=>`<section class="mh-l"><b>${esc(x.t)}</b><p>${esc(x.s)}</p><div class="mh-b"><button class="mh-r" onclick="mirrorPick(${i},'r')">RELIGHT</button><button class="mh-s" onclick="mirrorPick(${i},'l')">LET IT REST</button><button class="mh-n" onclick="mirrorPick(${i},'n')">NOT YET</button></div></section>`).join(''):'<p class="mh-p">Every lantern here is lit or resting.</p>'}</div>`); }
+
+/* b442 (App Store, phase 2): a new player plays first and sets up through four first-day quests, in the Keeper's voice.
+   Players who already have days (you) never see them. +10 XP each, counted from S.setup.q like every other XP source. */
+const SETUP_XP=10, HERO_LOOKS=['town0','town1','town2','town3','town4','town5'];
+function heroName(){ return String((S.me&&S.me.name)||ME.name||(S.fresh?'Newcomer':'Tega')); }
+function setupHistory(){ let xp=0; try { xp=computeXP0() - Object.keys((S.setup&&S.setup.q)||{}).length*SETUP_XP; } catch(e){}
+  return Object.keys(S.days||{}).length>=3 || !!S.hadSeed || (S.wins||[]).length>=3 || Object.keys(S.weeks||{}).length>=2 || xp>=150; }   // any real history = an established player
+function setupState(){ return S.setup || {q:{}}; }   // nothing is saved until a quest is done, so an empty start-up state never marks anyone as new
+function setupQuests(){ const st=setupState(), q=st.q||{}, lit=Object.values(S.days||{}).some(d=>(d.top3||[]).some(x=>x.done)||Object.values(d.habits||{}).some(Boolean)), goal=((S.quarters||{})[THIS_Q]?.objectives||[]).length>0;
+  return [
+    {k:'name', t:'Tell the Keeper your name', done:!!q.name, go:'setupName()'},
+    {k:'look', t:'Choose your look at the fire', done:!!q.look, go:'setupLook()'},
+    {k:'lit', t:'Light your first lantern: tick one card today', done:!!q.lit||lit, go:'setupLit()'},
+    {k:'goal', t:'Set your first goal for this season', done:!!q.goal||goal, go:'setupGoal()'} ]; }
+function setupMark(k){ const st=(S.setup ||= {q:{}}); st.q ||= {}; if (st.q[k]) return; st.q[k]=TODAY; commit({skipXp:false}); toast('The Keeper nods.'); }
+function setupCard(){ if (!dbReady) return ''; const st=setupState(); if (st.done || (!S.setup && setupHistory()) || Object.keys(S.days||{}).length>=3) return ''; const Q=setupQuests();
+  if (S.setup) for (const x of Q) if (x.done && !S.setup.q[x.k]) { S.setup.q[x.k]=TODAY; _mVer++; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); }   // ticked by playing, once they've started
+  const n=Q.filter(x=>x.done).length; if (n===Q.length && S.setup){ S.setup.done=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setTimeout(()=>toast('“Four flames on your first day. The road is yours now.” — the Keeper'),600); return ''; }
+  return `<section class="card sec su-c" aria-label="First-day quests"><div class="su-h"><b>FIRST-DAY QUESTS</b><span>${n} of ${Q.length} · +${SETUP_XP} XP each</span></div>
+    ${Q.map(x=>x.done?`<div class="su-q su-done"><i aria-hidden="true">✓</i>${esc(x.t)}</div>`:`<button class="su-q su-go" onclick="${x.go}"><i aria-hidden="true"></i>${esc(x.t)}<em>GO</em></button>`).join('')}
+    <p class="su-p">Everything else works already: log a day, fight tonight’s villain, open the Map.</p></section>`; }
+function setupName(){ gSheet(`<div class="su-s"><p class="su-say">“A new lamplighter. The fire likes you. What do they call you?”<small>THE KEEPER</small></p>
+  <label for="su-n">Your name</label><input id="su-n" maxlength="18" autocomplete="nickname" value="${esc((S.me&&S.me.name)||'')}" placeholder="Your name">
+  <button class="btn su-ok" onclick="setupNameSave()">THAT’S ME</button></div>`); setTimeout(()=>{ try { document.getElementById('su-n').focus(); } catch(e){} },300); }
+function setupNameSave(){ const v=(document.getElementById('su-n')?.value||'').trim().slice(0,18); if (!v) return toast('The Keeper waits for a name.'); (S.me ||= {}).name=v; gSheetClose(); setupMark('name'); }
+function lookFrame(L){ const s=PXW[L+'_se_walk']; if (!s) return ''; const n=s.n||1, w=s.w||48, h=s.h||48; return `<span class="su-lk-i" style="background-image:url('${s.src}');background-size:${n*100}% 100%;aspect-ratio:${w}/${h}" aria-hidden="true"></span>`; }
+function setupLook(){ const cur=(S.me&&S.me.look)||'town0'; gSheet(`<div class="su-s"><p class="su-say">“Look into the fire. Who looks back?”<small>THE KEEPER</small></p>
+  <div class="su-lk" role="radiogroup" aria-label="Your look">${HERO_LOOKS.filter(L=>PXW[L+'_se_walk']).map((L,i)=>`<button role="radio" aria-checked="${L===cur}" aria-label="Look ${i+1}" class="${L===cur?'on':''}" onclick="setupLookPick('${L}')">${lookFrame(L)}</button>`).join('')}</div>
+  <button class="btn su-ok" onclick="setupLookKeep()">KEEP THIS LOOK</button></div>`); }
+function setupLookPick(L){ if (!HERO_LOOKS.includes(L)) return; (S.me ||= {}).look=L; lookApply(); S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setupLook(); }
+function setupLookKeep(){ (S.me ||= {}).look ||= 'town0'; lookApply(); gSheetClose(); setupMark('look'); }
+function lookApply(){ const L=S.me&&S.me.look, s=L&&PXW[L+'_se_walk']; if (!s) return; const town=HERO_LOOKS.some(x=>PXW.me_walk===PXW[x+'_se_walk']) || (PXW.me_walk && PXW.me_walk.src===PXW.town0_se_walk?.src); if (!town) return;   // your own sprites always win
+  if (PXW.me_walk===s) return; PXW.me_walk=s; PXW.me_side=Object.assign({}, s, {n:1}); _mVer++; }
+function setupLit(){ window.scrollTo({top:0, behavior:'smooth'}); toast('“Tap any card under TODAY. One small flame is enough.” — the Keeper'); }
+/* your first goal: one small, countable aim that ticks itself from what you log; the number fits the days left in the season */
+const FIRST_GOALS=[
+  {k:'body', a:'BODY', track:'fitness', t:'Move every week', kr:'Gym sessions', src:'gym', per:3},
+  {k:'mind', a:'MIND', track:'personal', t:'Read most days', kr:'Days you read', src:'habit:read', per:4},
+  {k:'money', a:'MONEY', track:'financial', t:'Know where my money goes', kr:'Days you logged spending', src:'habit:expense', per:4} ];
+let suGoalPick='body';
+function suGoalDays(){ return Math.max(1, daysBetween(TODAY, qRange(THIS_Q)[1])+1); }
+function suGoalTarget(g){ return Math.max(1, Math.round(g.per*suGoalDays()/7)); }
+function setupGoal(){ const d=suGoalDays(); gSheet(`<div class="su-s"><p class="su-say">“Pick one thing to carry through this season. Small is fine. Small is how it starts.”<small>THE KEEPER</small></p>
+  <div class="su-g" role="radiogroup" aria-label="Your first goal">${FIRST_GOALS.map(g=>`<button role="radio" aria-checked="${g.k===suGoalPick}" class="${g.k===suGoalPick?'on':''}" onclick="suGoalPick='${g.k}';setupGoal()"><small>${g.a}</small><b>${esc(g.t)}</b><span>${esc(g.kr)}: ${suGoalTarget(g)} in ${d} day${d===1?'':'s'}</span></button>`).join('')}</div>
+  <button class="btn su-ok" onclick="setupGoalSave()">CARRY THIS ONE</button></div>`); }
+function setupGoalSave(){ const g=FIRST_GOALS.find(x=>x.k===suGoalPick)||FIRST_GOALS[0], Q=(S.quarters[THIS_Q] ||= {objectives:[], review:{}});
+  if (!Q.objectives.some(o=>o.first===g.k)) Q.objectives.push({id:uid(), first:g.k, track:g.track, title:g.t, krs:[{id:uid(), text:g.kr, target:suGoalTarget(g), current:0, unit:'', src:g.src}]});
+  gSheetClose(); if (S.setup&&S.setup.q&&S.setup.q.goal||S.setup&&S.setup.done) commit({skipXp:true}); else setupMark('goal'); }

@@ -37,7 +37,7 @@ function vCity(){ const D=hqData(), CY=hqCity(D), B=cityBosses(), Q=questLogData
     box.innerHTML=cityMarks(D,B,Q); },60);
   const PIC={shop:'hd_place_shop',vault:'hd_place_vault',titles:'hd_place_titles',season:'hd_place_season'}, W=(()=>{ try { return wkBoss(); } catch(e){ return {none:1}; } })(), SB=seasonBoss(), Y=yearBoss(), n=+THIS_Q.slice(-1);
   const bc=(art,nm,tag,p,foot,act,c)=>`<button class="wa-b" style="--c:${c}" onclick="${act}">${art?`<img src="${art}" alt="">`:''}<b>${esc(nm)}</b><small>${tag}</small><i><u style="width:${Math.max(0,Math.min(100,Math.round(p*100)))}%"></u></i><em>${foot}</em></button>`;
-  return `<div class="card sec cy-card wa td1"><div class="wa-hd"><b class="wa-n">${esc((ME.name||'Tega').toUpperCase())} CITY</b><span class="wa-s">${esc(String(CY.eraName).toUpperCase())} · YEAR ${CY.year} OF 5</span></div>
+  return `<div class="card sec cy-card wa td1"><div class="wa-hd"><b class="wa-n">${esc(heroName().toUpperCase())} CITY</b><span class="wa-s">${esc(String(CY.eraName).toUpperCase())} · YEAR ${CY.year} OF 5</span></div>
     <div class="cy-wrap">${hqLive()}<div id="cy-mk" class="cy-mk"></div></div>
     <div class="cy-pls wa-pls">${Object.entries(HQ_PLACE).map(([k,pl])=>{ const c=k==='vault'?chestsWaiting().length:0, P=hqK(String(PIC[k]||'').replace(/^hd_/,'')); return `<button class="cy-pi" onclick="hqPlaceFlash('${k}');${pl.go}">${P&&PXT[P]?`<img src="${PXT[P].src}" alt="">`:`<span>${k==='season'?season().ic:pl.ic}</span>`}<b>${esc(pl.n.toUpperCase())}</b>${c?`<i>${c}</i>`:''}</button>`; }).join('')}</div>
     </div>
@@ -107,13 +107,6 @@ function rpgWeekCards(w){ if (w!==THIS_WEEK) return ''; try { const G=ghost(), s
   else if (mon) hc=`<div class="card sec hc"><div class="row between"><b>💀 Go Hardcore this week?</b><span class="sub">today only</span></div><div class="sub" style="font-size:12.5px;margin:6px 0 10px">3 habits · double XP · one miss ends it.</div><div class="hc-pick">${S.habits.map(h=>`<button class="${hcPick.includes(h.id)?'on':''}" onclick="hcPick.includes('${h.id}')?hcPick=hcPick.filter(x=>x!=='${h.id}'):hcPick.length<3&&hcPick.push('${h.id}');render()">${h.icon||''} ${esc(h.name)}</button>`).join('')}</div><button class="btn" style="width:100%;justify-content:center;margin-top:10px" onclick="hcStart()" ${hcPick.length===3?'':'disabled'}>Start Hardcore</button></div>`;
   let sight=''; if (P.sight){ try { const T=tells(); const t=(T.found||[])[hashN(THIS_WEEK)%Math.max(1,(T.found||[]).length)]; if (t) sight=`<div class="help sec keep" style="margin:-4px 4px 10px">🔮 Second Sight · ${t.ic||''} ${esc(t.t||'')}</div>`; } catch(e){} }
   return `${hc}${sight}`; } catch(e){ return ''; } }
-
-/* ---------- data fill · what's already happened this season ---------- */
-function fillQ4(){ const C=(S.circle ||= {ev:[],people:[]}); C.ev ||= []; C.people ||= [];
-  const ev=[{id:'F1',d:'2026-10-03',name:'Teke’s birthday',where:'Teke · Chicago',src:'from your Top 3'},{id:'F2',d:'2026-10-09',name:'Hung with HS friends',where:'New York',src:'from your Top 3'},{id:'F3',d:'2026-10-11',name:'Movie night · Other Mommy',where:'Chicago',src:'ticket in your calendar'},{id:'F4',d:'2026-09-10',name:'Partiful event · J.M.',where:'J.M. Blay-Tofey · Chicago',src:'Partiful · paid via Cash App'}];
-  for (const e of ev) if (!C.ev.some(x=>x.id===e.id)) C.ev.push(e);
-  const ppl=[['Teke','2026-10-03',2],['Mia','2026-10-12',3],['Rohan','2026-10-10',2],['J.M. Blay-Tofey','2026-09-10',1]];
-  for (const [name,last,n] of ppl){ const p=C.people.find(p=>p.name.toLowerCase()===name.toLowerCase()); if (p){ if (last>p.last) p.last=last; } else C.people.push({name, first:'', last, n}); } }
 
 /* ===================== Year OKR suggestions + cascade · b127 ===================== */
 const isYr = k => /^\d{4}$/.test(String(k||''));

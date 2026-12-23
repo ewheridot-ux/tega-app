@@ -16,6 +16,7 @@ jobs:
       - name: Ingest
         env:
           SUPA_SERVICE: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TEGA_OWNER: ${{ secrets.TEGA_OWNER }}
           SUPA_URL: https://rlgoetbrlrsdijtlwnsb.supabase.co
         run: python scripts/feed_ingest.py
       - name: Save

@@ -147,7 +147,8 @@ function hidFold(k){ const H=hidStore(k), rows=[];
 // before the cloud copy loads, show a blank card instead of the default skin
 function avWait(size){ if (!AV_CLIPS) return _dbSettled ? '' : `<div class="av-ph" style="width:${size}px;height:${Math.round(size*1.2)}px"></div>`; if (_dbSettled || charSlot()) return ''; const c=avCache(); const st=`width:${size}px;height:${Math.round(size*1.2)}px`;
   return c.src && c.poster ? `<span class="av-stack" style="${st}"><img class="av-still" src="${c.poster}" alt=""><video class="anim av-v" src="${c.src}" ${avPoster(c.src)} preload="auto" autoplay muted loop playsinline style="${st}"></video></span>` : `<div class="av-ph" style="${st}"></div>`; }
-function pfpMini(stg){ const k=AV_CLIPS&&clipFor('char_idle'), r=k&&A_()[k], still=AV_CLIPS&&((r&&r.poster) || (avCache().poster));
+function pfpMini(stg){ if (S.fresh){ const o=lookSVG(36,{sq:1}); if (o) return o; }   /* b442 */
+  const k=AV_CLIPS&&clipFor('char_idle'), r=k&&A_()[k], still=AV_CLIPS&&((r&&r.poster) || (avCache().poster));
   if (still && (r || !_dbSettled)) return `<img class="pfp-v" src="${still}" alt="">`;
   const c=pfpCache();
   if (!_dbSettled) return c&&c.url ? `<img class="pfp-v pfp-b" src="${c.url}" decoding="sync" alt="">` : `<div class="av-ph pfp-ph"></div>`;

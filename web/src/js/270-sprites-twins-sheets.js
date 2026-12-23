@@ -212,7 +212,7 @@ function ttFitModel(){ const M={reachout:['📸','Test Shoot',['tests',2],'cast'
 /* ===================== weekly goals: 7 repeating, one per area (b183) ===================== */
 const WK7=[['modeling','Reach out to 2 clients · log every deposit','outreach',2],['grillz','2 bench sessions (Mon + Fri)','benchn',2],['content','Post Tue + Fri','posts',2],['financial','Money check-in · log expenses',null,0],['fitness','Gym ×3','gym',3],['personal','Journal 5× · 1 hangout','habit:journal',5]];
 function wk7Migrate(){ if (S.wk7V) return; S.wk7V=1;
-  S.weeklyTemplate=WK7.map(([track,text,src,target])=>{ const i={id:uid(),track,text,srcTried:1}; if (src){ i.src=src; i.target=target; } return i; });
+  S.weeklyTemplate=(S.fresh?WK7.filter(([t])=>['financial','fitness','personal'].includes(t)):WK7).map(([track,text,src,target])=>{ const i={id:uid(),track,text,srcTried:1}; if (src){ i.src=src; i.target=target; } return i; });
   const wk=ensureWeek(THIS_WEEK); const gen=(wk.extra||[]).filter(x=>x.gen); if (gen.length){ wk.extraOld=(wk.extraOld||[]).concat(gen); wk.extra=wk.extra.filter(x=>!x.gen); } wk.movesAt=wk.movesAt||TODAY; }
 
 /* ===================== Plan the week with Tega (b183) ===================== */

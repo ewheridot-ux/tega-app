@@ -1,5 +1,5 @@
 /* ---- Tega.exe logo: chunky 3D pixel wordmark (b184) ---- */
-const N_LOGO_G={
+const N_LOGO_G=PUBLIC?{}:{
  T:['######','######','..##..','..##..','..##..','..##..','..##..','..##..'],
  E:['######','######','##....','#####.','#####.','##....','######','######'],
  G:['.#####','######','##....','##.###','##.###','##..##','######','.####.'],
@@ -7,7 +7,7 @@ const N_LOGO_G={
  e:['.##.','#..#','####','#...','.###'],
  x:['#..#','#..#','.##.','#..#','#..#'],
  '.':['##','##'] };
-function nLogo(h){ h=h||26; const F=[]; let cx=1;
+const nLogo = PUBLIC ? () => BRAND : function(h){ h=h||26; const F=[]; let cx=1;
   const put=(g,ox,oy,kind)=>g.forEach((row,y)=>[...row].forEach((ch,x)=>{ if(ch==='#') F.push({x:ox+x,y:oy+y,kind}); }));
   for (const L of 'TEGA'){ put(N_LOGO_G[L],cx,1,'big'); cx+=N_LOGO_G[L][0].length+1; }
   put(N_LOGO_G['.'],cx,7,'exe'); cx+=3; for (const L of 'exe'){ put(N_LOGO_G[L],cx,4,'exe'); cx+=N_LOGO_G[L][0].length+1; }
@@ -26,7 +26,7 @@ function nLogo(h){ h=h||26; const F=[]; let cx=1;
   for (const e of ext.values()){ const base=e.kind==='big'?grad(e.x-e.d):[77,216,255]; s+=`<rect x="${e.x}" y="${e.y}" width="1" height="1" fill="${rgb(dark(base, e.d===1?.55:.75))}"/>`; }
   for (const p of F){ const base=p.kind==='big'?grad(p.x):[77,216,255]; const top=!face.has(key(p.x,p.y-1)); s+=`<rect x="${p.x}" y="${p.y}" width="1" height="1" fill="${rgb(top?light(base):base)}"/>`; }
   s+=`<g class="logo-cur">${[0,1,2,3,4].map(j=>`<rect x="${cur.x}" y="${cur.y+j}" width="2" height="1" fill="${j===0?'#d9f7ff':'#4dd8ff'}"/>`).join('')}</g>`;
-  return `<svg class="logo-svg" viewBox="0 0 ${W} ${H}" height="${h}" width="${Math.round(h*W/H)}" shape-rendering="crispEdges" role="img" aria-label="Tega.exe">${s}</svg>`; }
+  return `<svg class="logo-svg" viewBox="0 0 ${W} ${H}" height="${h}" width="${Math.round(h*W/H)}" shape-rendering="crispEdges" role="img" aria-label="Tega.exe">${s}</svg>`; };
 
 // Tega.exe native layer.
 // The web app (web/app.html) was written against Claude's artifact runtime (window.claude.use('db' | 'assets' | 'sample' | 'downloads' | 'mcp')).
@@ -53,7 +53,7 @@ import { Filesystem, Directory } from '@capacitor/filesystem';
 import { App } from '@capacitor/app';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { SplashScreen } from '@capacitor/splash-screen';
-import { Geolocation } from '@capacitor/geolocation';
+import { Geolocation } from '@capacitor/geolocation';   // b444: an empty stand-in in the public app (build-www.mjs), which never reads location
 
 const CFG = window.TEGA_CONFIG || {};
 const URL0 = (CFG.url || '').replace(/\/$/, '');
@@ -101,12 +101,12 @@ let readyResolve; const ready = new Promise(r => (readyResolve = r));
 function showLogin(msg) {
   let el = document.getElementById('tega-login');
   if (!el) { el = document.createElement('div'); el.id = 'tega-login'; document.body.appendChild(el); }
-  el.innerHTML = `<div class="tl-card"><div class="tl-logo">${(typeof logoSVG==='function'?logoSVG:nLogo)(44)}</div><div class="tl-sub">${msg || 'Sign in to sync your app'}</div>
+  el.innerHTML = `<div class="tl-card"><div class="tl-logo">${(typeof logoSVG==='function'?logoSVG:nLogo)(44)}</div><div class="tl-sub">${msg || (PUBLIC ? 'Your save is kept in your account' : 'Sign in to sync your app')}</div>
     <form id="tl-form"><input id="tl-email" type="email" autocomplete="email" placeholder="Email" required>
     <input id="tl-pass" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" required minlength="6">
     <button type="submit" id="tl-in">Sign in</button><button type="button" id="tl-up" class="ghost">Create account</button>
     <button type="button" id="tl-forgot" class="ghost">Forgot password?</button>
-    <div id="tl-err" role="status"></div></form></div>`;
+    <div id="tl-err" role="status"></div>${PUBLIC ? `<p class="tl-legal">For ages ${MIN_AGE} and up. Creating an account means you’ve read the <a href="${SITE}/privacy.html" target="_blank" rel="noopener">privacy policy</a>. <a href="${SITE}/support.html" target="_blank" rel="noopener">Help</a></p>` : ''}</form></div>`;
   const go = async signup => {
     const email = document.getElementById('tl-email').value.trim(), password = document.getElementById('tl-pass').value;
     const err = document.getElementById('tl-err'); err.textContent = '';
@@ -132,6 +132,7 @@ async function afterLogin() {
 
 /* ---------------- one-time import of the Claude version's data ---------------- */
 async function importIfFirstRun() {
+  if (PUBLIC) return;   // only ever the owner's old data
   const rows = await api('GET', '/rest/v1/docs?select=path&limit=1');
   if (rows.length) return;                       // this account already has data
   const man = await fetch('migration/manifest.json').then(r => r.ok ? r.json() : null).catch(() => null);
@@ -202,10 +203,12 @@ const downloads = {
 };
 
 /* ---------------- Claude (via Edge Function, key stays on the server) ---------------- */
+// b443: when the server says no (daily cap, too long, resting), say why once instead of a silent miss
+const askAI = async body => { try { return await api('POST', '/functions/v1/claude', body); } catch (e) { if ([413, 429, 503].includes(e.status)) { try { const m = JSON.parse(e.message).error; if (m && window.toast) window.toast(PUBLIC ? m.replace(/\bTega\b/g, GUIDE) : m); } catch (x) {} } throw e; } };
 const sample = {
-  async json(prompt, opts) { const r = await api('POST', '/functions/v1/claude', { prompt, tier: (opts && opts.modelTier) || 'default', json: true, web: !!(opts && opts.web) }); const o = r && r.json !== undefined ? r.json : r; if (o && typeof o === 'object' && r) { try { if (r.sources) Object.defineProperty(o, '_sources', { value: r.sources, enumerable: false }); if (r.usage) Object.defineProperty(o, '_usage', { value: r.usage, enumerable: false }); } catch (e) {} } return o; },
-  async vision(prompt, image, opts) { const r = await api('POST', '/functions/v1/claude', { prompt, image, tier: (opts && opts.modelTier) || 'default', json: true }); return r && r.json !== undefined ? r.json : r; },
-  async text(prompt, opts) { const r = await api('POST', '/functions/v1/claude', { prompt, tier: (opts && opts.modelTier) || 'default', json: false }); return r && r.text; },
+  async json(prompt, opts) { const r = await askAI({ prompt, tier: (opts && opts.modelTier) || 'default', json: true, web: !!(opts && opts.web) }); const o = r && r.json !== undefined ? r.json : r; if (o && typeof o === 'object' && r) { try { if (r.sources) Object.defineProperty(o, '_sources', { value: r.sources, enumerable: false }); if (r.usage) Object.defineProperty(o, '_usage', { value: r.usage, enumerable: false }); } catch (e) {} } return o; },
+  async vision(prompt, image, opts) { const r = await askAI({ prompt, image, tier: (opts && opts.modelTier) || 'default', json: true }); return r && r.json !== undefined ? r.json : r; },
+  async text(prompt, opts) { const r = await askAI({ prompt, tier: (opts && opts.modelTier) || 'default', json: false }); return r && r.text; },
 };
 
 
@@ -215,7 +218,7 @@ const sample = {
 let feedCache = null, feedAt = 0;
 let feedStamps = {}, feedRowAt = null;
 async function feedCalls() { if (!feedCache || Date.now() - feedAt > 60000) { const row = await getDoc('feed/latest'); feedCache = row && row.data && row.data.calls; feedStamps = (row && row.data && row.data.stamps) || {}; feedRowAt = (row && row.data && row.data.at) || null; feedAt = Date.now(); } return feedCache; }
-const mcpFeed = {
+const mcpFeed = PUBLIC ? null : {   // b443: the App Store build has no connectors
   native: true,
   async callTool(server, tool, input = {}) {
     const C = await feedCalls(); if (!C) throw { code: 'no_feed' };
@@ -251,6 +254,8 @@ window.claude = {
 
 /* ---------------- native extras the app calls: rest alarm, reminders, haptics ---------------- */
 let permAsked = false;
+// b444: the public app never asks at launch. notif(false) only looks; notif(true) asks, from a deadline, a rest timer or Settings.
+async function notif(ask) { try { let p = await LocalNotifications.checkPermissions(); if (ask && p.display !== 'granted' && p.display !== 'denied') p = await LocalNotifications.requestPermissions(); return p.display === 'prompt-with-rationale' ? 'prompt' : p.display; } catch (e) { return ''; } }
 async function perm() { if (permAsked) return; permAsked = true; try { const p = await LocalNotifications.checkPermissions(); if (p.display !== 'granted') await LocalNotifications.requestPermissions(); } catch (e) {} }
 const at = (dateKey, h, m = 0) => { const [y, mo, d] = dateKey.split('-').map(Number); return new Date(y, mo - 1, d, h, m, 0); };
 const keyOf = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
@@ -268,6 +273,7 @@ window.native = {
       saveAuth(null); try { localStorage.clear(); } catch (e) {} return true;
     },
   },
+  notif,
   async restAlarm(ts) {
     try {
       await LocalNotifications.cancel({ notifications: [{ id: 1001 }] });
@@ -276,14 +282,14 @@ window.native = {
     } catch (e) {}
   },
   syncReminders(st) { if (st) lastState = st; clearTimeout(remT); remT = setTimeout(syncReminders, 2500); },
-  async locate() { const p = await Geolocation.getCurrentPosition({ enableHighAccuracy: false, timeout: 10000 }); return `${p.coords.latitude.toFixed(4)},${p.coords.longitude.toFixed(4)}`; },
+  locate: PUBLIC ? undefined : async function () { const p = await Geolocation.getCurrentPosition({ enableHighAccuracy: false, timeout: 10000 }); return `${p.coords.latitude.toFixed(4)},${p.coords.longitude.toFixed(4)}`; },
   haptic(kind) {
     if (kind === 'success') return Haptics.notification({ type: NotificationType.Success }).catch(() => {});
     if (kind === 'warning') return Haptics.notification({ type: NotificationType.Warning }).catch(() => {});
     Haptics.impact({ style: kind === 'light' ? ImpactStyle.Light : kind === 'heavy' ? ImpactStyle.Heavy : ImpactStyle.Medium }).catch(() => {});
   },
   badge(n) { clearTimeout(badgeT); badgeT = setTimeout(() => tn('badge', { count: Math.max(0, n | 0) }), 400); },
-  async unlock() { const r = await tn('unlock', { reason: 'Unlock Tega.exe' }); return !!(r && r.ok); },
+  async unlock() { const r = await tn('unlock', { reason: 'Unlock ' + BRAND }); return !!(r && r.ok); },
   widgetData(o) { clearTimeout(widT); widT = setTimeout(() => { const v = JSON.stringify(o); if (v !== lastWid) { lastWid = v; tn('setShared', { key: 'widget', value: v }); } }, 800); },
   pull() { feedCache = null; for (const p of pollers) p.run(); window.native.syncReminders(); },
   // when each cloud source last reached the phone (Settings → Sync status)
@@ -293,7 +299,7 @@ window.native = {
   async saveWorkout(o) { return tn('healthSaveWorkout', o); },
   // Tape vault (Modeling): move tapes/selfies out of Photos into Tega's own folder on this phone
   // files are stored by NAME only: iOS can move the app's folder when the app updates, so the folder is looked up fresh each launch
-  vault: {
+  vault: PUBLIC ? undefined : {
     ok: true,
     path(name) { return /^file:/.test(name || '') ? name : vaultDir + name; },
     async pick() { await vaultDirP; const r = await tn('vaultPick'); return r && r.items ? r.items.map(x => ({ ...x, file: String(x.file).split('/').pop(), thumb: x.thumb ? String(x.thumb).split('/').pop() : '' })) : null; },   // null = this build has no vault yet
@@ -338,8 +344,8 @@ async function calSync(items) {
   const cals = await CapacitorCalendar.listCalendars().catch(() => ({ result: [] }));
   if (!cid || !(cals.result || []).some(c => c.id === cid) || !Object.keys(map).length) {
     // start clean: an old Tega.exe calendar whose event list we no longer know would otherwise fill with duplicates
-    for (const c of (cals.result || []).filter(c => c.title === 'Tega.exe')) await CapacitorCalendar.deleteCalendar({ id: c.id }).catch(() => {});
-    cid = (await CapacitorCalendar.createCalendar({ title: 'Tega.exe', color: '#39ff9f' })).id; map = {}; localStorage.setItem('tega-calid', cid); }
+    for (const c of (cals.result || []).filter(c => c.title === BRAND)) await CapacitorCalendar.deleteCalendar({ id: c.id }).catch(() => {});
+    cid = (await CapacitorCalendar.createCalendar({ title: BRAND, color: '#39ff9f' })).id; map = {}; localStorage.setItem('tega-calid', cid); }
   const day = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d).getTime(); };
   const want = new Map(items.map(i => [i.key, i]));
   for (const [key, ev] of Object.entries(map)) { const i = want.get(key), sig = i && JSON.stringify([i.title, i.start, i.end, i.loc]); if (!i || sig !== ev.sig) { await CapacitorCalendar.deleteEventsById({ ids: [ev.id] }).catch(() => {}); delete map[key]; } }
@@ -348,11 +354,11 @@ async function calSync(items) {
 }
 async function syncReminders() {
   try {
-    const S = lastState; if (!S || !S.days) return; await perm();
+    const S = lastState; if (!S || !S.days) return; if (PUBLIC) { if (await notif(false) !== 'granted') return; } else await perm();
     const now = new Date(), today = keyOf(now), tomorrow = keyOf(new Date(now.getTime() + 864e5)), list = [];
     const startKey = !(S.days[today] && S.days[today].checkin) && now.getHours() < 9 ? today : tomorrow;
     let brief = ''; try { brief = typeof window.tegaBrief === 'function' ? window.tegaBrief(startKey) : ''; } catch (e) {}
-    list.push({ id: 2001, title: 'Start the day', body: brief ? brief + '\nCheck in · set your top 3' : 'Check in and set your top 3 · Tega.exe', schedule: { at: at(startKey, 9, 0) } });
+    list.push({ id: 2001, title: 'Start the day', body: brief ? brief + '\nCheck in · set your top 3' : 'Check in and set your top 3 · ' + BRAND, schedule: { at: at(startKey, 9, 0) } });
     const dow = now.getDay(), sun = keyOf(new Date(now.getTime() + ((7 - dow) % 7) * 864e5));
     if (at(sun, 18) > now) list.push({ id: 2002, title: 'Sunday Review', body: 'Recap, grade, plan next week · +50 XP', schedule: { at: at(sun, 18, 0) } });
     try {
@@ -381,7 +387,7 @@ async function syncReminders() {
 }
 
 /* ---------------- deep links (tegaexe://win?text=…, Siri Shortcuts) + screen awake during a workout ---------------- */
-App.addListener('appUrlOpen', safe('open link', ({ url }) => { const go = () => window.tegaDeepLink ? window.tegaDeepLink(url) : setTimeout(go, 400); go(); }));
+App.addListener('appUrlOpen', safe('open link', ({ url }) => { const go = () => window.tegaDeepLink ? window.tegaDeepLink(PUBLIC ? String(url).replace(/^[a-z]+:/i, 'tegaexe:') : url) : setTimeout(go, 400); go(); }));
 let awake = false, wl = null;
 async function wakeLock(on) { try { if (on && 'wakeLock' in navigator) { wl = await navigator.wakeLock.request('screen'); } else if (wl) { await wl.release(); wl = null; } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (awake && document.visibilityState === 'visible') wakeLock(true); });
@@ -408,7 +414,7 @@ tn('setShortcuts', { items: [
   { id: 'start', title: 'Start the day', subtitle: 'Check in + Top 3', icon: 'sun.max.fill' },
   { id: 'post', title: 'Log a post', subtitle: 'Content', icon: 'play.rectangle.fill' },
   { id: 'workout', title: 'Start workout', subtitle: 'Gym', icon: 'dumbbell.fill' },
-  { id: 'receipt', title: 'Scan receipt', subtitle: 'Write-offs', icon: 'doc.text.viewfinder' },
+  { id: 'receipt', title: 'Scan receipt', subtitle: PUBLIC ? 'Spending' : 'Write-offs', icon: 'doc.text.viewfinder' },
 ] });
 
 /* ---------------- boot ---------------- */

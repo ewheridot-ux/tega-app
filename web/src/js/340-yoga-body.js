@@ -324,7 +324,7 @@ async function cloudRestore(id,days){ if (!dbHandle?.restore) return; if (window
 
 /* b236: rescue copy — an encrypted copy of your history ships with the app; only the code from the chat opens it */
 const RESCUE={file:'rescue/2026-10-20.json', d:'2026-10-20', days:19, lvl:6};
-function rescueDue(){ return Object.keys(S.days||{}).length < 5 && !S.rescueDone; }
+function rescueDue(){ return !S.fresh && Object.keys(S.days||{}).length < 5 && !S.rescueDone; }
 function rescueCard(){ if (!rescueDue()) return ''; return `<div class="card sec" style="border-color:var(--good)"><div class="tag">🛟 Your history is here</div><h2 style="margin:6px 0 2px">${RESCUE.days} days · Level ${RESCUE.lvl} · ${nice(RESCUE.d)}</h2><div class="sub">Type the rescue code from the chat and it all comes back.</div><div class="row" style="gap:6px;margin-top:10px"><input class="inp" id="rsc-code" placeholder="rescue code" autocapitalize="none" autocorrect="off" spellcheck="false" style="flex:1;min-width:0"><button class="btn sm" onclick="rescueGo()">Restore</button></div></div>`; }
 async function rescueGo(){ const code=(document.getElementById('rsc-code')?.value||'').trim().toLowerCase().replace(/\s+/g,'-'); if(!code) return toast('Type the rescue code'); const btn=document.querySelector('#rsc-code+button'); if (btn) btn.textContent='…';
   try { const j=await fetch(RESCUE.file).then(r=>{ if(!r.ok) throw 1; return r.json(); }); const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));

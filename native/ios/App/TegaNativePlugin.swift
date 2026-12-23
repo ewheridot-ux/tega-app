@@ -84,8 +84,10 @@ public class TegaNativePlugin: CAPPlugin, CAPBridgedPlugin {
 
     @objc func badge(_ call: CAPPluginCall) {
         let n = max(0, call.getInt("count") ?? 0)
-        UNUserNotificationCenter.current().requestAuthorization(options: [.badge]) { _, _ in
+        // b444: only if notifications were already allowed; setting a number must never be what asks
+        UNUserNotificationCenter.current().getNotificationSettings { st in
             DispatchQueue.main.async {
+                guard st.authorizationStatus == .authorized || st.authorizationStatus == .provisional else { call.resolve(["ok": false]); return }
                 if #available(iOS 16.0, *) { UNUserNotificationCenter.current().setBadgeCount(n) { _ in } }
                 else { UIApplication.shared.applicationIconBadgeNumber = n }
                 call.resolve(["ok": true])

@@ -2,13 +2,15 @@
 # shaped by the categories and goals in the app, and saves them for the Learning page (docs: news/latest).
 # Never prints app data or headlines — only counts.
 import os, sys, json, re, datetime, requests
+from owner import owner_id
 KEY = os.environ.get('SUPA_SERVICE', ''); URL = os.environ.get('SUPA_URL', '').rstrip('/'); AK = os.environ.get('ANTHROPIC_API_KEY', '')
 MODEL = os.environ.get('CLAUDE_MODEL', 'claude-sonnet-5-5')
 if not KEY or not AK: print('missing secret:', 'SUPABASE_SERVICE_ROLE_KEY' if not KEY else 'ANTHROPIC_API_KEY'); sys.exit(0)
 H = {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'}
-rows = requests.get(f'{URL}/rest/v1/docs?select=user_id,data&path=eq.okr/state', headers=H, timeout=60).json()
+uid = owner_id(URL, H)   # b444: only ever the owner's account
+rows = requests.get(f'{URL}/rest/v1/docs?select=user_id,data&path=eq.okr/state&user_id=eq.{uid}', headers=H, timeout=60).json()
 if not rows: print('no app state yet'); sys.exit(0)
-uid = rows[0]['user_id']; st = rows[0].get('data') or {}
+st = rows[0].get('data') or {}
 
 # what the app knows you care about — categories, this quarter's goals, where you are in Datum, what you've been learning
 def quarter_goals():

@@ -1,0 +1,13 @@
+{
+  "name": "Life RPG",
+  "label": "Life RPG",
+  "guide": "Guide",
+  "nameConfirmed": false,
+  "bundleId": "com.tegaexe.app",
+  "scheme": "tegaexeapp",
+  "supportEmail": "",
+  "site": "https://ewheridot-ux.github.io/tega-app",
+  "countries": ["US"],
+  "minimumAge": 13,
+  "version": "1.0"
+}

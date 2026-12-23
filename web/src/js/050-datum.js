@@ -14,35 +14,10 @@ const QC_ITEMS = ['Fit seats fully on model','Margins clean and even','No pits /
 const BUCKETS = ['Workspace','Lighting','Wax Work','Model Making','Measurement','Finishing','Safety','Practice','Production','Packaging','Other'];
 const ECATS = ['equipment','consumable','casting','metal','packaging','other'];
 
-function seedDatum(){
-  const ex = (name,bucket,cat,planned,status,actual,date,vendor,note,boughtFor) => ({id:uid(),name,bucket,cat,planned,status,actual:actual??null,date:date||'',vendor:vendor||'',note:note||'',boughtFor:boughtFor||'',phase:2});
+function seedDatum(){   // b442: starts empty — your own designs, prototypes and purchases live in your save
   return {
-    phases:{1:{status:'complete',tasks:{},gate:true},2:{status:'active',tasks:{},krs:{},gate:false},3:{status:'upcoming',tasks:{}},4:{status:'upcoming',tasks:{}},5:{status:'upcoming',tasks:{}},6:{status:'upcoming',tasks:{}}},
-    designs:[{id:'D-001',name:'OG',collection:'The Start',status:'in-prototype',date:'2026-08-21',concept:''}],
-    prototypes:[{id:'P-001',name:'OG',design:'D-001',collection:'The Start',status:'wax',started:'2026-08-21',completed:'',material:'wax',caster:'',hours:0,result:'',qc:{},log:[],problems:'',lessons:''}],
-    expenses:[
-      ex('Workbench (sturdy table)','Workspace','equipment',110,'purchased',130,'2026-08-21','Amazon','Stable surface for wax carving and later finishing'),
-      ex('Bench pin (solid block)','Workspace','equipment',10,'purchased',20,'2026-08-21','','Supports hand carving, filing, and shaping'),
-      ex('Workbench lamp','Lighting','consumable',22,'purchased',25,'2026-08-24','Home Depot',''),
-      ex('Electric wax pen','Wax Work','equipment',50,'purchased',50,'2026-08-21','Otto Frei','Heat, place, join, and smooth wax — starter adjustable dental waxer'),
-      ex('Jewelry / dental casting wax','Wax Work','consumable',26,'purchased',25,'2026-08-21','Otto Frei','Build the physical grill pattern that will be cast in metal'),
-      ex('X-Acto scalpel + blades','Wax Work','equipment',10,'planned',null,'','','Fine trimming and detail work'),
-      ex('Dental typodont teeth model','Practice','equipment',29,'purchased',29,'2026-08-21','DN Dental Supply','Fake customer for learning impressions safely'),
-      ex('Dental impression material + tray','Model Making','consumable',25,'purchased',35,'2026-08-24','DN Dental Supply','Negative impression of the practice teeth'),
-      ex('Dental vibration plate','Model Making','consumable',45,'purchased',45,'2026-08-24','',''),
-      ex('Dental stone','Model Making','consumable',20,'purchased',20,'2026-08-24','','Pour a durable positive working model from the impression','P-001'),
-      ex('Digital calipers','Measurement','equipment',23,'purchased',23,'2026-08-21','','Measure dimensions and wax thickness'),
-      ex('Dremel Stylo rotary tool','Finishing','equipment',40,'purchased',40,'2026-08-21','Dremel / ModusLink','Shape, sand, and polish cast metal pieces'),
-      ex('Needle file set','Finishing','equipment',7,'purchased',7,'2026-08-21','','Refine wax; later useful for metal cleanup'),
-      ex('Rotary burs + accessories','Finishing','consumable',20,'planned',null,'','','Grinding and detailed shaping of castings'),
-      ex('Sandpaper assortment','Finishing','consumable',10,'planned',null,'','','Progressive surface finishing'),
-      ex('Felt polishing wheels + cones','Finishing','consumable',10,'planned',null,'','','Carry polishing compound and reach small areas'),
-      ex('Sunshine polishing cloth','Finishing','consumable',3,'planned',null,'','','Final hand polish and touch-up'),
-      ex('Gloves','Safety','consumable',10,'purchased',10,'2026-08-24','',''),
-      ex('N95 respirators','Safety','consumable',31,'purchased',15,'','','Particle protection for dusty bench work'),
-      ex('First sterling casting fund','Production','casting',100,'planned',null,'','','Turn best wax prototype into a metal test piece — allowance; quote will vary'),
-    ],
-    orders:[], contacts:[], learning:[], runs:[],
+    phases:{1:{status:'active',tasks:{},krs:{},gate:false},2:{status:'upcoming',tasks:{},krs:{},gate:false},3:{status:'upcoming',tasks:{}},4:{status:'upcoming',tasks:{}},5:{status:'upcoming',tasks:{}},6:{status:'upcoming',tasks:{}}},
+    designs:[], prototypes:[], expenses:[], orders:[], contacts:[], learning:[], runs:[],
     pricing:{rate:40, margin:0.35, metal:60, casting:35, consum:10, hours:4},
   };
 }

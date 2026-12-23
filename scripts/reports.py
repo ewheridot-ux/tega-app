@@ -25,10 +25,10 @@ if cmd == 'keygen':
     sk = X25519PrivateKey.generate(); open(KEY, 'w').write(base64.b64encode(sk.private_bytes(serialization.Encoding.Raw, serialization.PrivateFormat.Raw, serialization.NoEncryption())).decode())
     os.makedirs('ci/reports', exist_ok=True); open(PUB, 'w').write(base64.b64encode(raw(sk.public_key())).decode() + '\n'); print('new key; public half in', PUB)
 elif cmd == 'pull':
-    import requests
+    import requests; from owner import owner_id
     K = os.environ['SUPA_SERVICE']; U = os.environ['SUPA_URL'].rstrip('/'); H = {'apikey': K, 'Authorization': 'Bearer ' + K}
     pk = base64.b64decode(open(PUB).read().strip())
-    rows = requests.get(f'{U}/rest/v1/docs?path=like.reports/*&select=path,data,updated_at&order=updated_at.desc&limit=200', headers=H, timeout=60).json()
+    rows = requests.get(f'{U}/rest/v1/docs?path=like.reports/*&user_id=eq.{owner_id(U, H)}&select=path,data,updated_at&order=updated_at.desc&limit=200', headers=H, timeout=60).json()
     os.makedirs(OUT, exist_ok=True)
     for f in glob.glob(OUT + '/*.bin'): os.remove(f)
     idx = []
