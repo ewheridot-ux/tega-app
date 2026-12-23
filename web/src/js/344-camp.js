@@ -127,7 +127,7 @@ function campMount(){ try { CAMP.mount(); } catch(e){ console.warn('camp', e); }
 
 /* ---------- the other four places (first versions: Map gets its kingdom in stage 4, Market and Hall their scenes in stage 6) ---------- */
 function pl5Head(t, sub){ return `<div class="pl-h sec"><h1>${esc(t)}</h1>${sub?`<span>${esc(sub)}</span>`:''}</div>`; }
-function vArena(){ return ''; }   // b445: the Arena is its painted scene (351-one.js)
+/* vArena lives in 352-champ.js */
 function vMap(){ const rows=Object.entries(AREA_VIEW).map(([v,k])=>{ const A=areaOn(k)&&areaInfo(k); if (!A) return ''; return `<button class="mp-t" style="--c:${A.c}" onclick="go('${v}')" aria-label="${esc(A.n)}, level ${A.lvl}"><b>${esc(A.n)}</b><span>LV ${A.lvl}${A.rank?` · ${esc(A.rank)}`:''}</span><u style="width:${A.toNext>0?Math.round((1-A.toNext/Math.max(1,(AREA_STEPS[A.lvl]||1)-(AREA_STEPS[A.lvl-1]||0)))*100):100}%"></u></button>`; }).join('');
   return `<div class="pl-h sec"><h1>All areas</h1><span>Tap a flag on the map, or an area here</span></div><div class="mp-g sec">${rows}</div>`; }
 function vMarket(){ return `<div class="mk-in sec">${shopBody()}</div>`; }

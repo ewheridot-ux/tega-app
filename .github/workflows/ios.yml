@@ -57,6 +57,7 @@ jobs:
           CI=1 node tests/run.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
           node tests/fresh.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
           node tests/fight.mjs --n 300 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b447: choices matter against every villain
+          node tests/champ.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b449: you against last year's you
           node tests/rules.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b446: one rulebook
           node tests/monkey.mjs --n 300 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b445: random taps, no glitches
           # b443: the App Store flavor must stay buildable, clean of personal data and playable from empty
