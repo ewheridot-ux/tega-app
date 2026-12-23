@@ -799,7 +799,7 @@ const books = await page.evaluate(async () => { const w = ms => new Promise(r =>
     go('map'); _mVer++; render(); await w(900); r.noGildedYet = !document.querySelector('#mapz .z-gild') && !gildedOn();
     at('2027-07-10'); go('map'); _mVer++; render(); await w(1200); const g = document.querySelector('#mapz .z-gild'); r.gilded = !!g && g.getBoundingClientRect().width > 20; g && g.click(); r.gildedSays = !!story().seen.gilded;
     r.noEmber = !emberYear(); R_().yboss = { 2027: '2027-12-20' }; at('2027-12-21'); _mVer++; render(); await w(900); r.ember = emberYear() === '2027' && !!story().seen.ember;
-    at('2028-01-02'); story().seen.open = '2026-12-01'; r.b2due = bookTwoDue(); bookTwo(); await w(100); const card = document.querySelector('.b2-card'); r.b2card = !!card && /OVER THE WALL/.test(card.textContent) && !!DIST.find(d => d.k === story().dim.k); card && card.remove(); r.b2once = !bookTwoDue();
+    at('2028-01-02'); story().seen.open = '2026-12-01'; r.b2due = bookTwoDue(); bookTwo(); await w(100); const card = document.querySelector('.b2-card'); r.b2card = !!card && /ECHOES/.test(card.textContent) && !!DIST.find(d => d.k === story().dim.k); card && card.remove(); r.b2once = !bookTwoDue();
     const R = R_(); R.sboss = {}; for (let i = 0; i < 12; i++) R.sboss[(2025 + (i >> 2)) + '-Q' + (1 + i % 4)] = '2025-01-01'; r.twelve = paleLit().length === 12; r.mirrorList = Array.isArray(mirrorItems());
   } finally {
     window.Date = RD; refreshToday(); window.commit = C0; window.saveLocal = L0; window.scheduleDbWrite = D0; document.querySelector('.b2-card')?.remove(); gSheetClose();
@@ -893,7 +893,7 @@ const op = await page.evaluate(async () => { const w = ms => new Promise(r => se
   r.noAuto = !document.getElementById('story5') && storyOpenDue(); const todo = campTodos().find(t => !t.done);
   const tap = async () => { for (let i = 0; i < 60 && !document.querySelector('#story5 .z-tap'); i++) await w(100); document.getElementById('story5').dispatchEvent(new MouseEvent('click', { bubbles: true })); };
   storyOpening(); await w(1200); r.ember = !!document.querySelector('#story5 .z-ember') && !!document.querySelector('#story5 .st-x'); r.once = !storyOpenDue();
-  await tap(); await w(3500); r.stranger = !!document.querySelector('#story5 .z-dlg'); await tap(); await w(4500); await tap(); await w(4500);
+  await tap(); await w(3500); r.stranger = !!document.querySelector('#story5 .z-dlg'); await tap(); await w(3000);
   const ch = document.querySelectorAll('#story5 .z-choice'); r.choices = ch.length >= 2; ch[0].click(); await w(2500);
   r.logged = !todo || !!campTodos().find(t => t.id === todo.id && t.done); r.lit = !todo || !!document.querySelector('#story5 .z-lit'); await tap(); await w(2500);
   r.eyes = !!document.querySelector('#story5 .z-eyes') && !document.querySelector('#story5 .z-choice');   /* picked choices leave, so they never swallow a tap */ await tap(); await w(3000); r.cross = document.querySelectorAll('#story5 .z-flag').length === 5 && storyOpenPick === (todo ? todo.id : 'else');
@@ -907,7 +907,7 @@ const st5 = await page.evaluate(async () => { const w = ms => new Promise(r => s
   document.querySelectorAll('#story5 .z-flag')[0].click(); await w(1500); const el = STORYX.el; el.dataset.year = y; await storyWalk(0); await w(3000);
   r.road = storyRoad(y) === 'iron' && relicsOwned().includes('belt') && !!R.story.seen['ch:' + THIS_Q] && !!document.querySelector('#story5 .z-title');
   document.getElementById('story5')?.click(); await w(300); r.closed = !document.getElementById('story5');
-  const C = chapterOf(THIS_Q); r.chapter = /^CHAPTER \d: (FROST|BLOOM|HEAT|HARVEST)$/.test(C.chapter) && C.book === 'BOOK ONE' && C.say === PATH_CH.iron[+THIS_Q.slice(-1) - 1][0];
+  const C = chapterOf(THIS_Q); r.chapter = /^CHAPTER \d: (FROST|BLOOM|HEAT|HARVEST)$/.test(C.chapter) && C.book === 'BOOK ONE' && C.say.includes('Iron Quarter');
   go('today'); render(); await w(900); r.keeper = !!document.querySelector('.camp .z-keep');
   R.story = JSON.parse(keep) || { road: {}, seen: {} }; _mVer++; commit({ skipXp: true }); return r; });
 ok('Story: crossroads with five roads (one suggested), walking a road saves it and gives its relic that year, the season chapter opens once, the Keeper waits at Camp', Object.values(st5).every(v => v === true), JSON.stringify(st5));

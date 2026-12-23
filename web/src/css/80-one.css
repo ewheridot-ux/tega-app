@@ -86,9 +86,3 @@ html body .bt.big .bt-int{top:calc(env(safe-area-inset-top) + 122px)!important}
 @layer override{#f3 .c4 .btc-d{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;gap:0!important;padding:6px 1px 1px!important;overflow:hidden!important}
 #f3 .c4 .nm4{display:block!important;font-size:12.5px!important;line-height:.95!important;color:#2a1424!important;text-align:center!important;text-shadow:none!important;overflow-wrap:anywhere!important}
 #f3 .c4 .fx4{display:flex!important;align-items:center!important;justify-content:center!important;position:static!important;transform:none!important}#f3 .c4 .fx4 em{font-size:11px!important;color:#a8343c!important;margin-right:3px!important;white-space:nowrap}}
-/* b448: scenes and the notebook */
-#story5 .z-narr{color:#c9b8ee!important}
-#story5 .z-ask{position:absolute;left:8px;right:8px;bottom:20px;width:374px;display:flex;flex-direction:column;gap:8px}
-#story5 .z-ask button{min-height:48px;padding:8px 14px 11px;text-align:left;font:19px/1.1 'Jersey 15',monospace;color:#fff;background:#4a3466;border:2px solid #0b0710;box-shadow:inset 0 2px 0 #6a4f8c,inset 0 -4px 0 #2c1d40}
-.nbk{display:flex;flex-direction:column;gap:12px}.nbk-l{margin:0;font-size:18px}.nbk-l b{font-size:26px;color:#ffbe3a}.nbk-w{margin:0;font-size:16px;color:#cdbbe6}
-.nbk-n{margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:9px;font-size:16px;line-height:1.25}.nbk-r{display:flex;flex-direction:column;gap:6px}.nbk-r .btn{justify-content:flex-start}

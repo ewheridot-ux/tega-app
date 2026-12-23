@@ -298,10 +298,6 @@
    "anchor": "/* ===================== b445: one app. Every page that still wore the old dashboard header (Arena, Week, Season, Year, "
   },
   {
-   "file": "js/352-tallow.js",
-   "anchor": "/* ===================== b448: Book One, \"The Rota\""
-  },
-  {
    "file": "js/360-boot.js",
    "anchor": "(function(){ let RX=null; const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','CANVAS','svg','text','NOSCRIPT','CODE','PRE']);"
   },

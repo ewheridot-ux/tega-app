@@ -42,7 +42,7 @@ const card = () => page.evaluate(() => { go('today'); render(); const c = docume
 await page.waitForTimeout(3500); ok('no finale for a season before they joined', !(await page.$('#swr')));
 ok('the first-day quests are on Camp', /0 of 4/.test(await card())); await shot('camp-new');
 const tap = async t => { await page.locator('.su-c button', { hasText: t }).click(); await page.waitForTimeout(500); };
-await tap('Tell Mott'); await shot('name'); await page.fill('#su-n', 'Ada Lamp'); await page.getByText('THAT’S ME').click(); await page.waitForTimeout(300);
+await tap('Tell the Keeper'); await shot('name'); await page.fill('#su-n', 'Ada Lamp'); await page.getByText('THAT’S ME').click(); await page.waitForTimeout(300);
 ok('name quest', await page.evaluate(() => heroName() === 'Ada Lamp' && !!S.setup.q.name) && /1 of 4/.test(await card()));
 await tap('Choose your look'); await page.locator('.su-lk button').nth(3).click(); await page.waitForTimeout(200); await shot('look'); await page.getByText('KEEP THIS LOOK').click(); await page.waitForTimeout(300);
 ok('look quest: the camp walker and the portrait both change', await page.evaluate(() => S.me.look === 'town3' && PXW.me_walk === PXW.town3_se_walk && avatarSVG(1).includes(PXW.town3_se_walk.src)) && /2 of 4/.test(await card()));

@@ -97,7 +97,7 @@ function areaMount(){ try { MAPZ.mountArea(); } catch(e){ console.warn('area', e
 let paleOpen=false;
 function paleLit(){ return Object.keys(R_().sboss||{}).sort().slice(0,12); }
 function paleHtml(){ const n=paleLit().length;
-  return `<div class="camp palez${paleOpen?' open':''}" id="palez"><button class="pale-h" aria-expanded="${paleOpen}" aria-controls="palez" onclick="paleToggle()">${paleOpen?'▲ OVER THE WALL':'▼ THE WALL'} · ${n}/12</button>${paleOpen?'<canvas class="pale-c" width="195" height="150" role="img" aria-label="Over the wall: twelve lamp posts to a white door, '+n+' lit"></canvas>':''}</div>`; }
+  return `<div class="camp palez${paleOpen?' open':''}" id="palez"><button class="pale-h" aria-expanded="${paleOpen}" aria-controls="palez" onclick="paleToggle()">${paleOpen?'▲ THE PALE':'▼ PALE'} · ${n}/12</button>${paleOpen?'<canvas class="pale-c" width="195" height="150" role="img" aria-label="The Pale: a road of twelve lantern posts to the Unlit Door, '+n+' lit"></canvas>':''}</div>`; }
 function paleToggle(){ paleOpen=!paleOpen; const w=document.getElementById('palez'); if (!w) return; w.outerHTML=paleHtml(); if (paleOpen){ paleDraw(); scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); } }
 const palePts=()=>Array.from({length:12},(_,i)=>{ const t=(i+1)/13; return [97+52*Math.sin(t*5.6)*(1-t*.35), 142-t*116]; });
 function paleDraw(){ const c=document.querySelector('#palez .pale-c'); if (!c) return; const g=c.getContext('2d'), lit=paleLit(), n=lit.length, P=palePts();

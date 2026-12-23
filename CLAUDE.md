@@ -46,7 +46,6 @@ Audit at true phone width, Dec 23: the app is three designs at once.
 3. **A fight worth playing.** Real choices each night, villains that play differently, checked by simulation and by playing.
    **Built (b447, on `game-first`).** Table `V4` in 343-fight3.js: one signature move per villain (Story Bible), a set rhythm (`V4PLAN`), a winded night after. Starts the first Monday after the build (`R.v4From`); older weeks keep `p3Intent0`. All damage maths is `p3RelicNight` in 345-deck.js. `node tests/fight.mjs` = thousands of weeks per villain; run it with econ.mjs after any fight change.
 4. **The story in the game.** Book One, chapter by chapter, spoken by the cast in the five places.
-   **Chapter one built (b448, on `game-first`).** The user found the Lanternlands story generic, so plot, cast and tone are new: `docs/story.md` (Tallow, Nell Cobb, the rota) replaces those parts of the Story Bible; its 'Rules for writing it' apply to every line. Scenes: `EPS` in 352-tallow.js, played by `STORYX.sceneA`; `node tests/story.mjs --shots DIR` plays them all. Chapters two to four are planned there, not written. The cast still use small placeholder sprites.
 5. **Polish, then the App Store** (phases 1-4 below are done and wait).
 
 ## App Store background (Dec 22)

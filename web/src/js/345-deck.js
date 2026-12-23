@@ -42,7 +42,7 @@ const RLX=[
   {id:'seal', n:'Ledger Seal', t:'Money cards stop any intent', src:'Beat the Harvest boss', ic:'rl_seal', q:4},
   {id:'ember', n:'Spare Ember', t:'One missed day a week keeps your streak', src:'Reach LV 5', ic:'rl_ember', lv:5},
   {id:'twin', n:'Twin Lanterns', t:'Two cards of the same type count as a pair', src:'Reach LV 10', ic:'rl_twin', lv:10},
-  {id:'lamp', n:'Mott’s Lamp', t:'See tomorrow’s intent too', src:'Reach LV 15', ic:'rl_lamp', lv:15}];
+  {id:'lamp', n:'Keeper Lamp', t:'See tomorrow’s intent too', src:'Reach LV 15', ic:'rl_lamp', lv:15}];
 function rl2From(){ const R=R_(); return (R.rl2From ||= addDays(TODAY,1)); }
 function localDay(t){ return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); }
 function rl3(){ const R=R_(); return (R.rl3 ||= {eq:null, wk:{}, road:[]}); }
