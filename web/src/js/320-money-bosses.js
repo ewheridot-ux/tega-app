@@ -162,7 +162,7 @@ function statSheetOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv)
         <div class="cs-lvr"><span class="cs-gem"><small>LV</small><b class="num">${lv}</b></span><span class="cs-xpw"><i class="cs-xp"><u style="width:${Math.round(pct*100)}%"></u></i><small class="num">${lv>=MAXLVL?'MAX LEVEL':`${(hi-xp).toLocaleString()} XP TO LV ${lv+1}`}</small></span></div></div>
 </div>
     <div class="cs-say" role="button" onclick="sageNext()" data-hold="sage:${SAGE.indexOf(q)}"><small>${esc(heroName().toUpperCase())} SAYS</small><p id="quip">${sageHtml(q)}</p><i>▼</i></div>
-    <div class="cs-sts cs-areas">${V.map((x,i)=>`<button class="cs-s" style="--i:${i};--c:${x.c}" onclick="gSheetClose();areaOpen('${x.a}')"><b>${esc(x.k)}</b><span class="num cs-cnt" data-n="${x.v}">${x.v}</span><em>${esc(x.r)}</em></button>`).join('')}</div>
+    ${st5Html()}
     <div class="cs-btns"><button onclick="profileOpen()">CARD &amp; COLLECTION ›</button><button onclick="gSheetClose();charGo('overview')">AREAS ›</button></div></div>`);
   csCount(); }
 function csCount(){ try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const els=[...document.querySelectorAll('#g-sheet .cs-cnt')], t0=performance.now(), D=700;

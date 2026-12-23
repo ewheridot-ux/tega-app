@@ -21,7 +21,7 @@ async function year(p) {
   await page.goto('https://tega.test/app.html'); await page.waitForTimeout(2500);
   const res = await page.evaluate(p => {
     let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
-    const R = R_(); S.days = {}; S.weeks = {}; S.wins = []; S.quests = []; R.played = {}; R.chests = {}; R.loot = []; R.spent = []; R.armorFrom = '2027-W01'; R.econFrom = '2026-W52'; R.pairsFrom = '2027-W01'; R.leanFrom = '2027-01-01'; R.honestFrom = '2027-01-01'; R.v4From = '2027-01-04'; R.n3 = {};   // b419: the nightly turn and the lean game run all of 2027   // as on the phone: the cutover lands before the year, so every 2027 season is under the new rules R.looks = { own: [], back: 'classic', skin: '' };
+    const R = R_(); S.days = {}; S.weeks = {}; S.wins = []; S.quests = []; R.played = {}; R.chests = {}; R.loot = []; R.spent = []; R.armorFrom = '2027-W01'; R.econFrom = '2026-W52'; R.pairsFrom = '2027-W01'; R.leanFrom = '2027-01-01'; R.honestFrom = '2027-01-01'; R.v4From = '2027-01-04'; R.n3 = {}; R.q5From = '2027-W01'; R.q5 = {}; R.st5 = {};   // b419: the nightly turn and the lean game run all of 2027   // as on the phone: the cutover lands before the year, so every 2027 season is under the new rules R.looks = { own: [], back: 'classic', skin: '' };
     try { G_().sessions = []; } catch (e) {}
     const habits = S.habits.map(h => h.id), months = [], bump = () => { window._mVer = (window._mVer || 0) + 1; };
     let d = '2027-01-01', wkSeen = new Set(), kills = 0, wks = 0;
@@ -34,13 +34,14 @@ async function year(p) {
       if (on(p * .5)) S.wins.push({ d, text: 'win' });
       if (on(p * .45)) try { G_().sessions.push({ id: 's' + d, d, t0: 0, t1: 3e6, name: 'sim', mode: 'push', ex: [{ x: Object.keys(GX)[0], sets: [{ w: 50, r: 8, t: 'n', ok: true }] }], prs: [] }); } catch (e) {}
       const w = isoWeek(d);
-      if (parseD(d).getDay() === 0) { const wk = ensureWeek(w); for (const it of weekInits(w)) wk.inits[it.id] = on(p); if (on(p)) wk.review = { done: true, grade: p > .8 ? 'A' : p > .6 ? 'B' : 'C' }; }
+      if (parseD(d).getDay() === 0) { const wk = ensureWeek(w); for (const it of weekInits(w)) { wk.inits[it.id] = on(p); if (wk.inits[it.id]) (wk.initAt ||= {})[it.id] = addDays(d, -(hashN(w + it.id) % 7)); } if (on(p)) wk.review = { done: true, grade: p > .8 ? 'A' : p > .6 ? 'B' : 'C' }; }
       d = addDays(d, 1);
       if (d.slice(8) === '01' || d > '2027-12-31') { bump();
+        const st = Object.fromEntries(st5All().map(s => [s.k, s.pts]));   // b450: the stats earned so far
         for (const x of [...new Set(Object.keys(S.days).map(k => isoWeek(k)))].filter(x => !wkSeen.has(x) && weekMonday(x) <= addDays(d, -7))) {
           const m0 = weekMonday(x), seen = {}; let t = 0;
-          if (p3On(x)) { try { rl3().wk[x] = relicsEq(); bump(); } catch (e) { }   // b422: the relics you own fight with you
-            for (let k = 0; k < 7; k++) { const dd = addDays(m0, k), B = wkBoss(x); if (B.dead) break; if (rnd() < p) { const hand = p3Draw(B, dd); if (hand.length) { const b = p3Best(B, dd, hand); (R.n3[x] ||= {})[dd] = { p: b.p, h: b.h, at: k }; bump(); } } } }
+          if (p3On(x)) { R.st5[x] = st; R.q5[x] = { ids: weekInits(x).slice(0, RULES.shields).map(i => i.id) }; bump(); try { rl3().wk[x] = relicsEq(); bump(); } catch (e) { }   // b422: the relics you own fight with you
+            for (let k = 0; k < 7; k++) { const dd = addDays(m0, k), B = wkBoss(x); if (B.dead) break; if (rnd() < p) { const hand = p3Draw(B, dd); if (hand.length) { const b = p3Best(B, dd, hand); (R.n3[x] ||= {})[dd] = { p: b.p, h: b.h, at: k, sh: R.q5[x].ids.filter(i => !(S.weeks[x]?.inits?.[i] && (S.weeks[x].initAt || {})[i] <= dd)).length }; bump(); } } } }
             if (rnd() < p) { try { const O = sunOffers(x); if (O.up) { (dk3().up[O.up.k] ||= []).push(x); bump(); } } catch (e) { } }   // a Sunday: upgrade the most-played card   // a night played with chance p: draw 5, play the best 3, hold 1
           else {
           for (const e of actionsIn(m0, addDays(m0, 6))) { const id = e.d + '|' + e.l, n = seen[id] = (seen[id] || 0) + 1; if (rnd() < p) R.played['w|' + id + '|' + n] = { on: e.d, x: 1, t: t++ }; }

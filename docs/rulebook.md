@@ -28,6 +28,27 @@ Where the Game System Design doc, `decisions.md` or an old comment says somethin
 - Seven types: Action, Rest, Money, Make, Social, Mind, Work. The area decides the type; rest is always Rest.
 - A card 3 or more days old plays at half. The bomb doesn't fade.
 
+## Quests and shields (from the week of b450)
+- The week is a quest line that ends in its boss. On Monday he **calls you out** on up to three of your weekly goals (his own area first, then goals the app can count).
+- Each goal holds up one shield. Every shield still up takes **16% off your hits**. Finish the goal in real life and the shield breaks, from that night on.
+- He brings 5% less HP per shield. No goals set: no shields, full HP.
+- The three goals are fixed once seen. Each played night remembers the shields it faced, so nothing you finish later changes a past night.
+- A finished goal is still a 10-power card too.
+
+## Stats (back since b450, the user's call Dec 23)
+| Stat | Grows on days of |
+|---|---|
+| Strength | training |
+| Dexterity | making things |
+| Intellect | study |
+| Charisma | people, work with people |
+| Wisdom | reflection and rest |
+| Luck | money care |
+
+- Point n costs n more days (1, 3, 6, 10, 15 days…), and each villain beaten gives +1 to its stat. Stats never go down and can't be bought.
+- Every 5 points is **+1 on that stat's cards**, up to +5. The week fights with the stats you had when it began. A "small" card is judged before the bonus.
+- Villains grow with 80% of your bonus, so a strong stat gives an edge without making the fight a walkover. Season and year bosses use goal cards, which take no bonus.
+
 ## The night
 - One turn a night: draw 5 from this week's deck, play up to 3, hold 1 for tomorrow. Unplayed cards stay in the deck.
 - Hit = the played numbers added up × (1 + pairs). Pairs: Action + Rest, Make + Social, Money + Mind.
@@ -40,7 +61,7 @@ Where the Game System Design doc, `decisions.md` or an old comment says somethin
 | The Leak | money care | FLOOD: heals three times as much | a Money card |
 | The Fog | reflection | HIDE: your strongest card counts for nothing | a Rest card |
 | Hermit King | people | LOCK: pairs don't count | a Social card |
-| Molten Golem | hands-on work | ARMOUR: takes a chunk off your hit, more each night | two cards of 5 or less |
+| Molten Golem | hands-on work | ARMOUR: takes a chunk off your hit, more each night | two small cards (5 or less) |
 | Someday Spider | study | WEB: only two cards count | a Make card |
 | Iron Warden | training | GATE: halves a full three-card night | an Action card, or stop at two |
 | Frost / Bloom / Heat / Harvest boss | | FREEZE (web) / THORNS (armour) / SCORCH (gate) / REAP (hide) | Rest / two small / Rest / Money |
@@ -49,7 +70,7 @@ Where the Game System Design doc, `decisions.md` or an old comment says somethin
 - On a plain night the same type stops it (Golem: Make).
 - One villain a week, Monday to Sunday night: the pattern most in your way over the last two weeks.
 - HP is sized to you: 60% of your best three cards a night over the last four weeks (never under 24), 10% tougher after a win, 15% easier after an escape,
-  never outside 55-130%. `node tests/fight.mjs` keeps it honest: thinking must beat throwing your three biggest cards against every villain.
+  never outside 55-165% (130% before b450). `node tests/fight.mjs` keeps it honest: thinking must beat throwing your three biggest cards against every villain.
 - Season boss: last week of the season; key results you hit hurt it. The Old Year: December 15 to January 14.
 
 ## Sunday and relics
@@ -67,5 +88,5 @@ Where the Game System Design doc, `decisions.md` or an old comment says somethin
 | Season tiers | weeks played and villains beaten | the season track |
 
 ## Out of the game
-Talent trees, stats, classes, gear bonuses, Forge, HP, buffs and debuffs, the Shadow, the old city, hand slots, daily charge, Double XP,
+Talent trees, stat points to spend, classes, gear bonuses, Forge, HP, buffs and debuffs, the Shadow, the old city, hand slots, daily charge, Double XP,
 timed hits, damage from worn titles. Fights from before the nightly turn keep the rules they were played under, so no past win changes.

@@ -31,7 +31,7 @@ const V4={
 const V4PLAN=['nSOnSOn','SOnSOnS','nnSOnSO'];
 function v4Of(V){ return V4[V&&V.v4]||V4[V&&V.k]||V4.leak; }
 /* what stops a move, in words */
-function v4Stop(I){ return I.small?`two cards of ${I.small} or less`:I.stop?`a${I.stop==='action'?'n':''} ${T3N[I.stop]} card`:''; }
+function v4Stop(I){ return I.small?'two small cards (a daily or less)':I.stop?`a${I.stop==='action'?'n':''} ${T3N[I.stop]} card`:''; }
 function p3Intent(w,d,V,max){ const m=/^\d{4}-W/.test(w)?weekMonday(w):null; if (d<v4From() || (m&&m<v4From())) return p3Intent0(w,d,V,max);
   const M=v4Of(V), n=m?daysBetween(m,d):hashN(w)%3+daysBetween(TODAY.slice(0,4)+'-01-01',d), k=V4PLAN[hashN(w+'plan')%3][((n%7)+7)%7], pct=x=>Math.max(1,Math.round(max*x));
   if (k==='O') return {k:'open', v:0, stop:null, n:'WINDED', t:'Your hit counts ×1.5'};
@@ -43,19 +43,19 @@ function p3Ctx(N,by,d,m,at){ const kinds=x=>((N[x]||{}).p||[]).map(k=>by[k]&&kin
   return {off:d>m&&!(N[y1]&&N[y1].p&&N[y1].p.length), at, streak:c=>kinds(y1).includes(kindKey(c))&&kinds(y2).includes(kindKey(c))}; }
 function p3Run(w, m, end, V, max, by, N, rlw){ let hp=max, killedOn='', heals=0, shield=false; const plays=[], last=TODAY<end?TODAY:end;
   for (let d=m; d<=last; d=addDays(d,1)){ const t=N[d], I=p3Intent(w,d,V,max), rl=rlw?rlw(d):[]; let stop=shield; shield=false;
-    if (t&&t.p&&t.p.length){ const cs=t.p.map(k=>by[k]).filter(Boolean), s=p3Score(cs,d,I,rl,p3Ctx(N,by,d,m,t.at)); stop=stop||s.stop; if (rl.includes('purse')&&cs.some(c=>c.t3==='money')){ stop=true; shield=true; } hp=Math.max(0,hp-s.dmg);
+    if (t&&t.p&&t.p.length){ const cs=t.p.map(k=>by[k]).filter(Boolean), s=p3Score(cs,d,I,rl,{...p3Ctx(N,by,d,m,t.at), sh:q5Up(w,t)}); stop=stop||s.stop; if (rl.includes('purse')&&cs.some(c=>c.t3==='money')){ stop=true; shield=true; } hp=Math.max(0,hp-s.dmg);
       for (const c of cs) plays.push({on:d, t:t.at||0, dmg:Math.round(c.dmg*p3Fade(c,d)), real:Math.round(s.dmg*(c.dmg/Math.max(1,s.base))), c, x:s.mult});
       if (hp<=0){ killedOn=d; break; } }
     if (d<TODAY && (I.k==='heal'||I.k==='flood') && !stop && !(S.days[d]||{}).gentle && !shelterAt(d)){ const h0=hp; hp=Math.min(max,hp+I.v); if (hp>h0) heals++; } }
   return {hp, killedOn, heals, plays}; }
 /* one night's hit: numbers (faded) added, × pairs, halved by an unstopped BLOCK */
 function p3Score(cards, d, I, rl, ctx){ return p3RelicNight(cards, d, I, rl||[], ctx); }   /* b447: one place for the maths, relics or not */
-function p3Pot(a,b){ return rpgC('p3pot:'+a+b,()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
+function p3Pot(a,b,st){ return rpgC('p3pot:'+a+b+(st?JSON.stringify(st):''),()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg+(st?RULES.statHp*st5Bonus(st[e.st]):0)); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
 function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.n3||{})[w]||{};
-  const v4=m>=v4From(), adj=pb&&!pb.none?Math.min(v4?1.3:3,Math.max(v4?.55:.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.1:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
-  const base=p3Pot(addDays(m,-28),addDays(m,-1))/4*(v4?RULES.v4Hp:RULES.p3Hp), max=Math.max(v4?24:RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
-  const seen={}, deck=[], by={};
-  for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, kk=kindKey(e); if (dkOut(kk,w)) continue; const up=dkUps(kk,w), c={...e, key, rar:cardRar(e), dmg:Math.round(e.dmg*(1+DK_UP*up)), up}; c.t3=c3Type(c); deck.push(c); by[key]=c; }   /* b422: Sunday upgrades and retires count from the next week */
+  const v4=m>=v4From(), adj=pb&&!pb.none?Math.min(q5On(w)?1.65:v4?1.3:3,Math.max(v4?.55:.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.1:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
+  const base=p3Pot(addDays(m,-28),addDays(m,-1),q5On(w)?st5For(w):null)/4*(v4?RULES.v4Hp:RULES.p3Hp)*q5Hp(w), max=Math.max(v4?24:RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
+  const seen={}, deck=[], by={}, st5=q5On(w)?st5For(w):{};   /* b450: stats make their own cards stronger */
+  for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, kk=kindKey(e); if (dkOut(kk,w)) continue; const up=dkUps(kk,w), sb=st5Bonus(st5[e.st]), c={...e, key, rar:cardRar(e), dmg:Math.round(e.dmg*(1+DK_UP*up))+sb, sb, up}; c.t3=c3Type(c); deck.push(c); by[key]=c; }   /* b422: Sunday upgrades and retires count from the next week */
   for (const x of R.spent||[]) if (x.item==='bomb'&&!x.k&&x.d>=m&&x.d<=end){ const key='w|bomb|'+x.d, c={d:x.d, l:'Bomb', dmg:RULES.bombP, area:'MONEY', kind:'bomb', key, rar:'E', up:0, t3:'money', nofade:1}; deck.push(c); by[key]=c; }   /* b446: a bomb is a card like any other, and always in hand the night you buy it */
   const {hp, killedOn, heals, plays}=p3Run(w, m, end, V, max, by, N, ()=>relicsFor(w));
   const live=m<=TODAY&&TODAY<=end, dead=!!killedOn, bounty=RULES.wkXP+10*heals;
@@ -72,12 +72,12 @@ function p3Draw(B,d){ const rl=B.fin?[]:relicsFor(B.w), yk=((B.n3||{})[addDays(d
   return out; }
 function p3Left(B,d){ const used=new Set(); for (const [k,t] of Object.entries(B.n3||{})) if (k<=d) for (const x of t.p||[]) used.add(x); return B.deck.filter(c=>c.d<=d&&!used.has(c.key)).length; }
 /* the best 3 from a hand (used by the economy test, and to suggest a play) */
-function p3Best(B,d,hand){ hand=hand||p3Draw(B,d); const I=p3Intent(B.w,d,B,B.max), rl=B.fin?[]:relicsFor(B.w), by={}; for (const c of B.deck) by[c.key]=c; const cx=p3Ctx(B.n3||{},by,d,B.m,Date.now()); let best={dmg:-1,p:[]};
+function p3Best(B,d,hand){ hand=hand||p3Draw(B,d); const I=p3Intent(B.w,d,B,B.max), rl=B.fin?[]:relicsFor(B.w), by={}; for (const c of B.deck) by[c.key]=c; const cx={...p3Ctx(B.n3||{},by,d,B.m,Date.now()), sh:B.fin?0:q5Up(B.w)}; let best={dmg:-1,p:[]};
   const pick=(i,cur)=>{ if (cur.length){ const s=p3Score(cur,d,I,rl,cx), v=s.dmg+(s.stop&&(I.k==='heal'||I.k==='flood')?I.v:0); if (v>best.dmg) best={dmg:v,p:cur.slice()}; } if (cur.length===3) return; for (let j=i;j<hand.length;j++){ cur.push(hand[j]); pick(j+1,cur); cur.pop(); } };
   pick(0,[]); const rest=hand.filter(c=>!best.p.includes(c)).sort((a,b)=>b.dmg-a.dmg); return {p:best.p.map(c=>c.key), h:rest[0]?rest[0].key:null}; }
 function p3Take(keys, hold, B){ B=B||wkBoss(); if (!B.P3||!B.live||B.dead||B.turned) return false; const hand=B.cards.map(c=>c.key);
   keys=[...new Set(keys)].filter(k=>hand.includes(k)).slice(0,3); if (!keys.length) return false; if (hold&&(!hand.includes(hold)||keys.includes(hold))) hold=null;
-  const R=R_(), T={p:keys, h:hold||null, at:Date.now()}, cx=B.ctx||{kind:'wk', id:B.w};
+  const R=R_(), T={p:keys, h:hold||null, at:Date.now()}, cx=B.ctx||{kind:'wk', id:B.w}; if (cx.kind==='wk'&&q5On(B.w)) T.sh=q5Up(B.w);
   if (cx.kind==='wk') ((R.n3 ||= {})[B.w] ||= {})[TODAY]=T; else ((R.n3f ||= {})[cx.kind+':'+cx.id] ||= {})[TODAY]=T;
   _mVer++; if (cx.kind!=='wk'){ const A=finBoss3(cx.kind,cx.id); if (A.dead) finKill(cx.kind,cx.id); } commit({skipXp:true}); return true; }
 
@@ -88,14 +88,14 @@ const F3PX={moon:['..###..','.##....','##.....','##.....','##.....','.##....','.
 const f3Ico=(k,col,s=10)=>`<svg class="i4" viewBox="0 0 7 7" width="${s}" height="${s}" fill="${col}" shape-rendering="crispEdges" aria-hidden="true">${F3PX[k].map((r,y)=>[...r].map((c,x)=>c==='#'?`<rect x="${x}" y="${y}" width="1" height="1"/>`:'').join('')).join('')}</svg>`;
 let F3=null;
 /* does this card stop tonight's move? */
-function f3Stops(I,c,d){ return I.small?Math.round(c.dmg*p3Fade(c,d))<=I.small:!!I.stop&&I.stop===c.t3; }
+function f3Stops(I,c,d){ return I.small?Math.round((c.dmg-(c.sb||0))*p3Fade(c,d))<=I.small:!!I.stop&&I.stop===c.t3; }
 const F3IC={heal:['heal','#ff6a8a'],flood:['heal','#ff3a5a'],block:['shield','#7a8aa8'],armour:['shield','#c98a3a'],hide:['eye','#7a5ab0'],web:['web','#8a8098'],lock:['lock','#c98a3a'],gate:['gate','#6a7a98'],open:['star','#e8a83a']};
 function f3Card(c, B, d){ const w=document.createElement('div'); w.className='c4'; w.innerHTML=btCard({...c, dmg:c.dmg},0,1,B); const k=w.firstElementChild; if (!k) return w;
   const n=Math.round(c.dmg*p3Fade(c,d)), p=k.querySelector('.btc-p'); if (p) p.textContent=n; const gm=k.querySelector('.ctg text'); if (gm) gm.textContent=n;   /* b447: the badge is the number that counts tonight (it used to show the old weak-stat doubling, so cards never added up) */
   const a=k.querySelector('.btc-a'), ar=PXW['cart_'+cartOf(c)]; if (a&&ar) a.src=ar.src;
   const nm=k.querySelector('.btc-n'), full=String(c.l||'').replace(/^⚔\s*/,''); if (nm) nm.textContent='';
   const I=B.intent, pair=T3PAIR[c.t3], fx=(pair?`<img class="si4" src="${BADGES3.Ilink}" alt=""><img class="si4" src="${BADGES3['I'+pair]}" alt="">`:'')+(I&&f3Stops(I,c,d)?`<img class="si4" src="${BADGES3[I.k==='heal'||I.k==='flood'?'Inoheal':'Ibig']}" alt="">`:'');
-  const ds=k.querySelector('.btc-d'); if (ds) ds.innerHTML=`<span class="nm4">${esc(full.length>24?full.slice(0,23).replace(/\s+\S*$/,'')+'…':full)}</span><span class="fx4">${p3Fade(c,d)<1?'<em>old: half</em>':''}${fx}</span>`;
+  const ds=k.querySelector('.btc-d'); if (ds) ds.innerHTML=`<span class="nm4">${esc(full.length>24?full.slice(0,23).replace(/\s+\S*$/,'')+'…':full)}</span><span class="fx4">${p3Fade(c,d)<1?'<em>old: half</em>':c.sb?`<em class="sb5">+${c.sb}</em>`:''}${fx}</span>`;
   k.querySelectorAll('.btc-pc,.btc-foil,.evx,.btc-s,.btc-c').forEach(e=>e.remove());
   k.insertAdjacentHTML('beforeend',`<img class="bd4 pA" src="${BADGES3['D'+c.t3]}" alt="${T3N[c.t3]}">`);
   w.dataset.key=c.key; w.dataset.p=n; w.setAttribute('aria-label',`${c.l}, ${T3N[c.t3]}, ${n}`); return w; }
@@ -107,7 +107,7 @@ function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt
   el.innerHTML=`<div class="f3s"><div class="vig"></div>
     <div class="nm"><b>${esc(String(B.n||'').toUpperCase())}</b><span>${esc(vPat(B.k)||B.t||'')}</span><div class="nt">${(B.fin?[]:[0,1,2,3,4,5,6]).map(i=>`<i class="${i<nI||(i===nI&&B.turned)?'done':i===nI?'on':''}">${f3Ico('moon',i===nI&&!B.turned?'#ffe08a':'#9a8cb8',10)}</i>`).join('')}<span class="nl">NIGHT ${nI+1} OF ${nN}</span></div></div>
     ${(()=>{ const rl=B.fin?[]:relicsFor(B.w); if (!rl.length) return ''; const P=window.PXC||{}; const tm=rl.includes('lamp')&&B.left>0?p3Intent(B.w,addDays(TODAY,1),B,B.max):null; return `<div class="rlb">${rl.map(id=>{ const R=RLX.find(r=>r.id===id); return R&&P[R.ic]?`<button class="rlm" onclick="toast('${esc(R.n)}: ${esc(R.t).replace(/'/g,'’')}')" aria-label="${esc(R.n)}: ${esc(R.t)}"><img src="${P[R.ic]}" alt=""></button>`:''; }).join('')}${tm?`<span class="rlt">TOMORROW: ${tm.n?tm.n:tm.k==='heal'?'HEAL '+tm.v:'BLOCK'}</span>`:''}</div>`; })()}
-    ${I&&!B.turned?`<button class="int ${I.k}" onclick="f3Why()" aria-label="Tonight: ${esc(I.t||I.k)}. ${v4Stop(I)?`Stop it with ${v4Stop(I)}.`:''}">${f3Ico(...(F3IC[I.k]||F3IC.block),18)}<b>${I.v?(I.k==='armour'?'−':'')+I.v:I.k==='block'||I.k==='gate'?'½':I.k==='open'?'×1.5':''}</b>${I.small?`<em>2×≤${I.small}</em>`:I.stop?`<img class="st3" src="${BADGES3['I'+I.stop]}" alt="">`:''}<s></s></button>${I.n?`<div class="itx"><b>${esc(I.n)}</b> ${esc(I.t)}${v4Stop(I)?`<br>Stop it: ${v4Stop(I)}`:''}</div>`:''}`:''}
+    ${I&&!B.turned?`<button class="int ${I.k}" onclick="f3Why()" aria-label="Tonight: ${esc(I.t||I.k)}. ${v4Stop(I)?`Stop it with ${v4Stop(I)}.`:''}">${f3Ico(...(F3IC[I.k]||F3IC.block),18)}<b>${I.v?(I.k==='armour'?'−':'')+I.v:I.k==='block'||I.k==='gate'?'½':I.k==='open'?'×1.5':''}</b>${I.small?`<em>2 SMALL</em>`:I.stop?`<img class="st3" src="${BADGES3['I'+I.stop]}" alt="">`:''}<s></s></button>${I.n?`<div class="itx"><b>${esc(I.n)}</b> ${esc(I.t)}${v4Stop(I)?`<br>Stop it: ${v4Stop(I)}`:''}</div>`:''}`:''}
     <div class="hp4"><b class="v num">${Math.round(B.hp)}</b><div class="bar"><i class="hn" style="width:${B.hp/B.max*100}%"></i><i class="hpre"></i><b class="hdm"></b></div></div>
     <div class="tbl"></div>
     <div class="slots">${[0,1,2].map(i=>`<div class="sl empty" data-i="${i}"></div>`).join('')}</div>
@@ -128,7 +128,7 @@ function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt
 function f3Fit(){ const s=F3&&F3.el&&F3.el.querySelector('.f3s'); if (!s) return; const k=Math.min(innerWidth/390, innerHeight/844); s.style.transform=`translateX(-50%) scale(${k})`; }
 function f3Refan(){ const cs=[...F3.el.querySelectorAll('.hand .c4')]; cs.forEach((c,i)=>c.style.setProperty('--i', i-(cs.length-1)/2)); }
 function f3Cards(keys){ return keys.map(k=>F3.B.cards.find(c=>c.key===k)).filter(Boolean); }
-function f3Rl(B){ if (B.fin) return [[],{}]; const by={}; for (const c of B.deck) by[c.key]=c; return [relicsFor(B.w), p3Ctx(B.n3||{},by,TODAY,B.m,Date.now())]; }
+function f3Rl(B){ if (B.fin) return [[],{}]; const by={}; for (const c of B.deck) by[c.key]=c; return [relicsFor(B.w), {...p3Ctx(B.n3||{},by,TODAY,B.m,Date.now()), sh:q5Up(B.w)}]; }
 function f3Render(){ if (!F3) return; const B=F3.B, el=F3.el, [rl,cx]=f3Rl(B), s=p3Score(f3Cards(F3.sel),TODAY,B.intent,rl,cx);
   el.querySelector('.ch b').textContent=s.base; el.querySelector('.mu b').textContent=s.mult;
   const hp=B.hp, lo=Math.max(0,hp-s.dmg), pre=el.querySelector('.hpre'), dm=el.querySelector('.hdm');

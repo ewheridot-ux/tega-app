@@ -120,7 +120,7 @@ const rv = await page.evaluate(async () => {
 ok('undo takes the hits back', rv.undo); ok('pops wait while a sheet is open', seed === 1 ? rv.waits : rv.waits && rv.after);  // the public copy keeps an evolution picker open, so pops rightly keep waiting ok('overnight changes don’t pop as cures', rv.overnight);
 // b326: your picture opens the Character screen (Overview · Skills · Look · Collection); the city opens from Collection — bosses on buildings, quest board on the fountain
 const cy = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove());
-  statSheetOpen(); await w(300); r.sheet = document.querySelectorAll('#g-sheet .cs .cs-s').length === AREAS.length && !document.querySelector('#g-sheet .cs-hex, #g-sheet .cs-pw'); gSheetClose();   /* b418: area levels, no stats */
+  statSheetOpen(); await w(300); r.sheet = document.querySelectorAll('#g-sheet .cs .cs-s5').length === 6 && !!document.querySelector('#g-sheet .cs-radar'); gSheetClose();   /* b450: the six stats are back */
   charGo('overview'); await w(500); r.char = view === 'evolve' && !!document.querySelector('#onez') && document.querySelectorAll('.ch-row').length === 7 && !document.querySelector('.ch-tabs, .hq-iso');
   go('city'); await w(200); r.city = view === 'map'; go('bosses'); await w(200); r.bosses = view === 'arena'; bossAll(); r.all = document.querySelectorAll('#g-sheet .bs-c').length === ladder().length; gSheetClose(); go('today'); return r; });
 ok('one Character page (areas, no stats, no tabs); the old city opens the Map, the old boss page opens the Arena', Object.values(cy).every(Boolean), JSON.stringify(cy));
@@ -1305,7 +1305,7 @@ const b364 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   plOpen('v', String(+THIS_Q.slice(0, 4) + 1)); await w(250); r.vSheet = /WORLD [1-6]/.test(document.querySelector('#g-sheet')?.innerText || ''); gSheetClose(); await w(100);
   const qk = JSON.stringify(S.quests || []); S.quests = [...(S.quests || []), { id: 'bty-t', text: 'Test bounty', xp: 5 }]; go('today'); await w(200); r.chip = !!v().querySelector('.bty-chip');
   v().querySelector('.bty-chip')?.click(); await w(300); r.board = !!document.querySelector('#g-sheet .bty .bty-post') && /Test bounty/.test(document.querySelector('#g-sheet .bty').innerText); gSheetClose(); S.quests = JSON.parse(qk); await w(100);
-  statSheetOpen(); await w(300); const cs = document.querySelector('#g-sheet .cs'); r.charSheet = !!cs && cs.querySelectorAll('.cs-s').length === AREAS.length && !cs.querySelector('.cs-hex') && !!cs.querySelector('.cs-hero .cs-pic, .cs-top img'); gSheetClose(); await w(100);
+  statSheetOpen(); await w(300); const cs = document.querySelector('#g-sheet .cs'); r.charSheet = !!cs && cs.querySelectorAll('.cs-s5').length === 6 && !cs.querySelector('.cs-hex') && !!cs.querySelector('.cs-hero .cs-pic, .cs-top img'); gSheetClose(); await w(100);
   const wk = THIS_WEEK, Wk = (S.weeks[wk] ||= {}), keepX = JSON.stringify(Wk.extra || null), keepFix = JSON.stringify(S.goalFix || []), Yk = THIS_Q.slice(0, 4), keepY = JSON.stringify(S.years[Yk] || null);
   Wk.extra = [...(Wk.extra || []), { id: 'gx1', text: 'Modeling outreach to 5 agencies', track: 'modeling', target: 5 }];
   S.years[Yk] = S.years[Yk] || { objectives: [] }; S.years[Yk].objectives.push({ id: 'oy1', track: 'modeling', title: 'Model', krs: [{ id: 'ky1', text: 'Reach out to 40 brands', target: 40, current: 0 }] });

@@ -5409,6 +5409,30 @@ html body .bt.big .bt-int{top:calc(env(safe-area-inset-top) + 122px)!important}
 #f3.champ.shk .f3s{animation:none}#f3.champ.rem .ch-bg{filter:brightness(1.6) saturate(1.4)}#f3.champ.rem .ch-say{font-size:26px;color:#fff;left:70px;right:70px}
 @layer override{#f3.champ .c4 .nm4{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}#f3.champ .cp-line .btc-d{display:none!important}#f3.champ .c4 .chd{font-size:13px!important;color:#8a4a1a!important}#f3.champ .c4 .si4{width:15px!important;height:15px!important;margin-left:2px!important}
 #f3.champ .f3x{top:8px!important;right:auto!important;left:8px!important;z-index:9!important}}
+/* b450: the callout, the week's quests and the stats */
+#q5.modal{position:fixed;inset:0;z-index:9000;background:#0b0710;overflow-y:auto;display:block;padding:0}
+.q5-in{max-width:430px;margin:0 auto;padding:0 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;color:#f4ead8}
+.q5-top{position:relative;height:262px;margin:0 -16px;display:flex;align-items:flex-end;justify-content:center;background:#1a0c14 50% 60%/cover;image-rendering:pixelated;box-shadow:inset 0 -60px 40px -20px #0b0710}
+.q5-top img{height:206px;image-rendering:pixelated}
+.q5-x{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:44px;height:44px;background:#2a1a40;color:#fff;border:2px solid #0b0710;font-size:18px}
+.q5-in>small{font-size:16px;color:#ff8a9a;text-align:center}.q5-in h2{margin:-6px 0 0;font-size:36px;line-height:1;font-weight:500;text-align:center;color:#fff;text-shadow:3px 3px 0 #5a1a2a}
+.q5-say{margin:0 0 4px;font-size:20px;line-height:1.2;text-align:center;color:#ffe08a}
+.q5-h{display:flex;align-items:center;justify-content:space-between;font-size:16px;color:#cdb9e0}.q5-h b{font-size:18px;font-weight:500;color:#fff}.q5-h button{min-height:44px;padding:0 14px;background:#4a3466;color:#ffe08a;border:2px solid #0b0710;font-size:16px}
+.q5-r{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 12px;text-align:left;background:#1c2748;border:2px solid #0b0710;box-shadow:inset 0 2px 0 #3a4f8a,inset 0 -3px 0 #111830;color:#fff}
+.q5-r i{flex:none;line-height:0}.q5-r b{display:block;font-size:18px;line-height:1.15;font-weight:500}.q5-r em{display:block;font-size:15px;font-style:normal;color:#a9c4ff}
+.q5-r.ok{background:#173524;box-shadow:inset 0 2px 0 #2f7a4c,inset 0 -3px 0 #0d2016}.q5-r.ok em{color:#7dffa8}
+.q5-n{margin:0;font-size:16px;line-height:1.25;color:#cdb9e0}
+.q5-w{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px}.q5-w span{color:#cdb9e0}.q5-w b{padding:4px 9px;font-weight:500;background:#3a2410;color:#ffe08a;box-shadow:0 0 0 2px #0b0710}
+.q5 .btn,.q5-a .btn{min-height:52px;justify-content:center;font-size:20px;background:#ffbe3a;color:#2a1405;border:2px solid #0b0710;box-shadow:inset 0 2px 0 #ffe9a0,inset 0 -4px 0 #b9781a}.q5 .btn.ghost,.q5-a .btn.ghost{background:#4a3466;color:#fff;box-shadow:inset 0 2px 0 #6f54a0,inset 0 -4px 0 #2c1e40}
+.q5-a{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+#f3 .q5-s{position:absolute;left:206px;top:262px;display:flex;align-items:center;gap:5px}#f3 .q5-s i{line-height:0;filter:drop-shadow(0 0 0 #0b0710) drop-shadow(1px 1px 0 #0b0710)}#f3 .q5-s i.out{opacity:.55}#f3 .q5-s b{margin-left:3px;font-size:16px;font-weight:500;color:#cfe0ff;text-shadow:2px 2px 0 #0b0710}
+#f3 .q5-s i.crk{opacity:1;animation:q5k 1s .5s steps(6) both}@keyframes q5k{0%{transform:none;filter:brightness(4)}30%{transform:scale(1.7) rotate(-12deg)}100%{transform:translateY(16px) rotate(24deg);opacity:.3}}
+#f3 .c4 .sb5{color:#2a6a3a;font-style:normal}
+.st5{display:flex;flex-direction:column;gap:8px}.st5 .cs-radar{width:230px;margin:0 auto}.st5-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cs-s5{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:10px 12px;text-align:left;background:var(--c-card);border:2px solid var(--c-line);border-left:5px solid var(--c);color:var(--c-text)}
+.cs-s5 b{font-size:17px;font-weight:500}.cs-s5 .num{font-size:24px;line-height:1;color:var(--c-gold)}.cs-s5 i{grid-column:1/-1;height:6px;background:var(--c-ink)}.cs-s5 u{display:block;height:100%;background:var(--c)}.cs-s5 em{grid-column:1/-1;font-size:14px;font-style:normal;color:var(--c-text-soft)}
+@media (prefers-reduced-motion:reduce){#f3 .q5-s i.crk{animation:none;opacity:.55}}
+@layer override{#q5.modal{background:#0b0710!important;backdrop-filter:none!important}#q5 .q5-in h2{font-size:36px!important;line-height:1!important}}
 </style>
 
 <div class="app" id="app"></div>
@@ -5422,7 +5446,7 @@ html body .bt.big .bt-int{top:calc(env(safe-area-inset-top) + 122px)!important}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, fresh:TODAY, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:[], review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'read',name:'Read',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'expense',name:'Log spend',icon:'💰'}], habitsV:1, weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b449';
+const BUILD='b450';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -15739,7 +15763,7 @@ function statSheetOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv)
         <div class="cs-lvr"><span class="cs-gem"><small>LV</small><b class="num">${lv}</b></span><span class="cs-xpw"><i class="cs-xp"><u style="width:${Math.round(pct*100)}%"></u></i><small class="num">${lv>=MAXLVL?'MAX LEVEL':`${(hi-xp).toLocaleString()} XP TO LV ${lv+1}`}</small></span></div></div>
 </div>
     <div class="cs-say" role="button" onclick="sageNext()" data-hold="sage:${SAGE.indexOf(q)}"><small>${esc(heroName().toUpperCase())} SAYS</small><p id="quip">${sageHtml(q)}</p><i>▼</i></div>
-    <div class="cs-sts cs-areas">${V.map((x,i)=>`<button class="cs-s" style="--i:${i};--c:${x.c}" onclick="gSheetClose();areaOpen('${x.a}')"><b>${esc(x.k)}</b><span class="num cs-cnt" data-n="${x.v}">${x.v}</span><em>${esc(x.r)}</em></button>`).join('')}</div>
+    ${st5Html()}
     <div class="cs-btns"><button onclick="profileOpen()">CARD &amp; COLLECTION ›</button><button onclick="gSheetClose();charGo('overview')">AREAS ›</button></div></div>`);
   csCount(); }
 function csCount(){ try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const els=[...document.querySelectorAll('#g-sheet .cs-cnt')], t0=performance.now(), D=700;
@@ -15803,7 +15827,7 @@ function levelRoadOpen(){ const xp=computeXP(), lv=levelFor(xp), lo=xpForLevel(l
    Every log in the app is an action with an area and a power (the action table below). XP is paid by the action itself (unchanged);
    the card is the action's second life: you play it against this week's villain. Money goals are money quests, not bosses. */
 const RULES={ bombP:25, dailyP:3, checkinP:2, closeP:2, winP:4, mainP:15, weeklyP:10, sideP:{S:5,M:15,B:40}, gymP:12, prP:5, deadlineP:10, castP:8, optP:10, jobP:35,
-  hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, p3Hp:.36, v4Hp:.6, finP:10, finAlly:6, healPct:.05, armorMax:8, brokenX:2, mainHp:1.1, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
+  hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, p3Hp:.36, v4Hp:.6, shields:3, shieldPct:.16, shieldHp:.05, statStep:5, statMax:5, statHp:.8, finP:10, finAlly:6, healPct:.05, armorMax:8, brokenX:2, mainHp:1.1, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
 const YEAR_BOSS={n:'The Old Year', ic:'⌛', c:'#ffd36b', t:'Everything you said you would do'};
 function areaOfTrack(t){ const a=AREAS.find(x=>(x.tracks||[x.track]).includes(t)); return a?a.k:'MIND'; }
 function areaOf(k){ return AREAS.find(a=>a.k===k)||AREAS[AREAS.length-1]; }
@@ -16082,7 +16106,7 @@ function ladder(){ const L=[], W=wkBoss(); if (!W.none) L.push({id:'wk', ic:W.ic
 function ladderHtml(){ return `<div class="lad">${ladder().map(b=>`<button class="lad-r ${b.dead?'dead':''}" style="--c:${b.c}" onclick="${b.open}"><span class="lad-ic">${b.dead?'💀':b.ic}</span><span class="lad-m"><b>${esc(b.n.replace(/^The /,''))}</b><small>${esc(b.sub)}</small><i><u style="width:${Math.round(b.pct*100)}%"></u></i></span>${b.cards&&!b.dead?`<em class="num">${b.cards}</em>`:''}</button>`).join('')}</div>`; }
 /* how to play — written from RULES, so the page can never disagree with the game */
 function rulesOpen(){ const P=RULES;
-  gSheet(plHead('library','THE RULES · 11', 'Eleven rules and you’re ready. Tap a villain in the Arena to see what beats it.')+`<div class="cf rules pl-b td1"><ol class="ru-l">
+  gSheet(plHead('library','THE RULES · 13', 'Thirteen rules and you’re ready. Tap a villain in the Arena to see what beats it.')+`<div class="cf rules pl-b td1"><ol class="ru-l">
       <li><b>Do something real, get a card.</b> Every action you log becomes one card in this week’s deck, and pays its XP once.</li>
       <li><b>Bigger actions, stronger cards.</b> A daily is ${P.dailyP}, a Top 3 is ${P.mainP}, a big win is more.</li>
       <li><b>One turn a night.</b> Draw 5, play up to 3, hold 1 for tomorrow. Cards you don’t play stay in the deck.</li>
@@ -16091,6 +16115,8 @@ function rulesOpen(){ const P=RULES;
       <li><b>Every villain fights its own way.</b> It shows tonight’s move and what stops it. The Fog hides your best card, the Hermit breaks pairs, the Leak heals.</li>
       <li><b>After its big move it’s winded.</b> That night your hit counts ×1.5, so hold a strong card for it.</li>
       <li><b>One villain a week.</b> It arrives Monday and escapes Sunday night. It’s the pattern most in your way right now.</li>
+      <li><b>Your weekly goals are his shields.</b> On Monday he calls you out on up to ${P.shields} of them. Each shield still up takes ${Math.round(P.shieldPct*100)}% off your hits. Finish the goal and it breaks.</li>
+      <li><b>Your stats make your cards stronger.</b> Six stats grow on days you do the real thing, plus one point for each villain you beat. Every ${P.statStep} points is +1 on that stat’s cards, up to +${P.statMax}. They count from the next Monday.</li>
       <li><b>Each season ends with a boss.</b> Key results you hit are what hurt it. The Old Year waits in December.</li>
       <li><b>On Sunday, change one card.</b> Add one, upgrade one, or retire one. Relics change a rule and swap on Sundays too.</li>
       <li><b>You never lose what you built.</b> XP and level only go up. Rest is a real card, and a missed day takes nothing back.</li>
@@ -16887,7 +16913,7 @@ const V4={
 const V4PLAN=['nSOnSOn','SOnSOnS','nnSOnSO'];
 function v4Of(V){ return V4[V&&V.v4]||V4[V&&V.k]||V4.leak; }
 /* what stops a move, in words */
-function v4Stop(I){ return I.small?`two cards of ${I.small} or less`:I.stop?`a${I.stop==='action'?'n':''} ${T3N[I.stop]} card`:''; }
+function v4Stop(I){ return I.small?'two small cards (a daily or less)':I.stop?`a${I.stop==='action'?'n':''} ${T3N[I.stop]} card`:''; }
 function p3Intent(w,d,V,max){ const m=/^\d{4}-W/.test(w)?weekMonday(w):null; if (d<v4From() || (m&&m<v4From())) return p3Intent0(w,d,V,max);
   const M=v4Of(V), n=m?daysBetween(m,d):hashN(w)%3+daysBetween(TODAY.slice(0,4)+'-01-01',d), k=V4PLAN[hashN(w+'plan')%3][((n%7)+7)%7], pct=x=>Math.max(1,Math.round(max*x));
   if (k==='O') return {k:'open', v:0, stop:null, n:'WINDED', t:'Your hit counts ×1.5'};
@@ -16899,19 +16925,19 @@ function p3Ctx(N,by,d,m,at){ const kinds=x=>((N[x]||{}).p||[]).map(k=>by[k]&&kin
   return {off:d>m&&!(N[y1]&&N[y1].p&&N[y1].p.length), at, streak:c=>kinds(y1).includes(kindKey(c))&&kinds(y2).includes(kindKey(c))}; }
 function p3Run(w, m, end, V, max, by, N, rlw){ let hp=max, killedOn='', heals=0, shield=false; const plays=[], last=TODAY<end?TODAY:end;
   for (let d=m; d<=last; d=addDays(d,1)){ const t=N[d], I=p3Intent(w,d,V,max), rl=rlw?rlw(d):[]; let stop=shield; shield=false;
-    if (t&&t.p&&t.p.length){ const cs=t.p.map(k=>by[k]).filter(Boolean), s=p3Score(cs,d,I,rl,p3Ctx(N,by,d,m,t.at)); stop=stop||s.stop; if (rl.includes('purse')&&cs.some(c=>c.t3==='money')){ stop=true; shield=true; } hp=Math.max(0,hp-s.dmg);
+    if (t&&t.p&&t.p.length){ const cs=t.p.map(k=>by[k]).filter(Boolean), s=p3Score(cs,d,I,rl,{...p3Ctx(N,by,d,m,t.at), sh:q5Up(w,t)}); stop=stop||s.stop; if (rl.includes('purse')&&cs.some(c=>c.t3==='money')){ stop=true; shield=true; } hp=Math.max(0,hp-s.dmg);
       for (const c of cs) plays.push({on:d, t:t.at||0, dmg:Math.round(c.dmg*p3Fade(c,d)), real:Math.round(s.dmg*(c.dmg/Math.max(1,s.base))), c, x:s.mult});
       if (hp<=0){ killedOn=d; break; } }
     if (d<TODAY && (I.k==='heal'||I.k==='flood') && !stop && !(S.days[d]||{}).gentle && !shelterAt(d)){ const h0=hp; hp=Math.min(max,hp+I.v); if (hp>h0) heals++; } }
   return {hp, killedOn, heals, plays}; }
 /* one night's hit: numbers (faded) added, × pairs, halved by an unstopped BLOCK */
 function p3Score(cards, d, I, rl, ctx){ return p3RelicNight(cards, d, I, rl||[], ctx); }   /* b447: one place for the maths, relics or not */
-function p3Pot(a,b){ return rpgC('p3pot:'+a+b,()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
+function p3Pot(a,b,st){ return rpgC('p3pot:'+a+b+(st?JSON.stringify(st):''),()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg+(st?RULES.statHp*st5Bonus(st[e.st]):0)); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
 function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.n3||{})[w]||{};
-  const v4=m>=v4From(), adj=pb&&!pb.none?Math.min(v4?1.3:3,Math.max(v4?.55:.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.1:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
-  const base=p3Pot(addDays(m,-28),addDays(m,-1))/4*(v4?RULES.v4Hp:RULES.p3Hp), max=Math.max(v4?24:RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
-  const seen={}, deck=[], by={};
-  for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, kk=kindKey(e); if (dkOut(kk,w)) continue; const up=dkUps(kk,w), c={...e, key, rar:cardRar(e), dmg:Math.round(e.dmg*(1+DK_UP*up)), up}; c.t3=c3Type(c); deck.push(c); by[key]=c; }   /* b422: Sunday upgrades and retires count from the next week */
+  const v4=m>=v4From(), adj=pb&&!pb.none?Math.min(q5On(w)?1.65:v4?1.3:3,Math.max(v4?.55:.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.1:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
+  const base=p3Pot(addDays(m,-28),addDays(m,-1),q5On(w)?st5For(w):null)/4*(v4?RULES.v4Hp:RULES.p3Hp)*q5Hp(w), max=Math.max(v4?24:RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
+  const seen={}, deck=[], by={}, st5=q5On(w)?st5For(w):{};   /* b450: stats make their own cards stronger */
+  for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, kk=kindKey(e); if (dkOut(kk,w)) continue; const up=dkUps(kk,w), sb=st5Bonus(st5[e.st]), c={...e, key, rar:cardRar(e), dmg:Math.round(e.dmg*(1+DK_UP*up))+sb, sb, up}; c.t3=c3Type(c); deck.push(c); by[key]=c; }   /* b422: Sunday upgrades and retires count from the next week */
   for (const x of R.spent||[]) if (x.item==='bomb'&&!x.k&&x.d>=m&&x.d<=end){ const key='w|bomb|'+x.d, c={d:x.d, l:'Bomb', dmg:RULES.bombP, area:'MONEY', kind:'bomb', key, rar:'E', up:0, t3:'money', nofade:1}; deck.push(c); by[key]=c; }   /* b446: a bomb is a card like any other, and always in hand the night you buy it */
   const {hp, killedOn, heals, plays}=p3Run(w, m, end, V, max, by, N, ()=>relicsFor(w));
   const live=m<=TODAY&&TODAY<=end, dead=!!killedOn, bounty=RULES.wkXP+10*heals;
@@ -16928,12 +16954,12 @@ function p3Draw(B,d){ const rl=B.fin?[]:relicsFor(B.w), yk=((B.n3||{})[addDays(d
   return out; }
 function p3Left(B,d){ const used=new Set(); for (const [k,t] of Object.entries(B.n3||{})) if (k<=d) for (const x of t.p||[]) used.add(x); return B.deck.filter(c=>c.d<=d&&!used.has(c.key)).length; }
 /* the best 3 from a hand (used by the economy test, and to suggest a play) */
-function p3Best(B,d,hand){ hand=hand||p3Draw(B,d); const I=p3Intent(B.w,d,B,B.max), rl=B.fin?[]:relicsFor(B.w), by={}; for (const c of B.deck) by[c.key]=c; const cx=p3Ctx(B.n3||{},by,d,B.m,Date.now()); let best={dmg:-1,p:[]};
+function p3Best(B,d,hand){ hand=hand||p3Draw(B,d); const I=p3Intent(B.w,d,B,B.max), rl=B.fin?[]:relicsFor(B.w), by={}; for (const c of B.deck) by[c.key]=c; const cx={...p3Ctx(B.n3||{},by,d,B.m,Date.now()), sh:B.fin?0:q5Up(B.w)}; let best={dmg:-1,p:[]};
   const pick=(i,cur)=>{ if (cur.length){ const s=p3Score(cur,d,I,rl,cx), v=s.dmg+(s.stop&&(I.k==='heal'||I.k==='flood')?I.v:0); if (v>best.dmg) best={dmg:v,p:cur.slice()}; } if (cur.length===3) return; for (let j=i;j<hand.length;j++){ cur.push(hand[j]); pick(j+1,cur); cur.pop(); } };
   pick(0,[]); const rest=hand.filter(c=>!best.p.includes(c)).sort((a,b)=>b.dmg-a.dmg); return {p:best.p.map(c=>c.key), h:rest[0]?rest[0].key:null}; }
 function p3Take(keys, hold, B){ B=B||wkBoss(); if (!B.P3||!B.live||B.dead||B.turned) return false; const hand=B.cards.map(c=>c.key);
   keys=[...new Set(keys)].filter(k=>hand.includes(k)).slice(0,3); if (!keys.length) return false; if (hold&&(!hand.includes(hold)||keys.includes(hold))) hold=null;
-  const R=R_(), T={p:keys, h:hold||null, at:Date.now()}, cx=B.ctx||{kind:'wk', id:B.w};
+  const R=R_(), T={p:keys, h:hold||null, at:Date.now()}, cx=B.ctx||{kind:'wk', id:B.w}; if (cx.kind==='wk'&&q5On(B.w)) T.sh=q5Up(B.w);
   if (cx.kind==='wk') ((R.n3 ||= {})[B.w] ||= {})[TODAY]=T; else ((R.n3f ||= {})[cx.kind+':'+cx.id] ||= {})[TODAY]=T;
   _mVer++; if (cx.kind!=='wk'){ const A=finBoss3(cx.kind,cx.id); if (A.dead) finKill(cx.kind,cx.id); } commit({skipXp:true}); return true; }
 
@@ -16944,14 +16970,14 @@ const F3PX={moon:['..###..','.##....','##.....','##.....','##.....','.##....','.
 const f3Ico=(k,col,s=10)=>`<svg class="i4" viewBox="0 0 7 7" width="${s}" height="${s}" fill="${col}" shape-rendering="crispEdges" aria-hidden="true">${F3PX[k].map((r,y)=>[...r].map((c,x)=>c==='#'?`<rect x="${x}" y="${y}" width="1" height="1"/>`:'').join('')).join('')}</svg>`;
 let F3=null;
 /* does this card stop tonight's move? */
-function f3Stops(I,c,d){ return I.small?Math.round(c.dmg*p3Fade(c,d))<=I.small:!!I.stop&&I.stop===c.t3; }
+function f3Stops(I,c,d){ return I.small?Math.round((c.dmg-(c.sb||0))*p3Fade(c,d))<=I.small:!!I.stop&&I.stop===c.t3; }
 const F3IC={heal:['heal','#ff6a8a'],flood:['heal','#ff3a5a'],block:['shield','#7a8aa8'],armour:['shield','#c98a3a'],hide:['eye','#7a5ab0'],web:['web','#8a8098'],lock:['lock','#c98a3a'],gate:['gate','#6a7a98'],open:['star','#e8a83a']};
 function f3Card(c, B, d){ const w=document.createElement('div'); w.className='c4'; w.innerHTML=btCard({...c, dmg:c.dmg},0,1,B); const k=w.firstElementChild; if (!k) return w;
   const n=Math.round(c.dmg*p3Fade(c,d)), p=k.querySelector('.btc-p'); if (p) p.textContent=n; const gm=k.querySelector('.ctg text'); if (gm) gm.textContent=n;   /* b447: the badge is the number that counts tonight (it used to show the old weak-stat doubling, so cards never added up) */
   const a=k.querySelector('.btc-a'), ar=PXW['cart_'+cartOf(c)]; if (a&&ar) a.src=ar.src;
   const nm=k.querySelector('.btc-n'), full=String(c.l||'').replace(/^⚔\s*/,''); if (nm) nm.textContent='';
   const I=B.intent, pair=T3PAIR[c.t3], fx=(pair?`<img class="si4" src="${BADGES3.Ilink}" alt=""><img class="si4" src="${BADGES3['I'+pair]}" alt="">`:'')+(I&&f3Stops(I,c,d)?`<img class="si4" src="${BADGES3[I.k==='heal'||I.k==='flood'?'Inoheal':'Ibig']}" alt="">`:'');
-  const ds=k.querySelector('.btc-d'); if (ds) ds.innerHTML=`<span class="nm4">${esc(full.length>24?full.slice(0,23).replace(/\s+\S*$/,'')+'…':full)}</span><span class="fx4">${p3Fade(c,d)<1?'<em>old: half</em>':''}${fx}</span>`;
+  const ds=k.querySelector('.btc-d'); if (ds) ds.innerHTML=`<span class="nm4">${esc(full.length>24?full.slice(0,23).replace(/\s+\S*$/,'')+'…':full)}</span><span class="fx4">${p3Fade(c,d)<1?'<em>old: half</em>':c.sb?`<em class="sb5">+${c.sb}</em>`:''}${fx}</span>`;
   k.querySelectorAll('.btc-pc,.btc-foil,.evx,.btc-s,.btc-c').forEach(e=>e.remove());
   k.insertAdjacentHTML('beforeend',`<img class="bd4 pA" src="${BADGES3['D'+c.t3]}" alt="${T3N[c.t3]}">`);
   w.dataset.key=c.key; w.dataset.p=n; w.setAttribute('aria-label',`${c.l}, ${T3N[c.t3]}, ${n}`); return w; }
@@ -16963,7 +16989,7 @@ function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt
   el.innerHTML=`<div class="f3s"><div class="vig"></div>
     <div class="nm"><b>${esc(String(B.n||'').toUpperCase())}</b><span>${esc(vPat(B.k)||B.t||'')}</span><div class="nt">${(B.fin?[]:[0,1,2,3,4,5,6]).map(i=>`<i class="${i<nI||(i===nI&&B.turned)?'done':i===nI?'on':''}">${f3Ico('moon',i===nI&&!B.turned?'#ffe08a':'#9a8cb8',10)}</i>`).join('')}<span class="nl">NIGHT ${nI+1} OF ${nN}</span></div></div>
     ${(()=>{ const rl=B.fin?[]:relicsFor(B.w); if (!rl.length) return ''; const P=window.PXC||{}; const tm=rl.includes('lamp')&&B.left>0?p3Intent(B.w,addDays(TODAY,1),B,B.max):null; return `<div class="rlb">${rl.map(id=>{ const R=RLX.find(r=>r.id===id); return R&&P[R.ic]?`<button class="rlm" onclick="toast('${esc(R.n)}: ${esc(R.t).replace(/'/g,'’')}')" aria-label="${esc(R.n)}: ${esc(R.t)}"><img src="${P[R.ic]}" alt=""></button>`:''; }).join('')}${tm?`<span class="rlt">TOMORROW: ${tm.n?tm.n:tm.k==='heal'?'HEAL '+tm.v:'BLOCK'}</span>`:''}</div>`; })()}
-    ${I&&!B.turned?`<button class="int ${I.k}" onclick="f3Why()" aria-label="Tonight: ${esc(I.t||I.k)}. ${v4Stop(I)?`Stop it with ${v4Stop(I)}.`:''}">${f3Ico(...(F3IC[I.k]||F3IC.block),18)}<b>${I.v?(I.k==='armour'?'−':'')+I.v:I.k==='block'||I.k==='gate'?'½':I.k==='open'?'×1.5':''}</b>${I.small?`<em>2×≤${I.small}</em>`:I.stop?`<img class="st3" src="${BADGES3['I'+I.stop]}" alt="">`:''}<s></s></button>${I.n?`<div class="itx"><b>${esc(I.n)}</b> ${esc(I.t)}${v4Stop(I)?`<br>Stop it: ${v4Stop(I)}`:''}</div>`:''}`:''}
+    ${I&&!B.turned?`<button class="int ${I.k}" onclick="f3Why()" aria-label="Tonight: ${esc(I.t||I.k)}. ${v4Stop(I)?`Stop it with ${v4Stop(I)}.`:''}">${f3Ico(...(F3IC[I.k]||F3IC.block),18)}<b>${I.v?(I.k==='armour'?'−':'')+I.v:I.k==='block'||I.k==='gate'?'½':I.k==='open'?'×1.5':''}</b>${I.small?`<em>2 SMALL</em>`:I.stop?`<img class="st3" src="${BADGES3['I'+I.stop]}" alt="">`:''}<s></s></button>${I.n?`<div class="itx"><b>${esc(I.n)}</b> ${esc(I.t)}${v4Stop(I)?`<br>Stop it: ${v4Stop(I)}`:''}</div>`:''}`:''}
     <div class="hp4"><b class="v num">${Math.round(B.hp)}</b><div class="bar"><i class="hn" style="width:${B.hp/B.max*100}%"></i><i class="hpre"></i><b class="hdm"></b></div></div>
     <div class="tbl"></div>
     <div class="slots">${[0,1,2].map(i=>`<div class="sl empty" data-i="${i}"></div>`).join('')}</div>
@@ -16984,7 +17010,7 @@ function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt
 function f3Fit(){ const s=F3&&F3.el&&F3.el.querySelector('.f3s'); if (!s) return; const k=Math.min(innerWidth/390, innerHeight/844); s.style.transform=`translateX(-50%) scale(${k})`; }
 function f3Refan(){ const cs=[...F3.el.querySelectorAll('.hand .c4')]; cs.forEach((c,i)=>c.style.setProperty('--i', i-(cs.length-1)/2)); }
 function f3Cards(keys){ return keys.map(k=>F3.B.cards.find(c=>c.key===k)).filter(Boolean); }
-function f3Rl(B){ if (B.fin) return [[],{}]; const by={}; for (const c of B.deck) by[c.key]=c; return [relicsFor(B.w), p3Ctx(B.n3||{},by,TODAY,B.m,Date.now())]; }
+function f3Rl(B){ if (B.fin) return [[],{}]; const by={}; for (const c of B.deck) by[c.key]=c; return [relicsFor(B.w), {...p3Ctx(B.n3||{},by,TODAY,B.m,Date.now()), sh:q5Up(B.w)}]; }
 function f3Render(){ if (!F3) return; const B=F3.B, el=F3.el, [rl,cx]=f3Rl(B), s=p3Score(f3Cards(F3.sel),TODAY,B.intent,rl,cx);
   el.querySelector('.ch b').textContent=s.base; el.querySelector('.mu b').textContent=s.mult;
   const hp=B.hp, lo=Math.max(0,hp-s.dmg), pre=el.querySelector('.hpre'), dm=el.querySelector('.hdm');
@@ -17317,7 +17343,7 @@ function relicsOwned(){ return rpgC('rlown',()=>{ const lv=levelFor(computeXP())
 function relicsEq(){ const X=rl3(), own=relicsOwned(); if (!X.eq) return own.slice(0,3); return X.eq.filter(id=>own.includes(id)).slice(0,3); }
 /* the relics a week fights with: fixed the first time that week is seen (render calls rlSnap), so later swaps never change it */
 function relicsFor(w){ const X=rl3(); return X.wk[w]||[]; }   /* snapshot only: computing it here would loop through XP */
-function rlSnap(){ try { const X=rl3(); if (!X.wk[THIS_WEEK]){ X.wk[THIS_WEEK]=relicsEq(); _mVer++; } } catch(e){} }
+function rlSnap(){ try { const X=rl3(); if (!X.wk[THIS_WEEK]){ X.wk[THIS_WEEK]=relicsEq(); _mVer++; } } catch(e){} q5Snap(); }
 /* Spare Ember: in a week that wore it, the first missed day still counts for your streak */
 function rlEmber(k){ try { const X=(R_().rl3||{}).wk||{}, w=isoWeek(k); if (!(X[w]||[]).includes('ember')||k>=TODAY) return false; const m=weekMonday(w);
   for (let d=m; d<TODAY&&d<=addDays(m,6); d=addDays(d,1)) if (!dayActive(d)&&!(S.shieldUsed||{})[d]&&!rpgSafe(d)) return d===k; return false; } catch(e){ return false; } }
@@ -17331,10 +17357,10 @@ function p3RelicNight(cs, d, I, rl, ctx){ ctx=ctx||{}; const has=id=>rl.includes
   const ty=cs.map(c=>c.t3), n=t=>ty.filter(x=>x===t).length; let pairs=n('action')*n('rest')*(has('belt')?2:1)+n('make')*n('social')+n('money')*n('mind');
   if (has('spot')) pairs+=n('make')*(ty.length-n('make')-n('social')); if (has('twin')) pairs+=v2?[...new Set(ty)].reduce((a,x)=>a+n(x)*(n(x)-1)/2,0):n('work')*n('make');
   /* b447: the villain's move changes what tonight's cards are worth */
-  const stop=!!I&&I.k!=='open'&&((I.small?cs.filter(c=>Math.round(c.dmg*p3Fade(c,d))<=I.small).length>1:ty.includes(I.stop))||(has('seal')&&ty.includes('money'))), dead=[], k=I&&!stop?I.k:I&&I.k==='open'?'open':'';
+  const stop=!!I&&I.k!=='open'&&((I.small?cs.filter(c=>Math.round((c.dmg-(c.sb||0))*p3Fade(c,d))<=I.small).length>1:ty.includes(I.stop))||(has('seal')&&ty.includes('money'))), dead=[], k=I&&!stop?I.k:I&&I.k==='open'?'open':'';
   if (k==='hide'&&nums.length) dead.push(nums.indexOf(Math.max(...nums))); if (k==='web'&&nums.length>2) dead.push(nums.lastIndexOf(Math.min(...nums)));
   if (dead.length) base=Math.round(base*(1-nums[dead[0]]/Math.max(1,nums.reduce((a,b)=>a+b,0))));
-  const half=k==='block'||(k==='gate'&&cs.length>2), mult=k==='lock'?1:1+pairs, off=k==='armour'?I.v:0, x=(half?.5:1)*(k==='open'?1.5:1);
+  const half=k==='block'||(k==='gate'&&cs.length>2), mult=k==='lock'?1:1+pairs, off=k==='armour'?I.v:0, x=(half?.5:1)*(k==='open'?1.5:1)*(1-RULES.shieldPct*(ctx.sh||0));   /* b450: his shields */
   return {base, mult, stop, half, dead, off, dmg:Math.max(0,Math.round(base*mult*x)-off), nums:nums.map((n,i)=>dead.includes(i)?0:n)}; }
 
 /* ---------- the Sunday screen (A) and the change screen (C), drawn on the camp's pixel grid ---------- */
@@ -19489,7 +19515,76 @@ async function chOver(){ const {G,sp}=CHF, R=R_(), rec=(R.champ ||= {n:0,w:0}), 
   const s=chShell(`<div class="ch-in go over ${G.win?'win':''}"><small>${G.win?'NEW CHAMPION':'STILL THE CHAMPION'}</small><h2>YOU, ${G.win?'NOW':esc(sp.name.toUpperCase())}</h2><div class="ch-fig"></div><p class="ch-l">${G.win?'Next time, he’s the you who just won.':'He had good days. So have you. Every one you add goes in your deck.'}</p>${c?`<div class="ch-best"><small>YOUR BIGGEST HIT</small><div></div><span>${B.diff} damage${B.re?', against the same thing back then':''}</span></div>`:''}<button class="btn ch-go" onclick="champEnd();champOpen()">FIGHT AGAIN</button><button class="btn ghost" onclick="champEnd()">Leave</button></div>`);
   if (c) s.querySelector('.ch-best div').appendChild(chCard(c)); const f=await chSprite(!G.win,150); if (f&&s.isConnected) s.querySelector('.ch-fig').appendChild(f); if (G.win) try { hapHit('kill'); confetti(); } catch(e){} }
 /* the way in, under the Arena scene */
-function vArena(){ const sp=champSplit(), r=R_().champ||{n:0,w:0}; return `<button class="ch-door sec" onclick="champOpen()"><small>TRIAL FIGHT</small><b>${sp?`YOU, ${esc(sp.name.toUpperCase())}`:'LAST YEAR’S YOU'}</b><span>${sp?`${sp.he.length.toLocaleString('en-US')} real things are in his deck pile.${r.n?` You’ve won ${r.w} of ${r.n}.`:''}`:'He needs a few weeks of your days first.'}</span></button>`; }
+function chDoor(){ const sp=champSplit(), r=R_().champ||{n:0,w:0}; return `<button class="ch-door sec" onclick="champOpen()"><small>TRIAL FIGHT</small><b>${sp?`YOU, ${esc(sp.name.toUpperCase())}`:'LAST YEAR’S YOU'}</b><span>${sp?`${sp.he.length.toLocaleString('en-US')} real things are in his deck pile.${r.n?` You’ve won ${r.w} of ${r.n}.`:''}`:'He needs a few weeks of your days first.'}</span></button>`; }
+/* ===================== b450: THE CALLOUT. The week is a quest line that ends in its boss (the user's call, Dec 23).
+   Monday: the villain calls you out on up to three of your own weekly goals. Each goal holds up one of his shields, and every shield still
+   standing takes RULES.shieldPct off your hits. Finish the goal in real life and the shield breaks. The nightly card fight itself is unchanged.
+   STATS are back: six of them, grown only by days you really did the thing, plus one point for every villain of that kind you beat. Every five
+   points add +1 to that stat's cards. A week fights with the stats you had when it began, and each played night remembers the shields it faced,
+   so no past fight can change. ===================== */
+function ST5(){ return [['STR','Strength','training','#e8434f'],['DEX','Dexterity','making things','#f08a2c'],['INT','Intellect','study','#4f8cff'],['CHA','Charisma','people','#e04fb8'],['WIS','Wisdom','reflection and rest','#a07af0'],['LUCK','Luck','money care','#2fb96a']]; }
+function st5Name(k){ return (ST5().find(s=>s[0]===k)||['','Wisdom'])[1]; }
+function st5Pts(days){ return Math.floor((Math.sqrt(8*days+1)-1)/2); }   /* point n costs n more days: 1, 3, 6, 10, 15, 21… */
+function st5Bonus(pts){ return Math.max(0,Math.min(RULES.statMax, Math.floor((+pts||0)/RULES.statStep))); }
+/* every stat: days, points, what the next point needs. Reads all history, so only the stat screen and the weekly snapshot call it */
+function st5All(){ return rpgC('st5',()=>{ const by={}; for (const [k] of ST5()) by[k]=new Set(); const y=+TODAY.slice(0,4), m=+TODAY.slice(5,7);
+  for (let i=35;i>=0;i--){ const t=y*12+m-1-i, a=(t/12|0)+'-'+String(t%12+1).padStart(2,'0')+'-01', n=t+1, b=addDays((n/12|0)+'-'+String(n%12+1).padStart(2,'0')+'-01',-1); for (const e of actionsIn(a,b<TODAY?b:TODAY)) if (e.kind!=='bomb'&&!dkSkip(e)&&by[e.st]) by[e.st].add(e.d); }
+  const won={}; try { for (const B of wkKills(WEEKLY_START,TODAY)) won[B.st]=(won[B.st]||0)+1; } catch(e){}
+  return ST5().map(([k,n,src,c])=>{ const days=by[k].size, p=st5Pts(days), w=won[k]||0, lo=p*(p+1)/2; return {k,n,src,c,days,won:w,pts:p+w,b:st5Bonus(p+w),need:p+1-(days-lo),part:(days-lo)/(p+1)}; }); }); }
+function st5For(w){ return ((R_().st5||{})[w])||{}; }
+
+/* it starts this week if you haven't fought yet, otherwise on Monday; a week already in play never changes */
+function q5From(){ const R=R_(); if (!R.q5From){ const n=Object.keys((R.n3||{})[THIS_WEEK]||{}).length, B=(()=>{ try { return wkBoss(); } catch(e){ return {}; } })(); R.q5From=!n&&B.P3&&!B.dead&&!B.heals?THIS_WEEK:weekShift(THIS_WEEK,1); _mVer++; } return R.q5From; }
+function q5On(w){ return typeof w==='string'&&/^\d{4}-W/.test(w)&&!!R_().q5From&&w>=R_().q5From; }
+function q5Done(w,i){ if ((S.weeks?.[w]?.inits||{})[i.id]) return true; if (!i.src) return false; try { return (wkProg(w,i)||0)>=wkTargetOf(i,w); } catch(e){ return false; } }
+/* called on every draw (from rlSnap): fixes the week's three quests and the stats it fights with, once */
+function q5Snap(){ try { const w=THIS_WEEK; q5From(); if (!q5On(w)) return; const R=R_(), X=(R.q5 ||= {}), Q=weekInits(w).filter(i=>String(i.text||'').trim());
+  if (!(R.st5 ||= {})[w]){ R.st5[w]=Object.fromEntries(st5All().map(s=>[s.k,s.pts])); _mVer++; }
+  const cur=((X[w]||{}).ids||[]).filter(id=>Q.some(i=>i.id===id)); if (cur.length<RULES.shields&&!wkBoss(w).dead){ const ar=(wkBoss(w)||{}).area, sc=i=>(q5Done(w,i)?8:0)+(i.tgt==='due'?4:0)+(areaOfTrack(i.track)===ar?0:2)+(i.src?0:1);
+    for (const i of Q.filter(i=>!cur.includes(i.id)).sort((a,b)=>sc(a)-sc(b))){ if (cur.length>=RULES.shields) break; cur.push(i.id); } }
+  if (!X[w]||X[w].ids.join()!==cur.join()){ X[w]={...(X[w]||{}), ids:cur}; _mVer++; } } catch(e){ console.warn('q5',e); } }
+function q5Quests(w){ if (!q5On(w)) return []; const Q=weekInits(w); return (((R_().q5||{})[w]||{}).ids||[]).map(id=>Q.find(i=>i.id===id)).filter(Boolean).map(i=>{ const n=i.src?(wkProg(w,i)||0):null, t=i.src?wkTargetOf(i,w):1, done=q5Done(w,i); return {id:i.id, area:areaOfTrack(i.track), text:String(i.text).trim(), n, t, done}; }); }
+/* shields up on a night: what the night wrote down when it was played, or what stands right now */
+function q5Up(w,t){ if (t&&t.sh!=null) return t.sh; return q5Quests(w).filter(q=>!q.done).length; }
+/* he brings less HP for each shield, so a week with your goals half done is as winnable as before, and finishing them all is a real edge */
+function q5Hp(w){ return 1-RULES.shieldHp*q5Quests(w).length; }
+
+/* ---------- what he says about your goal: he mocks the goal, never you, and goes easy on a hard week ---------- */
+const Q5_SAY={leak:['“{g}? Sure. Right after one small treat.”','“{g}. Cute. I’ll be here when you get bored of it.”'], warden:['“{g}? Your couch has concerns.”','“{g}. In this weather? Start Monday. Another Monday.”'],
+  datum:['“{g}? Are you in the mood? No? Then wait.”','“{g}. It won’t be good enough. Better not to start.”'], hustle:['“{g}. Lovely. Let’s put it under someday.”','“{g}? This week’s busy. They’re all busy.”'],
+  content:['“{g}? And then people will see it. Think about that.”','“{g}. Give it one more week. Then one more.”'], social:['“{g}? Everyone’s busy. Stay in with me.”','“{g}. They’d have called if they wanted to.”'], mind:['“{g}. Which one was that again? It’s gone foggy.”','“{g}? Think it over first. All week, ideally.”']};
+function q5Hard(){ let n=0; for (let i=0;i<7;i++){ const d=addDays(TODAY,-i); if (dayHard(d)||(S.days[d]||{}).gentle) n++; } return n>=3; }
+function q5Short(s,n){ s=String(s).replace(/\s*\([^)]*\)\s*$/,'').replace(/[.!]+$/,''); return s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s; }
+function q5Line(B,Q){ if (q5Hard()) return '“Rough week. Fine. Start with the small one. I’ll wait.”'; const q=Q.find(x=>!x.done); if (!q) return Q.length?'“All three? Already? …That wasn’t the deal.”':'“No goals? Then what exactly are we fighting about?”'; const L=Q5_SAY[B.k]||Q5_SAY.mind; return L[hashN(B.w+'say')%L.length].replace('{g}',()=>q5Short(q.text,42)); }
+function q5Row(q){ return `<button class="q5-r ${q.done?'ok':''}" onclick="q5Go()"><i>${f3Ico('shield',q.done?'#3f8a5a':'#8fb8ff',22)}</i><span><b>${esc(q5Short(q.text,60))}</b><em>${q.done?'Shield broken':q.n!=null?`${Math.min(q.t,Math.floor(q.n*10)/10)} of ${q.t}`:'Finish it to break this shield'}</em></span></button>`; }
+function q5Go(){ document.getElementById('q5')?.remove(); try { fightEnd(); } catch(e){} curWeek=THIS_WEEK; go('week'); }
+
+/* ---------- the callout: full screen, once a week before the first fight, and any time from the Arena ---------- */
+function calloutOpen(then){ const B=wkBoss(); if (B.none||!q5On(B.w)) return toast('The first callout is on Monday'); document.getElementById('q5')?.remove(); const Q=q5Quests(B.w), R=R_(), left=Q.filter(q=>!q.done).length, fr=(PXW[ONE_SEA(+THIS_Q.slice(-1))[2]]||{}).src, src=bigStill(B.k);
+  if (R.q5[B.w]&&!R.q5[B.w].seen){ R.q5[B.w].seen=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); }
+  const el=document.createElement('div'); el.id='q5'; el.className='modal q5'; el.setAttribute('role','dialog'); el.setAttribute('aria-label',`${B.n} calls you out`);
+  el.innerHTML=`<div class="q5-in"><div class="q5-top" style="${fr?`background-image:url(${fr})`:''}">${src?`<img src="${src}" alt="">`:''}<button class="q5-x" onclick="this.closest('#q5').remove()" aria-label="Close">✕</button></div>
+    <small>${B.dead?'BEATEN':'YOU’VE BEEN CALLED OUT'}</small><h2>${esc(B.n)}</h2><p class="q5-say">${esc(B.dead?vPick(B,'fall'):q5Line(B,Q))}</p>
+    ${Q.length?`<div class="q5-h"><b>YOUR QUESTS</b><span>${Q.length-left} of ${Q.length} done</span></div>${Q.map(q5Row).join('')}<p class="q5-n">${left?`Every shield still up takes ${Math.round(RULES.shieldPct*100)}% off your hits. Finish the goal and it breaks.`:'No shields left. Your cards land in full.'}</p>`:`<p class="q5-n">Set up to three goals for this week. Each one becomes a quest, and finishing it weakens him.</p><button class="btn ghost" onclick="q5Go()">SET MY GOALS</button>`}
+    <div class="q5-w"><span>BEAT HIM</span><b>+${B.bounty} XP</b><b>+1 ${esc(st5Name(B.st))}</b><b>Chest</b></div>
+    <button class="btn q5-f">${B.dead||B.turned?'BACK':'FIGHT'}</button></div>`;
+  document.body.appendChild(el); el.querySelector('.q5-f').onclick=()=>{ el.remove(); if (!B.dead&&!B.turned) (typeof then==='function'?then:vsFight)(); }; }
+const _vsFight5=vsFight;
+vsFight=function(){ try { const w=THIS_WEEK, X=(R_().q5||{})[w]; if (q5On(w)&&X&&!X.seen&&!window.__noIntro&&!(navigator.webdriver&&!window.__vTest)) return calloutOpen(_vsFight5); } catch(e){} return _vsFight5(); };
+
+/* ---------- the Arena: this week's quests sit right under the boss ---------- */
+function vArena(){ const w=THIS_WEEK, Q=q5Quests(w), B=(()=>{ try { return wkBoss(); } catch(e){ return {none:1}; } })(); return (q5On(w)&&!B.none?`<div class="q5-a sec"><div class="q5-h"><b>THIS WEEK’S QUESTS</b><button onclick="calloutOpen()">CALLOUT</button></div>${Q.length?Q.map(q5Row).join(''):`<p class="q5-n">No goals set for this week.</p><button class="btn ghost" onclick="q5Go()">SET MY GOALS</button>`}</div>`:'')+chDoor(); }
+
+/* ---------- in the fight: his shields under the health bar, and the crack when one breaks ---------- */
+function q5Fight(B,el){ if (B.fin||!q5On(B.w)||B.dead) return; const Q=q5Quests(B.w); if (!Q.length) return; const up=q5Up(B.w,(B.n3||{})[TODAY]), X=R_().q5[B.w]||{}, was=X.shown==null?Q.length:Math.min(X.shown,Q.length);
+  const d=document.createElement('div'); d.className='q5-s'; d.setAttribute('aria-label',`${up} of ${Q.length} shields up`); d.innerHTML=Q.map((_,i)=>`<i class="${i<up?'':'out'} ${i>=up&&i<was?'crk':''}">${f3Ico('shield',i<up?'#8fb8ff':'#4a4058',18)}</i>`).join('')+`<b>${up?`−${Math.round(up*RULES.shieldPct*100)}% hits`:'No shields'}</b>`; el.querySelector('.f3s').appendChild(d);
+  if (up<was&&!B.turned){ const n=was-up; setTimeout(()=>vCut(B,n===1?'A SHIELD BREAKS':`${n} SHIELDS BREAK`,up?'“That goal was mine to keep.”':'“That was my last one. …Hello.”'),500); } if (X.shown!==up){ X.shown=up; R_().q5[B.w]=X; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); } }
+const _f3Mount5=f3Mount;
+f3Mount=function(B){ const r=_f3Mount5(B); try { if (F3&&F3.el) q5Fight(B,F3.el); } catch(e){} return r; };
+
+/* ---------- the stats on your character sheet ---------- */
+function st5Html(){ const A=st5All(), mx=Math.max(10,...A.map(s=>s.pts)); return `<div class="st5"><div class="q5-h"><b>STATS</b><span>only real days raise them</span></div>${csRadar(A.map(s=>({n:s.k,v:Math.round(s.pts/mx*100),c:s.c})))}
+  <div class="st5-g">${A.map(s=>`<button class="cs-s5" style="--c:${s.c}" onclick="toast('${s.n}: ${s.days} day${s.days===1?'':'s'} of ${s.src}${s.won?`, ${s.won} villain${s.won===1?'':'s'} beaten`:''}. Next point in ${s.need} day${s.need===1?'':'s'}.')"><b>${s.n}</b><span class="num">${s.pts}</span><i><u style="width:${Math.round(s.part*100)}%"></u></i><em>${s.b?`+${s.b} on every ${s.n} card`:`+1 on its cards at ${RULES.statStep}`}</em></button>`).join('')}</div></div>`; }
 (function(){ let RX=null; const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','CANVAS','svg','text','NOSCRIPT','CODE','PRE']);
   const build=()=>{ const keys=Object.keys(PXE); if (!keys.length) return null; keys.sort((a,b)=>b.length-a.length); return new RegExp(keys.map(k=>[...k].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\uFE0F?')+'\\uFE0F?').join('|'),'gu'); };
   const fix=root=>{ if (!RX) RX=build(); if (!RX) return; const w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode:n=>{ const p=n.parentNode; if (!p||SKIP.has(p.nodeName)||p.closest&&p.closest('svg,[contenteditable],.no-pxe')) return NodeFilter.FILTER_REJECT; RX.lastIndex=0; return RX.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP; } });

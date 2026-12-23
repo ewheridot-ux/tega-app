@@ -113,3 +113,9 @@ Moved to `docs/rulebook.md` (b446). That page is the only one that counts; secti
 - Bank/sync warning chip and the auto-log line left Today.
 - Bestiary field guide (all 6 villains, unmet as silhouettes); tap-to-name chapter / tap-to-write vision; empty Year goals offers suggestions.
 - Options are shown as real screenshots, never text descriptions.
+
+## b450 the week is a quest line; stats are back (Dec 23)
+- The user turned down replacing the villains with last year's you: "I still want bosses and quest aspect to it", then "keep the same card fighting concept as before and stats as well and bosses". This replaces the Dec 16 "no stats" decision.
+- Shape of the year: dailies and Top 3 are cards; weekly goals are the quests that break the weekly villain's shields; season goals lead to the season boss; last year's you is the final boss in December.
+- Built: callout, shields, stats (353-callout.js). Next: the season quest line (each finished step removes one of the boss's powers), area side quests, villains joining your corner in December.
+- An escaped villain still comes back 15% easier, not stronger: two lost weeks in a row must not snowball.
