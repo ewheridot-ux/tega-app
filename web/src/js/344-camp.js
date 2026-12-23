@@ -85,7 +85,7 @@ const CAMP=(()=>{
     // the Keeper, by the fire: a road to choose or a new chapter waiting
     try { const K=window.PXK||{}, src=K.st_keeper_idle||K.st_keeper; if (src){ const im=await load(src), n=Math.max(1,Math.round(im.width/im.height)), fw=im.width/n, f=document.createElement('canvas'); f.width=fw; f.height=im.height; f.getContext('2d').drawImage(im,0,0,fw,im.height,0,0,fw,im.height);
       const L=lit(f), due=storyDue(), kc=document.createElement('canvas'); kc.width=L.width; kc.height=L.height; kc.getContext('2d').drawImage(L,0,0); kc.className='z-keep'+(due?' due':''); kc.style.cssText=`position:absolute;left:236px;top:${(372-L.height*2.2)|0}px;width:${L.width*2.2}px;height:${L.height*2.2}px;image-rendering:pixelated`;
-      kc.setAttribute('role','button'); kc.setAttribute('aria-label',due==='pick'?'The Keeper: choose your road for the year':due==='chapter'?'The Keeper: a new chapter':'The Keeper: your story'); kc.onclick=()=>storyOpen(); me.appendChild(kc);
+      kc.setAttribute('role','button'); kc.setAttribute('aria-label',due==='pick'?'Mott: choose where you’ll lodge this year':due==='chapter'?'Mott: a new chapter':due==='scene'?'Mott: the next scene':'Mott: your notebook'); kc.onclick=()=>storyOpen(); me.appendChild(kc);
       if (due){ const b=cv(10,10), q=b.getContext('2d'); btn(q,0,0,10,10,'#e8344c',2); t3(q,'!',4,2,'#fff'); place(b,124,(372-L.height*2.2)/S-8|0,'z-keepb').onclick=()=>storyOpen(); } } } catch(e){}
     // top bar: level, name + XP, gold, quick add, settings
     const top=cv(187,24), t=top.getContext('2d');
@@ -131,4 +131,4 @@ function vArena(){ return ''; }   // b445: the Arena is its painted scene (351-o
 function vMap(){ const rows=Object.entries(AREA_VIEW).map(([v,k])=>{ const A=areaOn(k)&&areaInfo(k); if (!A) return ''; return `<button class="mp-t" style="--c:${A.c}" onclick="go('${v}')" aria-label="${esc(A.n)}, level ${A.lvl}"><b>${esc(A.n)}</b><span>LV ${A.lvl}${A.rank?` · ${esc(A.rank)}`:''}</span><u style="width:${A.toNext>0?Math.round((1-A.toNext/Math.max(1,(AREA_STEPS[A.lvl]||1)-(AREA_STEPS[A.lvl-1]||0)))*100):100}%"></u></button>`; }).join('');
   return `<div class="pl-h sec"><h1>All areas</h1><span>Tap a flag on the map, or an area here</span></div><div class="mp-g sec">${rows}</div>`; }
 function vMarket(){ return `<div class="mk-in sec">${shopBody()}</div>`; }
-function vHall(){ return `<button class="btn ghost sm sec" style="width:100%;justify-content:center" onclick="hallOpen()">🏳 Banners of retired cards</button><div class="hl-in sec">${trophiesBody()}</div>`; }
+function vHall(){ return `<button class="btn sec" style="width:100%;justify-content:center" onclick="notebookOpen()">Notebook</button><button class="btn ghost sm sec" style="width:100%;justify-content:center" onclick="hallOpen()">🏳 Banners of retired cards</button><div class="hl-in sec">${trophiesBody()}</div>`; }

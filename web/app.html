@@ -5382,6 +5382,12 @@ html body .bt.big .bt-int{top:calc(env(safe-area-inset-top) + 122px)!important}
 @layer override{#f3 .c4 .btc-d{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;gap:0!important;padding:6px 1px 1px!important;overflow:hidden!important}
 #f3 .c4 .nm4{display:block!important;font-size:12.5px!important;line-height:.95!important;color:#2a1424!important;text-align:center!important;text-shadow:none!important;overflow-wrap:anywhere!important}
 #f3 .c4 .fx4{display:flex!important;align-items:center!important;justify-content:center!important;position:static!important;transform:none!important}#f3 .c4 .fx4 em{font-size:11px!important;color:#a8343c!important;margin-right:3px!important;white-space:nowrap}}
+/* b448: scenes and the notebook */
+#story5 .z-narr{color:#c9b8ee!important}
+#story5 .z-ask{position:absolute;left:8px;right:8px;bottom:20px;width:374px;display:flex;flex-direction:column;gap:8px}
+#story5 .z-ask button{min-height:48px;padding:8px 14px 11px;text-align:left;font:19px/1.1 'Jersey 15',monospace;color:#fff;background:#4a3466;border:2px solid #0b0710;box-shadow:inset 0 2px 0 #6a4f8c,inset 0 -4px 0 #2c1d40}
+.nbk{display:flex;flex-direction:column;gap:12px}.nbk-l{margin:0;font-size:18px}.nbk-l b{font-size:26px;color:#ffbe3a}.nbk-w{margin:0;font-size:16px;color:#cdbbe6}
+.nbk-n{margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:9px;font-size:16px;line-height:1.25}.nbk-r{display:flex;flex-direction:column;gap:6px}.nbk-r .btn{justify-content:flex-start}
 </style>
 
 <div class="app" id="app"></div>
@@ -5395,7 +5401,7 @@ html body .bt.big .bt-int{top:calc(env(safe-area-inset-top) + 122px)!important}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, fresh:TODAY, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:[], review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'read',name:'Read',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'expense',name:'Log spend',icon:'💰'}], habitsV:1, weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b447';
+const BUILD='b448';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -8654,7 +8660,7 @@ function sbPage(q,Q,rows,el,lastWeek){ const n=+q.slice(-1), SB=seasonBoss(q), W
     <div class="sb-pass td1" data-i="${i0}">${W.map((w,j)=>{ const k=S0[j]; return `<button class="sb-t ${k}" onclick="curWeek='${w}';go('week')" ${k==='fut'?'disabled':''} aria-label="Week ${+w.split('-W')[1]}: ${k}"><span class="sb-b">${chest(k)?`<img src="${chest(k)}" alt="">`:''}${k==='won'?'<i>✓</i>':k==='esc'?'<i>✕</i>':''}</span><b>W${+w.split('-W')[1]}</b></button>`; }).join('')}<button class="sb-t boss" onclick="seasonFight('${q}')" aria-label="Season finale"><span class="sb-b">☠</span><b>FINAL</b></button></div>`;
   const nB=rows.filter(r=>r.st==='behind'||r.st==='well behind').length;
   const obj=rows.length?rows.map(r=>sbObj(r,el,`plOpen('q','${q}')`)).join('')
-    :S.fresh?`<button class="wb-empty td1" onclick="setupGoal()">No goals yet — set one with the Keeper ›</button>`:`<button class="wb-empty td1" onclick="openOkrSug('${q}')">No objectives yet — see suggestions ›</button>`;
+    :S.fresh?`<button class="wb-empty td1" onclick="setupGoal()">No goals yet — set one with Mott ›</button>`:`<button class="wb-empty td1" onclick="openOkrSug('${q}')">No objectives yet — see suggestions ›</button>`;
   return `${nav}${boss}${pass}<div class="wb-lab td1"><b>OBJECTIVES</b><span>${nB?`${nB} need a push`:'all on pace'}</span><button class="wb-ed" onclick="plOpen('q','${q}')">EDIT</button></div>${obj}
     <div class="pb-pls">${q>=THIS_Q?pbPlaque('PLAN NEXT SEASON',nq,`openOkrSug('${nq}')`):''}${pbPlaque(`SEASON CLOSE${rv.closed?' ✓':''}`, rv.closed?'relive it':lastWeek?'open now':nice(addDays(qe,-3)), `openQClose('${q}')`)}</div>`; }
 function sbScroll(){ try { const p=document.querySelector('#view .sb-pass'); if (!p) return; const t=p.children[+p.dataset.i||0]; if (t) p.scrollLeft=Math.max(0,t.offsetLeft-p.clientWidth/2+t.offsetWidth/2); } catch(e){} }
@@ -15750,7 +15756,7 @@ function titleWear(i){ const t=(titlesAll().filter(x=>x[2])[i]||[])[0]; if (!t) 
 
 /* b388→b390: THE LEVEL ROAD — a full-screen journey: you, your level, the next unlock as a showcase card, then the road of every unlock.
    Nothing you already use is ever locked; features not built yet show as silhouettes marked COMING. */
-const LV_ROAD=[[1,'The whole game',1,'b:home','Today, Week, Season, Year, 5-Year, Sunday review'],[5,'Blue card frame',1,'f:R','Your portrait and cards wear blue'],[5,'Relic: Spare Ember',1,'r:rl_ember','One missed day a week keeps your streak'],[8,'Card backs + card art',1,'p:cardback','Shop › Looks: a new pair every season'],[9,'Rest-day fishing',0,'e:🎣','A calm mini-game for rest days'],[10,'Relic: Twin Lanterns',1,'r:rl_twin','Two cards of the same type count as a pair'],[14,'A pet',0,'e:🐾','Grows with your streak'],[15,'Purple card frame',1,'f:E','Your portrait and cards wear purple'],[15,'Relic: Keeper Lamp',1,'r:rl_lamp','See tomorrow’s move too'],[30,'Gold card frame',1,'f:L','The legendary frame'],[50,'Legend',1,'p:trophy','Max level']];   /* b446: hand slots, classes and gear effects are out of the rules; the relics that really open at these levels are in */
+const LV_ROAD=[[1,'The whole game',1,'b:home','Today, Week, Season, Year, 5-Year, Sunday review'],[5,'Blue card frame',1,'f:R','Your portrait and cards wear blue'],[5,'Relic: Spare Ember',1,'r:rl_ember','One missed day a week keeps your streak'],[8,'Card backs + card art',1,'p:cardback','Shop › Looks: a new pair every season'],[9,'Rest-day fishing',0,'e:🎣','A calm mini-game for rest days'],[10,'Relic: Twin Lanterns',1,'r:rl_twin','Two cards of the same type count as a pair'],[14,'A pet',0,'e:🐾','Grows with your streak'],[15,'Purple card frame',1,'f:E','Your portrait and cards wear purple'],[15,'Relic: Mott’s Lamp',1,'r:rl_lamp','See tomorrow’s move too'],[30,'Gold card frame',1,'f:L','The legendary frame'],[50,'Legend',1,'p:trophy','Max level']];   /* b446: hand slots, classes and gear effects are out of the rules; the relics that really open at these levels are in */
 function lrArt(a){ const [t,k]=a.split(':'); if (t==='b') return `<img src="${bldSrc(k)}" alt="">`; if (t==='p') return PXW[k]?`<img src="${PXW[k].src}" alt="">`:''; if (t==='e') return `<b class="lr-e">${k}</b>`; if (t==='r') return (window.PXC||{})[k]?`<img src="${PXC[k]}" alt="">`:'';
   if (t==='f') return PXW['card2_'+k]?`<img class="lr-fr" src="${PXW['card2_'+k].src}" alt="">`:''; return ''; }
 function levelRoadOpen(){ const xp=computeXP(), lv=levelFor(xp), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:clamp((xp-lo)/Math.max(1,hi-lo),0,1), segs=Math.round(pct*20);
@@ -17190,7 +17196,7 @@ const CAMP=(()=>{
     // the Keeper, by the fire: a road to choose or a new chapter waiting
     try { const K=window.PXK||{}, src=K.st_keeper_idle||K.st_keeper; if (src){ const im=await load(src), n=Math.max(1,Math.round(im.width/im.height)), fw=im.width/n, f=document.createElement('canvas'); f.width=fw; f.height=im.height; f.getContext('2d').drawImage(im,0,0,fw,im.height,0,0,fw,im.height);
       const L=lit(f), due=storyDue(), kc=document.createElement('canvas'); kc.width=L.width; kc.height=L.height; kc.getContext('2d').drawImage(L,0,0); kc.className='z-keep'+(due?' due':''); kc.style.cssText=`position:absolute;left:236px;top:${(372-L.height*2.2)|0}px;width:${L.width*2.2}px;height:${L.height*2.2}px;image-rendering:pixelated`;
-      kc.setAttribute('role','button'); kc.setAttribute('aria-label',due==='pick'?'The Keeper: choose your road for the year':due==='chapter'?'The Keeper: a new chapter':'The Keeper: your story'); kc.onclick=()=>storyOpen(); me.appendChild(kc);
+      kc.setAttribute('role','button'); kc.setAttribute('aria-label',due==='pick'?'Mott: choose where you’ll lodge this year':due==='chapter'?'Mott: a new chapter':due==='scene'?'Mott: the next scene':'Mott: your notebook'); kc.onclick=()=>storyOpen(); me.appendChild(kc);
       if (due){ const b=cv(10,10), q=b.getContext('2d'); btn(q,0,0,10,10,'#e8344c',2); t3(q,'!',4,2,'#fff'); place(b,124,(372-L.height*2.2)/S-8|0,'z-keepb').onclick=()=>storyOpen(); } } } catch(e){}
     // top bar: level, name + XP, gold, quick add, settings
     const top=cv(187,24), t=top.getContext('2d');
@@ -17236,7 +17242,7 @@ function vArena(){ return ''; }   // b445: the Arena is its painted scene (351-o
 function vMap(){ const rows=Object.entries(AREA_VIEW).map(([v,k])=>{ const A=areaOn(k)&&areaInfo(k); if (!A) return ''; return `<button class="mp-t" style="--c:${A.c}" onclick="go('${v}')" aria-label="${esc(A.n)}, level ${A.lvl}"><b>${esc(A.n)}</b><span>LV ${A.lvl}${A.rank?` · ${esc(A.rank)}`:''}</span><u style="width:${A.toNext>0?Math.round((1-A.toNext/Math.max(1,(AREA_STEPS[A.lvl]||1)-(AREA_STEPS[A.lvl-1]||0)))*100):100}%"></u></button>`; }).join('');
   return `<div class="pl-h sec"><h1>All areas</h1><span>Tap a flag on the map, or an area here</span></div><div class="mp-g sec">${rows}</div>`; }
 function vMarket(){ return `<div class="mk-in sec">${shopBody()}</div>`; }
-function vHall(){ return `<button class="btn ghost sm sec" style="width:100%;justify-content:center" onclick="hallOpen()">🏳 Banners of retired cards</button><div class="hl-in sec">${trophiesBody()}</div>`; }
+function vHall(){ return `<button class="btn sec" style="width:100%;justify-content:center" onclick="notebookOpen()">Notebook</button><button class="btn ghost sm sec" style="width:100%;justify-content:center" onclick="hallOpen()">🏳 Banners of retired cards</button><div class="hl-in sec">${trophiesBody()}</div>`; }
 /* ===================== b422: redesign stage 3 — Sunday deck-building and relics.
    Your deck is the kinds of action you've logged in the last 4 weeks (up to 12). Each Sunday (or the Monday after) you make ONE change:
    add a new card (it becomes a daily on Camp), upgrade a card (+15% from next week, up to 3 times) or retire one (it stops being a fight card
@@ -17281,7 +17287,7 @@ const RLX=[
   {id:'seal', n:'Ledger Seal', t:'Money cards stop any intent', src:'Beat the Harvest boss', ic:'rl_seal', q:4},
   {id:'ember', n:'Spare Ember', t:'One missed day a week keeps your streak', src:'Reach LV 5', ic:'rl_ember', lv:5},
   {id:'twin', n:'Twin Lanterns', t:'Two cards of the same type count as a pair', src:'Reach LV 10', ic:'rl_twin', lv:10},
-  {id:'lamp', n:'Keeper Lamp', t:'See tomorrow’s intent too', src:'Reach LV 15', ic:'rl_lamp', lv:15}];
+  {id:'lamp', n:'Mott’s Lamp', t:'See tomorrow’s intent too', src:'Reach LV 15', ic:'rl_lamp', lv:15}];
 function rl2From(){ const R=R_(); return (R.rl2From ||= addDays(TODAY,1)); }
 function localDay(t){ return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); }
 function rl3(){ const R=R_(); return (R.rl3 ||= {eq:null, wk:{}, road:[]}); }
@@ -17452,7 +17458,7 @@ function areaMount(){ try { MAPZ.mountArea(); } catch(e){ console.warn('area', e
 let paleOpen=false;
 function paleLit(){ return Object.keys(R_().sboss||{}).sort().slice(0,12); }
 function paleHtml(){ const n=paleLit().length;
-  return `<div class="camp palez${paleOpen?' open':''}" id="palez"><button class="pale-h" aria-expanded="${paleOpen}" aria-controls="palez" onclick="paleToggle()">${paleOpen?'▲ THE PALE':'▼ PALE'} · ${n}/12</button>${paleOpen?'<canvas class="pale-c" width="195" height="150" role="img" aria-label="The Pale: a road of twelve lantern posts to the Unlit Door, '+n+' lit"></canvas>':''}</div>`; }
+  return `<div class="camp palez${paleOpen?' open':''}" id="palez"><button class="pale-h" aria-expanded="${paleOpen}" aria-controls="palez" onclick="paleToggle()">${paleOpen?'▲ OVER THE WALL':'▼ THE WALL'} · ${n}/12</button>${paleOpen?'<canvas class="pale-c" width="195" height="150" role="img" aria-label="Over the wall: twelve lamp posts to a white door, '+n+' lit"></canvas>':''}</div>`; }
 function paleToggle(){ paleOpen=!paleOpen; const w=document.getElementById('palez'); if (!w) return; w.outerHTML=paleHtml(); if (paleOpen){ paleDraw(); scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); } }
 const palePts=()=>Array.from({length:12},(_,i)=>{ const t=(i+1)/13; return [97+52*Math.sin(t*5.6)*(1-t*.35), 142-t*116]; });
 function paleDraw(){ const c=document.querySelector('#palez .pale-c'); if (!c) return; const g=c.getContext('2d'), lit=paleLit(), n=lit.length, P=palePts();
@@ -17513,15 +17519,15 @@ const STORYX = (() => {
   const text = (x, y, w, s, size = 19, col = '#f4ead8', cls = 'z-txt') => { const d = document.createElement('div'); d.textContent = s; d.style.cssText = `position:absolute;left:${x * S}px;top:${y * S}px;width:${w * S}px;font:${size}px/1.05 'Jersey 15',monospace;color:${col};text-shadow:2px 2px 0 #0b0710;letter-spacing:.3px`; d.className = cls; el.appendChild(d); return d; };
   // dialogue box: portrait, name tag, words
   async function dlg(y, h, name, words, por) { const c = cv(187, h), g = c.getContext('2d'); panel(g, 0, 6, 187, h - 6);
-    btn(g, 6, 0, w5(name) + 12, 13, GOLD, 2); t5(g, name, 12, 3, '#fff', OUT);
+    if (name) { btn(g, 6, 0, w5(name) + 12, 13, GOLD, 2); t5(g, name, 12, 3, '#fff', OUT); }
     if (por) { btn(g, 6, 15, 46, 46, '#14304a', 2); const im = await load(por), face = por === A.keeper_face, cw = face ? im.width : im.width * .62, ch = face ? im.height : im.height * .5; g.imageSmoothingEnabled = false; g.drawImage(im, (im.width - cw) / 2, face ? 0 : im.height * .05, cw, ch, 8, 16, 42, 42); }
     place(c, 4, y, 'z-dlg'); text(por ? 58 : 12, y + 16, por ? 124 : 166, words, 19, '#f4ead8', 'z-say'); return c; }
   const PATHS = [
-    { k:'IRON ROAD', area:'BODY', art:'p_iron', ic:'ic_swords', col:'#b8641e', hook:'Light the Arena again, one session at a time.' },
-    { k:'ARCHIVE', area:'MIND', art:'p_archive', ic:'ic_scroll', col:'#1f6f96', hook:'Relight the Tower before its books go blank.' },
-    { k:'VAULT', area:'MONEY', art:'p_vault', ic:'ic_coin', col:'#2a8650', hook:'Find the Leak draining the Gilt Ward.' },
-    { k:'GARDEN STAGE', area:'CRAFT', art:'p_garden', ic:'ic_star', col:'#8a3a8a', hook:'Open the fountain festival with your own work.' },
-    { k:'LIT CITY', area:'WORK', art:'p_city', ic:'ic_banner', col:'#a8343c', hook:'Put your name back on the city gate.' } ];
+    { k:'IRON ROAD', area:'BODY', art:'p_iron', ic:'ic_swords', col:'#b8641e', hook:'Otis Bell has a spare room. Cold floors, and he sings.' },
+    { k:'ARCHIVE', area:'MIND', art:'p_archive', ic:'ic_scroll', col:'#1f6f96', hook:'The Spire. An owl runs it. He keeps meaning to tidy up.' },
+    { k:'VAULT', area:'MONEY', art:'p_vault', ic:'ic_coin', col:'#2a8650', hook:'Constance Pike. Warm, spotless, and itemised.' },
+    { k:'GARDEN STAGE', area:'CRAFT', art:'p_garden', ic:'ic_star', col:'#8a3a8a', hook:'Birdie Tibbs. You will never be bored. You will never sleep.' },
+    { k:'LIT CITY', area:'WORK', art:'p_city', ic:'ic_banner', col:'#a8343c', hook:'Dulcie Marsh, top floor. She shouts, but she is fair.' } ];
   let SUG = 0;
   // header shared by the pick screens
   function title(y, a, b) { const c = cv(195, 30), g = c.getContext('2d'); t5(g, a, (195 - w5(a)) / 2 | 0, 2, '#ffe08a', OUT); t3(g, b, (195 - w3(b)) / 2 | 0, 16, '#e8d8f8', OUT); place(c, 0, y, 'z-title'); }
@@ -17560,19 +17566,19 @@ const STORYX = (() => {
     title(30, 'A NEW YEAR', 'TAP A ROAD');
     for (let k = 0; k < 5; k++) { const c = flag(k, k === i); place(c, +c.dataset.x, SPOTS[k][1], 'z-flag' + (anim ? ' z-pop' : '') + (k === i ? ' z-on' : '')); if (anim) c.style.animationDelay = (.5 + k * .14) + 's'; c.onclick = () => selectB(k); c.setAttribute('role', 'button'); c.setAttribute('aria-label', PATHS[k].k + ', ' + PATHS[k].area); B.flags.push(c); }
     B.keeper = await keeper(70, 178, 2);
-    const say = i < 0 ? 'Every road is lit a little. Tap one to hear where it leads.' : `${PATHS[i].k}: ${PATHS[i].hook}${i === SUG ? ' You lit this one most last year.' : ''}`;
-    B.dlg = await dlg(270, 70, 'KEEPER', anim ? '' : say, A.keeper_face || A.keeper); B.say = el.querySelector('.z-say');
+    const say = i < 0 ? 'Pick where you will lodge this year. You will be doing most of your lamps there.' : `${PATHS[i].k}: ${PATHS[i].hook}${i === SUG ? ' You were there most last year.' : ''}`;
+    B.dlg = await dlg(270, 70, 'MOTT', anim ? '' : say, A.keeper_face || A.keeper); B.say = el.querySelector('.z-say');
     B.go = place(goBtn(i >= 0), 4, 344, 'z-go'); B.go.onclick = goClick;
     if (anim) { B.dlg.classList.add('z-up'); B.say.style.opacity = 0; await sleep(1400); B.say.style.opacity = 1; await type(B.say, say); } }
   async function selectB(i) { if (B.look) return; B.sel = i; B.flags.forEach((c, k) => { const n = flag(k, k === i); n.style.cssText = c.style.cssText; n.style.animationDelay = ''; n.className = 'z-flag' + (k === i ? ' z-on z-hit' : ''); n.onclick = () => selectB(k); c.replaceWith(n); B.flags[k] = n; });
     const g = goBtn(true); g.style.cssText = B.go.style.cssText; g.className = 'z-go'; g.onclick = goClick; B.go.replaceWith(g); B.go = g;
-    await type(B.say, `${PATHS[i].k}: ${PATHS[i].hook}${i === SUG ? ' You lit this one most last year.' : ''}`); }
+    await type(B.say, `${PATHS[i].k}: ${PATHS[i].hook}${i === SUG ? ' You were there most last year.' : ''}`); }
   function goClick(e) { const x = e.offsetX / S; if (B.sel < 0) return; if (x < 93) lookB(B.sel); else if (window.storyWalk) storyWalk(B.sel); }
   async function lookB(i) { const P = PATHS[i], c = cv(181, 200), g = c.getContext('2d'); panel(g, 0, 0, 181, 200, shade(P.col, .45));
     px(g, 7, 7, 167, 126, OUT); g.drawImage(await fit(A[P.art], 165, 124), 8, 8); g.drawImage(await load(A[P.ic]), 0, 0, 32, 32, 8, 137, 22, 22); t5(g, P.k, 34, 139, '#fff', OUT); t3(g, 'YOUR ' + P.area + ' AREA', 34, 150, '#ffe0c0');
     btn(g, 150, 3, 26, 14, '#4a3466', 2); t3(g, 'BACK', 155, 7, '#fff');
     const sh = document.createElement('div'); sh.className = 'z-shade'; el.appendChild(sh); B.look = place(c, 7, 70, 'z-look'); B.shade = sh; B.look.onclick = stCloseLook; sh.onclick = stCloseLook;
-    B.lookTxt = text(16, 236, 164, PATHS[i].hook + ' Your ' + PATHS[i].area.toLowerCase() + ' area leads the story this year.', 18); B.lookTxt.classList.add('z-look-t'); }
+    B.lookTxt = text(16, 236, 164, PATHS[i].hook + ' Your ' + PATHS[i].area.toLowerCase() + ' area leads the year.', 18); B.lookTxt.classList.add('z-look-t'); }
   async function stCloseLook() { if (!B.look) return; const L = B.look; B.look = null; L.classList.add('z-out'); B.lookTxt.remove(); await sleep(250); L.remove(); B.shade.remove(); }
   async function walkB() { B.go.classList.add('z-press'); await sleep(260); B.go.classList.remove('z-press');
     el.querySelectorAll('.z-flag,.z-dlg,.z-say,.z-go,.z-title,.z-fx').forEach(n => n.classList.add('z-away'));
@@ -17584,17 +17590,17 @@ const STORYX = (() => {
     await bg(A.chbg || A.frost, 0, [[0, '#0b0710c0'], [.12, '#0b071000'], [.62, '#0b071000'], [.74, '#0b0710c0'], [1, '#0b0710']]);
     if (anim) fx('snow', 20, 280);
     const fg = await load(A.chfoe || A.fog2 || A.fog); const fc = document.createElement('canvas'); fc.width = fg.width; fc.height = fg.height; fc.getContext('2d').drawImage(fg, 0, 0); fc.style.cssText = `position:absolute;left:${108 * S}px;top:${142 * S}px;width:${fg.width * 2.4}px;height:${fg.height * 2.4}px;image-rendering:pixelated`; fc.className = 'z-fog' + (anim ? ' z-drift' : ''); el.appendChild(fc);
-    const c = cv(195, 36), g = c.getContext('2d'); const CH = A.ch || {}; t3(g, CH.book || 'BOOK ONE', (195 - w3(CH.book || 'BOOK ONE')) / 2 | 0, 4, '#c8d8f0', OUT); const a = CH.title || 'EMBERS'; g.save(); g.scale(2, 2); t5(g, a, (97 - w5(a)) / 2 | 0, 7, '#ffe08a', OUT); g.restore(); place(c, 0, 34, 'z-title' + (anim ? ' z-drop' : ''));
+    const c = cv(195, 36), g = c.getContext('2d'); const CH = A.ch || {}; t3(g, CH.book || 'BOOK ONE', (195 - w3(CH.book || 'BOOK ONE')) / 2 | 0, 4, '#c8d8f0', OUT); const a = CH.title || 'THE ROTA'; g.save(); g.scale(2, 2); t5(g, a, (97 - w5(a)) / 2 | 0, 7, '#ffe08a', OUT); g.restore(); place(c, 0, 34, 'z-title' + (anim ? ' z-drop' : ''));
     const r = cv(195, 20), q = r.getContext('2d'); btn(q, 40, 0, 115, 18, '#3a7ab0', 3); const t = CH.chapter || 'CHAPTER 1: FROST'; t5(q, t, (195 - w5(t)) / 2 | 0, 4, '#fff', OUT); place(r, 0, 74, 'z-rib' + (anim ? ' z-slide' : ''));
-    const say = CH.say || 'The first cold has reached the Iron Quarter. Something in the fog feeds on empty streets.';
-    const d = await dlg(290, 70, 'KEEPER', anim ? '' : say, A.keeper_face || A.keeper); const sy = el.querySelector('.z-say');
+    const say = CH.say || 'Mind the step. It has been like that since spring.';
+    const d = await dlg(290, 70, 'MOTT', anim ? '' : say, A.keeper_face || A.keeper); const sy = el.querySelector('.z-say');
     const tp = text(4, 364, 187, 'TAP TO CONTINUE', 15, '#9a8ab8', 'z-tap'); tp.style.textAlign = 'center';
     if (anim) { d.style.opacity = 0; tp.style.opacity = 0; await sleep(2600); d.style.opacity = 1; d.classList.add('z-up'); await sleep(300); await type(sy, say); await sleep(300); tp.style.opacity = 1; tp.classList.add('z-blink'); } }
 
   // b433: the opening — the Story Bible's first five minutes. One tap a beat, ✕ skips; logging inside it is a real log.
   const clear = () => el.querySelectorAll(':scope > :not(.st-x)').forEach(n => n.remove());
-  const tapWait = () => new Promise(r => { const f = e => { if (e.target.closest('.st-x,.z-choice')) return; el.removeEventListener('click', f); r(); }; el.addEventListener('click', f); });
-  async function say(name, words, y) { el.querySelectorAll('.z-dlg,.z-say,.z-tap').forEach(n => n.remove()); const d = await dlg(y, 70, name, '', A.keeper_face || A.keeper); d.classList.add('z-up'); const sy = el.querySelector('.z-say'), ff = e => { if (e.target.closest('.st-x,.z-choice')) return; typing++; sy.textContent = words; }; el.addEventListener('click', ff); await type(sy, words); el.removeEventListener('click', ff); }
+  const tapWait = () => new Promise(r => { const me = el, f = e => { if (e.target.closest('.st-x,.z-choice')) return; me.removeEventListener('click', f); clearInterval(iv); r(); }, iv = setInterval(() => { if (!me.isConnected) { clearInterval(iv); r(); } }, 400); me.addEventListener('click', f); });
+  async function say(name, words, y, por) { el.querySelectorAll('.z-dlg,.z-say,.z-tap').forEach(n => n.remove()); const d = await dlg(y, 70, name, '', por === undefined ? A.keeper_face || A.keeper : por); d.classList.add('z-up'); const sy = el.querySelector('.z-say'), ff = e => { if (e.target.closest('.st-x,.z-choice')) return; typing++; sy.textContent = words; }; el.addEventListener('click', ff); await type(sy, words); el.removeEventListener('click', ff); }
   const tapHint = y => { const t = text(4, y, 187, 'TAP TO CONTINUE', 15, '#9a8ab8', 'z-tap z-blink'); t.style.textAlign = 'center'; };
   const MAPY = 100;
   async function mapBg(dim) { const c = cv(195, 405), g = c.getContext('2d'); px(g, 0, 0, 195, 405, OUT); if (A.map) g.drawImage(await load(A.map), -3, MAPY);
@@ -17607,29 +17613,43 @@ const STORYX = (() => {
     await tapWait(); t1.remove(); em.classList.add('z-catch'); try { hapHit('light'); } catch (e) {} await sleep(900);
     // 2 · the stranger at the fire
     clear(); await bg(A.camp, 0, [[0, '#0b0710d0'], [.15, '#0b071000'], [.6, '#0b071000'], [.72, '#0b0710c0'], [1, '#0b0710']]); el.querySelector('.z-bg').classList.add('z-fadein');
-    await keeper(70, 178, 2); await sleep(500); await say('???', "You came back. I wasn't sure you would.", 270); tapHint(352); await tapWait();
+    await keeper(70, 178, 2); await sleep(500); await say('???', "You came back. ...No. Sorry. My eyes. You've got her walk.", 270); tapHint(352); await tapWait(); await say('???', "Well, sit down, you're letting the cold in. You'll be the new lamplighter.", 270); tapHint(352); await tapWait();
     // 3 · your first lantern: one real thing becomes your first card
-    clear(); await mapBg(.62); await say('???', 'Tell me one real thing you did today.', 30);
+    clear(); await mapBg(.62); await say('???', "Go on, then. One real thing you did today. It doesn't have to be a good one.", 30);
     const opts = o.todos.map(t => ({ id: t.id, l: String(t.l).toUpperCase().slice(0, 22), area: t.area })).concat([{ id: 'else', l: 'SOMETHING ELSE' }, { id: 'none', l: 'NOTHING YET TODAY' }]);
     const pick = await new Promise(r => opts.forEach((op, i) => { const c = cv(187, 18), q = c.getContext('2d'); btn(q, 0, 0, 187, 17, op.id === 'none' ? '#2a1e40' : i === 0 ? '#ffbe3a' : '#4a3466', 3); t5(q, op.l, 8, 4, '#fff', OUT);
       const n = place(c, 4, 405 - 8 - (opts.length - i) * 20, 'z-choice z-pop'); n.style.animationDelay = (i * .08) + 's'; n.setAttribute('role', 'button'); n.setAttribute('aria-label', op.l); n.onclick = e => { e.stopPropagation(); r(op); }; }));
     el.querySelectorAll('.z-choice').forEach(n => { n.classList.add('z-away'); n.style.pointerEvents = 'none'; setTimeout(() => n.remove(), 350); });
     if (pick.area) { try { await o.log(pick.id); } catch (e) {} const D = o.dist(pick.area); glowAt(D.x, MAPY + D.y, '#ffbe3a', 'z-lit'); try { hapHit('kill'); } catch (e) {} await sleep(400);
-      await say('???', 'There. One street lit. That is how it starts.', 30); }
-    else await say('???', pick.id === 'else' ? "Then go and log it. I'll keep the fire warm." : "Then the first one is still yours to bring. I'll keep the fire warm.", 30);
+      await say('???', "There. That lamp's been out eleven years. Don't make a face, it'll go to your head.", 30); }
+    else await say('???', pick.id === 'else' ? "Go and write it down, then. I'll be here. I'm always here, ask anyone." : "Then we'll sit. It'll still be a lamp tomorrow.", 30);
     tapHint(352); await tapWait();
     // 4 · the dark answers
     el.querySelectorAll('.z-dlg,.z-say,.z-tap').forEach(n => n.remove()); const V = o.eyes, ey = cv(9, 2), yg = ey.getContext('2d'); px(yg, 0, 0, 3, 2, '#ff3a5a'); px(yg, 6, 0, 3, 2, '#ff3a5a'); place(ey, V.x - 4, MAPY + V.y + 4, 'z-eyes');
-    await sleep(900); await say('???', "They've noticed you. Good. That means it's working.", 30); tapHint(352); await tapWait();
+    await sleep(900); await say('???', "Ah. Don't wave at it.", 30); tapHint(352); await tapWait();
     return pick.id; }
-  // 6 · the door at the edge of the map
+  /* b448: a scene — people talking, one tap a line, one choice of two. Resolves true when it reaches the end, false if closed early. */
+  async function sceneA(assets, sc, ready) { A = assets; root(); const me = el; el.classList.add('z-open'); ready && ready(el); const gone = () => !me.isConnected;
+    const stage = async (src, spr, mott) => { el.querySelectorAll(':scope > .z-bg,:scope > .z-keeper,:scope > .z-mentor,:scope > .z-dlg,:scope > .z-say,:scope > .z-tap,:scope > .z-title').forEach(n => n.remove());
+      if (src) { const c = cv(195, 405), g = c.getContext('2d'); px(g, 0, 0, 195, 405, OUT); const im = await load(src), k = Math.max(195 / im.width, 300 / im.height); g.imageSmoothingEnabled = false; g.drawImage(im, (195 - im.width * k) / 2, 0, im.width * k, im.height * k);
+        const vg = g.createLinearGradient(0, 0, 0, 405); [[0, '#0b0710d0'], [.15, '#0b071020'], [.5, '#0b071020'], [.68, '#0b0710d0'], [1, '#0b0710']].forEach(([p, col]) => vg.addColorStop(p, col)); g.fillStyle = vg; g.fillRect(0, 0, 195, 405); if (gone()) return; place(c, 0, 0, 'z-bg z-fadein'); }
+      else { await bg(A.camp, 0, [[0, '#0b0710d0'], [.15, '#0b071000'], [.6, '#0b071000'], [.72, '#0b0710c0'], [1, '#0b0710']]); el.querySelector('.z-bg').classList.add('z-fadein'); }
+      if (gone()) return; title(26, sc.t.toUpperCase().replace(/’/g, "'"), 'SCENE ' + sc.n);
+      if (spr) { const m = spr, h = m.height * 6; m.style.cssText = `position:absolute;left:${195 - m.width * 3}px;top:${524 - h}px;width:${m.width * 6}px;height:${h}px;image-rendering:pixelated`; el.appendChild(m); } else if (mott) await keeper(70, 178, 2); };
+    await stage(A.scbg, sc.sprite, sc.who === 'M'); if (gone()) return false;
+    const line = async ([w, t]) => { if (gone()) return; const n = w === 'N'; await say(n ? '' : sc.name(w), sc.sub(t), 270, n ? null : w === 'M' ? undefined : sc.por(w)); if (gone()) return; el.querySelector('.z-say')?.classList.toggle('z-narr', n); tapHint(352); await tapWait(); };
+    for (const L of sc.l) { if (gone()) return false; if (L.camp) { await stage(null, null, true); continue; } if (!L.c) { await line(L); continue; }
+      el.querySelectorAll('.z-tap').forEach(n => n.remove()); const k = await new Promise(r => { const box = document.createElement('div'); box.className = 'z-choice z-ask'; box.innerHTML = L.c.map((c, i) => `<button type="button" data-i="${i}"></button>`).join(''); [...box.children].forEach((b, i) => { b.textContent = L.c[i][0]; b.onclick = e => { e.stopPropagation(); box.remove(); r(i); }; }); el.appendChild(box); const iv = setInterval(() => { if (gone()) { clearInterval(iv); r(-1); } }, 400); });
+      if (k < 0) return false; for (const x of L.c[k][1]) { if (gone()) return false; await line(x); } }
+    return !gone(); }
+  // 6 · the gate at the edge of the map
   async function doorA(assets) { A = assets; root(); el.classList.add('z-open'); const c = cv(195, 405), g = c.getContext('2d'); px(g, 0, 0, 195, 405, OUT);
     if (A.map) { g.globalAlpha = .55; g.drawImage(await load(A.map), -3, 150); g.globalAlpha = 1; }
     const pg = g.createLinearGradient(0, 0, 0, 190); pg.addColorStop(0, '#e8e2f0'); pg.addColorStop(.55, '#a89cbc'); pg.addColorStop(1, '#0b071000'); g.fillStyle = pg; g.fillRect(0, 0, 195, 190);
     px(g, 86, 46, 22, 36, '#8a7fa0'); px(g, 88, 44, 18, 2, '#8a7fa0'); px(g, 90, 42, 14, 2, '#8a7fa0'); px(g, 88, 48, 18, 34, '#fffdf8'); px(g, 90, 46, 14, 2, '#fffdf8'); px(g, 100, 64, 2, 2, '#8a7fa0');
-    place(c, 0, 0, 'z-bg z-fadein'); await sleep(700); await say('???', 'Not yet.', 270); tapHint(352); await tapWait(); }
+    place(c, 0, 0, 'z-bg z-fadein'); await sleep(700); await say('???', "That's just the north gate. It sticks. Nobody uses it. Is that soup burning?", 270); tapHint(352); await tapWait(); }
   // chapter opening B: a storybook page
-  return { pickB, chapA, selectB, walkB, lookB, stCloseLook, openA, doorA, paths: PATHS, get el() { return el; } };
+  return { pickB, chapA, selectB, walkB, lookB, stCloseLook, openA, doorA, sceneA, paths: PATHS, get el() { return el; } };
 })();
 
 /* ---------- b424: the story of your year — the New Year crossroads, chapters each season, the Keeper ---------- */
@@ -17641,28 +17661,28 @@ function storyRoad(y){ return (story().road||{})[y||+TODAY.slice(0,4)]||null; }
 function roadSuggest(){ const n={}, r90=addDays(TODAY,-90); for (const e of actionsIn(addDays(TODAY,-365),TODAY)) n[e.area]=(n[e.area]||0)+(e.d>=r90?2:1);   /* b428: the whole year counts, the last 90 days twice */ let best=0, bi=0; ROADS.forEach((r,i)=>{ const v=r.areas.reduce((a,k)=>a+(n[k]||0),0); if (v>best){ best=v; bi=i; } }); return bi; }
 function storyAssets(){ const K=window.PXK||{}, C=window.PXC||{}; return {...C, camp:C.bg, newyear:K.st_newyear, keeper:K.st_keeper, keeper_face:K.st_keeper_face, keeper_idle:K.st_keeper_idle, fog:K.st_fog2, fog2:K.st_fog2,
   p_iron:K.st_p_iron, p_archive:K.st_p_archive, p_vault:K.st_p_vault, p_garden:K.st_p_garden, p_city:K.st_p_city}; }
-const BOOKS=[['BOOK ONE','EMBERS'],['BOOK TWO','ECHOES'],['BOOK THREE','THE DOOR']];
-const CHAP={1:['FROST','st_frost','The first cold has reached the {d}. Something in the fog feeds on empty streets.'],2:['BLOOM','st_bloom','Spring in the {d}. Whatever you planted in the cold is ready to grow, if you tend it.'],
-  3:['HEAT','st_heat','High summer. The {d} is loud and busy — the easiest season to drift. Keep your lantern lit.'],4:['HARVEST','st_harvest','Harvest in the {d}. The year shows what it grew. The long night is coming.']};
+const BOOKS=[['BOOK ONE','THE ROTA'],['BOOK TWO','OVER THE WALL'],['BOOK THREE','NELL']];
+const CHAP={1:['FROST','st_frost','It has snowed on the {d}. Everybody blames somebody else for not sweeping it.'],2:['BLOOM','st_bloom','Spring in the {d}. People have started leaving their front doors open. Mostly to see who else has.'],
+  3:['HEAT','st_heat','Nobody in the {d} is doing anything before six in the evening, and they would like you to stop as well.'],4:['HARVEST','st_harvest','The {d} is putting things away for winter. Long Night is at the end of it.']};
 function chapterOf(q){ q=q||THIS_Q; const y=+q.slice(0,4), n=+q.slice(-1), first=Math.min(...Object.keys(story().road||{}).map(Number).concat([y])), b=BOOKS[Math.min(BOOKS.length-1,Math.max(0,y-first))], C=CHAP[n], r=ROADS.find(x=>x.id===storyRoad(y))||ROADS[0];
   const rc=PATH_CH[storyRoad(y)]; return {book:b[0], title:b[1], chapter:`CHAPTER ${n}: ${C[0]}`, say:rc?rc[n-1][0]:C[2].replace('{d}',r.d), bg:C[1]}; }
 async function storyPick(){ if (!(window.PXK||{}).st_newyear) return toast('The story art is still loading'); const y=storyYear(); await STORYX.pickB(storyAssets(), -1, true, roadSuggest()); const el=STORYX.el; if (el){ el.dataset.year=y; addX(el); } }
 function addX(el){ const x=document.createElement('button'); x.className='st-x'; x.textContent='✕'; x.setAttribute('aria-label','Close'); x.onclick=e=>{ e.stopPropagation(); el.remove(); storyOpenPick=null; }; el.appendChild(x); }
 async function storyWalk(k){ const el=STORYX.el, y=+(el&&el.dataset.year)||storyYear(), r=ROADS[k]; if (!r) return; story().road[y]=r.id; _mVer++; commit({skipXp:true}); await STORYX.walkB();
-  try { hapHit('kill'); } catch(e){} toast(`${STORYX.paths[k].k} — your road for ${y}. Its relic is yours that year.`); if (storyOpenPick){ const p=storyOpenPick; storyOpenPick=null; await storyDoor(p); if (y!==+TODAY.slice(0,4)) return; } if (y===+TODAY.slice(0,4)) await storyChapter(THIS_Q); else { document.getElementById('story5')?.remove(); render(); } }
+  try { hapHit('kill'); } catch(e){} toast(`You’re lodging on the ${STORYX.paths[k].k} road for ${y}. Its relic is yours that year.`); if (storyOpenPick){ const p=storyOpenPick; storyOpenPick=null; await storyDoor(p); if (y!==+TODAY.slice(0,4)) return; } if (y===+TODAY.slice(0,4)) await storyChapter(THIS_Q); else { document.getElementById('story5')?.remove(); render(); } }
 async function storyChapter(q){ q=q||THIS_Q; const C=chapterOf(q), K=window.PXK||{}, A=storyAssets(); let foe=K.st_fog2;
   try { const sp=PXW[sbKey(q)+'_still']||PXW[sbKey(q)+'_idle']; if (sp&&+q.slice(-1)!==1) foe=sp.src; } catch(e){}
   await STORYX.chapA({...A, chbg:K[C.bg]||K.st_frost, chfoe:foe, ch:C}, true); story().seen['ch:'+q]=TODAY; _mVer++; commit({skipXp:true});
   const el=STORYX.el; if (el){ el.onclick=()=>{ el.remove(); render(); }; addX(el); } }
 /* Camp: the Keeper by the fire — a "!" when a road or a new chapter is waiting */
-function storyDue(){ const y=storyYear(); if (!storyRoad(y)&&(TODAY.slice(5)>='12-15'||TODAY.slice(5)<='01-31')) return 'pick'; if (storyRoad()&&!story().seen['ch:'+THIS_Q]) return 'chapter'; return ''; }
-function storyOpen(){ const d=storyDue(); if (d==='pick'||!storyRoad()) return storyPick(); return storyChapter(THIS_Q); }
+function storyDue(){ const y=storyYear(); if (!storyRoad(y)&&(TODAY.slice(5)>='12-15'||TODAY.slice(5)<='01-31')) return 'pick'; if (storyRoad()&&!story().seen['ch:'+THIS_Q]) return 'chapter'; try { if (epDue()>=0) return 'scene'; } catch(e){} return ''; }
+function storyOpen(){ const d=storyDue(); if (d==='pick') return storyPick(); if (d==='chapter') return storyChapter(THIS_Q); if (d==='scene') return epPlay(epDue()); return notebookOpen(); }   /* b448: the next scene, or your notebook */
 /* b433: the opening (Story Bible: the first five minutes) — plays once, the first time Camp opens after this build (or on a fresh install);
    ember → the stranger → your first lantern (a real log) → the dark answers → this year's crossroads → the door. Rewatch from the Hall. */
 function storyOpenDue(){ return !story().seen.open; }
 async function storyDoor(pick){ await STORYX.doorA({...storyAssets(), map:(window.PXC||{}).map_k1||(window.PXK||{}).map_k1}); document.getElementById('story5')?.remove(); render(); if (pick==='else') openQuick(); }
 async function storyOpening(replay){ const K=window.PXK||{}, C=window.PXC||{}; if (!K.st_keeper||!C.bg||!K.st_newyear){ if (replay) toast('The story art is still loading'); return; }
-  if (!replay){ story().seen.open=TODAY; _mVer++; commit({skipXp:true}); }
+  if (!replay){ story().seen.open=story().seen.open2=TODAY; _mVer++; commit({skipXp:true}); }
   const todos=(()=>{ try { return campTodos().filter(t=>!t.done).slice(0,3); } catch(e){ return []; } })(), B=(()=>{ try { return wkBoss(); } catch(e){ return null; } })();
   const pick=await STORYX.openA({...storyAssets(), map:C.map_k1||K.map_k1}, {todos, eyes:distOf(B&&!B.none?B.area:'MONEY'), dist:distOf, log:id=>CAMP.log(id), ready:el=>addX(el)});
   if (!storyRoad(storyYear())){ storyOpenPick=pick||'none'; await storyPick(); } else await storyDoor(pick); }
@@ -17670,13 +17690,13 @@ let storyOpenPick=null;   /* the crossroads walked inside the opening goes on to
 /* b435: the mentors (Story Bible) — each lives in their district's scene and teaches its pair. Pairs already work for everyone
    (damage × (1 + pairs)); meeting a mentor names the pair and tells its story, it never locks or unlocks anything. */
 const MENTORS=[
-  {k:'marrow', n:'MARROW', dist:'body', place:'Iron Quarter', pair:['rest','action'], say:'I never rested. Look where it got me. Rest, then strike: two flames burn brighter together.',
+  {k:'marrow', id:'otis', n:'OTIS BELL', dist:'body', place:'Iron Quarter', pair:['rest','action'], say:'Have a lie down, then hit something. I did it the other way round for thirty years. Ask Gerald. Gerald’s my knee.',
    art:{rows:'........oooooo........../.......ogggggggo......../......ogGGGGGGgo......../......osssssssso......../......oseSsseSso......../......osssssssso......../......owwsssswwo......../.......owwwwwwo........./........owwwwo........../.....oooommmmoooo......./....oPPPbbbbbbbPPo....../...oPpPPbbbbbbbbPPo...../...oPPobbbbbbtttboPo..../...oPoobbbbbbtTtbooo..../...ossobbbbbbtttboss..../...ossobbbbbbbtbbosso.../...ossolllllllllloso..../....oo.obbbbbbbbo.oo..../.......obbbbbbbbo......./.......obbbobbbbo......./.......okkkookkko......./.......okkko.okkko....../......ookkko.okkkoo...../......oKKKKo.oKKKKo...../......oooooo.oooooo.....',pal:{"g":"#8a8a96","G":"#b2b2be","s":"#c98a62","S":"#aa6446","e":"#2a1405","w":"#dedee6","m":"#9696a0","P":"#9696a6","p":"#c8c8d6","b":"#7a4a2a","t":"#e8e0c8","T":"#c8bea0","l":"#3c2818","k":"#3a2a20","K":"#1a1210"}},
    px:[[5,0,6,2,'#8a8a92'],[4,2,8,5,'#c98a62'],[5,4,1,1,'#2a1405'],[9,4,1,1,'#2a1405'],[4,6,8,4,'#d8d8de'],[5,9,6,2,'#b8b8c0'],[1,10,14,9,'#7a4a2a'],[0,11,4,4,'#9a9aa6'],[12,11,4,4,'#9a9aa6'],[10,10,3,9,'#e8e0c8'],[3,19,4,6,'#3a2a20'],[9,19,4,6,'#3a2a20'],[2,25,5,2,'#1a1210'],[9,25,5,2,'#1a1210']]},
-  {k:'hesper', n:'HESPER', dist:'money', place:'Gilt Ward', pair:['money','mind'], say:'Coin without a plan is only noise. Count it, then think it through, and the vault opens for both.',
+  {k:'hesper', id:'constance', n:'CONSTANCE PIKE', dist:'money', place:'Gilt Ward', pair:['money','mind'], say:'Count it. Then sit down and think about it. People do one or the other. I charge extra for people who do one or the other.',
    art:{rows:'.........oooooo........./........occcccco......../.......occCCCCcco......./.......ocssssssco......./.......osYsssYsso......./.......osyoosyoso......./.......osssssssso......./........ossmmsso......../.........oossoo........./......ooogggggooo......./.....oGGgYgggYgGGo....../.....oGggYgggYggGo....../....oGGgggYgYgggGGo...../....oGgggggYYgggggo...../....oGgoggggggoggGo...../....osso.gggggg.osso..../....osso.gggggg.osso..../.....oo..gggggg..oo...../........ogggggggo......./........oGGGGGGGo......./........ogggogggo......./........okkko.okko....../.......ookkko.okkoo...../.......oKKKKo.oKKKKo..../.......oooooo.oooooo....',pal:{"c":"#c8c8d0","C":"#e6e6ec","s":"#d9a07a","Y":"#ffd36b","y":"#aa8232","m":"#965046","g":"#1f5a3a","G":"#103a28","k":"#2a1a10","K":"#140a06"}},
    px:[[5,0,6,3,'#c8c8d0'],[5,3,6,5,'#d9a07a'],[5,5,2,1,'#ffd36b'],[9,5,2,1,'#ffd36b'],[4,8,8,1,'#0f3a2a'],[3,9,10,14,'#1f5a3a'],[7,9,2,8,'#ffd36b'],[2,10,2,8,'#1f5a3a'],[12,10,2,8,'#1f5a3a'],[4,23,3,3,'#2a1a10'],[9,23,3,3,'#2a1a10'],[3,26,4,1,'#140a06'],[9,26,4,1,'#140a06']]},
-  {k:'wren', n:'WREN', dist:'craft', place:'the Gardens', pair:['make','social'], say:'Make something, then show someone. A song nobody hears is only half a song.',
+  {k:'wren', id:'birdie', n:'BIRDIE TIBBS', dist:'craft', place:'the Gardens', pair:['make','social'], say:'Make a thing and then show somebody the thing! Same day! Before you go off it. I always go off it.',
    art:{rows:'......................../..........oooooo......../.........obbbbbbo.oo..../........obbbbbbbborro.../........obbsssssborro.../........obsesssesbo...../........obssssssso....../........obsssmssso....../.........osssssso......./......oooofffffooooo..../.....ofFFfffffffFFfoaa../.....oFffffffffffffoaAa./....oFFffffoffffffoaAAa./....oFfffffoffffffoaAa../....osso.fffffff.oaaa.../....osso.fffffff..oo..../.....oo..fffffff......../........olllllllo......./.........ottotto......../.........okkookko......./.........okko.okko....../........ookko.okkoo...../........oKKKo.oKKKo...../........ooooo.ooooo.....',pal:{"b":"#6a3a1a","r":"#ff7ab0","s":"#e8b48a","e":"#2a1405","m":"#be5a5a","f":"#3a7a3a","F":"#245624","l":"#5a3c1e","t":"#4a3020","a":"#a8743a","A":"#d2a05a","k":"#4a3020","K":"#1a1210"}},
    px:[[5,3,6,2,'#6a3a1a'],[11,3,2,2,'#ff7ab0'],[5,5,6,5,'#e8b48a'],[6,7,1,1,'#2a1405'],[9,7,1,1,'#2a1405'],[3,10,10,10,'#3a7a3a'],[2,11,2,7,'#3a7a3a'],[12,11,2,7,'#3a7a3a'],[11,13,4,6,'#a8743a'],[12,12,2,1,'#a8743a'],[5,20,2,5,'#4a3020'],[9,20,2,5,'#4a3020'],[4,25,3,2,'#1a1210'],[9,25,3,2,'#1a1210']]}];
 const an=w=>(/^[aeiou]/.test(w)?'an ':'a ')+w;
@@ -17694,37 +17714,37 @@ function mentorHtml(a){ const M=mentorOf(a); if (!M) return ''; const fresh=!men
     <div class="hm-f">${fresh?'Learned now':'Learned'}. Play ${an(M.pair[0])} and ${an(M.pair[1])} card the same night and the hit doubles.</div></section>`; }
 function mentorMeet(a){ const M=mentorOf(a); if (!M||mentorMet(M)) return; story().seen['m_'+M.k]=TODAY; _mVer++; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); }   /* quiet: no redraw, no undo step */
 function harmonyRow(){ return `<section class="hm-hall" aria-label="Harmonies"><div class="hm-h">HARMONIES</div><div class="hm-grid">${MENTORS.map(M=>{ const on=mentorMet(M), a=Object.keys(AREA_DIST).find(x=>AREA_DIST[x]===M.dist&&areaOn(x)), v=a&&Object.keys(AREA_VIEW).find(v=>AREA_VIEW[v]===a);
-  return `<button class="hm-plate${on?' on':''}" ${v?`onclick="go('${v}')"`:''}><b>${M.pair[0].toUpperCase()} + ${M.pair[1].toUpperCase()}</b><span>${M.n[0]+M.n.slice(1).toLowerCase()} · ${on?'learned':esc(M.place)}</span></button>`; }).join('')}</div></section>`; }
+  return `<button class="hm-plate${on?' on':''}" ${v?`onclick="go('${v}')"`:''}><b>${M.pair[0].toUpperCase()} + ${M.pair[1].toUpperCase()}</b><span>${M.n.split(' ')[0][0]+M.n.split(' ')[0].slice(1).toLowerCase()} · ${on?'learned':esc(M.place)}</span></button>`; }).join('')}</div></section>`; }
 /* b436: your road's chapters (Story Bible: spotlight paths) — four per road, one a season: what happens, the twist, and the real milestone it
    asks for. You mark the milestone yourself (most can't be seen by the app); that reveals the twist. Story only: no XP, gold or unlock. */
 const PATH_CH={
-  iron:[['The Arena’s gates are rusted shut. Marrow trains you in the empty stands.','The gate isn’t locked. It’s frozen from the inside.','Your first full gym week cracks the gate.'],
-        ['Crowds return for exhibition bouts.','Marrow collapses. He never once rested.','A lifting PR raises the portcullis, and rest gets him walking.'],
-        ['The Warden bars the gate: only flawless nights pass.','The Warden is Marrow’s old armour, still enforcing his worst habit.','Keep your weeks going even when they’re not perfect.'],
-        ['The championship of the Iron Quarter.','The trophy is a lantern that points into the Pale.','Hit your season key results and your statue rises.']],
-  archive:[['The Spire’s books are fading to blank pages.','Each real study session re-inks a page.','Your first finished lesson or module.'],
-        ['The Archivist forgets her own name. You find it in a book.','She wrote that book about herself, so she couldn’t lose it.','A finished book or course restores a wing.'],
-        ['The Golem sits on the staircase, heavier every day you postpone.','It’s built from unopened books.','The smallest study step does the most damage. Take one.'],
-        ['The observatory at the top reopens.','Its telescope finds a path through the Pale.','A shipped project or certificate.']],
-  vault:[['The Gilt Ward drips. Hesper opens her ledger to you.','The ledger lists promises, not coins.','Set a budget and track your first bill.'],
-        ['Each counting-house reopens as a debt is paid.','The Leak has a nest inside the Vault itself.','Every real payment strikes a ledger line in gold.'],
-        ['The Leak heals from every untracked dollar.','The first leak was a promise Hesper couldn’t keep to the city.','Reach your emergency-fund target.'],
-        ['The Vault opens.','Inside is a promise in your handwriting.','A debt at $0.']],
-  garden:[['Every flower is closed. Wren plants only for an audience.','No one has watched in years.','Your first post of the season.'],
-        ['An audience arrives, then the Gilded steals the stage with borrowed blooms.','His flowers are paper.','A steady run of weeks posting.'],
-        ['The Spider’s webs stretch between the beds and steal your plays.','The webs are spun from watching other people’s gardens.','A finished project.'],
-        ['The Garden Festival: Wren plants for herself and the fountain runs.','A new seed sprouts at the Pale’s edge.','A launch or a collaboration.']],
-  city:[['Shuttered stalls, and a statue with no face in the square.','The Herald has forgotten how to call a name.','Your first outreach or casting of the season.'],
-        ['The Herald calls your name for the first time.','The crowd doesn’t recognise you yet.','Each booking fills a street. Land one.'],
-        ['The Hermit locks the city’s doors.','The Hermit is the Herald’s brother, who stopped going out after one bad day.','Reach out to people. It breaks the locks.'],
-        ['The statue’s face is carved.','It’s your face.','Your biggest booking or paid job of the year.']]};
-const ROAD_NAME={iron:'THE IRON ROAD',archive:'THE ARCHIVE',vault:'THE VAULT OF PROMISES',garden:'THE GARDEN STAGE',city:'THE LIT CITY'};
+  iron:[['Otis lets you train in the Arena as long as you sweep it after. He marks the sweeping.','He hasn’t thrown a punch in there since the lamps went. He’s been living in the ticket office.','Your first full gym week cracks the gate.'],
+        ['He puts you on the bill for spring. The poster gives you a nickname you didn’t agree to.','He sent forty-one free tickets. They went to everyone he ever told he was fine.','A lifting PR raises the portcullis, and rest gets him walking.'],
+        ['The Warden won’t open the gate to anybody who’s missed a day. There’s a queue.','Otis is in it. He has been in it for years.','Keep your weeks going even when they’re not perfect.'],
+        ['Hargreave the plumber turns up at the Arena with his gloves in a carrier bag. He’s sixty-eight.','Otis loses on points. You’ve never seen him so pleased.','Hit your season key results and your statue rises.']],
+  archive:[['Professor Halfpast has two hundred and twelve unfinished books and one chair. He gives you the chair.','He isn’t behind on them. Nell used to borrow them, and he has stopped where she stopped.','Your first finished lesson or module.'],
+        ['He asks you to read the last page of something. Any of them. He’ll wait outside.','There’s an envelope on his pile in Nell’s handwriting. He has known about it for eleven years.','A finished book or course restores a wing.'],
+        ['The pile on the stairs has stood up.','It’s holding the envelope very carefully. It’s been minding it for him.','The smallest study step does the most damage. Take one.'],
+        ['The Professor opens the letter.','It says: could you do Thursday for me?','A shipped project or certificate.']],
+  vault:[['Constance opens an account for you. The first thing on it is the pen.','The page before yours is Nell’s. What she owes is nought. It has always been nought.','Set a budget and track your first bill.'],
+        ['The counting-houses reopen one at a time, as things get paid off. Constance rings a little bell. She denies there is a bell.','It’s off Nell’s bicycle.','Every real payment strikes a ledger line in gold.'],
+        ['The Leak is coming up through Constance’s own floor.','On Long Night she was one halfpenny out, and stayed up till dawn to find it. That’s where she was.','Reach your emergency-fund target.'],
+        ['Constance shuts the ledger, in the middle of the day, and asks if you’d like to go for a walk.','She’d found the halfpenny. It was in her glove.','A debt at $0.']],
+  garden:[['Birdie hasn’t planted anything in years. She says it’s the soil. The soil is fine.','She used to do her planting by the light of the north gate lamp.','Your first post of the season.'],
+        ['Fitz Golding of Brasswick puts on a flower show. His are enormous.','They’re paper. Birdie knew in the first minute, let him have his whole day, and then told everyone.','A steady run of weeks posting.'],
+        ['There are webs over everything Birdie meant to get round to.','They run from her window to everybody else’s.','A finished project.'],
+        ['Birdie plants something and, for the first time in her life, won’t say what.','It’s bulbs. You’ll have to wait like everybody else.','A launch or a collaboration.']],
+  city:[['Dulcie Marsh calls the news at six. There isn’t any, so she calls the weather, angrily.','On Long Night she called “all’s well”. She hadn’t looked out of the window.','Your first outreach or casting of the season.'],
+        ['She calls your name in the square. She gets it wrong.','On purpose. She wanted to see if you’d say something.','Each booking fills a street. Land one.'],
+        ['The door on Dulcie’s top floor is locked from the inside. Somebody takes the second bowl in.','Her brother Ned went home early from a party eleven years ago. She tells people he moved to the coast.','Reach out to people. It breaks the locks.'],
+        ['Ned Marsh comes downstairs to complain about the noise.','He stays for supper. He complains about that too.','Your biggest booking or paid job of the year.']]};
+const ROAD_NAME={iron:'OTIS BELL’S',archive:'THE SPIRE',vault:'CONSTANCE PIKE’S',garden:'BIRDIE’S',city:'DULCIE MARSH’S'};
 function roadCh(q){ q=q||THIS_Q; const y=+q.slice(0,4), n=+q.slice(-1), r=storyRoad(y), C=r&&PATH_CH[r]; return C?{q, n, road:r, name:ROAD_NAME[r], scene:C[n-1][0], twist:C[n-1][1], goal:C[n-1][2], done:(story().ms||{})[q]||''}:null; }
 function chapterRow(){ const c=roadCh(); if (!c) return ''; const S4=['FROST','BLOOM','HEAT','HARVEST'][c.n-1];
   return `<section class="chrow${c.done?' done':''}" aria-label="This season's chapter"><div class="ch-h">CH ${c.n} · ${S4} · ${c.name}</div><p class="ch-s">${esc(c.scene)}</p>
-    ${c.done?`<p class="ch-t"><b>The twist:</b> ${esc(c.twist)}</p><div class="ch-m"><span>Milestone done ${esc(nice(c.done))}: ${esc(c.goal)}</span><button class="ch-undo" onclick="chapterMark(false)">Undo</button></div>`
+    ${c.done?`<p class="ch-t"><b>What you find out:</b> ${esc(c.twist)}</p><div class="ch-m"><span>Milestone done ${esc(nice(c.done))}: ${esc(c.goal)}</span><button class="ch-undo" onclick="chapterMark(false)">Undo</button></div>`
       :`<div class="ch-m"><span>Milestone: ${esc(c.goal)}</span><button class="ch-done" onclick="chapterMark(true)">DONE</button></div>`}</section>`; }
-function chapterMark(on){ const c=roadCh(); if (!c) return; const m=(story().ms ||= {}); if (on) m[c.q]=TODAY; else delete m[c.q]; _mVer++; commit({skipXp:true}); if (on) toast(`Chapter ${c.n} milestone marked. The twist is yours.`); }
+function chapterMark(on){ const c=roadCh(); if (!c) return; const m=(story().ms ||= {}); if (on) m[c.q]=TODAY; else delete m[c.q]; _mVer++; commit({skipXp:true}); if (on) toast('Done. Now you find out the rest.'); }
 
 /* b437: the later books (Story Bible, step 7). Each piece waits for its date and is story only: no XP, gold or unlock.
    The Gilded turns up on the Map in the summer of your first full year · when that year's Old Year falls a lantern lights itself in the Pale ·
@@ -17734,14 +17754,14 @@ function chapterMark(on){ const c=roadCh(); if (!c) return; const m=(story().ms 
 function playerStart(){ const st=story(); if (!st.start){ let d=st.seen.open||null; if (!d){ const A=actionsIn('2000-01-01',TODAY); for (const e of A) if (!d||e.d<d) d=e.d; } st.start=d||TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); } return st.start; }
 function bookYear(){ const s0=playerStart(), lim=addDays(s0,180); let y=+s0.slice(0,4); while (y+'-12-31'<lim) y++; return y; }
 const bookDates=()=>{ const s0=playerStart(), y=bookYear(), g=addDays(s0,120), sm=y+'-07-01'; return { gilded:g>sm?g:sm, two:(y+1)+'-01-01', y }; };
-const GILDED={k:'gilded', n:'THE GILDED', art:{rows:'........oooooo........../.......oYYYYYYo........./......oYyYYYYyYo......../......oYYYYYYYYo......../......osssssssso......../......oseSsseSso......../......osssssssso......../.......osswwsso........./........oossoo........../..rr.ooYYYYYYYoo.rr...../.rRRoYYyYYYYYyYYoRRr..../.rRoYYYYYYYYYYYYYoRr..../.rRoYyoYYYwYYYoyYoRr..../.rRoYYoYYwwwYYoYYoRr..../.rRossoYYYwYYYossoRr..../.rRossoYYYYYYYossoRr..../.rR.oo.oYYYYYo.oo.Rr..../.rR....oyyyyyo....Rr..../..r....oYYoYYo.....r..../.......oYYoYYo........../.......oYyooyYo........./......ooYYo.oYYoo......./......oyyyo.oyyyo......./......oooo...oooo.......', pal:{Y:'#ffce54',y:'#c48c28',s:'#ecbe96',S:'#c8966e',e:'#2a1405',w:'#fffae6',r:'#781428',R:'#aa1e3c'}}};
-const GILD_LINES=['Nice lanterns. Mine are brighter.','You tend one street. I light three.','Keep up, Lamplighter.','I was here first. Well, a day first.','Glow is a race. I’m winning it.'],
-      GILD_LINES2=['…You stopped racing. Show me how that works.','My lanterns burn out by Friday. Yours don’t.','Fine. Your street’s brighter. Teach me.'];
+const GILDED={k:'gilded', n:'FITZ GOLDING', art:{rows:'........oooooo........../.......oYYYYYYo........./......oYyYYYYyYo......../......oYYYYYYYYo......../......osssssssso......../......oseSsseSso......../......osssssssso......../.......osswwsso........./........oossoo........../..rr.ooYYYYYYYoo.rr...../.rRRoYYyYYYYYyYYoRRr..../.rRoYYYYYYYYYYYYYoRr..../.rRoYyoYYYwYYYoyYoRr..../.rRoYYoYYwwwYYoYYoRr..../.rRossoYYYwYYYossoRr..../.rRossoYYYYYYYossoRr..../.rR.oo.oYYYYYo.oo.Rr..../.rR....oyyyyyo....Rr..../..r....oYYoYYo.....r..../.......oYYoYYo........../.......oYyooyYo........./......ooYYo.oYYoo......./......oyyyo.oyyyo......./......oooo...oooo.......', pal:{Y:'#ffce54',y:'#c48c28',s:'#ecbe96',S:'#c8966e',e:'#2a1405',w:'#fffae6',r:'#781428',R:'#aa1e3c'}}};
+const GILD_LINES=['Lovely lamps. Very small. Is that on purpose?','Fitz Golding, Brasswick. I’d shake your hand, but, soup.','We did four hundred in an evening. One evening! How long’s this one taking you?','You do it by hand? No, I love that. My gran had a hand.','Big fan of what you’re attempting.'],
+      GILD_LINES2=['They go out by Friday, mine. Don’t put that in the notebook.','Brasswick had a rota. I’ve seen it. It’s framed.','Show me how you do the small ones.'];
 const gildedOn=()=>TODAY>=bookDates().gilded;
 function gildedDist(on){ const L=DIST.filter(D=>on.includes(D.k)); if (L.length<2) return null; let b=L[0]; for (const D of L) if (distGlow(D.k)>distGlow(b.k)) b=D; return L[(L.indexOf(b)+1)%L.length]; }   /* one step ahead of your brightest */
-function gildedSay(){ const L=TODAY>=bookDates().two?GILD_LINES2:GILD_LINES, s=story(); s.gn=((s.gn||0)+1)%L.length; if (!s.seen.gilded) s.seen.gilded=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); toast(`The Gilded: “${L[s.gn]}”`); }
+function gildedSay(){ const L=TODAY>=bookDates().two?GILD_LINES2:GILD_LINES, s=story(); s.gn=((s.gn||0)+1)%L.length; if (!s.seen.gilded) s.seen.gilded=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); toast(`Fitz Golding: “${L[s.gn]}”`); }
 const emberYear=()=>{ const y=bookYear(); return Object.keys(R_().yboss||{}).filter(k=>+k>=y).sort()[0]||null; };   /* Book One ends when your first full year's Old Year falls */
-function emberNote(){ const s=story(); if (!emberYear()||s.seen.ember) return; s.seen.ember=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setTimeout(()=>toast('Far off in the Pale, a lantern lit itself.'),900); }
+function emberNote(){ const s=story(); if (!emberYear()||s.seen.ember) return; s.seen.ember=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setTimeout(()=>toast('That low star over the wall just went out. And came back.'),900); }
 /* Book Two: the district you tended least in the 90 days before it opens dims for the next 90 days (while glow is under 3) */
 function bookTwoDue(){ return TODAY>=bookDates().two&&!story().seen.book2&&!!story().seen.open; }
 function dimPick(){ const n={}, on=new Set(Object.values(AREA_VIEW).filter(a=>areaOn(a)).map(a=>AREA_DIST[a]||'mind')); for (const k of on) n[k]=new Set();
@@ -17749,8 +17769,8 @@ function dimPick(){ const n={}, on=new Set(Object.values(AREA_VIEW).filter(a=>ar
   let best=null; for (const D of DIST) if (n[D.k]&&(!best||n[D.k].size<n[best].size)) best=D.k; return best; }
 function dimDist(){ const d=story().dim; return d&&d.k&&TODAY<(d.until||'')&&distGlow(d.k)<3?d.k:null; }
 function bookTwo(){ const s=story(); s.seen.book2=TODAY; s.dim={k:dimPick(), y:bookDates().y+1, until:addDays(TODAY,90)}; _mVer++; commit({skipXp:true});
-  const D=DIST.find(x=>x.k===s.dim.k), w=document.createElement('div'); w.className='b2-card'; w.setAttribute('role','dialog'); w.setAttribute('aria-label','Book Two: Echoes');
-  w.innerHTML=`<div class="b2-in"><small>${s.dim.y}</small><b>BOOK TWO</b><i>ECHOES</i><p>The people start remembering your name.${D?` And ${D.n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}, lit all last year, is going dark again.`:''}</p><span>TAP TO GO ON</span></div>`;
+  const D=DIST.find(x=>x.k===s.dim.k), w=document.createElement('div'); w.className='b2-card'; w.setAttribute('role','dialog'); w.setAttribute('aria-label','Book Two: Over the Wall');
+  w.innerHTML=`<div class="b2-in"><small>${s.dim.y}</small><b>BOOK TWO</b><i>OVER THE WALL</i><p>Somebody has packed you sandwiches.${D?` And ${D.n.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())} has started missing its nights again.`:''}</p><span>TAP TO GO ON</span></div>`;
   w.onclick=()=>{ w.remove(); if (storyDue()==='pick') storyOpen(); }; document.body.appendChild(w); }
 /* the mirror hall, behind the Door: each lantern is something real that went quiet. You choose: relight, let it rest, or not yet. */
 function mirrorItems(){ const out=[], M=story().mirror||{}, cut=addDays(TODAY,-90), last={};
@@ -17759,10 +17779,10 @@ function mirrorItems(){ const out=[], M=story().mirror||{}, cut=addDays(TODAY,-9
   for (const [q,Q] of Object.entries(S.quarters||{})) if (q<THIS_Q) (Q.objectives||[]).forEach((o,i)=>{ const K=(o.krs||[]).filter(k=>+k.target>0); if (K.length&&!K.every(krHit)) out.push({key:`o:${q}:${i}`, t:String(o.title||'A goal').slice(0,60), s:`A ${['','Frost','Bloom','Heat','Harvest'][+q.slice(-1)]} ${q.slice(0,4)} goal you set down.`, go:()=>go('quarter')}); });
   return out.filter(x=>!M[x.key]||M[x.key].c==='n').slice(0,12); }
 function mirrorPick(i,c){ const it=mirrorItems()[i]; if (!it) return; (story().mirror ||= {})[it.key]={c, d:TODAY}; _mVer++; commit({skipXp:true}); gSheetClose();
-  if (c==='r'){ toast('Relit. It’s yours again.'); it.go(); } else if (c==='l') toast('Let it rest. The lantern goes still, not dark.'); else toast('Not yet. It will wait.'); }
+  if (c==='r'){ toast('Lit. Mind, it’s hot.'); it.go(); } else if (c==='l') toast('Off the shelf, then. That’s allowed.'); else toast('Back on the shelf. It isn’t in anyone’s way.'); }
 function mirrorShow(){ let days=0; for (let i=0;i<7;i++) if (actionsIn(addDays(TODAY,-i),addDays(TODAY,-i)).length) days++;
-  if (days<2) return toast('The door stays shut in a hard stretch. Come back after a few good days.');
-  const L=mirrorItems(); gSheet(`<div class="mh"><h2 class="mh-t">THE MIRROR HALL</h2><p class="mh-p">A figure made of cold light stands where you do. Each lantern here is something from your years.</p>${L.length?L.map((x,i)=>`<section class="mh-l"><b>${esc(x.t)}</b><p>${esc(x.s)}</p><div class="mh-b"><button class="mh-r" onclick="mirrorPick(${i},'r')">RELIGHT</button><button class="mh-s" onclick="mirrorPick(${i},'l')">LET IT REST</button><button class="mh-n" onclick="mirrorPick(${i},'n')">NOT YET</button></div></section>`).join(''):'<p class="mh-p">Every lantern here is lit or resting.</p>'}</div>`); }
+  if (days<2) return toast('It’s locked. Mott says it’ll be open later in the week.');
+  const L=mirrorItems(); gSheet(`<div class="mh"><h2 class="mh-t">THE LAMP STORE</h2><p class="mh-p">Shelves of lamps nobody came back for. Yours are at eye level. The labels are in your handwriting.</p>${L.length?L.map((x,i)=>`<section class="mh-l"><b>${esc(x.t)}</b><p>${esc(x.s)}</p><div class="mh-b"><button class="mh-r" onclick="mirrorPick(${i},'r')">RELIGHT</button><button class="mh-s" onclick="mirrorPick(${i},'l')">LET IT REST</button><button class="mh-n" onclick="mirrorPick(${i},'n')">NOT YET</button></div></section>`).join(''):'<p class="mh-p">Nothing of yours on the shelves today.</p>'}</div>`); }
 
 /* b442 (App Store, phase 2): a new player plays first and sets up through four first-day quests, in the Keeper's voice.
    Players who already have days (you) never see them. +10 XP each, counted from S.setup.q like every other XP source. */
@@ -17773,30 +17793,30 @@ function setupHistory(){ let xp=0; try { xp=computeXP0() - Object.keys((S.setup&
 function setupState(){ return S.setup || {q:{}}; }   // nothing is saved until a quest is done, so an empty start-up state never marks anyone as new
 function setupQuests(){ const st=setupState(), q=st.q||{}, lit=Object.values(S.days||{}).some(d=>(d.top3||[]).some(x=>x.done)||Object.values(d.habits||{}).some(Boolean)), goal=((S.quarters||{})[THIS_Q]?.objectives||[]).length>0;
   return [
-    {k:'name', t:'Tell the Keeper your name', done:!!q.name, go:'setupName()'},
+    {k:'name', t:'Tell Mott your name', done:!!q.name, go:'setupName()'},
     {k:'look', t:'Choose your look at the fire', done:!!q.look, go:'setupLook()'},
-    {k:'lit', t:'Light your first lantern: tick one card today', done:!!q.lit||lit, go:'setupLit()'},
+    {k:'lit', t:'Light your first lamp: tick one card today', done:!!q.lit||lit, go:'setupLit()'},
     {k:'goal', t:'Set your first goal for this season', done:!!q.goal||goal, go:'setupGoal()'} ]; }
-function setupMark(k){ const st=(S.setup ||= {q:{}}); st.q ||= {}; if (st.q[k]) return; st.q[k]=TODAY; commit({skipXp:false}); toast('The Keeper nods.'); }
+function setupMark(k){ const st=(S.setup ||= {q:{}}); st.q ||= {}; if (st.q[k]) return; st.q[k]=TODAY; commit({skipXp:false}); toast('Mott grunts. It’s a good one.'); }
 function setupCard(){ if (!dbReady) return ''; const st=setupState(); if (st.done || (!S.setup && setupHistory()) || Object.keys(S.days||{}).length>=3) return ''; const Q=setupQuests();
   if (S.setup) for (const x of Q) if (x.done && !S.setup.q[x.k]) { S.setup.q[x.k]=TODAY; _mVer++; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); }   // ticked by playing, once they've started
-  const n=Q.filter(x=>x.done).length; if (n===Q.length && S.setup){ S.setup.done=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setTimeout(()=>toast('“Four flames on your first day. The road is yours now.” — the Keeper'),600); return ''; }
+  const n=Q.filter(x=>x.done).length; if (n===Q.length && S.setup){ S.setup.done=TODAY; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setTimeout(()=>toast('Mott: “All four? Most people just eat the soup.”'),600); return ''; }
   return `<section class="card sec su-c" aria-label="First-day quests"><div class="su-h"><b>FIRST-DAY QUESTS</b><span>${n} of ${Q.length} · +${SETUP_XP} XP each</span></div>
     ${Q.map(x=>x.done?`<div class="su-q su-done"><i aria-hidden="true">✓</i>${esc(x.t)}</div>`:`<button class="su-q su-go" onclick="${x.go}"><i aria-hidden="true"></i>${esc(x.t)}<em>GO</em></button>`).join('')}
     <p class="su-p">Everything else works already: log a day, fight tonight’s villain, open the Map.</p></section>`; }
-function setupName(){ gSheet(`<div class="su-s"><p class="su-say">“A new lamplighter. The fire likes you. What do they call you?”<small>THE KEEPER</small></p>
+function setupName(){ gSheet(`<div class="su-s"><p class="su-say">“What do I shout if you’re about to walk into the canal?”<small>MOTT</small></p>
   <label for="su-n">Your name</label><input id="su-n" maxlength="18" autocomplete="nickname" value="${esc((S.me&&S.me.name)||'')}" placeholder="Your name">
   <button class="btn su-ok" onclick="setupNameSave()">THAT’S ME</button></div>`); setTimeout(()=>{ try { document.getElementById('su-n').focus(); } catch(e){} },300); }
-function setupNameSave(){ const v=(document.getElementById('su-n')?.value||'').trim().slice(0,18); if (!v) return toast('The Keeper waits for a name.'); (S.me ||= {}).name=v; gSheetClose(); setupMark('name'); }
+function setupNameSave(){ const v=(document.getElementById('su-n')?.value||'').trim().slice(0,18); if (!v) return toast('Mott can’t shout nothing.'); (S.me ||= {}).name=v; gSheetClose(); setupMark('name'); }
 function lookFrame(L){ const s=PXW[L+'_se_walk']; if (!s) return ''; const n=s.n||1, w=s.w||48, h=s.h||48; return `<span class="su-lk-i" style="background-image:url('${s.src}');background-size:${n*100}% 100%;aspect-ratio:${w}/${h}" aria-hidden="true"></span>`; }
-function setupLook(){ const cur=(S.me&&S.me.look)||'town0'; gSheet(`<div class="su-s"><p class="su-say">“Look into the fire. Who looks back?”<small>THE KEEPER</small></p>
+function setupLook(){ const cur=(S.me&&S.me.look)||'town0'; gSheet(`<div class="su-s"><p class="su-say">“There’s a mirror by the door. It’s a pan. Same thing.”<small>MOTT</small></p>
   <div class="su-lk" role="radiogroup" aria-label="Your look">${HERO_LOOKS.filter(L=>PXW[L+'_se_walk']).map((L,i)=>`<button role="radio" aria-checked="${L===cur}" aria-label="Look ${i+1}" class="${L===cur?'on':''}" onclick="setupLookPick('${L}')">${lookFrame(L)}</button>`).join('')}</div>
   <button class="btn su-ok" onclick="setupLookKeep()">KEEP THIS LOOK</button></div>`); }
 function setupLookPick(L){ if (!HERO_LOOKS.includes(L)) return; (S.me ||= {}).look=L; lookApply(); S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setupLook(); }
 function setupLookKeep(){ (S.me ||= {}).look ||= 'town0'; lookApply(); gSheetClose(); setupMark('look'); }
 function lookApply(){ const L=S.me&&S.me.look, s=L&&PXW[L+'_se_walk']; if (!s) return; const town=HERO_LOOKS.some(x=>PXW.me_walk===PXW[x+'_se_walk']) || (PXW.me_walk && PXW.me_walk.src===PXW.town0_se_walk?.src); if (!town) return;   // your own sprites always win
   if (PXW.me_walk===s) return; PXW.me_walk=s; PXW.me_side=Object.assign({}, s, {n:1}); _mVer++; }
-function setupLit(){ window.scrollTo({top:0, behavior:'smooth'}); toast('“Tap any card under TODAY. One small flame is enough.” — the Keeper'); }
+function setupLit(){ window.scrollTo({top:0, behavior:'smooth'}); toast('Mott: “Tap a card under TODAY. Any one. The lamps aren’t fussy.”'); }
 /* your first goal: one small, countable aim that ticks itself from what you log; the number fits the days left in the season */
 const FIRST_GOALS=[
   {k:'body', a:'BODY', track:'fitness', t:'Move every week', kr:'Gym sessions', src:'gym', per:3},
@@ -17805,7 +17825,7 @@ const FIRST_GOALS=[
 let suGoalPick='body';
 function suGoalDays(){ return Math.max(1, daysBetween(TODAY, qRange(THIS_Q)[1])+1); }
 function suGoalTarget(g){ return Math.max(1, Math.round(g.per*suGoalDays()/7)); }
-function setupGoal(){ const d=suGoalDays(); gSheet(`<div class="su-s"><p class="su-say">“Pick one thing to carry through this season. Small is fine. Small is how it starts.”<small>THE KEEPER</small></p>
+function setupGoal(){ const d=suGoalDays(); gSheet(`<div class="su-s"><p class="su-say">“Pick one thing for the season. Go small. You can always be smug about it later.”<small>MOTT</small></p>
   <div class="su-g" role="radiogroup" aria-label="Your first goal">${FIRST_GOALS.map(g=>`<button role="radio" aria-checked="${g.k===suGoalPick}" class="${g.k===suGoalPick?'on':''}" onclick="suGoalPick='${g.k}';setupGoal()"><small>${g.a}</small><b>${esc(g.t)}</b><span>${esc(g.kr)}: ${suGoalTarget(g)} in ${d} day${d===1?'':'s'}</span></button>`).join('')}</div>
   <button class="btn su-ok" onclick="setupGoalSave()">CARRY THIS ONE</button></div>`); }
 function setupGoalSave(){ const g=FIRST_GOALS.find(x=>x.k===suGoalPick)||FIRST_GOALS[0], Q=(S.quarters[THIS_Q] ||= {objectives:[], review:{}});
@@ -19378,6 +19398,153 @@ async function heroScene(){ await MAPZ.scene('onez',ONE_H('evolve'),async({place
   try { const sp=PXW.me_look||PXW.me_side||PXW.me_walk; if (sp){ const im=await load(sp.src), fw=sp.w||im.height, f=document.createElement('canvas'); f.width=fw; f.height=im.height; f.getContext('2d').drawImage(im,0,0,fw,im.height,0,0,fw,im.height); const L=lit(f), sc=Math.max(1,Math.round(150/im.height)), c=cv(Math.ceil(L.width*sc/2),Math.ceil(L.height*sc/2)), g=c.getContext('2d'); g.imageSmoothingEnabled=false; g.drawImage(L,0,0,c.width,c.height); place(c,48-(c.width/2|0),146-c.height,'z-hero'); } } catch(e){}
   const row=async(i,ic,a,b,col,f)=>{ const c=cv(92,28), g=c.getContext('2d'); btn(g,0,0,92,28,col); if (A[ic]) g.drawImage(await load(A[ic]),0,0,32,32,3,2,22,22); t5(g,a,29,5,'#fff',OUT); t3(g,b,29,16,'#ffe9a6'); const q=place(c,99,56+i*31,'z-btn'); q.setAttribute('role','button'); q.setAttribute('aria-label',a+', '+b); q.onclick=f; };
   await row(0,'ic_star','LEVEL '+lv,mx?'TOP LEVEL':`${(hi-xp).toLocaleString('en-US')} XP TO ${lv+1}`,'#3a7ab0',()=>levelRoadOpen()); await row(1,'ic_sneaker','LOOKS','WHAT YOU WEAR','#8a3a8a',()=>{ chTab=chTab==='look'?'overview':'look'; render(); }); await row(2,'ic_deck','CARD ART','CARD STYLES','#b8641e',()=>cardArtOpen()); }); }
+/* ===================== b448: Book One, "The Rota" (docs/story.md). Thirteen scenes for chapter one. A new scene opens after a few real days, never by
+   the calendar; closing one early keeps it waiting. Story only: no XP, gold or unlock.
+   w = who speaks (N = what happens). c = your two answers, each with what comes back. note = what goes in the notebook. ===================== */
+const TALLOW_LAMPS=212;
+const CAST={M:['MOTT',null], O:['OTIS BELL','otis'], C:['CONSTANCE PIKE','constance'], B:['BIRDIE TIBBS','birdie']};
+const EPS=[
+ {t:'Soup', at:'camp', who:'M', l:[
+  ['M','Sit. Not that log. That log’s wet.'],
+  ['M','Lamplighter, is it? We had one. It’s a bad job. The hours are nights.'],
+  ['M','Two hundred and twelve lamps in Tallow. {lamps}. I don’t count them. I just happen to know.'],
+  {c:[['What happened to the last one?',[['M','Soup?']]],['What’s in the soup?',[['M','Winter, mostly.']]]]},
+  ['M','They won’t take a match, before you try it. Everybody tries it. A Tallow lamp only catches off something you did that day.'],
+  ['M','Did, mind. I’ve seen one turn down a very good intention.'],
+  ['N','You ask about the last lamplighter again. He is suddenly extremely busy with the spoon.']],
+  note:'The last lamplighter is gone, and Mott would rather talk about soup.'},
+ {t:'Forty-one and nothing', at:'gym', who:'O', l:[
+  ['N','The Arena. Four thousand empty seats, and one old man sweeping them.'],
+  ['O','We’re shut! Come back when there’s a... are you the lamp?'],
+  ['O','Otis Bell. Forty-one fights, forty-one wins. That’s my statue. That’s my other statue.'],
+  ['O','And this is Gerald.'],
+  ['N','He is pointing at his left knee.'],
+  ['O','Gerald says snow by six.'],
+  {c:[['Why is the Arena shut?',[['O','Refurbishment.'],['N','Nothing is being refurbished.']]],['Does the other knee have a name?',[['O','We don’t discuss the other knee.']]]]},
+  ['O','If you’re lighting something, light the one over the door. I can’t reach it. I can reach it. I’m busy.']],
+  note:'Otis Bell runs the Arena. It’s been shut for years. He says refurbishment.'},
+ {t:'Wind', at:'camp', who:'M', l:[
+  ['N','You lit the north gate lamp last night. This morning it’s out.'],
+  ['M','Wind.'],
+  ['N','There’s no wind.'],
+  ['M','There was wind.'],
+  {c:[['The glass was shut.',[['M','Was it.'],['N','He stirs the pot the other way for a while.']]],['I’ll light it again.',[['M','I’d leave that one. Long walk, for one lamp.']]]]},
+  ['M','See that star, low down, over the wall? It’s early tonight.'],
+  ['M','Eat something.']],
+  note:'Something put out the north gate lamp. It wasn’t wind.'},
+ {t:'An invoice', at:'money', who:'C', l:[
+  ['N','There’s an envelope under your door. It is an invoice.'],
+  ['C','To the lamplighter: use of one street, seven nights, at a halfpenny. Constance Pike, Gilt Ward.'],
+  ['C','You’ll want to dispute it. Everyone does. I’ve left a space.'],
+  {c:[['Dispute it.',[['C','On what grounds?'],['N','She has a pencil ready. She is having a lovely time.']]],['Pay it.',[['C','...Nobody has ever just paid it.'],['N','She gives you a receipt, and a biscuit, and then a receipt for the biscuit.']]]]},
+  ['C','I had the last one on account. Nineteen years, never a day late. Then eleven years late.'],
+  ['C','I keep the page open. It’s good practice to keep the page open.'],
+  ['N','You can read upside down. The name at the top of the page is Nell Cobb.']],
+  note:'Her name was Nell Cobb. She did the round for nineteen years. Constance never closed her account.'},
+ {t:'Carrots', at:'camp', who:'M', l:[
+  ['N','You say it at the fire. Nell Cobb.'],
+  ['M','Who told you that?'],
+  {c:[['Constance Pike.',[['M','Did she charge you for it?']]],['Is she dead?',[['M','No.'],['N','That was quick.'],['M','I don’t know. No.']]]]},
+  ['M','Long Night, eleven years back. She went out to do the round, and the lamps went off behind her. Street by street. You could stand here and watch it.'],
+  ['M','They’ll tell you in town she walked out on us. You’ll hear that a lot.'],
+  ['N','You wait for him to say what he thinks.'],
+  ['M','There’s carrots in it tonight. I went mad.']],
+  note:'On Long Night eleven years ago, every lamp in Tallow went out. The town says Nell walked out. Mott didn’t say he agreed.'},
+ {t:'A patient sailor', at:'craft', who:'B', l:[
+  ['B','You’re the lamp! I’m Birdie, I do the Gardens. I don’t do the Gardens. Look at them. Don’t look at them.'],
+  ['B','Is it Nell? It’s Nell, everyone asks. She ran off with a sailor.'],
+  ['N','Tallow is ninety miles from the sea.'],
+  ['B','A patient sailor. Or she’s in Brasswick with a new name and a little dog. I’ve heard all of them. I started most of them.'],
+  {c:[['Which one is true?',[['N','For a second she doesn’t say anything. You get the feeling this is rare.'],['B','The dog, probably.']]],['Why start them?',[['B','People kept asking what I saw. It goes easier if there’s a dog in it.']]]]},
+  ['B','Anyway! Mind the bed. There’s nothing in it, but mind it.'],
+  ['N','Her window looks straight down the lane to the north gate.']],
+  note:'Birdie has nine stories about Nell. She can see the north gate from her window.'},
+ {t:'The bottom line', at:'gym', who:'O', l:[
+  ['N','Under the stands there’s a fight board. Forty-one names. Somebody has painted over the bottom line.'],
+  ['N','It comes off with a thumbnail. BELL v. HARGREAVE. LONG NIGHT. There’s no result.'],
+  ['O','That’s not a fight.'],
+  {c:[['It’s got your name on it.',[['O','Called off. Weather.'],['N','You are both standing indoors.']]],['Who’s Hargreave?',[['O','Nobody. Plumber.'],['O','Lovely left hand.']]]]},
+  ['O','You can put forty-one and nothing. It’s still true. You can’t lose one you didn’t turn up for.'],
+  ['N','He goes and sweeps a row he has already swept.']],
+  note:'Otis was meant to fight on Long Night. He never turned up.'},
+ {t:'The rota', at:'gym', who:'O', l:[
+  ['N','There’s paper stuck to the back of the fight board. A strip, torn down both sides.'],
+  ['N','LAMP ROTA. LONG NIGHT. O. BELL, IRON QUARTER, 40 LAMPS.'],
+  ['O','You weren’t supposed to clean that well.'],
+  ['O','She didn’t use to do it on her own. Has nobody said? There was a rota. Every house took a night.'],
+  ['O','Then you’d miss one, and Nell’d cover it, and she’d never say. So you’d miss another one.'],
+  ['O','That night it was me. Forty lamps. But I’d done my knee, and there was the fight.'],
+  ['O','I didn’t do either. I sat in the ticket office with the door shut.'],
+  ['O','I thought, it’s one name off a list.'],
+  {c:[['There were other names on it.',[['O','Were there?'],['N','He looks at the torn edges for a long time.']]],['Pick up the other broom.',[['N','You do the row behind his. Neither of you says anything until the end of it.'],['O','You missed a bit.']]]]}],
+  note:'There was a rota. The town was meant to light the lamps together. Otis missed his forty that night. The strip is torn on both sides.'},
+ {t:'Stirring', at:'camp', who:'M', l:[
+  ['M','Otis Bell told you that? Otis?'],
+  ['M','Eleven years, and all he’s told me about is his knees.'],
+  ['N','You ask who else was on the rota.'],
+  ['M','Couldn’t say.'],
+  {c:[['Couldn’t, or won’t?',[['M','I’m stirring.']]],['Were you on it?',[['N','The spoon stops.'],['M','I do the fire. I’ve always done the fire.'],['N','Which isn’t what you asked.']]]]},
+  ['N','Halfway down the hill you look back. That low star has gone out. He’s on his feet, looking at the place where it was.']],
+  note:'Mott won’t say who else was on the rota.'},
+ {t:'The kit', at:'gym', who:'O', l:[
+  ['O','You’ve met the big fella on the gate, then. The Warden.'],
+  ['O','That’s my kit. I took it off that night and stood it by the door and locked up. One morning it was stood somewhere else.'],
+  ['O','It still does my training. Every day. Never had a day off, never had a cold. Won’t let anyone past who’s had a bad week.'],
+  ['O','I used to think that was a good rule.'],
+  {c:[['Have you tried talking to it?',[['O','It said I looked tired.']]],['Do you want it back?',[['O','Gerald wouldn’t get in it.']]]]},
+  ['O','Listen. When it’s stood in the gate, don’t give it a perfect night. It loves those. Two good ones and go home. It’s got no answer to that.']],
+  note:'The Iron Warden is Otis’s old armour, still training without him. When it bars the gate, play two cards and stop.'},
+ {t:'Past two in the morning', at:'gate', who:'N', l:[
+  ['N','You light the north gate lamp again, and this time you sit down underneath it.'],
+  ['N','Somewhere past two there’s someone in the lane. Slow. One foot heavier than the other.'],
+  ['N','You only close your eyes for a second.'],
+  ['N','The lamp’s out. The step is empty. There’s a wet ring on the stone, about the size of a bowl.'],
+  {c:[['Smell it.',[['N','Carrots.']]],['Go after them.',[['N','The lane forks at the bottom. By the time you get there it’s just a lane.'],['N','Your hand smells of carrots.']]]]},
+  ['N','You know exactly one person who makes soup.']],
+  note:'Whoever puts out the north gate lamp has a limp, and stopped to eat carrot soup.'},
+ {t:'Five bowls', at:'camp', who:'M', l:[
+  ['M','Carrots. Right. And who’s had carrots?'],
+  ['M','Otis has. Takes it out to the stands so nobody sees him eat. Constance has, she weighs it. Birdie’s had hers and yours.'],
+  ['M','The Professor’s still got Tuesday’s. Dulcie Marsh takes two. The other one’s for nobody, she says.'],
+  ['M','Five doors. I take it round. I’ve always taken it round.'],
+  {c:[['Since when?',[['M','What’s this year?'],['N','You tell him.'],['M','Eleven years, then.']]],['Which of them has a limp?',[['M','At our age? It’s more of a club.']]]]},
+  ['N','He puts a sixth bowl in front of you. You’d been about to ask him something.']],
+  note:'Five people get Mott’s soup every night. Any of them could have been at the gate. Dulcie Marsh takes a bowl “for nobody”.'},
+ {t:'Does that count', at:'gym', who:'O', l:[
+  ['N','Dusk. Otis Bell is standing under the lamp over the Arena door with his hands in his pockets.'],
+  ['O','I swept the whole place. Properly. It took all day.'],
+  ['O','Does that count?'],
+  {c:[['Hand him the pole.',[['N','He doesn’t need the pole. He could always reach it. He puts his hand flat on the glass, and it catches.']]],['Let’s find out.',[['N','He puts his hand flat on the glass, and holds his breath, and it catches.']]]]},
+  ['O','Ha! Don’t tell anyone. No. Tell everyone. Tell Hargreave.'],
+  ['N','You write O. BELL on a clean sheet of paper. It’s the first name on a rota in Tallow for eleven years.'],
+  {camp:1},
+  ['N','Up at the camp, Mott has already heard. He hands you a bowl.'],
+  ['M','One back, then. Five to go.'],
+  ['N','You’ve got one strip of paper, with one name on it.'],
+  ['N','You never told him there were six.']],
+  note:'Otis is back on the rota. And Mott knows how many names were on it.'}];
+/* anyone who saw the old opening gets the line it now starts with; the ending needs it */
+const EP0_FIRST=[['N','The man at the fire looks up, and for a second his whole face changes.'],['M','You came ba... No. Sorry. My eyes. You’ve got her walk.']];
+/* how far the light has got: days you did something real since the story began */
+function lampsLit(){ return rpgC('lamps',()=>{ const a=story().ep0||TODAY; let n=0; for (let d=a, i=0; d<=TODAY && i<4000; d=addDays(d,1), i++) if (dayActive(d)) n++; return Math.min(TALLOW_LAMPS,n); }); }
+const lampsSay=()=>{ const n=lampsLit(); return n===0?'None lit':n===1?'One lit':n+' lit'; };
+/* the next scene waits for a few real days, so it always comes after something you did */
+const EP_DAYS=3, EP_GAP=4;
+function epWait(){ const s=story(); if (!s.epd) return 0; let n=0; for (let d=addDays(s.epd,1); d<=TODAY; d=addDays(d,1)) if (dayActive(d)) n++; return Math.max(0, EP_DAYS-n, EP_GAP-daysBetween(s.epd,TODAY)); }
+function epDue(){ const s=story(), i=s.ep||0; if (i>=EPS.length || !s.seen.open) return -1; try { if (shelterOn()) return -1; } catch(e){} return epWait()===0?i:-1; }
+function castPor(k){ const c=CAST[k]; if (!c||!c[1]) return null; const M=MENTORS.find(m=>m.id===c[1]); return M?mentorSprite(M,1).toDataURL():null; }
+async function epPlay(i, again){ const E=EPS[i]; if (!E) return; const s=story(), K=window.PXK||{}; if (!K.st_keeper) return toast('The story art is still loading');
+  if (!s.ep0){ s.ep0=TODAY; _mVer++; }
+  const ok=await STORYX.sceneA({...storyAssets(), scbg:E.at==='camp'?null:E.at==='gate'?K.st_frost:K['area_'+E.at]}, {t:E.t, n:i+1, who:E.who, l:i===0&&!s.seen.open2?EP0_FIRST.concat(E.l):E.l, sub:x=>x.replace('{lamps}',lampsSay()), name:k=>(CAST[k]||[''])[0], por:castPor, sprite:E.who!=='M'&&E.who!=='N'?mentorSprite(MENTORS.find(m=>m.id===CAST[E.who][1]),7):null}, el=>addX(el));
+  if (!ok) return; document.getElementById('story5')?.remove();
+  if (!again && (s.ep||0)===i){ s.ep=i+1; s.epd=TODAY; _mVer++; commit({skipXp:true}); toast('Added to your notebook'); } else render(); }
+/* the notebook: what you know so far, how many lamps are lit, and every scene to read again */
+function notebookBody(){ const n=story().ep||0, L=lampsLit(), w=epWait(), due=epDue()>=0, end=n>=EPS.length;
+  return `<div class="nbk"><h2 class="g-sh-t">Notebook</h2><p class="nbk-l"><b>${L}</b> of ${TALLOW_LAMPS} lamps lit</p><span class="bar"><b style="width:${Math.max(1,L/TALLOW_LAMPS*100)}%"></b></span>
+    ${due?`<button class="btn nbk-go" onclick="gSheetClose();epPlay(${epDue()})">${n?'What happens next':'Go and see Mott'}</button>`:`<p class="nbk-w">${end?'That’s the end of chapter one. Constance Pike has gone very quiet.':w?`The next scene comes after ${w} more day${w===1?'':'s'} with something done.`:'Mott will wait.'}</p>`}
+    ${n?`<div class="tag">What you know</div><ol class="nbk-n">${EPS.slice(0,n).map(E=>`<li>${esc(E.note)}</li>`).join('')}</ol><div class="tag">Read again</div><div class="nbk-r">${EPS.slice(0,n).map((E,i)=>`<button class="btn ghost sm" onclick="gSheetClose();epPlay(${i},true)">${i+1}. ${esc(E.t)}</button>`).join('')}</div>`:''}
+    <button class="btn ghost sm" onclick="gSheetClose();storyOpening(true)">Watch the opening</button></div>`; }
+function notebookOpen(){ gSheetLive(notebookBody); }
 (function(){ let RX=null; const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','CANVAS','svg','text','NOSCRIPT','CODE','PRE']);
   const build=()=>{ const keys=Object.keys(PXE); if (!keys.length) return null; keys.sort((a,b)=>b.length-a.length); return new RegExp(keys.map(k=>[...k].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\uFE0F?')+'\\uFE0F?').join('|'),'gu'); };
   const fix=root=>{ if (!RX) RX=build(); if (!RX) return; const w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode:n=>{ const p=n.parentNode; if (!p||SKIP.has(p.nodeName)||p.closest&&p.closest('svg,[contenteditable],.no-pxe')) return NodeFilter.FILTER_REJECT; RX.lastIndex=0; return RX.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP; } });
