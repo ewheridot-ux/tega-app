@@ -2,7 +2,7 @@
    Every log in the app is an action with an area and a power (the action table below). XP is paid by the action itself (unchanged);
    the card is the action's second life: you play it against this week's villain. Money goals are money quests, not bosses. */
 const RULES={ bombP:25, dailyP:3, checkinP:2, closeP:2, winP:4, mainP:15, weeklyP:10, sideP:{S:5,M:15,B:40}, gymP:12, prP:5, deadlineP:10, castP:8, optP:10, jobP:35,
-  hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, p3Hp:.36, finP:10, finAlly:6, healPct:.05, armorMax:8, brokenX:2, mainHp:1.1, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
+  hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, p3Hp:.36, v4Hp:.6, finP:10, finAlly:6, healPct:.05, armorMax:8, brokenX:2, mainHp:1.1, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
 const YEAR_BOSS={n:'The Old Year', ic:'⌛', c:'#ffd36b', t:'Everything you said you would do'};
 function areaOfTrack(t){ const a=AREAS.find(x=>(x.tracks||[x.track]).includes(t)); return a?a.k:'MIND'; }
 function areaOf(k){ return AREAS.find(a=>a.k===k)||AREAS[AREAS.length-1]; }
@@ -281,13 +281,14 @@ function ladder(){ const L=[], W=wkBoss(); if (!W.none) L.push({id:'wk', ic:W.ic
 function ladderHtml(){ return `<div class="lad">${ladder().map(b=>`<button class="lad-r ${b.dead?'dead':''}" style="--c:${b.c}" onclick="${b.open}"><span class="lad-ic">${b.dead?'💀':b.ic}</span><span class="lad-m"><b>${esc(b.n.replace(/^The /,''))}</b><small>${esc(b.sub)}</small><i><u style="width:${Math.round(b.pct*100)}%"></u></i></span>${b.cards&&!b.dead?`<em class="num">${b.cards}</em>`:''}</button>`).join('')}</div>`; }
 /* how to play — written from RULES, so the page can never disagree with the game */
 function rulesOpen(){ const P=RULES;
-  gSheet(plHead('library','THE RULES · 10', 'Ten rules and you’re ready. Tap a villain in the Arena to see what beats it.')+`<div class="cf rules pl-b td1"><ol class="ru-l">
+  gSheet(plHead('library','THE RULES · 11', 'Eleven rules and you’re ready. Tap a villain in the Arena to see what beats it.')+`<div class="cf rules pl-b td1"><ol class="ru-l">
       <li><b>Do something real, get a card.</b> Every action you log becomes one card in this week’s deck, and pays its XP once.</li>
       <li><b>Bigger actions, stronger cards.</b> A daily is ${P.dailyP}, a Top 3 is ${P.mainP}, a big win is more.</li>
       <li><b>One turn a night.</b> Draw 5, play up to 3, hold 1 for tomorrow. Cards you don’t play stay in the deck.</li>
       <li><b>Seven kinds of card.</b> Action, Rest, Money, Make, Social, Mind and Work. The seal in the middle shows which.</li>
       <li><b>Pairs hit harder.</b> Action with Rest, Make with Social, Money with Mind, played the same night.</li>
-      <li><b>The villain shows its next move.</b> Play the kind of card that stops it.</li>
+      <li><b>Every villain fights its own way.</b> It shows tonight’s move and what stops it. The Fog hides your best card, the Hermit breaks pairs, the Leak heals.</li>
+      <li><b>After its big move it’s winded.</b> That night your hit counts ×1.5, so hold a strong card for it.</li>
       <li><b>One villain a week.</b> It arrives Monday and escapes Sunday night. It’s the pattern most in your way right now.</li>
       <li><b>Each season ends with a boss.</b> Key results you hit are what hurt it. The Old Year waits in December.</li>
       <li><b>On Sunday, change one card.</b> Add one, upgrade one, or retire one. Relics change a rule and swap on Sundays too.</li>

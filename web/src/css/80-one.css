@@ -79,3 +79,10 @@ html body .bt.big .bt-int{top:calc(env(safe-area-inset-top) + 122px)!important}
 #app #view .on-r .t3in{background:none!important;border:0!important;font-size:17px!important;line-height:1.2!important;padding:12px 2px!important;resize:none;width:100%;box-sizing:border-box}
 #app #view .on-r.on .t3in{text-decoration:line-through;color:#8f80a8!important}.modal .on-qk .btn{justify-content:center!important;padding:5px 4px 8px!important;font-size:14px!important}}
 .camp .z-foe,.camp .z-fight1,.camp .z-up,.camp .z-btn,.camp .z-hd{cursor:pointer}
+/* b447: the villain's move, in words, and cards it cancels */
+#f3 .itx{position:absolute;left:14px;top:178px;max-width:176px;padding:7px 10px 8px;background:#120b1ee6;box-shadow:0 0 0 2px #0b0710;color:#f3e9ff;font-size:15px;line-height:1.2;pointer-events:none}#f3 .itx b{color:#ffbe3a;font-weight:500}
+#f3 .int em{font-size:24px;color:#2a1424}
+#f3 .sl .c4.nul{filter:grayscale(1) brightness(.5)}
+@layer override{#f3 .c4 .btc-d{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;gap:0!important;padding:6px 1px 1px!important;overflow:hidden!important}
+#f3 .c4 .nm4{display:block!important;font-size:12.5px!important;line-height:.95!important;color:#2a1424!important;text-align:center!important;text-shadow:none!important;overflow-wrap:anywhere!important}
+#f3 .c4 .fx4{display:flex!important;align-items:center!important;justify-content:center!important;position:static!important;transform:none!important}#f3 .c4 .fx4 em{font-size:11px!important;color:#a8343c!important;margin-right:3px!important;white-space:nowrap}}

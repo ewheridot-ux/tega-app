@@ -699,6 +699,17 @@ const tbr = await page.evaluate(() => { const r = {}, keep = JSON.stringify(S.rp
   r.onBefore = Object.keys(perksOn(TODAY)).length > 0;
   S.rpg = JSON.parse(keep); _mVer++; commit({ skipXp: true }); return r; });
 ok('lean game: talents, classes, gear XP and stats stop from the saved cut-over day; past XP unchanged', Object.values(tbr).every(v => v === true), JSON.stringify(tbr));
+// b447: villains that play differently — six signature moves, what stops each, a winded night after, old weeks untouched; the number on a card is the number that counts
+const v4t = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSON.stringify({ v: R.v4From || null, pf: R.pairsFrom || null, n3: R.n3 || null }), c = (t, n) => ({ t3: t, dmg: n, d: TODAY, l: t }), s = (cs, I) => p3Score(cs, TODAY, I), I = (k, stop, v, small) => ({ k, stop, v: v || 0, small: small || 0 });
+  r.hide = s([c('work', 15), c('mind', 3)], I('hide', 'rest')).dmg === 3 && s([c('work', 15), c('rest', 3)], I('hide', 'rest')).dmg === 18;
+  r.web = s([c('work', 15), c('mind', 3), c('money', 2)], I('web', 'make')).base === 18 && s([c('work', 15), c('mind', 3), c('make', 2)], I('web', 'make')).base === 20;
+  r.lock = s([c('money', 5), c('mind', 5)], I('lock', 'social')).dmg === 10 && s([c('money', 5), c('mind', 5), c('social', 1)], I('lock', 'social')).dmg === 22;
+  r.gate = s([c('work', 4), c('mind', 4), c('make', 4)], I('gate', 'action')).dmg === 6 && s([c('work', 4), c('mind', 4)], I('gate', 'action')).dmg === 8;
+  r.armour = s([c('work', 15)], I('armour', 'make', 4, 5)).dmg === 11 && s([c('work', 15), c('mind', 3), c('work', 2)], I('armour', 'make', 4, 5)).dmg === 20; r.open = s([c('work', 10)], I('open', null)).dmg === 15;
+  R.v4From = weekMonday(THIS_WEEK); const V = { k: 'mind' }, ks = weekDays(THIS_WEEK).map(d => p3Intent(THIS_WEEK, d, V, 100).k); r.rhythm = ks.includes('hide') && ks.every((k, i) => k !== 'hide' || i === 6 || ks[i + 1] === 'open'); r.old = ['heal', 'block'].includes(p3Intent(weekShift(THIS_WEEK, -1), addDays(weekMonday(THIS_WEEK), -3), V, 100).k); r.six = ['leak', 'mind', 'social', 'datum', 'hustle', 'warden'].every(k => V4[k]) && new Set(['leak', 'mind', 'social', 'datum', 'hustle', 'warden'].map(k => V4[k].sig)).size === 6;
+  R.pairsFrom = THIS_WEEK; R.n3 = {}; _mVer++; document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove()); fightStart(); await new Promise(z => setTimeout(z, 400)); const B = F3 && F3.B; r.words = !!document.querySelector('#f3 .itx'); r.adds = !!B && B.cards.every(x => { const g = document.querySelector(`#f3 .c4[data-key="${CSS.escape(x.key)}"] .ctg text`); return !g || +g.textContent === Math.round(x.dmg * p3Fade(x, TODAY)); });
+  fightEnd(); const K = JSON.parse(keep); for (const [a, b] of [['v4From', K.v], ['pairsFrom', K.pf], ['n3', K.n3]]) if (b) R[a] = b; else delete R[a]; _mVer++; commit({ skipXp: true }); return r; });
+ok('b447: six villains, six signature moves, a winded night after each; past weeks keep their rules; cards show the number that counts', Object.values(v4t).every(x => x === true), JSON.stringify(v4t));
 // b419: the nightly turn — draw 5, play up to 3, hold 1; pairs multiply; the intent heals or blocks unless its type is played; XP never moves
 const p3 = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), keep = JSON.stringify({ pf: R.pairsFrom || null, n3: R.n3 || null }), x0 = computeXP0();
   R.pairsFrom = THIS_WEEK; R.n3 = {}; _mVer++; const B = wkBoss();

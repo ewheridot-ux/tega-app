@@ -31,20 +31,25 @@ Where the Game System Design doc, `decisions.md` or an old comment says somethin
 ## The night
 - One turn a night: draw 5 from this week's deck, play up to 3, hold 1 for tomorrow. Unplayed cards stay in the deck.
 - Hit = the played numbers added up × (1 + pairs). Pairs: Action + Rest, Make + Social, Money + Mind.
-- The villain shows tonight's move: **Heal** (5% of its HP overnight) or **Block** (your hit is halved). One card of its weak type stops it.
+- The villain shows tonight's move and what stops it. Three kinds of night, in a set rhythm: a plain night (**Heal** 5% of its HP, or
+  **Block**, your hit is halved), its **signature move**, and the night after that, **Winded**: your hit counts x1.5. So a strong card is worth holding.
 
-## Villains
-| Villain | Arrives when you skip | Weak to |
-|---|---|---|
-| Iron Warden | training | Action |
-| Molten Golem | hands-on work | Make |
-| Someday Spider | study | Work |
-| The Fog | reflection | Mind |
-| Hermit King | people | Social |
-| The Leak | money care | Money |
+## Villains (from the first Monday after b447; earlier weeks only healed and blocked)
+| Villain | Arrives when you skip | Signature move | Stopped by |
+|---|---|---|---|
+| The Leak | money care | FLOOD: heals three times as much | a Money card |
+| The Fog | reflection | HIDE: your strongest card counts for nothing | a Rest card |
+| Hermit King | people | LOCK: pairs don't count | a Social card |
+| Molten Golem | hands-on work | ARMOUR: takes a chunk off your hit, more each night | two cards of 5 or less |
+| Someday Spider | study | WEB: only two cards count | a Make card |
+| Iron Warden | training | GATE: halves a full three-card night | an Action card, or stop at two |
+| Frost / Bloom / Heat / Harvest boss | | FREEZE (web) / THORNS (armour) / SCORCH (gate) / REAP (hide) | Rest / two small / Rest / Money |
+| The Old Year | | ALMOST (lock) | a Mind card |
 
-- One a week, Monday to Sunday night: the pattern most in your way over the last two weeks.
-- HP is sized to you: your best three cards a night over the last four weeks. After a win the next is 10% tougher, after an escape 15% easier.
+- On a plain night the same type stops it (Golem: Make).
+- One villain a week, Monday to Sunday night: the pattern most in your way over the last two weeks.
+- HP is sized to you: 60% of your best three cards a night over the last four weeks (never under 24), 10% tougher after a win, 15% easier after an escape,
+  never outside 55-130%. `node tests/fight.mjs` keeps it honest: thinking must beat throwing your three biggest cards against every villain.
 - Season boss: last week of the season; key results you hit hurt it. The Old Year: December 15 to January 14.
 
 ## Sunday and relics

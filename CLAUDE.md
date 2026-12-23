@@ -44,6 +44,7 @@ Audit at true phone width, Dec 23: the app is three designs at once.
 2. **One rulebook.** Merge the design docs, remove contradictions, one rule per thing.
    **Built (b446, on `game-first`).** `docs/rulebook.md` is the only rules page and wins over every other doc and comment; `node tests/rules.mjs` reads every screen and checks the maths against it. XP is the plain amount from `honestFrom` on. `retry-mac.yml` restarts a build that got no Mac.
 3. **A fight worth playing.** Real choices each night, villains that play differently, checked by simulation and by playing.
+   **Built (b447, on `game-first`).** Table `V4` in 343-fight3.js: one signature move per villain (Story Bible), a set rhythm (`V4PLAN`), a winded night after. Starts the first Monday after the build (`R.v4From`); older weeks keep `p3Intent0`. All damage maths is `p3RelicNight` in 345-deck.js. `node tests/fight.mjs` = thousands of weeks per villain; run it with econ.mjs after any fight change.
 4. **The story in the game.** Book One, chapter by chapter, spoken by the cast in the five places.
 5. **Polish, then the App Store** (phases 1-4 below are done and wait).
 

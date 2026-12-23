@@ -64,8 +64,12 @@ function p3RelicNight(cs, d, I, rl, ctx){ ctx=ctx||{}; const has=id=>rl.includes
   if (has('sundial')&&ctx.at){ const t=new Date(ctx.at); if (v2){ if (localDay(t)===d) base=Math.round(base*1.3); } else if (t.getHours()<12) base=Math.round(base*1.5); }
   const ty=cs.map(c=>c.t3), n=t=>ty.filter(x=>x===t).length; let pairs=n('action')*n('rest')*(has('belt')?2:1)+n('make')*n('social')+n('money')*n('mind');
   if (has('spot')) pairs+=n('make')*(ty.length-n('make')-n('social')); if (has('twin')) pairs+=v2?[...new Set(ty)].reduce((a,x)=>a+n(x)*(n(x)-1)/2,0):n('work')*n('make');
-  const stop=!!I&&(ty.includes(I.stop)||(has('seal')&&ty.includes('money'))), half=!!I&&I.k==='block'&&!stop, mult=1+pairs;
-  return {base, mult, stop, half, dmg:Math.round(base*mult*(half?.5:1)), nums}; }
+  /* b447: the villain's move changes what tonight's cards are worth */
+  const stop=!!I&&I.k!=='open'&&((I.small?cs.filter(c=>Math.round(c.dmg*p3Fade(c,d))<=I.small).length>1:ty.includes(I.stop))||(has('seal')&&ty.includes('money'))), dead=[], k=I&&!stop?I.k:I&&I.k==='open'?'open':'';
+  if (k==='hide'&&nums.length) dead.push(nums.indexOf(Math.max(...nums))); if (k==='web'&&nums.length>2) dead.push(nums.lastIndexOf(Math.min(...nums)));
+  if (dead.length) base=Math.round(base*(1-nums[dead[0]]/Math.max(1,nums.reduce((a,b)=>a+b,0))));
+  const half=k==='block'||(k==='gate'&&cs.length>2), mult=k==='lock'?1:1+pairs, off=k==='armour'?I.v:0, x=(half?.5:1)*(k==='open'?1.5:1);
+  return {base, mult, stop, half, dead, off, dmg:Math.max(0,Math.round(base*mult*x)-off), nums:nums.map((n,i)=>dead.includes(i)?0:n)}; }
 
 /* ---------- the Sunday screen (A) and the change screen (C), drawn on the camp's pixel grid ---------- */
 let SUNx=null;

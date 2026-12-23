@@ -5375,6 +5375,13 @@ html body .bt.big .bt-int{top:calc(env(safe-area-inset-top) + 122px)!important}
 #app #view .on-r .t3in{background:none!important;border:0!important;font-size:17px!important;line-height:1.2!important;padding:12px 2px!important;resize:none;width:100%;box-sizing:border-box}
 #app #view .on-r.on .t3in{text-decoration:line-through;color:#8f80a8!important}.modal .on-qk .btn{justify-content:center!important;padding:5px 4px 8px!important;font-size:14px!important}}
 .camp .z-foe,.camp .z-fight1,.camp .z-up,.camp .z-btn,.camp .z-hd{cursor:pointer}
+/* b447: the villain's move, in words, and cards it cancels */
+#f3 .itx{position:absolute;left:14px;top:178px;max-width:176px;padding:7px 10px 8px;background:#120b1ee6;box-shadow:0 0 0 2px #0b0710;color:#f3e9ff;font-size:15px;line-height:1.2;pointer-events:none}#f3 .itx b{color:#ffbe3a;font-weight:500}
+#f3 .int em{font-size:24px;color:#2a1424}
+#f3 .sl .c4.nul{filter:grayscale(1) brightness(.5)}
+@layer override{#f3 .c4 .btc-d{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;gap:0!important;padding:6px 1px 1px!important;overflow:hidden!important}
+#f3 .c4 .nm4{display:block!important;font-size:12.5px!important;line-height:.95!important;color:#2a1424!important;text-align:center!important;text-shadow:none!important;overflow-wrap:anywhere!important}
+#f3 .c4 .fx4{display:flex!important;align-items:center!important;justify-content:center!important;position:static!important;transform:none!important}#f3 .c4 .fx4 em{font-size:11px!important;color:#a8343c!important;margin-right:3px!important;white-space:nowrap}}
 </style>
 
 <div class="app" id="app"></div>
@@ -5388,7 +5395,7 @@ html body .bt.big .bt-int{top:calc(env(safe-area-inset-top) + 122px)!important}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, fresh:TODAY, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:[], review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'read',name:'Read',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'expense',name:'Log spend',icon:'💰'}], habitsV:1, weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b446';
+const BUILD='b447';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -10901,11 +10908,11 @@ function codexScout(st){ return rpgC('scout:'+st,()=>{ const a=addDays(TODAY,-55
   return F.slice(0,3); }); }
 function codexOpen(st){ if (st){ const i=CODEX_ORDER.indexOf(st); if (i>=0) cxI=i; } const N=CODEX_ORDER.length, s0=CODEX_ORDER[(cxI%N+N)%N], V=villain(s0), C=codexOf(V.k), R=codexRec(s0), met=R.met, A=areaOf(V.area), mine=(R_().counters||[]).filter(x=>x.k===V.k).slice(-1)[0];
   gSheet(`<div class="cx td1 ${pxc('ui_hpbox')}"><div class="cx-top"><button onclick="cxI--;codexOpen()" aria-label="Previous">‹</button><span>NO. ${String(cxI%N+1).padStart(2,'0')} · ${cxI%N+1} / ${N}</span><button onclick="cxI++;codexOpen()" aria-label="Next">›</button></div>
-    <div class="cx-art ${met?'':'unk'}">${vilArt(V,1,false)}</div><b class="cx-n">${esc(V.n.toUpperCase())}</b>${met?'':'<span class="cx-t">NOT MET YET · SEEN IN YOUR LOG</span>'}<span class="cxg-tag"><small>PATTERN</small>${esc(vPat(V.k).toUpperCase())}</span>${VWEAK[V.k]?`<div class="cxg-wk">${ctGem(VWEAK[V.k])}<span><b>WEAK TO ${CT[VWEAK[V.k]].n}</b>${esc(VWEAK_T[VWEAK[V.k]])}</span></div>`:''}
+    <div class="cx-art ${met?'':'unk'}">${vilArt(V,1,false)}</div><b class="cx-n">${esc(V.n.toUpperCase())}</b>${met?'':'<span class="cx-t">NOT MET YET · SEEN IN YOUR LOG</span>'}<span class="cxg-tag"><small>PATTERN</small>${esc(vPat(V.k).toUpperCase())}</span>
     <div class="cx-st"><span><small>MET</small><b class="num">${R.met}×</b></span><span><small>BEATEN</small><b class="num">${R.beat}×</b></span><span><small>GOT AWAY</small><b class="num">${R.away}×</b></span></div>
     <div class="cxg-say ${pxc('ui_dialog')}"><small>IT SAYS</small><p>${esc(C.feeds)}</p></div>
     <div class="cxg-h">SHOWS UP WHEN · FROM YOUR LOG</div><div class="cxg-sc">${codexScout(s0).map(([ic,t,sub])=>`<div><i>${ic}</i><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></div>`).join('')}</div>
-    <div class="cxg-h">WHAT BEATS IT</div><div class="cxg-w">${C.weak.map(w=>`<span>▸ ${esc(w)}</span>`).join('')}${mine?`<span class="me">🛡️ Your answer: “${esc(mine.text)}”</span>`:''}</div>
+    ${(()=>{ const M=V4[V.k]; return M?`<div class="cxg-h">HOW IT FIGHTS</div><div class="cxg-w"><span>▸ ${esc(M.n)}: ${esc(M.t.charAt(0).toLowerCase()+M.t.slice(1))}</span><span>▸ Stopped by ${M.small?`two cards of ${M.small} or less`:`a${M.stop==='action'?'n':''} ${T3N[M.stop]} card`}</span><span>▸ The night after, your hit counts ×1.5</span></div>`:''; })()}<div class="cxg-h">WHAT BEATS IT</div><div class="cxg-w">${C.weak.map(w=>`<span>▸ ${esc(w)}</span>`).join('')}${mine?`<span class="me">🛡️ Your answer: “${esc(mine.text)}”</span>`:''}</div>
     <button class="ctr-go" onclick="ctrOpen('${s0}')">🛡️ ${mine?'ANSWER IT AGAIN':'ANSWER IT'} · COUNTER CARD</button></div>`); }
 function gBagFocus(s){ const b=document.getElementById('gr-bag'); if (!b) return; b.scrollIntoView({behavior:'smooth',block:'center'}); b.querySelectorAll('.gr-b').forEach(x=>x.classList.toggle('hl',x.dataset.s===s)); if (!b.querySelector(`.gr-b[data-s="${s}"]`)) toast('No '+s+' yet. Chests have it'); }
 
@@ -15769,7 +15776,7 @@ function levelRoadOpen(){ const xp=computeXP(), lv=levelFor(xp), lo=xpForLevel(l
    Every log in the app is an action with an area and a power (the action table below). XP is paid by the action itself (unchanged);
    the card is the action's second life: you play it against this week's villain. Money goals are money quests, not bosses. */
 const RULES={ bombP:25, dailyP:3, checkinP:2, closeP:2, winP:4, mainP:15, weeklyP:10, sideP:{S:5,M:15,B:40}, gymP:12, prP:5, deadlineP:10, castP:8, optP:10, jobP:35,
-  hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, p3Hp:.36, finP:10, finAlly:6, healPct:.05, armorMax:8, brokenX:2, mainHp:1.1, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
+  hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, p3Hp:.36, v4Hp:.6, finP:10, finAlly:6, healPct:.05, armorMax:8, brokenX:2, mainHp:1.1, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
 const YEAR_BOSS={n:'The Old Year', ic:'⌛', c:'#ffd36b', t:'Everything you said you would do'};
 function areaOfTrack(t){ const a=AREAS.find(x=>(x.tracks||[x.track]).includes(t)); return a?a.k:'MIND'; }
 function areaOf(k){ return AREAS.find(a=>a.k===k)||AREAS[AREAS.length-1]; }
@@ -16048,13 +16055,14 @@ function ladder(){ const L=[], W=wkBoss(); if (!W.none) L.push({id:'wk', ic:W.ic
 function ladderHtml(){ return `<div class="lad">${ladder().map(b=>`<button class="lad-r ${b.dead?'dead':''}" style="--c:${b.c}" onclick="${b.open}"><span class="lad-ic">${b.dead?'💀':b.ic}</span><span class="lad-m"><b>${esc(b.n.replace(/^The /,''))}</b><small>${esc(b.sub)}</small><i><u style="width:${Math.round(b.pct*100)}%"></u></i></span>${b.cards&&!b.dead?`<em class="num">${b.cards}</em>`:''}</button>`).join('')}</div>`; }
 /* how to play — written from RULES, so the page can never disagree with the game */
 function rulesOpen(){ const P=RULES;
-  gSheet(plHead('library','THE RULES · 10', 'Ten rules and you’re ready. Tap a villain in the Arena to see what beats it.')+`<div class="cf rules pl-b td1"><ol class="ru-l">
+  gSheet(plHead('library','THE RULES · 11', 'Eleven rules and you’re ready. Tap a villain in the Arena to see what beats it.')+`<div class="cf rules pl-b td1"><ol class="ru-l">
       <li><b>Do something real, get a card.</b> Every action you log becomes one card in this week’s deck, and pays its XP once.</li>
       <li><b>Bigger actions, stronger cards.</b> A daily is ${P.dailyP}, a Top 3 is ${P.mainP}, a big win is more.</li>
       <li><b>One turn a night.</b> Draw 5, play up to 3, hold 1 for tomorrow. Cards you don’t play stay in the deck.</li>
       <li><b>Seven kinds of card.</b> Action, Rest, Money, Make, Social, Mind and Work. The seal in the middle shows which.</li>
       <li><b>Pairs hit harder.</b> Action with Rest, Make with Social, Money with Mind, played the same night.</li>
-      <li><b>The villain shows its next move.</b> Play the kind of card that stops it.</li>
+      <li><b>Every villain fights its own way.</b> It shows tonight’s move and what stops it. The Fog hides your best card, the Hermit breaks pairs, the Leak heals.</li>
+      <li><b>After its big move it’s winded.</b> That night your hit counts ×1.5, so hold a strong card for it.</li>
       <li><b>One villain a week.</b> It arrives Monday and escapes Sunday night. It’s the pattern most in your way right now.</li>
       <li><b>Each season ends with a boss.</b> Key results you hit are what hurt it. The Old Year waits in December.</li>
       <li><b>On Sunday, change one card.</b> Add one, upgrade one, or retire one. Relics change a rule and swap on Sundays too.</li>
@@ -16835,7 +16843,30 @@ function p3From(){ const R=R_(); if (!R.pairsFrom){ const lf=leanFrom(); let w=i
 function p3On(w){ return !!w && w>=p3From(); }
 function p3Mult(types){ const n=t=>types.filter(x=>x===t).length; return 1+n('action')*n('rest')+n('make')*n('social')+n('money')*n('mind'); }
 function p3Fade(c,d){ return c.nofade?1:daysBetween(c.d,d)>=RULES.fadeDays?.5:1; }
-function p3Intent(w,d,V,max){ const k=hashN(w+'|'+d)%3===0?'block':'heal'; return {k, v:k==='heal'?Math.max(1,Math.round(max*RULES.healPct)):0, stop:V.stop||V3STOP[V.k]||'rest'}; }
+/* b447: villains that play differently (Story Bible, "How it fights"). From the first Monday after this build: every villain has one signature move.
+   The night after it, the villain is winded (OPEN: your hit ×1.5), so a big card is worth holding. Older weeks keep the old two moves. */
+function v4From(){ const R=R_(); if (!R.v4From){ let w=THIS_WEEK; if (weekMonday(w)<TODAY||S.xpFloor) w=weekShift(w,1); if (S.fresh&&S.fresh>=TODAY) w=THIS_WEEK; R.v4From=weekMonday(w); } return R.v4From; }
+const V4={
+  leak:   {sig:'flood', stop:'money',  n:'FLOOD',   t:'Heals three times as much'},
+  mind:   {sig:'hide',  stop:'rest',   n:'HIDE',    t:'Your strongest card counts for nothing'},
+  social: {sig:'lock',  stop:'social', n:'LOCK',    t:'Pairs don’t count'},
+  datum:  {sig:'armour',stop:'make', small:5, n:'ARMOUR', t:'Takes a chunk off your hit, more each night'},
+  hustle: {sig:'web',   stop:'make',   n:'WEB',     t:'Only two cards count'},
+  content:{sig:'web',   stop:'make',   n:'WEB',     t:'Only two cards count'},
+  warden: {sig:'gate',  stop:'action', n:'GATE',    t:'Halves a full three-card night'},
+  sb1:{sig:'web', stop:'rest', n:'FREEZE', t:'Only two cards count'}, sb2:{sig:'armour', stop:'make', small:5, n:'THORNS', t:'Takes a chunk off your hit, more each night'},
+  sb3:{sig:'gate', stop:'rest', n:'SCORCH', t:'Halves a full three-card night'}, sb4:{sig:'hide', stop:'money', n:'REAP', t:'Your strongest card counts for nothing'},
+  oldyear:{sig:'lock', stop:'mind', n:'ALMOST', t:'Pairs don’t count'}};
+const V4PLAN=['nSOnSOn','SOnSOnS','nnSOnSO'];
+function v4Of(V){ return V4[V&&V.v4]||V4[V&&V.k]||V4.leak; }
+/* what stops a move, in words */
+function v4Stop(I){ return I.small?`two cards of ${I.small} or less`:I.stop?`a${I.stop==='action'?'n':''} ${T3N[I.stop]} card`:''; }
+function p3Intent(w,d,V,max){ const m=/^\d{4}-W/.test(w)?weekMonday(w):null; if (d<v4From() || (m&&m<v4From())) return p3Intent0(w,d,V,max);
+  const M=v4Of(V), n=m?daysBetween(m,d):hashN(w)%3+daysBetween(TODAY.slice(0,4)+'-01-01',d), k=V4PLAN[hashN(w+'plan')%3][((n%7)+7)%7], pct=x=>Math.max(1,Math.round(max*x));
+  if (k==='O') return {k:'open', v:0, stop:null, n:'WINDED', t:'Your hit counts ×1.5'};
+  if (k==='S') return {k:M.sig, v:M.sig==='flood'?pct(RULES.healPct*3):M.sig==='armour'?pct(.05+.012*(n%7)):0, stop:M.stop, small:M.small||0, n:M.n, t:M.t};
+  const h=M.sig==='flood'?true:M.sig==='gate'?false:hashN(w+'|'+d)%2===0; return {k:h?'heal':'block', v:h?pct(RULES.healPct):0, stop:M.stop, n:h?'HEAL':'BLOCK', t:h?`Heals ${pct(RULES.healPct)} tonight`:'Your hit is halved'}; }
+function p3Intent0(w,d,V,max){ const k=hashN(w+'|'+d)%3===0?'block':'heal'; return {k, v:k==='heal'?Math.max(1,Math.round(max*RULES.healPct)):0, stop:V.stop||V3STOP[V.k]||'rest'}; }
 /* resolve a fight night by night from the stored turns (the same for the weekly villain and the season/year finales) */
 function p3Ctx(N,by,d,m,at){ const kinds=x=>((N[x]||{}).p||[]).map(k=>by[k]&&kindKey(by[k])); const y1=addDays(d,-1), y2=addDays(d,-2);
   return {off:d>m&&!(N[y1]&&N[y1].p&&N[y1].p.length), at, streak:c=>kinds(y1).includes(kindKey(c))&&kinds(y2).includes(kindKey(c))}; }
@@ -16844,15 +16875,14 @@ function p3Run(w, m, end, V, max, by, N, rlw){ let hp=max, killedOn='', heals=0,
     if (t&&t.p&&t.p.length){ const cs=t.p.map(k=>by[k]).filter(Boolean), s=p3Score(cs,d,I,rl,p3Ctx(N,by,d,m,t.at)); stop=stop||s.stop; if (rl.includes('purse')&&cs.some(c=>c.t3==='money')){ stop=true; shield=true; } hp=Math.max(0,hp-s.dmg);
       for (const c of cs) plays.push({on:d, t:t.at||0, dmg:Math.round(c.dmg*p3Fade(c,d)), real:Math.round(s.dmg*(c.dmg/Math.max(1,s.base))), c, x:s.mult});
       if (hp<=0){ killedOn=d; break; } }
-    if (d<TODAY && I.k==='heal' && !stop && !(S.days[d]||{}).gentle && !shelterAt(d)){ const h0=hp; hp=Math.min(max,hp+I.v); if (hp>h0) heals++; } }
+    if (d<TODAY && (I.k==='heal'||I.k==='flood') && !stop && !(S.days[d]||{}).gentle && !shelterAt(d)){ const h0=hp; hp=Math.min(max,hp+I.v); if (hp>h0) heals++; } }
   return {hp, killedOn, heals, plays}; }
 /* one night's hit: numbers (faded) added, × pairs, halved by an unstopped BLOCK */
-function p3Score(cards, d, I, rl, ctx){ if (rl&&rl.length) return p3RelicNight(cards, d, I, rl, ctx); const ty=cards.map(c=>c.t3), base=cards.reduce((a,c)=>a+Math.round(c.dmg*p3Fade(c,d)),0), mult=p3Mult(ty), stop=!!I&&ty.includes(I.stop), half=!!I&&I.k==='block'&&!stop;
-  return {base, mult, stop, half, dmg:Math.round(base*mult*(half?.5:1))}; }
+function p3Score(cards, d, I, rl, ctx){ return p3RelicNight(cards, d, I, rl||[], ctx); }   /* b447: one place for the maths, relics or not */
 function p3Pot(a,b){ return rpgC('p3pot:'+a+b,()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
 function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.n3||{})[w]||{};
-  const adj=pb&&!pb.none?Math.min(3,Math.max(.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.1:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
-  const base=p3Pot(addDays(m,-28),addDays(m,-1))/4*RULES.p3Hp, max=Math.max(RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
+  const v4=m>=v4From(), adj=pb&&!pb.none?Math.min(v4?1.3:3,Math.max(v4?.55:.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.1:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
+  const base=p3Pot(addDays(m,-28),addDays(m,-1))/4*(v4?RULES.v4Hp:RULES.p3Hp), max=Math.max(v4?24:RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
   const seen={}, deck=[], by={};
   for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, kk=kindKey(e); if (dkOut(kk,w)) continue; const up=dkUps(kk,w), c={...e, key, rar:cardRar(e), dmg:Math.round(e.dmg*(1+DK_UP*up)), up}; c.t3=c3Type(c); deck.push(c); by[key]=c; }   /* b422: Sunday upgrades and retires count from the next week */
   for (const x of R.spent||[]) if (x.item==='bomb'&&!x.k&&x.d>=m&&x.d<=end){ const key='w|bomb|'+x.d, c={d:x.d, l:'Bomb', dmg:RULES.bombP, area:'MONEY', kind:'bomb', key, rar:'E', up:0, t3:'money', nofade:1}; deck.push(c); by[key]=c; }   /* b446: a bomb is a card like any other, and always in hand the night you buy it */
@@ -16872,7 +16902,7 @@ function p3Draw(B,d){ const rl=B.fin?[]:relicsFor(B.w), yk=((B.n3||{})[addDays(d
 function p3Left(B,d){ const used=new Set(); for (const [k,t] of Object.entries(B.n3||{})) if (k<=d) for (const x of t.p||[]) used.add(x); return B.deck.filter(c=>c.d<=d&&!used.has(c.key)).length; }
 /* the best 3 from a hand (used by the economy test, and to suggest a play) */
 function p3Best(B,d,hand){ hand=hand||p3Draw(B,d); const I=p3Intent(B.w,d,B,B.max), rl=B.fin?[]:relicsFor(B.w), by={}; for (const c of B.deck) by[c.key]=c; const cx=p3Ctx(B.n3||{},by,d,B.m,Date.now()); let best={dmg:-1,p:[]};
-  const pick=(i,cur)=>{ if (cur.length){ const s=p3Score(cur,d,I,rl,cx), v=s.dmg+(s.stop&&I.k==='heal'?I.v:0); if (v>best.dmg) best={dmg:v,p:cur.slice()}; } if (cur.length===3) return; for (let j=i;j<hand.length;j++){ cur.push(hand[j]); pick(j+1,cur); cur.pop(); } };
+  const pick=(i,cur)=>{ if (cur.length){ const s=p3Score(cur,d,I,rl,cx), v=s.dmg+(s.stop&&(I.k==='heal'||I.k==='flood')?I.v:0); if (v>best.dmg) best={dmg:v,p:cur.slice()}; } if (cur.length===3) return; for (let j=i;j<hand.length;j++){ cur.push(hand[j]); pick(j+1,cur); cur.pop(); } };
   pick(0,[]); const rest=hand.filter(c=>!best.p.includes(c)).sort((a,b)=>b.dmg-a.dmg); return {p:best.p.map(c=>c.key), h:rest[0]?rest[0].key:null}; }
 function p3Take(keys, hold, B){ B=B||wkBoss(); if (!B.P3||!B.live||B.dead||B.turned) return false; const hand=B.cards.map(c=>c.key);
   keys=[...new Set(keys)].filter(k=>hand.includes(k)).slice(0,3); if (!keys.length) return false; if (hold&&(!hand.includes(hold)||keys.includes(hold))) hold=null;
@@ -16882,15 +16912,19 @@ function p3Take(keys, hold, B){ B=B||wkBoss(); if (!B.P3||!B.live||B.dead||B.tur
 
 /* ---------- the fight screen (the approved v5 mock): boss on stage, intent bubble, base × mult plates, fanned hand, the arena's ledge ---------- */
 const F3PX={moon:['..###..','.##....','##.....','##.....','##.....','.##....','..###..'], heal:['..###..','..###..','#######','#######','#######','..###..','..###..'],
+  eye:['.......','..###..','.#...#.','#..#..#','.#...#.','..###..','.......'], web:['#..#..#','.#.#.#.','..###..','#######','..###..','.#.#.#.','#..#..#'], lock:['..###..','.#...#.','.#...#.','#######','###.###','###.###','#######'], gate:['#######','#.#.#.#','#.#.#.#','#######','#.#.#.#','#.#.#.#','#.#.#.#'], star:['...#...','...#...','.#####.','#######','.#####.','...#...','...#...'],
   shield:['#######','#######','#######','.#####.','.#####.','..###..','...#...'], hand:['.#.#.#.','.#.#.#.','.#.#.#.','.######','#######','.#####.','..###..']};
 const f3Ico=(k,col,s=10)=>`<svg class="i4" viewBox="0 0 7 7" width="${s}" height="${s}" fill="${col}" shape-rendering="crispEdges" aria-hidden="true">${F3PX[k].map((r,y)=>[...r].map((c,x)=>c==='#'?`<rect x="${x}" y="${y}" width="1" height="1"/>`:'').join('')).join('')}</svg>`;
 let F3=null;
+/* does this card stop tonight's move? */
+function f3Stops(I,c,d){ return I.small?Math.round(c.dmg*p3Fade(c,d))<=I.small:!!I.stop&&I.stop===c.t3; }
+const F3IC={heal:['heal','#ff6a8a'],flood:['heal','#ff3a5a'],block:['shield','#7a8aa8'],armour:['shield','#c98a3a'],hide:['eye','#7a5ab0'],web:['web','#8a8098'],lock:['lock','#c98a3a'],gate:['gate','#6a7a98'],open:['star','#e8a83a']};
 function f3Card(c, B, d){ const w=document.createElement('div'); w.className='c4'; w.innerHTML=btCard({...c, dmg:c.dmg},0,1,B); const k=w.firstElementChild; if (!k) return w;
-  const n=Math.round(c.dmg*p3Fade(c,d)), p=k.querySelector('.btc-p'); if (p) p.textContent=n;
+  const n=Math.round(c.dmg*p3Fade(c,d)), p=k.querySelector('.btc-p'); if (p) p.textContent=n; const gm=k.querySelector('.ctg text'); if (gm) gm.textContent=n;   /* b447: the badge is the number that counts tonight (it used to show the old weak-stat doubling, so cards never added up) */
   const a=k.querySelector('.btc-a'), ar=PXW['cart_'+cartOf(c)]; if (a&&ar) a.src=ar.src;
-  const nm=k.querySelector('.btc-n'); if (nm) nm.textContent=String(c.l||'').replace(/^⚔\s*/,'').slice(0,18);
-  const I=B.intent, pair=T3PAIR[c.t3], fx=(pair?`<img class="si4" src="${BADGES3.Ilink}" alt=""><img class="si4" src="${BADGES3['I'+pair]}" alt="">`:'')+(I&&I.stop===c.t3?`<img class="si4" src="${BADGES3[I.k==='heal'?'Inoheal':'Ibig']}" alt="">`:'');
-  const ds=k.querySelector('.btc-d'); if (ds) ds.innerHTML=`<span class="fx4">${fx}</span>`;
+  const nm=k.querySelector('.btc-n'), full=String(c.l||'').replace(/^⚔\s*/,''); if (nm) nm.textContent='';
+  const I=B.intent, pair=T3PAIR[c.t3], fx=(pair?`<img class="si4" src="${BADGES3.Ilink}" alt=""><img class="si4" src="${BADGES3['I'+pair]}" alt="">`:'')+(I&&f3Stops(I,c,d)?`<img class="si4" src="${BADGES3[I.k==='heal'||I.k==='flood'?'Inoheal':'Ibig']}" alt="">`:'');
+  const ds=k.querySelector('.btc-d'); if (ds) ds.innerHTML=`<span class="nm4">${esc(full.length>24?full.slice(0,23).replace(/\s+\S*$/,'')+'…':full)}</span><span class="fx4">${p3Fade(c,d)<1?'<em>old: half</em>':''}${fx}</span>`;
   k.querySelectorAll('.btc-pc,.btc-foil,.evx,.btc-s,.btc-c').forEach(e=>e.remove());
   k.insertAdjacentHTML('beforeend',`<img class="bd4 pA" src="${BADGES3['D'+c.t3]}" alt="${T3N[c.t3]}">`);
   w.dataset.key=c.key; w.dataset.p=n; w.setAttribute('aria-label',`${c.l}, ${T3N[c.t3]}, ${n}`); return w; }
@@ -16901,8 +16935,8 @@ function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt
   const el=document.createElement('div'); el.id='f3'; el.className=(B.k==='leak'?'dC':'dA');
   el.innerHTML=`<div class="f3s"><div class="vig"></div>
     <div class="nm"><b>${esc(String(B.n||'').toUpperCase())}</b><span>${esc(vPat(B.k)||B.t||'')}</span><div class="nt">${(B.fin?[]:[0,1,2,3,4,5,6]).map(i=>`<i class="${i<nI||(i===nI&&B.turned)?'done':i===nI?'on':''}">${f3Ico('moon',i===nI&&!B.turned?'#ffe08a':'#9a8cb8',10)}</i>`).join('')}<span class="nl">NIGHT ${nI+1} OF ${nN}</span></div></div>
-    ${(()=>{ const rl=B.fin?[]:relicsFor(B.w); if (!rl.length) return ''; const P=window.PXC||{}; const tm=rl.includes('lamp')&&B.left>0?p3Intent(B.w,addDays(TODAY,1),B,B.max):null; return `<div class="rlb">${rl.map(id=>{ const R=RLX.find(r=>r.id===id); return R&&P[R.ic]?`<button class="rlm" onclick="toast('${esc(R.n)}: ${esc(R.t).replace(/'/g,'’')}')" aria-label="${esc(R.n)}: ${esc(R.t)}"><img src="${P[R.ic]}" alt=""></button>`:''; }).join('')}${tm?`<span class="rlt">TOMORROW: ${tm.k==='heal'?'HEAL '+tm.v:'BLOCK'}</span>`:''}</div>`; })()}
-    ${I&&!B.turned?`<button class="int ${I.k}" onclick="f3Why()" aria-label="Tonight it will ${I.k}. A ${T3N[I.stop]} card stops it.">${I.k==='heal'?f3Ico('heal','#ff6a8a',18):f3Ico('shield','#7a8aa8',18)}<b>${I.k==='heal'?I.v:'½'}</b><img class="st3" src="${BADGES3['I'+I.stop]}" alt=""><s></s></button>`:''}
+    ${(()=>{ const rl=B.fin?[]:relicsFor(B.w); if (!rl.length) return ''; const P=window.PXC||{}; const tm=rl.includes('lamp')&&B.left>0?p3Intent(B.w,addDays(TODAY,1),B,B.max):null; return `<div class="rlb">${rl.map(id=>{ const R=RLX.find(r=>r.id===id); return R&&P[R.ic]?`<button class="rlm" onclick="toast('${esc(R.n)}: ${esc(R.t).replace(/'/g,'’')}')" aria-label="${esc(R.n)}: ${esc(R.t)}"><img src="${P[R.ic]}" alt=""></button>`:''; }).join('')}${tm?`<span class="rlt">TOMORROW: ${tm.n?tm.n:tm.k==='heal'?'HEAL '+tm.v:'BLOCK'}</span>`:''}</div>`; })()}
+    ${I&&!B.turned?`<button class="int ${I.k}" onclick="f3Why()" aria-label="Tonight: ${esc(I.t||I.k)}. ${v4Stop(I)?`Stop it with ${v4Stop(I)}.`:''}">${f3Ico(...(F3IC[I.k]||F3IC.block),18)}<b>${I.v?(I.k==='armour'?'−':'')+I.v:I.k==='block'||I.k==='gate'?'½':I.k==='open'?'×1.5':''}</b>${I.small?`<em>2×≤${I.small}</em>`:I.stop?`<img class="st3" src="${BADGES3['I'+I.stop]}" alt="">`:''}<s></s></button>${I.n?`<div class="itx"><b>${esc(I.n)}</b> ${esc(I.t)}${v4Stop(I)?`<br>Stop it: ${v4Stop(I)}`:''}</div>`:''}`:''}
     <div class="hp4"><b class="v num">${Math.round(B.hp)}</b><div class="bar"><i class="hn" style="width:${B.hp/B.max*100}%"></i><i class="hpre"></i><b class="hdm"></b></div></div>
     <div class="tbl"></div>
     <div class="slots">${[0,1,2].map(i=>`<div class="sl empty" data-i="${i}"></div>`).join('')}</div>
@@ -16931,7 +16965,7 @@ function f3Render(){ if (!F3) return; const B=F3.B, el=F3.el, [rl,cx]=f3Rl(B), s
   el.querySelector('.int')?.classList.toggle('blk', s.stop);
   el.querySelector('.lnk').className='lnk'+(s.mult>1?' on':'')+(s.mult>2?' x3':'');
   el.querySelectorAll('.plays i').forEach((i,k)=>i.classList.toggle('u', k>=F3.sel.length));
-  const want=B.intent&&!s.stop?B.intent.stop:null; el.querySelectorAll('.hand .c4').forEach(w=>{ const c=B.cards.find(x=>x.key===w.dataset.key); w.classList.toggle('g', !!want&&c&&c.t3===want); w.classList.toggle('held', F3.hold===w.dataset.key); });
+  const want=B.intent&&!s.stop?B.intent:null; { let ix=0; el.querySelectorAll('.sl .c4').forEach(w=>w.classList.toggle('nul', !!s.dead&&s.dead.includes(ix++))); } el.querySelectorAll('.hand .c4').forEach(w=>{ const c=B.cards.find(x=>x.key===w.dataset.key); w.classList.toggle('g', !!want&&c&&f3Stops(want,c,TODAY)); w.classList.toggle('held', F3.hold===w.dataset.key); });
   el.querySelector('.hold').classList.toggle('on', !!F3.hold||!!F3.holding);
   const end=el.querySelector('.end'); if (B.cards.length&&!B.turned&&!B.dead) end.classList.toggle('off', !F3.sel.length); }
 function f3Tap(key){ if (!F3||F3.busy) return; const B=F3.B; if (B.turned||B.dead) return;
@@ -16946,7 +16980,7 @@ function f3Untap(key){ if (!F3||F3.busy) return; const w=F3.el.querySelector(`.s
   f3Refan(); f3Render(); }
 function f3HoldTap(){ if (!F3||F3.busy||F3.B.turned||F3.B.dead) return; if (F3.hold){ F3.hold=null; F3.holding=false; f3Render(); return toast('No card held'); }
   F3.holding=!F3.holding; f3Render(); if (F3.holding) toast('Tap a card to keep for tomorrow'); }
-function f3Why(){ const I=F3&&F3.B.intent; if (!I) return; toast(I.k==='heal'?`Tonight it heals ${I.v}. Play a ${T3N[I.stop]} card to stop it.`:`Tonight it blocks: your hit is halved. Play a ${T3N[I.stop]} card to break it.`); }
+function f3Why(){ const I=F3&&F3.B.intent; if (!I) return; if (I.n) return toast(`${I.n}: ${I.t}.${v4Stop(I)?` ${v4Stop(I).replace(/^./,c=>c.toUpperCase())} stop${I.small?'':'s'} it.`:' Play your best hand.'}`); toast(I.k==='heal'?`Tonight it heals ${I.v}. Play a ${T3N[I.stop]} card to stop it.`:`Tonight it blocks: your hit is halved. Play a ${T3N[I.stop]} card to break it.`); }
 async function f3End(){ if (!F3||F3.busy) return; const B=F3.B; if (B.turned||B.dead||!B.cards.length||!F3.sel.length){ if (!F3.sel.length&&B.cards.length&&!B.turned&&!B.dead) return toast('Play at least one card'); return fightEnd(); }
   F3.busy=true; const [rl0,cx0]=f3Rl(B), el=F3.el, s=p3Score(f3Cards(F3.sel),TODAY,B.intent,rl0,cx0), wait=ms=>new Promise(r=>setTimeout(r,ms)), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   el.querySelector('.end').classList.add('off');
@@ -17034,7 +17068,7 @@ function finBoss3(kind,id){ return rpgC('fin3:'+kind+id,()=>{ const [m,end]=finW
   if (kind==='sb'){ const SB=seasonBoss(id), [a,b]=qBounds(id), n=+id.slice(-1);
     for (const o of S.quarters?.[id]?.objectives||[]) for (const k of o.krs||[]) if (+k.target>0 && krHit(k)) add({key:'s|'+k.id, l:k.text, area:areaOfTrack(o.track), dmg:RULES.finP, kind:'goal'});
     try { for (const W of wkKills(a<WEEKLY_START?WEEKLY_START:a, b)) add({key:'s|wb-'+W.w, l:vilShort(W)+' beaten', area:W.area||'MIND', dmg:RULES.finAlly, kind:'ally'}); } catch(e){}
-    V={k:sbKey(id), stop:SB3STOP[n]||'rest'}; need=Math.max(1,SB.need); nm=SB.n; sub='The season boss'; dead0=!!R_().sboss?.[id]; }
+    V={k:sbKey(id), v4:'sb'+n, stop:SB3STOP[n]||'rest'}; need=Math.max(1,SB.need); nm=SB.n; sub='The season boss'; dead0=!!R_().sboss?.[id]; }
   else { const Y=yearBoss(id); for (const c of Y.deck) add({key:'y|'+c.id, l:c.text, area:/^sq-/.test(c.id)?'MODEL':/^ms-/.test(c.id)?'CONTENT':'MIND', dmg:/^sq-/.test(c.id)?RULES.finAlly:RULES.finP, kind:'goal'});
     V={k:'oldyear', stop:'mind'}; need=Math.max(1,Y.need); nm=Y.n; sub='The last boss of the year'; dead0=!!(R_().yboss||{})[id]; }
   const max=need*RULES.finP, r=p3Run(kind+id, m, end, V, max, by, N), live=m<=TODAY&&TODAY<=end, dead=dead0||!!r.killedOn;
@@ -17269,8 +17303,12 @@ function p3RelicNight(cs, d, I, rl, ctx){ ctx=ctx||{}; const has=id=>rl.includes
   if (has('sundial')&&ctx.at){ const t=new Date(ctx.at); if (v2){ if (localDay(t)===d) base=Math.round(base*1.3); } else if (t.getHours()<12) base=Math.round(base*1.5); }
   const ty=cs.map(c=>c.t3), n=t=>ty.filter(x=>x===t).length; let pairs=n('action')*n('rest')*(has('belt')?2:1)+n('make')*n('social')+n('money')*n('mind');
   if (has('spot')) pairs+=n('make')*(ty.length-n('make')-n('social')); if (has('twin')) pairs+=v2?[...new Set(ty)].reduce((a,x)=>a+n(x)*(n(x)-1)/2,0):n('work')*n('make');
-  const stop=!!I&&(ty.includes(I.stop)||(has('seal')&&ty.includes('money'))), half=!!I&&I.k==='block'&&!stop, mult=1+pairs;
-  return {base, mult, stop, half, dmg:Math.round(base*mult*(half?.5:1)), nums}; }
+  /* b447: the villain's move changes what tonight's cards are worth */
+  const stop=!!I&&I.k!=='open'&&((I.small?cs.filter(c=>Math.round(c.dmg*p3Fade(c,d))<=I.small).length>1:ty.includes(I.stop))||(has('seal')&&ty.includes('money'))), dead=[], k=I&&!stop?I.k:I&&I.k==='open'?'open':'';
+  if (k==='hide'&&nums.length) dead.push(nums.indexOf(Math.max(...nums))); if (k==='web'&&nums.length>2) dead.push(nums.lastIndexOf(Math.min(...nums)));
+  if (dead.length) base=Math.round(base*(1-nums[dead[0]]/Math.max(1,nums.reduce((a,b)=>a+b,0))));
+  const half=k==='block'||(k==='gate'&&cs.length>2), mult=k==='lock'?1:1+pairs, off=k==='armour'?I.v:0, x=(half?.5:1)*(k==='open'?1.5:1);
+  return {base, mult, stop, half, dead, off, dmg:Math.max(0,Math.round(base*mult*x)-off), nums:nums.map((n,i)=>dead.includes(i)?0:n)}; }
 
 /* ---------- the Sunday screen (A) and the change screen (C), drawn on the camp's pixel grid ---------- */
 let SUNx=null;
@@ -19326,7 +19364,7 @@ async function arenaScene(){ const SS=ONE_SEA(+THIS_Q.slice(-1)); await MAPZ.sce
   const c=cv(187,58), g=c.getContext('2d'); btn(g,0,0,187,58,'#3a1a2a',4);
   if (B.none){ t5(g,'NO VILLAIN YET',8,10,'#fff',OUT); t3(g,'ONE ARRIVES ON MONDAY',8,24,'#ffb0c0'); place(c,4,166,'z-tn'); }
   else { t3(g,B.dead?'BEATEN THIS WEEK':B.P3?`NIGHT ${nI} OF 7`:'THIS WEEK',8,6,'#ffb0c0'); t5(g,fitName(B.n,112,w5),8,14,'#fff',OUT); oneBar(K,g,8,27,112,B.dead?0:B.hp/Math.max(1,B.max),'#e8344c'); t3(g,B.dead?'NEXT VILLAIN MONDAY':`${Math.round(B.hp)}/${Math.round(B.max)} HP`,8,37,'#ffe0c0');
-    const it=(()=>{ try { return B.dead||B.turned?null:B.P3?(B.intent?{t:B.intent.k==='heal'?`HEALS ${B.intent.v} TONIGHT`:'BLOCKS TONIGHT'}:null):btIntent(B); } catch(e){ return null; } })(), say=B.dead?'':B.turned?'TONIGHT IS PLAYED':it?((B.P3?'':'NEXT: ')+String(it.t).replace(/^NEXT: /,'')).toUpperCase().replace(/[^A-Z0-9 :+\-/!.,%]/g,''):''; if (say) t3(g,say.slice(0,28),8,46,'#c8b8e0');
+    const it=(()=>{ try { return B.dead||B.turned?null:B.P3?(B.intent?{t:B.intent.n?`TONIGHT: ${B.intent.n}`:B.intent.k==='heal'?`HEALS ${B.intent.v} TONIGHT`:'BLOCKS TONIGHT'}:null):btIntent(B); } catch(e){ return null; } })(), say=B.dead?'':B.turned?'TONIGHT IS PLAYED':it?((B.P3?'':'NEXT: ')+String(it.t).replace(/^NEXT: /,'')).toUpperCase().replace(/[^A-Z0-9 :+\-/!.,%]/g,''):''; if (say) t3(g,say.slice(0,28),8,46,'#c8b8e0');
     const s=B.dead?'WON':B.turned?'WAIT':'FIGHT'; btn(g,128,10,52,34,B.dead||B.turned?'#4a4058':'#ffbe3a',5); const t=document.createElement('canvas'); t.width=32; t.height=9; t5(t.getContext('2d'),s,1,1,'#fff',OUT); g.imageSmoothingEnabled=false; g.drawImage(t,0,0,w5(s)+3,9,154-(w5(s)+3)*1.5/2,16,(w5(s)+3)*1.5,13.5);
     const q=place(c,4,166,'z-fight1'); q.setAttribute('role','button'); q.setAttribute('aria-label',`${B.n}: ${s.toLowerCase()}`); q.onclick=()=>vsFight(); }
   const SB=(()=>{ try { return seasonBoss(THIS_Q); } catch(e){ return null; } })(), YB=(()=>{ try { return yearBoss(THIS_Y); } catch(e){ return null; } })();
