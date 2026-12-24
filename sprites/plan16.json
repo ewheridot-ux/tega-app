@@ -1,12 +1,212 @@
 [
  {
-  "id": "cart3_hangout",
-  "kind": "art",
-  "desc": "pixel art illustration, two colorful coffee mugs clinking with steam over a diner table with a plate of fries, warm neon light, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
+  "id": "look_h1",
+  "kind": "image",
+  "w": 48,
+  "h": 48,
+  "nobg": true,
+  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, young Black man with a short fade haircut, dark brown skin, white t-shirt, grey joggers, white sneakers, transparent background"
  },
  {
-  "id": "cart3_date",
-  "kind": "art",
-  "desc": "pixel art illustration, a single red rose in a vase between two lit candles on a small rooftop table at night, city lights, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
+  "id": "look_h1_walk",
+  "kind": "anim",
+  "from": "look_h1",
+  "frames": 6,
+  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+ },
+ {
+  "id": "look_h2",
+  "kind": "image",
+  "w": 48,
+  "h": 48,
+  "nobg": true,
+  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, young Black woman with a big curly afro, brown skin, yellow hoodie, blue jeans, transparent background"
+ },
+ {
+  "id": "look_h2_walk",
+  "kind": "anim",
+  "from": "look_h2",
+  "frames": 6,
+  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+ },
+ {
+  "id": "look_h3",
+  "kind": "image",
+  "w": 48,
+  "h": 48,
+  "nobg": true,
+  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, South Asian man with black wavy hair and short beard, brown skin, green jacket, dark trousers, transparent background"
+ },
+ {
+  "id": "look_h3_walk",
+  "kind": "anim",
+  "from": "look_h3",
+  "frames": 6,
+  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+ },
+ {
+  "id": "look_h4",
+  "kind": "image",
+  "w": 48,
+  "h": 48,
+  "nobg": true,
+  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, East Asian woman with a black bob haircut, red jacket, black skirt and boots, transparent background"
+ },
+ {
+  "id": "look_h4_walk",
+  "kind": "anim",
+  "from": "look_h4",
+  "frames": 6,
+  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+ },
+ {
+  "id": "look_h5",
+  "kind": "image",
+  "w": 48,
+  "h": 48,
+  "nobg": true,
+  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, Middle Eastern woman wearing a teal hijab, long beige coat, dark trousers, transparent background"
+ },
+ {
+  "id": "look_h5_walk",
+  "kind": "anim",
+  "from": "look_h5",
+  "frames": 6,
+  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+ },
+ {
+  "id": "look_h6",
+  "kind": "image",
+  "w": 48,
+  "h": 48,
+  "nobg": true,
+  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, older man with grey hair and beard, light skin, navy sweater, brown trousers, transparent background"
+ },
+ {
+  "id": "look_h6_walk",
+  "kind": "anim",
+  "from": "look_h6",
+  "frames": 6,
+  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+ },
+ {
+  "id": "look_h7",
+  "kind": "image",
+  "w": 48,
+  "h": 48,
+  "nobg": true,
+  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, Latina woman with long dark braid, tan skin, purple bomber jacket, black jeans, transparent background"
+ },
+ {
+  "id": "look_h7_walk",
+  "kind": "anim",
+  "from": "look_h7",
+  "frames": 6,
+  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+ },
+ {
+  "id": "look_h8",
+  "kind": "image",
+  "w": 48,
+  "h": 48,
+  "nobg": true,
+  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, person with short pink hair, light skin, denim jacket with patches, green trousers, transparent background"
+ },
+ {
+  "id": "look_h8_walk",
+  "kind": "anim",
+  "from": "look_h8",
+  "frames": 6,
+  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+ },
+ {
+  "id": "look_c_titan",
+  "kind": "image",
+  "w": 48,
+  "h": 48,
+  "nobg": true,
+  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, Black muscular fighter in a red sleeveless training top, wrapped fists, gold belt, dark trousers, transparent background"
+ },
+ {
+  "id": "look_c_titan_walk",
+  "kind": "anim",
+  "from": "look_c_titan",
+  "frames": 6,
+  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+ },
+ {
+  "id": "look_c_maker",
+  "kind": "image",
+  "w": 48,
+  "h": 48,
+  "nobg": true,
+  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, craftsperson with brown skin, orange apron with tools, rolled sleeves, goggles on forehead, transparent background"
+ },
+ {
+  "id": "look_c_maker_walk",
+  "kind": "anim",
+  "from": "look_c_maker",
+  "frames": 6,
+  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+ },
+ {
+  "id": "look_c_sage",
+  "kind": "image",
+  "w": 48,
+  "h": 48,
+  "nobg": true,
+  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, scholar with round glasses, deep blue long coat with gold trim, holding a book, transparent background"
+ },
+ {
+  "id": "look_c_sage_walk",
+  "kind": "anim",
+  "from": "look_c_sage",
+  "frames": 6,
+  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+ },
+ {
+  "id": "look_c_star",
+  "kind": "image",
+  "w": 48,
+  "h": 48,
+  "nobg": true,
+  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, performer in a pink sequined jacket, sunglasses, black trousers, confident pose, transparent background"
+ },
+ {
+  "id": "look_c_star_walk",
+  "kind": "anim",
+  "from": "look_c_star",
+  "frames": 6,
+  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+ },
+ {
+  "id": "look_c_monk",
+  "kind": "image",
+  "w": 48,
+  "h": 48,
+  "nobg": true,
+  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, calm monk in violet robes with prayer beads, shaved head, tan skin, transparent background"
+ },
+ {
+  "id": "look_c_monk_walk",
+  "kind": "anim",
+  "from": "look_c_monk",
+  "frames": 6,
+  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+ },
+ {
+  "id": "look_c_tycoon",
+  "kind": "image",
+  "w": 48,
+  "h": 48,
+  "nobg": true,
+  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, elegant figure in an emerald green suit with gold tie and gold watch, dark brown skin, transparent background"
+ },
+ {
+  "id": "look_c_tycoon_walk",
+  "kind": "anim",
+  "from": "look_c_tycoon",
+  "frames": 6,
+  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
  }
 ]
