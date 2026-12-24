@@ -2,6 +2,7 @@
 
 ## Ask before shipping
 - Every push to main builds a new iPhone app the user has to reinstall. Commit locally, show the change, and **ask before pushing or publishing the web copy**. Batch changes into one update.
+- **Dec 24, the user's call: stop offering to ship each fix.** Work on `game-first` through as much of the app as possible; only bring up a build when the whole overhaul is worth showing, or when something on the phone is broken.
 - Whenever you ship (push / publish), end that reply with a short "Shipping in this update" summary of everything in it. Only when shipping.
 
 ## Source lives in web/src (b366)
