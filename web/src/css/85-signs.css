@@ -1,0 +1,115 @@
+/* ===================== b451: everything under the scenes looks like the scenes. The painted parts speak one language: coloured signs with an ink outline, a light
+   top edge and a dark bottom edge, white pixel headings, wood and stone. These rules give the older boxes, rows, tabs, sheets and labels the same.
+   --pl plate, --ph its light edge, --ps its dark edge: one colour per place, set once below. New blocks: use .card with a heading first, or a class from ROWS. ===================== */
+@layer override{
+:root{--pl:#5a3f86;--ph:#8464b8;--ps:#38255a;--pn:#2b1c40;--rw:#3b2958;--rh:#583f80;--rs:#251739;--c-panel:#2b1c40!important;--c-card:#3b2958!important;--c-line:#0b0710!important;--c-muted:#c3b2de!important;--c-text-soft:#d8caec!important}
+html:has(#app:is([data-v=gym],[data-v=week],[data-v=quarter])){--pl:#a8601c;--ph:#d98c3c;--ps:#6a3a0e}
+html:has(#app:is([data-v=learn],[data-v=year])){--pl:#23689a;--ph:#4a9ad0;--ps:#134264}
+html:has(#app:is([data-v=money],[data-v=market])){--pl:#237a4a;--ph:#42ac70;--ps:#134a2c}
+html:has(#app:is([data-v=model],[data-v=arena])){--pl:#9a2c3a;--ph:#cc5464;--ps:#5f1722}
+html:has(#app[data-v=social]){--pl:#a83a72;--ph:#d8649c;--ps:#6a1f46}
+html:has(#app:is([data-v=datum],[data-v=content])){--pl:#7a3a94;--ph:#a864c4;--ps:#4a205c}
+/* stone behind the page, not flat black */
+html body #app{background:linear-gradient(#0b0710 0 2px,#0000 2px) 0 0/64px 32px,linear-gradient(90deg,#0b0710 0 2px,#0000 2px) 0 0/64px 64px,linear-gradient(90deg,#0b0710 0 2px,#0000 2px) 32px 32px/64px 64px,#171024!important;min-height:100vh}#app #view{background:none!important}
+/* cards: a panel with a coloured sign on top */
+#app #view :is(.card,.nextup,.lr-c,.gr,.hm-lesson,.chrow,.hm-hall,.wb-cal,.sb-row,.vs-hero,.su-c,.g-score,.g-hero,.fb),.modal>.card:not(.g-sheet){background:var(--pn)!important;border:3px solid #0b0710!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -4px 0 var(--rs)!important}
+#app #view .card{padding:13px 13px 16px!important}
+#app #view .card .card{background:var(--rw)!important;border-width:2px!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -3px 0 var(--rs)!important}
+#app #view .card>:is(.hdr,.row.between,h2,h3,.dc-top,.mm-lab,.lr-top,.tag):first-child,#app #view details.card>summary{margin:-13px -13px 13px!important;padding:9px 13px 11px!important;min-height:46px;box-sizing:border-box;align-items:center!important;background:var(--pl)!important;border-bottom:3px solid #0b0710!important;box-shadow:inset 0 2px 0 var(--ph),inset 0 -3px 0 var(--ps)!important;color:#fff!important;width:auto!important}
+#app #view details.card:not([open])>summary{margin-bottom:-16px!important}
+#app #view .card>:is(.tag,.mm-lab):first-child,#app #view details.card>summary{display:flex!important}
+#app #view .card>:is(.hdr,.row.between,.dc-top,.lr-top):first-child :is(h2,h3,.tag){color:#fff!important;margin:0!important;font-size:21px!important;line-height:1!important}
+#app #view .card>:is(.hdr,.row.between,.dc-top,.lr-top):first-child :is(.sub,small,.krmeta){color:#fff!important;opacity:.85}
+/* headings and labels: white pixel letters with an ink shadow, like TODAY and CARDS in the scenes */
+:is(#view,.modal,#g-sheet) .tag{color:#fff!important;font-size:18px!important;line-height:1.1!important;font-weight:500!important;text-transform:uppercase!important;text-shadow:2px 2px 0 #0b0710!important;opacity:1!important}
+:is(#view,.modal,#g-sheet) :is(.sub,.krmeta,.help,small){color:#cdbbe6!important}
+/* ROWS: anything you tap or read in a list */
+:is(#app #view,.modal,#g-sheet) :is(.check,.ch-row,.lad-r,.mp-t,.on-r,.on-hb,.shop-i,.tr-r,.a11y-r,.lc-a,.g-ex,.dc-undo,.sr-r,.wb-c,.pb-pq,.hm-plate,.ml,.bdg,.bty-chip,.fb-body,.g-ic,.fb-gym,.fb-ic,.lc,.lp-ch,.lt-crest,.vf-d,.cal-c,.dg-h,.iconbtn){background-color:var(--rw)!important;border:2px solid #0b0710!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -3px 0 var(--rs)!important;color:#f8f0ff!important;outline:0!important}
+:is(#app #view,.modal,#g-sheet) :is(.on-hb.on,.check.on){background-color:#1f6a40!important;box-shadow:inset 0 2px 0 #45a86c,inset 0 -3px 0 #114226!important}
+:is(#app #view,.modal,#g-sheet) :is(.lp-ch.cur,.cal-c.today,.dg-h.today,.vf-d.on,.vf-d.today){box-shadow:inset 0 0 0 3px #ffbe3a!important}
+#app #view :is(.lp-ch,.lc){background-color:#33234c!important}
+#app #view .bl-s,#app #view .infold,#app #view .act-d,#app #view .mm-day{border-color:#0b0710!important}
+#app #view .on-box:not(.on),:is(#app #view,.modal,#g-sheet) .check .box{background:#120b1e!important;border:2px solid #0b0710!important;box-shadow:inset 0 0 0 2px #8f80a8!important}
+:is(#app #view,.modal,#g-sheet) .check.on .box{background:#ffbe3a!important;color:#2a1405!important;box-shadow:inset 0 2px 0 #ffe9a0!important}
+/* tabs and chips */
+#app #view .seg{background:#0b0710!important;border:0!important;padding:3px!important}
+#app #view .seg button,.modal .seg button{background:var(--rw)!important;color:#fff!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -4px 0 var(--rs)!important;min-height:44px!important;font-size:16px!important}
+#app #view .seg button.on,.modal .seg button.on{background:#ffbe3a!important;color:#2a1405!important;box-shadow:inset 0 2px 0 #ffe9a0,inset 0 -4px 0 #b9781a!important}
+:is(#view,.modal,#g-sheet) :is(.chip,.pill,.a-tagq){background:#1a1128!important;border:2px solid #0b0710!important;color:#ffe08a!important;font-size:15px!important}
+:is(#view,.modal,#g-sheet) :is(.lp-go,.vf-b1,.vf-b2){background:#ffbe3a!important;color:#2a1405!important;border:2px solid #0b0710!important;box-shadow:inset 0 2px 0 #ffe9a0,inset 0 -4px 0 #b9781a!important}
+:is(#view,.modal,#g-sheet) .vf-b2{background:var(--rw)!important;color:#fff!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -4px 0 var(--rs)!important}
+#app #view .lp-d{background:#1a1128!important;border:2px solid #0b0710!important;color:#fff!important;box-shadow:none!important}#app #view .lp-ch.cur{border-color:#0b0710!important}
+/* the sheet that slides up: a plank on top, the same panel below, a red close like the back button in the scenes */
+#g-sheet .g-sheet,.modal .g-sheet{background:var(--pn)!important;border-top:0!important;padding-top:34px!important;box-shadow:inset 0 3px 0 #e0a24a,inset 0 20px 0 #8a5426,inset 0 23px 0 #0b0710,0 -3px 0 #0b0710!important}
+:is(#g-sheet,.modal) .g-sh-x{top:30px!important;right:12px!important;width:36px!important;height:36px!important;background:#c0263a!important;color:#fff!important;border:2px solid #0b0710!important;box-shadow:inset 0 2px 0 #f0606e,inset 0 -3px 0 #7a1422!important;opacity:1!important}
+/* section headings outside the cards, and their EDIT buttons */
+#app #view :is(.wb-lab>b,.sb-t>b,.hm-h,.g-blk>b,.vs-bt>small,.lt-rk){color:#fff!important;font-size:18px!important;line-height:1.1!important;font-weight:500!important;text-transform:uppercase!important;text-shadow:2px 2px 0 #0b0710!important;opacity:1!important}
+#app #view .vs-bt>small{font-size:17px!important;margin-bottom:6px!important}
+#app .wb-ed,:is(#view,.modal,#g-sheet) :is(.linkbtn,.addf summary){display:inline-flex!important;align-items:center!important;min-height:40px!important;padding:3px 12px 6px!important;background:var(--rw)!important;color:#fff!important;border:2px solid #0b0710!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -3px 0 var(--rs)!important;font-size:15px!important;text-decoration:none!important}
+#app #view :is(.pb-pq>b,.pb-pq b:first-child){font-size:16px!important;color:#fff!important;text-shadow:2px 2px 0 #0b0710!important}
+/* season goals, seasons, worlds, titles: framed pictures instead of thin gold lines */
+#app #view .sb-o{background:var(--rw)!important;border:0!important;box-shadow:inset 0 0 0 2px #0b0710,inset 0 4px 0 var(--rh),inset 0 -5px 0 var(--rs)!important}
+#app #view .sb-o .sb-ar{color:#ffe08a!important;font-size:15px!important}#app #view .sb-o .sb-cb{background:#1a1128!important;box-shadow:inset 0 0 0 2px #0b0710!important}
+#app #view .sb-b{background:var(--rw)!important;box-shadow:inset 0 0 0 2px #0b0710,inset 0 4px 0 var(--rh),inset 0 -5px 0 var(--rs)!important;border:0!important}
+#app #view .yr-s{border:0!important;box-shadow:inset 0 0 0 3px #0b0710,inset 0 0 0 5px var(--rh)!important}#app #view .yr-s.now{box-shadow:inset 0 0 0 3px #0b0710,inset 0 0 0 6px #ffbe3a!important}
+#app #view .yr-s em{border:2px solid #0b0710!important}#app #view .yr-s.vs-t:not(.now) em{background:var(--rw)!important;color:#fff!important}#app #view .yr-s.esc em{background:#a8343c!important;color:#fff!important}
+#app #view .ttl{background:#b9781a!important;border:3px solid #0b0710!important;box-shadow:inset 0 2px 0 #ffe08a,inset 0 -4px 0 #7a4a0c!important;color:#fff!important}#app #view .ttl *{color:#fff!important;text-shadow:2px 2px 0 #0b0710!important}
+#app #view :has(>.tr-r){border-left:0!important;border-right:0!important}#app #view .tr-r .num{background:none!important}
+/* areas on the map: each its own colour */
+#app #view .mp-t{background-color:color-mix(in srgb,var(--c,#5a3f86) 45%,#2b1c40)!important}
+/* small cyan, grey and white bits */
+#app #view .vf-frame{background:var(--pn)!important;border:3px solid #0b0710!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -4px 0 var(--rs)!important}#app #view .vf-frame>i.c{display:none!important}
+#app #view .vf-frame span.o{background:#1a1128!important;border:2px solid #0b0710!important;color:#ffe08a!important}
+:is(#view,.modal,#g-sheet) :is(.tchips,.mm-chips,.pills)>button{background:var(--rw)!important;color:#fff!important;border:2px solid #0b0710!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -3px 0 var(--rs)!important;min-height:40px!important;font-size:15px!important}
+:is(#view,.modal,#g-sheet) :is(.tchips,.mm-chips,.pills)>button:is(.on,[aria-pressed=true]),:is(#view,.modal,#g-sheet) .fx.on{background:#ffbe3a!important;color:#2a1405!important;box-shadow:inset 0 2px 0 #ffe9a0,inset 0 -3px 0 #b9781a!important}
+#app #view .dc-pill{background:#1a1128!important;color:#ffe08a!important;border:2px solid #0b0710!important}
+#app #view .gate{background:#5a3a14!important;border:3px solid #0b0710!important;box-shadow:inset 0 2px 0 #a8702a,inset 0 -4px 0 #3a2408!important}
+#app #view .fb-cta{background:none!important}#app #view .lr-in.add{border:2px dashed #8f80a8!important}
+:is(#view,.modal,#g-sheet) :is(.act-i>em,.ch-r1 .num){opacity:1!important;filter:brightness(1.25)}
+/* inside the sheets */
+:is(#g-sheet,.modal)>.card>:is(.hdr,h2):first-of-type{padding-right:52px!important}
+:is(#g-sheet,.modal) .card .card,:is(#g-sheet,.modal) :is(.txr,.xp-row,.ql-r){background:var(--rw)!important;border:2px solid #0b0710!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -3px 0 var(--rs)!important}
+:is(#g-sheet,.modal) :is(.txr,.xp-row,.ql-r){padding:10px 12px!important;margin-bottom:6px!important}
+:is(#g-sheet,.modal) .cs-s5{background:var(--rw)!important;border:2px solid #0b0710!important;box-shadow:inset 6px 0 0 var(--c),inset 0 2px 0 var(--rh),inset 0 -3px 0 var(--rs)!important;padding-left:16px!important}
+.modal>.card:not(.g-sheet){border-top:0!important;padding-top:34px!important;box-shadow:inset 0 3px 0 #e0a24a,inset 0 20px 0 #8a5426,inset 0 23px 0 #0b0710!important;clip-path:none!important}
+/* the last dark boxes: tiles, option buttons, list rows */
+:is(#app #view,.modal,#g-sheet) :is(.dc-tiles>div,.dc-btns>button,.stack>.row,.home3>div,.phsteps>button,.vf-tiles>div,.fb-pills>button,.bl-q>div,.g-opts>button,.g-wz-o,.pp-row,.st-t,.sb-card,.sh-goal,.sh-r,.ru-l>li,.cap-grid>button,.road-b,.pl-say,.tchip){background:var(--rw)!important;border:2px solid #0b0710!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -3px 0 var(--rs)!important;color:#f8f0ff!important;outline:0!important}
+:is(#app #view,.modal,#g-sheet) :is(.phsteps>button.sel,.phsteps>button.active,.g-opts>button.on,.g-wz-o.on,.pp-row.on,.st-t.next){box-shadow:inset 0 0 0 3px #ffbe3a!important}
+:is(.modal,#g-sheet) .g-opts>button.on{background:#ffbe3a!important;color:#2a1405!important;box-shadow:inset 0 2px 0 #ffe9a0,inset 0 -3px 0 #b9781a!important}
+#g-sheet .co-m.a{background:var(--rw)!important;border:2px solid #0b0710!important}
+#app #view .sb-pass .sb-b.now,#app #view .now>.sb-b{box-shadow:inset 0 0 0 3px #0b0710,inset 0 0 0 6px #ffbe3a!important}
+#app #view .sb-o.bad{border:0!important;box-shadow:inset 0 0 0 2px #0b0710,inset 0 4px 0 var(--rh),inset 0 -5px 0 var(--rs)!important}
+#app #view .hm-h *{text-shadow:none!important}#app #view .a-tagq{border:2px solid #0b0710!important;background:#1a1128!important}
+.cs-say>small{color:#2a1405!important;text-shadow:none!important}
+#app #view .mp-t *{color:#fff!important}
+#app #view .on-r .t3in::placeholder{color:#c3b2de!important}
+/* the plank stays on top while a sheet scrolls */
+#g-sheet .g-sheet,.modal .g-sheet,.modal>.card:not(.g-sheet){padding-top:0!important;box-shadow:0 -3px 0 #0b0710!important}
+/* the plank reaches past the sheet's padding with border-image, which (unlike a negative margin) never makes the sheet scroll sideways */
+html body :is(#g-sheet .g-sheet,.modal .g-sheet,.modal>.card:not(.g-sheet))::before{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='5'%3E%3Crect width='40' height='5' fill='%23ffd98a'/%3E%3C/svg%3E")!important;display:block!important;position:sticky!important;left:auto!important;top:0!important;z-index:6!important;width:auto!important;height:23px!important;padding:8px 0 0!important;box-sizing:border-box!important;line-height:0!important;text-align:center!important;margin:0 0 12px!important;transform:none!important;background:none!important;border-image:linear-gradient(#e0a24a 0 3px,#8a5426 3px 20px,#0b0710 20px) 0 fill/0/0 30px!important;border-radius:0!important;opacity:1!important}
+#app .hl-in::before{display:none!important}
+/* the Level Road: the same signs, on the same stone */
+#lvr{background:linear-gradient(#0b0710 0 2px,#0000 2px) 0 0/64px 32px,linear-gradient(90deg,#0b0710 0 2px,#0000 2px) 0 0/64px 64px,linear-gradient(90deg,#0b0710 0 2px,#0000 2px) 32px 32px/64px 64px,#171024!important}#lvr::before,#lvr::after{display:none!important}
+#lvr .lvr-kick{font-size:24px!important;color:#fff!important;text-align:left!important;text-shadow:2px 2px 0 #0b0710!important;margin:0 0 16px!important}
+#lvr .lvr-x{width:36px!important;height:36px!important;background:#c0263a!important;color:#fff!important;border:2px solid #0b0710!important;box-shadow:inset 0 2px 0 #f0606e,inset 0 -3px 0 #7a1422!important}
+#lvr .lvr-gem{background:#2f7ad0!important;color:#fff!important;clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%)!important;transform:none!important}
+#lvr .lvr-xp u.f{background:#6ab8ff!important}#lvr .lvr-t{font-size:16px!important}
+#lvr .lvr-next{background:var(--pn)!important;border:3px solid #0b0710!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -4px 0 var(--rs)!important}#lvr .lvr-nk{color:#fff!important;font-size:18px!important;text-shadow:2px 2px 0 #0b0710!important}#lvr .lvr-nt span{color:#ffbe3a!important}
+#lvr .lvr-cf{filter:none!important}
+#lvr .lvr-road .lr-row .lr-items>.lr-it{background:var(--rw)!important;border:2px solid #0b0710!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -3px 0 var(--rs)!important}
+/* the end of the day, the profile, messages */
+:is(.modal,#g-sheet) .g-eq>button{background:var(--rw)!important;color:#fff!important;border:2px solid #0b0710!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -3px 0 var(--rs)!important}:is(.modal,#g-sheet) .g-eq>button.on{background:#ffbe3a!important;color:#2a1405!important}
+html body:not(#z):not(#zz) #toast,.toast-act{background:var(--pn)!important;color:#fff!important;border:3px solid #0b0710!important;box-shadow:inset 0 3px 0 #ffbe3a,inset 0 -4px 0 var(--rs)!important}
+#lvr .lvr-road .lr-row.have .lr-it{background:#1f6a40!important;box-shadow:inset 0 2px 0 #45a86c,inset 0 -3px 0 #114226!important}#lvr .lr-row.have .lr-tx small{color:#d8f5e2!important}
+.rt-box,.rt-items>button{background:var(--rw)!important;border:2px solid #0b0710!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -4px 0 var(--rs)!important;color:#fff!important}.rt-items>button *{color:#ffe08a!important}
+:is(.rt-sub,.rt-lbl>b){color:#fff!important;font-size:17px!important;text-shadow:2px 2px 0 #0b0710!important}
+.rt-row>.rt-go{background:#ffbe3a!important;color:#2a1405!important;border:2px solid #0b0710!important;box-shadow:inset 0 2px 0 #ffe9a0,inset 0 -4px 0 #b9781a!important}
+#g-sheet .pf-hall,.modal .pf-hall{background:var(--rw)!important;border:2px solid #0b0710!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -3px 0 var(--rs)!important}:is(.pf-hall>b,.pf2-hd>b){color:#fff!important;font-size:16px!important}
+.modal .cs-say>small,#g-sheet .cs-say>small,#g-sheet .card .cs-say>small{color:#2a1405!important;text-shadow:none!important}
+#app #view .td1 button.on.today *{color:#2a1405!important}#app #view .on-days button small{color:inherit!important}
+.rt-row>.rt-go:first-child:not(:last-child),.rt-row>button:not(.rt-go){background:var(--rw)!important;color:#fff!important;box-shadow:inset 0 2px 0 var(--rh),inset 0 -4px 0 var(--rs)!important}
+#app #view .a11y-r>i{background:#120b1e!important;box-shadow:0 0 0 2px #0b0710!important}#app #view .a11y-r>i :is(b,u),#app #view .a11y-r>i::after,#app #view .a11y-r>i::before{background:#a795c4!important}
+#app #view .a11y-r:is(.on,[aria-checked=true],[aria-pressed=true])>i :is(b,u),#app #view .a11y-r:is(.on,[aria-checked=true],[aria-pressed=true])>i::after{background:#ffbe3a!important}
+#app #view .on-ar>b{color:color-mix(in srgb,var(--c,#c3b2de) 60%,#fff)!important}
+#app #view .lc-a.pri>em,#app #view .phsteps>button.active>i,.cs-gem>small,#g-sheet .cs-gem>small{color:#2a1405!important}#app #view .lc-a.pri>em{background:#ffbe3a!important}
+}
