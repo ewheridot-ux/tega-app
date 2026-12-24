@@ -1,0 +1,339 @@
+[
+ {
+  "id": "cart_journal",
+  "kind": "art",
+  "desc": "pixel art illustration, a leather journal with a pen and a candle on a night desk, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_water",
+  "kind": "art",
+  "desc": "pixel art illustration, a tall glass of water with a splash and lemon slice in bright morning light, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_sleep",
+  "kind": "art",
+  "desc": "pixel art illustration, a cozy bed by a window with a big moon and stars at night, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_meditate",
+  "kind": "art",
+  "desc": "pixel art illustration, a stack of smooth stones and a lotus candle by a calm pond at dawn, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_music",
+  "kind": "art",
+  "desc": "pixel art illustration, an acoustic guitar leaning on an amp with floating music notes, purple light, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_paint",
+  "kind": "art",
+  "desc": "pixel art illustration, a painter easel with a bright canvas, brushes and paint splashes, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_code",
+  "kind": "art",
+  "desc": "pixel art illustration, a laptop glowing with green lines on a dark desk with a coffee mug, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_casting",
+  "kind": "art",
+  "desc": "pixel art illustration, a runway stage seen from the end with spotlights and curtains, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_shoot",
+  "kind": "art",
+  "desc": "pixel art illustration, a camera on a tripod facing a white studio backdrop with softbox lights, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_booked",
+  "kind": "art",
+  "desc": "pixel art illustration, a signed contract with a red wax seal and a gold pen, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_lesson",
+  "kind": "art",
+  "desc": "pixel art illustration, a brass telescope and an open star chart glowing blue, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_hangout",
+  "kind": "art",
+  "desc": "pixel art illustration, two friends clinking mugs at a diner booth, warm neon light, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_plan",
+  "kind": "art",
+  "desc": "pixel art illustration, a city map with red pins and string on a wall lit by a lamp, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_walk",
+  "kind": "art",
+  "desc": "pixel art illustration, a park path with autumn trees and a lone walker far away at golden hour, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_cook",
+  "kind": "art",
+  "desc": "pixel art illustration, a sizzling frying pan with flames and vegetables tossed in the air, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_clean",
+  "kind": "art",
+  "desc": "pixel art illustration, a mop and bucket in a sparkling sunlit room, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_weekly",
+  "kind": "art",
+  "desc": "pixel art illustration, a climber planting a red flag on a snowy mountain peak at sunrise, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_daily",
+  "kind": "art",
+  "desc": "pixel art illustration, a stone stairway climbing toward a glowing door in the clouds, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_win",
+  "kind": "art",
+  "desc": "pixel art illustration, a hand catching a bright falling star over a night city, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_deadline",
+  "kind": "art",
+  "desc": "pixel art illustration, a large hourglass almost empty on a cliff with a stormy orange sky, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_side",
+  "kind": "art",
+  "desc": "pixel art illustration, a brass compass on an old treasure map, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_debt",
+  "kind": "art",
+  "desc": "pixel art illustration, a heavy iron chain breaking apart with gold sparks, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_meal",
+  "kind": "art",
+  "desc": "pixel art illustration, a steaming bowl of ramen with egg and greens on a wooden counter, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_bike",
+  "kind": "art",
+  "desc": "pixel art illustration, a cyclist racing downhill on a mountain road with speed lines, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_swim",
+  "kind": "art",
+  "desc": "pixel art illustration, a swimmer cutting through a blue pool lane, splash, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_sport",
+  "kind": "art",
+  "desc": "pixel art illustration, a basketball dropping through a hoop at sunset, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_travel",
+  "kind": "art",
+  "desc": "pixel art illustration, an airplane above orange clouds with a suitcase in front, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_write",
+  "kind": "art",
+  "desc": "pixel art illustration, a vintage typewriter with paper flying out, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_cad",
+  "kind": "art",
+  "desc": "pixel art illustration, a gold ring model floating above a blue hologram table, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_date",
+  "kind": "art",
+  "desc": "pixel art illustration, two wine glasses and a rose on a rooftop table at night, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_rest",
+  "kind": "art",
+  "desc": "pixel art illustration, a hammock between two palm trees at sunset, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_invest",
+  "kind": "art",
+  "desc": "pixel art illustration, a small green plant growing out of a pile of gold coins, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_edit",
+  "kind": "art",
+  "desc": "pixel art illustration, a film strip and clapperboard on a neon editing desk, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_close",
+  "kind": "art",
+  "desc": "pixel art illustration, a hand closing a glowing book beside a crescent moon window, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_bomb",
+  "kind": "art",
+  "desc": "pixel art illustration, a round black bomb with a burning fuse on a wooden floor, red glow, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_counter",
+  "kind": "art",
+  "desc": "pixel art illustration, a cracked mirror with a bright beam of light bouncing off it, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_family",
+  "kind": "art",
+  "desc": "pixel art illustration, a warm house at night with light in every window and people inside, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "cart_heal",
+  "kind": "art",
+  "desc": "pixel art illustration, a doctor kit with a green cross and bandages on a clean table, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, no text, no letters, no border"
+ },
+ {
+  "id": "marshal_face",
+  "kind": "art",
+  "nobg": true,
+  "desc": "pixel art RPG dialogue portrait, thick dark outline, head and shoulders bust of a middle-aged knight marshal with a short grey beard, steel helmet with visor up, red scarf, dry half smile, transparent background"
+ },
+ {
+  "id": "cls_titan",
+  "kind": "art",
+  "nobg": true,
+  "desc": "pixel art class crest emblem, heraldic round shield badge with gold rim, thick dark outline, bold readable silhouette, centered, a clenched iron fist over crossed barbells, red, transparent background, no text"
+ },
+ {
+  "id": "cls_maker",
+  "kind": "art",
+  "nobg": true,
+  "desc": "pixel art class crest emblem, heraldic round shield badge with gold rim, thick dark outline, bold readable silhouette, centered, a hammer crossed with a paint brush over a spark, orange, transparent background, no text"
+ },
+ {
+  "id": "cls_sage",
+  "kind": "art",
+  "nobg": true,
+  "desc": "pixel art class crest emblem, heraldic round shield badge with gold rim, thick dark outline, bold readable silhouette, centered, an open book with a blue flame eye, blue, transparent background, no text"
+ },
+ {
+  "id": "cls_star",
+  "kind": "art",
+  "nobg": true,
+  "desc": "pixel art class crest emblem, heraldic round shield badge with gold rim, thick dark outline, bold readable silhouette, centered, a bright star with a microphone in it, pink, transparent background, no text"
+ },
+ {
+  "id": "cls_monk",
+  "kind": "art",
+  "nobg": true,
+  "desc": "pixel art class crest emblem, heraldic round shield badge with gold rim, thick dark outline, bold readable silhouette, centered, a lotus with a crescent moon, violet, transparent background, no text"
+ },
+ {
+  "id": "cls_tycoon",
+  "kind": "art",
+  "nobg": true,
+  "desc": "pixel art class crest emblem, heraldic round shield badge with gold rim, thick dark outline, bold readable silhouette, centered, a gold coin with a green gem and small wings, green, transparent background, no text"
+ },
+ {
+  "id": "vault_attack",
+  "kind": "anim",
+  "from": "src_vault",
+  "frames": 8,
+  "action": "slams its heavy door open and lunges forward, gold coins burst out, then returns to its stance, stays in place"
+ },
+ {
+  "id": "wyrm_attack",
+  "kind": "anim",
+  "from": "src_wyrm",
+  "frames": 8,
+  "action": "rears back then strikes forward biting, then returns to its stance, stays in place"
+ },
+ {
+  "id": "warden_attack",
+  "kind": "anim",
+  "from": "src_warden",
+  "frames": 8,
+  "action": "raises his fist and smashes the ground, shockwave, then returns to its stance, stays in place"
+ },
+ {
+  "id": "golem_attack",
+  "kind": "anim",
+  "from": "src_golem",
+  "frames": 8,
+  "action": "pounds both fists down, molten sparks fly, then returns to its stance, stays in place"
+ },
+ {
+  "id": "algo_attack",
+  "kind": "anim",
+  "from": "src_algo",
+  "frames": 8,
+  "action": "its eye opens wide and fires a red laser beam forward, then returns to its stance, stays in place"
+ },
+ {
+  "id": "hermit_attack",
+  "kind": "anim",
+  "from": "src_hermit",
+  "frames": 8,
+  "action": "thrusts his staff forward, green lantern flares, then returns to its stance, stays in place"
+ },
+ {
+  "id": "fog_attack",
+  "kind": "anim",
+  "from": "src_fog",
+  "frames": 8,
+  "action": "inhales, swells up and blows a dark gust with lightning, then returns to its stance, stays in place"
+ },
+ {
+  "id": "stinger_attack",
+  "kind": "anim",
+  "from": "src_stinger",
+  "frames": 8,
+  "action": "tail whips forward and stabs, green venom flies, then returns to its stance, stays in place"
+ },
+ {
+  "id": "drake_attack",
+  "kind": "anim",
+  "from": "src_drake",
+  "frames": 8,
+  "action": "rears up and breathes a burst of fire, then returns to its stance, stays in place"
+ },
+ {
+  "id": "spider_attack",
+  "kind": "anim",
+  "from": "src_spider",
+  "frames": 8,
+  "action": "lunges forward with front legs raised and spits a green web, then returns to its stance, stays in place"
+ },
+ {
+  "id": "oldyear_attack",
+  "kind": "anim",
+  "from": "src_oldyear",
+  "frames": 8,
+  "action": "swings his clock scythe in a wide arc, then returns to its stance, stays in place"
+ },
+ {
+  "id": "reaper_attack",
+  "kind": "anim",
+  "from": "src_reaper",
+  "frames": 8,
+  "action": "swings his scythe in a wide arc, autumn leaves whirl, then returns to its stance, stays in place"
+ },
+ {
+  "id": "frost_attack",
+  "kind": "anim",
+  "from": "src_frost",
+  "frames": 8,
+  "action": "swings his ice hammer down, ice shards burst, then returns to its stance, stays in place"
+ },
+ {
+  "id": "thorn_attack",
+  "kind": "anim",
+  "from": "src_thorn",
+  "frames": 8,
+  "action": "whips her thorn vines forward, petals fly, then returns to its stance, stays in place"
+ },
+ {
+  "id": "sun_attack",
+  "kind": "anim",
+  "from": "src_sun",
+  "frames": 8,
+  "action": "thrusts his burning spear forward, flames burst, then returns to its stance, stays in place"
+ }
+]
