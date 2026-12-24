@@ -53,11 +53,8 @@ for k in d:
         lock('src_' + k, sh)
 src = 'me_walk' if 'me_walk' in d else sorted(k for k in d if k.startswith('me_'))[0]
 f0 = frames(src)[0]; pad = Image.new('RGBA', (64, 64)); pad.paste(f0, ((64 - f0.width) // 2, 64 - f0.height - 2), f0)
-for name, action in [('idle', 'idle breathing, standing relaxed, arms at sides, subtle bob'),
-                     ('wave', 'waves hello with the right hand, friendly'),
-                     ('cheer', 'celebrates, both arms raised in victory, jumps a little'),
-                     ('sit', 'sits down cross-legged on the ground and stays seated')]:
-    ims = run({'first_frame': b64(pad), 'action': action, 'frame_count': 4 if name != 'sit' else 6, 'no_background': True, 'enhance_prompt': True})
+for name, action in [('atk', 'side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing'), ('atk2', 'side view, facing right: swings the right arm forward in a strong overhand throw, then returns to standing'), ('idle2', 'standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop')]:
+    ims = run({'first_frame': b64(pad), 'action': action, 'frame_count': 6 if name == 'idle2' else 8, 'no_background': True, 'enhance_prompt': True})
     if not ims: log('none', name); continue
     w, h = ims[0].size; sh = Image.new('RGBA', (w * len(ims), h))
     for i, im in enumerate(ims): sh.paste(im, (i * w, 0))

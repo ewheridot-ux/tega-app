@@ -1,212 +1,289 @@
 [
  {
-  "id": "look_h1",
-  "kind": "image",
-  "w": 48,
-  "h": 48,
-  "nobg": true,
-  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, young Black man with a short fade haircut, dark brown skin, white t-shirt, grey joggers, white sneakers, transparent background"
- },
- {
-  "id": "look_h1_walk",
+  "id": "look_c_maker_atk",
   "kind": "anim",
-  "from": "look_h1",
-  "frames": 6,
-  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+  "from": "src_look_c_maker",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
  },
  {
-  "id": "look_h2",
-  "kind": "image",
-  "w": 48,
-  "h": 48,
-  "nobg": true,
-  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, young Black woman with a big curly afro, brown skin, yellow hoodie, blue jeans, transparent background"
- },
- {
-  "id": "look_h2_walk",
+  "id": "look_c_maker_idle",
   "kind": "anim",
-  "from": "look_h2",
+  "from": "src_look_c_maker",
   "frames": 6,
-  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
  },
  {
-  "id": "look_h3",
-  "kind": "image",
-  "w": 48,
-  "h": 48,
-  "nobg": true,
-  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, South Asian man with black wavy hair and short beard, brown skin, green jacket, dark trousers, transparent background"
- },
- {
-  "id": "look_h3_walk",
+  "id": "look_c_monk_atk",
   "kind": "anim",
-  "from": "look_h3",
-  "frames": 6,
-  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+  "from": "src_look_c_monk",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
  },
  {
-  "id": "look_h4",
-  "kind": "image",
-  "w": 48,
-  "h": 48,
-  "nobg": true,
-  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, East Asian woman with a black bob haircut, red jacket, black skirt and boots, transparent background"
- },
- {
-  "id": "look_h4_walk",
+  "id": "look_c_monk_idle",
   "kind": "anim",
-  "from": "look_h4",
+  "from": "src_look_c_monk",
   "frames": 6,
-  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
  },
  {
-  "id": "look_h5",
-  "kind": "image",
-  "w": 48,
-  "h": 48,
-  "nobg": true,
-  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, Middle Eastern woman wearing a teal hijab, long beige coat, dark trousers, transparent background"
- },
- {
-  "id": "look_h5_walk",
+  "id": "look_c_sage_atk",
   "kind": "anim",
-  "from": "look_h5",
-  "frames": 6,
-  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+  "from": "src_look_c_sage",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
  },
  {
-  "id": "look_h6",
-  "kind": "image",
-  "w": 48,
-  "h": 48,
-  "nobg": true,
-  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, older man with grey hair and beard, light skin, navy sweater, brown trousers, transparent background"
- },
- {
-  "id": "look_h6_walk",
+  "id": "look_c_sage_idle",
   "kind": "anim",
-  "from": "look_h6",
+  "from": "src_look_c_sage",
   "frames": 6,
-  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
  },
  {
-  "id": "look_h7",
-  "kind": "image",
-  "w": 48,
-  "h": 48,
-  "nobg": true,
-  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, Latina woman with long dark braid, tan skin, purple bomber jacket, black jeans, transparent background"
- },
- {
-  "id": "look_h7_walk",
+  "id": "look_c_star_atk",
   "kind": "anim",
-  "from": "look_h7",
-  "frames": 6,
-  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+  "from": "src_look_c_star",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
  },
  {
-  "id": "look_h8",
-  "kind": "image",
-  "w": 48,
-  "h": 48,
-  "nobg": true,
-  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, person with short pink hair, light skin, denim jacket with patches, green trousers, transparent background"
- },
- {
-  "id": "look_h8_walk",
+  "id": "look_c_star_idle",
   "kind": "anim",
-  "from": "look_h8",
+  "from": "src_look_c_star",
   "frames": 6,
-  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
  },
  {
-  "id": "look_c_titan",
-  "kind": "image",
-  "w": 48,
-  "h": 48,
-  "nobg": true,
-  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, Black muscular fighter in a red sleeveless training top, wrapped fists, gold belt, dark trousers, transparent background"
- },
- {
-  "id": "look_c_titan_walk",
+  "id": "look_c_titan_atk",
   "kind": "anim",
-  "from": "look_c_titan",
-  "frames": 6,
-  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+  "from": "src_look_c_titan",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
  },
  {
-  "id": "look_c_maker",
-  "kind": "image",
-  "w": 48,
-  "h": 48,
-  "nobg": true,
-  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, craftsperson with brown skin, orange apron with tools, rolled sleeves, goggles on forehead, transparent background"
- },
- {
-  "id": "look_c_maker_walk",
+  "id": "look_c_titan_idle",
   "kind": "anim",
-  "from": "look_c_maker",
+  "from": "src_look_c_titan",
   "frames": 6,
-  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
  },
  {
-  "id": "look_c_sage",
-  "kind": "image",
-  "w": 48,
-  "h": 48,
-  "nobg": true,
-  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, scholar with round glasses, deep blue long coat with gold trim, holding a book, transparent background"
- },
- {
-  "id": "look_c_sage_walk",
+  "id": "look_c_tycoon_atk",
   "kind": "anim",
-  "from": "look_c_sage",
-  "frames": 6,
-  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+  "from": "src_look_c_tycoon",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
  },
  {
-  "id": "look_c_star",
-  "kind": "image",
-  "w": 48,
-  "h": 48,
-  "nobg": true,
-  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, performer in a pink sequined jacket, sunglasses, black trousers, confident pose, transparent background"
- },
- {
-  "id": "look_c_star_walk",
+  "id": "look_c_tycoon_idle",
   "kind": "anim",
-  "from": "look_c_star",
+  "from": "src_look_c_tycoon",
   "frames": 6,
-  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
  },
  {
-  "id": "look_c_monk",
-  "kind": "image",
-  "w": 48,
-  "h": 48,
-  "nobg": true,
-  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, calm monk in violet robes with prayer beads, shaved head, tan skin, transparent background"
- },
- {
-  "id": "look_c_monk_walk",
+  "id": "look_h1_atk",
   "kind": "anim",
-  "from": "look_c_monk",
-  "frames": 6,
-  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+  "from": "src_look_h1",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
  },
  {
-  "id": "look_c_tycoon",
-  "kind": "image",
-  "w": 48,
-  "h": 48,
-  "nobg": true,
-  "desc": "pixel art game character sprite, 16-bit JRPG style, thick dark outline, full body from head to shoes, standing, three-quarter view facing right, centered, single character, elegant figure in an emerald green suit with gold tie and gold watch, dark brown skin, transparent background"
- },
- {
-  "id": "look_c_tycoon_walk",
+  "id": "look_h1_idle",
   "kind": "anim",
-  "from": "look_c_tycoon",
+  "from": "src_look_h1",
   "frames": 6,
-  "action": "walking in place, side view walk cycle, arms swinging, seamless loop"
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
+ },
+ {
+  "id": "look_h2_atk",
+  "kind": "anim",
+  "from": "src_look_h2",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
+ },
+ {
+  "id": "look_h2_idle",
+  "kind": "anim",
+  "from": "src_look_h2",
+  "frames": 6,
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
+ },
+ {
+  "id": "look_h3_atk",
+  "kind": "anim",
+  "from": "src_look_h3",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
+ },
+ {
+  "id": "look_h3_idle",
+  "kind": "anim",
+  "from": "src_look_h3",
+  "frames": 6,
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
+ },
+ {
+  "id": "look_h4_atk",
+  "kind": "anim",
+  "from": "src_look_h4",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
+ },
+ {
+  "id": "look_h4_idle",
+  "kind": "anim",
+  "from": "src_look_h4",
+  "frames": 6,
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
+ },
+ {
+  "id": "look_h5_atk",
+  "kind": "anim",
+  "from": "src_look_h5",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
+ },
+ {
+  "id": "look_h5_idle",
+  "kind": "anim",
+  "from": "src_look_h5",
+  "frames": 6,
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
+ },
+ {
+  "id": "look_h6_atk",
+  "kind": "anim",
+  "from": "src_look_h6",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
+ },
+ {
+  "id": "look_h6_idle",
+  "kind": "anim",
+  "from": "src_look_h6",
+  "frames": 6,
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
+ },
+ {
+  "id": "look_h7_atk",
+  "kind": "anim",
+  "from": "src_look_h7",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
+ },
+ {
+  "id": "look_h7_idle",
+  "kind": "anim",
+  "from": "src_look_h7",
+  "frames": 6,
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
+ },
+ {
+  "id": "look_h8_atk",
+  "kind": "anim",
+  "from": "src_look_h8",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
+ },
+ {
+  "id": "look_h8_idle",
+  "kind": "anim",
+  "from": "src_look_h8",
+  "frames": 6,
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
+ },
+ {
+  "id": "town0_atk",
+  "kind": "anim",
+  "from": "src_town0",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
+ },
+ {
+  "id": "town0_idle",
+  "kind": "anim",
+  "from": "src_town0",
+  "frames": 6,
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
+ },
+ {
+  "id": "town1_atk",
+  "kind": "anim",
+  "from": "src_town1",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
+ },
+ {
+  "id": "town1_idle",
+  "kind": "anim",
+  "from": "src_town1",
+  "frames": 6,
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
+ },
+ {
+  "id": "town2_atk",
+  "kind": "anim",
+  "from": "src_town2",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
+ },
+ {
+  "id": "town2_idle",
+  "kind": "anim",
+  "from": "src_town2",
+  "frames": 6,
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
+ },
+ {
+  "id": "town3_atk",
+  "kind": "anim",
+  "from": "src_town3",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
+ },
+ {
+  "id": "town3_idle",
+  "kind": "anim",
+  "from": "src_town3",
+  "frames": 6,
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
+ },
+ {
+  "id": "town4_atk",
+  "kind": "anim",
+  "from": "src_town4",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
+ },
+ {
+  "id": "town4_idle",
+  "kind": "anim",
+  "from": "src_town4",
+  "frames": 6,
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
+ },
+ {
+  "id": "town5_atk",
+  "kind": "anim",
+  "from": "src_town5",
+  "frames": 8,
+  "action": "side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing"
+ },
+ {
+  "id": "town5_idle",
+  "kind": "anim",
+  "from": "src_town5",
+  "frames": 6,
+  "action": "standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop"
+ },
+ {
+  "id": "marshal_idle",
+  "kind": "anim",
+  "from": "src_marshal",
+  "frames": 8,
+  "action": "armored knight stands guard, breathing slowly, red cape sways gently, feet planted, seamless loop"
  }
 ]
