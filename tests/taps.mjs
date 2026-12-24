@@ -1,0 +1,29 @@
+// b451: can a finger actually press it? Opens every page, every no-argument sheet and the fights, and looks for buttons a tap can't reach:
+// touch switched off by a style, or something else lying on top. (END TURN was dead to touch from b419 to b450 because every test called its code directly.)
+//   node tests/taps.mjs
+import pw from 'playwright'; import fs from 'node:fs'; import path from 'node:path';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const b = await pw.chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}), ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+await ctx.addInitScript(() => { window.claude = { use: () => new Promise(r => setTimeout(() => r(null), 800)) }; window.__noBootQuote = 1; window.__noIntro = 1; });
+await ctx.route('https://tega.test/**', async r => { const p = r.request().url().split('tega.test/')[1].split('?')[0] || 'app.html', f = p === 'fixture.js' ? path.join(root, 'tests/fixture.js') : path.join(root, 'web', p); fs.existsSync(f) ? await r.fulfill({ body: fs.readFileSync(f), contentType: p.endsWith('.html') ? 'text/html; charset=utf-8' : p.endsWith('.ttf') ? 'font/ttf' : 'application/javascript' }) : await r.fulfill({ status: 404, body: '' }); });
+await ctx.route(/^https:\/\/(?!tega\.test)/, r => r.abort()); const page = await ctx.newPage(); await page.goto('https://tega.test/app.html'); await page.waitForTimeout(2500); await page.addScriptTag({ url: 'https://tega.test/fixture.js' });
+await page.evaluate(() => { evoSnooze = true; tegaFixture(); const R = R_(); R.pairsFrom = weekShift(THIS_WEEK, -2); R.n3 = {}; delete R.q5From; _mVer++; render(); setInterval(() => document.querySelectorAll('#swr,#evo,#lvs,#story5,.vcut').forEach(e => e.remove()), 40); window.__base = new Set(document.body.children); });
+const scan = () => page.evaluate(() => { const top = [...document.querySelectorAll('#f3,#q5,#g-sheet,.modal,#bt')].filter(e => e.offsetWidth || e.id === 'f3').sort((a, b) => (+getComputedStyle(b).zIndex || 0) - (+getComputedStyle(a).zIndex || 0))[0] || document.getElementById('app'), out = [];
+  for (const e of top.querySelectorAll('button,[onclick],[role=button]')) { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); if (r.width < 2 || r.height < 2 || cs.visibility === 'hidden' || e.disabled || e.closest('[aria-hidden=true]')) continue; let op = 1; for (let p = e; p; p = p.parentElement) op *= +getComputedStyle(p).opacity; if (op < .1) continue;
+    const n = (e.id ? '#' + e.id : e.tagName.toLowerCase() + '.' + String(e.className).split(' ').slice(0, 2).join('.')) + ' "' + (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 24) + '"'; if (cs.pointerEvents === 'none') { if (!e.parentElement.closest('button,[onclick],[role=button]')) out.push('no touch: ' + n); } }
+  return [...new Set(out)]; });
+let bad = 0; const say = (w, L) => { if (L.length) { bad++; console.log('✗ ' + w + ' — ' + L.slice(0, 6).join(' | ')); } };
+const views = await page.evaluate(() => [...new Set(NAV_ORDER.concat(['week', 'quarter', 'year', 'vision', 'evolve', 'arena', 'map', 'market', 'hall']))]);
+for (const v of views) { await page.evaluate(v => { go(v); render(); }, v); await page.waitForTimeout(350); say(v, await scan()); }
+const sheets = await page.evaluate(() => Object.getOwnPropertyNames(window).filter(n => /(Open|Sheet|Library|More)$/.test(n) && typeof window[n] === 'function' && window[n].length === 0 && !/^(gSheet|on)/.test(n)));
+for (const s of sheets) { await page.evaluate(s => { try { gSheetClose(); fightEnd(); } catch (e) {} for (const e of [...document.body.children]) if (!window.__base.has(e) && e.id !== 'g-sheet') e.remove(); go('today'); try { const p = window[s](); if (p && p.catch) p.catch(() => {}); } catch (e) {} }, s); await page.waitForTimeout(250); say(s + '()', await scan()); }
+console.log(`  looked at ${views.length} pages and ${sheets.length} sheets`);
+// a whole night by finger: pick two cards, take one back, end the turn
+await page.evaluate(() => { try { gSheetClose(); fightEnd(); } catch (e) {} for (const e of [...document.body.children]) if (!window.__base.has(e) && e.id !== 'g-sheet') e.remove(); document.querySelectorAll('.modal').forEach(e => e.remove()); R_().n3 = {}; _mVer++; go('arena'); fightStart(); }); await page.waitForTimeout(1500); say('the fight', await scan());
+const step = async (n, f) => { let ok = false; try { ok = await f(); } catch (e) { console.log('   ' + String(e).split('\n')[0]); } console.log((ok ? '✓ ' : '✗ ') + n); if (!ok) bad++; }, sel = () => page.evaluate(() => F3 ? F3.sel.length : -1), T = { timeout: 5000 };
+await step('a finger plays two cards', async () => { for (let i = 0; i < 2; i++) { await page.locator('#f3 .hand .c4').last().tap(T); await page.waitForTimeout(400); } return await sel() === 2; });
+await step('a finger takes one back', async () => { await page.locator('#f3 .sl .c4').last().tap(T); await page.waitForTimeout(400); return await sel() === 1; });
+await step('a finger presses HOLD and picks the card to keep', async () => { await page.locator('#f3 .hold').tap(T); await page.locator('#f3 .hand .c4').last().tap(T); await page.waitForTimeout(300); return page.evaluate(() => !!F3.hold); });
+await step('a finger presses END TURN and the night is played', async () => { await page.locator('#f3 .end').tap(T); await page.waitForFunction(() => wkBoss().turned, null, { timeout: 15000 }); return page.evaluate(() => wkBoss().hp < wkBoss().max || wkBoss().plays.length === 1); });
+await step('BACK leaves the fight', async () => { await page.waitForTimeout(3500); await page.locator('#f3 .end').tap(T); await page.waitForTimeout(500); return page.evaluate(() => !document.getElementById('f3')); });
+await b.close(); console.log(bad ? `${bad} things a finger can't press` : 'every button takes a tap'); process.exit(bad ? 1 : 0);

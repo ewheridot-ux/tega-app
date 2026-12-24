@@ -4983,7 +4983,7 @@ html body:not(#z):not(#zz):not(#zzz) .rw-pk .btc.v2{padding-bottom:140%!importan
 #f3 .plays{display:flex;gap:4px;margin-left:6px}
 #f3 .plays i{width:12px;height:12px;transform:rotate(45deg);background:#3a2e4a;box-shadow:0 0 0 2px #0b0710}
 #f3 .plays i.u{background:#ffd36b;box-shadow:0 0 0 2px #0b0710,0 0 8px #ffd36b}
-#f3 .end{all:unset;margin-left:auto;height:42px;padding:0 20px;display:grid;place-items:center;font:16px/1 var(--f-title)!important;color:#2a1405;background:linear-gradient(#ffe08a 0 4px,#ffc63d 4px 34px,#d98f1a 34px);box-shadow:0 0 0 2px #0b0710,inset 0 0 0 2px #fff3,0 5px 0 2px #0b0710;border-radius:4px;letter-spacing:.04em}
+#f3 .end{all:unset;pointer-events:auto;cursor:pointer;margin-left:auto;height:42px;padding:0 20px;display:grid;place-items:center;font:16px/1 var(--f-title)!important;color:#2a1405;background:linear-gradient(#ffe08a 0 4px,#ffc63d 4px 34px,#d98f1a 34px);box-shadow:0 0 0 2px #0b0710,inset 0 0 0 2px #fff3,0 5px 0 2px #0b0710;border-radius:4px;letter-spacing:.04em}
 
 #f3.dC .sl.empty{background:#0b071066;box-shadow:inset 0 0 0 2px #0b0710aa,inset 0 3px 10px #000c,0 1px 0 #a87a4866;border-radius:6px}
 #f3.dC .tbl::after{content:"";position:absolute;inset:0 0 auto;height:190px;background:radial-gradient(40% 70% at 0 20%,#ff9a3d26,#0000 70%),radial-gradient(40% 70% at 100% 25%,#ff9a3d22,#0000 70%)}
@@ -5446,7 +5446,7 @@ html body .bt.big .bt-int{top:calc(env(safe-area-inset-top) + 122px)!important}
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, fresh:TODAY, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:[], review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'read',name:'Read',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'expense',name:'Log spend',icon:'💰'}], habitsV:1, weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b450';
+const BUILD='b451';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
