@@ -1,4 +1,30 @@
-balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":420.5,"total":2719.5}}
-art cart3_hangout (64, 64) 1 was 420.5
-art cart3_date (64, 64) 1 was 415.5
-balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":410.5,"total":2719.5}}
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":410.5,"total":2719.5}}
+image look_h1 (48, 48) 1 was 410.5
+anim look_h1_walk 7 48 48 was 409.5
+image look_h2 (48, 48) 1 was 408.4499999999998
+anim look_h2_walk 7 48 48 was 407.4499999999998
+image look_h3 (48, 48) 1 was 406.4000000000001
+anim look_h3_walk 7 48 48 was 405.4000000000001
+image look_h4 (48, 48) 1 was 404.3499999999999
+anim look_h4_walk 7 48 48 was 403.3499999999999
+image look_h5 (48, 48) 1 was 402.3000000000002
+anim look_h5_walk 7 48 48 was 401.3000000000002
+image look_h6 (48, 48) 1 was 400.25
+anim look_h6_walk 7 48 48 was 399.25
+image look_h7 (48, 48) 1 was 398.1999999999998
+anim look_h7_walk 7 48 48 was 397.1999999999998
+image look_h8 (48, 48) 1 was 396.1500000000001
+anim look_h8_walk 7 48 48 was 395.1500000000001
+image look_c_titan (48, 48) 1 was 394.0999999999999
+anim look_c_titan_walk 7 48 48 was 393.0999999999999
+image look_c_maker (48, 48) 1 was 392.0500000000002
+anim look_c_maker_walk 7 48 48 was 391.0500000000002
+image look_c_sage (48, 48) 1 was 390.0
+anim look_c_sage_walk 7 48 48 was 389.0
+image look_c_star (48, 48) 1 was 387.9499999999998
+anim look_c_star_walk 7 48 48 was 386.9499999999998
+image look_c_monk (48, 48) 1 was 385.9000000000001
+anim look_c_monk_walk 7 48 48 was 384.9000000000001
+image look_c_tycoon (48, 48) 1 was 383.8499999999999
+anim look_c_tycoon_walk 7 48 48 was 382.8499999999999
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":381.8000000000002,"total":2719.5}}
