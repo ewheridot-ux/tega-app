@@ -310,6 +310,10 @@
    "anchor": "/* ===================== b450: THE CALLOUT"
   },
   {
+   "file": "js/354-quests.js",
+   "anchor": "/* ===================== b452: the rest of the quest game"
+  },
+  {
    "file": "js/360-boot.js",
    "anchor": "(function(){ let RX=null; const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','CANVAS','svg','text','NOSCRIPT','CODE','PRE']);"
   },

@@ -12,7 +12,7 @@ function st5Bonus(pts){ return Math.max(0,Math.min(RULES.statMax, Math.floor((+p
 function st5All(){ return rpgC('st5',()=>{ const by={}; for (const [k] of ST5()) by[k]=new Set(); const y=+TODAY.slice(0,4), m=+TODAY.slice(5,7);
   for (let i=35;i>=0;i--){ const t=y*12+m-1-i, a=(t/12|0)+'-'+String(t%12+1).padStart(2,'0')+'-01', n=t+1, b=addDays((n/12|0)+'-'+String(n%12+1).padStart(2,'0')+'-01',-1); for (const e of actionsIn(a,b<TODAY?b:TODAY)) if (e.kind!=='bomb'&&!dkSkip(e)&&by[e.st]) by[e.st].add(e.d); }
   const won={}; try { for (const B of wkKills(WEEKLY_START,TODAY)) won[B.st]=(won[B.st]||0)+1; } catch(e){}
-  return ST5().map(([k,n,src,c])=>{ const days=by[k].size, p=st5Pts(days), w=won[k]||0, lo=p*(p+1)/2; return {k,n,src,c,days,won:w,pts:p+w,b:st5Bonus(p+w),need:p+1-(days-lo),part:(days-lo)/(p+1)}; }); }); }
+  return ST5().map(([k,n,src,c])=>{ const days=by[k].size, p=st5Pts(days), w=(won[k]||0)+sdWins(k), lo=p*(p+1)/2; return {k,n,src,c,days,won:w,pts:p+w,b:st5Bonus(p+w),need:p+1-(days-lo),part:(days-lo)/(p+1)}; }); }); }
 function st5For(w){ return ((R_().st5||{})[w])||{}; }
 
 /* it starts this week if you haven't fought yet, otherwise on Monday; a week already in play never changes */
@@ -66,4 +66,4 @@ f3Mount=function(B){ const r=_f3Mount5(B); try { if (F3&&F3.el) q5Fight(B,F3.el)
 
 /* ---------- the stats on your character sheet ---------- */
 function st5Html(){ const A=st5All(), mx=Math.max(10,...A.map(s=>s.pts)); return `<div class="st5"><div class="q5-h"><b>STATS</b><span>only real days raise them</span></div>${csRadar(A.map(s=>({n:s.k,v:Math.round(s.pts/mx*100),c:s.c})))}
-  <div class="st5-g">${A.map(s=>`<button class="cs-s5" style="--c:${s.c}" onclick="toast('${s.n}: ${s.days} day${s.days===1?'':'s'} of ${s.src}${s.won?`, ${s.won} villain${s.won===1?'':'s'} beaten`:''}. Next point in ${s.need} day${s.need===1?'':'s'}.')"><b>${s.n}</b><span class="num">${s.pts}</span><i><u style="width:${Math.round(s.part*100)}%"></u></i><em>${s.b?`+${s.b} on every ${s.n} card`:`+1 on its cards at ${RULES.statStep}`}</em></button>`).join('')}</div></div>`; }
+  <div class="st5-g">${A.map(s=>`<button class="cs-s5" style="--c:${s.c}" onclick="toast('${s.n}: ${s.days} day${s.days===1?'':'s'} of ${s.src}${s.won?`, ${s.won} boss${s.won===1?'':'es'} beaten`:''}. Next point in ${s.need} day${s.need===1?'':'s'}.')"><b>${s.n}</b><span class="num">${s.pts}</span><i><u style="width:${Math.round(s.part*100)}%"></u></i><em>${s.b?`+${s.b} on every ${s.n} card`:`+1 on its cards at ${RULES.statStep}`}</em></button>`).join('')}</div></div>`; }

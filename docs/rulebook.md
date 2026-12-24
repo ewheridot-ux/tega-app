@@ -45,9 +45,24 @@ Where the Game System Design doc, `decisions.md` or an old comment says somethin
 | Wisdom | reflection and rest |
 | Luck | money care |
 
-- Point n costs n more days (1, 3, 6, 10, 15 days…), and each villain beaten gives +1 to its stat. Stats never go down and can't be bought.
+- Point n costs n more days (1, 3, 6, 10, 15 days…), and each villain or side boss beaten gives +1 to its stat. Stats never go down and can't be bought.
 - Every 5 points is **+1 on that stat's cards**, up to +5. The week fights with the stats you had when it began. A "small" card is judged before the bonus.
 - Villains grow with 80% of your bonus, so a strong stat gives an edge without making the fight a walkover. Season and year bosses use goal cards, which take no bonus.
+
+## Season quests: his four powers (from Frost 2027)
+- The season boss has four powers. Each is held up by one key result of yours (one from each objective first, up to four). **Hit the goal and that power is gone for good**, from that moment; a night already played never changes.
+- **His move** (Freeze, Thorns, Scorch, Reap): gone, those nights your hit counts ×1.5. **His hide**: 25% off every hit. **Second wind**: he gets back 25% once, at half health. **Healing**: 12% on quiet nights.
+- Fewer than four goals: fewer powers, but also fewer cards. His health is the key results he needs × 17.
+- A season with under 45 days left when this arrived (Harvest 2026) keeps its old rules.
+
+## Side quests
+- One at a time, picked from three areas you've touched least. Three steps within 14 days: do something for the area on 3 days, play 2 of its cards in the nightly fight, one big one (10 power or more).
+- Then the area's boss comes out for 3 nights. Your deck is the best 14 cards from the quest, never more than three of a kind. His health is set the day he comes out.
+- Win: **+1 to that area's stat** and a **20-power card** in your weekly deck from the next day until that week ends. No XP, no gold. An area rests 28 days after its quest. Running out of time costs nothing.
+
+## Your corner and December
+- A villain you've beaten stands in your corner against last year's you; the rest stand in his.
+- From 2027 the year's last boss **is you, last year** (December 15 to January 14), one try a day. Each year goal you hit takes 8% off his health, up to 40%. Without a full last year in the app, the Old Year fights as before.
 
 ## The night
 - One turn a night: draw 5 from this week's deck, play up to 3, hold 1 for tomorrow. Unplayed cards stay in the deck.

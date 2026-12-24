@@ -119,3 +119,9 @@ Moved to `docs/rulebook.md` (b446). That page is the only one that counts; secti
 - Shape of the year: dailies and Top 3 are cards; weekly goals are the quests that break the weekly villain's shields; season goals lead to the season boss; last year's you is the final boss in December.
 - Built: callout, shields, stats (353-callout.js). Next: the season quest line (each finished step removes one of the boss's powers), area side quests, villains joining your corner in December.
 - An escaped villain still comes back 15% easier, not stronger: two lost weeks in a row must not snowball.
+
+## b452 season quests, side quests, the corner, December (Dec 24)
+- Season boss: four powers on four real key results. Starts with Frost 2027, because Harvest's fight opens Dec 25 and new rules a day before would be unfair.
+- Side quests replace the monthly area bosses that stopped working when the weekly villain arrived. They pay a stat point and a card, never XP or gold, so the economy doesn't move.
+- Last year's you becomes the year boss from 2027. The Old Year 2026 is already open and keeps its rules.
+- Simulated: season boss with half the goals hit, careful play wins about 70%; with three quarters, about all. Side bosses about 65-90%.
