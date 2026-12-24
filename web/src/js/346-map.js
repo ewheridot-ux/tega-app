@@ -18,7 +18,7 @@ function areaSeason(a){ const L=[]; for (const o of S.quarters?.[THIS_Q]?.object
 function sceneS(){ try { return CAMP.kit.S; } catch(e){ return 2; } }
 function sceneH(h){ const S=sceneS(), k=Math.min(1.4,innerWidth/390,Math.max(.62,innerHeight*.78/(h*S))); return h*S*k; }
 function mapHtml(){ return `<div class="camp mapz" id="mapz" style="height:${sceneH(300)}px" aria-label="Map of your areas"></div>`; }
-function areaHtml(v){ return `<div class="camp areaz" id="areaz" style="height:${sceneH(260)}px" data-a="${AREA_VIEW[v]}" aria-label="${esc(areaShort(AREA_VIEW[v]))}"></div>`; }
+function areaHtml(v){ return `<div class="camp areaz" id="areaz" style="height:${sceneH(274)}px" data-a="${AREA_VIEW[v]}" aria-label="${esc(areaShort(AREA_VIEW[v]))}"></div>`; }
 const MAPZ=(()=>{
   let el;
   const K=()=>CAMP.kit;
@@ -56,9 +56,9 @@ const MAPZ=(()=>{
     btn(s,152,34,32,12,'#ffbe3a',2); t3(s,'GOALS',156,37,'#2a1405'); const spp=place(sp2,4,246,'z-season'); spp.setAttribute('role','button'); spp.setAttribute('aria-label','This season: goals'); spp.onclick=()=>go('quarter');
     if (el===root) await topBar(); }
   /* an area's scene */
-  async function mountArea(){ const H=document.getElementById('areaz'); if (!H) return; const a=H.dataset.a, D=distOf(a), I=areaInfo(a); if (!I||!host('areaz',260)) return; const root=el, place=(n,x,y,cls)=>{ const s2=K().S; n.style.position='absolute'; n.style.left=x*s2+'px'; n.style.top=y*s2+'px'; if (cls) n.className=cls; if (root.isConnected&&el===root) root.appendChild(n); return n; };   /* b434: a scene draws only into itself, even after you've moved on */ const {cv,btn,px,t3,t5,w5,load,OUT,PAL}=K(), A=window.PXC||{};
-    const base=cv(195,260), g=base.getContext('2d'); px(g,0,0,195,260,OUT); const ar=art(D.art); if (ar) g.drawImage(await load(ar),-3,-60);
-    const vg=g.createLinearGradient(0,0,0,260); vg.addColorStop(0,'#0b0710d0'); vg.addColorStop(.18,'#0b071000'); vg.addColorStop(.55,'#0b071000'); vg.addColorStop(.7,'#0b0710a0'); vg.addColorStop(1,'#0b0710'); g.fillStyle=vg; g.fillRect(0,0,195,260); place(base,0,0,'z-bg');
+  async function mountArea(){ const H=document.getElementById('areaz'); if (!H) return; const a=H.dataset.a, D=distOf(a), I=areaInfo(a); if (!I||!host('areaz',274)) return; const root=el, place=(n,x,y,cls)=>{ const s2=K().S; n.style.position='absolute'; n.style.left=x*s2+'px'; n.style.top=y*s2+'px'; if (cls) n.className=cls; if (root.isConnected&&el===root) root.appendChild(n); return n; };   /* b434: a scene draws only into itself, even after you've moved on */ const {cv,btn,px,t3,t5,w5,load,OUT,PAL}=K(), A=window.PXC||{};
+    const base=cv(195,274), g=base.getContext('2d'); px(g,0,0,195,274,OUT); const ar=art(D.art); if (ar) g.drawImage(await load(ar),-3,-60);
+    const vg=g.createLinearGradient(0,0,0,274); vg.addColorStop(0,'#0b0710d0'); vg.addColorStop(.18,'#0b071000'); vg.addColorStop(.55,'#0b071000'); vg.addColorStop(.7,'#0b0710a0'); vg.addColorStop(1,'#0b0710'); g.fillStyle=vg; g.fillRect(0,0,195,274); place(base,0,0,'z-bg');
     try { const sp=PXW.me_side||PXW.me_walk; if (sp){ const im=await load(sp.src), fw=sp.w||im.height, f=document.createElement('canvas'); f.width=fw; f.height=im.height; f.getContext('2d').drawImage(im,0,0,fw,im.height,0,0,fw,im.height);
       const L=K().lit(f), sc=3, hc=document.createElement('canvas'); hc.width=L.width; hc.height=L.height; hc.getContext('2d').drawImage(L,0,0); hc.className='z-hero'; hc.style.cssText=`position:absolute;left:${200-L.width*sc/2|0}px;top:${300-L.height*sc|0}px;width:${L.width*sc}px;height:${L.height*sc}px;image-rendering:pixelated`; (el===root&&root.isConnected&&root.appendChild(hc)); } } catch(e){}
     const toN=I.toNext>0?1-I.toNext/Math.max(1,(AREA_STEPS[I.lvl]||1)-(AREA_STEPS[I.lvl-1]||0)):1, nm=areaShort(a), act=a==='BODY'?['TRAIN','TODAY']:['LOG','AN ACTION'];

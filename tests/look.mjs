@@ -16,6 +16,7 @@ await page.goto('https://tega.test/app.html');
 await page.waitForFunction(() => typeof S !== 'undefined' && S && document.getElementById('view'), null, { timeout: 30000 }).catch(() => { console.log('NO BOOT', errs); process.exit(1); });
 await page.waitForTimeout(1500); await page.addScriptTag({ url: 'https://tega.test/fixture.js' }); await page.evaluate(() => tegaFixture());
 if (!process.env.OLDFIGHT) await page.evaluate(() => { R_().pairsFrom = weekShift(THIS_WEEK, -2); try { bustCache(); } catch (e) {} render(); });
+if (process.env.PRE) await page.evaluate(js => { (0, eval)(js); _mVer++; render(); }, fs.readFileSync(process.env.PRE, 'utf8'));   /* PRE=file: made-up state on top of the fixture */
 for (let i = 0; i < 4; i++) { try { await page.getByText('CONTINUE').first().click({ timeout: 700 }); await page.waitForTimeout(250); } catch { break; } }
 await page.evaluate(() => { window.__base = new Set([...document.body.children, ...document.documentElement.children]); });
 const list = av.length ? av : await page.evaluate(() => NAV_ORDER.concat(['week', 'quarter', 'year', 'vision', 'evolve', 'arena', 'map', 'market', 'hall', 'settings']).filter((v, i, a) => a.indexOf(v) === i));

@@ -116,3 +116,8 @@
 #f3 .hand{transition:transform .25s steps(6),opacity .25s steps(5)}#f3.striking .hand .clasp,#f3.striking .hand .c4.pr::after{display:none}#f3.swing .hand{transform:translateY(44px);opacity:.3}#f3.swing .itx,#f3.swing .hpre{opacity:0!important}#f3 .pop5.mod5{font-size:32px;color:#ffd83a}#f3 .pop5.mod5.bad{color:#ff7a8a}
 @layer override{#f3 .vbub{top:318px!important;left:112px!important;right:16px!important;width:auto!important;max-width:none!important;font-size:18px!important}}
 #f3:has(.trp5) .int{display:none}
+/* b454: pixel people and things don't bob, sway or breathe by being pushed about. They play their own frames, or they stand still */
+@layer override{.avatar.wants,.hero .avatar>svg,.hero .avwrap,.hb-ic,.zh-bi,.bt-bs,.bt-sh.foe,.b-float,.b-shadow,.b-wheel,.b-arm,.b-cracks,.bossart.warden,.cb-b.on .cb-ic,.ab-arena span,.ba-bob,.ba-armL,.ba-armR,.ba-sway,.ba-crown,.ba-drift,.ba-tail,.ba-snapL,.ba-snapR,.ba-leg,.ba-flap,.cy-qm,.cy-m,.hl-bn,.cl-big,.z-keepb,.z-keep,.z-hero,#f3 .int .i4,.lt-n.big.boss,.fxi.chest,.rm-plant,.rm-bust,.hq-flag{animation:none!important}}
+/* the champ, on the new pieces */
+#f3 .ch-f canvas{width:192px;height:192px;filter:none!important}#f3 .ch-f.xhe canvas{transform:scaleX(-1);filter:sepia(.55) saturate(1.25) brightness(.82)!important}#f3 .chfx{height:336px;z-index:6!important}#f3 .cp-line .sl{height:96px}#f3 .chx em{font-size:calc(var(--u)*11);-webkit-line-clamp:2}#f3 .chd2{text-align:center;font-weight:500;color:#a8501a;font-size:calc(var(--u)*12);line-height:1}#f3.champ .cp-tot{top:462px}
+#f3.champ .hand .c4{transform:rotate(calc(var(--i) * .9deg))}

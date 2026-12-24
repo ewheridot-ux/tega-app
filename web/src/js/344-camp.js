@@ -22,7 +22,7 @@ function campTodos(){ const d=S.days[TODAY]||{}, L=[];
   for (const h of S.habits||[]){ const area=habitArea(h), c={l:h.name||h.id, area, kind:'daily'}; const t=c3Type(c); L.push({id:'h:'+h.id, area, kind:c.kind, l:String(h.name||h.id), p:RULES.dailyP, suit:t, art:cartOf(c), pair:T3PAIR[t], done:!!(d.habits||{})[h.id]}); }
   (d.top3||[]).forEach((x,i)=>{ if (!(x.text||'').trim()) return; const area=areaOfTrack(x.track), c={l:x.text, area, kind:'main'}, t=c3Type(c); L.push({id:'t:'+i, area, kind:'main', l:String(x.text), p:RULES.mainP, suit:t, art:cartOf(c), pair:T3PAIR[t], done:!!x.done}); });
   return L; }
-function campHtml(){ return `<div class="camp" id="camp" style="height:${337*CAMP.kit.S*Math.min(1.4,innerWidth/390)}px" aria-label="Camp"></div>`; }
+function campHtml(){ return `<div class="camp" id="camp" style="height:${352*CAMP.kit.S*Math.min(1.4,innerWidth/390)}px" aria-label="Camp"></div>`; }
 const CAMP=(()=>{
   const S = 2, OUT = '#0b0710';
   const F3 = { A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',F:'111100110100100',G:'011100101101011',H:'101101111101101',I:'111010010010111',J:'001001001101010',K:'101101110101101',L:'100100100100111',M:'101111111101101',N:'110101101101101',O:'010101101101010',P:'110101110100100',Q:'010101101110011',R:'110101110101101',S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'101101111111101',X:'101101010101101',Y:'101101010010010',Z:'111001010100111',
@@ -60,12 +60,12 @@ const CAMP=(()=>{
   const SEA=[null,['FROST','ic_snow','#3a7ab0'],['BLOOM','ic_bloom','#3f8a4a'],['HEAT','ic_fire','#b8641e'],['HARVEST','ic_harvest','#8a5a1a']];
   let timer=null;
   async function mount(){ const host=document.getElementById('camp'); if (!host) return; clearInterval(timer); host.innerHTML=''; const k=Math.min(1.4,innerWidth/390);
-    el=document.createElement('div'); el.className='cz'; el.style.transform=`scale(${k})`; host.style.height=(337*S*k)+'px'; host.appendChild(el); const A=window.PXC||{}, me=el, place=(node,x,y,cls)=>{ node.style.position='absolute'; node.style.left=x*S+'px'; node.style.top=y*S+'px'; if (cls) node.className=cls; me.appendChild(node); return node; };   /* b445: a camp draws only into itself; two redraws close together used to double every button */
+    el=document.createElement('div'); el.className='cz'; el.style.transform=`scale(${k})`; host.style.height=(352*S*k)+'px'; host.appendChild(el); const A=window.PXC||{}, me=el, place=(node,x,y,cls)=>{ node.style.position='absolute'; node.style.left=x*S+'px'; node.style.top=y*S+'px'; if (cls) node.className=cls; me.appendChild(node); return node; };   /* b445: a camp draws only into itself; two redraws close together used to double every button */
     const lv=levelFor(computeXP()), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), xp=computeXP(), pct=lv>=MAXLVL?1:Math.max(0,Math.min(1,(xp-lo)/Math.max(1,hi-lo)));
     const B=(()=>{ try { return wkBoss(); } catch(e){ return {none:1}; } })(), night=new Date().getHours()>=18, gold=(()=>{ try { return goldNow(); } catch(e){ return 0; } })();
     // scene
-    const base=cv(195,337), g=base.getContext('2d'); px(g,0,0,195,337,OUT); if (A.bg) g.drawImage(await load(A.bg),-3,-128);
-    const vg=g.createLinearGradient(0,0,0,337); vg.addColorStop(0,'#0b0710b0'); vg.addColorStop(.12,'#0b071000'); vg.addColorStop(.62,'#0b071000'); vg.addColorStop(.74,'#0b0710c0'); vg.addColorStop(.8,'#0b0710'); vg.addColorStop(1,'#0b0710'); g.fillStyle=vg; g.fillRect(0,0,195,337);
+    const base=cv(195,352), g=base.getContext('2d'); px(g,0,0,195,352,OUT); if (A.bg) g.drawImage(await load(A.bg),-3,-128);
+    const vg=g.createLinearGradient(0,0,0,352); vg.addColorStop(0,'#0b0710b0'); vg.addColorStop(.12,'#0b071000'); vg.addColorStop(.62,'#0b071000'); vg.addColorStop(.74,'#0b0710c0'); vg.addColorStop(.8,'#0b0710'); vg.addColorStop(1,'#0b0710'); g.fillStyle=vg; g.fillRect(0,0,195,352);
     if (!me.isConnected) return; place(base,0,0,'z-bg');
     if (A.flames){ const fl=await load(A.flames), nf=Math.max(1,fl.width/64|0), fc=cv(64,64), fg=fc.getContext('2d'); place(fc,65,134,'z-fire'); let fi=0; const tick=()=>{ if (!fc.isConnected){ clearInterval(timer); return; } fg.clearRect(0,0,64,64); fg.drawImage(fl,fi*64,0,64,64,0,0,64,64); fi=(fi+1)%nf; }; tick(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(tick,110); }
     // you, by the fire (your private walker on the phone; a townsperson in the public copy)
