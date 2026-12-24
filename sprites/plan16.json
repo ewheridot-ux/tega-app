@@ -1,62 +1,12 @@
 [
  {
-  "id": "cart2_gym",
+  "id": "cart3_hangout",
   "kind": "art",
-  "desc": "pixel art illustration, a heavily loaded barbell on a rack in a dark gym lit by one red lamp, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
+  "desc": "pixel art illustration, two colorful coffee mugs clinking with steam over a diner table with a plate of fries, warm neon light, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
  },
  {
-  "id": "cart2_run",
+  "id": "cart3_date",
   "kind": "art",
-  "desc": "pixel art illustration, a pair of running shoes splashing through a puddle on a city road at dawn, motion streaks, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
- },
- {
-  "id": "cart2_yoga",
-  "kind": "art",
-  "desc": "pixel art illustration, a rolled out yoga mat on a cliff at sunrise with calm sea, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
- },
- {
-  "id": "cart2_stretch",
-  "kind": "art",
-  "desc": "pixel art illustration, a yoga mat and foam roller on a balcony at night under a big moon, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
- },
- {
-  "id": "cart2_hangout",
-  "kind": "art",
-  "desc": "pixel art illustration, two mugs clinking over a diner table, warm neon light, fries between them, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
- },
- {
-  "id": "cart2_weekly",
-  "kind": "art",
-  "desc": "pixel art illustration, a red flag planted on a snowy mountain peak at sunrise, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
- },
- {
-  "id": "cart2_win",
-  "kind": "art",
-  "desc": "pixel art illustration, a bright falling star landing over a night city skyline, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
- },
- {
-  "id": "cart2_bike",
-  "kind": "art",
-  "desc": "pixel art illustration, a red road bicycle on a mountain road with speed lines and pine trees, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
- },
- {
-  "id": "cart2_swim",
-  "kind": "art",
-  "desc": "pixel art illustration, swim goggles on the edge of a blue pool with lane ropes and splashing water, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
- },
- {
-  "id": "cart2_close",
-  "kind": "art",
-  "desc": "pixel art illustration, a closed glowing book beside a crescent moon window with a snuffed candle, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
- },
- {
-  "id": "cart2_paid",
-  "kind": "art",
-  "desc": "pixel art illustration, a wax sealed envelope bursting with gold coins and green bills on a dark green velvet table, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
- },
- {
-  "id": "cart2_invest",
-  "kind": "art",
-  "desc": "pixel art illustration, a small green plant growing out of a pile of gold coins inside a dark vault with warm light, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
+  "desc": "pixel art illustration, a single red rose in a vase between two lit candles on a small rooftop table at night, city lights, 16-bit JRPG card illustration, thick dark outlines, rich warm light, one clear subject filling the frame, full painted background, no people, no text, no letters, no border"
  }
 ]
