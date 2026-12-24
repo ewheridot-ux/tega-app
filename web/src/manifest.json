@@ -46,6 +46,10 @@
    "anchor": "/* ===================== b451: everything under the scenes"
   },
   {
+   "file": "css/86-play.css",
+   "anchor": "/* b453: classes, the Marshal"
+  },
+  {
    "file": "body.html",
    "anchor": "</style>\n"
   },
@@ -274,8 +278,8 @@
    "anchor": "/* ===================== b423: redesign stage 4"
   },
   {
-   "file": "js/347-story.js",
-   "anchor": "/* ===================== b424: redesign stage 5"
+   "file": "js/347-start.js",
+   "anchor": "/* ===================== b453: how a season starts"
   },
   {
    "file": "js/348-places.js",
@@ -312,6 +316,10 @@
   {
    "file": "js/354-quests.js",
    "anchor": "/* ===================== b452: the rest of the quest game"
+  },
+  {
+   "file": "js/355-class.js",
+   "anchor": "/* ===================== b453: classes you play"
   },
   {
    "file": "js/360-boot.js",

@@ -2,7 +2,7 @@
    Your deck is the kinds of action you've logged in the last 4 weeks (up to 12). Each Sunday (or the Monday after) you make ONE change:
    add a new card (it becomes a daily on Camp), upgrade a card (+15% from next week, up to 3 times) or retire one (it stops being a fight card
    from next week; logging it still pays XP). Relics: 3 slots, swapped only on Sundays, each changes one rule you can see in a fight. You earn them
-   from season bosses and the level road (your story road adds one in stage 5). The relics a week uses are fixed the first time that week is seen,
+   from season bosses and the level road (your class adds one at rank II, 355-class.js). The relics a week uses are fixed the first time that week is seen,
    so swapping never changes a past fight. ===================== */
 const DK_MAX=12, DK_UP=.15, DK_UPMAX=3;
 function dk3(){ const R=R_(); return (R.dk3 ||= {up:{}, out:{}, wk:{}}); }
@@ -31,22 +31,23 @@ function sunTake(kind, k, label){ const w=sunWeek(); if (!w) return toast('Deck 
 
 /* ---------- relics ---------- */
 const RLX=[
-  {id:'belt', n:'Iron Belt', t:'Action + Rest pairs count double', src:'Iron Road (story, stage 5)', ic:'rl_belt'},
-  {id:'quill', n:'Lantern Quill', t:'Play a Mind card: draw one more tomorrow', src:'Archive road (story)', ic:'rl_quill'},
-  {id:'purse', n:'Iron Purse', t:'A Money card stops healing tonight and tomorrow', src:'Vault road (story)', ic:'rl_purse'},
-  {id:'spot', n:'Spotlight', t:'Make cards pair with any type', src:'Garden Stage road (story)', ic:'rl_spot'},
-  {id:'banner', n:'City Banner', t:'First Work card each night ×2', src:'Lit City road (story)', ic:'rl_banner'},
-  {id:'hearth', n:'Hearth Stone', t:'First card after a night off ×2', src:'Beat the Frost boss', ic:'rl_hearth', q:1},
+  {id:'belt', n:'Iron Belt', t:'Action + Rest pairs count double', src:'Titan, rank II', ic:'rl_belt'},
+  {id:'quill', n:'Quill', t:'Play a Mind card: draw one more tomorrow', src:'Sage, rank II', ic:'rl_quill'},
+  {id:'purse', n:'Iron Purse', t:'A Money card stops healing tonight and tomorrow', src:'Tycoon, rank II', ic:'rl_purse'},
+  {id:'spot', n:'Spotlight', t:'Make cards pair with any type', src:'Maker, rank II', ic:'rl_spot'},
+  {id:'banner', n:'City Banner', t:'First Work card each night ×2', src:'Star, rank II', ic:'rl_banner'},
+  {id:'hearth', n:'Warm Stone', t:'First card after a night off ×2', src:'Beat the Frost boss', ic:'rl_hearth', q:1},
   {id:'seed', n:'Seed Pouch', t:'Played 3 nights running: that card +2', src:'Beat the Bloom boss', ic:'rl_seed', q:2},
   {id:'sundial', n:'Sundial', t:'Take the night’s turn on its own day: +30%', src:'Beat the Heat boss', ic:'rl_sundial', q:3},
-  {id:'seal', n:'Ledger Seal', t:'Money cards stop any intent', src:'Beat the Harvest boss', ic:'rl_seal', q:4},
-  {id:'ember', n:'Spare Ember', t:'One missed day a week keeps your streak', src:'Reach LV 5', ic:'rl_ember', lv:5},
-  {id:'twin', n:'Twin Lanterns', t:'Two cards of the same type count as a pair', src:'Reach LV 10', ic:'rl_twin', lv:10},
-  {id:'lamp', n:'Keeper Lamp', t:'See tomorrow’s intent too', src:'Reach LV 15', ic:'rl_lamp', lv:15}];
+  {id:'seal', n:'Ledger Seal', t:'A Money card stops any move', src:'Beat the Harvest boss', ic:'rl_seal', q:4},
+  {id:'ember', n:'Spare Life', t:'One missed day a week keeps your streak', src:'Reach LV 5', ic:'rl_ember', lv:5},
+  {id:'twin', n:'Twin Rings', t:'Two cards of the same type count as a pair', src:'Reach LV 10', ic:'rl_twin', lv:10},
+  {id:'lamp', n:'Spyglass', t:'See his move for tomorrow too', src:'Reach LV 15', ic:'rl_lamp', lv:15},
+  {id:'bowl', n:'Prayer Beads', t:'Rest cards hit for 4 more', src:'Monk, rank II', ic:'gr:gr_mind_acc'}];
 function rl2From(){ const R=R_(); return (R.rl2From ||= addDays(TODAY,1)); }
 function localDay(t){ return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); }
 function rl3(){ const R=R_(); return (R.rl3 ||= {eq:null, wk:{}, road:[]}); }
-function relicsOwned(){ return rpgC('rlown',()=>{ const lv=levelFor(computeXP()), sb=R_().sboss||{}, Q=Object.keys(sb).map(q=>+q.slice(-1)), sr=(()=>{ try { const r=ROADS.find(x=>x.id===storyRoad()); return r?[r.relic]:[]; } catch(e){ return []; } })(), road=[...(rl3().road||[]), ...sr];
+function relicsOwned(){ return rpgC('rlown',()=>{ const lv=levelFor(computeXP()), sb=R_().sboss||{}, Q=Object.keys(sb).map(q=>+q.slice(-1)), sr=(()=>{ try { return [...storyRelics(), ...clRelics()]; } catch(e){ return []; } })(), road=[...(rl3().road||[]), ...sr];
   return RLX.filter(r=>(r.lv&&lv>=r.lv)||(r.q&&Q.includes(r.q))||road.includes(r.id)).map(r=>r.id); }); }
 function relicsEq(){ const X=rl3(), own=relicsOwned(); if (!X.eq) return own.slice(0,3); return X.eq.filter(id=>own.includes(id)).slice(0,3); }
 /* the relics a week fights with: fixed the first time that week is seen (render calls rlSnap), so later swaps never change it */
@@ -59,16 +60,19 @@ function relicSwap(id){ if (!sunWeek()) return toast('Relics swap on Sundays'); 
   eq=eq.includes(id)?eq.filter(x=>x!==id):eq.length<3?[...eq,id]:[...eq.slice(1),id]; X.eq=eq; _mVer++; commit({skipXp:true}); relicsOpen(); }
 /* a relic-aware night: the card numbers after relics, the pairs, the stop */
 function p3RelicNight(cs, d, I, rl, ctx){ ctx=ctx||{}; const has=id=>rl.includes(id); let first=true, work=true;
-  const nums=cs.map(c=>{ let n=Math.round(c.dmg*p3Fade(c,d)); if (has('hearth')&&first&&ctx.off) n*=2; if (has('banner')&&work&&c.t3==='work'){ n*=2; work=false; } if (has('seed')&&ctx.streak&&ctx.streak(c)) n+=2; first=false; return n; });
-  let base=nums.reduce((a,b)=>a+b,0); const v2=d>=rl2From();   /* b428: Sundial and Twin Lanterns changed; nights before keep the old rule so no past fight changes */
+  const cl=ctx.cl||'', gr=ctx.gr||{};   /* b453: the class power used tonight, and what you wear */
+  const nums=cs.map(c=>{ let n=Math.round((c.dmg+(gr[c.area]||0))*p3Fade(c,d)); if (has('bowl')&&c.t3==='rest') n+=4; if (has('hearth')&&first&&ctx.off) n*=2; if (has('banner')&&work&&c.t3==='work'){ n*=2; work=false; } if (has('seed')&&ctx.streak&&ctx.streak(c)) n+=2; first=false; return n; });
+  if (cl==='titan'&&nums.length){ const i=nums.indexOf(Math.max(...nums)); nums[i]=Math.round(nums[i]*2.5); }
+  let base=nums.reduce((a,b)=>a+b,0); if (cl==='tycoon'&&nums.length){ const x=Math.min(RULES.clCoin, ctx.n||0); nums[0]+=x; base+=x; } const v2=d>=rl2From();   /* b428: Sundial and Twin Lanterns changed; nights before keep the old rule so no past fight changes */
   if (has('sundial')&&ctx.at){ const t=new Date(ctx.at); if (v2){ if (localDay(t)===d) base=Math.round(base*1.3); } else if (t.getHours()<12) base=Math.round(base*1.5); }
   const ty=cs.map(c=>c.t3), n=t=>ty.filter(x=>x===t).length; let pairs=n('action')*n('rest')*(has('belt')?2:1)+n('make')*n('social')+n('money')*n('mind');
   if (has('spot')) pairs+=n('make')*(ty.length-n('make')-n('social')); if (has('twin')) pairs+=v2?[...new Set(ty)].reduce((a,x)=>a+n(x)*(n(x)-1)/2,0):n('work')*n('make');
+  if (cl==='maker'&&cs.length) pairs+=1; if (cl==='star'&&cs.length>2) pairs=Math.max(pairs,2);
   /* b447: the villain's move changes what tonight's cards are worth */
-  const stop=!!I&&I.k!=='open'&&((I.small?cs.filter(c=>Math.round((c.dmg-(c.sb||0))*p3Fade(c,d))<=I.small).length>1:ty.includes(I.stop))||(has('seal')&&ty.includes('money'))), dead=[], k=I&&!stop?I.k:I&&I.k==='open'?'open':'';
+  const stop=!!I&&I.k!=='open'&&((I.small?cs.filter(c=>Math.round((c.dmg-(c.sb||0))*p3Fade(c,d))<=I.small).length>1:ty.includes(I.stop))||(has('seal')&&ty.includes('money'))||cl==='monk'), dead=[], k=I&&!stop?I.k:I&&I.k==='open'?'open':'';
   if (k==='hide'&&nums.length) dead.push(nums.indexOf(Math.max(...nums))); if (k==='web'&&nums.length>2) dead.push(nums.lastIndexOf(Math.min(...nums)));
   if (dead.length) base=Math.round(base*(1-nums[dead[0]]/Math.max(1,nums.reduce((a,b)=>a+b,0))));
-  const half=k==='block'||(k==='gate'&&cs.length>2), mult=k==='lock'?1:1+pairs, off=k==='armour'?I.v:0, x=(half?.5:1)*(k==='open'?1.5:1)*(1-RULES.shieldPct*(ctx.sh||0));   /* b450: his shields */
+  const half=k==='block'||(k==='gate'&&cs.length>2), mult=k==='lock'?1:1+pairs, off=k==='armour'?I.v:0, x=(half?.5:1)*(cl==='monk'?2:1)*(k==='open'?1.5:1)*(1-RULES.shieldPct*(ctx.sh||0));   /* b450: his shields */
   return {base, mult, stop, half, dead, off, dmg:Math.max(0,Math.round(base*mult*x)-off), nums:nums.map((n,i)=>dead.includes(i)?0:n)}; }
 
 /* ---------- the Sunday screen (A) and the change screen (C), drawn on the camp's pixel grid ---------- */
@@ -102,7 +106,7 @@ async function sunOpen(change){ const w=sunWeek(), K=CAMP.kit, {S:s2,OUT,px,t3,w
 async function relicsOpen(){ const K=CAMP.kit, {S:s2,OUT,px,t3,w3,t5,cv,btn,circle,PAL}=K; document.getElementById('sun')?.remove(); const root=document.createElement('div'); root.id='sun'; root.className='sun'; root.innerHTML='<div class="cz"></div>'; document.body.appendChild(root);
   const el=root.querySelector('.cz'), k=Math.min(1.4,innerWidth/390); el.style.transform=`translateX(-50%) scale(${k})`; const A=window.PXC||{};
   const place=(n,x,y,cls)=>{ n.style.position='absolute'; n.style.left=x*s2+'px'; n.style.top=y*s2+'px'; if (cls) n.className=cls; el.appendChild(n); return n; };
-  const medal=async(g,cx,cy,r,ic,on)=>{ circle(g,cx,cy,r,OUT); circle(g,cx,cy,r-1,on?'#ffe08a':'#5a5070'); circle(g,cx,cy,r-3,on?'#3a2410':'#1a1028'); if (A[ic]){ const im=await K.load(A[ic]), d=2*r-6; g.imageSmoothingEnabled=false; if (!on) g.globalAlpha=.35; g.drawImage(im,cx-d/2,cy-d/2,d,d); g.globalAlpha=1; } };
+  const medal=async(g,cx,cy,r,ic,on)=>{ circle(g,cx,cy,r,OUT); circle(g,cx,cy,r-1,on?'#ffe08a':'#5a5070'); circle(g,cx,cy,r-3,on?'#3a2410':'#1a1028'); if (rlSrc(ic)){ const im=await K.load(rlSrc(ic)), d=2*r-6; g.imageSmoothingEnabled=false; if (!on) g.globalAlpha=.35; g.drawImage(im,cx-d/2,cy-d/2,d,d); g.globalAlpha=1; } };
   const wrap=(s,max)=>{ const L=[]; let ln=''; for (const wd of s.toUpperCase().split(' ')){ if ((ln+' '+wd).trim().length*4>max){ L.push(ln.trim()); ln=wd; } else ln+=' '+wd; } L.push(ln.trim()); return L; };
   const bg=cv(195,405), g=bg.getContext('2d'); px(g,0,0,195,405,'#1a1226'); for (let y=0;y<405;y+=8) px(g,0,y,195,1,'#22182e'); place(bg,0,0,'z-bg');
   const hd=cv(187,26), h=hd.getContext('2d'); btn(h,0,0,187,24,'#2a1a40',2); t5(h,'RELICS',8,9,'#fff',OUT); t3(h,sunWeek()?'TAP TO SWAP':'SWAP ON SUNDAYS',92,10,'#c8b8e0'); place(hd,4,28,'z-top');
@@ -112,5 +116,5 @@ async function relicsOpen(){ const K=CAMP.kit, {S:s2,OUT,px,t3,w3,t5,cv,btn,circ
   place(sl,4,58,'z-slots');
   const lab=cv(187,10), l=lab.getContext('2d'); t5(l,'COLLECTION',1,1,'#fff',OUT); t3(l,own.length+' OF '+RLX.length,80,2,'#c8b8e0'); place(lab,6,168,'z-lab');
   RLX.forEach(async(R,i)=>{ const c=cv(61,60), hh=c.getContext('2d'), on=own.includes(R.id), worn=eq.includes(R.id); btn(hh,0,0,61,58,worn?'#4a3416':'#241a34',2); await medal(hh,30,17,12,R.ic,on); const n=R.n.toUpperCase(); t3(hh,n,30-w3(n)/2|0,33,on?'#fff':'#b8a8d0');
-    const s=on?(worn?'EQUIPPED':'OWNED'):R.lv?'LV '+R.lv:R.q?['','FROST','BLOOM','HEAT','HARVEST'][R.q]+' BOSS':'STORY ROAD'; btn(hh,6,42,49,11,on?'#2a8650':'#3a2a50',1); t3(hh,s,30-w3(s)/2|0,45,on?'#fff':'#ffd0a0');
+    const s=on?(worn?'EQUIPPED':'OWNED'):R.lv?'LV '+R.lv:R.q?['','FROST','BLOOM','HEAT','HARVEST'][R.q]+' BOSS':'CLASS'; btn(hh,6,42,49,11,on?'#2a8650':'#3a2a50',1); t3(hh,s,30-w3(s)/2|0,45,on?'#fff':'#ffd0a0');
     const p=place(c,4+(i%3)*63,180+(i/3|0)*62,'z-rl'); p.setAttribute('role','button'); p.setAttribute('aria-label',`${R.n}: ${R.t}. ${on?(worn?'Equipped':'Owned'):'From: '+R.src}`); p.onclick=()=>on?relicSwap(R.id):toast(`${R.n}: ${R.t}. ${R.src}.`); }); }

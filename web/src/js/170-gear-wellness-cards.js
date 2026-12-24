@@ -52,7 +52,7 @@ function gTotals(){ const L=gLoadout(), xp=Object.values(L).reduce((s,v)=>s+v,0)
   return {xp:Math.round(xp*100), areas:Object.keys(L).length, cards:Object.entries(st).map(([k,x])=>`${k} +${Math.round((x-1)*100)}%`).join(' · ')}; }
 function gItemOpen(id){ const it=gItem(id); if (!it) return; const R=GEAR_R[it.r], S0=gearSet(it.a), A=areaOf(it.a), worn=GR_().worn[it.s]===id, lv=gLv(it), ix=gIx(it), nx=150-(ix%150), up=it.r<3?GEAR_R[it.r+1]:null;
   gSheet(`<div class="gr-card td1 r${R.l}"><div class="gr-ch"><i>${gIcon(it,'gr-big')}</i><div><b>${esc(grName(it).toUpperCase())}</b><span class="gr-rn">${R.n.toUpperCase()} · ${GEAR_SLOTS.find(x=>x[0]===it.s)[1].toUpperCase()} · LV ${lv}</span><span class="gr-set">${esc(S0.set)} set · ${esc(A.n)}</span></div></div>
-    <ul class="gr-fx"><li>A look for your character</li></ul>
+    <ul class="gr-fx"><li>${grLine(it)}</li><li>Only your best ${esc(A.n)} piece counts</li></ul>
     <div class="gr-lvl"><small>ITEM LV ${lv} · ${lv>=levelFor(computeXP())?'capped at your level':`${nx} more ${esc(A.n)} to LV ${lv+1}`}</small><i><u style="width:${Math.round((ix%150)/150*100)}%"></u></i></div>
     <div class="gr-btns">${worn?`<button onclick="gUnequip('${it.s}')">UNEQUIP</button>`:`<button class="y" onclick="gEquip('${id}')">EQUIP</button>`}${up?`<button onclick="gUpgrade('${id}')" ${it.r+1>gMaxR(it.a)?'disabled':''}>${it.r+1>gMaxR(it.a)?'TREE LOCKED':`${up.n.toUpperCase()} · ${up.cost} ◆`}</button>`:''}<button onclick="gSalvage('${id}')">SALVAGE +${R.sh}</button></div></div>`); }
 function gForgeOpen(){ const G=GR_(); gfA=gfA||AREAS[0].k; const mx=gMaxR(gfA); if (gfR>mx) gfR=mx; const c=GEAR_R[gfR].cost, it={a:gfA,s:gfS,r:gfR};
@@ -71,7 +71,7 @@ function gearPanel(){ gSeed(); const G=GR_(), xp=computeXP(), lv=levelFor(xp), T
     <div class="gr-doll"><div class="gr-col">${slot('head','Head')}${slot('body','Body')}${slot('hands','Hands')}</div>
       <div class="gr-mid"><button class="gr-pic" onclick="levelScene(${lv})" aria-label="Replay your level-up">${charAnim(124)||avWait(124)||avatarSVG(stageOf(lv),'neutral',124,S.evo||{})}</button></div>
       <div class="gr-col">${slot('tool','Tool')}${slot('acc','Accessory')}${slot('feet','Feet')}</div></div>
-    <div class="gr-tot"><span><small>GEAR</small><b>Looks for your character</b></span></div></div>
+    <div class="gr-tot"><span><small>IN A FIGHT</small><b>${Object.entries(grBest()).map(([a,it])=>`${esc(areaOf(a).n)} +${RULES.gearP[it.r]}`).join(' · ')||'Wear something. Each piece makes its area’s cards hit harder.'}</b></span></div></div>
   <div class="gr-h td1 sec"><b>YOUR GEAR</b><span class="num">${bag.length}</span></div>
   <div class="gr-bag td1 sec" id="gr-bag">${bag.map(it=>`<button class="gr-b r${GEAR_R[it.r].l}" data-s="${it.s}" onclick="gItemOpen('${it.id}')" aria-label="${esc(grName(it))}">${gIcon(it)}<b class="num">LV ${gLv(it)}</b></button>`).join('')||'<span class="gr-none">Open chests and win fights for gear</span>'}</div>
   <div class="gr-src td1 sec"><button onclick="${ch?`chestOpen('${chestsWaiting()[0][0]}')`:"toast('Beat bosses and level up for chests')"}">${pxImg('chest_C','gr-si')}<span><b>${ch} CHEST${ch===1?'':'S'}</b><small>${ch?'open for gear':'none waiting'}</small></span><u>›</u></button></div>`; }
