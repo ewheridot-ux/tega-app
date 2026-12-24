@@ -57,6 +57,7 @@ export const text = [
   [/6-top grillz/g, 'caps'], [/Self-tape sent/g, 'Sample sent'], [/edit Datum photos/g, 'clear my inbox'], [/When is my next shoot\?/g, 'What’s due this week?'], [/Push Datum harder/g, 'Push my project'], [/I want Datum to be the big one/g, 'I want my project to be the big one'], [/make modeling more about new clients/g, 'make work more about new clients'], [/💎 Datum books/g, '💎 Project books'], [/\+ Datum sales/g, '+ Project sales'],
   [/!\/chicago\|chi\\b\|il\\b\/i\.test\([^)]*\)/g, 'true'],
   // ---- words the app matches on, and plain labels
+  [/ if \(\/\^castings\/\.test\(src\)\) return \/casting\|fitting\|self-\?tape\/\.test\(l\);/g, ''],
   [/\bdatum(?= (?:posts|session)|\|| \.\*)/g, 'project'], [/datum-\$\{/g, 'project-${'], [/\|grillz\|/g, '|'], [/casting\|/g, 'pitch|'], [/\bcastings attended/g, 'pitches sent'], [/modeling income/g, 'gig income'], [/\|self\[\\s-\]\?tape/g, ''],
   [/(['"`>])Modeling(['"`<])/g, '$1Gigs$2'], [/(['"`>])Datum(['"`<])/g, '$1Projects$2'], [/(['"`])Castings?\1/g, '$1Pitch$1'], [/(['"`])Self-[Tt]apes?\1/g, '$1Sample$1'],
 ];

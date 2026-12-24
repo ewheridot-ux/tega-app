@@ -5,7 +5,7 @@ const vm = require('vm'), fs = require('fs');
 const fail = e => { const m = String(e && e.message || ''); console.log('failed: ' + (e && e.name || 'Error') + (/^[A-Za-z_$][\w$]* is not defined$/.test(m) || /^no |^unclosed |refusing/.test(m) || / — refusing$/.test(m) ? ': ' + m : '')); process.exit(1); };
 process.on('uncaughtException', fail);
 try {
-const [blkFile, outFile, meFile] = process.argv.slice(2);
+const [blkFile, outFile, meFile, me2File] = process.argv.slice(2);
 const blk = fs.readFileSync(blkFile, 'utf8'), money = fs.readFileSync('web/src/js/100-money.js', 'utf8');
 function grab(name) { const i = money.indexOf('const ' + name + ' = ['); if (money.indexOf('const ' + name + ' = [];') === i) return ''; if (i < 0) throw new Error('no ' + name); let d = 0; for (let k = money.indexOf('[', i); k < money.length; k++) { const c = money[k]; if (c === '[') d++; else if (c === ']' && !--d) return money.slice(i, k + 1) + ';'; } throw new Error('unclosed ' + name); }
 const KEYS = ['ME', 'SEED_ACCTS', 'DEADLINES_SEED', 'OKR_SUGGEST', 'YEAR_SUGGEST', 'MALIAS', 'MODEL_SEED', 'MODEL_PAY', 'MODEL_AGENTS', 'MODEL_FIX', 'MODEL_STMT_ADD', 'TRAVEL_ADD', 'HIST_SEED', 'FID_SEED', 'SOCIAL_SEED', 'BILLS', 'SEED_BOFA', 'SEED_DISC', 'ONE_STMT', 'CARDS', 'BILL_ALERTS'];
@@ -20,6 +20,7 @@ for (const k of KEYS) { if (vals[k] === undefined || typeof vals[k] === 'functio
 if (meFile && fs.existsSync(meFile)) {   // b441: your walking sprites, from ci/me.bin
   const me = vm.runInNewContext(fs.readFileSync(meFile, 'utf8').replace('/*ME:BEGIN*/', '').replace('/*ME:END*/', '') + ';window.PXW_ME', { window: {} }, { timeout: 5000 });
   const keep = {}; for (const [k, v] of Object.entries(me || {})) if (/^me_\w+$/.test(k) && v && typeof v.src === 'string' && v.src.startsWith('data:image/')) keep[k] = JSON.parse(JSON.stringify(v));
+  if (me2File && fs.existsSync(me2File)) { const m2 = vm.runInNewContext(fs.readFileSync(me2File, 'utf8').replace('/*ME:BEGIN*/', '').replace('/*ME:END*/', '') + ';window.PXW_ME', { window: {} }, { timeout: 5000 }); for (const [k, v] of Object.entries(m2 || {})) if (/^me_\w+$/.test(k) && v && typeof v.src === 'string' && v.src.startsWith('data:image/')) keep[k] = JSON.parse(JSON.stringify(v)); }   // b454: your attack and standing frames, from ci/me2.bin
   if (!Object.keys(keep).length) throw new Error('no sprites in me block — refusing'); data.PXW_ME = keep; n++;
 }
 fs.writeFileSync(outFile, JSON.stringify({ v: 1, at: new Date().toISOString(), data }));

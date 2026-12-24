@@ -3,6 +3,9 @@
 Full history: docs/decisions-log.md. This page is the current state only. When one line here changes,
 list every screen it touches (see "Where each rule shows up") and update them all in the same pass.
 
+
+**Dec 24, b454 (the user's notes):** cards show the goal in the player's own words, not one word. Pairs must be seen: linked in the hand, joined on the table, and ×2 hits twice. No shattering villains and no wobbling people: real frames or stillness. A beaten villain leaves a card.
+
 ## 0. Dec 24 (b453): the overhaul
 - **The old story is out** (Keeper, lanterns, Pale, books, mentors, district names). The Marshal stands at the fire and says the one most useful next thing. No lore on the side.
 - **Classes and clothes are back in the fight** (rules in `rulebook.md`); the user asked for both. They replace the yearly road and "clothes are looks only".
