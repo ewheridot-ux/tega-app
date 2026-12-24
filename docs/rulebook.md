@@ -49,6 +49,27 @@ Where the Game System Design doc, `decisions.md` or an old comment says somethin
 - Every 5 points is **+1 on that stat's cards**, up to +5. The week fights with the stats you had when it began. A "small" card is judged before the bonus.
 - Villains grow with 80% of your bonus, so a strong stat gives an edge without making the fight a walkover. Season and year bosses use goal cards, which take no bonus.
 
+## Classes (b453, the user's call Dec 24; replaces the December 16 "no classes")
+One class at a time, picked any day the first time and then only on Sundays. Each has one signature move, **once a fight**, ready after **three real
+actions of its kind that week**.
+
+| Class | Stat | Charged by | Move | What it does |
+|---|---|---|---|---|
+| Titan | Strength | Action | Haymaker | your strongest card counts two and a half times |
+| Maker | Dexterity | Make | Masterwork | +1 to tonight's multiplier |
+| Sage | Intellect | Mind | Foresight | draw three more cards tonight |
+| Star | Charisma | Social, Work | Spotlight | any three cards hit as ×3 |
+| Monk | Wisdom | Rest | Stillness | his move fails and your hit counts double |
+| Tycoon | Luck | Money | Compound | +1 for every card made this week, up to 15 |
+
+- Rank grows with weekly villains beaten in weeks you wore it: II at 3 (its relic), III at 8 (charges in two), IV at 16 (+2 on its own cards).
+- He brings 10% more health in a week that began with a class. Class, clothes and move are written down with each played night.
+
+## Clothes (b453; they were looks only)
+- Six slots. Each piece belongs to an area and adds to that area's cards in every fight: Common +1, Rare +1, Epic +2, Legendary +3. **Only your best piece per area counts.**
+- He grows with 80% of what you wore when the week began. No XP, no gold.
+- They drop from chests. A spare piece comes apart into 1 / 3 / 8 / 20 scraps; 8 / 20 / 50 scraps raise a piece one step.
+
 ## Season quests: his four powers (from Frost 2027)
 - The season boss has four powers. Each is held up by one key result of yours (one from each objective first, up to four). **Hit the goal and that power is gone for good**, from that moment; a night already played never changes.
 - **His move** (Freeze, Thorns, Scorch, Reap): gone, those nights your hit counts ×1.5. **His hide**: 25% off every hit. **Second wind**: he gets back 25% once, at half health. **Healing**: 12% on quiet nights.
@@ -90,7 +111,7 @@ Where the Game System Design doc, `decisions.md` or an old comment says somethin
 
 ## Sunday and relics
 - Your deck grows by choice: on Sunday add a card, upgrade one, or retire one.
-- Three relic slots, swapped on Sundays. Relics come from the season bosses, your yearly road, and levels 5, 10 and 15. None are sold.
+- Three relic slots, swapped on Sundays. Relics come from the season bosses, your class at rank II (or a yearly road picked before b453), and levels 5, 10 and 15. None are sold.
 
 ## What each reward is for
 | | From | For |
@@ -99,9 +120,9 @@ Where the Game System Design doc, `decisions.md` or an old comment says somethin
 | Level | XP | card frames (5, 15, 30), relics (5, 10, 15), card looks (8) |
 | Area level | that area's actions | new Sunday cards for it |
 | Gold | villains, chests, season tiers | the Market: real rewards first, then looks, shields, a chest, a re-roll, a bomb |
-| Chests | villains, reviews, milestones | loot and clothes; clothes are looks only |
+| Chests | villains, reviews, milestones | loot and clothes |
 | Season tiers | weeks played and villains beaten | the season track |
 
 ## Out of the game
-Talent trees, stat points to spend, classes, gear bonuses, Forge, HP, buffs and debuffs, the Shadow, the old city, hand slots, daily charge, Double XP,
+The Keeper, lanterns, the Pale and every other piece of the old story; the yearly road; talent trees, stat points to spend, gear XP, Forge, HP, buffs and debuffs, the Shadow, the old city, hand slots, daily charge, Double XP,
 timed hits, damage from worn titles. Fights from before the nightly turn keep the rules they were played under, so no past win changes.

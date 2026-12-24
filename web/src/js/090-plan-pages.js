@@ -47,7 +47,7 @@ function pbQuarter(q){ const W=qWeeks(q), n=+q.slice(-1), SB=seasonBoss(q), pos=
 function pbYear(y){ const qs=[1,2,3,4].map(i=>y+'-Q'+i), Y=yearBoss(y), N=['FROST','BLOOM','HEAT','HARVEST'];
   const tile=(q,i)=>{ const SB=seasonBoss(q), Q=S.quarters[q], now=q===THIS_Q, p=pbQPct(q), bg=PXW[SEASON_AR[i+1]]; return `<button class="pb-t ${now?'now':''} ${SB.dead?'dead':''}" style="${bg?`--bg:url(${bg.src})`:''}" onclick="plOpen('q','${q}')" aria-label="${q} goals">${bigStill(SEASON_SK[i+1])?`<img class="pb-tb" src="${bigStill(SEASON_SK[i+1])}" alt="">`:''}${now?`<span class="pb-tm">${meArt(30)}</span>`:''}<span class="pb-tl"><b>0${i+1} · ${N[i]}</b><em>${SB.dead?'BEATEN':Q?`${pbPct(p)}% · ${Q.objectives.length} goal${Q.objectives.length===1?'':'s'}`:'not set'}</em></span></button>`; };
   return `<div class="pb-yr td1">${tile(qs[0],0)}${tile(qs[1],1)}<button class="pb-oy" onclick="yearFight()" aria-label="The Old Year">${bigStill('oldyear')?`<img src="${bigStill('oldyear')}" alt="">`:'⌛'}<b>THE OLD YEAR</b><small>${Y.dead?'beaten':`showdown ${nice(Y.opens)}`}</small></button>${tile(qs[2],2)}${tile(qs[3],3)}</div>`; }
-function pbFive(){ const ms=S.vision.milestones, yrs=['2026','2027','2028','2029','2030','2031'], BG=['bg_harvest','bg_frost','bg_bloom','bg_heat','arena_night','arena_forest'];
+function pbFive(){ const ms=S.vision.milestones, yrs=['2026','2027','2028','2029','2030','2031'], BG=['arena_harvest','arena_frost','arena_bloom','arena_heat','arena_night','arena_forest'];
   return `<div class="pb-five td1">${yrs.map((y,i)=>{ const L=ms.filter(m=>m.year===y), d=L.filter(m=>m.done).length, open=y<=THIS_Y||yrs.slice(0,i).every(z=>{ const l=ms.filter(m=>m.year===z); return !l.length||l.every(m=>m.done); }), now=y===THIS_Y, last=i===yrs.length-1;
     return `<button class="pb-w ${now?'now':''} ${open?'':'lock'} ${last?'vis':''}" onclick="plOpen('v','${y}')" aria-label="${y} milestones"><span class="pb-wi" style="${PXW[BG[i]]?`--bg:url(${PXW[BG[i]].src})`:''}">${now?meArt(40):last?'👑':open?'':'🔒'}</span><div><small>${last?'THE VISION':'WORLD '+(i+1)}</small><b>${y}</b><span>${last?'where it all leads':now?'you are here':!open?'locked · clear the year before':L.length&&d===L.length?'cleared':'open'}</span></div></button>`; }).join('')}</div>`; }   /* b363: the year cards below hold the milestones — the map only says where you stand */
 function vWeek(){
@@ -213,9 +213,9 @@ function wbPage(w){ const days=weekDays(w), left=Math.max(0,daysBetween(TODAY,da
   return `${pbHead('THE BOARD',`WEEK ${+w.split('-W')[1]}`,`${nice(days[0])} – ${nice(days[6])}${w===THIS_WEEK?` · ${left} day${left===1?'':'s'} left`:''}`,`<button onclick="curWeek=weekShift(curWeek,-1);render()" aria-label="Previous week">‹</button><button onclick="curWeek=weekShift(curWeek,1);render()" ${w>=THIS_WEEK?'disabled':''} aria-label="Next week">›</button>`,'place_arena')}
   ${wbBoss(w,Q.length-dn)}
   ${w===THIS_WEEK?'':'<div class="wb-lab td1"><b>THAT WEEK</b></div>'}
-  ${w===THIS_WEEK?homeAgenda().replace('class="card sec mm-cal','class="td1 card sec mm-cal wb-cal'):wbDays(days)}
   <div class="wb-lab td1"><b>QUEST BOARD</b><span class="num">${dn}/${Q.length}</span><button class="wb-ed" onclick="plOpen('wq','${w}')">EDIT</button></div>
   ${Q.length?`<div class="on-l">${Q.map(x=>wbRow(w,x)).join('')}</div>`:`<button class="wb-empty td1" onclick="plOpen('wq','${w}')">No quests yet — set this week’s moves ›</button>`}
+  ${w===THIS_WEEK?homeAgenda().replace('class="card sec mm-cal','class="td1 card sec mm-cal wb-cal'):wbDays(days)}
   <div class="pb-pls">${pbPlaque(`SUNDAY REVIEW${rv.done?' ✓':''}`, rv.done?'done':'builds next week', `plOpen('wr','${w}')`)}</div>`; }
 function wbBoss(w,left){ const B=(()=>{ try { return wkBoss(w); } catch(e){ return {none:1}; } })(); if (B.none) return '';
   const max=B.max||B.full||Math.max(1,B.hp), pct=B.dead?0:Math.max(0,Math.min(1,B.hp/max)), live=w===THIS_WEEK;
@@ -263,7 +263,7 @@ function yrPage(y,Y){ const YB=yearBoss(y), N=['FROST','BLOOM','HEAT','HARVEST']
 
 /* b379: 5-Year, same game as the other pages but no boss: the Vision banner (your 2031 line, milestones won), six worlds (cleared / now / open / locked),
    this year's milestones as banners — tap one to claim it and its card flips. */
-function vsPage(ms,years,done){ const BG=['bg_harvest','bg_frost','bg_bloom','bg_heat','arena_night','arena_forest'], yi=Math.max(0,years.indexOf(THIS_Y));
+function vsPage(ms,years,done){ const BG=['arena_harvest','arena_frost','arena_bloom','arena_heat','arena_night','arena_forest'], yi=Math.max(0,years.indexOf(THIS_Y));
   const open=i=>years[i]<=THIS_Y||years.slice(0,i).every(z=>{ const l=ms.filter(m=>m.year===z); return !l.length||l.every(m=>m.done); });
   const tot=Math.max(1,ms.length), seg=Math.min(12,tot), stmt=S.vision.statement||'';
   const hero=`<div class="vs-hero td1" style="${PXW.arena_forest?`--bg:url(${PXW.arena_forest.src})`:''}"><span class="vs-cr">👑</span><span class="vs-bt"><small>THE VISION · 2031</small>

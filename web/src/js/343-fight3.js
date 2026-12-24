@@ -92,21 +92,13 @@ let F3=null;
 /* does this card stop tonight's move? */
 function f3Stops(I,c,d){ return I.small?Math.round((c.dmg-(c.sb||0))*p3Fade(c,d))<=I.small:!!I.stop&&I.stop===c.t3; }
 const F3IC={heal:['heal','#ff6a8a'],flood:['heal','#ff3a5a'],block:['shield','#7a8aa8'],armour:['shield','#c98a3a'],hide:['eye','#7a5ab0'],web:['web','#8a8098'],lock:['lock','#c98a3a'],gate:['gate','#6a7a98'],open:['star','#e8a83a'],idle:['star','#6fe08a']};
-function f3Card(c, B, d){ const w=document.createElement('div'); w.className='c4'; w.innerHTML=btCard({...c, dmg:c.dmg},0,1,B); const k=w.firstElementChild; if (!k) return w;
-  const n=Math.round(c.dmg*p3Fade(c,d)), p=k.querySelector('.btc-p'); if (p) p.textContent=n; const gm=k.querySelector('.ctg text'); if (gm) gm.textContent=n;   /* b447: the badge is the number that counts tonight (it used to show the old weak-stat doubling, so cards never added up) */
-  const a=k.querySelector('.btc-a'), ar=PXW['cart_'+cartOf(c)]; if (a&&ar) a.src=ar.src;
-  const nm=k.querySelector('.btc-n'), full=String(c.l||'').replace(/^⚔\s*/,''); if (nm) nm.textContent='';
-  const I=B.intent, pair=T3PAIR[c.t3], fx=(pair?`<img class="si4" src="${BADGES3.Ilink}" alt=""><img class="si4" src="${BADGES3['I'+pair]}" alt="">`:'')+(I&&f3Stops(I,c,d)?`<img class="si4" src="${BADGES3[I.k==='heal'||I.k==='flood'?'Inoheal':'Ibig']}" alt="">`:'');
-  const ds=k.querySelector('.btc-d'); if (ds) ds.innerHTML=`<span class="nm4">${esc(full.length>24?full.slice(0,23).replace(/\s+\S*$/,'')+'…':full)}</span><span class="fx4">${p3Fade(c,d)<1?'<em>old: half</em>':c.sb?`<em class="sb5">+${c.sb}</em>`:''}${fx}</span>`;
-  k.querySelectorAll('.btc-pc,.btc-foil,.evx,.btc-s,.btc-c').forEach(e=>e.remove());
-  k.insertAdjacentHTML('beforeend',`<img class="bd4 pA" src="${BADGES3['D'+c.t3]}" alt="${T3N[c.t3]}">`);
-  w.dataset.key=c.key; w.dataset.p=n; w.setAttribute('aria-label',`${c.l}, ${T3N[c.t3]}, ${n}`); return w; }
+function f3Card(){ }   /* the card itself: 356-cards.js */
 function f3Table(dir){ try { return NF4T(dir); } catch(e){ const c=document.createElement('canvas'); c.width=195; c.height=200; return c; } }
 function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt.classList.add('p3'); document.getElementById('f3')?.remove();
   const d=TODAY, nN=B.fin?daysBetween(B.m,B.end)+1:7, nI=Math.max(0,Math.min(nN-1,daysBetween(B.m,d))), I=B.intent, hand=B.cards||[], held=(B.n3[addDays(d,-1)]||{}).h;
   F3={B, sel:[], hold:null, busy:false}; setTimeout(()=>{ try { if (F3&&F3.B===B&&!navigator.webdriver) vHello(B); } catch(e){} },600);
   const el=document.createElement('div'); el.id='f3'; el.className=(B.k==='leak'?'dC':'dA');
-  el.innerHTML=`<div class="f3s"><div class="vig"></div>
+  el.innerHTML=`<div class="f3s">${f3Stage(B)}
     <div class="nm"><b>${esc(String(B.n||'').toUpperCase())}</b><span>${esc(vPat(B.k)||B.t||'')}</span><div class="nt">${(B.fin?[]:[0,1,2,3,4,5,6]).map(i=>`<i class="${i<nI||(i===nI&&B.turned)?'done':i===nI?'on':''}">${f3Ico('moon',i===nI&&!B.turned?'#ffe08a':'#9a8cb8',10)}</i>`).join('')}<span class="nl">NIGHT ${nI+1} OF ${nN}</span></div></div>
     ${(()=>{ const rl=B.fin?[]:relicsFor(B.w); if (!rl.length) return ''; const P=window.PXC||{}; const tm=rl.includes('lamp')&&B.left>0?p3Intent(B.w,addDays(TODAY,1),B,B.max):null; return `<div class="rlb">${rl.map(id=>{ const R=RLX.find(r=>r.id===id); return R&&rlSrc(R.ic)?`<button class="rlm" onclick="toast('${esc(R.n)}: ${esc(R.t).replace(/'/g,'’')}')" aria-label="${esc(R.n)}: ${esc(R.t)}"><img src="${rlSrc(R.ic)}" alt=""></button>`:''; }).join('')}${tm?`<span class="rlt">TOMORROW: ${tm.n?tm.n:tm.k==='heal'?'HEAL '+tm.v:'BLOCK'}</span>`:''}</div>`; })()}
     ${I&&!B.turned?`<button class="int ${I.k}" onclick="f3Why()" aria-label="Tonight: ${esc(I.t||I.k)}. ${v4Stop(I)?`Stop it with ${v4Stop(I)}.`:''}">${f3Ico(...(F3IC[I.k]||F3IC.block),18)}<b>${I.v?(I.k==='armour'?'−':'')+I.v:I.k==='block'||I.k==='gate'?'½':I.k==='open'?'×1.5':''}</b>${I.small?`<em>2 SMALL</em>`:I.stop?`<img class="st3" src="${BADGES3['I'+I.stop]}" alt="">`:''}<s></s></button>${I.n?`<div class="itx"><b>${esc(I.n)}</b> ${esc(I.t)}${v4Stop(I)?`<br>Stop it: ${v4Stop(I)}`:''}</div>`:''}`:''}
@@ -120,15 +112,15 @@ function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt
       <button class="hold" onclick="f3HoldTap()" aria-label="Hold a card for tomorrow">${f3Ico('hand','#8a7aa8',12)}</button>
       <div class="plays"><i class="u"></i><i class="u"></i><i class="u"></i></div>
       <button class="end" onclick="f3End()">${B.turned||B.dead||!hand.length?'BACK':'END TURN'}</button></div>
-    ${B.dead?`<div class="ban4 stay"><b>BEATEN</b><span>${esc(String(B.n||'').replace(/^The /,'').toUpperCase())} FELL${B.fin?' · A CHEST IS WAITING':' · NEXT VILLAIN MONDAY'}</span></div>`:B.turned?`<div class="ban4 stay"><b>NIGHT ${nI+1} DONE</b><span>${B.left?`${B.left} NIGHT${B.left===1?'':'S'} LEFT · COME BACK TOMORROW`:B.fin?'LAST NIGHT':'LAST NIGHT · SEE YOU MONDAY'}</span></div>`:!hand.length?`<div class="ban4 stay"><b>NO CARDS YET</b><span>${B.fin?'EVERY GOAL YOU HIT IS A CARD':'EVERYTHING YOU LOG TODAY IS A CARD'}</span></div>`:''}
+    ${f3After(B,hand)}
     <button class="f3x" onclick="fightEnd()" aria-label="Close">✕</button></div>`;
   document.body.appendChild(el); F3.el=el; el.querySelector('.tbl').appendChild(f3Table(el.className==='dC'?'C':'A'));
   if (B.turned){ const t=B.n3[d], cs=(t.p||[]).map(k=>B.deck.find(c=>c.key===k)).filter(Boolean), [rlT,cxT]=f3Rl(B), s=p3Score(cs,d,p3Intent(B.w,d,B,B.max),rlT,cxT);   /* tonight's play stays on the table */
     el.querySelectorAll('.sl').forEach((sl,i)=>{ if (cs[i]){ sl.classList.remove('empty'); sl.appendChild(f3Card(cs[i],B,d)); } }); el.querySelector('.ch b').textContent=s.base; el.querySelector('.mu b').textContent=s.mult; el.querySelector('.lnk').classList.toggle('on', s.mult>1); return f3Fit(); }
-  const H=el.querySelector('.hand'); hand.forEach(c=>{ const w=f3Card(c,B,d); if (c.key===held) w.classList.add('was'); w.onclick=()=>f3Tap(c.key); H.appendChild(w); });
+  const H=el.querySelector('.hand'); hand.forEach(c=>{ const w=f3Card(c,B,d); if (c.key===held) w.classList.add('was'); w.classList.add('deal'); w.onclick=()=>f3Tap(c.key); H.appendChild(w); });
   f3Fit(); f3Refan(); f3Render(); }
 function f3Fit(){ const s=F3&&F3.el&&F3.el.querySelector('.f3s'); if (!s) return; const k=Math.min(innerWidth/390, innerHeight/844); s.style.transform=`translateX(-50%) scale(${k})`; }
-function f3Refan(){ const cs=[...F3.el.querySelectorAll('.hand .c4')]; cs.forEach((c,i)=>c.style.setProperty('--i', i-(cs.length-1)/2)); }
+function f3Refan(){ const cs=[...F3.el.querySelectorAll('.hand .c4')]; F3.el.style.setProperty('--step', Math.min(66, 290/Math.max(1,cs.length-1))+'px'); cs.forEach((c,i)=>{ c.style.setProperty('--i', i-(cs.length-1)/2); c.style.setProperty('--d', i*70+'ms'); }); }
 function f3Cards(keys){ return keys.map(k=>F3.B.cards.find(c=>c.key===k)).filter(Boolean); }
 function f3Rl(B){ const by={}, t=B.turned?B.n3[TODAY]:{cl:F3&&F3.cl||'', gr:grNow(), at:Date.now()}; for (const c of B.deck) by[c.key]=c; return [B.fin?[]:relicsFor(B.w), {...p3Ctx(B.n3||{},by,TODAY,B.m,t.at,t), sh:q5Up(B.w,B.turned?t:null)}]; }
 function f3Render(){ if (!F3) return; const B=F3.B, el=F3.el, [rl,cx]=f3Rl(B), s=p3Score(f3Cards(F3.sel),TODAY,B.intent,rl,cx);
@@ -145,7 +137,7 @@ function f3Tap(key){ if (!F3||F3.busy) return; const B=F3.B; if (B.turned||B.dea
   if (F3.holding){ F3.hold=F3.hold===key?null:key; F3.holding=false; if (F3.sel.includes(key)) F3.sel=F3.sel.filter(k=>k!==key); f3Render(); return; }
   if (F3.sel.length>=3) return toast('Three cards a night — tap a played card to take it back');
   const w=F3.el.querySelector(`.hand .c4[data-key="${CSS.escape(key)}"]`), slot=F3.el.querySelector(`.sl[data-i="${F3.sel.length}"]`); if (!w||!slot) return;
-  if (F3.hold===key) F3.hold=null; F3.sel.push(key); slot.classList.remove('empty'); w.classList.remove('g','held','was'); w.onclick=()=>f3Untap(key); slot.appendChild(w); w.classList.add('land'); setTimeout(()=>w.classList.remove('land'),320);
+  if (F3.hold===key) F3.hold=null; F3.sel.push(key); slot.classList.remove('empty'); w.classList.remove('g','held','was'); w.onclick=()=>f3Untap(key); const r0=w.getBoundingClientRect(); w.classList.remove('deal','drawn'); slot.appendChild(w); f3Slide(w,r0);
   try { hapHit('light'); } catch(e){} f3Refan(); f3Render(); }
 function f3Untap(key){ if (!F3||F3.busy) return; const w=F3.el.querySelector(`.sl .c4[data-key="${CSS.escape(key)}"]`); if (!w) return; F3.sel=F3.sel.filter(k=>k!==key);
   const H=F3.el.querySelector('.hand'); w.onclick=()=>f3Tap(key); H.appendChild(w);
@@ -157,13 +149,7 @@ function f3Why(){ const I=F3&&F3.B.intent; if (!I) return; if (I.n) return toast
 async function f3End(){ if (!F3||F3.busy) return; const B=F3.B; if (B.turned||B.dead||!B.cards.length||!F3.sel.length){ if (!F3.sel.length&&B.cards.length&&!B.turned&&!B.dead) return toast('Play at least one card'); return fightEnd(); }
   F3.busy=true; const [rl0,cx0]=f3Rl(B), el=F3.el, s=p3Score(f3Cards(F3.sel),TODAY,B.intent,rl0,cx0), wait=ms=>new Promise(r=>setTimeout(r,ms)), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   el.querySelector('.end').classList.add('off');
-  if (!rm){ const chB=el.querySelector('.ch b'), ch=el.querySelector('.ch'), mu=el.querySelector('.mu'); chB.textContent='0'; let run=0;
-    let ix=0; for (const sl of el.querySelectorAll('.sl')){ const c=sl.querySelector('.c4'); if (!c) continue; c.classList.add('bump'); await wait(170); run+=s.nums?s.nums[ix++]:+c.dataset.p; chB.textContent=run; ch.classList.remove('kick'); void ch.offsetWidth; ch.classList.add('kick'); c.classList.remove('bump'); await wait(90); }
-    if (s.mult>1){ el.querySelector('.lnk').classList.add('fire'); mu.classList.remove('kick'); void mu.offsetWidth; mu.classList.add('kick'); await wait(380); }
-    const foe=document.querySelector('#bt .bt-foe'); if (foe){ foe.classList.add('hitflash'); document.getElementById('bt').classList.add('shk4'); await wait(110); foe.classList.remove('hitflash'); foe.classList.add('recoil'); setTimeout(()=>foe.classList.remove('recoil'),400); }
-    const pp=document.createElement('b'); pp.className='pp4 big'; pp.textContent='−'+s.dmg; pp.style.left='290px'; pp.style.top='200px'; el.querySelector('.f3s').appendChild(pp);
-    const hn=el.querySelector('.hn'); el.querySelector('.hpre').style.width='0%'; el.querySelector('.hdm').style.opacity=0; hn.style.width=(Math.max(0,B.hp-s.dmg)/B.max*100)+'%'; el.querySelector('.hp4 .v').textContent=Math.max(0,Math.round(B.hp-s.dmg));
-    if (s.stop) el.querySelector('.int')?.classList.add('break'); try { hapHit(B.hp-s.dmg<=0?'kill':'hit'); } catch(e){} await wait(900); document.getElementById('bt')?.classList.remove('shk4'); }
+  if (!rm) await f3Strike(s); if (!F3||F3.el!==el) return;   /* closed mid-hit: nothing was played yet, so nothing is lost */
   const ok=p3Take(F3.sel, F3.hold, B, F3.cl); F3.busy=false; if (!ok) return toast('That night is already played');
   f3Reopen(B); try { vAfterHit(B, s.dmg); } catch(e){} }
 function f3Reopen(B){ const cx=B.ctx||{kind:'wk'}; if (cx.kind==='sb') return seasonFight(cx.id); if (cx.kind==='yb') return yearFight(); fightStart(); }

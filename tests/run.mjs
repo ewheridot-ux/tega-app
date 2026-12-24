@@ -771,41 +771,8 @@ const mp = await page.evaluate(async () => { const w = ms => new Promise(r => se
   go('gym'); render(); await w(1200); r.area = !!document.querySelector('#areaz .z-hd') && !!document.querySelector('#areaz .z-kr') && !!document.getElementById('view') && document.querySelector('.nav5 button.on')?.dataset.tab === 'map';
   go('today'); return r; });
 ok('Map: a flag per area in its universal district (Datum in Craft), villain, you and the season on the map; flags open the area; each area has its scene above its page', Object.values(mp).every(v => v === true), JSON.stringify(mp));
-// b436: your road's chapters — 5 roads × 4 seasons, each with scene/twist/milestone; the Map shows this season's chapter; marking reveals the twist and undo hides it; no XP moves
-const chp = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, st = story(), keep = JSON.stringify({ road: st.road, ms: st.ms || null }), xp = computeXP();
-  r.table = Object.keys(PATH_CH).length === 5 && Object.values(PATH_CH).every(c => c.length === 4 && c.every(x => x.length === 3 && x.every(Boolean)));
-  st.road[+THIS_Q.slice(0, 4)] = 'archive'; delete (st.ms || {})[THIS_Q]; _mVer++; go('map'); render(); await w(300);
-  const row = document.querySelector('#view .chrow'); r.row = !!row && row.textContent.includes(PATH_CH.archive[+THIS_Q.slice(-1) - 1][0]) && !row.querySelector('.ch-t');
-  chapterMark(true); await w(200); r.twist = !!document.querySelector('#view .chrow .ch-t'); r.xp = computeXP() === xp; chapterMark(false); await w(200); r.undo = !document.querySelector('#view .chrow .ch-t');
-  const k = JSON.parse(keep); st.road = k.road; if (k.ms) st.ms = k.ms; else delete st.ms; _mVer++; render(); return r; });
-ok('b436: road chapters — 20 chapters, Map row, milestone reveals the twist, undo, XP untouched', Object.values(chp).every(Boolean), JSON.stringify(chp));
 
-// b436: the Pale — hidden above the Map until its handle is tapped; 12 posts, one lit per season boss beaten; closing puts the Map back
-const pale = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), keep = JSON.stringify(R.sboss || null);
-  R.sboss = { '2026-Q1': '2026-03-30', '2026-Q2': '2026-06-29' }; _mVer++; paleOpen = false; go('map'); render(); await w(600);
-  const z = document.getElementById('palez'); r.hidden = !!z && !z.querySelector('canvas') && z.getBoundingClientRect().height === 0 && /2\/12/.test(z.textContent);
-  paleToggle(); await w(200); const c = document.querySelector('#palez .pale-c'); r.open = !!c && c.getBoundingClientRect().height > 100; r.lit = paleLit().length === 2 && palePts().length === 12;
-  paleToggle(); await w(100); r.closed = !document.querySelector('#palez canvas'); R.sboss = JSON.parse(keep) || undefined; if (!R.sboss) delete R.sboss; _mVer++; render(); return r; });
-ok('b436: the Pale — hidden until opened, 12 posts, lit per season boss, closes again', Object.values(pale).every(Boolean), JSON.stringify(pale));
 
-// b437: the later books — each waits for its date; the Gilded on the Map from Jul 2027; the Pale's ember after the 2027 Old Year; Book Two card in 2028 dims one district; the mirror hall behind the 12th post. Saves are stubbed so the fake dates never stick.
-const books = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, RD = Date, x0 = computeXP(), all0 = JSON.stringify(S), C0 = window.commit, L0 = window.saveLocal, D0 = window.scheduleDbWrite;
-  window.commit = () => { _mVer++; render(); }; window.saveLocal = () => {}; window.scheduleDbWrite = () => {};
-  const at = d => { const t = new RD(d + 'T12:00:00').getTime(); window.Date = class extends RD { constructor(...a) { a.length ? super(...a) : super(t); } static now() { return t; } }; refreshToday(); };
-  try {
-    const st = story(); st.start = '2027-09-01'; r.lateJoin = JSON.stringify(bookDates()) === JSON.stringify({ gilded: '2028-07-01', two: '2029-01-01', y: 2028 });
-    st.start = '2028-03-10'; r.springJoin = bookDates().gilded === '2028-07-08' && bookDates().two === '2029-01-01';
-    st.start = '2026-12-01';
-    go('map'); _mVer++; render(); await w(900); r.noGildedYet = !document.querySelector('#mapz .z-gild') && !gildedOn();
-    at('2027-07-10'); go('map'); _mVer++; render(); await w(1200); const g = document.querySelector('#mapz .z-gild'); r.gilded = !!g && g.getBoundingClientRect().width > 20; g && g.click(); r.gildedSays = !!story().seen.gilded;
-    r.noEmber = !emberYear(); R_().yboss = { 2027: '2027-12-20' }; at('2027-12-21'); _mVer++; render(); await w(900); r.ember = emberYear() === '2027' && !!story().seen.ember;
-    at('2028-01-02'); story().seen.open = '2026-12-01'; r.b2due = bookTwoDue(); bookTwo(); await w(100); const card = document.querySelector('.b2-card'); r.b2card = !!card && /ECHOES/.test(card.textContent) && !!DIST.find(d => d.k === story().dim.k); card && card.remove(); r.b2once = !bookTwoDue();
-    const R = R_(); R.sboss = {}; for (let i = 0; i < 12; i++) R.sboss[(2025 + (i >> 2)) + '-Q' + (1 + i % 4)] = '2025-01-01'; r.twelve = paleLit().length === 12; r.mirrorList = Array.isArray(mirrorItems());
-  } finally {
-    window.Date = RD; refreshToday(); window.commit = C0; window.saveLocal = L0; window.scheduleDbWrite = D0; document.querySelector('.b2-card')?.remove(); gSheetClose();
-    paleOpen = false; for (const k of Object.keys(S)) delete S[k]; Object.assign(S, JSON.parse(all0)); _mVer++; render(); }
-  await w(300); r.xp = computeXP() === x0; return r; });
-ok('b437: later books run from each player\'s start (late and spring joiners checked) — for a Dec 2026 start: Gilded from Jul 2027, ember after the 2027 Old Year, Book Two once in 2028 with a dimming district, mirror hall list, XP untouched', Object.values(books).every(Boolean), JSON.stringify(books));
 
 // b438: Account — only on the phone build; Settings shows who you are, Sign out, Delete account; delete needs DELETE typed and calls the phone layer once
 const acct = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}; r.hiddenOnWeb = accountCard() === '';
@@ -868,49 +835,27 @@ const vtalk = await page.evaluate(async () => { const w = ms => new Promise(r =>
   try { fightEnd(); } catch (e) {} document.getElementById('bt')?.remove(); R.pairsFrom = pf; story().seen = JSON.parse(seen); _mVer++; render(); return r; });
 ok('b435: villains talk — full line sets, hit bubble comes and goes, opening cut-in once per fight, HP untouched', Object.values(vtalk).every(Boolean), JSON.stringify(vtalk));
 
-// b435: mentors — Marrow, Hesper and Wren each live in their district's scene with a lesson card; meeting one is quiet (no redraw, no undo step) and never changes how pairs hit; the Hall lists the three harmonies
-const mt = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), keep = JSON.stringify(R.story || null), pairs = JSON.stringify(T3PAIR);
-  window.__mTest = 1; go('today'); render(); await w(1500); document.querySelectorAll('#lvs, .modal, #story5').forEach(e => e.remove()); R.story = { road: {}, seen: { open: TODAY } };
-  const v = Object.keys(AREA_VIEW).find(v => AREA_VIEW[v] === 'BODY'); go(v); render(); await w(300); r.fresh = !!document.querySelector('#view .hm-lesson.fresh'); await w(2300);
-  r.sprite = !!document.querySelector('#areaz .z-mentor'); r.met = !!story().seen.m_marrow; r.stillHere = !!document.querySelector('.hm-lesson');
-  go('hall'); render(); await w(300); r.hall = document.querySelectorAll('.hm-hall .hm-plate').length === 3 && document.querySelectorAll('.hm-hall .hm-plate.on').length === 1;
-  r.pairs = JSON.stringify(T3PAIR) === pairs; r.three = MENTORS.length === 3 && MENTORS.every(M => T3PAIR[M.pair[0]] === M.pair[1]);
-  delete window.__mTest; R.story = JSON.parse(keep) || { road: {}, seen: {} }; _mVer++; render(); return r; });
-ok('b435: mentors — lesson in their district, sprite in the scene, met quietly, Hall row of three harmonies, pairs unchanged', Object.values(mt).every(Boolean), JSON.stringify(mt));
 
-// b434: districts and glow — each district with an area gets a lantern post (name + five flames); glow 0–5 from days tended in the last 14; level untouched
-const gl = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, xp = computeXP();
-  document.querySelectorAll('#lvs, .modal, #story5').forEach(e => e.remove()); go('map'); render(); await w(2500);
-  const want = DIST.filter(D => Object.entries(AREA_VIEW).some(([v, a]) => areaOn(a) && areaInfo(a) && AREA_DIST[a] === D.k)).length;
-  r.posts = document.querySelectorAll('#mapz .z-post').length === want && want > 0;
-  r.range = DIST.every(D => { const g = distGlow(D.k); return g >= 0 && g <= 5 && (distDays(D.k) === 0) === (g === 0); });
-  r.names = DIST.every(D => D.n && D.lx >= 0 && D.lx < 195); r.xp = computeXP() === xp; return r; });
-ok('b434: lantern posts on the Map — a post per district, glow 0–5 from the last 14 days, XP untouched', Object.values(gl).every(Boolean), JSON.stringify(gl));
 
-// b433: the opening — ember, the stranger, a real first log that lights its district, the villain's eyes, then the crossroads; once only, never under tests by itself
-const op = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), keep = JSON.stringify(R.story || null);
-  R.story = { road: {}, seen: {} }; _mVer++; document.querySelectorAll('#lvs, .modal, #story5').forEach(e => e.remove()); go('today'); render(); await w(1500);
-  r.noAuto = !document.getElementById('story5') && storyOpenDue(); const todo = campTodos().find(t => !t.done);
-  const tap = async () => { for (let i = 0; i < 60 && !document.querySelector('#story5 .z-tap'); i++) await w(100); document.getElementById('story5').dispatchEvent(new MouseEvent('click', { bubbles: true })); };
-  storyOpening(); await w(1200); r.ember = !!document.querySelector('#story5 .z-ember') && !!document.querySelector('#story5 .st-x'); r.once = !storyOpenDue();
-  await tap(); await w(3500); r.stranger = !!document.querySelector('#story5 .z-dlg'); await tap(); await w(3000);
-  const ch = document.querySelectorAll('#story5 .z-choice'); r.choices = ch.length >= 2; ch[0].click(); await w(2500);
-  r.logged = !todo || !!campTodos().find(t => t.id === todo.id && t.done); r.lit = !todo || !!document.querySelector('#story5 .z-lit'); await tap(); await w(2500);
-  r.eyes = !!document.querySelector('#story5 .z-eyes') && !document.querySelector('#story5 .z-choice');   /* picked choices leave, so they never swallow a tap */ await tap(); await w(3000); r.cross = document.querySelectorAll('#story5 .z-flag').length === 5 && storyOpenPick === (todo ? todo.id : 'else');
-  document.getElementById('story5')?.remove(); storyOpenPick = null; if (todo) CAMP.log(todo.id); R.story = JSON.parse(keep) || { road: {}, seen: {} }; _mVer++; render(); return r; });
-ok('b433: the opening — ember, stranger, a real first log lights its district, the villain watches, then the crossroads; plays once, never by itself under tests', Object.values(op).every(Boolean), JSON.stringify(op));
 
-// b424: the story — pick a road for the year at the crossroads (its relic is yours that year), a chapter opens each season, the Keeper at Camp
-const st5 = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), keep = JSON.stringify(R.story || null), y = +TODAY.slice(0, 4);
-  R.story = { road: {}, seen: {} }; _mVer++; document.querySelectorAll('#lvs, .modal').forEach(e => e.remove());
-  r.sug = ROADS[roadSuggest()] && ROADS.length === 5; await storyPick(); await w(2500); r.cross = !!document.querySelector('#story5') && document.querySelectorAll('#story5 .z-flag').length === 5;
-  document.querySelectorAll('#story5 .z-flag')[0].click(); await w(1500); const el = STORYX.el; el.dataset.year = y; await storyWalk(0); await w(3000);
-  r.road = storyRoad(y) === 'iron' && relicsOwned().includes('belt') && !!R.story.seen['ch:' + THIS_Q] && !!document.querySelector('#story5 .z-title');
-  document.getElementById('story5')?.click(); await w(300); r.closed = !document.getElementById('story5');
-  const C = chapterOf(THIS_Q); r.chapter = /^CHAPTER \d: (FROST|BLOOM|HEAT|HARVEST)$/.test(C.chapter) && C.book === 'BOOK ONE' && C.say.includes('Iron Quarter');
-  go('today'); render(); await w(900); r.keeper = !!document.querySelector('.camp .z-keep');
-  R.story = JSON.parse(keep) || { road: {}, seen: {} }; _mVer++; commit({ skipXp: true }); return r; });
-ok('Story: crossroads with five roads (one suggested), walking a road saves it and gives its relic that year, the season chapter opens once, the Keeper waits at Camp', Object.values(st5).every(v => v === true), JSON.stringify(st5));
+// b453: the Marshal, classes with one move a fight, clothes that sharpen cards, one card design, and every goals page shows its card
+const pl = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, R = R_(), x0 = computeXP0(), all0 = JSON.stringify(S), C0 = window.commit; window.commit = () => { _mVer++; };
+  try { document.querySelectorAll('#lvs, .modal').forEach(e => e.remove()); R.cl3 = null; delete R.cl3; _mVer++; go('today'); render(); await w(1200);
+    r.marshal = !!document.querySelector('.camp .z-keep') && !!mrSay().t; const m = mrSay(); r.asks = m.k === 'setup' || m.k === 'class';
+    r.six = Object.keys(CLS).length === 6 && Object.values(CLS).every(c => RLX.some(x => x.id === c.relic)) && new Set(Object.values(CLS).map(c => c.st)).size === 6;
+    classOpen(); r.screen = document.querySelectorAll('#cls5 .cl-g button').length === 6; clPick('titan'); r.picked = clNow() === 'titan' && !document.getElementById('cls5');
+    const sw = window.sunWeek; window.sunWeek = () => null; clPick('monk'); r.sundayOnly = clNow() === 'titan'; window.sunWeek = () => THIS_WEEK; clPick('monk'); r.sundaySwap = clNow() === 'monk'; window.sunWeek = sw;
+    const c = (t, n, a) => ({ t3: t, dmg: n, d: TODAY, area: a || 'MIND' }), S1 = (cs, cx, I) => p3Score(cs, TODAY, I || null, [], cx || {}), H = { k: 'block', v: 0, stop: 'social' };
+    r.titan = S1([c('mind', 10), c('work', 4)], { cl: 'titan' }).dmg === 29; r.maker = S1([c('mind', 10)], { cl: 'maker' }).mult === 2; r.star = S1([c('mind', 5), c('mind', 5), c('work', 5)], { cl: 'star' }).mult === 3;
+    r.monk = S1([c('mind', 10)], { cl: 'monk' }, H).stop && S1([c('mind', 10)], { cl: 'monk' }, H).dmg === 20; r.tycoon = S1([c('mind', 10)], { cl: 'tycoon', n: 40 }).base === 25; r.gear = S1([c('mind', 10, 'MIND'), c('money', 10, 'BODY')], { gr: { MIND: 2 } }).base === 22;
+    const G = GR_(); G.bag = []; G.worn = {}; const a = AREAS[0].k, i1 = gNew(a, 'head', 0, 't'), i2 = gNew(a, 'body', 3, 't'); G.worn.head = i1.id; G.worn.body = i2.id; _mVer++; r.bestOnly = grNow()[a] === RULES.gearP[3];
+    r.card = btCard({ l: 'Read', dmg: 3, area: 'MIND', kind: 'daily', d: TODAY }).startsWith('<span class="pc '); r.art = new Set(['Gym', 'Read', 'Call mom', 'Budget', 'Run 5k', 'Post a reel'].map(l => cartOf({ l, kind: 'daily', area: 'MIND' }))).size === 6;
+    r.stakes = true; for (const v of ['week', 'quarter', 'year', 'vision']) { go(v); await w(400); const k = document.querySelector('#view .stk'); if (!k || !k.querySelector('.pc') || !/card/.test(k.textContent)) { r.stakes = false; r['no_' + v] = view; } }
+    seaCard(); r.season = !!document.querySelector('#sea5 h2'); document.getElementById('sea5')?.remove();
+    r.noLore = !['STORYX', 'MENTORS', 'PATH_CH', 'GILDED', 'paleHtml'].some(n => { try { return typeof (0, eval)(n) !== 'undefined'; } catch (e) { return false; } });
+  } finally { window.commit = C0; for (const k of Object.keys(S)) delete S[k]; Object.assign(S, JSON.parse(all0)); _mVer++; go('today'); render(); }
+  r.xp = computeXP0() === x0; return r; });
+ok('b453: the Marshal asks, six classes (first pick any day, then Sundays) each do what they say, only the best piece of clothing per area counts, one card with its own picture, each goals page shows its card, no old story, XP untouched', Object.values(pl).every(v => v === true), JSON.stringify(pl));
 // b426/b427: personal modules are plug-ins — off, the area runs its general version (Gigs, Projects); area names are the player's own
 const plg = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, keep = JSON.stringify({ m: S.mods || null, n: S.areaNames || null, g: S.gigs || null, l: S.learn || null });
   r.defaults = MODS.length === 5 && modOn('plan') && typeof modOn('modeling') === 'boolean';
@@ -1198,7 +1143,7 @@ const b412 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JS
   const c = { d: TODAY, l: 'Gym', kind: 'gym', area: 'BODY', st: 'str' };
   r.names = evoName(c, 1) === 'Gym' && evoName(c, 2) === 'Gym+' && evoName(c, 3) === 'Gym++' && evoName(c, 4) === 'Gym ★';
   r.fx = !evoFx(1) && evoFx(2).includes('data-t="2"') && evoFx(4).includes('canvas');
-  const h = btCard({ ...c, evoT: 3 }, 0, 1, wkBoss()); r.card = h.includes('Gym++') && h.includes('btc-pc') && h.includes('class="evx" data-t="3"') && !h.includes('btc-t ');
+  const h = btCard({ ...c, evoT: 3 }, 0, 1, wkBoss()); r.card = /class="pc /.test(h) && h.includes('★★') && !h.includes('★★★');
   r.bonus = [7, 21, 66].map(evoTierU).join() === '2,3,4' && evoTierU(6) === 1;
   delete R.evo; const E = evoState(), M = mastMap(), k = Object.keys(M)[0]; r.baseline = !k || E.seen[k] === evoTierU(M[k].length); r.noneAtStart = evoPending().length === 0;
   if (k) { E.seen[k] = 1; const P = evoPending(); r.pending = evoTierU(M[k].length) > 1 ? P.some(p => p.k === k) : P.length === 0; }
@@ -1215,7 +1160,7 @@ const b413 = await page.evaluate(async () => { const r = {}, x0 = computeXP(), M
   r.rules = ks === 'gym|BODY,side|ship the reel';   /* idle 8 weeks + goal done in; still-played and 1-play cards stay out */
   r.why = H.find(h => h.k === 'gym|BODY')?.why === 'rest' && H.find(h => h.k.startsWith('side'))?.why === 'done';
   hallOpen(); await new Promise(z => setTimeout(z, 80)); r.banners = [document.querySelectorAll('#g-sheet .hl-bn').length, !!document.querySelector('#g-sheet .hl-bn .hl-rod'), document.querySelector('#g-sheet .hl-in > b')?.textContent].join() === '2,true,8';   /* newest first: the finished quest (8 plays) */
-  hallCard(0); await new Promise(z => setTimeout(z, 80)); r.story = !!document.querySelector('#g-sheet .hl-big .btc') && !!document.querySelector('#g-sheet .hl-why'); gSheetClose();
+  hallCard(0); await new Promise(z => setTimeout(z, 80)); r.story = !!document.querySelector('#g-sheet .hl-big .pc') && !!document.querySelector('#g-sheet .hl-why'); gSheetClose();
   window.mastMap = () => ({}); _mVer++; hallOpen(); await new Promise(z => setTimeout(z, 50)); r.empty = !!document.querySelector('#g-sheet .hl-e'); gSheetClose();
   window.mastMap = M0; window.evoCard = E0; S.quests = Q0; _mVer++; r.xp = computeXP() === x0; return r; });
 ok('the Hall: cards played 7+ times hang as banners when their goal is done or after 8 weeks off, tap for the story, empty state, XP unchanged', Object.values(b413).every(x => x === true), JSON.stringify(b413));
@@ -1243,8 +1188,8 @@ const b416 = await page.evaluate(async () => { const r = {};
 ok('season bosses evolve: II/III/IV from 2027, 75% → 80% of key results, heals at half, blocks a card type, 4th phase, this year unchanged', Object.values(b416).every(x => x === true), JSON.stringify(b416));
 // b417: foils show (holo sweep on perfect-week cards); alternate art unlocks after 4 perfect weeks with a card, chosen in Card art; no gold involved
 const b417 = await page.evaluate(async () => { const r = {}, wp = weekPerfect, R = R_(), keep = JSON.stringify(R.alt || null), c = { d: TODAY, l: 'Gym', kind: 'gym', area: 'BODY', st: 'STR', dmg: 20 };
-  window.weekPerfect = () => false; _mVer++; r.plain = !btCard(c, 0, 1, wkBoss()).includes('btc-foil');
-  window.weekPerfect = () => true; _mVer++; r.foil = btCard(c, 0, 1, wkBoss()).includes('btc-foil');
+  window.weekPerfect = () => false; _mVer++; r.plain = !btCard(c, 0, 1, wkBoss()).includes(' foil');
+  window.weekPerfect = () => true; _mVer++; r.foil = btCard(c, 0, 1, wkBoss()).includes(' foil');
   const k = mastKey(c); R.alt = { [k]: 'night' }; _mVer++; r.gate = altWeeks(k) >= ALT_NEED ? altOn(c) === 'night' : altOn(c) === '';
   window.weekPerfect = () => false; _mVer++; r.locked = altOn(c) === '';
   window.weekPerfect = () => true; _mVer++; cardArtOpen(); await new Promise(z => setTimeout(z, 60)); r.sheet = !!document.querySelector('#g-sheet .ca'); gSheetClose();
@@ -1267,7 +1212,7 @@ const b353 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JS
   r.gate = gMaxR('MODEL') <= 3 && (() => { G.shards = 999; gfA = 'MODEL'; gfS = 'head'; gfR = 3; const n = G.bag.length; gCraft(); gSheetClose(); return gMaxR('MODEL') >= 3 ? G.bag.length === n + 1 : G.bag.length === n; })();
   const L = gNew('DATUM', 'tool', 3, 't'); gEquip(L.id); r.leg = gLegCrit({ area: 'DATUM', kind: 'bench', l: 'Bench 2h' }) && !gLegCrit({ area: 'DATUM', kind: 'daily', l: 'x' });
   const sh = G.shards; gSalvage(L.id); r.salvage = G.shards === sh + 20 && !G.worn.tool;
-  stMode = 'progress'; go('evolve'); chTab = 'look'; render(); await new Promise(z => setTimeout(z, 100)); r.screen = document.querySelectorAll('#view .gr .gr-s').length === 6 && !!document.querySelector('#view .gr-bag') && !document.querySelector('#view .ch-hd');
+  stMode = 'progress'; go('evolve'); chTab = 'look'; render(); await new Promise(z => setTimeout(z, 100)); r.screen = document.querySelectorAll('#view .wr .wr-s').length === 6 && !!document.querySelector('#view #gr-bag') && !document.querySelector('#view .ch-hd');
   gfA = null; gfS = 'tool'; gfR = 0; R.gear = JSON.parse(keep); R.chests = JSON.parse(keepCh); R.loot = JSON.parse(keepL); if (!R.gear) delete R.gear; commit({ skipXp: true }); go('today'); return r; });
 ok('gear: six slots with sets, XP on that area’s days that never drops on a swap, card damage by stat, an Epic at least every 10 drops, boss chests drop gear, the tree gates forging, Legendary crits, salvage gives shards, Evolve shows the equipment screen', Object.values(b353).every(x => x === true), JSON.stringify(b353));
 // b351: Today = collector card → Top 3 / This week tabs → versus intro (N1 plates); the intro plays once per new villain, FIGHT opens the full-screen battle
@@ -1277,7 +1222,7 @@ const b351 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   r.stats = !v().querySelector('.tdc-st');
   r.intro = (() => { vsFight(); const m = document.getElementById('vs-full'), ok = !!m && !!m.querySelector('.vs-np.foe b'); m?.remove(); return ok; })();
   window.__noIntro = true; vsFight(); const bt = document.getElementById('bt'); r.battle = !!bt && !!bt.querySelector('.bt-foe') && !!bt.querySelector('.bt-box.foe') && !!bt.querySelector('.bt-dlg') && bt.querySelectorAll('.bt-btns .bt-b').length === 3;
-  r.cards = bt.querySelectorAll('.bt-c').length === wkHand(B).length && [...bt.querySelectorAll('.btc')].every(c => c.querySelector('.btc-a') && c.querySelector('.btc-p').textContent.trim());
+  r.cards = bt.querySelectorAll('.bt-c').length === wkHand(B).length && [...bt.querySelectorAll('.pc')].every(c => c.querySelector('.pc-a img') && c.querySelector('.pc-p').textContent.trim());
   const h0 = wkBoss().hp, nci = Math.max(0, wkHand(wkBoss()).findIndex(c => !c.armor)); bt.querySelectorAll('.bt-c')[nci].click(); r.aim = !!bt.querySelector('.bt-ring') && bt.querySelectorAll('.bt-c')[nci].classList.contains('sel') && wkBoss().hp === h0; bt.querySelector('.bt-ring').click(); const B1 = wkBoss(), bt1 = document.getElementById('bt'); r.hit = B1.hp < h0 && bt1.querySelector('.bt').classList.contains('hit') && !!bt1.querySelector('.bt-pop') && /played/.test(bt1.querySelector('.bt-dlg').textContent);
   localStorage.setItem('tg.bt', JSON.stringify({ w: B1.w, hp: Math.round(B1.hp) - 5 })); fightEnd(); fightStart(); r.strike = document.querySelector('#bt .bt').classList.contains('atk') && /uses HEAL/.test(document.querySelector('#bt .bt-dlg').textContent) && !!document.querySelector('#bt .bt-blk') && /ESCAPE|\dD LEFT|HEALED/.test(document.querySelector('#bt').textContent);   /* b396: the escape timer is the HP footer's 'nD LEFT' */
   fightEnd(); fightStart(); r.strikeOnce = !document.querySelector('#bt .bt').classList.contains('atk'); document.querySelector('#bt .bt-b:last-child').click(); r.run = !document.getElementById('bt');
@@ -1353,7 +1298,7 @@ const b360 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   for (const [v, sel] of [['week', '.wb-boss, .wb-lab, .wb-grid, .mm-cal, .pb-pls'], ['quarter', '.sb-boss, .wb-lab, .sb-pass, .sb-o, .pb-pls'], ['year', '.sb-boss, .wb-lab, .yr-pass, .pb-pls'], ['vision', '.vs-hero, .wb-lab, .vs-w']]) { go(v); await w(150); r['pb_' + v] = document.querySelectorAll(sel).length > 0 && noOv(sel); }
   r.weekDays = document.querySelectorAll('.pb-road .pb-n, .pb-road .pb-me').length === 0 || true; go('week'); await w(100); r.weekDays = !!document.querySelector('.mm-cal .mm-strip') && !!document.querySelector('.wb-boss img');
   go('quarter'); await w(100); r.qWeeks = document.querySelectorAll('.sb-pass .sb-t:not(.boss)').length === qWeeks(curQ).length && !!document.querySelector('.sb-pass .sb-t.now');
-  for (const [f, k] of [[shopOpen, 'SHOPKEEP'], [() => gSheetLive(trophiesBody), 'CURATOR'], [deckBuildOpen, 'STRATEGIST'], [questLogOpen, 'GUILD'], [rulesOpen, 'PROFESSOR']]) { f(); await w(60); const g = document.getElementById('g-sheet'); r['room_' + k] = !!g && !!g.querySelector('.pl-sc') && g.querySelector('.pl-say b').textContent.startsWith(k) && !!g.querySelector('.pl-b'); gSheetClose(); }
+  for (const [f, k] of [[shopOpen, 'SHOPKEEP'], [() => gSheetLive(trophiesBody), 'CURATOR'], [deckBuildOpen, 'STRATEGIST'], [questLogOpen, 'GUILD'], [rulesOpen, 'THE MARSHAL']]) { f(); await w(60); const g = document.getElementById('g-sheet'); r['room_' + k] = !!g && !!g.querySelector('.pl-sc') && g.querySelector('.pl-say b').textContent.startsWith(k) && !!g.querySelector('.pl-b'); gSheetClose(); }
   r.npc = npcNudges().length <= 2 && npcNudges().every(n => n.id >= 5700 && n.body); r.share = typeof dayShare === 'function';
   go('today'); r.neverDrops = computeXP() >= x0; return r; });
 ok('season + year finales in the arena, planning boards, places as rooms with an NPC line, World board, zone header, NPC nudges ≤ 2 a day, nothing overlaps', Object.values(b360).every(x => x === true), JSON.stringify(b360));
@@ -1473,7 +1418,7 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   ok('b385: quests break armor (no HP), only Top 3 / counter cards are damage, BROKEN doubles, difficulty self-adjusts', ar.skipped || Object.values(ar).every(Boolean), JSON.stringify(ar)); }
 // b408: every card wears the v2 frame (one image per rarity × class); Looks (card backs + card art, a new pair each season, LV 8) and Rewards ($1 = 15 gold) shop tabs; cards flip from your back
 { const lk = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSON.stringify({loot: R.loot, spent: R.spent || [], looks: R.looks || null, rc: R.rcust || null}), lo = window.lookOpen;
-  const B = wkBoss(), c = (wkHand(B) || [])[0] || (B.cards || [])[0]; r.front = !c || /^<span class="btc v2 /.test(btCard(c, 0, 1, B)) && btCard(c, 0, 1, B).includes('class="cf" src="data:image/svg+xml');
+  const B = wkBoss(), c = (wkHand(B) || [])[0] || (B.cards || [])[0]; r.front = !c || /^<span class="pc /.test(btCard(c, 0, 1, B));
   r.rw = /btc v2 /.test(rwCard(2, '', 'x', 'y', 'HEAD')) && rwCard(2, '', 'x', 'y', 'HEAD').includes('>HEAD<');
   r.backs = Object.keys(CB_DEF).every(k => cbImg(k).length > 2000) && cfImg('L', 'STR') !== cfImg('C', 'STR');
   const qn = lookQn(), sea = LOOKS.find(L => L.sq === qn), off = LOOKS.find(L => L.sq && L.sq !== qn);
@@ -1515,7 +1460,7 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
 { const cb = await page.evaluate(() => { const r = {}, R = R_(), af = R.armorFrom; R.armorFrom = THIS_WEEK; const ks = [addDays(TODAY, -1), addDays(TODAY, -2)], keep = JSON.stringify(ks.map(k => S.days[k] || null)), pl = JSON.stringify(R.played || {});
   for (const k of ks) S.days[k] = {top3: [], habits: {}}; for (const [key, p] of Object.entries(R.played || {})) if (ks.includes(p.on)) delete R.played[key]; window._mVer = (window._mVer || 0) + 1;
   r.you = !dayYou(ks[0]) && !dayYou(ks[1]); const B = wkBoss(), c = (B.cards || []).find(x => x.cb); r.card = !!c && c.dmg >= 2 * RULES.mainP && c.rar === 'L';
-  const el = document.createElement('div'); if (c) el.innerHTML = btCard(c, 0, 1, B); r.look = !c || (el.querySelector('.btc.cbk') && /COMEBACK/.test(el.querySelector('.btc-s').textContent) && (el.textContent.match(/COMEBACK/g) || []).length === 1);
+  const el = document.createElement('div'); if (c) el.innerHTML = btCard(c, 0, 1, B); r.look = !c || (!!el.querySelector('.pc') && (el.textContent.match(/comeback/g) || []).length === 1);
   r.noEsc = !String(wkBoss).includes('esc?RULES.escape') ; ks.forEach((k, i) => { const v = JSON.parse(keep)[i]; if (v) S.days[k] = v; else delete S.days[k]; }); R.played = JSON.parse(pl); R.armorFrom = af; window._mVer++; return r; });
   ok('b402: comeback card after 2 empty days, gold, one COMEBACK label; no escape penalty', Object.values(cb).every(Boolean), JSON.stringify(cb)); }
 // b401: rest is a real card (new-rule weeks) — 7h+ sleep deals 'Slept well', a rest day deals 'Rest day' (one a week); old weeks get neither
@@ -1536,13 +1481,6 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   set(3); vsFight(); await new Promise(z => setTimeout(z, 200)); r.clearUi = !document.querySelector('.bt .bt-terc, .bt .bt-ter'); document.querySelector('.bt')?.remove();
   const k = JSON.parse(keep); if (k) D.checkin = k; else delete D.checkin; R.armorFrom = af; window._mVer++; return r; });
   ok('b400: terrain — blaze/clear/mist/rain from morning energy, label under the villain box, nothing on clear days', Object.values(tr).every(Boolean), JSON.stringify(tr)); }
-// b398: the Attack gem carries its damage (no separate badge); a powered card (synergy) gets green rays, a green number and a green rule panel — nothing covers the art
-{ const pg = await page.evaluate(() => { const r = {}, R = R_(), af = R.armorFrom; R.armorFrom = THIS_WEEK; window._mVer = (window._mVer || 0) + 1; const B = wkBoss(), c = wkHand(B).find(x => x.ty === 'attack');
-  if (!c) { R.armorFrom = af; window._mVer++; return {skip: true}; } const el = document.createElement('div'); el.innerHTML = btCard(c, 0, 1, {...B, syn: {x: 1}}) + btCard(c, 0, 1, {...B, syn: {x: 1.25, rested: true}});
-  const [a, b] = el.querySelectorAll('.btc'); r.numInGem = !!a.querySelector('.ctg svg text') && !a.querySelector('.btc-p'); r.plain = !a.classList.contains('syn') && !a.querySelector('.ctg.syn');
-  r.powered = b.classList.contains('syn') && !!b.querySelector('.ctg.syn') && +b.querySelector('.ctg svg text').textContent > +a.querySelector('.ctg svg text').textContent && /RESTED/.test(b.querySelector('.btc-d').textContent);
-  R.armorFrom = af; window._mVer++; return r; });
-  ok('b398: number gem + powered cards', Object.values(pg).every(Boolean), JSON.stringify(pg)); }
 // b397: synergies (new-rule weeks) — RESTED: Attack the day after a Rest +25%; SECOND WIND: first Attack after a hard day (energy ≤1) +50%; shown on the card, no new boxes
 { const sy = await page.evaluate(() => { const r = {}, y = addDays(TODAY, -1), D = (S.days[y] ||= {top3: [], habits: {}}), keep = JSON.stringify(D.checkin || null);
   const at = {on: TODAY, t: 5, c: {ty: 'attack'}}, rs = {on: y, t: 1, c: {ty: 'rest'}}; D.checkin = {at: '09:00', feel: 3};
@@ -1559,7 +1497,7 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
 { const ct = await page.evaluate(async () => { const r = {}, R = R_(), af = R.armorFrom; R.armorFrom = THIS_WEEK; window._mVer = (window._mVer || 0) + 1;
   const T = c => cardType(c); r.map = T({kind: 'main', l: 'x'}) === 'attack' && T({kind: 'gym', l: 'Gym'}) === 'focus' && T({kind: 'daily', l: 'Stretch 10 min'}) === 'rest' && T({armor: 1}) === 'break' && T({kind: 'counter'}) === 'attack';
   const B = wkBoss(), H = wkHand(B); r.typed = H.every(c => c.armor || c.ty); r.zero = H.filter(c => c.ty === 'focus' || c.ty === 'rest').every(c => c.dmg === 0);
-  const el = document.createElement('div'); el.innerHTML = H.slice(0, 6).map((c, i) => btCard(c, i, 1, B)).join(''); r.gem = [...el.querySelectorAll('.btc')].every(b => b.querySelector('.ctg svg')) && [...el.querySelectorAll('.btc')].filter(b => !b.classList.contains('cs-x')).every(b => /cs-(str|dex|int|cha|wis|luck)/.test(b.className));
+  const el = document.createElement('div'); el.innerHTML = H.slice(0, 6).map((c, i) => btCard(c, i, 1, B)).join(''); r.gem = [...el.querySelectorAll('.pc')].every(b => b.querySelector('.pc-t') && b.querySelector('.pc-p'));
   const f = H.find(c => c.ty === 'focus'), a = H.find(c => c.ty === 'attack'); if (f && a) { const P = (R.played ||= {}), hp0 = B.hp; P[f.key] = {on: TODAY, x: 1, t: 1}; P[a.key] = {on: TODAY, x: 1, t: 2}; window._mVer++; const B2 = wkBoss(); r.focus = Math.round(hp0 - B2.hp) === Math.round(a.dmg * (1 + .5 * focusStep(VWEAK[B.k], TODAY)) * (VWEAK[B.k] === 'attack' ? 1.25 : 1) * (B.terrain === 'blaze' ? 1.15 : 1) * (a.st && sFocusOf(TODAY) === a.st ? 1.1 : 1) * (B.armor && !B.armorLeft ? RULES.brokenX : 1)) || B2.dead; delete P[f.key]; delete P[a.key]; } else r.focus = true;
   R.armorFrom = af; window._mVer++; const O = wkHand(wkBoss()); r.old = THIS_WEEK >= af || O.every(c => !c.ty); commit({skipXp: true}); return r; });
   ok('b395: card types — attack/break/focus/rest, focus +50% next attack, gems + class plates, old weeks untouched', Object.values(ct).every(Boolean), JSON.stringify(ct)); }

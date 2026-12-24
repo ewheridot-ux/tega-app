@@ -21,7 +21,7 @@ function seasonBoss(q){ q=q||THIS_Q; const n=+q.split('-Q')[1], B=SEASON_BOSS[n]
    (and two weeks after) it comes to fight; your deck is every key result you hit, and you play them to bring it down. */
 function seasonDeck(q){ const SB=seasonBoss(q), P=(R_().splay||{})[q]||{}; return [...SB.krs.filter(krHit), ...wkKillCards(q)].map(k=>({k, played:!!P[k.id]})); }
 /* b360: season + year finales in the arena (canvas CleanS1 / CleanY1): segmented HP (3 phases / 4 seals), what it's doing, who fights with you, a deck of real goals. */
-const SEASON_SK={1:'frost',2:'thorn',3:'sun',4:'reaper'}, SEASON_AR={1:'bg_frost',2:'bg_bloom',3:'bg_heat',4:'bg_harvest'};
+const SEASON_SK={1:'frost',2:'thorn',3:'sun',4:'reaper'}, SEASON_AR={1:'arena_frost',2:'arena_bloom',3:'arena_heat',4:'arena_harvest'};
 function bigStill(k){ const sp=BOSS_SPR[k]||k, P=PXW[sp+'_still']; return P?P.src:''; }
 /* b361: the hand always fits between the dialog and the buttons — card size comes from the room it has */
 window.addEventListener('resize',()=>{ try { btFit(); } catch(e){} });
@@ -110,7 +110,7 @@ function bombPick(){ const it=SHOP.find(x=>x.id==='bomb'); gSheet(`<span class="
 function bombBoss(k){ const it=SHOP.find(x=>x.id==='bomb'); if (goldNow()<it.cost) return toast(`Need ${it.cost-goldNow()} more 💰`); const R=R_(); (R.spent ||= []).push({d:TODAY, item:'bomb', cost:it.cost, k}); commit({skipXp:true}); gSheetClose(); toast('🧨 Boom — 25 damage'); }
 /* b360: places (canvas Shop/Hall/Deck/Quests/Rules T4) — every place is a room with someone in it who tells you the one thing that matters now. Stills only: NPCs don't loop. */
 const ROOMS={shop:{bg:'int_shop',npc:'npc_shopkeeper',t:'ITEM SHOP',who:'SHOPKEEP',c:'#ffd36b'},hall:{bg:'int_hall',npc:'npc_curator',t:'THE HALL',who:'CURATOR',c:'#b46cff'},war:{bg:'int_war',npc:'npc_strategist',t:'WAR ROOM',who:'STRATEGIST',c:'#ff7a5c'},
-  guild:{bg:'int_guild',npc:'npc_guildmaster',t:'QUEST LOG',who:'GUILD',c:'#7dffa8'},library:{bg:'int_library',npc:'npc_tutor',t:'HOW TO PLAY',who:'PROFESSOR',c:'#6cc6ff'},
+  guild:{bg:'int_guild',npc:'npc_guildmaster',t:'QUEST LOG',who:'GUILD',c:'#7dffa8'},library:{bg:'int_library',npc:'npc_marshal',t:'HOW TO PLAY',who:'THE MARSHAL',c:'#6cc6ff'},
   bestiary:{bg:'int_bestiary',npc:'npc_scholar',t:'BESTIARY',who:'SCHOLAR',c:'#ff6b8a'},camp:{bg:'int_camp',npc:'npc_marshal',t:'THE SEASON',who:'MARSHAL',c:'#ff9a3d'},vault:{bg:'int_treasury',npc:'npc_banker',t:'THE VAULT',who:'BANKER',c:'#ffd36b'}};
 function plHead(k, sub, line, right){ const P=ROOMS[k], bg=PXW[P.bg], n=PXW[P.npc];
   return `<div class="pl td1" style="--c:${P.c}"><div class="pl-sc" style="${bg?`--bg:url(${bg.src})`:''}">${n?`<img class="pl-npc" src="${n.src}" alt="">`:''}<div class="pl-tt"><b>${P.t}</b><small>${sub}</small></div>${right?`<span class="pl-r">${right}</span>`:''}</div><div class="pl-say"><b>${P.who}:</b> ${line}</div></div>`; }

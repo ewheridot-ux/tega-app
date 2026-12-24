@@ -3,6 +3,14 @@
 Full history: docs/decisions-log.md. This page is the current state only. When one line here changes,
 list every screen it touches (see "Where each rule shows up") and update them all in the same pass.
 
+## 0. Dec 24 (b453): the overhaul
+- **The old story is out** (Keeper, lanterns, Pale, books, mentors, district names). The Marshal stands at the fire and says the one most useful next thing. No lore on the side.
+- **Classes and clothes are back in the fight** (rules in `rulebook.md`); the user asked for both. They replace the yearly road and "clothes are looks only".
+- **One card design everywhere** (`js/356-cards.js`, `css/86-play.css`): power and type on the left edge so a fanned hand reads, name on a band in its type's colour, frame metal = rarity, stars = how often you've done it. Hold to read. This replaces the PixelLab `card2_*` frame.
+- **Every action has its own picture** (`cartOf`, words first, then kind, then area). New art goes through the `art-places` branch, never main.
+- **The fight is a stage**: he stands large, you stand in front of him, cards fly at him one by one, then his turn plays out or visibly fails. A finished night shows what you won.
+- **Every goals page shows the card a finished goal deals** (`js/357-goals.js`).
+
 ## 1. Look (applies to every screen)
 - **Dec 23 (b445), one look:** every page opens with a painted scene and the same top bar; everything under it is one kit in `web/src/css/80-one.css`: plum panels #231733 with stepped corners and a dark outline, gold #ffbe3a for what you tap or have chosen, plum for the second choice, no rounded corners.
 - **One typeface: Jersey 15** (`web/fonts/`, ships with the app), nothing under 13 px. This follows the Dec design doc's "one font" and replaces the old five-font role list. Pixelify Sans was tried first and dropped: its 5 reads as an S.
@@ -11,7 +19,6 @@ list every screen it touches (see "Where each rule shows up") and update them al
 - Game colours mean things: gold = main quests / level / legendary · purple = weekly / epic · red = villain HP · green = done. Area colours (Model pink, Datum gold, Content cyan, Body coral, Money green, Social lilac, Mind purple) tint area things only.
 - Places get one accent each (shop, hall, war room, guild, library) on their chrome only.
 - Pixel UI kit frames (status boxes, message box, buttons) inside battles. Painted PixelLab scenes for arenas and places; NPCs idle still, move briefly every ~8 s.
-- Cards everywhere = the real PixelLab card (rarity frame, power on the gem, picture, centred name, stat label). Never a flat chip.
 - "You" = the user's own avatar art, unchanged: never re-background, recolour, crop into a scene or redraw. No hand-made sprites of the user (scalable).
 - Few words, phone-first, no number shown twice on a screen. Render and look before showing; fix overlaps and centring first.
 - Options must differ in structure, but EVERY option must already obey this page.

@@ -39,10 +39,10 @@ function gRoll(key, minR, area){ const G=GR_(), h=hashN(key+':gear'), W=gWeights
   G.pity++; if (G.pity>=10 && r<2) r=2; if (r>=2) G.pity=0;   // fair luck: an Epic at least every 10 drops
   return gNew(a||'MIND', s, r, key); }
 function gChestDrop(key){ const m=/^wb:(.+)$/.exec(key); if (m){ const B=wkBoss(m[1]); return gRoll(key,1,B&&B.area); } if (/^sb:/.test(key)) return gRoll(key,2); if (/^yb:/.test(key)) return gRoll(key,3); return gRoll(key, (R_().chests[key]||{}).min>=2?1:0); }
-function gEquip(id){ const it=gItem(id); if (!it) return; if (gLv(it)>levelFor(computeXP())) return toast('Too high level to wear yet'); GR_().worn[it.s]=id; gStamp(); commit({skipXp:true}); gSheetClose(); toast(`Equipped ${grName(it)}`); }
+function gEquip(id){ const it=gItem(id); if (!it) return; GR_().worn[it.s]=id; gStamp(); commit({skipXp:true}); gSheetClose(); toast(`${grName(it)} on: +${RULES.gearP[it.r]} ${areaOf(it.a).n} cards`); }
 function gUnequip(s){ delete GR_().worn[s]; gStamp(); commit({skipXp:true}); gSheetClose(); }
-function gSalvage(id){ const G=GR_(), it=gItem(id); if (!it) return; for (const s of Object.keys(G.worn)) if (G.worn[s]===id) delete G.worn[s]; G.bag=G.bag.filter(x=>x.id!==id); G.shards+=GEAR_R[it.r].sh; gStamp(); commit({skipXp:true}); gSheetClose(); toast(`+${GEAR_R[it.r].sh} shards`); }
-function gUpgrade(id){ const G=GR_(), it=gItem(id); if (!it||it.r>=3) return; const c=GEAR_R[it.r+1].cost; if (it.r+1>gMaxR(it.a)) return toast('Grow that area’s skill tree to forge this'); if (G.shards<c) return toast(`Needs ${c} shards`); G.shards-=c; it.r++; gStamp(); commit({skipXp:true}); gItemOpen(id); toast(`${grName(it)} is now ${GEAR_R[it.r].n}`); }
+function gSalvage(id){ const G=GR_(), it=gItem(id); if (!it) return; for (const s of Object.keys(G.worn)) if (G.worn[s]===id) delete G.worn[s]; G.bag=G.bag.filter(x=>x.id!==id); G.shards+=GEAR_R[it.r].sh; gStamp(); commit({skipXp:true}); gSheetClose(); toast(`+${GEAR_R[it.r].sh} scraps`); }
+function gUpgrade(id){ const G=GR_(), it=gItem(id); if (!it||it.r>=3) return; const c=GEAR_R[it.r+1].cost; if (G.shards<c) return toast(`Needs ${c} scraps. Take spare clothes apart to get them`); G.shards-=c; it.r++; gStamp(); commit({skipXp:true}); gItemOpen(id); toast(`${grName(it)} is now ${GEAR_R[it.r].n}`); }
 let gfA=null, gfS='tool', gfR=0;
 function gCraft(){ const G=GR_(), a=gfA||AREAS[0].k, c=GEAR_R[gfR].cost; if (gfR>gMaxR(a)) return toast('Grow that area’s skill tree to forge this'); if (G.shards<c) return toast(`Needs ${c} shards`); G.shards-=c; const it=gNew(a,gfS,gfR,'forge'); commit({skipXp:true}); gItemOpen(it.id); toast(`Forged ${grName(it)}`); }
 /* first run: every area you put tree points into hands you a starter piece — nothing you earned is lost */
@@ -50,11 +50,11 @@ function gSeed(){ const G=GR_(); if (G.seeded) return; G.seeded=TODAY; try { for
 function grScore(){ return gWorn().reduce((s,it)=>s+(it.r+1)*25+gLv(it)*8,0); }
 function gTotals(){ const L=gLoadout(), xp=Object.values(L).reduce((s,v)=>s+v,0), st={}; for (const [k] of STATS){ const x=gCardX(k); if (x>1) st[k]=x; }
   return {xp:Math.round(xp*100), areas:Object.keys(L).length, cards:Object.entries(st).map(([k,x])=>`${k} +${Math.round((x-1)*100)}%`).join(' · ')}; }
-function gItemOpen(id){ const it=gItem(id); if (!it) return; const R=GEAR_R[it.r], S0=gearSet(it.a), A=areaOf(it.a), worn=GR_().worn[it.s]===id, lv=gLv(it), ix=gIx(it), nx=150-(ix%150), up=it.r<3?GEAR_R[it.r+1]:null;
-  gSheet(`<div class="gr-card td1 r${R.l}"><div class="gr-ch"><i>${gIcon(it,'gr-big')}</i><div><b>${esc(grName(it).toUpperCase())}</b><span class="gr-rn">${R.n.toUpperCase()} · ${GEAR_SLOTS.find(x=>x[0]===it.s)[1].toUpperCase()} · LV ${lv}</span><span class="gr-set">${esc(S0.set)} set · ${esc(A.n)}</span></div></div>
-    <ul class="gr-fx"><li>${grLine(it)}</li><li>Only your best ${esc(A.n)} piece counts</li></ul>
-    <div class="gr-lvl"><small>ITEM LV ${lv} · ${lv>=levelFor(computeXP())?'capped at your level':`${nx} more ${esc(A.n)} to LV ${lv+1}`}</small><i><u style="width:${Math.round((ix%150)/150*100)}%"></u></i></div>
-    <div class="gr-btns">${worn?`<button onclick="gUnequip('${it.s}')">UNEQUIP</button>`:`<button class="y" onclick="gEquip('${id}')">EQUIP</button>`}${up?`<button onclick="gUpgrade('${id}')" ${it.r+1>gMaxR(it.a)?'disabled':''}>${it.r+1>gMaxR(it.a)?'TREE LOCKED':`${up.n.toUpperCase()} · ${up.cost} ◆`}</button>`:''}<button onclick="gSalvage('${id}')">SALVAGE +${R.sh}</button></div></div>`); }
+function gItemOpen(id){ const it=gItem(id); if (!it) return; const R=GEAR_R[it.r], G=GR_(), A=areaOf(it.a), worn=G.worn[it.s]===id, cur=gItem(G.worn[it.s]), up=it.r<3?GEAR_R[it.r+1]:null, sl=GEAR_SLOTS.find(x=>x[0]===it.s)[1];
+  gSheet(`<div class="wr-one r${R.l}"><div class="wr-top"><i>${gIcon(it)}</i><div><h2>${esc(grName(it))}</h2><span class="wr-r">${R.n} · ${sl}</span></div></div>
+    <p class="wr-big">+${RULES.gearP[it.r]} on every ${esc(A.n)} card</p><p>Only your best ${esc(A.n)} piece counts.${!worn&&cur?` Takes the place of your ${esc(grName(cur))} (+${RULES.gearP[cur.r]} ${esc(areaOf(cur.a).n)}).`:''}</p>
+    <button class="btn wr-c" onclick="${worn?`gUnequip('${it.s}')`:`gEquip('${id}')`}">${worn?'TAKE OFF':'PUT ON'}</button>
+    <div class="mr-l">${up?`<button onclick="gUpgrade('${id}')" ${G.shards<up.cost?'class="dim"':''}>Make it ${up.n}<br><small>${up.cost} scraps · you have ${G.shards}</small></button>`:''}<button onclick="gSalvage('${id}')">Take apart<br><small>+${R.sh} scraps</small></button></div></div>`); }
 function gForgeOpen(){ const G=GR_(); gfA=gfA||AREAS[0].k; const mx=gMaxR(gfA); if (gfR>mx) gfR=mx; const c=GEAR_R[gfR].cost, it={a:gfA,s:gfS,r:gfR};
   gSheet(`<div class="gr-forge td1"><h2 class="g-sh-t">Forge</h2><div class="gr-sh"><b>${G.shards}</b> shards</div>
     <div class="gr-pick">${AREAS.map(A=>`<button class="${A.k===gfA?'on':''}" style="--c:${A.c}" onclick="gfA='${A.k}';gForgeOpen()">${esc(gearSet(A.k).set)}</button>`).join('')}</div>
@@ -63,18 +63,16 @@ function gForgeOpen(){ const G=GR_(); gfA=gfA||AREAS[0].k; const mx=gMaxR(gfA); 
     <div class="gr-prev r${GEAR_R[gfR].l}"><i>${gIcon(it,'gr-big')}</i><span><b>${esc(grName(it))}</b><small>+${Math.round(GEAR_R[gfR].xp*100)}% ${esc(areaOf(gfA).n)} XP${GEAR_R[gfR].cd?` · ${areaStat(gfA)} cards +${Math.round(GEAR_R[gfR].cd*100)}%`:''}</small></span></div>
     ${mx<3?`<div class="gr-lock">${mx<1?'Rare':mx<2?'Epic':'Legendary'} unlocks as your ${esc(areaOf(gfA).n)} skill tree grows</div>`:''}
     <button class="btn gr-go" onclick="gCraft()" ${G.shards<c?'disabled':''}>Forge · ${c} shards</button></div>`); }
-function gearPanel(){ gSeed(); const G=GR_(), xp=computeXP(), lv=levelFor(xp), T=gTotals(), sc=gSetCount(), cls=gClass(), best=Object.entries(sc).sort((x,y)=>y[1]-x[1])[0];
-  const slot=(s,l)=>{ const it=gItem(G.worn[s]); return it?`<button class="gr-s r${GEAR_R[it.r].l}" onclick="gItemOpen('${it.id}')" aria-label="${esc(grName(it))}"><i>${gIcon(it)}</i><span>${l.toUpperCase()}</span><b class="num">LV ${gLv(it)}</b></button>`
-    :`<button class="gr-s empty" onclick="gBagFocus('${s}')" aria-label="Empty ${l} slot"><i></i><span>${l.toUpperCase()}</span><b>EMPTY</b></button>`; };
-  const bag=G.bag.filter(it=>!Object.values(G.worn).includes(it.id)), ch=chestsWaiting().length;
-  return `<div class="gr td1 sec ${pxc('ui_dialog')}"><div class="gr-head"><i></i><div><b>${esc(heroName().toUpperCase())}</b><span>${esc(String(titleNow()||titleOf(lv)).toUpperCase())} · LV ${lv}</span></div><button class="ch-gear" onclick="stMode='settings';setTab='app';render();window.scrollTo(0,0)" aria-label="Settings">⚙️</button></div>
-    <div class="gr-doll"><div class="gr-col">${slot('head','Head')}${slot('body','Body')}${slot('hands','Hands')}</div>
-      <div class="gr-mid"><button class="gr-pic" onclick="levelScene(${lv})" aria-label="Replay your level-up">${charAnim(124)||avWait(124)||avatarSVG(stageOf(lv),'neutral',124,S.evo||{})}</button></div>
-      <div class="gr-col">${slot('tool','Tool')}${slot('acc','Accessory')}${slot('feet','Feet')}</div></div>
-    <div class="gr-tot"><span><small>IN A FIGHT</small><b>${Object.entries(grBest()).map(([a,it])=>`${esc(areaOf(a).n)} +${RULES.gearP[it.r]}`).join(' · ')||'Wear something. Each piece makes its area’s cards hit harder.'}</b></span></div></div>
-  <div class="gr-h td1 sec"><b>YOUR GEAR</b><span class="num">${bag.length}</span></div>
-  <div class="gr-bag td1 sec" id="gr-bag">${bag.map(it=>`<button class="gr-b r${GEAR_R[it.r].l}" data-s="${it.s}" onclick="gItemOpen('${it.id}')" aria-label="${esc(grName(it))}">${gIcon(it)}<b class="num">LV ${gLv(it)}</b></button>`).join('')||'<span class="gr-none">Open chests and win fights for gear</span>'}</div>
-  <div class="gr-src td1 sec"><button onclick="${ch?`chestOpen('${chestsWaiting()[0][0]}')`:"toast('Beat bosses and level up for chests')"}">${pxImg('chest_C','gr-si')}<span><b>${ch} CHEST${ch===1?'':'S'}</b><small>${ch?'open for gear':'none waiting'}</small></span><u>›</u></button></div>`; }
+function gearPanel(){ gSeed(); const G=GR_(), best=grBest(), bon=Object.entries(best), ch=chestsWaiting().length, sh=a=>esc(String(areaOf(a).n).split(/[\s&]/)[0]);
+  const ico=(it,ghost)=>`<i class="${ghost?'gh':''}">${gIcon(it)}</i>`;
+  const slot=([s,l],i)=>{ const it=gItem(G.worn[s]), on=it&&best[it.a]===it; return it?`<button class="wr-s r${GEAR_R[it.r].l}" onclick="gItemOpen('${it.id}')" aria-label="${esc(grName(it))}, plus ${RULES.gearP[it.r]} on ${esc(areaOf(it.a).n)} cards">${ico(it)}<b>${esc(grName(it))}</b><em class="${on?'':'no'}">+${RULES.gearP[it.r]} ${sh(it.a)}</em></button>`
+    :`<button class="wr-s empty" onclick="gBagFocus('${s}')" aria-label="Empty ${l} slot">${ico({a:AREAS[i%AREAS.length].k,s,r:0},1)}<b>${l}</b><em class="no">Empty</em></button>`; };
+  const bag=G.bag.filter(it=>!Object.values(G.worn).includes(it.id)).sort((a,b)=>b.r-a.r);
+  return `<section class="wr sec"><div class="q5-h"><b>CLOTHES</b><span>your best piece for each area counts</span></div><div class="wr-g">${GEAR_SLOTS.map(slot).join('')}</div>
+    <div class="wr-t"><small>IN EVERY FIGHT</small>${bon.length?bon.map(([a,it])=>`<span><b>+${RULES.gearP[it.r]}</b> ${esc(areaOf(a).n)} cards</span>`).join(''):'<p>Put something on. Each piece makes its area’s cards hit harder.</p>'}</div></section>
+  <section class="wr sec"><div class="q5-h"><b>YOUR BAG</b><span>${G.shards} scrap${G.shards===1?'':'s'}</span></div>
+  <div class="wr-b" id="gr-bag">${bag.map(it=>`<button class="gr-b wr-i r${GEAR_R[it.r].l}" data-s="${it.s}" onclick="gItemOpen('${it.id}')" aria-label="${esc(grName(it))}, ${GEAR_R[it.r].n}">${gIcon(it)}<b class="num">+${RULES.gearP[it.r]}</b></button>`).join('')||'<p>Clothes drop from chests. Beat villains and level up for chests.</p>'}</div>
+  ${ch?`<button class="btn wr-c" onclick="chestNext()">${pxImg('chest_L','gr-si')} OPEN ${ch} CHEST${ch===1?'':'S'}</button>`:''}</section>`; }
 
 /* b354: every skill tree's Forge row — what the tree has unlocked for this area's gear, and how much of the set you own */
 function gForgeStrip(a){ const S0=gearSet(a), mx=gMaxR(a), inv=tInvested(a), own=new Set(GR_().bag.filter(it=>it.a===a).map(it=>it.s)), need=['','3 points in this tree','8 points in this tree','the capstone'];

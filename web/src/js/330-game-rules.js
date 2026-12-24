@@ -281,22 +281,19 @@ function ladder(){ const L=[], W=wkBoss(); if (!W.none) L.push({id:'wk', ic:W.ic
 function ladderHtml(){ return `<div class="lad">${ladder().map(b=>`<button class="lad-r ${b.dead?'dead':''}" style="--c:${b.c}" onclick="${b.open}"><span class="lad-ic">${b.dead?'💀':b.ic}</span><span class="lad-m"><b>${esc(b.n.replace(/^The /,''))}</b><small>${esc(b.sub)}</small><i><u style="width:${Math.round(b.pct*100)}%"></u></i></span>${b.cards&&!b.dead?`<em class="num">${b.cards}</em>`:''}</button>`).join('')}</div>`; }
 /* how to play — written from RULES, so the page can never disagree with the game */
 function rulesOpen(){ const P=RULES;
-  gSheet(plHead('library','THE RULES · 15', 'Fifteen rules and you’re ready. Tap a villain in the Arena to see what beats it.')+`<div class="cf rules pl-b td1"><ol class="ru-l">
-      <li><b>Do something real, get a card.</b> Every action you log becomes one card in this week’s deck, and pays its XP once.</li>
-      <li><b>Bigger actions, stronger cards.</b> A daily is ${P.dailyP}, a Top 3 is ${P.mainP}, a big win is more.</li>
-      <li><b>One turn a night.</b> Draw 5, play up to 3, hold 1 for tomorrow. Cards you don’t play stay in the deck.</li>
-      <li><b>Seven kinds of card.</b> Action, Rest, Money, Make, Social, Mind and Work. The seal in the middle shows which.</li>
-      <li><b>Pairs hit harder.</b> Action with Rest, Make with Social, Money with Mind, played the same night.</li>
-      <li><b>Every villain fights its own way.</b> It shows tonight’s move and what stops it. The Fog hides your best card, the Hermit breaks pairs, the Leak heals.</li>
-      <li><b>After its big move it’s winded.</b> That night your hit counts ×1.5, so hold a strong card for it.</li>
-      <li><b>One villain a week.</b> It arrives Monday and escapes Sunday night. It’s the pattern most in your way right now.</li>
-      <li><b>Your weekly goals are his shields.</b> On Monday he calls you out on up to ${P.shields} of them. Each shield still up takes ${Math.round(P.shieldPct*100)}% off your hits. Finish the goal and it breaks.</li>
-      <li><b>Your stats make your cards stronger.</b> Six stats grow on days you do the real thing, plus one point for each villain you beat. Every ${P.statStep} points is +1 on that stat’s cards, up to +${P.statMax}. They count from the next Monday.</li>
-      <li><b>The season boss has four powers.</b> From Frost 2027, each one hangs on a season goal of yours. Hit the goal and he loses it for good.</li>
-      <li><b>Side quests end in a boss.</b> One at a time, three steps in one area, then ${P.sideNights} nights to beat him. Win a ${P.sideCard} power card and +1 to a stat.</li>
-      <li><b>Each season ends with a boss.</b> Key results you hit are what hurt it. The Old Year waits in December.</li>
-      <li><b>On Sunday, change one card.</b> Add one, upgrade one, or retire one. Relics change a rule and swap on Sundays too.</li>
-      <li><b>You never lose what you built.</b> XP and level only go up. Rest is a real card, and a missed day takes nothing back.</li>
+  gSheet(plHead('library','THE RULES · 12', 'Your real life is the deck. Your goals are the quests. The rest is who’s in your way.')+`<div class="cf rules pl-b td1"><ol class="ru-l">
+      <li><b>Do something real, get a card.</b> A daily is ${P.dailyP} power, a workout ${P.gymP}, a Top 3 ${P.mainP}. Every action also pays its XP once.</li>
+      <li><b>One turn a night.</b> Draw 5, play up to 3, hold 1 for tomorrow. Hold your finger on a card to read it.</li>
+      <li><b>Pairs multiply the whole hand.</b> Action with Rest, Make with People, Money with Mind.</li>
+      <li><b>He shows his move.</b> The bubble says what he does tonight and which card stops it. Cards that stop him are marked.</li>
+      <li><b>After a big move he’s winded.</b> That night your hit counts ×1.5. Save something strong for it.</li>
+      <li><b>Your weekly goals are his shields.</b> He calls you out on up to ${P.shields}. Each shield still up takes ${Math.round(P.shieldPct*100)}% off your hits. Finish the goal and it breaks.</li>
+      <li><b>Your class has one move.</b> Do ${P.clCharge} real things of its kind in a week and it’s ready. Use it once a fight. Classes rank up when you win.</li>
+      <li><b>Stats and clothes make cards stronger.</b> Stats grow only on days you did the thing: every ${P.statStep} points is +1 on its cards. Your best piece of clothing for an area adds up to +${P.gearP[3]}.</li>
+      <li><b>Season goals beat the season boss.</b> Each one you hit is a card against him, and from Frost 2027 it takes away one of his four powers.</li>
+      <li><b>December is you, last year.</b> The last boss plays what you really did a year ago. Year goals make him weaker, and villains you beat fight on your side.</li>
+      <li><b>On Sunday, change one card.</b> Add one, upgrade one or retire one. Relics and class swap on Sundays too.</li>
+      <li><b>You never lose what you built.</b> XP, level and stats only go up. Rest is a real card, and a missed day takes nothing back.</li>
     </ol></div>`); }
 /* season deck builder — new goals come from what you actually did last season, scaled up a notch */
 function deckSuggest(){ const [a,b]=qBounds(qShift(THIS_Q,-1)), E=actionsIn(a,b), by={};

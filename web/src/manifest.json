@@ -322,6 +322,14 @@
    "anchor": "/* ===================== b453: classes you play"
   },
   {
+   "file": "js/356-cards.js",
+   "anchor": "/* ===================== b453: one card, everywhere"
+  },
+  {
+   "file": "js/357-goals.js",
+   "anchor": "/* ===================== b453: every goal shows its card"
+  },
+  {
    "file": "js/360-boot.js",
    "anchor": "(function(){ let RX=null; const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','CANVAS','svg','text','NOSCRIPT','CODE','PRE']);"
   },
@@ -388,6 +396,10 @@
   {
    "file": "art/pxn.js",
    "out": "art/pxn.js"
+  },
+  {
+   "file": "art/pxp.js",
+   "out": "art/pxp.js"
   }
  ]
 }

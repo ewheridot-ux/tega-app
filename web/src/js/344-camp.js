@@ -3,6 +3,7 @@
    tap to log. Pixel grid: 1 unit = 2 css px at a 390-wide phone, scaled to the screen. The rest of Today stays under the camp. ===================== */
 const PLACE5=[['today','CAMP','ic_tent'],['arena','ARENA','ic_swords'],['map','MAP','ic_map'],['market','MARKET','ic_pouch'],['hall','HALL','ic_trophy']];
 function placeOf(v){ if (v==='today'||GOALS.some(([k])=>k===v)) return 'today'; if (v==='arena'||v==='bosses') return 'arena'; if (v==='market') return 'market'; if (v==='hall'||v==='evolve'||v==='trophies'||v==='city') return 'hall'; return 'map'; }
+try { Object.assign(PXW,(window.PXP||{}).w||{}); window.PXK=Object.assign(window.PXK||{},(window.PXP||{}).k||{}); } catch(e){}   /* b453: art/pxp.js */
 try { for (const [k,v] of Object.entries(window.PXC||{})) if (k.startsWith('cart_') && !PXW[k]) PXW[k]={src:v}; } catch(e){}
 const _cartOf0=cartOf;
 cartOf=function(c){ const l=String(c&&c.l||''); if (/\b(run|jog)/i.test(l)) return PXW.cart_run?'run':_cartOf0(c); if (/yoga/i.test(l)) return PXW.cart_yoga?'yoga':_cartOf0(c); if (/\bread|\bbook\b/i.test(l)) return PXW.cart_read?'read':_cartOf0(c);
@@ -45,20 +46,7 @@ const CAMP=(()=>{
   const PAL = { plum:'#4a3466', wood:'#7a5230', gold:'#e8a83a', ice:'#3a7ab0', cream:'#f4ead8', ember:'#ff9a3d' };
   let el;
   const place = (node, x, y, cls) => { node.style.position = 'absolute'; node.style.left = x * S + 'px'; node.style.top = y * S + 'px'; if (cls) node.className = cls; el.appendChild(node); return node; };
-  async function card(o, done) { const c = cv(48, 64), g = c.getContext('2d'); const ox = 4, oy = 4, W = 44, H = 60, sc = SUIT[o.suit];
-    px(g, ox + 1, oy, W - 2, H, OUT); px(g, ox, oy + 1, W, H - 2, OUT); px(g, ox + 1, oy + 1, W - 2, H - 2, '#a8c4e0'); px(g, ox + 1, oy + H - 3, W - 2, 2, '#5a7090'); px(g, ox + 2, oy + 1, W - 4, 1, '#e8f4ff');
-    px(g, ox + 3, oy + 3, W - 6, H - 7, OUT);
-    const AS = (PXW['cart_' + o.art] || PXW.cart_main || {}).src; if (AS) { const art = await load(AS), aw = W - 8, ah = 22, t = document.createElement('canvas'); t.width = aw; t.height = ah; const tg = t.getContext('2d'); tg.imageSmoothingQuality = 'high';
-    const sw = Math.min(art.width, art.height * aw / ah), sh = sw * ah / aw; tg.drawImage(art, (art.width - sw) / 2, (art.height - sh) / 2, sw, sh, 0, 0, aw, ah); g.drawImage(t, ox + 4, oy + 4); }
-    px(g, ox + 4, oy + 26, W - 8, 4, sc); px(g, ox + 4, oy + 26, W - 8, 1, shade(sc, 1.3));
-    px(g, ox + 4, oy + 30, W - 8, H - 37, '#f0e2c0');
-    const ic = k => BADGES3['I' + k];
-    if (o.pair) { g.drawImage(await load(ic('link')), ox + 10, oy + 34); g.drawImage(await load(ic(o.pair)), ox + 22, oy + 34); }
-    px(g, ox + 4, oy + 53, W - 8, 3, '#f0e2c0'); const ln = mkWrap(String(o.l).toUpperCase(), 36, w3); ln.forEach((nm, i) => t3(g, nm, ox + (W - w3(nm)) / 2 | 0, oy + (ln.length > 1 ? 44 + i * 6 : 47), '#2a1a0e'));   /* b445: whole names, on two lines when they need it */
-    circle(g, ox + 22, oy + 28, 6, OUT); circle(g, ox + 22, oy + 28, 5, '#c9c2dc'); circle(g, ox + 22, oy + 28, 4, shade(sc, .3)); g.drawImage(await load(ic(o.suit)), ox + 17, oy + 23);
-    circle(g, 7, 7, 6, OUT); circle(g, 7, 7, 5, '#e8a83a'); circle(g, 7, 7, 4, '#2a1a40'); const n = String(o.p); t3(g, n, 8 - w3(n) / 2 - .5 | 0, 5, '#ffe9a6');
-    if (done) { btn(g, ox + W - 12, 0, 12, 12, '#3fbf5f', 2); [[3,6],[4,7],[5,8],[6,7],[7,6],[8,5],[9,4]].forEach(([x, y]) => px(g, ox + W - 12 + x - 1, y - 2, 1, 2, '#fff')); }
-    return c; }
+  const card = (o, done) => CAMP.kit.card(o, done);   /* b453: the one card, 356-cards.js */
   function lit(img, fx, fy) { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0); const d = g.getImageData(0, 0, c.width, c.height), p = d.data, w = c.width;
     const a = (x, y) => x < 0 || y < 0 || x >= w || y >= c.height ? 0 : p[(y * w + x) * 4 + 3];
     for (let y = 0; y < c.height; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (!p[i + 3]) continue; p[i] *= .8; p[i + 1] *= .74; p[i + 2] *= .86;

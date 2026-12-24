@@ -345,7 +345,7 @@ function vEvolve(){
   if (stMode==='settings') return vSettings();
   if (!['overview','look'].includes(chTab)) chTab='overview';   /* b445: the old city is gone; the Map is the one world */
   if (chTab==='look') return `<button class="btn ghost sm sec" onclick="chTab='overview';render();window.scrollTo(0,0)">‹ Back</button>`+gearPanel()+charLookTab();
-  return charAreas()+actFeed()+foldCards(statDrop(vStats(),['Furthest behind','Money','Bench time'])+tellsCard(), ['Consistency','XP per week','Your tells','Records'], '', {Consistency:`${[...Array(30)].filter((_,i)=>dayActive(addDays(TODAY,-i))).length} of the last 30 days`, Records:`best streak ${bestDailyStreak()}`})+cityMore();
+  return `<div class="card sec ch-st">${st5Html()}</div>`+charAreas()+actFeed()+foldCards(statDrop(vStats(),['Furthest behind','Money','Bench time'])+tellsCard(), ['Consistency','XP per week','Your tells','Records'], '', {Consistency:`${[...Array(30)].filter((_,i)=>dayActive(addDays(TODAY,-i))).length} of the last 30 days`, Records:`best streak ${bestDailyStreak()}`})+cityMore();
 }
 function vTrophies(){ stMode='settings'; setTab='trophies'; return vEvolve(); }
 /* ---------- backup: a file you keep + a weekly cloud snapshot ---------- */
