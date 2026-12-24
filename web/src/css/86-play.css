@@ -87,3 +87,11 @@
 .mr-l small{font-size:14px;color:#b8a8d0}.mr-l .dim{opacity:.55}
 .msh .su-ok{display:block;width:100%;margin-top:12px}
 .lod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:374px;font-family:var(--f-body)}.lod button{all:unset;pointer-events:auto;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;text-align:center;background:#2a1a40;box-shadow:inset 0 -4px 0 #1a1028,0 0 0 2px #0b0710}.lod img{width:52px;height:52px;object-fit:contain;image-rendering:pixelated}.lod b{font-weight:500;font-size:18px;color:#fff}.lod small{font-size:15px;line-height:1.05;color:#ffe9a6}
+/* loot, clothes and levels on the same frame */
+.rwk .pc-n{height:22cqw}.rwk .pc-n b{font-size:14cqw}.rwk-d{position:absolute;left:6.5cqw;right:6.5cqw;top:98.5cqw;bottom:6.5cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5cqw;padding:0 3cqw;box-sizing:border-box;background:#1c1228;font-family:var(--f-body);font-size:11.5cqw;line-height:1;text-align:center;color:#8fe0a8}.rwk-d b{font-weight:500;color:#fff}.rwk-d small{font-size:12cqw;color:#ffe08a}
+.rwk .pc-a{display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--t) 70%,#1c1228),#120b1c 75%)}.rwk .pc-a::after{display:none}.rwk .pc-a>*{position:static!important;width:auto!important;height:100%!important;max-width:100%;display:grid!important;place-items:center;background:none!important;font-size:40cqw!important;inset:auto!important}.rwk .pc-a>img,.rwk .pc-a img{position:static!important;width:auto!important;height:56cqw!important;object-fit:contain!important;image-rendering:pixelated}.rwk .rw-me>*{height:64cqw!important;width:auto!important}
+.rwk-p{position:absolute;left:9cqw;top:9cqw;z-index:3;font-style:normal;font-size:10cqw;line-height:1;padding:1.5cqw 3cqw;color:#fff;background:#0b0710c0}
+#f3.champ .hand .c4.g::before{content:"DOUBLE"}
+.pc.sk-noir .pc-a img{filter:grayscale(1) contrast(1.3) brightness(1.08)}.pc.sk-gilded .pc-a img{filter:sepia(.9) saturate(2.2) hue-rotate(-12deg) brightness(1.1)}.pc.sk-noir{--t:#e8344c!important}.pc.sk-gilded{--m1:#fff3b8;--m2:#e0a030;--m3:#80520e}
+.pfm5.lk .pc-a img{filter:brightness(0);opacity:.7}.pfm5.lk .rwk-d{color:#b8a8d0}.pfm5.pin .pc{outline:3px solid #ffe08a}
+#f3:has(.aft .btn) .bot .end{display:none}

@@ -42,11 +42,11 @@ const card = () => page.evaluate(() => { go('today'); render(); const c = docume
 await page.waitForTimeout(3500); ok('no finale for a season before they joined', !(await page.$('#swr')));
 ok('the first-day quests are on Camp', /0 of 4/.test(await card())); await shot('camp-new');
 const tap = async t => { await page.locator('.su-c button', { hasText: t }).click(); await page.waitForTimeout(500); };
-await tap('Tell the Keeper'); await shot('name'); await page.fill('#su-n', 'Ada Lamp'); await page.getByText('THAT’S ME').click(); await page.waitForTimeout(300);
+await tap('Tell us your name'); await shot('name'); await page.fill('#su-n', 'Ada Lamp'); await page.getByText('THAT’S ME').click(); await page.waitForTimeout(300);
 ok('name quest', await page.evaluate(() => heroName() === 'Ada Lamp' && !!S.setup.q.name) && /1 of 4/.test(await card()));
 await tap('Choose your look'); await page.locator('.su-lk button').nth(3).click(); await page.waitForTimeout(200); await shot('look'); await page.getByText('KEEP THIS LOOK').click(); await page.waitForTimeout(300);
 ok('look quest: the camp walker and the portrait both change', await page.evaluate(() => S.me.look === 'town3' && PXW.me_walk === PXW.town3_se_walk && avatarSVG(1).includes(PXW.town3_se_walk.src)) && /2 of 4/.test(await card()));
-await card(); await tap('Set your first goal'); await shot('goal'); await page.locator('.su-g button', { hasText: 'Read most days' }).click(); await page.waitForTimeout(200); await page.getByText('CARRY THIS ONE').click(); await page.waitForTimeout(300);
+await card(); await tap('Set your first goal'); await shot('goal'); await page.locator('.su-g button', { hasText: 'Read most days' }).click(); await page.waitForTimeout(200); await page.getByText('SET THIS GOAL').click(); await page.waitForTimeout(300);
 ok('goal quest: one goal with a number that fits the season', await page.evaluate(() => { const o = S.quarters[THIS_Q].objectives; return o.length === 1 && o[0].krs[0].src === 'habit:read' && o[0].krs[0].target >= 1 && o[0].krs[0].target <= suGoalDays(); }) && /3 of 4/.test(await card())); await shot('camp-3of4');
 await page.evaluate(() => { ensureDay(TODAY).habits.read = true; commit(); }); await page.waitForTimeout(300);
 ok('ticking a card finishes the fourth quest and the list leaves', (await card()) === '' && await page.evaluate(() => !!S.setup.done && Object.keys(S.setup.q).length === 4));

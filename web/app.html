@@ -5653,6 +5653,14 @@ html body:not(#z):not(#zz) #toast,.toast-act{background:var(--pn)!important;colo
 .mr-l small{font-size:14px;color:#b8a8d0}.mr-l .dim{opacity:.55}
 .msh .su-ok{display:block;width:100%;margin-top:12px}
 .lod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:374px;font-family:var(--f-body)}.lod button{all:unset;pointer-events:auto;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;text-align:center;background:#2a1a40;box-shadow:inset 0 -4px 0 #1a1028,0 0 0 2px #0b0710}.lod img{width:52px;height:52px;object-fit:contain;image-rendering:pixelated}.lod b{font-weight:500;font-size:18px;color:#fff}.lod small{font-size:15px;line-height:1.05;color:#ffe9a6}
+/* loot, clothes and levels on the same frame */
+.rwk .pc-n{height:22cqw}.rwk .pc-n b{font-size:14cqw}.rwk-d{position:absolute;left:6.5cqw;right:6.5cqw;top:98.5cqw;bottom:6.5cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5cqw;padding:0 3cqw;box-sizing:border-box;background:#1c1228;font-family:var(--f-body);font-size:11.5cqw;line-height:1;text-align:center;color:#8fe0a8}.rwk-d b{font-weight:500;color:#fff}.rwk-d small{font-size:12cqw;color:#ffe08a}
+.rwk .pc-a{display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--t) 70%,#1c1228),#120b1c 75%)}.rwk .pc-a::after{display:none}.rwk .pc-a>*{position:static!important;width:auto!important;height:100%!important;max-width:100%;display:grid!important;place-items:center;background:none!important;font-size:40cqw!important;inset:auto!important}.rwk .pc-a>img,.rwk .pc-a img{position:static!important;width:auto!important;height:56cqw!important;object-fit:contain!important;image-rendering:pixelated}.rwk .rw-me>*{height:64cqw!important;width:auto!important}
+.rwk-p{position:absolute;left:9cqw;top:9cqw;z-index:3;font-style:normal;font-size:10cqw;line-height:1;padding:1.5cqw 3cqw;color:#fff;background:#0b0710c0}
+#f3.champ .hand .c4.g::before{content:"DOUBLE"}
+.pc.sk-noir .pc-a img{filter:grayscale(1) contrast(1.3) brightness(1.08)}.pc.sk-gilded .pc-a img{filter:sepia(.9) saturate(2.2) hue-rotate(-12deg) brightness(1.1)}.pc.sk-noir{--t:#e8344c!important}.pc.sk-gilded{--m1:#fff3b8;--m2:#e0a030;--m3:#80520e}
+.pfm5.lk .pc-a img{filter:brightness(0);opacity:.7}.pfm5.lk .rwk-d{color:#b8a8d0}.pfm5.pin .pc{outline:3px solid #ffe08a}
+#f3:has(.aft .btn) .bot .end{display:none}
 </style>
 
 <div class="app" id="app"></div>
@@ -5666,7 +5674,7 @@ html body:not(#z):not(#zz) #toast,.toast-act{background:var(--pn)!important;colo
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, fresh:TODAY, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:[], review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'read',name:'Read',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'expense',name:'Log spend',icon:'💰'}], habitsV:1, weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b452';
+const BUILD='b453';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -11204,7 +11212,7 @@ function chestOpen(key){ pxNeed(); const R=R_(), c=R.chests[key]; if (!c || c.op
   if (typeof coOpenChest==='function'&&!window.__oldChest){ try { return coOpenChest(key,c,got,gi); } catch(e){ console.error(e); } }
   let m=document.getElementById('chestm'); if (!m){ m=document.createElement('div'); m.id='chestm'; document.body.appendChild(m); }
   const best=got.reduce((a,b)=>b.r>a.r?b:a), r=gi?gi.r:best.r, rest=gi?got:got.filter(x=>x!==best), close=`document.getElementById('chestm').remove();render()`;
-  const card=gi?`<button class="rw-tap" onclick="document.getElementById('chestm').remove();gItemOpen('${gi.id}')" aria-label="Open ${esc(grName(gi))}">${rwCard(gi.r, gIcon(gi,'btc-a'), grName(gi), `${esc(gearSet(gi.a).set)} set<br>+${Math.round(GEAR_R[gi.r].xp*100)}% XP`, String((GEAR_SLOTS.find(x=>x[0]===gi.s)||[,''])[1]).toUpperCase())}</button>`
+  const card=gi?`<button class="rw-tap" onclick="document.getElementById('chestm').remove();gItemOpen('${gi.id}')" aria-label="Open ${esc(grName(gi))}">${rwCard(gi.r, gIcon(gi,'btc-a'), grName(gi), `+${RULES.gearP[gi.r]} on ${esc(areaOf(gi.a).n)} cards`, String((GEAR_SLOTS.find(x=>x[0]===gi.s)||[,''])[1]).toUpperCase())}</button>`
     :rwCard(best.r, `<span class="btc-a rw-em">${best.ic}</span>`, best.n, `+${LOOT_GOLD[best.r]} gold`, 'LOOT');
   m.className='chestm rw td1'; m.style.setProperty('--rc',RW_C[r]); m.innerHTML=`<div class="rw-in"><h2 class="rw-h">${['LOOT!','RARE!','EPIC!','LEGENDARY!'][r]}</h2><div class="rw-c">${cbFlip(card)}</div>
     <div class="rw-box rw-src">${pxImg('chest_'+'CREL'[r],'rw-ci')}<div><b>FROM ${esc(String(c.src||'').toUpperCase())}</b><small>${esc(nice(TODAY).toUpperCase())}</small></div></div>
@@ -11320,7 +11328,7 @@ function bigStill(k){ const sp=BOSS_SPR[k]||k, P=PXW[sp+'_still']; return P?P.sr
 window.addEventListener('resize',()=>{ try { btFit(); } catch(e){} });
 function btFit(){ const h=document.querySelector('#bt .bt-hand'); if (!h) return; h.style.removeProperty('--w'); const H=h.getBoundingClientRect().height, w=Math.max(52,Math.min(84,(innerWidth-44)/4,(H-32)/1.4)); h.style.setProperty('--w',w.toFixed(1)+'px'); }
 function bigArena(o){ pxNeed(); const d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, hN=(S.habits||[]).length||1, x=chargeX(), lv=levelFor(computeXP()), me=esc(heroName()), F=o.foe;
-  const card=c=>{ const L='CREL'[c.r]; return cfDress(`<span class="btc r-${L} ${pxc('card2_'+L)}">${c.art?`<img class="btc-a" src="${c.art}" alt="">`:''}<b class="btc-p num">${c.p}</b><span class="btc-n">${esc(c.name)}</span><span class="btc-d">${c.txt}</span><span class="btc-s">${c.plate}</span></span>`, L, null, 1); };
+  const card=c=>rwCard(c.r, c.art?`<img src="${c.art}" alt="">`:'', c.name, c.txt, c.plate);
   const ALL=o.cards||[], MAXH=7, H=ALL.slice(0,ALL.length>MAXH?MAXH-1:MAXH), more=ALL.length-H.length, html=`<div class="bt big ${o.last?'hit':''}" style="--c:${o.c}">
     <div class="bt-ar ${pxc(PXW[o.ar]?o.ar:'arena_night')}"><div class="bt-stage">
       <span class="bt-sh foe"></span><div class="bt-foe">${btBoss({k:F.k, n:F.n, pct:F.pct, dead:F.dead, ic:F.ic})}${o.last?pxSheet('vfx_slash2_a','bt-fx s',1,.3)+pxSheet('vfx_impact_a','bt-fx i',1,.42)+`<b class="bt-pop num">−${o.last}</b>`:''}</div>
@@ -15992,7 +16000,7 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
   const av=(()=>{ try { return charAnim(150)||avatarSVG(stg, moodFor(TODAY), 150, S.evo||{}); } catch(e){ return ''; } })();
   const PINS=(R_().pf||{}).pins||[], G0=[...TC.got.filter(c=>PINS.includes(c.t+'|'+c.d)), ...TC.got.filter(c=>!PINS.includes(c.t+'|'+c.d))];
   /* b414: the profile is your player card (gold Sculpted frame, avatar in the art window, title on the type line, XP and records in the rules box); the collection is pixel cards */
-  const pin=c=>PINS.includes(c.t+'|'+c.d), mini=(c,lk)=>`<div class="pfm ${lk?'lk':''} ${!lk&&pin(c)?'pin':''}" ${lk?'':`role="button" onclick="pfPin('${esc(c.t+'|'+c.d).replace(/&#39;/g,'')}')"`} style="--c:${c.c||'#5a5a6e'}"><img src="${cfImg(lk?'C':c.r,'X')}" alt=""><span class="pfm-n">${esc(lk?'???':c.t.split(' · ')[0])}</span><span class="pfm-w"></span><span class="pfm-t">${esc(lk?'Beat '+c.t+' to unlock':c.t)}</span><span class="pfm-f">${lk?'LOCKED':!lk&&pin(c)?'PINNED':esc(nice(c.d).toUpperCase())}</span></div>`;
+  const pin=c=>PINS.includes(c.t+'|'+c.d), mini=(c,lk)=>{ const im=colArt(c.t); return `<div class="pfm5 ${lk?'lk':''} ${!lk&&pin(c)?'pin':''}" ${lk?'':`role="button" onclick="pfPin('${esc(c.t+'|'+c.d).replace(/&#39;/g,'')}')"`}>${rwCard(lk?0:c.r==='L'?3:2,im?`<img src="${im}" alt="">`:'',lk?'???':c.t.split(' · ')[0],lk?'Beat '+esc(c.t):esc(c.t.split(' · ')[1]||'')+`<br>${esc(nice(c.d))}`,!lk&&pin(c)?'PINNED':'')}</div>`; };
   const grid=[...G0.slice(0,11).map(c=>mini(c)), ...TC.lock.slice(0,Math.max(1,12-Math.min(11,TC.got.length))).map(c=>mini(c,1))].join('');
   const PF=(R_().pf ||= {pins:[]}), FR=pfFrames(), fr=FR.find(f=>f.k===PF.frame)||FR[0], seg=Math.round(pct*16);
   gSheet(`<div class="pf pf2">
@@ -16008,8 +16016,10 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
     <div class="pf2-grid">${grid}</div>
     ${T.length?`<div class="pf2-hd"><b>TITLES</b><span>tap to wear</span></div><div class="pf2-tags">${T.map((t,i)=>`<button class="${t[0]===cur?'on':''}" onclick="titleWear(${i})">${esc(t[0])}</button>`).join('')}</div>`:''}
     ${FR.length>1?`<div class="pf2-hd"><b>CARD GLOW</b><span>${FR.length} earned</span></div><div class="pf2-tags">${FR.map(f=>`<button class="${f.k===fr.k?'on':''}" onclick="pfFrame('${f.k}')">${esc(f.n)}</button>`).join('')}</div>`:''}
-    <div class="pf2-btns"><button onclick="rulesOpen()">HOW TO PLAY</button><button onclick="gSheetClose();mTab='card';go('model')">MEASUREMENTS</button><button onclick="gSheetClose();go('evolve')">SKILLS ›</button></div>
+    <div class="pf2-btns"><button onclick="rulesOpen()">HOW TO PLAY</button><button onclick="gSheetClose();mTab='card';go('model')">MEASUREMENTS</button><button onclick="gSheetClose();go('evolve')">CHARACTER ›</button></div>
   </div>`); }
+/* the picture for a card in your collection: the villain it came from, or what you did */
+function colArt(t){ t=String(t); try { for (const k of Object.keys(ABOSS)){ const n=String(aBossState(k).name).replace(/^The /,''); if (n&&t.includes(n)&&bigStill(k)) return bigStill(k); } for (const n in SEASON_BOSS) if (t.includes(String(SEASON_BOSS[n].n).replace(/^The /,''))) return bigStill(SEASON_SK[n]); if (t.includes('Old Year')) return bigStill('oldyear'); for (const k of CH_VIL) if (t.includes(chVil(k).replace(/^The /,''))) return bigStill(k); } catch(e){} return (PXW['cart_'+cartOf({l:t,kind:'win'})]||{}).src||''; }
 function pfFrames(){ const R=R_(), F=[{k:'holo', n:'Holo', bg:'var(--holo)'}];
   for (const q of Object.keys(R.sboss||{}).sort()){ const T=SEASON_T[+q.slice(-1)]||{}; F.push({k:'s-'+q, n:(T.name||'Season')+' '+q.slice(0,4), bg:`linear-gradient(135deg,${T.c||'#ff9a3d'},#1a1226 55%,${T.c||'#ff9a3d'})`}); }
   for (const y of Object.keys(R.yboss||{})) F.push({k:'y-'+y, n:'Gold '+y, bg:'var(--f-L)'}); return F; }
@@ -16697,7 +16707,7 @@ function shopLooks(){ const g=goldNow(), lv=levelFor(computeXP()), K=LK_(), on=l
     <div class="shop-sh">Card backs show when a card flips: chests, Sunday picks, your season finale and locked cards in your collection. Card art changes the picture on every card you play.</div>`; }
 /* the same card three ways: a plain one with real art (your most-played kind), in this skin */
 function skinPreview(k){ let c=null; try { const B=wkBoss(); const A=[...(wkHand(B)||[]),...(B.cards||[])]; const ok=x=>x.st&&!x.armor&&cartOf(x); c=A.find(x=>ok(x)&&(x.ty||'attack')==='attack')||A.find(x=>ok(x)&&x.ty!=='rest')||A.find(ok); } catch(e){} const st=c?.st||'STR', src=c?(PXW['cart_'+cartOf(c)]||{}).src||'':'';
-  return `<span class="sh3-cd">${cfDress(`<span class="btc r-R"><img class="btc-a" src="${src}" alt=""><span class="btc-n">${esc(String(c?.l||'Gym session').replace(/^(Top 3|Main): ?/,''))}</span><span class="btc-d kw"><b>${String(c?.ty||'attack').toUpperCase()}</b>today</span><span class="btc-s"></span></span>`,'R',st).replace(/^<span class="btc v2 (sk-\w+ )?/,`<span class="btc v2 sk-${k} `)}</span>`; }
+  return `<span class="sh3-cd">${pcHtml(c?pcOf(c,{sk:k}):{l:'Gym session',p:12,t:'action',art:'gym',sk:k})}</span>`; }
 const RW_USD={rw_food:'$20',rw_movie:'$30',rw_off:'no cost',rw_treat:'',rw_event:'$100',rw_big:''};
 function shopRewards(){ const g=goldNow(), pace=goldPace(), L=[...SHOP.filter(it=>it.g==='r').map(it=>({ic:it.ic, n:it.n, d:RW_USD[it.id]||'', c:it.cost, on:`shopBuy('${it.id}')`})), ...RC_().map(x=>({ic:'🎁', n:x.n, d:`$${x.usd}`, c:rcCost(x), on:`rcBuy('${x.id}')`, del:x.id}))].sort((a,b)=>a.c-b.c);
   const away=c=>{ if (g>=c) return 'yours now'; const w=Math.ceil((c-g)/pace); return `about ${w} week${w===1?'':'s'} away`; };
@@ -16919,7 +16929,7 @@ function coEnd(quiet){ const G=CO; if (!G) return; cancelAnimationFrame(G.raf); 
 /* the chest you tap: same rewards as before (1 loot card, 2 with Lucky, + a gear card when one drops) — only how it opens changed */
 function coOpenChest(key, c, got, gi){ const rr=Math.max(...got.map(x=>x.r), gi?gi.r:0), cr='CREL'[Math.max(0,Math.min(3,c.r??rr))];
   const cards=got.map(it=>({r:it.r, gold:LOOT_GOLD[it.r]||0, html:rwCard(it.r,`<span class="btc-a rw-em">${it.ic}</span>`,it.n,`+${LOOT_GOLD[it.r]} gold`,'LOOT')}));
-  if (gi) cards.push({r:gi.r, gold:0, html:rwCard(gi.r, gIcon(gi,'btc-a'), grName(gi), `${esc(gearSet(gi.a).set)} set<br>+${Math.round(GEAR_R[gi.r].xp*100)}% XP`, String((GEAR_SLOTS.find(x=>x[0]===gi.s)||[,''])[1]).toUpperCase())});
+  if (gi) cards.push({r:gi.r, gold:0, html:rwCard(gi.r, gIcon(gi,'btc-a'), grName(gi), `+${RULES.gearP[gi.r]} on ${esc(areaOf(gi.a).n)} cards`, String((GEAR_SLOTS.find(x=>x[0]===gi.s)||[,''])[1]).toUpperCase())});
   const g1=goldNow(), g0=Math.max(0,g1-cards.reduce((a,x)=>a+x.gold,0)), worn=gi&&gWorn().some(x=>x.id===gi.id);
   const panel=`<div class="co-src">${pxImg('chest_'+cr,'co-ci')}<div><b>FROM ${esc(String(c.src||'').toUpperCase())}</b><small>${esc(nice(TODAY).toUpperCase())}</small></div></div>
     <div class="co-btns">${gi&&!worn?`<button class="co-b2" onclick="gEquip('${gi.id}');coEnd()">EQUIP</button>`:''}${gi?`<button class="co-b2" onclick="coEnd(true);gItemOpen('${gi.id}')">SEE SET</button>`:''}<button class="co-b1" onclick="coEnd()">CONTINUE ▶</button></div>`;
@@ -16930,7 +16940,7 @@ function coWarm(){ try { const want=[...new Set(Object.values(R_().chests||{}).f
 setTimeout(coWarm, 4000);
 /* ===================== b412: cards evolve — the name earns a title (Steady → Iron → Titan), the picture comes alive (sparks → embers → gold + holo); the moment is saved for the Sunday review ===================== */
 /* Same thresholds and bonuses as before (7 / 21 / 66 uses → +10 / +20 / +30%), so the economy is unchanged: this is how evolving looks. */
-const EVO_T=['','','+','++',' ★'];   /* the name grows: Gym → Gym+ → Gym++ → Gym ★ */
+const EVO_T=['','',' ★',' ★★',' ★★★'];   /* the name earns its stars: Gym → Gym ★ → Gym ★★ → Gym ★★★ */
 const evoTierU=n=>n>=66?4:n>=21?3:n>=7?2:1;
 function evoName(c,t){ return String(c.l||'').replace(/^(Top 3|Main): ?/,'')+(EVO_T[t]||''); }
 /* the picture comes alive: the exact pixel effects from the chosen mock (#26), drawn on a 62×38 canvas over the art window, scaled up pixelated.
@@ -16974,7 +16984,7 @@ function evoNext(){ const G=EV; if (!G) return; const p=G.list[G.i]; if (!p){ co
   G.el.innerHTML=`<canvas class="evo-fx" width="${Math.ceil(W/3)}" height="${Math.ceil(H/3)}"></canvas>
     <div class="evo-m1">What? <b>${esc(evoName(c,p.from))}</b> is evolving!</div>
     <div class="evo-c evo-old" style="width:${cw}px">${old}</div><div class="evo-c evo-new" style="width:${cw}px;opacity:0">${nw}</div>
-    <div class="evo-m2">${esc(evoName(c,p.to).toUpperCase())}</div><div class="evo-m3">${N} · ${p.n} TIMES · <b>+${(p.from-1)*10}% → +${(p.to-1)*10}%</b></div>
+    <div class="evo-m2">${esc(evoName(c,p.to).toUpperCase())}</div><div class="evo-m3">${N} · ${p.n} TIMES · <b>+${p.to-1} power in every fight</b></div>
     <div class="evo-fl"></div><button class="evo-go" onclick="EV&&(EV.i++,evoNext())">${G.i<G.list.length-1?`NEXT · ${G.list.length-G.i-1} MORE ▶`:'CONTINUE ▶'}</button><button class="evo-skip" onclick="EV&&(EV.i=EV.list.length,evoNext())">SKIP ▸▸</button>`;
   G.t=0; G.fired=0; G.lastBeat=-1; G.parts=[]; G.cx=G.el.querySelector('.evo-fx').getContext('2d'); G.cx.imageSmoothingEnabled=false; G.H=H; G.W=W;
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){ G.t=9; evoStep(0); return; }
@@ -17150,12 +17160,12 @@ function p3Run(w, m, end, V, max, by, N, rlw){ let hp=max, killedOn='', heals=0,
   return {hp, killedOn, heals, plays, windOn}; }
 /* one night's hit: numbers (faded) added, × pairs, halved by an unstopped BLOCK */
 function p3Score(cards, d, I, rl, ctx){ return p3RelicNight(cards, d, I, rl||[], ctx); }   /* b447: one place for the maths, relics or not */
-function p3Pot(a,b,st,gr){ return rpgC('p3pot:'+a+b+(st?JSON.stringify(st):'')+(gr?JSON.stringify(gr):''),()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg+(st?RULES.statHp*st5Bonus(st[e.st]):0)+(gr?RULES.grHp*(gr[e.area]||0):0)); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
+function p3Pot(a,b,st,gr,ev){ return rpgC('p3pot:'+a+b+(ev?'ev':'')+(st?JSON.stringify(st):'')+(gr?JSON.stringify(gr):''),()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg+(st?RULES.statHp*st5Bonus(st[e.st]):0)+(gr?RULES.grHp*(gr[e.area]||0):0)+(ev?RULES.grHp*(cardTier(e)-1):0)); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
 function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.n3||{})[w]||{};
-  const v4=m>=v4From(), adj=pb&&!pb.none?Math.min(q5On(w)?1.65:v4?1.3:3,Math.max(v4?.55:.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.1:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
-  const base=p3Pot(addDays(m,-28),addDays(m,-1),q5On(w)?st5For(w):null, grFor(w))/4*(v4?RULES.v4Hp:RULES.p3Hp)*q5Hp(w)*clHp(w), max=Math.max(v4?24:RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
+  const v4=m>=v4From(), adj=pb&&!pb.none?Math.min(clHp(w)>1?1.85:q5On(w)?1.65:v4?1.3:3,Math.max(v4?.55:.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.1:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
+  const base=p3Pot(addDays(m,-28),addDays(m,-1),q5On(w)?st5For(w):null, grFor(w), evOn(w))/4*(v4?RULES.v4Hp:RULES.p3Hp)*q5Hp(w)*clHp(w), max=Math.max(v4?24:RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
   const seen={}, deck=[], by={}, st5=q5On(w)?st5For(w):{};   /* b450: stats make their own cards stronger */
-  for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, kk=kindKey(e); if (dkOut(kk,w)) continue; const up=dkUps(kk,w), sb=st5Bonus(st5[e.st]), c={...e, key, rar:cardRar(e), dmg:Math.round(e.dmg*(1+DK_UP*up))+sb, sb, up}; c.t3=c3Type(c); deck.push(c); by[key]=c; }   /* b422: Sunday upgrades and retires count from the next week */
+  for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, kk=kindKey(e); if (dkOut(kk,w)) continue; const up=dkUps(kk,w), ev=evOn(w)?cardTier(e)-1:0, sb=st5Bonus(st5[e.st])+ev, c={...e, ev, key, rar:cardRar(e), dmg:Math.round(e.dmg*(1+DK_UP*up))+sb, sb, up}; c.t3=c3Type(c); deck.push(c); by[key]=c; }   /* b422: Sunday upgrades and retires count from the next week */
   for (const x of R.spent||[]) if (x.item==='bomb'&&!x.k&&x.d>=m&&x.d<=end){ const key='w|bomb|'+x.d, c={d:x.d, l:'Bomb', dmg:RULES.bombP, area:'MONEY', kind:'bomb', key, rar:'E', up:0, t3:'money', nofade:1}; deck.push(c); by[key]=c; }   /* b446: a bomb is a card like any other, and always in hand the night you buy it */
   for (const c of sdCards(m,end)){ deck.push(c); by[c.key]=c; }   /* b452: side quest prizes */
   const {hp, killedOn, heals, plays}=p3Run(w, m, end, V, max, by, N, ()=>relicsFor(w));
@@ -19531,7 +19541,7 @@ function sqCrack(q,i,k){ if (navigator.webdriver&&!window.__vTest) return; setTi
   document.body.appendChild(el); try { hapHit('kill'); SFX.play('crit'); } catch(e){} },700); }
 
 /* ---------- side quests: one at a time, three steps, then the area's own boss ---------- */
-function SD(){ return {BODY:['warden','Past the Gate','Iron Key'],MONEY:['leak','Plug the Leak','Sealed Purse'],CONTENT:['content','Look It in the Eye','Third Eye'],DATUM:['datum','Light the Forge','Golem Core'],SOCIAL:['social','Knock on His Door','Hermit’s Crown'],MIND:['mind','Clear a Path','Clear Lantern'],MODEL:['hustle','Cut the Web','Silk Thread']}; }
+function SD(){ return {BODY:['warden','Past the Gate','Iron Key'],MONEY:['leak','Plug the Leak','Sealed Purse'],CONTENT:['content','Look It in the Eye','Third Eye'],DATUM:['datum','Light the Forge','Golem Core'],SOCIAL:['social','Knock on His Door','Hermit’s Crown'],MIND:['mind','Clear a Path','Clear View'],MODEL:['hustle','Cut the Web','Silk Thread']}; }
 function sdBossName(k){ const v=Object.keys(STAT_VIL).map(villain).find(x=>x.k===k); return v?v.n:(ABOSS[k]||{}).name||'The boss'; }
 function sd5(){ const R=R_(); return (R.side ||= {act:null,done:[],last:{}}); }
 function sdActs(a,from,to){ return actionsIn(from,to).filter(e=>e.area===a&&e.kind!=='bomb'&&!dkSkip(e)); }
@@ -19591,12 +19601,12 @@ yearFight=function(last){ const C=chYear(); if (!C) return _yearFight2(last); co
 const CLS={
   titan: {n:'Titan', st:'STR', ty:['action'], what:'training', relic:'belt', c:'#c8323c', p:'Haymaker', t:'Your strongest card counts two and a half times', d:'You move first and think later.'},
   maker: {n:'Maker', st:'DEX', ty:['make'], what:'things you make', relic:'spot', c:'#c86a1c', p:'Masterwork', t:'Adds 1 to tonight’s multiplier', d:'You’d rather build it than talk about it.'},
-  sage:  {n:'Sage', st:'INT', ty:['mind'], what:'reading, study or reflection', relic:'quill', c:'#2f5fc8', p:'Foresight', t:'Draw three more cards tonight', d:'You read the room, and then the book about it.'},
+  sage:  {n:'Sage', st:'INT', ty:['mind'], what:'reading, study or reflection', relic:'quill', c:'#2f5fc8', p:'Foresight', t:'Draw four more cards tonight', d:'You read the room, and then the book about it.'},
   star:  {n:'Star', st:'CHA', ty:['social','work'], what:'people or work', relic:'banner', c:'#b83a94', p:'Spotlight', t:'Any three cards hit as ×3', d:'You show up and people remember it.'},
   monk:  {n:'Monk', st:'WIS', ty:['rest'], what:'rest', relic:'bowl', c:'#6a44c8', p:'Stillness', t:'His move fails and your hit counts double', d:'You know when to stop. It’s a weapon.'},
   tycoon:{n:'Tycoon', st:'LUCK', ty:['money'], what:'money care', relic:'purse', c:'#1f8a4e', p:'Compound', t:'Adds 1 for every card you made this week, up to 15', d:'Small numbers, every day, until they aren’t small.'}};
 const CL_RANK=[0,3,8,16], CL_RN=['I','II','III','IV'], CL_PERK=['Its move','Its relic','Its move charges in two','Its own cards hit for 2 more'];
-Object.assign(RULES,{clCharge:3, clCoin:15, gearP:[1,1,2,3], clCard:2, clHp:1.1, grHp:.8});
+Object.assign(RULES,{clCharge:3, clCoin:15, gearP:[1,1,2,3], clCard:2, clHp:1.06, grHp:1});
 function cl3(){ const R=R_(); return (R.cl3 ||= {cur:null, wk:{}}); }
 function clNow(){ const c=cl3().cur; return CLS[c]?c:null; }
 function clRelics(){ return Object.keys(CLS).filter(k=>clRank(k)>=1).map(k=>CLS[k].relic); }
@@ -19612,9 +19622,11 @@ function clCan(){ return !clNow()||!!sunWeek(); }
 function clPick(k){ if (!CLS[k]) return; if (!clCan()) return toast('You can change class on Sunday'); const X=cl3(); X.cur=k; if (X.wk[THIS_WEEK]||clFreshWk()) X.wk[THIS_WEEK]=k; _mVer++; commit({skipXp:true}); try { hapHit('kill'); } catch(e){} try { SFX.play('fanfare'); } catch(e){} document.getElementById('cls5')?.remove(); toast(`You’re a ${CLS[k].n}. ${CLS[k].p}: ${CLS[k].t.toLowerCase()}.`); }
 /* nothing played yet this week: only then may the class and clothes it is measured with be written down, so no played night can change */
 function clFreshWk(){ return !Object.keys((R_().n3||{})[THIS_WEEK]||{}).length; }
+/* stars on a card (7, 21 and 66 times done) are +1 power each. Starts with a week nothing has been played in, so no past fight moves */
+function evOn(w){ const f=R_().evFrom; return !!f&&typeof w==='string'&&/^\d{4}-W/.test(w)&&w>=f; }
 /* once a week, with the relics: the class this week counts for */
 const _rlSnapC=rlSnap;
-rlSnap=function(){ _rlSnapC(); try { const X=cl3(), k=clNow(); if (!clFreshWk()) return; if (k&&!X.wk[THIS_WEEK]){ X.wk[THIS_WEEK]=k; _mVer++; } const G=(X.gw ||= {}); if (!G[THIS_WEEK]){ G[THIS_WEEK]={...grNow()}; _mVer++; } } catch(e){} };
+rlSnap=function(){ _rlSnapC(); try { const R=R_(); if (!R.evFrom){ R.evFrom=clFreshWk()?THIS_WEEK:weekShift(THIS_WEEK,1); _mVer++; } const X=cl3(), k=clNow(); if (!clFreshWk()) return; if (k&&!X.wk[THIS_WEEK]){ X.wk[THIS_WEEK]=k; _mVer++; } const G=(X.gw ||= {}); if (!G[THIS_WEEK]){ G[THIS_WEEK]={...grNow()}; _mVer++; } } catch(e){} };
 
 /* he sizes himself up to all of you: a little more HP in a week that began with a class, and for the clothes it began with */
 function clHp(w){ return (cl3().wk||{})[w]?RULES.clHp:1; }
@@ -19647,7 +19659,7 @@ function clBtn(B,el){ const C=clCharge(B), slot=el.querySelector('.plays'); if (
   const K=CLS[C.k]; b.style.setProperty('--cc',K.c); b.innerHTML=`${clImg(C.k)}<b>${K.p}</b><span>${[...Array(C.need)].map((_,i)=>`<i class="${i<C.n?'on':''}"></i>`).join('')}</span>`; b.classList.toggle('rdy',C.ready); b.classList.toggle('used',C.used);
   b.setAttribute('aria-label',`${K.p}: ${K.t}. ${C.used?'Already used in this fight':C.ready?'Ready':`${C.n} of ${C.need} charged`}`); b.onclick=clUse; }
 function clUse(){ if (!F3||F3.busy) return; const B=F3.B, C=clCharge(B), K=CLS[C.k], b=F3.el.querySelector('.clb'); if (C.used) return toast(`${K.p} is used up for this fight`); if (!C.ready) return toast(`${K.p}: ${K.t.toLowerCase()}. Charge it with ${C.need-C.n} more (${K.what}) this week`);
-  if (C.k==='sage'){ if (F3.cl) return toast('Already drawn'); const have=new Set(B.cards.map(c=>c.key)), used=new Set(Object.values(B.n3||{}).flatMap(t=>t.p||[])), more=B.deck.filter(c=>c.d<=TODAY&&!have.has(c.key)&&!used.has(c.key)).sort((x,y)=>hashN(x.key+TODAY)-hashN(y.key+TODAY)).slice(0,3); if (!more.length) return toast('No more cards to draw. Everything you have is in your hand');
+  if (C.k==='sage'){ if (F3.cl) return toast('Already drawn'); const have=new Set(B.cards.map(c=>c.key)), used=new Set(Object.values(B.n3||{}).flatMap(t=>t.p||[])), more=B.deck.filter(c=>c.d<=TODAY&&!have.has(c.key)&&!used.has(c.key)).sort((x,y)=>hashN(x.key+TODAY)-hashN(y.key+TODAY)).slice(0,4); if (!more.length) return toast('No more cards to draw. Everything you have is in your hand');
     F3.cl='sage'; const H=F3.el.querySelector('.hand'); for (const c of more){ B.cards.push(c); const w=f3Card(c,B,TODAY); w.classList.add('drawn'); w.onclick=()=>f3Tap(c.key); H.appendChild(w); } f3Refan(); }
   else F3.cl=F3.cl?'':C.k;
   b.classList.toggle('on',!!F3.cl); F3.el.style.setProperty('--cc',K.c); F3.el.classList.toggle('clon',!!F3.cl); try { hapHit('hit'); SFX.play(F3.cl?'boom':'tick'); } catch(e){} f3Render(); }
@@ -19659,7 +19671,8 @@ f3Mount=function(B){ const r=_f3MountC(B); try { if (F3&&F3.el) clBtn(B,F3.el); 
 const PC_AREA={rest:'Rest',action:'Action',money:'Money',make:'Make',social:'People',mind:'Mind',work:'Work'};
 /* o: {l, p, t (type), art, src, rar, tier, foil, pair, sb, old, stop, done} */
 function pcHtml(o){ const t=o.t||'mind', pair=o.pair===undefined?T3PAIR[t]:o.pair, r=o.rar||(o.p>=30?'L':o.p>=15?'E':o.p>=6?'R':'C'), nm=String(o.l||'').replace(/^⚔\s*/,'').replace(/^(Top 3|Main|Weekly)\s*[:·]\s*/,''), src=o.src||(PXW['cart_'+o.art]||PXW.cart_daily||PXW.cart_checkin||{}).src||'', st=Math.max(0,(o.tier||1)-1);
-  return `<span class="pc r-${r} t-${t}${o.foil?' foil':''}${st>2?' mast':''}${o.done?' done':''}${nm.length>14?' lg':''}" style="--t:${T3C[t]}"><span class="pc-a"><img src="${src}" alt="">${st?`<i class="pc-st">${'★'.repeat(st)}</i>`:''}</span><b class="pc-p num">${o.p}</b><img class="pc-t" src="${BADGES3['I'+t]}" alt=""><span class="pc-n"><b>${esc(nm)}</b></span><span class="pc-f">${o.note?`<em>${esc(o.note)}</em>`:o.old?'<em class="old">old: half</em>':o.sb?`<em>+${o.sb}</em>`:''}${pair?`<i class="pc-x">＋</i><img src="${BADGES3['I'+pair]}" alt="">`:''}</span>${o.done?'<i class="pc-ok">✓</i>':''}</span>`; }
+  const sk=o.sk===undefined?(()=>{ try { return lookSkin(); } catch(e){ return ''; } })():o.sk;
+  return `<span class="pc r-${r} t-${t}${sk?' sk-'+sk:''}${o.foil?' foil':''}${st>2?' mast':''}${o.done?' done':''}${nm.length>14?' lg':''}" style="--t:${T3C[t]}"><span class="pc-a"><img src="${src}" alt="">${st?`<i class="pc-st">${'★'.repeat(st)}</i>`:''}</span><b class="pc-p num">${o.p}</b><img class="pc-t" src="${BADGES3['I'+t]}" alt=""><span class="pc-n"><b>${esc(nm)}</b></span><span class="pc-f">${o.note?`<em>${esc(o.note)}</em>`:o.old?'<em class="old">old: half</em>':o.sb?`<em>+${o.sb}</em>`:''}${pair?`<i class="pc-x">＋</i><img src="${BADGES3['I'+pair]}" alt="">`:''}</span>${o.done?'<i class="pc-ok">✓</i>':''}</span>`; }
 /* an action (or a deck card) as a card */
 function pcOf(c,x){ const t=c.t3||c3Type(c); return {l:c.l, p:Math.round(c.dmg||c.p||0), t, art:cartOf(c), src:(()=>{ try { return altPick(c,(PXW['cart_'+cartOf(c)]||{}).src||''); } catch(e){ return ''; } })(), rar:c.rar, tier:c.evoT||(()=>{ try { return cardTier(c); } catch(e){ return 1; } })(), note:c.cb?'comeback':'', foil:(()=>{ try { return cardFoil(c); } catch(e){ return false; } })(), ...x}; }
 
@@ -19670,7 +19683,7 @@ const CART3=[[/stretch|mobility/i,'stretch'],[/yoga|pilates/i,'yoga'],[/\b(run|j
   [/guitar|piano|music|song|\bsing|beat\b/i,'music'],[/\bart\b|paint|draw|sketch/i,'paint'],[/edit|reel|video|film|vlog/i,'edit'],[/casting|audition|self.?tape|go.?see|fitting|runway/i,'casting'],[/shoot|photo|digitals|test\b/i,'shoot'],[/booked|contract|signed|\bjob\b|\bgig\b/i,'booked'],[/outreach|cold call|pitch|apply|application|email/i,'outreach'],[/\bpost|content|story\b|tiktok|instagram|upload/i,'post'],
   [/debt|loan|card paid|pay (off|down)/i,'debt'],[/invest|roth|401k|save|saving/i,'invest'],[/budget|ledger|no.spend|expense|spending|bill|tax/i,'budget'],[/\bpaid\b|invoice|payment|deposit/i,'paid'],[/\bcall\b|text |check on/i,'call'],[/family|\bmom\b|\bdad\b|parents|sister|brother/i,'family'],[/\bdate\b|girlfriend|boyfriend|partner/i,'date'],[/hangout|friend|\bmet\b|party|coffee with/i,'hangout'],
   [/travel|flight|trip|pack/i,'travel'],[/clean|laundry|tidy|dishes|declutter/i,'clean'],[/\bplan|organi|schedule|calendar|review/i,'plan'],[/errand|deadline|submit|\bdue\b/i,'deadline']];
-const CARTK={checkin:'checkin',close:'close',win:'win',weekly:'weekly',main:'main',side:'side',quest:'side',lesson:'lesson',bench:'bench',post:'post',gym:'gym',paid:'paid',debt:'debt',booking:'booked',hangout:'hangout',deadline:'deadline',counter:'counter',bomb:'bomb',ally:'win',goal:'weekly'};
+const CARTK={checkin:'checkin',close:'close',win:'win',weekly:'weekly',main:'main',side:'side',quest:'side',lesson:'lesson',bench:'bench',post:'post',gym:'gym',paid:'paid',debt:'debt',booking:'booked',hangout:'hangout',deadline:'deadline',counter:'counter',bomb:'bomb',ally:'win'};
 const CARTA={BODY:'gym',MONEY:'budget',CONTENT:'post',DATUM:'bench',SOCIAL:'hangout',MODEL:'shoot',MIND:'daily'};
 cartOf=function(c){ const l=String(c&&c.l||''), ok=k=>!!PXW['cart_'+k]; if (c&&/^(checkin|close|bomb|counter|ally)$/.test(c.kind)&&ok(CARTK[c.kind])) return CARTK[c.kind];
   for (const [re,k] of CART3) if (re.test(l)&&ok(k)) return k; const k=c&&CARTK[c.kind]; if (k&&ok(k)&&!(k==='main'&&c.area&&c.area!=='MIND')) return k; const a=c&&CARTA[c.area]; return a&&ok(a)?a:ok('daily')?'daily':'checkin'; };
@@ -19686,8 +19699,8 @@ f3Card=function(c,B,d){ const w=document.createElement('div'); w.className='c4';
   let tm=0; const off=()=>{ clearTimeout(tm); tm=0; }; w.addEventListener('pointerdown',()=>{ off(); tm=setTimeout(()=>{ w._held=1; pcZoom(c,B,n); },420); }); for (const e of ['pointerup','pointercancel','pointerleave','pointermove']) w.addEventListener(e,ev=>{ if (e!=='pointermove'||Math.hypot(ev.movementX||0,ev.movementY||0)>6) off(); }); w.addEventListener('click',e=>{ if (w._held){ w._held=0; e.stopImmediatePropagation(); e.preventDefault(); } },true); w.addEventListener('contextmenu',e=>e.preventDefault()); return w; };
 /* hold a card: big, with what it does in words */
 function pcZoom(c,B,n){ document.getElementById('pcz')?.remove(); const t=c.t3||c3Type(c), I=B&&B.intent, gr=(typeof grNow==='function'?grNow():{})[c.area]||0, L=[]; try { hapHit('light'); } catch(e){}
-  L.push(`${PC_AREA[t]} card${T3PAIR[t]?`. Play it with a ${PC_AREA[T3PAIR[t]]} card and the whole hand multiplies.`:'.'}`); if (I&&f3Stops(I,c,TODAY)) L.push('Stops his move tonight.'); if (p3Fade(c,TODAY)<1) L.push('Three days old, so it counts half.'); if (c.sb) L.push(`+${c.sb} from your ${st5Name(c.st)}.`); if (gr) L.push(`+${gr} from what you wear and your class.`);
-  const u=(()=>{ try { return cardUses(c); } catch(e){ return 0; } })(); if (u>1) L.push(`You’ve done this ${u} times.`);
+  L.push(`${PC_AREA[t]} card${T3PAIR[t]?`. Play it with a ${PC_AREA[T3PAIR[t]]} card and the whole hand multiplies.`:'.'}`); if (I&&f3Stops(I,c,TODAY)) L.push('Stops his move tonight.'); if (p3Fade(c,TODAY)<1) L.push('Three days old, so it counts half.'); if ((c.sb||0)>(c.ev||0)) L.push(`+${c.sb-(c.ev||0)} from your ${st5Name(c.st)}.`); if (c.ev) L.push(`+${c.ev} for ${c.ev===1?'its star':'its '+c.ev+' stars'}.`); if (gr) L.push(`+${gr} from what you wear and your class.`);
+  const u=(()=>{ try { return cardUses(c); } catch(e){ return 0; } })(); if (u>1){ const nx=[7,21,66].find(n=>n>u); L.push(`Done ${u} times.${nx?` ${nx-u} more for its next star.`:' Mastered.'}`); }
   const m=document.createElement('div'); m.id='pcz'; m.setAttribute('role','dialog'); m.setAttribute('aria-label',c.l); m.innerHTML=`<div class="pcz-c">${pcHtml(pcOf(c,{p:n!=null?n:Math.round(c.dmg)}))}</div><div class="pcz-t"><b>${esc(String(c.l||'').replace(/^⚔\s*/,''))}</b><small>${c.d===TODAY?'Today':c.d?esc(nice(c.d)):''}</small>${L.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`; m.onclick=()=>m.remove(); document.body.appendChild(m); }
 
 /* ---------- the stage: where he stands, and you in front of him ---------- */
@@ -19719,8 +19732,10 @@ function f3Slide(w,from){ if (f3Calm()||!w.animate) return; const a=w.getBoundin
 /* under a finished night: what you won, or what is left and what tomorrow brings. Never an empty table */
 function f3After(B,hand){ const chest=(()=>{ try { return chestsWaiting().length; } catch(e){ return 0; } })();
   if (B.dead) return `<div class="ban4 stay aft win"><b>BEATEN</b><span>${esc(vilShort(B))} is down${B.fin?'':'. Next one shows up Monday'}.</span><div class="aft-g">${B.fin?'':`<i><b>+${B.bounty}</b>XP</i><i><b>+1</b>${esc(st5Name(B.st))}</i>`}<i>${pxImg('chest_L','aft-c')}${chest?'Chest waiting':'Chest opened'}</i></div>${chest?`<button class="btn" onclick="fightEnd();chestNext()">OPEN THE CHEST</button>`:''}</div>`;
-  if (B.turned){ const t=B.n3[TODAY]||{}, m=p3Intent(B.w,addDays(TODAY,1),B,B.max), left=Math.max(0,p3Left(B,TODAY)), more=B.left>0; return `<div class="ban4 stay aft"><b>NIGHT DONE</b><span>${more?`${B.left} night${B.left===1?'':'s'} left. He has ${Math.round(B.hp)} HP.`:'That was the last night.'}</span><div class="aft-g">${more?`<i><b>${left}</b>cards ready for tomorrow</i><i><b>${t.h?1:0}</b>held</i>`:''}</div>${more?'<p>Everything you do tomorrow is another card.</p>':''}</div>`; }
+  if (B.turned){ const t=B.n3[TODAY]||{}, m=p3Intent(B.w,addDays(TODAY,1),B,B.max), left=Math.max(0,p3Left(B,TODAY)), more=B.left>0; return `<div class="ban4 stay aft"><b>NIGHT DONE</b><span>${more?`${B.left} night${B.left===1?'':'s'} left. He has ${Math.round(B.hp)} HP.`:'That was the last night.'}</span><div class="aft-g">${more?`<i><b>${left}</b>cards ready for tomorrow</i><i><b>${t.h?1:0}</b>held</i>`:''}</div></div>`; }
   if (!hand.length) return `<div class="ban4 stay aft"><b>NO CARDS YET</b><span>${B.fin?'Every goal you hit is a card.':'Do one real thing and log it. That’s your first card.'}</span><button class="btn" onclick="fightEnd();${B.fin?"go('quarter')":'openQuick()'}">${B.fin?'SEE MY GOALS':'LOG SOMETHING'}</button></div>`; return ''; }
+/* anything else that comes as a card (loot, clothes, a level): the same frame, with its own art and a line of text */
+rwCard=function(r,art,name,txt,plate,cls){ const L='CREL'[r]; return `<span class="pc rwk r-${L} ${cls||''}" style="--t:${['#8a90a2','#4a94e0','#a452ea','#f0b02c'][r]}"><span class="pc-a">${art}</span><span class="pc-n"><b>${esc(name)}</b></span><span class="rwk-d">${txt!=null?txt:''}</span>${plate?`<i class="rwk-p">${plate}</i>`:''}</span>`; };
 /* ===================== b453: every goal shows its card. On each goals page, right where you set them: the card a finished goal deals,
    whose fight it goes to, and what it does to him. The numbers are the real ones from the fight; nothing here changes them. ===================== */
 function stakeOf(v){ const B=(()=>{ try { return wkBoss(); } catch(e){ return {none:1}; } })();
@@ -19736,6 +19751,11 @@ function stakeOf(v){ const B=(()=>{ try { return wkBoss(); } catch(e){ return {n
 function vNoThe(n){ return String(n||'').replace(/^The /,''); }
 function stakeHtml(v){ let o; try { o=stakeOf(v); } catch(e){ return ''; } if (!o) return ''; const im=o.foe?bigStill(o.foe):'';
   return `<section class="stk sec" aria-label="What a goal does in the fight"><div class="stk-c">${pcHtml(pcOf(o.c,{tier:o.c.evoT||1,foil:false}))}</div><div class="stk-t"><b>${esc(o.t)}</b><p>${esc(o.s)}</p><div class="stk-p">${[...Array(Math.min(8,o.of))].map((_,i)=>`<i class="${i<Math.round(o.n/o.of*Math.min(8,o.of))?'on':''}"></i>`).join('')}<span class="num">${o.n}/${o.of}</span></div></div>${im?`<img class="stk-f" src="${im}" alt="">`:''}</section>`; }
+/* before a big boss shows up there is nothing to fight yet: show what is coming and what your goals do to him, not an empty arena */
+const _seasonFightG=seasonFight;
+seasonFight=function(q,last){ if (!last&&(!q||q===THIS_Q)){ const pq=quarterOf(addDays(TODAY,-14)), SB=seasonBoss(THIS_Q); if (!SB.fight&&!SB.dead&&!(pq<THIS_Q&&seasonBoss(pq).fight&&!seasonBoss(pq).dead)) return seaCard(); } return _seasonFightG(q,last); };
+const _yearFightG=yearFight;
+yearFight=function(last){ const Y=yearBoss(); if (!last&&!Y.open&&!Y.dead){ toast(`The last fight opens ${nice(Y.opens)}. Every year goal you hit is a card for it.`); if (view!=='year') go('year'); return; } return _yearFightG(last); };
 (function(){ let RX=null; const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','CANVAS','svg','text','NOSCRIPT','CODE','PRE']);
   const build=()=>{ const keys=Object.keys(PXE); if (!keys.length) return null; keys.sort((a,b)=>b.length-a.length); return new RegExp(keys.map(k=>[...k].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\uFE0F?')+'\\uFE0F?').join('|'),'gu'); };
   const fix=root=>{ if (!RX) RX=build(); if (!RX) return; const w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode:n=>{ const p=n.parentNode; if (!p||SKIP.has(p.nodeName)||p.closest&&p.closest('svg,[contenteditable],.no-pxe')) return NodeFilter.FILTER_REJECT; RX.lastIndex=0; return RX.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP; } });

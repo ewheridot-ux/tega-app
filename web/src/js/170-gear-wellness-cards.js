@@ -189,7 +189,7 @@ function chestOpen(key){ pxNeed(); const R=R_(), c=R.chests[key]; if (!c || c.op
   if (typeof coOpenChest==='function'&&!window.__oldChest){ try { return coOpenChest(key,c,got,gi); } catch(e){ console.error(e); } }
   let m=document.getElementById('chestm'); if (!m){ m=document.createElement('div'); m.id='chestm'; document.body.appendChild(m); }
   const best=got.reduce((a,b)=>b.r>a.r?b:a), r=gi?gi.r:best.r, rest=gi?got:got.filter(x=>x!==best), close=`document.getElementById('chestm').remove();render()`;
-  const card=gi?`<button class="rw-tap" onclick="document.getElementById('chestm').remove();gItemOpen('${gi.id}')" aria-label="Open ${esc(grName(gi))}">${rwCard(gi.r, gIcon(gi,'btc-a'), grName(gi), `${esc(gearSet(gi.a).set)} set<br>+${Math.round(GEAR_R[gi.r].xp*100)}% XP`, String((GEAR_SLOTS.find(x=>x[0]===gi.s)||[,''])[1]).toUpperCase())}</button>`
+  const card=gi?`<button class="rw-tap" onclick="document.getElementById('chestm').remove();gItemOpen('${gi.id}')" aria-label="Open ${esc(grName(gi))}">${rwCard(gi.r, gIcon(gi,'btc-a'), grName(gi), `+${RULES.gearP[gi.r]} on ${esc(areaOf(gi.a).n)} cards`, String((GEAR_SLOTS.find(x=>x[0]===gi.s)||[,''])[1]).toUpperCase())}</button>`
     :rwCard(best.r, `<span class="btc-a rw-em">${best.ic}</span>`, best.n, `+${LOOT_GOLD[best.r]} gold`, 'LOOT');
   m.className='chestm rw td1'; m.style.setProperty('--rc',RW_C[r]); m.innerHTML=`<div class="rw-in"><h2 class="rw-h">${['LOOT!','RARE!','EPIC!','LEGENDARY!'][r]}</h2><div class="rw-c">${cbFlip(card)}</div>
     <div class="rw-box rw-src">${pxImg('chest_'+'CREL'[r],'rw-ci')}<div><b>FROM ${esc(String(c.src||'').toUpperCase())}</b><small>${esc(nice(TODAY).toUpperCase())}</small></div></div>

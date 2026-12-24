@@ -37,7 +37,7 @@ function sqCrack(q,i,k){ if (navigator.webdriver&&!window.__vTest) return; setTi
   document.body.appendChild(el); try { hapHit('kill'); SFX.play('crit'); } catch(e){} },700); }
 
 /* ---------- side quests: one at a time, three steps, then the area's own boss ---------- */
-function SD(){ return {BODY:['warden','Past the Gate','Iron Key'],MONEY:['leak','Plug the Leak','Sealed Purse'],CONTENT:['content','Look It in the Eye','Third Eye'],DATUM:['datum','Light the Forge','Golem Core'],SOCIAL:['social','Knock on His Door','Hermit’s Crown'],MIND:['mind','Clear a Path','Clear Lantern'],MODEL:['hustle','Cut the Web','Silk Thread']}; }
+function SD(){ return {BODY:['warden','Past the Gate','Iron Key'],MONEY:['leak','Plug the Leak','Sealed Purse'],CONTENT:['content','Look It in the Eye','Third Eye'],DATUM:['datum','Light the Forge','Golem Core'],SOCIAL:['social','Knock on His Door','Hermit’s Crown'],MIND:['mind','Clear a Path','Clear View'],MODEL:['hustle','Cut the Web','Silk Thread']}; }
 function sdBossName(k){ const v=Object.keys(STAT_VIL).map(villain).find(x=>x.k===k); return v?v.n:(ABOSS[k]||{}).name||'The boss'; }
 function sd5(){ const R=R_(); return (R.side ||= {act:null,done:[],last:{}}); }
 function sdActs(a,from,to){ return actionsIn(from,to).filter(e=>e.area===a&&e.kind!=='bomb'&&!dkSkip(e)); }

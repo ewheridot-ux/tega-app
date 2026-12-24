@@ -212,7 +212,7 @@ function coEnd(quiet){ const G=CO; if (!G) return; cancelAnimationFrame(G.raf); 
 /* the chest you tap: same rewards as before (1 loot card, 2 with Lucky, + a gear card when one drops) — only how it opens changed */
 function coOpenChest(key, c, got, gi){ const rr=Math.max(...got.map(x=>x.r), gi?gi.r:0), cr='CREL'[Math.max(0,Math.min(3,c.r??rr))];
   const cards=got.map(it=>({r:it.r, gold:LOOT_GOLD[it.r]||0, html:rwCard(it.r,`<span class="btc-a rw-em">${it.ic}</span>`,it.n,`+${LOOT_GOLD[it.r]} gold`,'LOOT')}));
-  if (gi) cards.push({r:gi.r, gold:0, html:rwCard(gi.r, gIcon(gi,'btc-a'), grName(gi), `${esc(gearSet(gi.a).set)} set<br>+${Math.round(GEAR_R[gi.r].xp*100)}% XP`, String((GEAR_SLOTS.find(x=>x[0]===gi.s)||[,''])[1]).toUpperCase())});
+  if (gi) cards.push({r:gi.r, gold:0, html:rwCard(gi.r, gIcon(gi,'btc-a'), grName(gi), `+${RULES.gearP[gi.r]} on ${esc(areaOf(gi.a).n)} cards`, String((GEAR_SLOTS.find(x=>x[0]===gi.s)||[,''])[1]).toUpperCase())});
   const g1=goldNow(), g0=Math.max(0,g1-cards.reduce((a,x)=>a+x.gold,0)), worn=gi&&gWorn().some(x=>x.id===gi.id);
   const panel=`<div class="co-src">${pxImg('chest_'+cr,'co-ci')}<div><b>FROM ${esc(String(c.src||'').toUpperCase())}</b><small>${esc(nice(TODAY).toUpperCase())}</small></div></div>
     <div class="co-btns">${gi&&!worn?`<button class="co-b2" onclick="gEquip('${gi.id}');coEnd()">EQUIP</button>`:''}${gi?`<button class="co-b2" onclick="coEnd(true);gItemOpen('${gi.id}')">SEE SET</button>`:''}<button class="co-b1" onclick="coEnd()">CONTINUE ▶</button></div>`;

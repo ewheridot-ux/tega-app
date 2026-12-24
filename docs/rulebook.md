@@ -26,6 +26,7 @@ Where the Game System Design doc, `decisions.md` or an old comment says somethin
 
 - Rarity follows power: under 6 Common, 6-14 Rare, 15-29 Epic, 30+ Legendary. Never set by hand.
 - Seven types: Action, Rest, Money, Make, Social, Mind, Work. The area decides the type; rest is always Rest.
+- **Stars** (from b453): a card you've done 7, 21 and 66 times has one, two and three stars, +1 power each in the weekly fight.
 - A card 3 or more days old plays at half. The bomb doesn't fade.
 
 ## Quests and shields (from the week of b450)
@@ -57,17 +58,17 @@ actions of its kind that week**.
 |---|---|---|---|---|
 | Titan | Strength | Action | Haymaker | your strongest card counts two and a half times |
 | Maker | Dexterity | Make | Masterwork | +1 to tonight's multiplier |
-| Sage | Intellect | Mind | Foresight | draw three more cards tonight |
+| Sage | Intellect | Mind | Foresight | draw four more cards tonight |
 | Star | Charisma | Social, Work | Spotlight | any three cards hit as ×3 |
 | Monk | Wisdom | Rest | Stillness | his move fails and your hit counts double |
 | Tycoon | Luck | Money | Compound | +1 for every card made this week, up to 15 |
 
 - Rank grows with weekly villains beaten in weeks you wore it: II at 3 (its relic), III at 8 (charges in two), IV at 16 (+2 on its own cards).
-- He brings 10% more health in a week that began with a class. Class, clothes and move are written down with each played night.
+- He brings 6% more health in a week that began with a class. Class, clothes and move are written down with each played night.
 
 ## Clothes (b453; they were looks only)
 - Six slots. Each piece belongs to an area and adds to that area's cards in every fight: Common +1, Rare +1, Epic +2, Legendary +3. **Only your best piece per area counts.**
-- He grows with 80% of what you wore when the week began. No XP, no gold.
+- He grows with what you wore when the week began. No XP, no gold.
 - They drop from chests. A spare piece comes apart into 1 / 3 / 8 / 20 scraps; 8 / 20 / 50 scraps raise a piece one step.
 
 ## Season quests: his four powers (from Frost 2027)
@@ -106,7 +107,7 @@ actions of its kind that week**.
 - On a plain night the same type stops it (Golem: Make).
 - One villain a week, Monday to Sunday night: the pattern most in your way over the last two weeks.
 - HP is sized to you: 60% of your best three cards a night over the last four weeks (never under 24), 10% tougher after a win, 15% easier after an escape,
-  never outside 55-165% (130% before b450). `node tests/fight.mjs` keeps it honest: thinking must beat throwing your three biggest cards against every villain.
+  never outside 55-165% (130% before b450; up to 185% in weeks with a class). `node tests/fight.mjs` keeps it honest: thinking must beat throwing your three biggest cards against every villain.
 - Season boss: last week of the season; key results you hit hurt it. The Old Year: December 15 to January 14.
 
 ## Sunday and relics

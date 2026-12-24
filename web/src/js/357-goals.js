@@ -13,3 +13,8 @@ function stakeOf(v){ const B=(()=>{ try { return wkBoss(); } catch(e){ return {n
 function vNoThe(n){ return String(n||'').replace(/^The /,''); }
 function stakeHtml(v){ let o; try { o=stakeOf(v); } catch(e){ return ''; } if (!o) return ''; const im=o.foe?bigStill(o.foe):'';
   return `<section class="stk sec" aria-label="What a goal does in the fight"><div class="stk-c">${pcHtml(pcOf(o.c,{tier:o.c.evoT||1,foil:false}))}</div><div class="stk-t"><b>${esc(o.t)}</b><p>${esc(o.s)}</p><div class="stk-p">${[...Array(Math.min(8,o.of))].map((_,i)=>`<i class="${i<Math.round(o.n/o.of*Math.min(8,o.of))?'on':''}"></i>`).join('')}<span class="num">${o.n}/${o.of}</span></div></div>${im?`<img class="stk-f" src="${im}" alt="">`:''}</section>`; }
+/* before a big boss shows up there is nothing to fight yet: show what is coming and what your goals do to him, not an empty arena */
+const _seasonFightG=seasonFight;
+seasonFight=function(q,last){ if (!last&&(!q||q===THIS_Q)){ const pq=quarterOf(addDays(TODAY,-14)), SB=seasonBoss(THIS_Q); if (!SB.fight&&!SB.dead&&!(pq<THIS_Q&&seasonBoss(pq).fight&&!seasonBoss(pq).dead)) return seaCard(); } return _seasonFightG(q,last); };
+const _yearFightG=yearFight;
+yearFight=function(last){ const Y=yearBoss(); if (!last&&!Y.open&&!Y.dead){ toast(`The last fight opens ${nice(Y.opens)}. Every year goal you hit is a card for it.`); if (view!=='year') go('year'); return; } return _yearFightG(last); };

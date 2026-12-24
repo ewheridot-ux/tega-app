@@ -1,6 +1,6 @@
 /* ===================== b412: cards evolve — the name earns a title (Steady → Iron → Titan), the picture comes alive (sparks → embers → gold + holo); the moment is saved for the Sunday review ===================== */
 /* Same thresholds and bonuses as before (7 / 21 / 66 uses → +10 / +20 / +30%), so the economy is unchanged: this is how evolving looks. */
-const EVO_T=['','','+','++',' ★'];   /* the name grows: Gym → Gym+ → Gym++ → Gym ★ */
+const EVO_T=['','',' ★',' ★★',' ★★★'];   /* the name earns its stars: Gym → Gym ★ → Gym ★★ → Gym ★★★ */
 const evoTierU=n=>n>=66?4:n>=21?3:n>=7?2:1;
 function evoName(c,t){ return String(c.l||'').replace(/^(Top 3|Main): ?/,'')+(EVO_T[t]||''); }
 /* the picture comes alive: the exact pixel effects from the chosen mock (#26), drawn on a 62×38 canvas over the art window, scaled up pixelated.
@@ -44,7 +44,7 @@ function evoNext(){ const G=EV; if (!G) return; const p=G.list[G.i]; if (!p){ co
   G.el.innerHTML=`<canvas class="evo-fx" width="${Math.ceil(W/3)}" height="${Math.ceil(H/3)}"></canvas>
     <div class="evo-m1">What? <b>${esc(evoName(c,p.from))}</b> is evolving!</div>
     <div class="evo-c evo-old" style="width:${cw}px">${old}</div><div class="evo-c evo-new" style="width:${cw}px;opacity:0">${nw}</div>
-    <div class="evo-m2">${esc(evoName(c,p.to).toUpperCase())}</div><div class="evo-m3">${N} · ${p.n} TIMES · <b>+${(p.from-1)*10}% → +${(p.to-1)*10}%</b></div>
+    <div class="evo-m2">${esc(evoName(c,p.to).toUpperCase())}</div><div class="evo-m3">${N} · ${p.n} TIMES · <b>+${p.to-1} power in every fight</b></div>
     <div class="evo-fl"></div><button class="evo-go" onclick="EV&&(EV.i++,evoNext())">${G.i<G.list.length-1?`NEXT · ${G.list.length-G.i-1} MORE ▶`:'CONTINUE ▶'}</button><button class="evo-skip" onclick="EV&&(EV.i=EV.list.length,evoNext())">SKIP ▸▸</button>`;
   G.t=0; G.fired=0; G.lastBeat=-1; G.parts=[]; G.cx=G.el.querySelector('.evo-fx').getContext('2d'); G.cx.imageSmoothingEnabled=false; G.H=H; G.W=W;
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){ G.t=9; evoStep(0); return; }

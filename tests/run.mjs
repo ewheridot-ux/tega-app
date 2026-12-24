@@ -856,6 +856,13 @@ const pl = await page.evaluate(async () => { const w = ms => new Promise(r => se
   } finally { window.commit = C0; for (const k of Object.keys(S)) delete S[k]; Object.assign(S, JSON.parse(all0)); _mVer++; go('today'); render(); }
   r.xp = computeXP0() === x0; return r; });
 ok('b453: the Marshal asks, six classes (first pick any day, then Sundays) each do what they say, only the best piece of clothing per area counts, one card with its own picture, each goals page shows its card, no old story, XP untouched', Object.values(pl).every(v => v === true), JSON.stringify(pl));
+// b453: a played night never changes — not when you swap class, change clothes, earn a star or finish more goals later
+const frz = await page.evaluate(async () => { const r = {}, all0 = JSON.stringify(S), C0 = window.commit; window.commit = () => { _mVer++; };
+  try { const R = R_(); R.pairsFrom = weekShift(THIS_WEEK, -3); delete R.cl3; delete R.evFrom; R.n3 = {}; S.weeks[THIS_WEEK] = S.weeks[THIS_WEEK] || {}; _mVer++; for (let i = 0; i < 25; i++) { const d = addDays(TODAY, -i); (ensureDay(d).top3 = [{ text: 'Task a', track: 'fitness', done: true }, { text: 'Task b', track: 'financial', done: true }]); ensureDay(d).checkin = { feel: 3, sleep: 3 }; } _mVer++; clPick('titan'); rlSnap(); let B = wkBoss(); r.fight = !!B.P3 && B.cards.length > 1; const max0 = B.max; B.hp0 = B.hp;
+    B.deck.length; window.actionsIn; const ok = p3Take(B.cards.slice(0, 2).map(c => c.key), null, B, 'titan'); r.took = ok; B = wkBoss(); const hp1 = B.hp, m1 = B.max; r.maxSame = m1 === max0; r.stored = !!R.n3[THIS_WEEK][TODAY];
+    const sw = window.sunWeek; window.sunWeek = () => THIS_WEEK; clPick('monk'); window.sunWeek = sw; const a = B.cards.length ? '' : AREAS.map(x => x.k); for (const x of (a || AREAS.map(x => x.k)).slice(0, 6)) { const it = gNew(x, GEAR_SLOTS[AREAS.findIndex(A => A.k === x) % 6][0], 3, 't'); GR_().worn[it.s] = it.id; } _mVer++; rlSnap(); _mVer++; B = wkBoss(); r.hp = B.hp === hp1; r.max = B.max === m1;
+  } finally { window.commit = C0; for (const k of Object.keys(S)) delete S[k]; Object.assign(S, JSON.parse(all0)); _mVer++; render(); } return r; });
+ok('b453: a played night stays as it was after a new class and new clothes', Object.values(frz).every(v => v === true), JSON.stringify(frz));
 // b426/b427: personal modules are plug-ins — off, the area runs its general version (Gigs, Projects); area names are the player's own
 const plg = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, keep = JSON.stringify({ m: S.mods || null, n: S.areaNames || null, g: S.gigs || null, l: S.learn || null });
   r.defaults = MODS.length === 5 && modOn('plan') && typeof modOn('modeling') === 'boolean';
@@ -1086,7 +1093,7 @@ const b348 = await page.evaluate(async () => { const r = {}, keepCS = CARD_START
   r.fade = cardFade(addDays(TODAY, -3)) === .5 && cardFade(TODAY) === 1 && chargeX() >= 1 && chargeX() <= 1.5;
   r.rar = cardRar({ dmg: 3 }) === 'C' && cardRar({ dmg: 20 }) === 'E' && cardRar({ dmg: 5, crit: 1 }) === 'L';
   R_().played = JSON.parse(keepP); if (!hadCi) delete day.checkin; CARD_START = keepCS; WEEKLY_START = wsCF; _mVer++;
-  profileOpen(); const pf = document.querySelector('#g-sheet .pf'); r.profile = !!pf && !pf.querySelector('.pf-st, .tc-st') && !!pf.querySelector('.pf2-grid .pfm') && !!pf.querySelector('.pfc .pfc-art') && pf.querySelectorAll('.pfc-seg i').length === 16;   /* b414: player card + pixel collection; b364: stats leave the profile card (they get their own screen) */
+  profileOpen(); const pf = document.querySelector('#g-sheet .pf'); r.profile = !!pf && !pf.querySelector('.pf-st, .tc-st') && !!pf.querySelector('.pf2-grid .pfm5 .pc') && !!pf.querySelector('.pfc .pfc-art') && pf.querySelectorAll('.pfc-seg i').length === 16;   /* b414: player card + pixel collection; b364: stats leave the profile card (they get their own screen) */
   r.fit = pf && pf.scrollWidth <= pf.clientWidth + 1; gSheetClose();
   const R = R_(); R.chests['rv:test'] = { d: TODAY, src: 'Sunday Review', min: 0, open: false }; const L0 = R.loot.length; chestOpen('rv:test');
   r.draft = document.querySelectorAll('#rw .rw-pk').length === 3 && R.loot.length === L0; draftPick('rv:test', 1); r.pick = R.loot.length === L0 + 1 && !!R.chests['rv:test'].open;
@@ -1141,7 +1148,7 @@ const b356 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JS
 // b412: cards evolve — titles by tier, effects on the card, evolutions saved and played after the Sunday review; numbers unchanged
 const b412 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSON.stringify(R.evo || null);
   const c = { d: TODAY, l: 'Gym', kind: 'gym', area: 'BODY', st: 'str' };
-  r.names = evoName(c, 1) === 'Gym' && evoName(c, 2) === 'Gym+' && evoName(c, 3) === 'Gym++' && evoName(c, 4) === 'Gym ★';
+  r.names = evoName(c, 1) === 'Gym' && evoName(c, 2) === 'Gym ★' && evoName(c, 3) === 'Gym ★★' && evoName(c, 4) === 'Gym ★★★';
   r.fx = !evoFx(1) && evoFx(2).includes('data-t="2"') && evoFx(4).includes('canvas');
   const h = btCard({ ...c, evoT: 3 }, 0, 1, wkBoss()); r.card = /class="pc /.test(h) && h.includes('★★') && !h.includes('★★★');
   r.bonus = [7, 21, 66].map(evoTierU).join() === '2,3,4' && evoTierU(6) === 1;
@@ -1149,7 +1156,7 @@ const b412 = await page.evaluate(async () => { const r = {}, R = R_(), keep = JS
   if (k) { E.seen[k] = 1; const P = evoPending(); r.pending = evoTierU(M[k].length) > 1 ? P.some(p => p.k === k) : P.length === 0; }
   if (k && evoTierU(M[k].length) > 1) { let fin = 0; evoShow(null, () => fin = 1); r.shows = !!document.querySelector('#cev .evo-c'); EV.t = 6.5; evoStep(.016); r.after = getComputedStyle(document.querySelector('#cev .evo-go')).opacity === '1'; EV.i = EV.list.length; evoNext(); r.closes = [!document.querySelector('#cev'), fin, evoPending().length].join() === 'true,1,0'; }
   R.evo = JSON.parse(keep) || undefined; if (!R.evo) delete R.evo; return r; });
-ok('cards evolve: Gym → Gym+ → Gym++ → Gym ★, sparks → embers → gold on the art, +x% in the foot, only new evolutions play (after the review) and are marked seen', Object.values(b412).every(x => x === true), JSON.stringify(b412));
+ok('cards evolve: a star at 7, 21 and 66 times done, only new evolutions play (after the review) and are marked seen', Object.values(b412).every(x => x === true), JSON.stringify(b412));
 // b413: the Hall — a card played 7+ times retires to a banner when its goal is done or after 8 weeks unplayed, and comes back when played; never touches XP
 const b413 = await page.evaluate(async () => { const r = {}, x0 = computeXP(), M0 = mastMap, E0 = evoCard, Q0 = S.quests; const old = addDays(TODAY, -70), d = n => addDays(old, -n);
   const L = Object.keys(M0()).length ? actionsIn(addDays(TODAY, -90), TODAY) : [];
@@ -1232,8 +1239,8 @@ ok('Today: villain banner → tap plays the versus intro with nameplates → FIG
 const b363 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
   const safeTop = [...document.styleSheets].flatMap(sh => { try { const all = [], walk = L => { for (const x of L) { all.push(x); if (x.cssRules) walk(x.cssRules); } }; walk(sh.cssRules); return all; } catch (e) { return []; } })   /* b367: rules sit inside @layer blocks */.some(x => x.selectorText && /\.bt-foe$/.test(x.selectorText.trim()) && /safe-area-inset-top/.test(x.cssText));
   r.foeBelowStatusBar = safeTop;
-  for (const [n, f] of [['wk', () => fightStart()], ['season', () => seasonFight()], ['year', () => yearFight()]]) { f(); await w(250); const bt = document.getElementById('bt'), fo = bt.querySelector('.bt-foe').getBoundingClientRect(), dl = bt.querySelector('.bt-dlg').getBoundingClientRect(); r['onScreen_' + n] = fo.top >= 0 && fo.bottom <= dl.top && fo.left >= 0 && fo.right <= innerWidth; fightEnd(); }
-  const sd = window.seasonDeck; window.seasonDeck = q => [...Array(18)].map((_, i) => ({ k: { id: 'k' + i, text: 'KR ' + i, current: 1, target: 2 }, played: false })); seasonFight(); await w(250); const H = document.querySelectorAll('#bt .bt-hand > *'); r.bigDeck = H.length === 7 && /\+12/.test(document.querySelector('#bt .bt-more')?.textContent || ''); window.seasonDeck = sd; fightEnd();
+  for (const [n, f] of [['wk', () => fightStart()], ['season', () => _seasonFightG()], ['year', () => _yearFightG()]]) { f(); await w(250); const bt = document.getElementById('bt'), fo = bt.querySelector('.bt-foe').getBoundingClientRect(), dl = bt.querySelector('.bt-dlg').getBoundingClientRect(); r['onScreen_' + n] = fo.top >= 0 && fo.bottom <= dl.top && fo.left >= 0 && fo.right <= innerWidth; fightEnd(); }
+  const sd = window.seasonDeck; window.seasonDeck = q => [...Array(18)].map((_, i) => ({ k: { id: 'k' + i, text: 'KR ' + i, current: 1, target: 2 }, played: false })); _seasonFightG(); await w(250); const H = document.querySelectorAll('#bt .bt-hand > *'); r.bigDeck = H.length === 7 && /\+12/.test(document.querySelector('#bt .bt-more')?.textContent || ''); window.seasonDeck = sd; fightEnd();
   go('vision'); await w(150); r.fiveNoRepeat = [...document.querySelectorAll('.pb-w span')].every(x => !/\$|Portfolio/.test(x.textContent));
   bossAll(); await w(150); r.bossArt = !!document.querySelector('#g-sheet .bs-c img') && !!document.querySelector('#g-sheet .pl-say'); gSheetClose(); go('today'); return r; });
 ok('fights: the boss is below the status bar and on screen, big decks show 6 + "+N in deck", five-year map doesn\'t repeat the year cards, villain list shows the art', Object.values(b363).every(x => x === true), JSON.stringify(b363));
@@ -1306,11 +1313,11 @@ ok('season + year finales in the arena, planning boards, places as rooms with an
 const b359 = await page.evaluate(async () => { const r = {}, R = R_(), G = GR_(), x0 = computeXP(), keep = JSON.stringify({ c: R.chests, l: R.loot, b: G.bag }), d = ensureDay(TODAY), had = JSON.stringify({ ci: d.checkin || null, cl: d.close || null, t: d.top3 });
   const noOv = sel => { const root = document.querySelector(sel); if (!root) return false; const k = [...root.children].filter(e => e.offsetParent !== null && !/absolute|sticky/.test(getComputedStyle(e).position)), B = k.map(e => e.getBoundingClientRect()); return k.every((a, i) => k.every((b, j) => j <= i || Math.min(B[i].right, B[j].right) - Math.max(B[i].left, B[j].left) <= 1 || Math.min(B[i].bottom, B[j].bottom) - Math.max(B[i].top, B[j].top) <= 1)) && [...root.querySelectorAll('*')].every(e => { const q = e.getBoundingClientRect(); return !q.width || (q.left >= -1 && q.right <= innerWidth + 1); }); };
   R.chests['sb:t359'] = { d: TODAY, src: 'Test chest', min: 1, open: false }; const n0 = G.bag.length; chestOpen('sb:t359'); await new Promise(z => setTimeout(z, 300)); coFinal(); await new Promise(z => setTimeout(z, 500)); const m = document.getElementById('co');   /* b411: the chest opening */
-  r.drop = !!m && m.querySelectorAll('.co-t i').length > 3 && !!m.querySelector('.co-cd .co-f .btc.v2') && !!m.querySelector('.co-end.on button') && (G.bag.length === n0 + 1 ? m.querySelectorAll('.co-cd').length >= 2 && /SEE SET/.test(m.querySelector('.co-end').textContent) : true);
+  r.drop = !!m && m.querySelectorAll('.co-t i').length > 3 && !!m.querySelector('.co-cd .co-f .pc') && !!m.querySelector('.co-end.on button') && (G.bag.length === n0 + 1 ? m.querySelectorAll('.co-cd').length >= 2 && /SEE SET/.test(m.querySelector('.co-end').textContent) : true);
   r.once = !m || (m.textContent.match(new RegExp(LOOT_R[G.bag.length > n0 ? G.bag[G.bag.length - 1].r : 0][0], 'gi')) || []).length <= 1;   /* the rarity is said once: the title */
   r.dropFit = noOv('#co .co-end'); coEnd(true);
-  levelScene(levelFor(computeXP())); await new Promise(z => setTimeout(z, 700)); const L = document.getElementById('lvs'); r.lvl = !!L && !!L.querySelector('.btc.r-L .rw-me') && /LV/.test(L.querySelector('.btc-d').textContent) && noOv('#lvs .rw-in');
-  const td = L.querySelector('.btc-d'), tb = td.getBoundingClientRect(), kids = [...td.children].map(e => e.getBoundingClientRect()); r.lvlText = kids.every(k => k.top >= tb.top - .5 && k.bottom <= tb.bottom + .5 && k.width <= tb.width + 1); L.remove();
+  levelScene(levelFor(computeXP())); await new Promise(z => setTimeout(z, 700)); const L = document.getElementById('lvs'); r.lvl = !!L && !!L.querySelector('.pc.r-L .rw-me') && /LV/.test(L.querySelector('.rwk-d').textContent) && noOv('#lvs .rw-in');
+  const td = L.querySelector('.rwk-d'), tb = td.getBoundingClientRect(), kids = [...td.children].map(e => e.getBoundingClientRect()); r.lvlText = kids.every(k => k.top >= tb.top - .5 && k.bottom <= tb.bottom + .5 && k.width <= tb.width + 1); L.remove();
   openCheckin(); ciFeel = 3; ciSleep = 2; renderCheckin(); const C = document.getElementById('ci'); r.morning = !!C.querySelector('.rt-hd .rt-pic') && C.querySelectorAll('.rt-bar').length === 2 && C.querySelectorAll('.rt-q').length === 3 && !C.querySelector('.rt-go').disabled && noOv('#ci .rt-c');
   C.querySelector('.rt-seg button').click(); r.seg = ciFeel === 0; ciFeel = 3; renderCheckin(); finishCheckin(); r.saved = !!d.checkin && d.checkin.feel === 3 && d.checkin.sleep === 2 && !document.getElementById('ci');
   closeDayOpen(); const E = document.getElementById('cday'), rows = [...E.querySelectorAll('.rt-r:not(.hp) b')].reduce((s, b) => s + +b.textContent.replace(/[^\d-]/g, ''), 0);
@@ -1394,7 +1401,7 @@ const NATIVE_HEAD = (() => { const m = fs.readFileSync(path.join(path.dirname(AP
   const res = await ph.evaluate(async () => { const w = ms => new Promise(z => setTimeout(z, ms)), out = {}; window.__noIntro = true; document.querySelectorAll('.modal').forEach(e => e.remove());
     const under = root => [...root.querySelectorAll('*')].filter(e => { if (e.closest('#sbc')) return false; const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width && r.height && +c.opacity > .05 && c.visibility !== 'hidden' && r.top < 46 && r.bottom > 2 && ((e.children.length === 0 && e.textContent.trim()) || e.matches('.bt-foe, .bt-c, button, img')); }).map(e => (e.className || e.tagName).toString().slice(0, 20));
     const offBottom = root => [...root.querySelectorAll('button')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.top < innerHeight && r.bottom > innerHeight - 30 && getComputedStyle(e).position !== 'fixed'; }).length;
-    const L = [['weekly fight', () => fightStart(), '#bt'], ['season fight', () => seasonFight(), '#bt'], ['year fight', () => yearFight(), '#bt'], ['check-in', () => openCheckin(), '#ci'], ['day clear', () => closeDayOpen(), '#cday'],
+    const L = [['weekly fight', () => fightStart(), '#bt'], ['season fight', () => _seasonFightG(), '#bt'], ['year fight', () => _yearFightG(), '#bt'], ['check-in', () => openCheckin(), '#ci'], ['day clear', () => closeDayOpen(), '#cday'],
       ['level up', () => levelScene(levelFor(computeXP())), '#lvs'], ['drop', () => { R_().chests['sb:ph'] = { d: TODAY, src: 'T', min: 2, open: false }; chestOpen('sb:ph'); }, '#co'], ['choose 1', () => { R_().chests['rv:ph'] = { d: TODAY, src: 'T', min: 0, open: false }; draftOpen('rv:ph'); }, '#rw']];
     for (const [n, f, sel] of L) { document.querySelectorAll('#bt,#ci,#cday,#lvs,#chestm,#rw,#co').forEach(e => e.remove()); try { CO = null; } catch (e) {} f(); await w(400); const root = document.querySelector(sel); if (!root) { out[n] = 'missing'; continue; }
       const u = under(root); const fo = root.querySelector('.bt-foe'); const foeOk = !fo || (fo.getBoundingClientRect().top >= 46 && fo.getBoundingClientRect().bottom <= innerHeight); out[n] = u.length ? 'under status bar: ' + u.slice(0, 3).join(',') : !foeOk ? 'boss off screen' : true; }
@@ -1419,7 +1426,7 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
 // b408: every card wears the v2 frame (one image per rarity × class); Looks (card backs + card art, a new pair each season, LV 8) and Rewards ($1 = 15 gold) shop tabs; cards flip from your back
 { const lk = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSON.stringify({loot: R.loot, spent: R.spent || [], looks: R.looks || null, rc: R.rcust || null}), lo = window.lookOpen;
   const B = wkBoss(), c = (wkHand(B) || [])[0] || (B.cards || [])[0]; r.front = !c || /^<span class="pc /.test(btCard(c, 0, 1, B));
-  r.rw = /btc v2 /.test(rwCard(2, '', 'x', 'y', 'HEAD')) && rwCard(2, '', 'x', 'y', 'HEAD').includes('>HEAD<');
+  r.rw = /class="pc rwk /.test(rwCard(2, '', 'x', 'y', 'HEAD')) && rwCard(2, '', 'x', 'y', 'HEAD').includes('>HEAD<');
   r.backs = Object.keys(CB_DEF).every(k => cbImg(k).length > 2000) && cfImg('L', 'STR') !== cfImg('C', 'STR');
   const qn = lookQn(), sea = LOOKS.find(L => L.sq === qn), off = LOOKS.find(L => L.sq && L.sq !== qn);
   r.stock = LOOKS.filter(L => lookOnSale(L)).length === 2 && LOOKS.filter(L => L.p > 0).every(L => L.p <= 500);
@@ -1430,7 +1437,7 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   lookWear('classic'); r.wear = lookBack() === 'classic'; r.gold = !lookOwn('gold') || !!lookGoldQ();
   shopTab = 'r'; gSheetRefresh(); document.getElementById('rcN').value = 'Test thing'; document.getElementById('rcD').value = '20'; rcAdd(); const x = RC_().find(y => y.n === 'Test thing'), g1 = goldNow();
   r.custom = !!x && rcCost(x) === 300; rcBuy(x.id); r.claim = goldNow() === g1 - 300 && !!document.querySelector('#g-sheet .sh3-r');
-  gSheetClose(); chestGive('t408', 'Test chest', 1); chestOpen('t408'); r.flip = !!document.querySelector('#co .co-cd .co-b .cbk-i') && !!document.querySelector('#co .co-cd .co-f .btc.v2'); coEnd(true);
+  gSheetClose(); chestGive('t408', 'Test chest', 1); chestOpen('t408'); r.flip = !!document.querySelector('#co .co-cd .co-b .cbk-i') && !!document.querySelector('#co .co-cd .co-f .pc'); coEnd(true);
   const k = JSON.parse(keep); R.loot = k.loot.filter(l => l.k !== 't408'); R.spent = k.spent; if (k.looks) R.looks = k.looks; else delete R.looks; if (k.rc) R.rcust = k.rc; else delete R.rcust; delete R.chests['t408']; window.lookOpen = lo; shopTab = 'p'; commit({skipXp: true}); return r; });
   ok('b408: v2 card frame, Looks + Rewards tabs, flip from your card back', Object.values(lk).every(Boolean), JSON.stringify(lk)); }
 // b407: economy cutover — the villain tunes itself (+8% after a win, −15% after a loss, sheltered weeks unchanged), a season tier is earned (¾ per villain beaten, ¼ per review), a daily clear pays gold not a chest

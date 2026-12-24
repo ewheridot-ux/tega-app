@@ -163,7 +163,7 @@ function shopLooks(){ const g=goldNow(), lv=levelFor(computeXP()), K=LK_(), on=l
     <div class="shop-sh">Card backs show when a card flips: chests, Sunday picks, your season finale and locked cards in your collection. Card art changes the picture on every card you play.</div>`; }
 /* the same card three ways: a plain one with real art (your most-played kind), in this skin */
 function skinPreview(k){ let c=null; try { const B=wkBoss(); const A=[...(wkHand(B)||[]),...(B.cards||[])]; const ok=x=>x.st&&!x.armor&&cartOf(x); c=A.find(x=>ok(x)&&(x.ty||'attack')==='attack')||A.find(x=>ok(x)&&x.ty!=='rest')||A.find(ok); } catch(e){} const st=c?.st||'STR', src=c?(PXW['cart_'+cartOf(c)]||{}).src||'':'';
-  return `<span class="sh3-cd">${cfDress(`<span class="btc r-R"><img class="btc-a" src="${src}" alt=""><span class="btc-n">${esc(String(c?.l||'Gym session').replace(/^(Top 3|Main): ?/,''))}</span><span class="btc-d kw"><b>${String(c?.ty||'attack').toUpperCase()}</b>today</span><span class="btc-s"></span></span>`,'R',st).replace(/^<span class="btc v2 (sk-\w+ )?/,`<span class="btc v2 sk-${k} `)}</span>`; }
+  return `<span class="sh3-cd">${pcHtml(c?pcOf(c,{sk:k}):{l:'Gym session',p:12,t:'action',art:'gym',sk:k})}</span>`; }
 const RW_USD={rw_food:'$20',rw_movie:'$30',rw_off:'no cost',rw_treat:'',rw_event:'$100',rw_big:''};
 function shopRewards(){ const g=goldNow(), pace=goldPace(), L=[...SHOP.filter(it=>it.g==='r').map(it=>({ic:it.ic, n:it.n, d:RW_USD[it.id]||'', c:it.cost, on:`shopBuy('${it.id}')`})), ...RC_().map(x=>({ic:'🎁', n:x.n, d:`$${x.usd}`, c:rcCost(x), on:`rcBuy('${x.id}')`, del:x.id}))].sort((a,b)=>a.c-b.c);
   const away=c=>{ if (g>=c) return 'yours now'; const w=Math.ceil((c-g)/pace); return `about ${w} week${w===1?'':'s'} away`; };

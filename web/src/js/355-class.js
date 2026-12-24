@@ -7,12 +7,12 @@
 const CLS={
   titan: {n:'Titan', st:'STR', ty:['action'], what:'training', relic:'belt', c:'#c8323c', p:'Haymaker', t:'Your strongest card counts two and a half times', d:'You move first and think later.'},
   maker: {n:'Maker', st:'DEX', ty:['make'], what:'things you make', relic:'spot', c:'#c86a1c', p:'Masterwork', t:'Adds 1 to tonight’s multiplier', d:'You’d rather build it than talk about it.'},
-  sage:  {n:'Sage', st:'INT', ty:['mind'], what:'reading, study or reflection', relic:'quill', c:'#2f5fc8', p:'Foresight', t:'Draw three more cards tonight', d:'You read the room, and then the book about it.'},
+  sage:  {n:'Sage', st:'INT', ty:['mind'], what:'reading, study or reflection', relic:'quill', c:'#2f5fc8', p:'Foresight', t:'Draw four more cards tonight', d:'You read the room, and then the book about it.'},
   star:  {n:'Star', st:'CHA', ty:['social','work'], what:'people or work', relic:'banner', c:'#b83a94', p:'Spotlight', t:'Any three cards hit as ×3', d:'You show up and people remember it.'},
   monk:  {n:'Monk', st:'WIS', ty:['rest'], what:'rest', relic:'bowl', c:'#6a44c8', p:'Stillness', t:'His move fails and your hit counts double', d:'You know when to stop. It’s a weapon.'},
   tycoon:{n:'Tycoon', st:'LUCK', ty:['money'], what:'money care', relic:'purse', c:'#1f8a4e', p:'Compound', t:'Adds 1 for every card you made this week, up to 15', d:'Small numbers, every day, until they aren’t small.'}};
 const CL_RANK=[0,3,8,16], CL_RN=['I','II','III','IV'], CL_PERK=['Its move','Its relic','Its move charges in two','Its own cards hit for 2 more'];
-Object.assign(RULES,{clCharge:3, clCoin:15, gearP:[1,1,2,3], clCard:2, clHp:1.1, grHp:.8});
+Object.assign(RULES,{clCharge:3, clCoin:15, gearP:[1,1,2,3], clCard:2, clHp:1.06, grHp:1});
 function cl3(){ const R=R_(); return (R.cl3 ||= {cur:null, wk:{}}); }
 function clNow(){ const c=cl3().cur; return CLS[c]?c:null; }
 function clRelics(){ return Object.keys(CLS).filter(k=>clRank(k)>=1).map(k=>CLS[k].relic); }
@@ -28,9 +28,11 @@ function clCan(){ return !clNow()||!!sunWeek(); }
 function clPick(k){ if (!CLS[k]) return; if (!clCan()) return toast('You can change class on Sunday'); const X=cl3(); X.cur=k; if (X.wk[THIS_WEEK]||clFreshWk()) X.wk[THIS_WEEK]=k; _mVer++; commit({skipXp:true}); try { hapHit('kill'); } catch(e){} try { SFX.play('fanfare'); } catch(e){} document.getElementById('cls5')?.remove(); toast(`You’re a ${CLS[k].n}. ${CLS[k].p}: ${CLS[k].t.toLowerCase()}.`); }
 /* nothing played yet this week: only then may the class and clothes it is measured with be written down, so no played night can change */
 function clFreshWk(){ return !Object.keys((R_().n3||{})[THIS_WEEK]||{}).length; }
+/* stars on a card (7, 21 and 66 times done) are +1 power each. Starts with a week nothing has been played in, so no past fight moves */
+function evOn(w){ const f=R_().evFrom; return !!f&&typeof w==='string'&&/^\d{4}-W/.test(w)&&w>=f; }
 /* once a week, with the relics: the class this week counts for */
 const _rlSnapC=rlSnap;
-rlSnap=function(){ _rlSnapC(); try { const X=cl3(), k=clNow(); if (!clFreshWk()) return; if (k&&!X.wk[THIS_WEEK]){ X.wk[THIS_WEEK]=k; _mVer++; } const G=(X.gw ||= {}); if (!G[THIS_WEEK]){ G[THIS_WEEK]={...grNow()}; _mVer++; } } catch(e){} };
+rlSnap=function(){ _rlSnapC(); try { const R=R_(); if (!R.evFrom){ R.evFrom=clFreshWk()?THIS_WEEK:weekShift(THIS_WEEK,1); _mVer++; } const X=cl3(), k=clNow(); if (!clFreshWk()) return; if (k&&!X.wk[THIS_WEEK]){ X.wk[THIS_WEEK]=k; _mVer++; } const G=(X.gw ||= {}); if (!G[THIS_WEEK]){ G[THIS_WEEK]={...grNow()}; _mVer++; } } catch(e){} };
 
 /* he sizes himself up to all of you: a little more HP in a week that began with a class, and for the clothes it began with */
 function clHp(w){ return (cl3().wk||{})[w]?RULES.clHp:1; }
@@ -63,7 +65,7 @@ function clBtn(B,el){ const C=clCharge(B), slot=el.querySelector('.plays'); if (
   const K=CLS[C.k]; b.style.setProperty('--cc',K.c); b.innerHTML=`${clImg(C.k)}<b>${K.p}</b><span>${[...Array(C.need)].map((_,i)=>`<i class="${i<C.n?'on':''}"></i>`).join('')}</span>`; b.classList.toggle('rdy',C.ready); b.classList.toggle('used',C.used);
   b.setAttribute('aria-label',`${K.p}: ${K.t}. ${C.used?'Already used in this fight':C.ready?'Ready':`${C.n} of ${C.need} charged`}`); b.onclick=clUse; }
 function clUse(){ if (!F3||F3.busy) return; const B=F3.B, C=clCharge(B), K=CLS[C.k], b=F3.el.querySelector('.clb'); if (C.used) return toast(`${K.p} is used up for this fight`); if (!C.ready) return toast(`${K.p}: ${K.t.toLowerCase()}. Charge it with ${C.need-C.n} more (${K.what}) this week`);
-  if (C.k==='sage'){ if (F3.cl) return toast('Already drawn'); const have=new Set(B.cards.map(c=>c.key)), used=new Set(Object.values(B.n3||{}).flatMap(t=>t.p||[])), more=B.deck.filter(c=>c.d<=TODAY&&!have.has(c.key)&&!used.has(c.key)).sort((x,y)=>hashN(x.key+TODAY)-hashN(y.key+TODAY)).slice(0,3); if (!more.length) return toast('No more cards to draw. Everything you have is in your hand');
+  if (C.k==='sage'){ if (F3.cl) return toast('Already drawn'); const have=new Set(B.cards.map(c=>c.key)), used=new Set(Object.values(B.n3||{}).flatMap(t=>t.p||[])), more=B.deck.filter(c=>c.d<=TODAY&&!have.has(c.key)&&!used.has(c.key)).sort((x,y)=>hashN(x.key+TODAY)-hashN(y.key+TODAY)).slice(0,4); if (!more.length) return toast('No more cards to draw. Everything you have is in your hand');
     F3.cl='sage'; const H=F3.el.querySelector('.hand'); for (const c of more){ B.cards.push(c); const w=f3Card(c,B,TODAY); w.classList.add('drawn'); w.onclick=()=>f3Tap(c.key); H.appendChild(w); } f3Refan(); }
   else F3.cl=F3.cl?'':C.k;
   b.classList.toggle('on',!!F3.cl); F3.el.style.setProperty('--cc',K.c); F3.el.classList.toggle('clon',!!F3.cl); try { hapHit('hit'); SFX.play(F3.cl?'boom':'tick'); } catch(e){} f3Render(); }

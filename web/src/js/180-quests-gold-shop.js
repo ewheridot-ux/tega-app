@@ -27,7 +27,7 @@ function bigStill(k){ const sp=BOSS_SPR[k]||k, P=PXW[sp+'_still']; return P?P.sr
 window.addEventListener('resize',()=>{ try { btFit(); } catch(e){} });
 function btFit(){ const h=document.querySelector('#bt .bt-hand'); if (!h) return; h.style.removeProperty('--w'); const H=h.getBoundingClientRect().height, w=Math.max(52,Math.min(84,(innerWidth-44)/4,(H-32)/1.4)); h.style.setProperty('--w',w.toFixed(1)+'px'); }
 function bigArena(o){ pxNeed(); const d=S.days[TODAY]||{}, hn=(S.habits||[]).filter(h=>(d.habits||{})[h.id]).length, hN=(S.habits||[]).length||1, x=chargeX(), lv=levelFor(computeXP()), me=esc(heroName()), F=o.foe;
-  const card=c=>{ const L='CREL'[c.r]; return cfDress(`<span class="btc r-${L} ${pxc('card2_'+L)}">${c.art?`<img class="btc-a" src="${c.art}" alt="">`:''}<b class="btc-p num">${c.p}</b><span class="btc-n">${esc(c.name)}</span><span class="btc-d">${c.txt}</span><span class="btc-s">${c.plate}</span></span>`, L, null, 1); };
+  const card=c=>rwCard(c.r, c.art?`<img src="${c.art}" alt="">`:'', c.name, c.txt, c.plate);
   const ALL=o.cards||[], MAXH=7, H=ALL.slice(0,ALL.length>MAXH?MAXH-1:MAXH), more=ALL.length-H.length, html=`<div class="bt big ${o.last?'hit':''}" style="--c:${o.c}">
     <div class="bt-ar ${pxc(PXW[o.ar]?o.ar:'arena_night')}"><div class="bt-stage">
       <span class="bt-sh foe"></span><div class="bt-foe">${btBoss({k:F.k, n:F.n, pct:F.pct, dead:F.dead, ic:F.ic})}${o.last?pxSheet('vfx_slash2_a','bt-fx s',1,.3)+pxSheet('vfx_impact_a','bt-fx i',1,.42)+`<b class="bt-pop num">−${o.last}</b>`:''}</div>

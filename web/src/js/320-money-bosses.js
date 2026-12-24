@@ -173,7 +173,7 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
   const av=(()=>{ try { return charAnim(150)||avatarSVG(stg, moodFor(TODAY), 150, S.evo||{}); } catch(e){ return ''; } })();
   const PINS=(R_().pf||{}).pins||[], G0=[...TC.got.filter(c=>PINS.includes(c.t+'|'+c.d)), ...TC.got.filter(c=>!PINS.includes(c.t+'|'+c.d))];
   /* b414: the profile is your player card (gold Sculpted frame, avatar in the art window, title on the type line, XP and records in the rules box); the collection is pixel cards */
-  const pin=c=>PINS.includes(c.t+'|'+c.d), mini=(c,lk)=>`<div class="pfm ${lk?'lk':''} ${!lk&&pin(c)?'pin':''}" ${lk?'':`role="button" onclick="pfPin('${esc(c.t+'|'+c.d).replace(/&#39;/g,'')}')"`} style="--c:${c.c||'#5a5a6e'}"><img src="${cfImg(lk?'C':c.r,'X')}" alt=""><span class="pfm-n">${esc(lk?'???':c.t.split(' · ')[0])}</span><span class="pfm-w"></span><span class="pfm-t">${esc(lk?'Beat '+c.t+' to unlock':c.t)}</span><span class="pfm-f">${lk?'LOCKED':!lk&&pin(c)?'PINNED':esc(nice(c.d).toUpperCase())}</span></div>`;
+  const pin=c=>PINS.includes(c.t+'|'+c.d), mini=(c,lk)=>{ const im=colArt(c.t); return `<div class="pfm5 ${lk?'lk':''} ${!lk&&pin(c)?'pin':''}" ${lk?'':`role="button" onclick="pfPin('${esc(c.t+'|'+c.d).replace(/&#39;/g,'')}')"`}>${rwCard(lk?0:c.r==='L'?3:2,im?`<img src="${im}" alt="">`:'',lk?'???':c.t.split(' · ')[0],lk?'Beat '+esc(c.t):esc(c.t.split(' · ')[1]||'')+`<br>${esc(nice(c.d))}`,!lk&&pin(c)?'PINNED':'')}</div>`; };
   const grid=[...G0.slice(0,11).map(c=>mini(c)), ...TC.lock.slice(0,Math.max(1,12-Math.min(11,TC.got.length))).map(c=>mini(c,1))].join('');
   const PF=(R_().pf ||= {pins:[]}), FR=pfFrames(), fr=FR.find(f=>f.k===PF.frame)||FR[0], seg=Math.round(pct*16);
   gSheet(`<div class="pf pf2">
@@ -189,8 +189,10 @@ function profileOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), 
     <div class="pf2-grid">${grid}</div>
     ${T.length?`<div class="pf2-hd"><b>TITLES</b><span>tap to wear</span></div><div class="pf2-tags">${T.map((t,i)=>`<button class="${t[0]===cur?'on':''}" onclick="titleWear(${i})">${esc(t[0])}</button>`).join('')}</div>`:''}
     ${FR.length>1?`<div class="pf2-hd"><b>CARD GLOW</b><span>${FR.length} earned</span></div><div class="pf2-tags">${FR.map(f=>`<button class="${f.k===fr.k?'on':''}" onclick="pfFrame('${f.k}')">${esc(f.n)}</button>`).join('')}</div>`:''}
-    <div class="pf2-btns"><button onclick="rulesOpen()">HOW TO PLAY</button><button onclick="gSheetClose();mTab='card';go('model')">MEASUREMENTS</button><button onclick="gSheetClose();go('evolve')">SKILLS ›</button></div>
+    <div class="pf2-btns"><button onclick="rulesOpen()">HOW TO PLAY</button><button onclick="gSheetClose();mTab='card';go('model')">MEASUREMENTS</button><button onclick="gSheetClose();go('evolve')">CHARACTER ›</button></div>
   </div>`); }
+/* the picture for a card in your collection: the villain it came from, or what you did */
+function colArt(t){ t=String(t); try { for (const k of Object.keys(ABOSS)){ const n=String(aBossState(k).name).replace(/^The /,''); if (n&&t.includes(n)&&bigStill(k)) return bigStill(k); } for (const n in SEASON_BOSS) if (t.includes(String(SEASON_BOSS[n].n).replace(/^The /,''))) return bigStill(SEASON_SK[n]); if (t.includes('Old Year')) return bigStill('oldyear'); for (const k of CH_VIL) if (t.includes(chVil(k).replace(/^The /,''))) return bigStill(k); } catch(e){} return (PXW['cart_'+cartOf({l:t,kind:'win'})]||{}).src||''; }
 function pfFrames(){ const R=R_(), F=[{k:'holo', n:'Holo', bg:'var(--holo)'}];
   for (const q of Object.keys(R.sboss||{}).sort()){ const T=SEASON_T[+q.slice(-1)]||{}; F.push({k:'s-'+q, n:(T.name||'Season')+' '+q.slice(0,4), bg:`linear-gradient(135deg,${T.c||'#ff9a3d'},#1a1226 55%,${T.c||'#ff9a3d'})`}); }
   for (const y of Object.keys(R.yboss||{})) F.push({k:'y-'+y, n:'Gold '+y, bg:'var(--f-L)'}); return F; }
