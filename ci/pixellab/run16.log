@@ -1,14 +1,4 @@
-balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":480.5,"total":2719.5}}
-art cart2_gym (64, 64) 1 was 480.5
-art cart2_run (64, 64) 1 was 475.5
-art cart2_yoga (64, 64) 1 was 470.5
-art cart2_stretch (64, 64) 1 was 465.5
-art cart2_hangout (64, 64) 1 was 460.5
-art cart2_weekly (64, 64) 1 was 455.5
-art cart2_win (64, 64) 1 was 450.5
-art cart2_bike (64, 64) 1 was 445.5
-art cart2_swim (64, 64) 1 was 440.5
-art cart2_close (64, 64) 1 was 435.5
-art cart2_paid (64, 64) 1 was 430.5
-art cart2_invest (64, 64) 1 was 425.5
-balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":420.5,"total":2719.5}}
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":420.5,"total":2719.5}}
+art cart3_hangout (64, 64) 1 was 420.5
+art cart3_date (64, 64) 1 was 415.5
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":410.5,"total":2719.5}}
