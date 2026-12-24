@@ -53,13 +53,13 @@ async function chIntro(){ const {sp,C}=CHF, n=sp.he.length, days=new Set(sp.he.m
     <div class="ch-crn">${C.he.length?`<div><small>IN HIS CORNER</small><span>${C.he.slice(0,3).map(v=>`<img src="${bigStill(v)}" alt="">`).join('')}</span><em>You haven’t beaten ${C.he.length===1?'this one':'these'} yet</em></div>`:''}${C.me.length?`<div><small>IN YOURS</small><span>${C.me.slice(0,3).map(v=>`<img src="${bigStill(v)}" alt="">`).join('')}</span><em>You beat them. They owe you one</em></div>`:''}</div>
     <button class="btn ch-go" onclick="chStart()">FIGHT HIM</button></div>`);
   const f=await chSprite(true,170); if (!CHF) return; if (f) s.querySelector('.ch-fig').appendChild(f); const t=s.querySelector('.ch-n'); for (let i=1;i<=24;i++){ if (!t.isConnected) return; t.textContent=Math.round(n*i/24).toLocaleString('en-US'); await chWait(40); } s.classList.add('go'); try { hapHit('kill'); } catch(e){} }
-async function chStart(){ const G=CHF.G, bg=(PXW.arena_night||PXW.bg_harvest||{}).src||'';
-  chShell(`<div class="ch-bg" style="background-image:url(${bg})"></div>
+async function chStart(){ const G=CHF.G, bg=((CHF.year?PXW.arena_oldyear:null)||PXW.arena_night||{}).src||'';
+  chShell(`<div class="ch-bg" style="background-image:url(${bg})"></div><div class="tbl"></div>
     <div class="ch-hp xhe"><span>YOU, ${esc(CHF.sp.name.toUpperCase())}</span><i><u></u></i><b class="num"></b></div><div class="ch-hp xme"><span>YOU, NOW</span><i><u></u></i><b class="num"></b></div>
     <div class="ch-rd"></div><div class="ch-f xhe"></div><div class="ch-f xme"></div><div class="ch-say" role="status"></div><div class="ch-mv"></div>
     <div class="cp-line xhe"></div><div class="cp-tot xhe num"></div><div class="cp-line xme">${[0,1,2].map(i=>`<div class="sl empty" data-i="${i}"></div>`).join('')}</div><div class="cp-tot xme num"></div>
     <div class="ch-cb"></div><div class="hand"></div><div class="bot"><span class="ch-hint"></span><button class="end" onclick="chEnd()">HIT BACK</button></div>`);
-  const [a,b]=await Promise.all([chSprite(true,130),chSprite(false,130)]); if (!CHF) return; if (a) CHF.el.querySelector('.ch-f.xhe').appendChild(a); if (b) CHF.el.querySelector('.ch-f.xme').appendChild(b); chRound(); }
+  CHF.el.querySelector('.tbl')?.appendChild(f3Table('A')); const [a,b]=await Promise.all([chSprite(true,150),chSprite(false,150)]); if (!CHF) return; if (a) CHF.el.querySelector('.ch-f.xhe').appendChild(a); if (b) CHF.el.querySelector('.ch-f.xme').appendChild(b); chRound(); }
 /* what he says is only ever something the log knows */
 function chLine(G){ const c=G.plan.cards[0]; if (!c) return ''; const day=CHF.sp.he.filter(e=>e.d===c.d).length, wd=parseD(c.d).toLocaleDateString('en-US',{weekday:'long'}), same=CHF.sp.he.filter(e=>kindKey(e)===c.kk).length, L=[];
   if (day>=5) L.push(`That was one of ${day} things I did that day.`); if (same>=8) L.push(`I did that ${same} times.`); L.push(`${nice(c.d)}. A ${wd}.`); if (G.r===CH_ROUNDS) return 'Last round. I saved these.'; if (G.he.hp/G.max<.3) return 'You’ve been busy.'; return L[hashN(G.seed+G.r)%L.length]; }

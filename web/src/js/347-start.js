@@ -28,19 +28,22 @@ function mrOpen(){ const m=mrSay(), f=(window.PXK||{}).marshal_face||PXW.npc_mar
 /* ---------- a season opens ---------- */
 function seaName(q){ return ['','Frost','Bloom','Heat','Harvest'][+q.slice(-1)]; }
 const SEA_BG=[,'st_frost','st_bloom','st_heat','st_harvest'], SEA_SAY=[,'Cold, dark, easy to skip. That’s what he’s counting on.','Everything grows. Choose what you water.','Long days and good excuses. Keep going anyway.','Bring in what you planted. Then the year’s last fight.'];
-function seaCard(){ const q=THIS_Q, n=+q.slice(-1), SB=(()=>{ try { return seasonBoss(q); } catch(e){ return null; } })(), K=window.PXK||{}, k=sbKey(q), sp=PXW[k+'_still']||PXW[k+'_idle'], O=S.quarters?.[q]?.objectives||[], krs=O.flatMap(o=>o.krs||[]).filter(x=>+x.target>0), P=(()=>{ try { return sqOn(q)?SQ_N[n]||[]:[]; } catch(e){ return []; } })(), dl=Math.max(0,daysBetween(TODAY,qBounds(q)[1]));
+function seaCard(){ const q=THIS_Q, n=+q.slice(-1), SB=(()=>{ try { return seasonBoss(q); } catch(e){ return null; } })(), K=window.PXK||{}, k=sbKey(q), sp=PXW[k+'_still']||PXW[k+'_idle'], O=S.quarters?.[q]?.objectives||[], krs=O.flatMap(o=>o.krs||[]).filter(x=>+x.target>0), P=(()=>{ try { return sqOn(q)?sqPowers(q):[]; } catch(e){ return []; } })(), dl=Math.max(0,daysBetween(TODAY,qBounds(q)[1]));
   if (!story().seen['s:'+q]){ story().seen['s:'+q]=TODAY; _mVer++; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); } document.getElementById('sea5')?.remove();
   const el=document.createElement('div'); el.id='sea5'; el.className='modal q5 sea5'; el.setAttribute('role','dialog'); el.setAttribute('aria-label',seaName(q)+' season');
   el.innerHTML=`<div class="q5-in"><div class="q5-top" style="${K[SEA_BG[n]]?`background-image:url(${K[SEA_BG[n]]})`:''}">${sp?`<span class="sea5-b" style="background-image:url(${sp.src});background-size:${(sp.n||1)*100}% 100%"></span>`:''}<button class="q5-x" onclick="this.closest('#sea5').remove()" aria-label="Close">✕</button></div>
     <small>${dl} DAYS LEFT</small><h2>${seaName(q)}</h2><p class="q5-say">${SEA_SAY[n]}</p>
-    ${SB?`<div class="q5-h"><b>THE BOSS</b><span>${esc(SB.n)}</span></div>${P.length?`<ul class="sea5-p">${P.map(p=>`<li>${esc(Array.isArray(p)?p[0]:p.n||p)}</li>`).join('')}</ul>`:''}<p class="q5-n">He shows up in the last week. Every season goal you hit is a card against him${P.length?', and takes one of his powers away':''}.</p>`:''}
+    ${SB?`<div class="q5-h"><b>THE BOSS</b><span>${esc(SB.n)}</span></div>${P.length?`<ul class="sea5-p">${P.map(p=>`<li>${esc(p.n)}</li>`).join('')}</ul>`:''}<p class="q5-n">He shows up in the last week. Every season goal you hit is a card against him${P.length?', and takes one of his powers away':''}.</p>`:''}
     <div class="q5-h"><b>YOUR GOALS</b><span>${krs.length?`${krs.filter(x=>krHit(x)).length} of ${krs.length} hit`:'none yet'}</span></div>
     <button class="btn q5-f" onclick="document.getElementById('sea5').remove();go('quarter')">${krs.length?'SEE MY GOALS':'SET MY GOALS'}</button></div>`;
   document.body.appendChild(el); }
 
 /* b442 (App Store, phase 2): a new player plays first and sets up through four first-day quests.
    Players who already have days (you) never see them. +10 XP each, counted from S.setup.q like every other XP source. */
-const SETUP_XP=10, HERO_LOOKS=['town0','town1','town2','town3','town4','town5'];
+const SETUP_XP=10, HERO_LOOKS=['look_h1','look_h2','look_h3','look_h4','look_h5','look_h6','look_h7','look_h8','town0','town3','town2','town4'], CLASS_LOOKS={titan:'look_c_titan',maker:'look_c_maker',sage:'look_c_sage',star:'look_c_star',monk:'look_c_monk',tycoon:'look_c_tycoon'};
+/* a class's outfit is yours from rank II */
+function lookOpen5(L){ const k=Object.keys(CLASS_LOOKS).find(x=>CLASS_LOOKS[x]===L); return k?clRank(k)>=1:HERO_LOOKS.includes(L)||/^town[0-5]$/.test(L); }
+const lookAll=()=>[...HERO_LOOKS,'town1','town5',...Object.values(CLASS_LOOKS)];
 function heroName(){ return String((S.me&&S.me.name)||ME.name||(S.fresh?'Newcomer':'Tega')); }
 function setupHistory(){ let xp=0; try { xp=computeXP0() - Object.keys((S.setup&&S.setup.q)||{}).length*SETUP_XP; } catch(e){}
   return Object.keys(S.days||{}).length>=3 || !!S.hadSeed || (S.wins||[]).length>=3 || Object.keys(S.weeks||{}).length>=2 || xp>=150; }   // any real history = an established player
@@ -65,10 +68,11 @@ function setupNameSave(){ const v=(document.getElementById('su-n')?.value||'').t
 function lookFrame(L){ const s=PXW[L+'_se_walk']; if (!s) return ''; const n=s.n||1, w=s.w||48, h=s.h||48; return `<span class="su-lk-i" style="background-image:url('${s.src}');background-size:${n*100}% 100%;aspect-ratio:${w}/${h}" aria-hidden="true"></span>`; }
 function setupLook(){ const cur=(S.me&&S.me.look)||'town0'; gSheet(`<div class="su-s"><p class="su-say">“Pick the one that looks like you. You can change it later.”<small>THE MARSHAL</small></p>
   <div class="su-lk" role="radiogroup" aria-label="Your look">${HERO_LOOKS.filter(L=>PXW[L+'_se_walk']).map((L,i)=>`<button role="radio" aria-checked="${L===cur}" aria-label="Look ${i+1}" class="${L===cur?'on':''}" onclick="setupLookPick('${L}')">${lookFrame(L)}</button>`).join('')}</div>
+  ${S.setup&&S.setup.done?`<div class="q5-h"><b>CLASS OUTFITS</b><span>rank II in that class</span></div><div class="su-lk">${Object.entries(CLASS_LOOKS).filter(([,L])=>PXW[L+'_se_walk']).map(([k,L])=>`<button aria-label="${CLS[k].n} outfit${lookOpen5(L)?'':', locked'}" class="${L===cur?'on':''} ${lookOpen5(L)?'':'lkd'}" onclick="${lookOpen5(L)?`setupLookPick('${L}')`:`toast('Beat ${CL_RANK[1]} villains as a ${CLS[k].n} to wear this')`}">${lookFrame(L)}<small>${CLS[k].n}</small></button>`).join('')}</div>`:''}
   <button class="btn su-ok" onclick="setupLookKeep()">KEEP THIS LOOK</button></div>`); }
-function setupLookPick(L){ if (!HERO_LOOKS.includes(L)) return; (S.me ||= {}).look=L; lookApply(); S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setupLook(); }
+function setupLookPick(L){ if (!lookOpen5(L)) return; (S.me ||= {}).look=L; lookApply(); S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setupLook(); }
 function setupLookKeep(){ (S.me ||= {}).look ||= 'town0'; lookApply(); gSheetClose(); setupMark('look'); }
-function lookApply(){ const L=S.me&&S.me.look, s=L&&PXW[L+'_se_walk']; if (!s) return; const town=HERO_LOOKS.some(x=>PXW.me_walk===PXW[x+'_se_walk']) || (PXW.me_walk && PXW.me_walk.src===PXW.town0_se_walk?.src); if (!town) return;   // your own sprites always win
+function lookApply(){ const L=S.me&&S.me.look, s=L&&PXW[L+'_se_walk']; if (!s) return; const town=lookAll().some(x=>PXW.me_walk===PXW[x+'_se_walk']) || (PXW.me_walk && PXW.me_walk.src===PXW.town0_se_walk?.src); if (!town) return;   // your own sprites always win
   if (PXW.me_walk===s) return; PXW.me_walk=s; PXW.me_side=Object.assign({}, s, {n:1}); _mVer++; }
 function setupLit(){ window.scrollTo({top:0, behavior:'smooth'}); toast('Done something today? Tap its card under TODAY. Every tick is a card for tonight.'); }
 /* your first goal: one small, countable aim that ticks itself from what you log; the number fits the days left in the season */

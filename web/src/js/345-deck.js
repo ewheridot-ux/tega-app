@@ -10,6 +10,8 @@ function kindKey(c){ if (c&&(c.kind==='win'||c.kind==='main')) return 'top3:'+(c
 function dkSkip(e){ return /landed|\$\d/i.test(String(e.l||'')); }   /* money that arrives by itself is not a card you chose */
 function dkLabel(e){ const A=(AREAS.find(a=>a.k===e.area)||{}).n||''; return e.kind==='win'||e.kind==='main'?`Top 3 · ${A.split(' ')[0]}`:e.kind==='weekly'?`Weekly · ${A.split(' ')[0]}`:String(e.l||'').replace(/^⚔\s*/,''); }
 function dkUps(k, w){ return (dk3().up[k]||[]).filter(x=>x<w).length; }
+/* an upgrade is 15%, and always at least 1 power (weeks from before b453 keep the plain 15%) */
+function dkPow(n,up,w){ const x=Math.round(n*(1+DK_UP*(up||0))); return !up||w&&!evOn(w)?x:Math.max(x,n+up); }
 function dkOut(k, w){ const o=dk3().out[k]; return !!o && o<w; }
 /* the deck as it stands for week w (kinds from the 4 weeks before it, most used first) */
 function deckKinds(w){ w=w||THIS_WEEK; return rpgC('dk:'+w,()=>{ const m=weekMonday(w), by={};
@@ -24,7 +26,7 @@ function sunOffers(w){ const D=deckKinds(weekShift(w,1)), ty={}; for (const d of
   const up=D.filter(d=>d.ups<DK_UPMAX).sort((a,b)=>b.nw-a.nw||b.n-a.n)[0]||null, cold=D.filter(d=>daysBetween(d.last,TODAY)>=21).sort((a,b)=>a.last.localeCompare(b.last))[0]||D.slice().sort((a,b)=>a.n-b.n)[0]||null;
   return {nw:D.length<DK_MAX?nw:null, up, out:cold&&cold!==up?cold:D.filter(d=>d!==up).sort((a,b)=>a.n-b.n)[0]||null, D}; }
 function sunTake(kind, k, label){ const w=sunWeek(); if (!w) return toast('Deck changes open on Sunday'); const X=dk3(); if (X.wk[w]) return toast('One change a week — this one is done');
-  if (kind==='up'){ (X.up[k] ||= []).push(w); toast('⬆ Upgraded — it hits 15% harder from Monday'); }
+  if (kind==='up'){ (X.up[k] ||= []).push(w); toast('⬆ Upgraded. It hits harder from Monday'); }
   else if (kind==='out'){ X.out[k]=w; toast('Retired — logging it still pays XP'); }
   else if (kind==='new'){ const id='dk-'+kindKey({l:label}).replace(/\W+/g,'-'); if (!(S.habits||[]).some(h=>h.id===id)) (S.habits ||= []).push({id, name:label}); toast(`＋ ${label} joins your dailies on Camp`); }
   X.wk[w]={kind, k:k||kindKey({l:label}), on:TODAY}; _mVer++; commit({skipXp:true}); try { hapHit('kill'); } catch(e){} return true; }
@@ -61,7 +63,7 @@ function relicSwap(id){ if (!sunWeek()) return toast('Relics swap on Sundays'); 
 /* a relic-aware night: the card numbers after relics, the pairs, the stop */
 function p3RelicNight(cs, d, I, rl, ctx){ ctx=ctx||{}; const has=id=>rl.includes(id); let first=true, work=true;
   const cl=ctx.cl||'', gr=ctx.gr||{};   /* b453: the class power used tonight, and what you wear */
-  const nums=cs.map(c=>{ let n=Math.round((c.dmg+(gr[c.area]||0))*p3Fade(c,d)); if (has('bowl')&&c.t3==='rest') n+=4; if (has('hearth')&&first&&ctx.off) n*=2; if (has('banner')&&work&&c.t3==='work'){ n*=2; work=false; } if (has('seed')&&ctx.streak&&ctx.streak(c)) n+=2; first=false; return n; });
+  const nums=cs.map(c=>{ let n=Math.round((c.dmg+grAdd(gr,c))*p3Fade(c,d)); if (has('bowl')&&c.t3==='rest') n+=4; if (has('hearth')&&first&&ctx.off) n*=2; if (has('banner')&&work&&c.t3==='work'){ n*=2; work=false; } if (has('seed')&&ctx.streak&&ctx.streak(c)) n+=2; first=false; return n; });
   if (cl==='titan'&&nums.length){ const i=nums.indexOf(Math.max(...nums)); nums[i]=Math.round(nums[i]*2.5); }
   let base=nums.reduce((a,b)=>a+b,0); if (cl==='tycoon'&&nums.length){ const x=Math.min(RULES.clCoin, ctx.n||0); nums[0]+=x; base+=x; } const v2=d>=rl2From();   /* b428: Sundial and Twin Lanterns changed; nights before keep the old rule so no past fight changes */
   if (has('sundial')&&ctx.at){ const t=new Date(ctx.at); if (v2){ if (localDay(t)===d) base=Math.round(base*1.3); } else if (t.getHours()<12) base=Math.round(base*1.5); }
@@ -83,13 +85,13 @@ async function sunOpen(change){ const w=sunWeek(), K=CAMP.kit, {S:s2,OUT,px,t3,w
   const place=(n,x,y,cls)=>{ n.style.position='absolute'; n.style.left=x*s2+'px'; n.style.top=y*s2+'px'; if (cls) n.className=cls; el.appendChild(n); return n; };
   const panel=(g,x,y,w2,h,base)=>{ btn(g,x,y,w2,h,base||'#2a1a40',3); px(g,x+3,y+3,w2-6,1,'#e8a83a'); px(g,x+3,y+h-7,w2-6,1,'#8a5a1a'); };
   const txt=(x,y,w2,s,size=16,col='#f4ead8')=>{ const d=document.createElement('div'); d.textContent=s; d.style.cssText=`position:absolute;left:${x*s2}px;top:${y*s2}px;width:${w2*s2}px;font:${size}px/1.05 'Jersey 15',monospace;color:${col};text-shadow:2px 2px 0 #0b0710`; el.appendChild(d); return d; };
-  const cardOf=d=>({id:d.k, l:String(d.l).replace(/^(Top 3|Weekly) · /,'').slice(0,40), p:Math.round((d.dmg||RULES.dailyP)*(1+DK_UP*(d.ups||0))), suit:d.t3, art:cartOf({l:d.l, area:d.area, kind:d.kind}), pair:T3PAIR[d.t3]});
+  const cardOf=d=>({id:d.k, l:String(d.l).replace(/^(Top 3|Weekly) · /,'').slice(0,40), p:dkPow(d.dmg||RULES.dailyP,d.ups), suit:d.t3, art:cartOf({l:d.l, area:d.area, kind:d.kind}), pair:T3PAIR[d.t3]});
   const bg=cv(195,405), g=bg.getContext('2d'); px(g,0,0,195,405,OUT); const A=window.PXC||{}; if (A.bg){ g.globalAlpha=.4; g.drawImage(await K.load(A.bg),-3,-104); g.globalAlpha=1; } place(bg,0,0,'z-bg');
   const close=cv(26,22), cq=close.getContext('2d'); btn(cq,0,0,24,20,PAL.plum); for (let i=0;i<8;i++){ px(cq,8+i,6+i,2,1,'#fff'); px(cq,15-i,6+i,2,1,'#fff'); } place(close,165,28,'z-x').onclick=()=>root.remove();
   const O=w?sunOffers(w):{D:deckKinds(weekShift(THIS_WEEK,1))}, X=dk3(), done=w&&X.wk[w], D=O.D;
   const top=cv(160,40), tg=top.getContext('2d'); panel(tg,0,0,160,40); t5(tg,w?'SUNDAY':'YOUR DECK',8,8,'#ffe08a',OUT); t3(tg,w?(done?'DONE FOR THIS WEEK':change?'PICK A CARD TO '+(change==='up'?'UPGRADE':'RETIRE'):'CHOOSE ONE CHANGE FOR NEXT WEEK'):'CHANGES OPEN ON SUNDAY',8,24,'#f4ead8'); place(top,4,28,'z-top');
   if (w&&!done&&!change){ const offers=[['nw','NEW','#2a8650',O.nw&&{k:kindKey(O.nw), l:O.nw.l, t3:O.nw.t3, dmg:RULES.dailyP, ups:0},O.nw?`${O.nw.l} joins your dailies.`:'Your deck is full.'],
-      ['up','UPGRADE','#c98a3a',O.up&&{...O.up, ups:(O.up.ups||0)+1},O.up?`${O.up.l} hits 15% harder.`:'Nothing to upgrade yet.'],
+      ['up','UPGRADE','#c98a3a',O.up&&{...O.up, ups:(O.up.ups||0)+1},O.up?`${O.up.l} goes from ${dkPow(O.up.dmg,O.up.ups)} to ${dkPow(O.up.dmg,(O.up.ups||0)+1)}.`:'Nothing to upgrade yet.'],
       ['out','RETIRE','#5a5070',O.out,O.out?`${O.out.l} leaves the fights.`:'Nothing to retire.']];
     for (let i=0;i<3;i++){ const [key,l,col,d,t]=offers[i], x=4+i*63, c=cv(61,136), q=c.getContext('2d'); panel(q,0,0,61,136,i===1?'#4a3416':'#2a1a40'); btn(q,6,6,49,12,col,2); t3(q,l,6+(49-w3(l))/2|0,9,'#fff');
       let cc=null; if (d){ cc=await K.card(cardOf(d)); cc.style.pointerEvents='none'; if (key==='out') cc.style.filter='grayscale(1) brightness(.7)'; } if (key!=='nw'&&d){ btn(q,12,116,37,12,'#3a2a50',2); t3(q,'CHANGE',31-w3('CHANGE')/2|0,119,'#d8c8f0'); }

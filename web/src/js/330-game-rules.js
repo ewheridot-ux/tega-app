@@ -85,7 +85,7 @@ function wkBoss(w){ w=w||THIS_WEEK; return rpgC('wk:'+w,()=>{ const m=weekMonday
   return {...V, w, m, end, primed, sheltered:NEW&&(()=>{ for (let k=m;k<=end&&k<=TODAY;k=addDays(k,1)) if (shelterAt(k)) return true; return false; })(), shelterNow:NEW&&shelterAt(TODAY), terrain:NEW?terrainOf(TODAY):'clear', syn:NEW?synX(plays,TODAY,!plays.some(q=>q.on===TODAY&&q.c.ty==='attack')):{x:1}, esc, max, hp, pct:hp/max, dead, killedOn, heals, bounty, armor:A, armorLeft:arm, broken:!!(A&&!arm), brokeOn, adj, NEW, cards:dead||!live?[]:cards, plays, live, gone:!live&&!dead&&end<TODAY, left:daysBetween(TODAY,end)}; }); }
 /* b395: card types — ATTACK deals damage (Top 3, counters), BREAK cracks armor (weekly quests), FOCUS charges your next Attack +50% (dailies, gym, bench, posts, check-ins, lessons), REST guards tonight and tomorrow from its heal (sleep, stretch, rest). From the week armor started; earlier weeks keep their rules. */
 const REST_RE=/sleep|slept|stretch|yoga|meditat|\brest\b|nap\b|sauna|massage|recover|walk/i;
-function cardType(c){ if (!c) return 'attack'; if (c.armor) return 'break'; if (c.kind==='main'||c.kind==='counter') return 'attack'; return REST_RE.test(c.l||'')||cartOf(c)==='stretch'?'rest':'focus'; }
+function cardType(c){ if (!c) return 'attack'; if (c.armor) return 'break'; if (c.kind==='main'||c.kind==='counter') return 'attack'; return REST_RE.test(c.l||'')||cartOfOld(c)==='stretch'?'rest':'focus'; }
 const CT={attack:{n:'ATTACK',c:'#ffcf4a'},break:{n:'BREAK',c:'#e8dccb'},focus:{n:'FOCUS',c:'#6ff2ff'},rest:{n:'REST',c:'#dfe8ff'}};
 /* b396: each villain is weak to one card type (new-rule weeks) — cards of that type glow in your hand */
 const VWEAK={warden:'focus', datum:'attack', hustle:'break', social:'attack', mind:'rest', leak:'break', content:'attack'};
@@ -291,7 +291,7 @@ function rulesOpen(){ const P=RULES;
       <li><b>Your class has one move.</b> Do ${P.clCharge} real things of its kind in a week and it’s ready. Use it once a fight. Classes rank up when you win.</li>
       <li><b>Stats and clothes make cards stronger.</b> Stats grow only on days you did the thing: every ${P.statStep} points is +1 on its cards. Your best piece of clothing for an area adds up to +${P.gearP[3]}.</li>
       <li><b>Season goals beat the season boss.</b> Each one you hit is a card against him, and from Frost 2027 it takes away one of his four powers.</li>
-      <li><b>December is you, last year.</b> The last boss plays what you really did a year ago. Year goals make him weaker, and villains you beat fight on your side.</li>
+      <li><b>From 2027, December is you, last year.</b> The last boss plays what you really did a year ago. Year goals make him weaker, and villains you beat fight on your side.</li>
       <li><b>On Sunday, change one card.</b> Add one, upgrade one or retire one. Relics and class swap on Sundays too.</li>
       <li><b>You never lose what you built.</b> XP, level and stats only go up. Rest is a real card, and a missed day takes nothing back.</li>
     </ol></div>`); }

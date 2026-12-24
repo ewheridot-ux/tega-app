@@ -41,22 +41,24 @@ function p3Intent0(w,d,V,max){ const k=hashN(w+'|'+d)%3===0?'block':'heal'; retu
 /* resolve a fight night by night from the stored turns (the same for the weekly villain and the season/year finales) */
 /* t = the played night, or what you would play right now: its class power and what you wear were written down when it was played */
 function p3Ctx(N,by,d,m,at,t){ t=t||{}; const kinds=x=>((N[x]||{}).p||[]).map(k=>by[k]&&kindKey(by[k])); const y1=addDays(d,-1), y2=addDays(d,-2);
-  return {cl:t.cl||'', gr:t.gr||null, n:t.cl==='tycoon'?Object.values(by).filter(c=>c.d<=d).length:0, off:d>m&&!(N[y1]&&N[y1].p&&N[y1].p.length), at, streak:c=>kinds(y1).includes(kindKey(c))&&kinds(y2).includes(kindKey(c))}; }
+  return {cl:t.cl||'', gr:t.gr||null, n:t.cl!=='tycoon'?0:t.n!=null?t.n:Object.values(by).filter(c=>c.d<=d).length, off:d>m&&!(N[y1]&&N[y1].p&&N[y1].p.length), at, streak:c=>kinds(y1).includes(kindKey(c))&&kinds(y2).includes(kindKey(c))}; }
+/* a played card keeps the stars it had that night */
+function p3Card(c,t){ if (!c||!t||!t.ev) return c; const v=t.ev[c.key]||0, e=c.ev||0; return v===e?c:{...c, ev:v, dmg:c.dmg-e+v, sb:(c.sb||0)-e+v}; }
 function p3Run(w, m, end, V, max, by, N, rlw){ let hp=max, killedOn='', heals=0, shield=false, windOn='', half=false; const plays=[], last=TODAY<end?TODAY:end;
   for (let d=m; d<=last; d=addDays(d,1)){ const t=N[d], I=p3Intent(w,d,V,max), rl=rlw?rlw(d):[]; let stop=shield; shield=false;
-    if (t&&t.p&&t.p.length){ const cs=t.p.map(k=>by[k]).filter(Boolean), s=p3Score(cs,d,I,rl,{...p3Ctx(N,by,d,m,t.at,t), sh:q5Up(w,t)}); stop=stop||s.stop; if (rl.includes('purse')&&cs.some(c=>c.t3==='money')){ stop=true; shield=true; } hp=Math.max(0,hp-s.dmg);
+    if (t&&t.p&&t.p.length){ const cs=t.p.map(k=>p3Card(by[k],t)).filter(Boolean), s=p3Score(cs,d,I,rl,{...p3Ctx(N,by,d,m,t.at,t), sh:q5Up(w,t)}); stop=stop||s.stop; if (rl.includes('purse')&&cs.some(c=>c.t3==='money')){ stop=true; shield=true; } hp=Math.max(0,hp-s.dmg);
       for (const c of cs) plays.push({on:d, t:t.at||0, dmg:Math.round(c.dmg*p3Fade(c,d)), real:Math.round(s.dmg*(c.dmg/Math.max(1,s.base))), c, x:s.mult});
       if (hp<=0){ killedOn=d; break; } if (V.sq&&!half&&hp<=max/2){ half=true; if (sqHas(V.sq,2,d)){ hp+=Math.round(max*RULES.sqWind); windOn=d; } } }   /* b452: the season boss gets back up once, unless you took that power */
     if (d<TODAY && (I.k==='heal'||I.k==='flood') && !stop && !(S.days[d]||{}).gentle && !shelterAt(d)){ const h0=hp; hp=Math.min(max,hp+I.v); if (hp>h0) heals++; } }
   return {hp, killedOn, heals, plays, windOn}; }
 /* one night's hit: numbers (faded) added, × pairs, halved by an unstopped BLOCK */
 function p3Score(cards, d, I, rl, ctx){ return p3RelicNight(cards, d, I, rl||[], ctx); }   /* b447: one place for the maths, relics or not */
-function p3Pot(a,b,st,gr,ev){ return rpgC('p3pot:'+a+b+(ev?'ev':'')+(st?JSON.stringify(st):'')+(gr?JSON.stringify(gr):''),()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg+(st?RULES.statHp*st5Bonus(st[e.st]):0)+(gr?RULES.grHp*(gr[e.area]||0):0)+(ev?RULES.grHp*(cardTier(e)-1):0)); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
+function p3Pot(a,b,st,gr,ev){ return rpgC('p3pot:'+a+b+(ev?'ev':'')+(st?JSON.stringify(st):'')+(gr?JSON.stringify(gr):''),()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg+(st?RULES.statHp*st5Bonus(st[e.st]):0)+(gr?RULES.grHp*grAdd(gr,{area:e.area,t3:c3Type(e)}):0)+(ev?RULES.grHp*(cardTier(e)-1):0)); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
 function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.n3||{})[w]||{};
   const v4=m>=v4From(), adj=pb&&!pb.none?Math.min(clHp(w)>1?1.85:q5On(w)?1.65:v4?1.3:3,Math.max(v4?.55:.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.1:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
   const base=p3Pot(addDays(m,-28),addDays(m,-1),q5On(w)?st5For(w):null, grFor(w), evOn(w))/4*(v4?RULES.v4Hp:RULES.p3Hp)*q5Hp(w)*clHp(w), max=Math.max(v4?24:RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
   const seen={}, deck=[], by={}, st5=q5On(w)?st5For(w):{};   /* b450: stats make their own cards stronger */
-  for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, kk=kindKey(e); if (dkOut(kk,w)) continue; const up=dkUps(kk,w), ev=evOn(w)?cardTier(e)-1:0, sb=st5Bonus(st5[e.st])+ev, c={...e, ev, key, rar:cardRar(e), dmg:Math.round(e.dmg*(1+DK_UP*up))+sb, sb, up}; c.t3=c3Type(c); deck.push(c); by[key]=c; }   /* b422: Sunday upgrades and retires count from the next week */
+  for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, kk=kindKey(e); if (dkOut(kk,w)) continue; const up=dkUps(kk,w), ev=evOn(w)?cardTier(e)-1:0, sb=st5Bonus(st5[e.st])+ev, c={...e, ev, key, rar:cardRar(e), dmg:dkPow(e.dmg,up,w)+sb, sb, up}; c.t3=c3Type(c); deck.push(c); by[key]=c; }   /* b422: Sunday upgrades and retires count from the next week */
   for (const x of R.spent||[]) if (x.item==='bomb'&&!x.k&&x.d>=m&&x.d<=end){ const key='w|bomb|'+x.d, c={d:x.d, l:'Bomb', dmg:RULES.bombP, area:'MONEY', kind:'bomb', key, rar:'E', up:0, t3:'money', nofade:1}; deck.push(c); by[key]=c; }   /* b446: a bomb is a card like any other, and always in hand the night you buy it */
   for (const c of sdCards(m,end)){ deck.push(c); by[c.key]=c; }   /* b452: side quest prizes */
   const {hp, killedOn, heals, plays}=p3Run(w, m, end, V, max, by, N, ()=>relicsFor(w));
@@ -79,7 +81,7 @@ function p3Best(B,d,hand,cl){ hand=hand||p3Draw(B,d); const I=p3Intent(B.w,d,B,B
   pick(0,[]); const rest=hand.filter(c=>!best.p.includes(c)).sort((a,b)=>b.dmg-a.dmg); return {p:best.p.map(c=>c.key), h:rest[0]?rest[0].key:null}; }
 function p3Take(keys, hold, B, cl){ B=B||wkBoss(); if (!B.P3||!B.live||B.dead||B.turned) return false; const hand=B.cards.map(c=>c.key);
   keys=[...new Set(keys)].filter(k=>hand.includes(k)).slice(0,3); if (!keys.length) return false; if (hold&&(!hand.includes(hold)||keys.includes(hold))) hold=null;
-  const R=R_(), T={p:keys, h:hold||null, at:Date.now()}, cx=B.ctx||{kind:'wk', id:B.w}; if (cx.kind==='wk'&&q5On(B.w)) T.sh=q5Up(B.w); if (cl&&clCharge(B).ready) T.cl=clNow(); { const g=grNow(); if (Object.keys(g).length) T.gr=g; }
+  const R=R_(), T={p:keys, h:hold||null, at:Date.now()}, cx=B.ctx||{kind:'wk', id:B.w}; if (cx.kind==='wk'&&q5On(B.w)) T.sh=q5Up(B.w); if (cl&&clCharge(B).ready) T.cl=clNow(); { const g=grNow(); if (Object.keys(g).length) T.gr=JSON.parse(JSON.stringify(g)); } if (T.cl==='tycoon') T.n=B.deck.filter(c=>c.d<=TODAY).length; T.ev={}; for (const k of keys){ const c=B.deck.find(x=>x.key===k); if (c&&c.ev) T.ev[k]=c.ev; }
   if (cx.kind==='wk') ((R.n3 ||= {})[B.w] ||= {})[TODAY]=T; else ((R.n3f ||= {})[cx.kind+':'+cx.id] ||= {})[TODAY]=T;
   _mVer++; if (cx.kind!=='wk'){ const A=finBoss3(cx.kind,cx.id); if (A.dead) finKill(cx.kind,cx.id); } commit({skipXp:true}); return true; }
 
@@ -115,7 +117,7 @@ function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt
     ${f3After(B,hand)}
     <button class="f3x" onclick="fightEnd()" aria-label="Close">✕</button></div>`;
   document.body.appendChild(el); F3.el=el; el.querySelector('.tbl').appendChild(f3Table(el.className==='dC'?'C':'A'));
-  if (B.turned){ const t=B.n3[d], cs=(t.p||[]).map(k=>B.deck.find(c=>c.key===k)).filter(Boolean), [rlT,cxT]=f3Rl(B), s=p3Score(cs,d,p3Intent(B.w,d,B,B.max),rlT,cxT);   /* tonight's play stays on the table */
+  if (B.turned){ const t=B.n3[d], cs=(t.p||[]).map(k=>p3Card(B.deck.find(c=>c.key===k),t)).filter(Boolean), [rlT,cxT]=f3Rl(B), s=p3Score(cs,d,p3Intent(B.w,d,B,B.max),rlT,cxT);   /* tonight's play stays on the table */
     el.querySelectorAll('.sl').forEach((sl,i)=>{ if (cs[i]){ sl.classList.remove('empty'); sl.appendChild(f3Card(cs[i],B,d)); } }); el.querySelector('.ch b').textContent=s.base; el.querySelector('.mu b').textContent=s.mult; el.querySelector('.lnk').classList.toggle('on', s.mult>1); return f3Fit(); }
   const H=el.querySelector('.hand'); hand.forEach(c=>{ const w=f3Card(c,B,d); if (c.key===held) w.classList.add('was'); w.classList.add('deal'); w.onclick=()=>f3Tap(c.key); H.appendChild(w); });
   f3Fit(); f3Refan(); f3Render(); }

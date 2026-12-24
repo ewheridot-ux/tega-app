@@ -1,5 +1,5 @@
 /* b453: classes, the Marshal, a season opening, and the cards as they look now. Loaded last. */
-@layer override{:is(#cls5,#sea5).modal{position:fixed!important;inset:0!important;z-index:9400!important;background:#0b0710!important;backdrop-filter:none!important;overflow-y:auto!important;display:block!important;padding:0!important}:is(#cls5,#sea5).modal>.q5-in{width:auto!important;box-sizing:border-box!important;margin:0 auto!important;min-width:min(100%,390px)!important}:is(#cls5,#sea5) h2{font-size:38px!important;line-height:1!important;margin:0!important;color:#fff!important}}
+@layer override{:is(#cls5,#sea5).modal{position:fixed!important;inset:0!important;z-index:2147483001!important;background:#0b0710!important;backdrop-filter:none!important;overflow-y:auto!important;display:block!important;padding:0!important}:is(#cls5,#sea5).modal>.q5-in{width:auto!important;box-sizing:border-box!important;margin:0 auto!important;min-width:min(100%,390px)!important}:is(#cls5,#sea5) h2{font-size:38px!important;line-height:1!important;margin:0!important;color:#fff!important}}
 .msh-t{display:flex;gap:14px;align-items:flex-end}.msh-t img{width:112px;height:112px;object-fit:contain;image-rendering:pixelated;flex:none}.msh .su-say{flex:1;margin:0}
 .mr-l{display:flex;gap:8px;margin-top:12px}.mr-l button{all:unset;pointer-events:auto;flex:1;text-align:center;font-size:17px;padding:12px 4px;color:#d8c8f0;background:#2a1a40;box-shadow:inset 0 -4px 0 #1a1028,0 0 0 2px #0b0710;cursor:pointer}
 .sea5-b{width:216px;height:216px;image-rendering:pixelated;background-position:0 0;background-repeat:no-repeat;filter:drop-shadow(0 6px 0 #0008)}
@@ -95,3 +95,12 @@
 .pc.sk-noir .pc-a img{filter:grayscale(1) contrast(1.3) brightness(1.08)}.pc.sk-gilded .pc-a img{filter:sepia(.9) saturate(2.2) hue-rotate(-12deg) brightness(1.1)}.pc.sk-noir{--t:#e8344c!important}.pc.sk-gilded{--m1:#fff3b8;--m2:#e0a030;--m3:#80520e}
 .pfm5.lk .pc-a img{filter:brightness(0);opacity:.7}.pfm5.lk .rwk-d{color:#b8a8d0}.pfm5.pin .pc{outline:3px solid #ffe08a}
 #f3:has(.aft .btn) .bot .end{display:none}
+.z-row>*{flex:none}
+
+.su-lk .lkd{opacity:.6}.su-lk .lkd .su-lk-i{filter:brightness(0)}.su-lk small{display:block;font-size:15px;color:#ffe9a6;text-align:center}.msh .q5-h,.su-s .q5-h{margin:14px 0 8px}
+#f3 .hand .c4.pr{animation:prb .7s steps(5) infinite}@keyframes prb{50%{translate:0 -9px}}#f3 .hand .c4.pr::after{content:"MULTIPLIES";position:absolute;left:4px;top:-17px;z-index:31;font:14px/1 var(--f-label);color:#2a1405;background:#ffbe3a;padding:3px 5px;box-shadow:0 0 0 2px #0b0710}#f3 .hand .c4.pr.g::after{top:-35px}
+.z-keepb{animation:kpb 1.2s steps(6) infinite}@keyframes kpb{50%{translate:0 -5px}}
+#f3 .int .i4{animation:inb 1.4s steps(5) infinite}@keyframes inb{50%{transform:scale(1.18)}}#f3 .int.blk .i4{animation:none}
+@media (prefers-reduced-motion:reduce){#f3 .hand .c4.pr,.z-keepb,#f3 .int .i4{animation:none}}
+#f3.champ .ch-bg{height:338px}#f3.champ .tbl{top:330px;z-index:0}#f3.champ .f3s>*:not(.ch-bg):not(.tbl){z-index:2}#f3.champ .ch-f{bottom:512px}
+.su-lk button:has(small){display:flex;flex-direction:column;align-items:center;gap:4px}

@@ -44,7 +44,7 @@ function evoNext(){ const G=EV; if (!G) return; const p=G.list[G.i]; if (!p){ co
   G.el.innerHTML=`<canvas class="evo-fx" width="${Math.ceil(W/3)}" height="${Math.ceil(H/3)}"></canvas>
     <div class="evo-m1">What? <b>${esc(evoName(c,p.from))}</b> is evolving!</div>
     <div class="evo-c evo-old" style="width:${cw}px">${old}</div><div class="evo-c evo-new" style="width:${cw}px;opacity:0">${nw}</div>
-    <div class="evo-m2">${esc(evoName(c,p.to).toUpperCase())}</div><div class="evo-m3">${N} · ${p.n} TIMES · <b>+${p.to-1} power in every fight</b></div>
+    <div class="evo-m2">${esc(evoName(c,p.to).toUpperCase())}</div><div class="evo-m3">${N} · ${p.n} TIMES · <b>+${p.to-1} power in the weekly fight</b></div>
     <div class="evo-fl"></div><button class="evo-go" onclick="EV&&(EV.i++,evoNext())">${G.i<G.list.length-1?`NEXT · ${G.list.length-G.i-1} MORE ▶`:'CONTINUE ▶'}</button><button class="evo-skip" onclick="EV&&(EV.i=EV.list.length,evoNext())">SKIP ▸▸</button>`;
   G.t=0; G.fired=0; G.lastBeat=-1; G.parts=[]; G.cx=G.el.querySelector('.evo-fx').getContext('2d'); G.cx.imageSmoothingEnabled=false; G.H=H; G.W=W;
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){ G.t=9; evoStep(0); return; }

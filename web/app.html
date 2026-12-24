@@ -5565,7 +5565,7 @@ html body:not(#z):not(#zz) #toast,.toast-act{background:var(--pn)!important;colo
 @layer override{:is(#sqc,#sdw) .q5-in{width:auto!important;box-sizing:border-box!important}:is(#sqc,#sdw).modal>.q5-in{margin:0 auto!important;min-width:min(100%,390px)!important}}
 @layer override{#app #view .btn{max-width:100%!important;white-space:normal!important;height:auto!important;line-height:1.15!important}}
 /* b453: classes, the Marshal, a season opening, and the cards as they look now. Loaded last. */
-@layer override{:is(#cls5,#sea5).modal{position:fixed!important;inset:0!important;z-index:9400!important;background:#0b0710!important;backdrop-filter:none!important;overflow-y:auto!important;display:block!important;padding:0!important}:is(#cls5,#sea5).modal>.q5-in{width:auto!important;box-sizing:border-box!important;margin:0 auto!important;min-width:min(100%,390px)!important}:is(#cls5,#sea5) h2{font-size:38px!important;line-height:1!important;margin:0!important;color:#fff!important}}
+@layer override{:is(#cls5,#sea5).modal{position:fixed!important;inset:0!important;z-index:2147483001!important;background:#0b0710!important;backdrop-filter:none!important;overflow-y:auto!important;display:block!important;padding:0!important}:is(#cls5,#sea5).modal>.q5-in{width:auto!important;box-sizing:border-box!important;margin:0 auto!important;min-width:min(100%,390px)!important}:is(#cls5,#sea5) h2{font-size:38px!important;line-height:1!important;margin:0!important;color:#fff!important}}
 .msh-t{display:flex;gap:14px;align-items:flex-end}.msh-t img{width:112px;height:112px;object-fit:contain;image-rendering:pixelated;flex:none}.msh .su-say{flex:1;margin:0}
 .mr-l{display:flex;gap:8px;margin-top:12px}.mr-l button{all:unset;pointer-events:auto;flex:1;text-align:center;font-size:17px;padding:12px 4px;color:#d8c8f0;background:#2a1a40;box-shadow:inset 0 -4px 0 #1a1028,0 0 0 2px #0b0710;cursor:pointer}
 .sea5-b{width:216px;height:216px;image-rendering:pixelated;background-position:0 0;background-repeat:no-repeat;filter:drop-shadow(0 6px 0 #0008)}
@@ -5661,6 +5661,15 @@ html body:not(#z):not(#zz) #toast,.toast-act{background:var(--pn)!important;colo
 .pc.sk-noir .pc-a img{filter:grayscale(1) contrast(1.3) brightness(1.08)}.pc.sk-gilded .pc-a img{filter:sepia(.9) saturate(2.2) hue-rotate(-12deg) brightness(1.1)}.pc.sk-noir{--t:#e8344c!important}.pc.sk-gilded{--m1:#fff3b8;--m2:#e0a030;--m3:#80520e}
 .pfm5.lk .pc-a img{filter:brightness(0);opacity:.7}.pfm5.lk .rwk-d{color:#b8a8d0}.pfm5.pin .pc{outline:3px solid #ffe08a}
 #f3:has(.aft .btn) .bot .end{display:none}
+.z-row>*{flex:none}
+
+.su-lk .lkd{opacity:.6}.su-lk .lkd .su-lk-i{filter:brightness(0)}.su-lk small{display:block;font-size:15px;color:#ffe9a6;text-align:center}.msh .q5-h,.su-s .q5-h{margin:14px 0 8px}
+#f3 .hand .c4.pr{animation:prb .7s steps(5) infinite}@keyframes prb{50%{translate:0 -9px}}#f3 .hand .c4.pr::after{content:"MULTIPLIES";position:absolute;left:4px;top:-17px;z-index:31;font:14px/1 var(--f-label);color:#2a1405;background:#ffbe3a;padding:3px 5px;box-shadow:0 0 0 2px #0b0710}#f3 .hand .c4.pr.g::after{top:-35px}
+.z-keepb{animation:kpb 1.2s steps(6) infinite}@keyframes kpb{50%{translate:0 -5px}}
+#f3 .int .i4{animation:inb 1.4s steps(5) infinite}@keyframes inb{50%{transform:scale(1.18)}}#f3 .int.blk .i4{animation:none}
+@media (prefers-reduced-motion:reduce){#f3 .hand .c4.pr,.z-keepb,#f3 .int .i4{animation:none}}
+#f3.champ .ch-bg{height:338px}#f3.champ .tbl{top:330px;z-index:0}#f3.champ .f3s>*:not(.ch-bg):not(.tbl){z-index:2}#f3.champ .ch-f{bottom:512px}
+.su-lk button:has(small){display:flex;flex-direction:column;align-items:center;gap:4px}
 </style>
 
 <div class="app" id="app"></div>
@@ -7040,7 +7049,7 @@ function render(){
     ${S.travel&&S.travel.on?`<button class="hud4-tr" onclick="travelSheet()">✈️ ${esc(S.travel.city||'Away')}</button>`:''}
     ${navBar5()}
     ${view==='today'?campHtml():view==='map'?mapHtml():view==='market'?marketHtml():view==='hall'?hallHtml():AREA_VIEW[view]?areaHtml(view):oneOn()?oneHtml():''}<div id="view">${view==='today'?setupCard():''}${view==='today'||GOALS.some(([k])=>k===view)?goalsTabs()+(view==='today'?'':stakeHtml(view)):LIFE.some(([k])=>k===view)?lifeTabs():''}${({today:vToday,arena:vArena,map:vMap,market:vMarket,hall:vHall,quests:vQuests,week:vWeek,quarter:vQuarter,year:vYear,vision:vVision,datum:PUBLIC?vProjects:vDatum,model:PUBLIC?vGigs:vModel,money:vMoney,deadlines:vDeadlines,content:vContent,gym:vGym,trophies:vTrophies,evolve:vEvolve,social:vSocial,bosses:vBosses,city:vCity,hustle:()=>{ setTimeout(()=>{ lrTab=(lrSubs().find(x=>x.link==='hustle')||{}).id||lrTab; location.hash='learn'; },0); return ''; },learn:vLearning})[view]()}</div>`;
-  try { rlSnap(); app.classList.toggle('on-camp', view==='today'||view==='map'||view==='market'||view==='hall'||!!AREA_VIEW[view]||oneOn()); app.dataset.v=oneKey(); if (oneOn()) setTimeout(oneMount,0); if (view==='today'){ setTimeout(campMount,0); if (!navigator.webdriver&&bookTwoDue()&&!document.querySelector('.b2-card')) setTimeout(()=>{ if (view==='today'&&bookTwoDue()) bookTwo(); },400); if (!navigator.webdriver&&storyOpenDue()&&!document.getElementById('story5')) setTimeout(()=>{ if (view==='today'&&storyOpenDue()&&!document.getElementById('story5')) storyOpening(); },900); } else if (view==='map') setTimeout(mapMount,0); else if (view==='market') setTimeout(marketMount,0); else if (view==='hall') setTimeout(hallMount,0); else if (AREA_VIEW[view]) setTimeout(areaMount,0); } catch(e){}   /* b421 */
+  try { rlSnap(); app.classList.toggle('on-camp', view==='today'||view==='map'||view==='market'||view==='hall'||!!AREA_VIEW[view]||oneOn()); app.dataset.v=oneKey(); if (oneOn()) setTimeout(oneMount,0); if (view==='today'){ setTimeout(campMount,0); } else if (view==='map') setTimeout(mapMount,0); else if (view==='market') setTimeout(marketMount,0); else if (view==='hall') setTimeout(hallMount,0); else if (AREA_VIEW[view]) setTimeout(areaMount,0); } catch(e){}   /* b421 */
   if (window.__avPaint==null) try { const p=document.querySelector('.pfp-sm img, .pfp-sm svg'); if (p){ const first=(window.__r1||0)===1, t=()=>{ if (window.__avPaint==null){ window.__avPaint=performance.now(); window.__avFirst=first; } }; if (p.tagName==='IMG'&&!p.complete){ const q=window.__pfpPre; if (q&&q.complete&&q.naturalWidth&&!q.isConnected&&q.src===p.src){ for (const a of p.attributes) if (a.name!=='src') q.setAttribute(a.name,a.value); p.replaceWith(q); } }   /* b362: use the picture already decoded at startup (WebKit won't call a fresh copy complete until a later task) */
     const p2=document.querySelector('.pfp-sm img, .pfp-sm svg')||p; if (p2.tagName!=='IMG'||p2.complete) t(); else p2.addEventListener('load',t,{once:true}); } } catch(e){}
   try { pageSkeleton(); tidyHelp(document.getElementById('view')); } catch(e){}
@@ -11093,7 +11102,7 @@ function gearPanel(){ gSeed(); const G=GR_(), best=grBest(), bon=Object.entries(
   const bag=G.bag.filter(it=>!Object.values(G.worn).includes(it.id)).sort((a,b)=>b.r-a.r);
   return `<section class="wr sec"><div class="q5-h"><b>CLOTHES</b><span>your best piece for each area counts</span></div><div class="wr-g">${GEAR_SLOTS.map(slot).join('')}</div>
     <div class="wr-t"><small>IN EVERY FIGHT</small>${bon.length?bon.map(([a,it])=>`<span><b>+${RULES.gearP[it.r]}</b> ${esc(areaOf(a).n)} cards</span>`).join(''):'<p>Put something on. Each piece makes its area’s cards hit harder.</p>'}</div></section>
-  <section class="wr sec"><div class="q5-h"><b>YOUR BAG</b><span>${G.shards} scrap${G.shards===1?'':'s'}</span></div>
+  ${S.fresh?`<button class="btn ghost sec" style="width:100%" onclick="setupLook()">CHANGE YOUR LOOK</button>`:''}<section class="wr sec"><div class="q5-h"><b>YOUR BAG</b><span>${G.shards} scrap${G.shards===1?'':'s'}</span></div>
   <div class="wr-b" id="gr-bag">${bag.map(it=>`<button class="gr-b wr-i r${GEAR_R[it.r].l}" data-s="${it.s}" onclick="gItemOpen('${it.id}')" aria-label="${esc(grName(it))}, ${GEAR_R[it.r].n}">${gIcon(it)}<b class="num">+${RULES.gearP[it.r]}</b></button>`).join('')||'<p>Clothes drop from chests. Beat villains and level up for chests.</p>'}</div>
   ${ch?`<button class="btn wr-c" onclick="chestNext()">${pxImg('chest_L','gr-si')} OPEN ${ch} CHEST${ch===1?'':'S'}</button>`:''}</section>`; }
 
@@ -11134,9 +11143,10 @@ function wlHud(){ const H=wlHP(), seg=Math.round(H.v/10), g=wlGentle();
    Every effect is fixed into a play's x when you play it, so past fights never change. ===================== */
 const KW={gym:['COMBO','+10% per|gym in a row'],bench:['CRIT+','+15% crit'],post:['CRIT+','+15% crit'],paid:['CRIT+','+15% crit'],booking:['CRIT+','+15% crit'],
   hangout:['ALLY','a friend hits|+20%'],stretch:['GUARD','no boss heal|tomorrow'],lesson:['SCOUT','next card|+20%'],counter:['COUNTER','×2 vs|its boss']};   /* rules stay ≤ 2 short lines so they fit the card's text box */
-function cardKw(c){ if (!c) return null; const k=c.kind==='counter'?'counter':cartOf(c)==='stretch'?'stretch':c.kind; return KW[k]?[...KW[k],k]:null; }
+function cardKw(c){ if (!c) return null; const k=c.kind==='counter'?'counter':cartOfOld(c)==='stretch'?'stretch':c.kind; return KW[k]?[...KW[k],k]:null; }
 function mastKey(c){ return ['daily','main','side','weekly','win'].includes(c.kind)?c.kind+'|'+String(c.l||'').toLowerCase().slice(0,24):c.kind+'|'+c.area; }
-function mastMap(){ return rpgC('mast',()=>{ const ks=Object.keys(S.days).sort(), a=ks[0]||TODAY, M={}; for (const e of actionsIn(a,TODAY)) (M[mastKey(e)] ||= []).push(e.d); for (const k in M) M[k].sort(); return M; }); }
+function mastMap(){ return rpgC('mast',()=>{ const ks=Object.keys(S.days).sort(), a=ks[0]||TODAY, M={}; for (let m=a.slice(0,7); m<=TODAY.slice(0,7); m=addDays(m+'-28',7).slice(0,7)){ const x=m+'-01', y=addDays(addDays(m+'-28',7).slice(0,7)+'-01',-1); for (const e of actionsIn(x<a?a:x, y>TODAY?TODAY:y)) (M[mastKey(e)] ||= []).push(e.d); }   /* month by month: actionsIn only reads some kinds for the first and last month it is given */
+  for (const k in M) M[k].sort(); return M; }); }
 function cardUses(c){ const L=mastMap()[mastKey(c)]||[]; let n=0; for (const d of L){ if (d>c.d) break; n++; } return n; }
 function cardTier(c){ const u=cardUses(c); return u>=66?4:u>=21?3:u>=7?2:1; }
 const TIER_N=['','NEW','HABIT','ROUTINE','MASTERED'];
@@ -16138,7 +16148,7 @@ function wkBoss(w){ w=w||THIS_WEEK; return rpgC('wk:'+w,()=>{ const m=weekMonday
   return {...V, w, m, end, primed, sheltered:NEW&&(()=>{ for (let k=m;k<=end&&k<=TODAY;k=addDays(k,1)) if (shelterAt(k)) return true; return false; })(), shelterNow:NEW&&shelterAt(TODAY), terrain:NEW?terrainOf(TODAY):'clear', syn:NEW?synX(plays,TODAY,!plays.some(q=>q.on===TODAY&&q.c.ty==='attack')):{x:1}, esc, max, hp, pct:hp/max, dead, killedOn, heals, bounty, armor:A, armorLeft:arm, broken:!!(A&&!arm), brokeOn, adj, NEW, cards:dead||!live?[]:cards, plays, live, gone:!live&&!dead&&end<TODAY, left:daysBetween(TODAY,end)}; }); }
 /* b395: card types — ATTACK deals damage (Top 3, counters), BREAK cracks armor (weekly quests), FOCUS charges your next Attack +50% (dailies, gym, bench, posts, check-ins, lessons), REST guards tonight and tomorrow from its heal (sleep, stretch, rest). From the week armor started; earlier weeks keep their rules. */
 const REST_RE=/sleep|slept|stretch|yoga|meditat|\brest\b|nap\b|sauna|massage|recover|walk/i;
-function cardType(c){ if (!c) return 'attack'; if (c.armor) return 'break'; if (c.kind==='main'||c.kind==='counter') return 'attack'; return REST_RE.test(c.l||'')||cartOf(c)==='stretch'?'rest':'focus'; }
+function cardType(c){ if (!c) return 'attack'; if (c.armor) return 'break'; if (c.kind==='main'||c.kind==='counter') return 'attack'; return REST_RE.test(c.l||'')||cartOfOld(c)==='stretch'?'rest':'focus'; }
 const CT={attack:{n:'ATTACK',c:'#ffcf4a'},break:{n:'BREAK',c:'#e8dccb'},focus:{n:'FOCUS',c:'#6ff2ff'},rest:{n:'REST',c:'#dfe8ff'}};
 /* b396: each villain is weak to one card type (new-rule weeks) — cards of that type glow in your hand */
 const VWEAK={warden:'focus', datum:'attack', hustle:'break', social:'attack', mind:'rest', leak:'break', content:'attack'};
@@ -16344,7 +16354,7 @@ function rulesOpen(){ const P=RULES;
       <li><b>Your class has one move.</b> Do ${P.clCharge} real things of its kind in a week and it’s ready. Use it once a fight. Classes rank up when you win.</li>
       <li><b>Stats and clothes make cards stronger.</b> Stats grow only on days you did the thing: every ${P.statStep} points is +1 on its cards. Your best piece of clothing for an area adds up to +${P.gearP[3]}.</li>
       <li><b>Season goals beat the season boss.</b> Each one you hit is a card against him, and from Frost 2027 it takes away one of his four powers.</li>
-      <li><b>December is you, last year.</b> The last boss plays what you really did a year ago. Year goals make him weaker, and villains you beat fight on your side.</li>
+      <li><b>From 2027, December is you, last year.</b> The last boss plays what you really did a year ago. Year goals make him weaker, and villains you beat fight on your side.</li>
       <li><b>On Sunday, change one card.</b> Add one, upgrade one or retire one. Relics and class swap on Sundays too.</li>
       <li><b>You never lose what you built.</b> XP, level and stats only go up. Rest is a real card, and a missed day takes nothing back.</li>
     </ol></div>`); }
@@ -16984,7 +16994,7 @@ function evoNext(){ const G=EV; if (!G) return; const p=G.list[G.i]; if (!p){ co
   G.el.innerHTML=`<canvas class="evo-fx" width="${Math.ceil(W/3)}" height="${Math.ceil(H/3)}"></canvas>
     <div class="evo-m1">What? <b>${esc(evoName(c,p.from))}</b> is evolving!</div>
     <div class="evo-c evo-old" style="width:${cw}px">${old}</div><div class="evo-c evo-new" style="width:${cw}px;opacity:0">${nw}</div>
-    <div class="evo-m2">${esc(evoName(c,p.to).toUpperCase())}</div><div class="evo-m3">${N} · ${p.n} TIMES · <b>+${p.to-1} power in every fight</b></div>
+    <div class="evo-m2">${esc(evoName(c,p.to).toUpperCase())}</div><div class="evo-m3">${N} · ${p.n} TIMES · <b>+${p.to-1} power in the weekly fight</b></div>
     <div class="evo-fl"></div><button class="evo-go" onclick="EV&&(EV.i++,evoNext())">${G.i<G.list.length-1?`NEXT · ${G.list.length-G.i-1} MORE ▶`:'CONTINUE ▶'}</button><button class="evo-skip" onclick="EV&&(EV.i=EV.list.length,evoNext())">SKIP ▸▸</button>`;
   G.t=0; G.fired=0; G.lastBeat=-1; G.parts=[]; G.cx=G.el.querySelector('.evo-fx').getContext('2d'); G.cx.imageSmoothingEnabled=false; G.H=H; G.W=W;
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){ G.t=9; evoStep(0); return; }
@@ -17150,22 +17160,24 @@ function p3Intent0(w,d,V,max){ const k=hashN(w+'|'+d)%3===0?'block':'heal'; retu
 /* resolve a fight night by night from the stored turns (the same for the weekly villain and the season/year finales) */
 /* t = the played night, or what you would play right now: its class power and what you wear were written down when it was played */
 function p3Ctx(N,by,d,m,at,t){ t=t||{}; const kinds=x=>((N[x]||{}).p||[]).map(k=>by[k]&&kindKey(by[k])); const y1=addDays(d,-1), y2=addDays(d,-2);
-  return {cl:t.cl||'', gr:t.gr||null, n:t.cl==='tycoon'?Object.values(by).filter(c=>c.d<=d).length:0, off:d>m&&!(N[y1]&&N[y1].p&&N[y1].p.length), at, streak:c=>kinds(y1).includes(kindKey(c))&&kinds(y2).includes(kindKey(c))}; }
+  return {cl:t.cl||'', gr:t.gr||null, n:t.cl!=='tycoon'?0:t.n!=null?t.n:Object.values(by).filter(c=>c.d<=d).length, off:d>m&&!(N[y1]&&N[y1].p&&N[y1].p.length), at, streak:c=>kinds(y1).includes(kindKey(c))&&kinds(y2).includes(kindKey(c))}; }
+/* a played card keeps the stars it had that night */
+function p3Card(c,t){ if (!c||!t||!t.ev) return c; const v=t.ev[c.key]||0, e=c.ev||0; return v===e?c:{...c, ev:v, dmg:c.dmg-e+v, sb:(c.sb||0)-e+v}; }
 function p3Run(w, m, end, V, max, by, N, rlw){ let hp=max, killedOn='', heals=0, shield=false, windOn='', half=false; const plays=[], last=TODAY<end?TODAY:end;
   for (let d=m; d<=last; d=addDays(d,1)){ const t=N[d], I=p3Intent(w,d,V,max), rl=rlw?rlw(d):[]; let stop=shield; shield=false;
-    if (t&&t.p&&t.p.length){ const cs=t.p.map(k=>by[k]).filter(Boolean), s=p3Score(cs,d,I,rl,{...p3Ctx(N,by,d,m,t.at,t), sh:q5Up(w,t)}); stop=stop||s.stop; if (rl.includes('purse')&&cs.some(c=>c.t3==='money')){ stop=true; shield=true; } hp=Math.max(0,hp-s.dmg);
+    if (t&&t.p&&t.p.length){ const cs=t.p.map(k=>p3Card(by[k],t)).filter(Boolean), s=p3Score(cs,d,I,rl,{...p3Ctx(N,by,d,m,t.at,t), sh:q5Up(w,t)}); stop=stop||s.stop; if (rl.includes('purse')&&cs.some(c=>c.t3==='money')){ stop=true; shield=true; } hp=Math.max(0,hp-s.dmg);
       for (const c of cs) plays.push({on:d, t:t.at||0, dmg:Math.round(c.dmg*p3Fade(c,d)), real:Math.round(s.dmg*(c.dmg/Math.max(1,s.base))), c, x:s.mult});
       if (hp<=0){ killedOn=d; break; } if (V.sq&&!half&&hp<=max/2){ half=true; if (sqHas(V.sq,2,d)){ hp+=Math.round(max*RULES.sqWind); windOn=d; } } }   /* b452: the season boss gets back up once, unless you took that power */
     if (d<TODAY && (I.k==='heal'||I.k==='flood') && !stop && !(S.days[d]||{}).gentle && !shelterAt(d)){ const h0=hp; hp=Math.min(max,hp+I.v); if (hp>h0) heals++; } }
   return {hp, killedOn, heals, plays, windOn}; }
 /* one night's hit: numbers (faded) added, × pairs, halved by an unstopped BLOCK */
 function p3Score(cards, d, I, rl, ctx){ return p3RelicNight(cards, d, I, rl||[], ctx); }   /* b447: one place for the maths, relics or not */
-function p3Pot(a,b,st,gr,ev){ return rpgC('p3pot:'+a+b+(ev?'ev':'')+(st?JSON.stringify(st):'')+(gr?JSON.stringify(gr):''),()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg+(st?RULES.statHp*st5Bonus(st[e.st]):0)+(gr?RULES.grHp*(gr[e.area]||0):0)+(ev?RULES.grHp*(cardTier(e)-1):0)); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
+function p3Pot(a,b,st,gr,ev){ return rpgC('p3pot:'+a+b+(ev?'ev':'')+(st?JSON.stringify(st):'')+(gr?JSON.stringify(gr):''),()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg+(st?RULES.statHp*st5Bonus(st[e.st]):0)+(gr?RULES.grHp*grAdd(gr,{area:e.area,t3:c3Type(e)}):0)+(ev?RULES.grHp*(cardTier(e)-1):0)); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
 function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.n3||{})[w]||{};
   const v4=m>=v4From(), adj=pb&&!pb.none?Math.min(clHp(w)>1?1.85:q5On(w)?1.65:v4?1.3:3,Math.max(v4?.55:.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.1:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
   const base=p3Pot(addDays(m,-28),addDays(m,-1),q5On(w)?st5For(w):null, grFor(w), evOn(w))/4*(v4?RULES.v4Hp:RULES.p3Hp)*q5Hp(w)*clHp(w), max=Math.max(v4?24:RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
   const seen={}, deck=[], by={}, st5=q5On(w)?st5For(w):{};   /* b450: stats make their own cards stronger */
-  for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, kk=kindKey(e); if (dkOut(kk,w)) continue; const up=dkUps(kk,w), ev=evOn(w)?cardTier(e)-1:0, sb=st5Bonus(st5[e.st])+ev, c={...e, ev, key, rar:cardRar(e), dmg:Math.round(e.dmg*(1+DK_UP*up))+sb, sb, up}; c.t3=c3Type(c); deck.push(c); by[key]=c; }   /* b422: Sunday upgrades and retires count from the next week */
+  for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, kk=kindKey(e); if (dkOut(kk,w)) continue; const up=dkUps(kk,w), ev=evOn(w)?cardTier(e)-1:0, sb=st5Bonus(st5[e.st])+ev, c={...e, ev, key, rar:cardRar(e), dmg:dkPow(e.dmg,up,w)+sb, sb, up}; c.t3=c3Type(c); deck.push(c); by[key]=c; }   /* b422: Sunday upgrades and retires count from the next week */
   for (const x of R.spent||[]) if (x.item==='bomb'&&!x.k&&x.d>=m&&x.d<=end){ const key='w|bomb|'+x.d, c={d:x.d, l:'Bomb', dmg:RULES.bombP, area:'MONEY', kind:'bomb', key, rar:'E', up:0, t3:'money', nofade:1}; deck.push(c); by[key]=c; }   /* b446: a bomb is a card like any other, and always in hand the night you buy it */
   for (const c of sdCards(m,end)){ deck.push(c); by[c.key]=c; }   /* b452: side quest prizes */
   const {hp, killedOn, heals, plays}=p3Run(w, m, end, V, max, by, N, ()=>relicsFor(w));
@@ -17188,7 +17200,7 @@ function p3Best(B,d,hand,cl){ hand=hand||p3Draw(B,d); const I=p3Intent(B.w,d,B,B
   pick(0,[]); const rest=hand.filter(c=>!best.p.includes(c)).sort((a,b)=>b.dmg-a.dmg); return {p:best.p.map(c=>c.key), h:rest[0]?rest[0].key:null}; }
 function p3Take(keys, hold, B, cl){ B=B||wkBoss(); if (!B.P3||!B.live||B.dead||B.turned) return false; const hand=B.cards.map(c=>c.key);
   keys=[...new Set(keys)].filter(k=>hand.includes(k)).slice(0,3); if (!keys.length) return false; if (hold&&(!hand.includes(hold)||keys.includes(hold))) hold=null;
-  const R=R_(), T={p:keys, h:hold||null, at:Date.now()}, cx=B.ctx||{kind:'wk', id:B.w}; if (cx.kind==='wk'&&q5On(B.w)) T.sh=q5Up(B.w); if (cl&&clCharge(B).ready) T.cl=clNow(); { const g=grNow(); if (Object.keys(g).length) T.gr=g; }
+  const R=R_(), T={p:keys, h:hold||null, at:Date.now()}, cx=B.ctx||{kind:'wk', id:B.w}; if (cx.kind==='wk'&&q5On(B.w)) T.sh=q5Up(B.w); if (cl&&clCharge(B).ready) T.cl=clNow(); { const g=grNow(); if (Object.keys(g).length) T.gr=JSON.parse(JSON.stringify(g)); } if (T.cl==='tycoon') T.n=B.deck.filter(c=>c.d<=TODAY).length; T.ev={}; for (const k of keys){ const c=B.deck.find(x=>x.key===k); if (c&&c.ev) T.ev[k]=c.ev; }
   if (cx.kind==='wk') ((R.n3 ||= {})[B.w] ||= {})[TODAY]=T; else ((R.n3f ||= {})[cx.kind+':'+cx.id] ||= {})[TODAY]=T;
   _mVer++; if (cx.kind!=='wk'){ const A=finBoss3(cx.kind,cx.id); if (A.dead) finKill(cx.kind,cx.id); } commit({skipXp:true}); return true; }
 
@@ -17224,7 +17236,7 @@ function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt
     ${f3After(B,hand)}
     <button class="f3x" onclick="fightEnd()" aria-label="Close">✕</button></div>`;
   document.body.appendChild(el); F3.el=el; el.querySelector('.tbl').appendChild(f3Table(el.className==='dC'?'C':'A'));
-  if (B.turned){ const t=B.n3[d], cs=(t.p||[]).map(k=>B.deck.find(c=>c.key===k)).filter(Boolean), [rlT,cxT]=f3Rl(B), s=p3Score(cs,d,p3Intent(B.w,d,B,B.max),rlT,cxT);   /* tonight's play stays on the table */
+  if (B.turned){ const t=B.n3[d], cs=(t.p||[]).map(k=>p3Card(B.deck.find(c=>c.key===k),t)).filter(Boolean), [rlT,cxT]=f3Rl(B), s=p3Score(cs,d,p3Intent(B.w,d,B,B.max),rlT,cxT);   /* tonight's play stays on the table */
     el.querySelectorAll('.sl').forEach((sl,i)=>{ if (cs[i]){ sl.classList.remove('empty'); sl.appendChild(f3Card(cs[i],B,d)); } }); el.querySelector('.ch b').textContent=s.base; el.querySelector('.mu b').textContent=s.mult; el.querySelector('.lnk').classList.toggle('on', s.mult>1); return f3Fit(); }
   const H=el.querySelector('.hand'); hand.forEach(c=>{ const w=f3Card(c,B,d); if (c.key===held) w.classList.add('was'); w.classList.add('deal'); w.onclick=()=>f3Tap(c.key); H.appendChild(w); });
   f3Fit(); f3Refan(); f3Render(); }
@@ -17379,6 +17391,7 @@ function placeOf(v){ if (v==='today'||GOALS.some(([k])=>k===v)) return 'today'; 
 try { Object.assign(PXW,(window.PXP||{}).w||{}); window.PXK=Object.assign(window.PXK||{},(window.PXP||{}).k||{}); } catch(e){}   /* b453: art/pxp.js */
 try { for (const [k,v] of Object.entries(window.PXC||{})) if (k.startsWith('cart_') && !PXW[k]) PXW[k]={src:v}; } catch(e){}
 const _cartOf0=cartOf;
+let cartOfOld=c=>cartOf(c);   /* weeks from before the nightly turn judged a card by its picture: they keep the picture rules they had (set in 356) */
 cartOf=function(c){ const l=String(c&&c.l||''); if (/\b(run|jog)/i.test(l)) return PXW.cart_run?'run':_cartOf0(c); if (/yoga/i.test(l)) return PXW.cart_yoga?'yoga':_cartOf0(c); if (/\bread|\bbook\b/i.test(l)) return PXW.cart_read?'read':_cartOf0(c);
   if (/budget|ledger|no.spend/i.test(l)) return PXW.cart_budget?'budget':_cartOf0(c); if (/\bcall\b|\bmom\b|\bdad\b|family/i.test(l)&&!/cold/i.test(l)) return PXW.cart_call?'call':_cartOf0(c); if (/outreach|cold call|pitch/i.test(l)) return PXW.cart_outreach?'outreach':_cartOf0(c); return _cartOf0(c); };
 /* the wooden bar: same five places on every page */
@@ -17505,6 +17518,8 @@ function kindKey(c){ if (c&&(c.kind==='win'||c.kind==='main')) return 'top3:'+(c
 function dkSkip(e){ return /landed|\$\d/i.test(String(e.l||'')); }   /* money that arrives by itself is not a card you chose */
 function dkLabel(e){ const A=(AREAS.find(a=>a.k===e.area)||{}).n||''; return e.kind==='win'||e.kind==='main'?`Top 3 · ${A.split(' ')[0]}`:e.kind==='weekly'?`Weekly · ${A.split(' ')[0]}`:String(e.l||'').replace(/^⚔\s*/,''); }
 function dkUps(k, w){ return (dk3().up[k]||[]).filter(x=>x<w).length; }
+/* an upgrade is 15%, and always at least 1 power (weeks from before b453 keep the plain 15%) */
+function dkPow(n,up,w){ const x=Math.round(n*(1+DK_UP*(up||0))); return !up||w&&!evOn(w)?x:Math.max(x,n+up); }
 function dkOut(k, w){ const o=dk3().out[k]; return !!o && o<w; }
 /* the deck as it stands for week w (kinds from the 4 weeks before it, most used first) */
 function deckKinds(w){ w=w||THIS_WEEK; return rpgC('dk:'+w,()=>{ const m=weekMonday(w), by={};
@@ -17519,7 +17534,7 @@ function sunOffers(w){ const D=deckKinds(weekShift(w,1)), ty={}; for (const d of
   const up=D.filter(d=>d.ups<DK_UPMAX).sort((a,b)=>b.nw-a.nw||b.n-a.n)[0]||null, cold=D.filter(d=>daysBetween(d.last,TODAY)>=21).sort((a,b)=>a.last.localeCompare(b.last))[0]||D.slice().sort((a,b)=>a.n-b.n)[0]||null;
   return {nw:D.length<DK_MAX?nw:null, up, out:cold&&cold!==up?cold:D.filter(d=>d!==up).sort((a,b)=>a.n-b.n)[0]||null, D}; }
 function sunTake(kind, k, label){ const w=sunWeek(); if (!w) return toast('Deck changes open on Sunday'); const X=dk3(); if (X.wk[w]) return toast('One change a week — this one is done');
-  if (kind==='up'){ (X.up[k] ||= []).push(w); toast('⬆ Upgraded — it hits 15% harder from Monday'); }
+  if (kind==='up'){ (X.up[k] ||= []).push(w); toast('⬆ Upgraded. It hits harder from Monday'); }
   else if (kind==='out'){ X.out[k]=w; toast('Retired — logging it still pays XP'); }
   else if (kind==='new'){ const id='dk-'+kindKey({l:label}).replace(/\W+/g,'-'); if (!(S.habits||[]).some(h=>h.id===id)) (S.habits ||= []).push({id, name:label}); toast(`＋ ${label} joins your dailies on Camp`); }
   X.wk[w]={kind, k:k||kindKey({l:label}), on:TODAY}; _mVer++; commit({skipXp:true}); try { hapHit('kill'); } catch(e){} return true; }
@@ -17556,7 +17571,7 @@ function relicSwap(id){ if (!sunWeek()) return toast('Relics swap on Sundays'); 
 /* a relic-aware night: the card numbers after relics, the pairs, the stop */
 function p3RelicNight(cs, d, I, rl, ctx){ ctx=ctx||{}; const has=id=>rl.includes(id); let first=true, work=true;
   const cl=ctx.cl||'', gr=ctx.gr||{};   /* b453: the class power used tonight, and what you wear */
-  const nums=cs.map(c=>{ let n=Math.round((c.dmg+(gr[c.area]||0))*p3Fade(c,d)); if (has('bowl')&&c.t3==='rest') n+=4; if (has('hearth')&&first&&ctx.off) n*=2; if (has('banner')&&work&&c.t3==='work'){ n*=2; work=false; } if (has('seed')&&ctx.streak&&ctx.streak(c)) n+=2; first=false; return n; });
+  const nums=cs.map(c=>{ let n=Math.round((c.dmg+grAdd(gr,c))*p3Fade(c,d)); if (has('bowl')&&c.t3==='rest') n+=4; if (has('hearth')&&first&&ctx.off) n*=2; if (has('banner')&&work&&c.t3==='work'){ n*=2; work=false; } if (has('seed')&&ctx.streak&&ctx.streak(c)) n+=2; first=false; return n; });
   if (cl==='titan'&&nums.length){ const i=nums.indexOf(Math.max(...nums)); nums[i]=Math.round(nums[i]*2.5); }
   let base=nums.reduce((a,b)=>a+b,0); if (cl==='tycoon'&&nums.length){ const x=Math.min(RULES.clCoin, ctx.n||0); nums[0]+=x; base+=x; } const v2=d>=rl2From();   /* b428: Sundial and Twin Lanterns changed; nights before keep the old rule so no past fight changes */
   if (has('sundial')&&ctx.at){ const t=new Date(ctx.at); if (v2){ if (localDay(t)===d) base=Math.round(base*1.3); } else if (t.getHours()<12) base=Math.round(base*1.5); }
@@ -17578,13 +17593,13 @@ async function sunOpen(change){ const w=sunWeek(), K=CAMP.kit, {S:s2,OUT,px,t3,w
   const place=(n,x,y,cls)=>{ n.style.position='absolute'; n.style.left=x*s2+'px'; n.style.top=y*s2+'px'; if (cls) n.className=cls; el.appendChild(n); return n; };
   const panel=(g,x,y,w2,h,base)=>{ btn(g,x,y,w2,h,base||'#2a1a40',3); px(g,x+3,y+3,w2-6,1,'#e8a83a'); px(g,x+3,y+h-7,w2-6,1,'#8a5a1a'); };
   const txt=(x,y,w2,s,size=16,col='#f4ead8')=>{ const d=document.createElement('div'); d.textContent=s; d.style.cssText=`position:absolute;left:${x*s2}px;top:${y*s2}px;width:${w2*s2}px;font:${size}px/1.05 'Jersey 15',monospace;color:${col};text-shadow:2px 2px 0 #0b0710`; el.appendChild(d); return d; };
-  const cardOf=d=>({id:d.k, l:String(d.l).replace(/^(Top 3|Weekly) · /,'').slice(0,40), p:Math.round((d.dmg||RULES.dailyP)*(1+DK_UP*(d.ups||0))), suit:d.t3, art:cartOf({l:d.l, area:d.area, kind:d.kind}), pair:T3PAIR[d.t3]});
+  const cardOf=d=>({id:d.k, l:String(d.l).replace(/^(Top 3|Weekly) · /,'').slice(0,40), p:dkPow(d.dmg||RULES.dailyP,d.ups), suit:d.t3, art:cartOf({l:d.l, area:d.area, kind:d.kind}), pair:T3PAIR[d.t3]});
   const bg=cv(195,405), g=bg.getContext('2d'); px(g,0,0,195,405,OUT); const A=window.PXC||{}; if (A.bg){ g.globalAlpha=.4; g.drawImage(await K.load(A.bg),-3,-104); g.globalAlpha=1; } place(bg,0,0,'z-bg');
   const close=cv(26,22), cq=close.getContext('2d'); btn(cq,0,0,24,20,PAL.plum); for (let i=0;i<8;i++){ px(cq,8+i,6+i,2,1,'#fff'); px(cq,15-i,6+i,2,1,'#fff'); } place(close,165,28,'z-x').onclick=()=>root.remove();
   const O=w?sunOffers(w):{D:deckKinds(weekShift(THIS_WEEK,1))}, X=dk3(), done=w&&X.wk[w], D=O.D;
   const top=cv(160,40), tg=top.getContext('2d'); panel(tg,0,0,160,40); t5(tg,w?'SUNDAY':'YOUR DECK',8,8,'#ffe08a',OUT); t3(tg,w?(done?'DONE FOR THIS WEEK':change?'PICK A CARD TO '+(change==='up'?'UPGRADE':'RETIRE'):'CHOOSE ONE CHANGE FOR NEXT WEEK'):'CHANGES OPEN ON SUNDAY',8,24,'#f4ead8'); place(top,4,28,'z-top');
   if (w&&!done&&!change){ const offers=[['nw','NEW','#2a8650',O.nw&&{k:kindKey(O.nw), l:O.nw.l, t3:O.nw.t3, dmg:RULES.dailyP, ups:0},O.nw?`${O.nw.l} joins your dailies.`:'Your deck is full.'],
-      ['up','UPGRADE','#c98a3a',O.up&&{...O.up, ups:(O.up.ups||0)+1},O.up?`${O.up.l} hits 15% harder.`:'Nothing to upgrade yet.'],
+      ['up','UPGRADE','#c98a3a',O.up&&{...O.up, ups:(O.up.ups||0)+1},O.up?`${O.up.l} goes from ${dkPow(O.up.dmg,O.up.ups)} to ${dkPow(O.up.dmg,(O.up.ups||0)+1)}.`:'Nothing to upgrade yet.'],
       ['out','RETIRE','#5a5070',O.out,O.out?`${O.out.l} leaves the fights.`:'Nothing to retire.']];
     for (let i=0;i<3;i++){ const [key,l,col,d,t]=offers[i], x=4+i*63, c=cv(61,136), q=c.getContext('2d'); panel(q,0,0,61,136,i===1?'#4a3416':'#2a1a40'); btn(q,6,6,49,12,col,2); t3(q,l,6+(49-w3(l))/2|0,9,'#fff');
       let cc=null; if (d){ cc=await K.card(cardOf(d)); cc.style.pointerEvents='none'; if (key==='out') cc.style.filter='grayscale(1) brightness(.7)'; } if (key!=='nw'&&d){ btn(q,12,116,37,12,'#3a2a50',2); t3(q,'CHANGE',31-w3('CHANGE')/2|0,119,'#d8c8f0'); }
@@ -17687,7 +17702,7 @@ const MAPZ=(()=>{
     if (!L.length) t3(k,'NO GOALS HERE THIS SEASON',80,7,'#c8b8e0'); L.forEach((r,i)=>{ const y=16+i*10; t3(k,r.n,6,y,'#f4ead8'); px(k,72,y-1,68,6,OUT); px(k,73,y,66,4,'#1a1028'); px(k,73,y,Math.round(66*r.now/Math.max(1,r.of)),4,T3C[T3AREA[a]||'mind']); t3(k,r.now+'/'+r.of,144,y,'#fff',OUT); });
     place(kr,4,177-kr.height,'z-kr');
     const cards=deckKinds().filter(d=>d.area===a).slice(0,4), lab=cv(120,10), l=lab.getContext('2d'); t5(l,nm+' CARDS',1,1,'#fff',OUT); place(lab,6,184,'z-lab');
-    for (let i=0;i<cards.length;i++){ const d=cards[i], c=await K().card({id:d.k, l:String(d.l).replace(/^(Top 3|Weekly) · /,''), p:Math.round((d.dmg||RULES.dailyP)*(1+DK_UP*(d.ups||0))), suit:d.t3, art:cartOf({l:d.l, area:d.area, kind:d.kind}), pair:T3PAIR[d.t3]}, d.last===TODAY); place(c,2+i*48,194,'z-card'); }
+    for (let i=0;i<cards.length;i++){ const d=cards[i], c=await K().card({id:d.k, l:String(d.l).replace(/^(Top 3|Weekly) · /,''), p:dkPow(d.dmg||RULES.dailyP,d.ups), suit:d.t3, art:cartOf({l:d.l, area:d.area, kind:d.kind}), pair:T3PAIR[d.t3]}, d.last===TODAY); place(c,2+i*48,194,'z-card'); }
     if (!cards.length){ const c=cv(180,20), q=c.getContext('2d'); t3(q,'LOG SOMETHING HERE AND IT BECOMES A CARD',2,6,'#c8b8e0',OUT); place(c,6,200,'z-none'); } }
   async function scene(id,h,fn){ if (!host(id,h)) return; const root=el, place=(n,x,y,cls)=>{ const s2=K().S; n.style.position='absolute'; n.style.left=x*s2+'px'; n.style.top=y*s2+'px'; if (cls) n.className=cls; if (root.isConnected&&el===root) root.appendChild(n); return n; };   /* b434: a scene draws only into itself, even after you've moved on */ await fn({place, K:K(), art}); if (el===root) await topBar(); }   /* b425: Market and Hall use the same stage */
   return { mountMap, mountArea, scene };
@@ -17724,19 +17739,22 @@ function mrOpen(){ const m=mrSay(), f=(window.PXK||{}).marshal_face||PXW.npc_mar
 /* ---------- a season opens ---------- */
 function seaName(q){ return ['','Frost','Bloom','Heat','Harvest'][+q.slice(-1)]; }
 const SEA_BG=[,'st_frost','st_bloom','st_heat','st_harvest'], SEA_SAY=[,'Cold, dark, easy to skip. That’s what he’s counting on.','Everything grows. Choose what you water.','Long days and good excuses. Keep going anyway.','Bring in what you planted. Then the year’s last fight.'];
-function seaCard(){ const q=THIS_Q, n=+q.slice(-1), SB=(()=>{ try { return seasonBoss(q); } catch(e){ return null; } })(), K=window.PXK||{}, k=sbKey(q), sp=PXW[k+'_still']||PXW[k+'_idle'], O=S.quarters?.[q]?.objectives||[], krs=O.flatMap(o=>o.krs||[]).filter(x=>+x.target>0), P=(()=>{ try { return sqOn(q)?SQ_N[n]||[]:[]; } catch(e){ return []; } })(), dl=Math.max(0,daysBetween(TODAY,qBounds(q)[1]));
+function seaCard(){ const q=THIS_Q, n=+q.slice(-1), SB=(()=>{ try { return seasonBoss(q); } catch(e){ return null; } })(), K=window.PXK||{}, k=sbKey(q), sp=PXW[k+'_still']||PXW[k+'_idle'], O=S.quarters?.[q]?.objectives||[], krs=O.flatMap(o=>o.krs||[]).filter(x=>+x.target>0), P=(()=>{ try { return sqOn(q)?sqPowers(q):[]; } catch(e){ return []; } })(), dl=Math.max(0,daysBetween(TODAY,qBounds(q)[1]));
   if (!story().seen['s:'+q]){ story().seen['s:'+q]=TODAY; _mVer++; S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); } document.getElementById('sea5')?.remove();
   const el=document.createElement('div'); el.id='sea5'; el.className='modal q5 sea5'; el.setAttribute('role','dialog'); el.setAttribute('aria-label',seaName(q)+' season');
   el.innerHTML=`<div class="q5-in"><div class="q5-top" style="${K[SEA_BG[n]]?`background-image:url(${K[SEA_BG[n]]})`:''}">${sp?`<span class="sea5-b" style="background-image:url(${sp.src});background-size:${(sp.n||1)*100}% 100%"></span>`:''}<button class="q5-x" onclick="this.closest('#sea5').remove()" aria-label="Close">✕</button></div>
     <small>${dl} DAYS LEFT</small><h2>${seaName(q)}</h2><p class="q5-say">${SEA_SAY[n]}</p>
-    ${SB?`<div class="q5-h"><b>THE BOSS</b><span>${esc(SB.n)}</span></div>${P.length?`<ul class="sea5-p">${P.map(p=>`<li>${esc(Array.isArray(p)?p[0]:p.n||p)}</li>`).join('')}</ul>`:''}<p class="q5-n">He shows up in the last week. Every season goal you hit is a card against him${P.length?', and takes one of his powers away':''}.</p>`:''}
+    ${SB?`<div class="q5-h"><b>THE BOSS</b><span>${esc(SB.n)}</span></div>${P.length?`<ul class="sea5-p">${P.map(p=>`<li>${esc(p.n)}</li>`).join('')}</ul>`:''}<p class="q5-n">He shows up in the last week. Every season goal you hit is a card against him${P.length?', and takes one of his powers away':''}.</p>`:''}
     <div class="q5-h"><b>YOUR GOALS</b><span>${krs.length?`${krs.filter(x=>krHit(x)).length} of ${krs.length} hit`:'none yet'}</span></div>
     <button class="btn q5-f" onclick="document.getElementById('sea5').remove();go('quarter')">${krs.length?'SEE MY GOALS':'SET MY GOALS'}</button></div>`;
   document.body.appendChild(el); }
 
 /* b442 (App Store, phase 2): a new player plays first and sets up through four first-day quests.
    Players who already have days (you) never see them. +10 XP each, counted from S.setup.q like every other XP source. */
-const SETUP_XP=10, HERO_LOOKS=['town0','town1','town2','town3','town4','town5'];
+const SETUP_XP=10, HERO_LOOKS=['look_h1','look_h2','look_h3','look_h4','look_h5','look_h6','look_h7','look_h8','town0','town3','town2','town4'], CLASS_LOOKS={titan:'look_c_titan',maker:'look_c_maker',sage:'look_c_sage',star:'look_c_star',monk:'look_c_monk',tycoon:'look_c_tycoon'};
+/* a class's outfit is yours from rank II */
+function lookOpen5(L){ const k=Object.keys(CLASS_LOOKS).find(x=>CLASS_LOOKS[x]===L); return k?clRank(k)>=1:HERO_LOOKS.includes(L)||/^town[0-5]$/.test(L); }
+const lookAll=()=>[...HERO_LOOKS,'town1','town5',...Object.values(CLASS_LOOKS)];
 function heroName(){ return String((S.me&&S.me.name)||ME.name||(S.fresh?'Newcomer':'Tega')); }
 function setupHistory(){ let xp=0; try { xp=computeXP0() - Object.keys((S.setup&&S.setup.q)||{}).length*SETUP_XP; } catch(e){}
   return Object.keys(S.days||{}).length>=3 || !!S.hadSeed || (S.wins||[]).length>=3 || Object.keys(S.weeks||{}).length>=2 || xp>=150; }   // any real history = an established player
@@ -17761,10 +17779,11 @@ function setupNameSave(){ const v=(document.getElementById('su-n')?.value||'').t
 function lookFrame(L){ const s=PXW[L+'_se_walk']; if (!s) return ''; const n=s.n||1, w=s.w||48, h=s.h||48; return `<span class="su-lk-i" style="background-image:url('${s.src}');background-size:${n*100}% 100%;aspect-ratio:${w}/${h}" aria-hidden="true"></span>`; }
 function setupLook(){ const cur=(S.me&&S.me.look)||'town0'; gSheet(`<div class="su-s"><p class="su-say">“Pick the one that looks like you. You can change it later.”<small>THE MARSHAL</small></p>
   <div class="su-lk" role="radiogroup" aria-label="Your look">${HERO_LOOKS.filter(L=>PXW[L+'_se_walk']).map((L,i)=>`<button role="radio" aria-checked="${L===cur}" aria-label="Look ${i+1}" class="${L===cur?'on':''}" onclick="setupLookPick('${L}')">${lookFrame(L)}</button>`).join('')}</div>
+  ${S.setup&&S.setup.done?`<div class="q5-h"><b>CLASS OUTFITS</b><span>rank II in that class</span></div><div class="su-lk">${Object.entries(CLASS_LOOKS).filter(([,L])=>PXW[L+'_se_walk']).map(([k,L])=>`<button aria-label="${CLS[k].n} outfit${lookOpen5(L)?'':', locked'}" class="${L===cur?'on':''} ${lookOpen5(L)?'':'lkd'}" onclick="${lookOpen5(L)?`setupLookPick('${L}')`:`toast('Beat ${CL_RANK[1]} villains as a ${CLS[k].n} to wear this')`}">${lookFrame(L)}<small>${CLS[k].n}</small></button>`).join('')}</div>`:''}
   <button class="btn su-ok" onclick="setupLookKeep()">KEEP THIS LOOK</button></div>`); }
-function setupLookPick(L){ if (!HERO_LOOKS.includes(L)) return; (S.me ||= {}).look=L; lookApply(); S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setupLook(); }
+function setupLookPick(L){ if (!lookOpen5(L)) return; (S.me ||= {}).look=L; lookApply(); S.updatedAt=Date.now(); saveLocal(); scheduleDbWrite(); setupLook(); }
 function setupLookKeep(){ (S.me ||= {}).look ||= 'town0'; lookApply(); gSheetClose(); setupMark('look'); }
-function lookApply(){ const L=S.me&&S.me.look, s=L&&PXW[L+'_se_walk']; if (!s) return; const town=HERO_LOOKS.some(x=>PXW.me_walk===PXW[x+'_se_walk']) || (PXW.me_walk && PXW.me_walk.src===PXW.town0_se_walk?.src); if (!town) return;   // your own sprites always win
+function lookApply(){ const L=S.me&&S.me.look, s=L&&PXW[L+'_se_walk']; if (!s) return; const town=lookAll().some(x=>PXW.me_walk===PXW[x+'_se_walk']) || (PXW.me_walk && PXW.me_walk.src===PXW.town0_se_walk?.src); if (!town) return;   // your own sprites always win
   if (PXW.me_walk===s) return; PXW.me_walk=s; PXW.me_side=Object.assign({}, s, {n:1}); _mVer++; }
 function setupLit(){ window.scrollTo({top:0, behavior:'smooth'}); toast('Done something today? Tap its card under TODAY. Every tick is a card for tonight.'); }
 /* your first goal: one small, countable aim that ticks itself from what you log; the number fits the days left in the season */
@@ -17819,7 +17838,7 @@ async function hallMount(){ try { await MAPZ.scene('hlz', 300, async ({place, K}
   const sp=place(sc,4,130,'z-show'); if (bestC){ bestC.style.pointerEvents='none'; bestC.style.transform='scale(.76)'; bestC.style.transformOrigin='0 0'; place(bestC,10,145,'z-best'); } sp.onclick=e=>{ const x=e.offsetX/K.S; if (x>=118) hallOpen(); else if (x>=50) charGo('look'); };
   // your cards
   const D=deckKinds(), kinds=new Set(yr.filter(e=>!dkSkip(e)).map(kindKey)).size, lab=cv(187,10), l=lab.getContext('2d'); t5(l,'CARDS',1,1,'#fff',OUT); t3(l,kinds+' KINDS THIS YEAR',120,2,'#c8b8e0'); place(lab,6,204,'z-lab');
-  for (let i=0;i<Math.min(4,D.length);i++){ const d=D[i], c=await K.card({id:d.k, l:String(d.l).replace(/^(Top 3|Weekly) · /,''), p:Math.round((d.dmg||RULES.dailyP)*(1+DK_UP*(d.ups||0))), suit:d.t3, art:cartOf({l:d.l, area:d.area, kind:d.kind}), pair:T3PAIR[d.t3]}); place(c,2+i*48,214,'z-card'); } }); } catch(e){ console.warn('hall', e); } }
+  for (let i=0;i<Math.min(4,D.length);i++){ const d=D[i], c=await K.card({id:d.k, l:String(d.l).replace(/^(Top 3|Weekly) · /,''), p:dkPow(d.dmg||RULES.dailyP,d.ups), suit:d.t3, art:cartOf({l:d.l, area:d.area, kind:d.kind}), pair:T3PAIR[d.t3]}); place(c,2+i*48,214,'z-card'); } }); } catch(e){ console.warn('hall', e); } }
 /* ===================== b426: redesign stage 7 — personal modules become plug-ins ===================== */
 // The game works for anyone. What is only Tega's (Modeling, Datum, the bank feed, Gmail/Instagram, Tega Plan) is a plug-in:
 // on by default where its data is there (so this phone keeps everything), off for a fresh player. Off hides it everywhere.
@@ -19403,13 +19422,13 @@ async function chIntro(){ const {sp,C}=CHF, n=sp.he.length, days=new Set(sp.he.m
     <div class="ch-crn">${C.he.length?`<div><small>IN HIS CORNER</small><span>${C.he.slice(0,3).map(v=>`<img src="${bigStill(v)}" alt="">`).join('')}</span><em>You haven’t beaten ${C.he.length===1?'this one':'these'} yet</em></div>`:''}${C.me.length?`<div><small>IN YOURS</small><span>${C.me.slice(0,3).map(v=>`<img src="${bigStill(v)}" alt="">`).join('')}</span><em>You beat them. They owe you one</em></div>`:''}</div>
     <button class="btn ch-go" onclick="chStart()">FIGHT HIM</button></div>`);
   const f=await chSprite(true,170); if (!CHF) return; if (f) s.querySelector('.ch-fig').appendChild(f); const t=s.querySelector('.ch-n'); for (let i=1;i<=24;i++){ if (!t.isConnected) return; t.textContent=Math.round(n*i/24).toLocaleString('en-US'); await chWait(40); } s.classList.add('go'); try { hapHit('kill'); } catch(e){} }
-async function chStart(){ const G=CHF.G, bg=(PXW.arena_night||PXW.bg_harvest||{}).src||'';
-  chShell(`<div class="ch-bg" style="background-image:url(${bg})"></div>
+async function chStart(){ const G=CHF.G, bg=((CHF.year?PXW.arena_oldyear:null)||PXW.arena_night||{}).src||'';
+  chShell(`<div class="ch-bg" style="background-image:url(${bg})"></div><div class="tbl"></div>
     <div class="ch-hp xhe"><span>YOU, ${esc(CHF.sp.name.toUpperCase())}</span><i><u></u></i><b class="num"></b></div><div class="ch-hp xme"><span>YOU, NOW</span><i><u></u></i><b class="num"></b></div>
     <div class="ch-rd"></div><div class="ch-f xhe"></div><div class="ch-f xme"></div><div class="ch-say" role="status"></div><div class="ch-mv"></div>
     <div class="cp-line xhe"></div><div class="cp-tot xhe num"></div><div class="cp-line xme">${[0,1,2].map(i=>`<div class="sl empty" data-i="${i}"></div>`).join('')}</div><div class="cp-tot xme num"></div>
     <div class="ch-cb"></div><div class="hand"></div><div class="bot"><span class="ch-hint"></span><button class="end" onclick="chEnd()">HIT BACK</button></div>`);
-  const [a,b]=await Promise.all([chSprite(true,130),chSprite(false,130)]); if (!CHF) return; if (a) CHF.el.querySelector('.ch-f.xhe').appendChild(a); if (b) CHF.el.querySelector('.ch-f.xme').appendChild(b); chRound(); }
+  CHF.el.querySelector('.tbl')?.appendChild(f3Table('A')); const [a,b]=await Promise.all([chSprite(true,150),chSprite(false,150)]); if (!CHF) return; if (a) CHF.el.querySelector('.ch-f.xhe').appendChild(a); if (b) CHF.el.querySelector('.ch-f.xme').appendChild(b); chRound(); }
 /* what he says is only ever something the log knows */
 function chLine(G){ const c=G.plan.cards[0]; if (!c) return ''; const day=CHF.sp.he.filter(e=>e.d===c.d).length, wd=parseD(c.d).toLocaleDateString('en-US',{weekday:'long'}), same=CHF.sp.he.filter(e=>kindKey(e)===c.kk).length, L=[];
   if (day>=5) L.push(`That was one of ${day} things I did that day.`); if (same>=8) L.push(`I did that ${same} times.`); L.push(`${nice(c.d)}. A ${wd}.`); if (G.r===CH_ROUNDS) return 'Last round. I saved these.'; if (G.he.hp/G.max<.3) return 'You’ve been busy.'; return L[hashN(G.seed+G.r)%L.length]; }
@@ -19619,14 +19638,14 @@ function clCharge(B){ const k=clNow(); if (!k) return {k:null, n:0, need:RULES.c
   return {k, n:Math.min(n,need), need, used, ready:n>=need&&!used}; }
 function clSuggest(){ const n={}; for (const e of actionsIn(addDays(TODAY,-90),TODAY)){ const t=c3Type(e); for (const k in CLS) if (CLS[k].ty.includes(t)) n[k]=(n[k]||0)+1; } return Object.keys(CLS).sort((a,b)=>(n[b]||0)-(n[a]||0))[0]; }
 function clCan(){ return !clNow()||!!sunWeek(); }
-function clPick(k){ if (!CLS[k]) return; if (!clCan()) return toast('You can change class on Sunday'); const X=cl3(); X.cur=k; if (X.wk[THIS_WEEK]||clFreshWk()) X.wk[THIS_WEEK]=k; _mVer++; commit({skipXp:true}); try { hapHit('kill'); } catch(e){} try { SFX.play('fanfare'); } catch(e){} document.getElementById('cls5')?.remove(); toast(`You’re a ${CLS[k].n}. ${CLS[k].p}: ${CLS[k].t.toLowerCase()}.`); }
+function clPick(k){ if (!CLS[k]) return; if (!clCan()) return toast('You can change class on Sunday'); const X=cl3(); X.cur=k; if (clFreshWk()) X.wk[THIS_WEEK]=k; _mVer++; commit({skipXp:true}); try { hapHit('kill'); } catch(e){} try { SFX.play('fanfare'); } catch(e){} document.getElementById('cls5')?.remove(); if (F3&&F3.B&&!F3.busy&&!F3.el.classList.contains('champ')) f3Reopen(F3.B); toast(`You’re a ${CLS[k].n}. ${CLS[k].p}: ${CLS[k].t.toLowerCase()}.`); }
 /* nothing played yet this week: only then may the class and clothes it is measured with be written down, so no played night can change */
 function clFreshWk(){ return !Object.keys((R_().n3||{})[THIS_WEEK]||{}).length; }
 /* stars on a card (7, 21 and 66 times done) are +1 power each. Starts with a week nothing has been played in, so no past fight moves */
 function evOn(w){ const f=R_().evFrom; return !!f&&typeof w==='string'&&/^\d{4}-W/.test(w)&&w>=f; }
 /* once a week, with the relics: the class this week counts for */
 const _rlSnapC=rlSnap;
-rlSnap=function(){ _rlSnapC(); try { const R=R_(); if (!R.evFrom){ R.evFrom=clFreshWk()?THIS_WEEK:weekShift(THIS_WEEK,1); _mVer++; } const X=cl3(), k=clNow(); if (!clFreshWk()) return; if (k&&!X.wk[THIS_WEEK]){ X.wk[THIS_WEEK]=k; _mVer++; } const G=(X.gw ||= {}); if (!G[THIS_WEEK]){ G[THIS_WEEK]={...grNow()}; _mVer++; } } catch(e){} };
+rlSnap=function(){ _rlSnapC(); try { const R=R_(); if (!R.evFrom){ R.evFrom=clFreshWk()?THIS_WEEK:weekShift(THIS_WEEK,1); try { const E=evoState(); for (const [k,L] of Object.entries(mastMap())) E.seen[k]=Math.max(E.seen[k]||1,evoTierU(L.length)); } catch(e){} _mVer++; }   /* counting is complete now: stars you already had don't all pop up at once */ const X=cl3(), k=clNow(); if (!clFreshWk()) return; if (k&&!X.wk[THIS_WEEK]){ X.wk[THIS_WEEK]=k; _mVer++; } const G=(X.gw ||= {}); if (!G[THIS_WEEK]){ G[THIS_WEEK]={...grNow()}; _mVer++; } } catch(e){} };
 
 /* he sizes himself up to all of you: a little more HP in a week that began with a class, and for the clothes it began with */
 function clHp(w){ return (cl3().wk||{})[w]?RULES.clHp:1; }
@@ -19634,7 +19653,9 @@ function grFor(w){ return ((cl3().gw||{})[w])||null; }
 
 /* ---------- what you wear: the best piece for each area ---------- */
 function grBest(){ const o={}; for (const it of gWorn()) if (!o[it.a]||it.r>o[it.a].r) o[it.a]=it; return o; }
-function grNow(){ return rpgC('grnow',()=>{ const o={}; try { for (const [a,it] of Object.entries(grBest())) o[a]=RULES.gearP[it.r]||0; const k=clNow(); if (k&&clRank(k)>=3) for (const A of AREAS) if (CLS[k].ty.includes(T3AREA[A.k])) o[A.k]=(o[A.k]||0)+RULES.clCard; } catch(e){} return o; }); }
+function grNow(){ return rpgC('grnow',()=>{ const o={}; try { for (const [a,it] of Object.entries(grBest())) o[a]=RULES.gearP[it.r]||0; const k=clNow(); if (k&&clRank(k)>=3) o._t=Object.fromEntries(CLS[k].ty.map(t=>[t,RULES.clCard])); } catch(e){} return o; }); }
+/* what clothes (by area) and a rank IV class (by type) add to one card */
+function grAdd(gr,c){ return gr?(gr[c.area]||0)+((gr._t||{})[c.t3]||0):0; }
 function grLine(it){ return `+${RULES.gearP[it.r]} on every ${areaOf(it.a).n} card in a fight`; }
 
 /* ---------- pictures ---------- */
@@ -19660,7 +19681,7 @@ function clBtn(B,el){ const C=clCharge(B), slot=el.querySelector('.plays'); if (
   b.setAttribute('aria-label',`${K.p}: ${K.t}. ${C.used?'Already used in this fight':C.ready?'Ready':`${C.n} of ${C.need} charged`}`); b.onclick=clUse; }
 function clUse(){ if (!F3||F3.busy) return; const B=F3.B, C=clCharge(B), K=CLS[C.k], b=F3.el.querySelector('.clb'); if (C.used) return toast(`${K.p} is used up for this fight`); if (!C.ready) return toast(`${K.p}: ${K.t.toLowerCase()}. Charge it with ${C.need-C.n} more (${K.what}) this week`);
   if (C.k==='sage'){ if (F3.cl) return toast('Already drawn'); const have=new Set(B.cards.map(c=>c.key)), used=new Set(Object.values(B.n3||{}).flatMap(t=>t.p||[])), more=B.deck.filter(c=>c.d<=TODAY&&!have.has(c.key)&&!used.has(c.key)).sort((x,y)=>hashN(x.key+TODAY)-hashN(y.key+TODAY)).slice(0,4); if (!more.length) return toast('No more cards to draw. Everything you have is in your hand');
-    F3.cl='sage'; const H=F3.el.querySelector('.hand'); for (const c of more){ B.cards.push(c); const w=f3Card(c,B,TODAY); w.classList.add('drawn'); w.onclick=()=>f3Tap(c.key); H.appendChild(w); } f3Refan(); }
+    F3.cl='sage'; F3.B={...B, cards:[...B.cards]}; const H=F3.el.querySelector('.hand'); for (const c of more){ F3.B.cards.push(c); const w=f3Card(c,B,TODAY); w.classList.add('drawn'); w.onclick=()=>f3Tap(c.key); H.appendChild(w); } f3Refan(); }
   else F3.cl=F3.cl?'':C.k;
   b.classList.toggle('on',!!F3.cl); F3.el.style.setProperty('--cc',K.c); F3.el.classList.toggle('clon',!!F3.cl); try { hapHit('hit'); SFX.play(F3.cl?'boom':'tick'); } catch(e){} f3Render(); }
 const _f3MountC=f3Mount;
@@ -19685,8 +19706,14 @@ const CART3=[[/stretch|mobility/i,'stretch'],[/yoga|pilates/i,'yoga'],[/\b(run|j
   [/travel|flight|trip|pack/i,'travel'],[/clean|laundry|tidy|dishes|declutter/i,'clean'],[/\bplan|organi|schedule|calendar|review/i,'plan'],[/errand|deadline|submit|\bdue\b/i,'deadline']];
 const CARTK={checkin:'checkin',close:'close',win:'win',weekly:'weekly',main:'main',side:'side',quest:'side',lesson:'lesson',bench:'bench',post:'post',gym:'gym',paid:'paid',debt:'debt',booking:'booked',hangout:'hangout',deadline:'deadline',counter:'counter',bomb:'bomb',ally:'win'};
 const CARTA={BODY:'gym',MONEY:'budget',CONTENT:'post',DATUM:'bench',SOCIAL:'hangout',MODEL:'shoot',MIND:'daily'};
+{ const f=cartOf; cartOfOld=f; }
 cartOf=function(c){ const l=String(c&&c.l||''), ok=k=>!!PXW['cart_'+k]; if (c&&/^(checkin|close|bomb|counter|ally)$/.test(c.kind)&&ok(CARTK[c.kind])) return CARTK[c.kind];
   for (const [re,k] of CART3) if (re.test(l)&&ok(k)) return k; const k=c&&CARTK[c.kind]; if (k&&ok(k)&&!(k==='main'&&c.area&&c.area!=='MIND')) return k; const a=c&&CARTA[c.area]; return a&&ok(a)?a:ok('daily')?'daily':'checkin'; };
+
+/* on a few days of the year the check-in card dresses up */
+function dayArt(d){ const md=String(d||'').slice(5), k={'01-01':'newyear','02-14':'valentine','07-04':'july4','10-31':'halloween','12-24':'xmas','12-25':'xmas'}[md]||(md.slice(0,2)==='11'&&new Date(d+'T12:00').getDay()===4&&Math.ceil(+md.slice(3)/7)===4?'thanks':''); return k&&PXW['cart_'+k]?k:''; }
+const _cartOfD=cartOf;
+cartOf=function(c){ const k=c&&c.kind==='checkin'&&dayArt(c.d); return k||_cartOfD(c); };
 
 /* the old card's name, the new card: every sheet that shows one gets this */
 btCard=function(c,i,x,B){ return pcHtml(pcOf(c)); };
@@ -19694,11 +19721,11 @@ btCard=function(c,i,x,B){ return pcHtml(pcOf(c)); };
 CAMP.kit.card=async function(o,done){ const w=document.createElement('div'); w.style.width=48*CAMP.kit.S+'px'; w.style.height=66*CAMP.kit.S+'px'; w.innerHTML=pcHtml({l:o.l, p:o.p, t:o.suit, art:o.art, pair:o.pair, done, tier:o.tier, rar:o.rar}); return w; };
 
 /* ---------- in the fight ---------- */
-f3Card=function(c,B,d){ const w=document.createElement('div'); w.className='c4'; const n=Math.round((c.dmg+((typeof F3!=='undefined'&&F3&&!B.turned&&B.P3?grNow():{})[c.area]||0))*p3Fade(c,d)), I=B.intent;
+f3Card=function(c,B,d){ const w=document.createElement('div'); w.className='c4'; const n=Math.round((c.dmg+(B.P3?grAdd(B.turned?((B.n3||{})[TODAY]||{}).gr:grNow(),c):0))*p3Fade(c,d)), I=B.intent;
   w.innerHTML=pcHtml(pcOf(c,{p:n, old:p3Fade(c,d)<1, sb:c.sb||0, src:undefined})); w.dataset.key=c.key; w.dataset.p=n; w.setAttribute('role','button'); w.setAttribute('aria-label',`${c.l}, ${T3N[c.t3]}, ${n}${I&&f3Stops(I,c,d)?', stops his move':''}`);
-  let tm=0; const off=()=>{ clearTimeout(tm); tm=0; }; w.addEventListener('pointerdown',()=>{ off(); tm=setTimeout(()=>{ w._held=1; pcZoom(c,B,n); },420); }); for (const e of ['pointerup','pointercancel','pointerleave','pointermove']) w.addEventListener(e,ev=>{ if (e!=='pointermove'||Math.hypot(ev.movementX||0,ev.movementY||0)>6) off(); }); w.addEventListener('click',e=>{ if (w._held){ w._held=0; e.stopImmediatePropagation(); e.preventDefault(); } },true); w.addEventListener('contextmenu',e=>e.preventDefault()); return w; };
+  let tm=0; const off=()=>{ clearTimeout(tm); tm=0; }; w.addEventListener('pointerdown',()=>{ w._held=0; off(); tm=setTimeout(()=>{ w._held=1; pcZoom(c,B,n); },420); }); for (const e of ['pointerup','pointercancel','pointerleave','pointermove']) w.addEventListener(e,ev=>{ if (e!=='pointermove'||Math.hypot(ev.movementX||0,ev.movementY||0)>6) off(); }); w.addEventListener('click',e=>{ if (w._held){ w._held=0; e.stopImmediatePropagation(); e.preventDefault(); } },true); w.addEventListener('contextmenu',e=>e.preventDefault()); return w; };
 /* hold a card: big, with what it does in words */
-function pcZoom(c,B,n){ document.getElementById('pcz')?.remove(); const t=c.t3||c3Type(c), I=B&&B.intent, gr=(typeof grNow==='function'?grNow():{})[c.area]||0, L=[]; try { hapHit('light'); } catch(e){}
+function pcZoom(c,B,n){ document.getElementById('pcz')?.remove(); const t=c.t3||c3Type(c), I=B&&B.intent, gr=B&&B.P3?grAdd(B.turned?((B.n3||{})[TODAY]||{}).gr:grNow(),{...c,t3:t}):0, L=[]; try { hapHit('light'); } catch(e){}
   L.push(`${PC_AREA[t]} card${T3PAIR[t]?`. Play it with a ${PC_AREA[T3PAIR[t]]} card and the whole hand multiplies.`:'.'}`); if (I&&f3Stops(I,c,TODAY)) L.push('Stops his move tonight.'); if (p3Fade(c,TODAY)<1) L.push('Three days old, so it counts half.'); if ((c.sb||0)>(c.ev||0)) L.push(`+${c.sb-(c.ev||0)} from your ${st5Name(c.st)}.`); if (c.ev) L.push(`+${c.ev} for ${c.ev===1?'its star':'its '+c.ev+' stars'}.`); if (gr) L.push(`+${gr} from what you wear and your class.`);
   const u=(()=>{ try { return cardUses(c); } catch(e){ return 0; } })(); if (u>1){ const nx=[7,21,66].find(n=>n>u); L.push(`Done ${u} times.${nx?` ${nx-u} more for its next star.`:' Mastered.'}`); }
   const m=document.createElement('div'); m.id='pcz'; m.setAttribute('role','dialog'); m.setAttribute('aria-label',c.l); m.innerHTML=`<div class="pcz-c">${pcHtml(pcOf(c,{p:n!=null?n:Math.round(c.dmg)}))}</div><div class="pcz-t"><b>${esc(String(c.l||'').replace(/^⚔\s*/,''))}</b><small>${c.d===TODAY?'Today':c.d?esc(nice(c.d)):''}</small>${L.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`; m.onclick=()=>m.remove(); document.body.appendChild(m); }
@@ -19716,17 +19743,17 @@ function f3Foe(mode){ const f=F3&&F3.el&&F3.el.querySelector('.foe-in'); if (!f)
   if (mode==='atk'){ f.dataset.lock='1'; f.innerHTML=PXW[sp+'_attack']?pxSheet(sp+'_attack','bt-bs',1):btBoss(B); f.classList.remove('hit5','atk5'); void f.offsetWidth; f.classList.add('atk5'); return; }
   if (mode==='dead'){ f.dataset.lock='1'; f.innerHTML=btBoss({...B,dead:true}); } }
 /* each card leaves the table and hits him; then the total; then his turn */
-async function f3Strike(s){ const el=F3.el, B=F3.B, box=el.querySelector('.f3s').getBoundingClientRect(), k=box.width/390||1, ch=el.querySelector('.ch b'), chI=el.querySelector('.ch'), mu=el.querySelector('.mu'); let run=0, ix=0; ch.textContent='0'; mu.querySelector('b').textContent='1'; el.classList.add('striking');
+async function f3Strike(s){ const el=F3.el, B=F3.B, cl=F3.cl, gone=()=>!F3||F3.el!==el, box=el.querySelector('.f3s').getBoundingClientRect(), k=box.width/390||1, ch=el.querySelector('.ch b'), chI=el.querySelector('.ch'), mu=el.querySelector('.mu'); let run=0, ix=0; ch.textContent='0'; mu.querySelector('b').textContent='1'; el.classList.add('striking');
   for (const sl of el.querySelectorAll('.sl')){ const c=sl.querySelector('.c4'); if (!c) continue; const v=s.nums?s.nums[ix++]:+c.dataset.p, r=c.getBoundingClientRect(), x0=(r.left-box.left)/k, y0=(r.top-box.top)/k, col=getComputedStyle(c.querySelector('.pc')).getPropertyValue('--t')||'#ffd36b';
-    if (c.animate){ const a=c.animate([{transform:'none'},{transform:'translateY(14px) scale(.96)',offset:.25},{transform:`translate(${255-x0-r.width/k/2}px,${200-y0}px) scale(.42) rotate(10deg)`}],{duration:300,easing:'cubic-bezier(.5,0,.9,.6)'}); await a.finished.catch(()=>{}); } c.style.opacity=.25;
-    run+=v; ch.textContent=run; chI.classList.remove('kick'); void chI.offsetWidth; chI.classList.add('kick'); f3Pop(v?`+${v}`:'0',215+ix*18,205-ix*16,v?'':'nil'); f3Burst(255,240,col.trim(),v>=12?16:9); f3Foe('hit'); try { hapHit('light'); SFX.play('hit'); } catch(e){} await f3Wait(130); }
-  ch.textContent=s.base; if (s.mult>1||F3.cl){ mu.querySelector('b').textContent=s.mult; el.querySelector('.lnk').classList.add('fire'); mu.classList.remove('kick'); void mu.offsetWidth; mu.classList.add('kick','big5'); f3Pop(`×${s.mult}`,150,300,'mult'); try { SFX.play('tick'); } catch(e){} await f3Wait(420); }
+    if (c.animate){ const a=c.animate([{transform:'none'},{transform:'translateY(14px) scale(.96)',offset:.25},{transform:`translate(${255-x0-r.width/k/2}px,${200-y0}px) scale(.42) rotate(10deg)`}],{duration:300,easing:'cubic-bezier(.5,0,.9,.6)'}); await a.finished.catch(()=>{}); if (gone()) return; } c.style.opacity=.25;
+    run+=v; ch.textContent=run; chI.classList.remove('kick'); void chI.offsetWidth; chI.classList.add('kick'); f3Pop(v?`+${v}`:'0',215+ix*18,205-ix*16,v?'':'nil'); f3Burst(255,240,col.trim(),v>=12?16:9); f3Foe('hit'); try { hapHit('light'); SFX.play('hit'); } catch(e){} await f3Wait(130); if (gone()) return; }
+  ch.textContent=s.base; if (s.mult>1||cl){ mu.querySelector('b').textContent=s.mult; el.querySelector('.lnk').classList.add('fire'); mu.classList.remove('kick'); void mu.offsetWidth; mu.classList.add('kick','big5'); f3Pop(`×${s.mult}`,150,300,'mult'); try { SFX.play('tick'); } catch(e){} await f3Wait(420); if (gone()) return; }
   const left=Math.max(0,B.hp-s.dmg); el.querySelector('.hpre').style.width='0%'; el.querySelector('.hdm').style.opacity=0; el.querySelector('.hn').style.width=(left/B.max*100)+'%'; el.querySelector('.hp4 .v').textContent=Math.round(left);
-  el.classList.add('quake'); f3Foe('hit'); f3Pop('−'+s.dmg,240,190,'big'); f3Burst(255,230,'#ffb22e',22); try { SFX.play('boom'); hapHit(left<=0?'kill':'hit'); } catch(e){} await f3Wait(620); el.classList.remove('quake');
-  if (left<=0){ f3Foe('dead'); await f3Wait(900); return; }
+  el.classList.add('quake'); f3Foe('hit'); f3Pop('−'+s.dmg,240,190,'big'); f3Burst(255,230,'#ffb22e',22); try { SFX.play('boom'); hapHit(left<=0?'kill':'hit'); } catch(e){} await f3Wait(620); if (gone()) return; el.classList.remove('quake');
+  if (left<=0){ f3Foe('dead'); await f3Wait(900); if (gone()) return; return; }
   /* his turn: you see the move land, or you see it fail */
-  const I=B.intent; if (!I||I.k==='open'||I.k==='idle') return; const bub=el.querySelector('.int'); if (s.stop){ bub?.classList.add('break'); f3Pop(`${I.n||'MOVE'} STOPPED`,195,150,'stop'); try { SFX.play('fanfare'); } catch(e){} await f3Wait(800); return; }
-  f3Foe('atk'); await f3Wait(330); el.classList.add('quake'); el.querySelector(".me5")?.classList.add('ow'); const heal=I.k==='heal'||I.k==='flood'; f3Pop(heal?`HEALS ${I.v} TONIGHT`:I.n||'BLOCK',195,150,heal?'heal':'bad'); try { hapHit('hit'); } catch(e){} await f3Wait(850); el.classList.remove('quake'); }
+  const I=B.intent; if (!I||I.k==='open'||I.k==='idle') return; const bub=el.querySelector('.int'); if (s.stop){ bub?.classList.add('break'); f3Pop(`${I.n||'MOVE'} STOPPED`,195,150,'stop'); try { SFX.play('fanfare'); } catch(e){} await f3Wait(800); if (gone()) return; return; }
+  f3Foe('atk'); await f3Wait(330); if (gone()) return; el.classList.add('quake'); el.querySelector(".me5")?.classList.add('ow'); const heal=I.k==='heal'||I.k==='flood'; f3Pop(heal?`HEALS ${I.v} TONIGHT`:I.n||'BLOCK',195,150,heal?'heal':'bad'); try { hapHit('hit'); } catch(e){} await f3Wait(850); if (gone()) return; el.classList.remove('quake'); }
 /* a card slides from where it was to where it goes */
 function f3Slide(w,from){ if (f3Calm()||!w.animate) return; const a=w.getBoundingClientRect(), box=F3.el.querySelector('.f3s').getBoundingClientRect(), k=box.width/390||1; w.animate([{transform:`translate(${(from.left-a.left)/k}px,${(from.top-a.top)/k}px) scale(${from.width/a.width||1})`},{transform:'translate(0,-6px) scale(1.04)',offset:.8},{transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.3,1)'}); }
 /* under a finished night: what you won, or what is left and what tomorrow brings. Never an empty table */
@@ -19736,6 +19763,11 @@ function f3After(B,hand){ const chest=(()=>{ try { return chestsWaiting().length
   if (!hand.length) return `<div class="ban4 stay aft"><b>NO CARDS YET</b><span>${B.fin?'Every goal you hit is a card.':'Do one real thing and log it. That’s your first card.'}</span><button class="btn" onclick="fightEnd();${B.fin?"go('quarter')":'openQuick()'}">${B.fin?'SEE MY GOALS':'LOG SOMETHING'}</button></div>`; return ''; }
 /* anything else that comes as a card (loot, clothes, a level): the same frame, with its own art and a line of text */
 rwCard=function(r,art,name,txt,plate,cls){ const L='CREL'[r]; return `<span class="pc rwk r-${L} ${cls||''}" style="--t:${['#8a90a2','#4a94e0','#a452ea','#f0b02c'][r]}"><span class="pc-a">${art}</span><span class="pc-n"><b>${esc(name)}</b></span><span class="rwk-d">${txt!=null?txt:''}</span>${plate?`<i class="rwk-p">${plate}</i>`:''}</span>`; };
+/* once a card is on the table, the ones that would multiply with it light up */
+const _f3RenderP=f3Render;
+f3Render=function(){ _f3RenderP(); if (!F3||!F3.el||F3.el.classList.contains('champ')) return; try { const B=F3.B, S1=f3Cards(F3.sel), [rl,cx]=f3Rl(B), m0=S1.length?p3Score(S1,TODAY,B.intent,rl,cx).mult:0; F3.el.querySelectorAll('.hand .c4').forEach(w=>{ const c=B.cards.find(x=>x.key===w.dataset.key); w.classList.toggle('pr', !!c&&S1.length>0&&S1.length<3&&p3Score([...S1,c],TODAY,B.intent,rl,cx).mult>m0); }); } catch(e){} };
+/* the tab you tap hops */
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.nav5 button'); if (!b) return; const t=b.dataset.tab; requestAnimationFrame(()=>{ const i=document.querySelector(`.nav5 button[data-tab="${t}"] img`); if (i&&i.animate&&!f3Calm()) i.animate([{transform:'none'},{transform:'translateY(-9px) scale(1.12,.94)',offset:.35},{transform:'translateY(0) scale(.94,1.08)',offset:.7},{transform:'none'}],{duration:320,easing:'steps(8)'}); }); });
 /* ===================== b453: every goal shows its card. On each goals page, right where you set them: the card a finished goal deals,
    whose fight it goes to, and what it does to him. The numbers are the real ones from the fight; nothing here changes them. ===================== */
 function stakeOf(v){ const B=(()=>{ try { return wkBoss(); } catch(e){ return {none:1}; } })();
@@ -19743,8 +19775,8 @@ function stakeOf(v){ const B=(()=>{ try { return wkBoss(); } catch(e){ return {n
     return {c:{l:q?q5Short(q.text,30):'Weekly goal', kind:'weekly', area:q?q.area:'MIND', dmg:RULES.weeklyP}, foe:B.none?'':B.k, n, of:Q.length||3, t:q?'Finish one, get this card.':'Set a goal, get a card.', s:B.none||!q5On(THIS_WEEK)?'It plays in this week’s fight.':`And one of ${vilShort(B)}’s shields breaks. Each one takes ${Math.round(RULES.shieldPct*100)}% off your hits.`}; }
   if (v==='quarter'){ const SB=seasonBoss(THIS_Q), K=(S.quarters?.[THIS_Q]?.objectives||[]).flatMap(o=>(o.krs||[]).filter(k=>+k.target>0).map(k=>({k,o}))), x=K.find(x=>!krHit(x.k))||K[0], P=sqOn(THIS_Q)?sqPowers(THIS_Q):[], p=P.find(p=>!p.down);
     return {c:{l:x?x.k.text||x.o.title:'Season goal', kind:'goal', area:x?areaOfTrack(x.o.track):'MIND', dmg:RULES.finP, rar:'E'}, foe:sbKey(THIS_Q), n:K.filter(x=>krHit(x.k)).length, of:K.length||4, t:x?'Hit one, get this card for the last week.':'Set a goal, get a card for the last week.', s:p?`And ${vNoThe(SB.n)} loses a power: ${p.n}.`:P.length?`${vNoThe(SB.n)} has no powers left.`:`It’s played against ${SB.n.replace(/^The /,'the ')}.`}; }
-  if (v==='year'){ const Y=yearBoss(), K=((S.years||{})[Y.y]?.objectives||[]).flatMap(o=>(o.krs||[]).filter(k=>+k.target>0).map(k=>({k,o}))), x=K.find(x=>!krHit(x.k))||K[0], me=+Y.y>=2027;
-    return {c:{l:x?x.k.text||x.o.title:'Year goal', kind:'goal', area:x?areaOfTrack(x.o.track):'MIND', dmg:RULES.finP, rar:'L'}, foe:'oldyear', n:K.filter(x=>krHit(x.k)).length, of:K.length||3, t:x?'Hit one, get this card for December.':'Set a goal, get a card for December.', s:me?'And the last boss, you from last year, starts 8% weaker.':'It’s played against the Old Year, the last boss.'}; }
+  if (v==='year'){ const Y=yearBoss(), K=((S.years||{})[Y.y]?.objectives||[]).flatMap(o=>(o.krs||[]).filter(k=>+k.target>0).map(k=>({k,o}))), x=K.find(x=>!krHit(x.k))||K[0], me=+Y.y>=2027&&(()=>{ try { const x=champSplit(Y.y); return !!(x&&x.full); } catch(e){ return false; } })();
+    return {c:{l:x?x.k.text||x.o.title:'Year goal', kind:'goal', area:x?areaOfTrack(x.o.track):'MIND', dmg:RULES.finP, rar:'L'}, foe:'oldyear', n:K.filter(x=>krHit(x.k)).length, of:K.length||3, t:me?(x?'Hit one, and December gets easier.':'Set a goal, and December gets easier.'):x?'Hit one, get this card for December.':'Set a goal, get a card for December.', s:me?'The last boss is you from last year. Each year goal you hit takes 8% off his health.':'It’s played against the Old Year, the last boss.'}; }
   if (v==='vision'){ const M=(S.vision?.milestones||[]), y=yearOf(), L=M.filter(m=>String(m.year||m.y||'')===String(y)), x=L.find(m=>!m.done)||L[0];
     return {c:{l:x?x.text:'Milestone', kind:'goal', area:'MIND', dmg:RULES.finP, rar:'L', evoT:4}, foe:'oldyear', n:L.filter(m=>m.done).length, of:L.length||1, t:x?'Reach one, get this card for December.':'Set a milestone, get a card for December.', s:'Five years, five last bosses. Each milestone goes with you.'}; }
   return null; }

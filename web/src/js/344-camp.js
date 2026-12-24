@@ -6,6 +6,7 @@ function placeOf(v){ if (v==='today'||GOALS.some(([k])=>k===v)) return 'today'; 
 try { Object.assign(PXW,(window.PXP||{}).w||{}); window.PXK=Object.assign(window.PXK||{},(window.PXP||{}).k||{}); } catch(e){}   /* b453: art/pxp.js */
 try { for (const [k,v] of Object.entries(window.PXC||{})) if (k.startsWith('cart_') && !PXW[k]) PXW[k]={src:v}; } catch(e){}
 const _cartOf0=cartOf;
+let cartOfOld=c=>cartOf(c);   /* weeks from before the nightly turn judged a card by its picture: they keep the picture rules they had (set in 356) */
 cartOf=function(c){ const l=String(c&&c.l||''); if (/\b(run|jog)/i.test(l)) return PXW.cart_run?'run':_cartOf0(c); if (/yoga/i.test(l)) return PXW.cart_yoga?'yoga':_cartOf0(c); if (/\bread|\bbook\b/i.test(l)) return PXW.cart_read?'read':_cartOf0(c);
   if (/budget|ledger|no.spend/i.test(l)) return PXW.cart_budget?'budget':_cartOf0(c); if (/\bcall\b|\bmom\b|\bdad\b|family/i.test(l)&&!/cold/i.test(l)) return PXW.cart_call?'call':_cartOf0(c); if (/outreach|cold call|pitch/i.test(l)) return PXW.cart_outreach?'outreach':_cartOf0(c); return _cartOf0(c); };
 /* the wooden bar: same five places on every page */

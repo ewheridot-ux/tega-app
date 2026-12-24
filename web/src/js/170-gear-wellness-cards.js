@@ -70,7 +70,7 @@ function gearPanel(){ gSeed(); const G=GR_(), best=grBest(), bon=Object.entries(
   const bag=G.bag.filter(it=>!Object.values(G.worn).includes(it.id)).sort((a,b)=>b.r-a.r);
   return `<section class="wr sec"><div class="q5-h"><b>CLOTHES</b><span>your best piece for each area counts</span></div><div class="wr-g">${GEAR_SLOTS.map(slot).join('')}</div>
     <div class="wr-t"><small>IN EVERY FIGHT</small>${bon.length?bon.map(([a,it])=>`<span><b>+${RULES.gearP[it.r]}</b> ${esc(areaOf(a).n)} cards</span>`).join(''):'<p>Put something on. Each piece makes its area’s cards hit harder.</p>'}</div></section>
-  <section class="wr sec"><div class="q5-h"><b>YOUR BAG</b><span>${G.shards} scrap${G.shards===1?'':'s'}</span></div>
+  ${S.fresh?`<button class="btn ghost sec" style="width:100%" onclick="setupLook()">CHANGE YOUR LOOK</button>`:''}<section class="wr sec"><div class="q5-h"><b>YOUR BAG</b><span>${G.shards} scrap${G.shards===1?'':'s'}</span></div>
   <div class="wr-b" id="gr-bag">${bag.map(it=>`<button class="gr-b wr-i r${GEAR_R[it.r].l}" data-s="${it.s}" onclick="gItemOpen('${it.id}')" aria-label="${esc(grName(it))}, ${GEAR_R[it.r].n}">${gIcon(it)}<b class="num">+${RULES.gearP[it.r]}</b></button>`).join('')||'<p>Clothes drop from chests. Beat villains and level up for chests.</p>'}</div>
   ${ch?`<button class="btn wr-c" onclick="chestNext()">${pxImg('chest_L','gr-si')} OPEN ${ch} CHEST${ch===1?'':'S'}</button>`:''}</section>`; }
 
@@ -111,9 +111,10 @@ function wlHud(){ const H=wlHP(), seg=Math.round(H.v/10), g=wlGentle();
    Every effect is fixed into a play's x when you play it, so past fights never change. ===================== */
 const KW={gym:['COMBO','+10% per|gym in a row'],bench:['CRIT+','+15% crit'],post:['CRIT+','+15% crit'],paid:['CRIT+','+15% crit'],booking:['CRIT+','+15% crit'],
   hangout:['ALLY','a friend hits|+20%'],stretch:['GUARD','no boss heal|tomorrow'],lesson:['SCOUT','next card|+20%'],counter:['COUNTER','×2 vs|its boss']};   /* rules stay ≤ 2 short lines so they fit the card's text box */
-function cardKw(c){ if (!c) return null; const k=c.kind==='counter'?'counter':cartOf(c)==='stretch'?'stretch':c.kind; return KW[k]?[...KW[k],k]:null; }
+function cardKw(c){ if (!c) return null; const k=c.kind==='counter'?'counter':cartOfOld(c)==='stretch'?'stretch':c.kind; return KW[k]?[...KW[k],k]:null; }
 function mastKey(c){ return ['daily','main','side','weekly','win'].includes(c.kind)?c.kind+'|'+String(c.l||'').toLowerCase().slice(0,24):c.kind+'|'+c.area; }
-function mastMap(){ return rpgC('mast',()=>{ const ks=Object.keys(S.days).sort(), a=ks[0]||TODAY, M={}; for (const e of actionsIn(a,TODAY)) (M[mastKey(e)] ||= []).push(e.d); for (const k in M) M[k].sort(); return M; }); }
+function mastMap(){ return rpgC('mast',()=>{ const ks=Object.keys(S.days).sort(), a=ks[0]||TODAY, M={}; for (let m=a.slice(0,7); m<=TODAY.slice(0,7); m=addDays(m+'-28',7).slice(0,7)){ const x=m+'-01', y=addDays(addDays(m+'-28',7).slice(0,7)+'-01',-1); for (const e of actionsIn(x<a?a:x, y>TODAY?TODAY:y)) (M[mastKey(e)] ||= []).push(e.d); }   /* month by month: actionsIn only reads some kinds for the first and last month it is given */
+  for (const k in M) M[k].sort(); return M; }); }
 function cardUses(c){ const L=mastMap()[mastKey(c)]||[]; let n=0; for (const d of L){ if (d>c.d) break; n++; } return n; }
 function cardTier(c){ const u=cardUses(c); return u>=66?4:u>=21?3:u>=7?2:1; }
 const TIER_N=['','NEW','HABIT','ROUTINE','MASTERED'];

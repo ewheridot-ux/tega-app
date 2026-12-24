@@ -111,7 +111,7 @@ actions of its kind that week**.
 - Season boss: last week of the season; key results you hit hurt it. The Old Year: December 15 to January 14.
 
 ## Sunday and relics
-- Your deck grows by choice: on Sunday add a card, upgrade one, or retire one.
+- Your deck grows by choice: on Sunday add a card, upgrade one (+15%, at least 1 power, up to three times), or retire one.
 - Three relic slots, swapped on Sundays. Relics come from the season bosses, your class at rank II (or a yearly road picked before b453), and levels 5, 10 and 15. None are sold.
 
 ## What each reward is for
