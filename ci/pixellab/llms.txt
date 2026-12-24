@@ -8,7 +8,7 @@ This file is generated from the live API on every deploy, so the endpoint list i
 
 - **In a coding agent** (Claude Code, Cursor, Codex, Windsurf): connect the MCP server at `https://api.pixellab.ai/mcp`. It is hosted, so there is nothing to install. It authenticates with the same API token, and its tools are made for agents. The [setup page](https://www.pixellab.ai/mcp) has the steps for each client, and the [MCP tool guide](https://api.pixellab.ai/mcp/docs) documents every tool and parameter.
 - **In code you are writing** (an app, a script, a game backend): call the REST API at `https://api.pixellab.ai/v2`. Send `Authorization: Bearer YOUR_API_TOKEN` on every request. Some endpoints answer with the result; others are asynchronous and return a job id that you poll until the result is ready. Each endpoint's response schema says which.
-- Take parameters and enum values from the [OpenAPI spec](https://api.pixellab.ai/v2/openapi.json) rather than guessing them. Each endpoint below links its own reference.
+- Take parameters and enum values from the [OpenAPI spec](https://api.pixellab.ai/v2/openapi.json) rather than guessing them. Its paths, like the ones below, are relative to `https://api.pixellab.ai/v2`. Each endpoint below links its own reference.
 - Generations spend the account's generations or credits. Ask the user before running a large batch.
 
 ## API reference
@@ -194,6 +194,7 @@ Grouped exactly as the [interactive docs](https://api.pixellab.ai/v2/docs) group
 - [`GET /tilesets/{tileset_id}`](https://api.pixellab.ai/v2/redoc#operation/get_tileset_tilesets__tileset_id__get): Get generated tileset by ID
 - [`DELETE /tilesets/{tileset_id}`](https://api.pixellab.ai/v2/redoc#operation/delete_topdown_tileset_tilesets__tileset_id__delete): Delete a top-down tileset
 - [`PATCH /tilesets/{tileset_id}`](https://api.pixellab.ai/v2/redoc#operation/patch_tileset_tilesets__tileset_id__patch): Rename a tileset
+- [`PATCH /tilesets/{tileset_id}/shape`](https://api.pixellab.ai/v2/redoc#operation/change_tileset_shape_tilesets__tileset_id__shape_patch): Change a crisp tileset's shape
 - [`POST /tilesets/import`](https://api.pixellab.ai/v2/redoc#operation/import_tileset_tilesets_import_post): Import your own tileset (free)
 - [`POST /tilesets-sidescroller`](https://api.pixellab.ai/v2/redoc#operation/generate_tileset_sidescroller_tilesets_sidescroller_post): Create a sidescroller tileset · alias of /create-tileset-sidescroller
 - [`GET /tilesets-sidescroller`](https://api.pixellab.ai/v2/redoc#operation/list_sidescroller_tilesets_tilesets_sidescroller_get): List your sidescroller tilesets
@@ -212,6 +213,7 @@ Grouped exactly as the [interactive docs](https://api.pixellab.ai/v2/docs) group
 - [`GET /isometric-tiles/{tile_id}`](https://api.pixellab.ai/v2/redoc#operation/get_isometric_tile_isometric_tiles__tile_id__get): Get generated isometric tile by ID
 - [`DELETE /isometric-tiles/{tile_id}`](https://api.pixellab.ai/v2/redoc#operation/delete_isometric_tile_isometric_tiles__tile_id__delete): Delete an isometric tile
 - [`GET /isometric-tiles`](https://api.pixellab.ai/v2/redoc#operation/list_isometric_tiles_isometric_tiles_get): List user's isometric tiles
+- [`POST /create-texture`](https://api.pixellab.ai/v2/redoc#operation/create_texture_create_texture_post): Create texture
 
 #### Map Objects
 
@@ -228,6 +230,13 @@ Grouped exactly as the [interactive docs](https://api.pixellab.ai/v2/docs) group
 - [`DELETE /rooms/{room_id}`](https://api.pixellab.ai/v2/redoc#operation/delete_room_rooms__room_id__delete): Delete room
 - [`GET /rooms/{room_id}/pack.zip`](https://api.pixellab.ai/v2/redoc#operation/room_pack_zip_rooms__room_id__pack_zip_get): Download a room pack
 - [`GET /rooms/{room_id}/kit.zip`](https://api.pixellab.ai/v2/redoc#operation/room_kit_zip_rooms__room_id__kit_zip_get): Download a room's building kit
+
+#### Parallax Backgrounds
+
+- [`POST /create-parallax-background`](https://api.pixellab.ai/v2/redoc#operation/create_parallax_background_create_parallax_background_post): Create parallax background
+- [`GET /parallax-backgrounds`](https://api.pixellab.ai/v2/redoc#operation/list_parallax_backgrounds_parallax_backgrounds_get): List parallax backgrounds
+- [`GET /parallax-backgrounds/{background_id}`](https://api.pixellab.ai/v2/redoc#operation/get_parallax_background_parallax_backgrounds__background_id__get): Get parallax background
+- [`DELETE /parallax-backgrounds/{background_id}`](https://api.pixellab.ai/v2/redoc#operation/delete_parallax_background_parallax_backgrounds__background_id__delete): Delete parallax background
 
 ### Interface & dialogue
 
