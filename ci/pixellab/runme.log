@@ -1,5 +1,4 @@
 keys: ['me_look', 'me_side', 'me_stretch', 'me_walk', 'me_work']
-locked idle 5 (64, 64)
-locked wave 5 (64, 64)
-locked cheer 5 (64, 64)
-locked sit 7 (64, 64)
+locked atk 9 (64, 64)
+locked atk2 9 (64, 64)
+locked idle2 7 (64, 64)
