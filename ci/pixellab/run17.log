@@ -1,4 +1,13 @@
-edit cx_fs 1 (96, 96) left before 61.64999999997008
-edit ch_locs2 1 (96, 96) left before 61.64999999997008
-edit ch_braids2 1 (96, 96) left before 61.64999999997008
-left after 58.64999999997008
+anim cz_m_titan_throw 9 (88, 88) left before 58.64999999997008
+anim cz_m_maker_throw 9 (88, 88) left before 58.599999999969896
+anim cz_m_sage_throw 9 (88, 88) left before 58.54999999997017
+anim cz_m_star_throw 9 (88, 88) left before 58.49999999996999
+anim cz_m_monk_throw 9 (88, 88) left before 58.449999999969805
+anim cz_m_tycoon_throw 9 (88, 88) left before 53.39999999997008
+anim cz_f_titan_throw 9 (88, 88) left before 53.349999999969896
+anim cz_f_maker_throw 9 (88, 88) left before 53.29999999997017
+anim cz_f_sage_throw 9 (88, 88) left before 53.24999999996999
+anim cz_f_star_throw 9 (88, 88) left before 53.199999999969805
+anim cz_f_monk_throw 9 (88, 88) left before 48.14999999997008
+anim cz_f_tycoon_throw 9 (88, 88) left before 48.099999999969896
+left after 46.04999999997017
