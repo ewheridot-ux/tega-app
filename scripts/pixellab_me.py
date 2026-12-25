@@ -113,6 +113,21 @@ if 'hero2-anims' in MODE:
             'reference_images': [{'image': b64(f0), 'size': {'width': 128, 'height': 128}, 'usage_description': 'The man, his face, glasses, hair, skin, outfit and drawing style'}]})
         if ims: strip(f'hero2_{k}_stand', ims); log('locked', k, 'stand', len(ims), ims[0].size, 'was', bal, 'now', left())
     os.remove(mejs); sys.exit(0)
+# ---- stage 3: the calm version of each outfit: walking, standing, stretching, working
+if 'hero2-calm' in MODE:
+    ns = {'__name__': 'seedlib'}; exec(open('scripts/seed.py').read().split('cmd = sys.argv')[0], ns); S3 = Image.open(io.BytesIO(base64.b64decode(ns['open_sealed']('ci/private/in_hero2st.bin').split(',', 1)[1]))).convert('RGBA')
+    for k in 'bac':
+        f0 = S3.crop(('abc'.index(k) * 64, 0, 'abc'.index(k) * 64 + 64, 64)); cloth = {'a': 'jacket', 'b': 'long scarf', 'c': 'long coat'}[k]
+        for nm, fc, act in [('walk', 8, f'side view, walks to the right with a confident stride, arms swinging, {cloth} moving with each step, seamless walk cycle in place'), ('look', 8, f'stands still, breathes slowly, chest and shoulders rise a little, {cloth} moves gently in the wind, feet planted, seamless loop'), ('stretch', 10, 'stands and stretches both arms high above his head, then lowers them and stands relaxed again'), ('work', 8, 'stands and works with both hands in front of him at waist height, hands moving, looking down at his work, seamless loop')]:
+            if k != 'b' and nm in ('stretch', 'work'): continue
+            bal = left()
+            if bal < 150: log('stopping, left', bal); break
+            ims = run({'first_frame': b64(f0), 'action': act, 'frame_count': fc, 'no_background': True, 'enhance_prompt': True})
+            if not ims: log('none', k, nm); continue
+            w, h = ims[0].size; sh = Image.new('RGBA', (w * len(ims), h))
+            for i, x in enumerate(ims): sh.paste(x, (i * w, 0))
+            lock(f'hero2_{k}_{nm}', sh); log('locked', k, nm, len(ims), ims[0].size, 'was', bal, 'now', left())
+    os.remove(mejs); sys.exit(0)
 src = 'me_walk' if 'me_walk' in d else sorted(k for k in d if k.startswith('me_'))[0]
 f0 = frames(src)[0]; pad = Image.new('RGBA', (64, 64)); pad.paste(f0, ((64 - f0.width) // 2, 64 - f0.height - 2), f0)
 for name, action in [('atk', 'side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing'), ('atk2', 'side view, facing right: swings the right arm forward in a strong overhand throw, then returns to standing'), ('idle2', 'standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop')]:
