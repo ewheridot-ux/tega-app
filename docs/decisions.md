@@ -4,6 +4,8 @@ Full history: docs/decisions-log.md. This page is the current state only. When o
 list every screen it touches (see "Where each rule shows up") and update them all in the same pass.
 
 
+**Dec 25, 5pm (the user: not addicting in an intricate way, too much fluff):** the extras round the fight are cut. The depth is the chain and the habits (`proto/chain/`).
+
 **Dec 25, 11am (the user: The Weekly Fight is better, round it out):** it is the base from here. Added days, dares, class powers, villain cards, last year's you as the last boss, and an ending.
 
 **Dec 25, 10:30am (the user: Take Back the Day is all over the place; inspiration is fine, copying is not):** The Weekly Fight is on trial (`proto/duel/`): one number for his move, three cards a night, hit / block / heal, partners double.
