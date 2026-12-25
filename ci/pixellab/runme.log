@@ -1,19 +1,19 @@
 keys: ['me_look', 'me_side', 'me_stretch', 'me_walk', 'me_work']
-Traceback (most recent call last):
-  File "/home/runner/work/tega-app/tega-app/scripts/pixellab_me.py", line 105, in <module>
-    bal = left()
-  File "/home/runner/work/tega-app/tega-app/scripts/pixellab_me.py", line 55, in left
-    def left(): return float(requests.get(B + '/balance', headers=H, timeout=60).json()['subscription']['generations'])
-                             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3/dist-packages/requests/api.py", line 73, in get
-    return request("get", url, params=params, **kwargs)
-  File "/usr/lib/python3/dist-packages/requests/api.py", line 59, in request
-    return session.request(method=method, url=url, **kwargs)
-           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 589, in request
-    resp = self.send(prep, **send_kwargs)
-  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 697, in send
-    adapter = self.get_adapter(url=request.url)
-  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 792, in get_adapter
-    raise InvalidSchema(f"No connection adapters were found for {url!r}")
-requests.exceptions.InvalidSchema: No connection adapters were found for '/*SEED:BEGIN*//balance'
+locked b idle 9 (128, 128) was 305.5999999999899 now 303.5499999999902
+locked b atk 11 (128, 128) was 303.5499999999902 now 300.49999999999
+locked b atk2 13 (128, 128) was 300.49999999999 now 297.4499999999898
+locked b hit 7 (128, 128) was 297.4499999999898 now 295.3999999999901
+locked b win 11 (128, 128) was 295.3999999999901 now 292.3499999999899
+locked b stand 16 (64, 64) was 292.3499999999899 now 282.3499999999899
+locked a idle 9 (128, 128) was 282.3499999999899 now 280.2999999999902
+locked a atk 11 (128, 128) was 280.2999999999902 now 277.24999999999
+locked a atk2 13 (128, 128) was 277.24999999999 now 274.1999999999898
+locked a hit 7 (128, 128) was 274.1999999999898 now 272.1499999999901
+locked a win 11 (128, 128) was 272.1499999999901 now 269.0999999999899
+locked a stand 16 (64, 64) was 269.0999999999899 now 259.0999999999899
+locked c idle 9 (128, 128) was 259.0999999999899 now 257.0499999999902
+locked c atk 11 (128, 128) was 257.0499999999902 now 253.99999999999
+locked c atk2 13 (128, 128) was 253.99999999999 now 250.9499999999898
+locked c hit 7 (128, 128) was 250.9499999999898 now 248.8999999999901
+locked c win 11 (128, 128) was 248.8999999999901 now 245.8499999999899
+locked c stand 16 (64, 64) was 245.8499999999899 now 235.8499999999899
