@@ -1,128 +1,22 @@
 [
  {
-  "id": "cx_f",
-  "kind": "edit",
-  "from": "cx_m#3",
-  "desc": "Turn this person into a friendly young woman with a slim everyday build: softer face with long eyelashes, slightly narrower shoulders and a natural waist, short cropped bright magenta hair. Same plain white long sleeve shirt, grey trousers and white sneakers, same relaxed standing pose, bright green skin, same size."
- },
- {
-  "id": "cx_m_titan",
-  "kind": "edit",
-  "from": "cx_m#3",
-  "desc": "Change only the clothes to a sporty outfit: open red zip hoodie with white stripes on the sleeves over a white t-shirt, black jogger pants, red and white sneakers, a whistle on a cord. Keep the slim everyday build, the bright green skin, the bright magenta hair, the kind face, the relaxed standing pose and the size exactly the same. No glasses."
- },
- {
-  "id": "cx_m_maker",
-  "kind": "edit",
-  "from": "cx_m#3",
-  "desc": "Change only the clothes to a craftsperson outfit: orange work apron with pockets over a brown rolled up shirt, dark brown trousers, sturdy boots, a small hammer on the belt. Keep the slim everyday build, the bright green skin, the bright magenta hair, the kind face, the relaxed standing pose and the size exactly the same. No glasses."
- },
- {
-  "id": "cx_m_sage",
-  "kind": "edit",
-  "from": "cx_m#3",
-  "desc": "Change only the clothes to a young scholar outfit: long dark blue coat with silver trim over a pale shirt, a light blue scarf, a book hanging on a strap at the side, dark trousers, boots. Keep the slim everyday build, the bright green skin, the bright magenta hair, the kind face, the relaxed standing pose and the size exactly the same. No glasses."
- },
- {
-  "id": "cx_m_star",
-  "kind": "edit",
-  "from": "cx_m#3",
-  "desc": "Change only the clothes to a stage performer outfit: short purple jacket with gold trim and gold buttons over a white shirt, black trousers with a gold stripe, shiny gold boots. Keep the slim everyday build, the bright green skin, the bright magenta hair, the kind face, the relaxed standing pose and the size exactly the same. No glasses."
- },
- {
-  "id": "cx_m_monk",
-  "kind": "edit",
-  "from": "cx_m#3",
-  "desc": "Change only the clothes to a calm wanderer outfit: loose cream wrap tunic with a wide violet sash, violet shawl over one shoulder, loose sand coloured trousers, simple sandals. Keep the slim everyday build, the bright green skin, the bright magenta hair, the kind face, the relaxed standing pose and the size exactly the same. No glasses."
- },
- {
-  "id": "cx_m_tycoon",
-  "kind": "edit",
-  "from": "cx_m#3",
-  "desc": "Change only the clothes to a dapper merchant outfit: teal waistcoat with gold buttons over a white shirt with rolled sleeves, a gold pocket watch chain, dark navy trousers, brown leather shoes, a small coin pouch. Keep the slim everyday build, the bright green skin, the bright magenta hair, the kind face, the relaxed standing pose and the size exactly the same. No glasses."
- },
- {
-  "id": "cx_f_titan",
+  "id": "cx_fs",
   "kind": "edit",
   "from": "cx_f#0",
-  "desc": "Change only the clothes to a sporty outfit: open red zip hoodie with white stripes on the sleeves over a white t-shirt, black jogger pants, red and white sneakers, a whistle on a cord. Keep the slim everyday build, the bright green skin, the bright magenta hair, the kind face, the relaxed standing pose and the size exactly the same. No glasses."
+  "desc": "Change only her hair to extremely short cropped bright magenta hair close to the skull like a buzz cut, with her ears and neck fully visible in bright green skin. Keep her face, long eyelashes, clothes, pose and size exactly the same."
  },
  {
-  "id": "cx_f_maker",
-  "kind": "edit",
-  "from": "cx_f#0",
-  "desc": "Change only the clothes to a craftsperson outfit: orange work apron with pockets over a brown rolled up shirt, dark brown trousers, sturdy boots, a small hammer on the belt. Keep the slim everyday build, the bright green skin, the bright magenta hair, the kind face, the relaxed standing pose and the size exactly the same. No glasses."
- },
- {
-  "id": "cx_f_sage",
-  "kind": "edit",
-  "from": "cx_f#0",
-  "desc": "Change only the clothes to a young scholar outfit: long dark blue coat with silver trim over a pale shirt, a light blue scarf, a book hanging on a strap at the side, dark trousers, boots. Keep the slim everyday build, the bright green skin, the bright magenta hair, the kind face, the relaxed standing pose and the size exactly the same. No glasses."
- },
- {
-  "id": "cx_f_star",
-  "kind": "edit",
-  "from": "cx_f#0",
-  "desc": "Change only the clothes to a stage performer outfit: short purple jacket with gold trim and gold buttons over a white shirt, black trousers with a gold stripe, shiny gold boots. Keep the slim everyday build, the bright green skin, the bright magenta hair, the kind face, the relaxed standing pose and the size exactly the same. No glasses."
- },
- {
-  "id": "cx_f_monk",
-  "kind": "edit",
-  "from": "cx_f#0",
-  "desc": "Change only the clothes to a calm wanderer outfit: loose cream wrap tunic with a wide violet sash, violet shawl over one shoulder, loose sand coloured trousers, simple sandals. Keep the slim everyday build, the bright green skin, the bright magenta hair, the kind face, the relaxed standing pose and the size exactly the same. No glasses."
- },
- {
-  "id": "cx_f_tycoon",
-  "kind": "edit",
-  "from": "cx_f#0",
-  "desc": "Change only the clothes to a dapper merchant outfit: teal waistcoat with gold buttons over a white shirt with rolled sleeves, a gold pocket watch chain, dark navy trousers, brown leather shoes, a small coin pouch. Keep the slim everyday build, the bright green skin, the bright magenta hair, the kind face, the relaxed standing pose and the size exactly the same. No glasses."
- },
- {
-  "id": "ch_afro",
+  "id": "ch_locs2",
   "kind": "edit",
   "from": "cx_m#3",
-  "desc": "Change only the hairstyle to a big round afro, all in bright magenta. Keep the face, the bright green skin, the clothes, the pose and the size exactly the same."
+  "seed": 7,
+  "desc": "Change only the hairstyle to thick smooth dreadlocks down to the shoulders, each lock a solid clean bright magenta strand with a thin dark outline, no dithering, no dots. Keep the face, bright green skin, clothes, pose and size exactly the same."
  },
  {
-  "id": "ch_locs",
+  "id": "ch_braids2",
   "kind": "edit",
   "from": "cx_m#3",
-  "desc": "Change only the hairstyle to shoulder length thick dreadlocks, all in bright magenta. Keep the face, the bright green skin, the clothes, the pose and the size exactly the same."
- },
- {
-  "id": "ch_curly",
-  "kind": "edit",
-  "from": "cx_m#3",
-  "desc": "Change only the hairstyle to a full mop of loose curls down to the neck, all in bright magenta. Keep the face, the bright green skin, the clothes, the pose and the size exactly the same."
- },
- {
-  "id": "ch_long",
-  "kind": "edit",
-  "from": "cx_m#3",
-  "desc": "Change only the hairstyle to long straight hair falling down behind the back, all in bright magenta. Keep the face, the bright green skin, the clothes, the pose and the size exactly the same."
- },
- {
-  "id": "ch_bun",
-  "kind": "edit",
-  "from": "cx_m#3",
-  "desc": "Change only the hairstyle to a round bun on top of the head, all in bright magenta. Keep the face, the bright green skin, the clothes, the pose and the size exactly the same."
- },
- {
-  "id": "ch_pony",
-  "kind": "edit",
-  "from": "cx_m#3",
-  "desc": "Change only the hairstyle to a high ponytail swinging behind the head, all in bright magenta. Keep the face, the bright green skin, the clothes, the pose and the size exactly the same."
- },
- {
-  "id": "ch_bob",
-  "kind": "edit",
-  "from": "cx_m#3",
-  "desc": "Change only the hairstyle to a chin length bob with a fringe, all in bright magenta. Keep the face, the bright green skin, the clothes, the pose and the size exactly the same."
- },
- {
-  "id": "ch_braids",
-  "kind": "edit",
-  "from": "cx_m#3",
-  "desc": "Change only the hairstyle to two long braids hanging down in front of the shoulders, all in bright magenta. Keep the face, the bright green skin, the clothes, the pose and the size exactly the same."
+  "seed": 9,
+  "desc": "Change only the hairstyle to two thick smooth braids falling over the shoulders in front, solid bright magenta with a thin dark outline, no dithering, no dots. Keep the face, bright green skin, clothes, pose and size exactly the same."
  }
 ]
