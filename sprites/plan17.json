@@ -1,23 +1,14 @@
 [
  {
-  "id": "dx_m0",
-  "kind": "new",
-  "w": 64,
-  "seed": 11,
-  "desc": "Cute chibi adventure RPG hero, a friendly young man, big round head about a third of his height, large bright expressive eyes, small warm smile, short neat hair, slim small body, standing upright and relaxed, three quarter view facing right, arms loose at his sides. All skin (face, ears, neck, hands) is pure bright green like a chroma key, all hair and eyebrows pure bright magenta. Plain white t-shirt, plain grey trousers, white shoes. Full body, clean crisp pixel clusters, dark outline, soft shading, high quality 32-bit era pixel art character sprite."
+  "id": "dx_mb",
+  "kind": "edit",
+  "from": "dx_m0#0",
+  "desc": "Remove all the hair so he is completely bald: a smooth round bright green head, keep his ears and bright magenta eyebrows. Make his t-shirt plain white and his shoes plain white, with no pink anywhere on the clothes. Keep the bright green skin, face, big eyes, smile, pose, size and pixel style exactly the same."
  },
  {
-  "id": "dx_m1",
-  "kind": "new",
-  "w": 64,
-  "seed": 42,
-  "desc": "Cute chibi adventure RPG hero, a friendly young man, big round head about a third of his height, large bright expressive eyes, small warm smile, short neat hair, slim small body, standing upright and relaxed, three quarter view facing right, arms loose at his sides. All skin (face, ears, neck, hands) is pure bright green like a chroma key, all hair and eyebrows pure bright magenta. Plain white t-shirt, plain grey trousers, white shoes. Full body, clean crisp pixel clusters, dark outline, soft shading, high quality 32-bit era pixel art character sprite."
- },
- {
-  "id": "dx_m2",
-  "kind": "new",
-  "w": 64,
-  "seed": 77,
-  "desc": "Cute chibi adventure RPG hero, a friendly young man, big round head about a third of his height, large bright expressive eyes, small warm smile, short neat hair, slim small body, standing upright and relaxed, three quarter view facing right, arms loose at his sides. All skin (face, ears, neck, hands) is pure bright green like a chroma key, all hair and eyebrows pure bright magenta. Plain white t-shirt, plain grey trousers, white shoes. Full body, clean crisp pixel clusters, dark outline, soft shading, high quality 32-bit era pixel art character sprite."
+  "id": "dx_fb",
+  "kind": "edit",
+  "from": "dx_m0#0",
+  "desc": "Turn him into a friendly young woman who is completely bald: a smooth round bright green head with no hair, thin bright magenta eyebrows, long dark eyelashes, softer face, slightly narrower shoulders and waist. Plain white t-shirt, plain grey trousers and plain white shoes with no pink anywhere on the clothes. Keep the bright green skin, face, big eyes, smile, pose, size and pixel style exactly the same."
  }
 ]
