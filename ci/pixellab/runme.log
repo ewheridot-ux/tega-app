@@ -1,4 +1,19 @@
 keys: ['me_look', 'me_side', 'me_stretch', 'me_walk', 'me_work']
-locked concept a 4 (96, 96) was 335.5999999999899 now 325.5999999999899
-locked concept b 4 (96, 96) was 325.5999999999899 now 315.5999999999899
-locked concept c 4 (96, 96) was 315.5999999999899 now 305.5999999999899
+Traceback (most recent call last):
+  File "/home/runner/work/tega-app/tega-app/scripts/pixellab_me.py", line 105, in <module>
+    bal = left()
+  File "/home/runner/work/tega-app/tega-app/scripts/pixellab_me.py", line 55, in left
+    def left(): return float(requests.get(B + '/balance', headers=H, timeout=60).json()['subscription']['generations'])
+                             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 73, in get
+    return request("get", url, params=params, **kwargs)
+  File "/usr/lib/python3/dist-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 697, in send
+    adapter = self.get_adapter(url=request.url)
+  File "/usr/lib/python3/dist-packages/requests/sessions.py", line 792, in get_adapter
+    raise InvalidSchema(f"No connection adapters were found for {url!r}")
+requests.exceptions.InvalidSchema: No connection adapters were found for '/*SEED:BEGIN*//balance'
