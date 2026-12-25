@@ -10,8 +10,10 @@ let _userAct=0, _undoBase=null, _undoPrev=null, _undoT=null;
 // Undo only pops up when something got deleted (a list got shorter) — ticks and edits stay quiet
 let _undoN=-1;
 function itemCount(o, d){ if (!o || typeof o!=='object' || d>5) return 0; let n=0; if (Array.isArray(o)){ n+=o.length; for (const x of o) if (x && typeof x==='object') n+=itemCount(x,d+1); } else for (const k in o){ const v=o[k]; if (v && typeof v==='object') n+=itemCount(v,d+1); } return n; }
-function undoCapture(opts){ if (opts && opts.noUndo){ _undoBase=JSON.stringify(S); _undoN=itemCount(S,0); return; }
-  const user = Date.now()-_userAct < 1500, n=itemCount(S,0);
+/* a fight you are in the middle of is not something you made: finishing it is not a delete */
+function undoCount(){ let x=0; try { x=itemCount(R_().x5,0); } catch(e){} return itemCount(S,0)-x; }
+function undoCapture(opts){ if (opts && opts.noUndo){ _undoBase=JSON.stringify(S); _undoN=undoCount(); return; }
+  const user = Date.now()-_userAct < 1500, n=undoCount();
   if (user && _undoBase && _undoN>=0 && n<_undoN){ _undoPrev=_undoBase; setTimeout(undoShow,0); }
   _undoN=n; setTimeout(()=>{ try { _undoBase=JSON.stringify(S); } catch(e){} },0); }
 function undoShow(){ let el=document.getElementById('undo'); if(!el){ el=document.createElement('div'); el.id='undo'; document.body.appendChild(el); }

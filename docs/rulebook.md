@@ -90,11 +90,11 @@ actions of its kind that week**.
 - One turn a night: draw 5, play up to 3, hold 1 for tomorrow. Unplayed cards stay in the deck.
 - **Today is tonight's hand (b455):** the week deals five without looking at today, then everything made today is dealt too, and the five that stay always hold the strongest play among them. One more real thing never makes tonight worse (`tnPool`, `p3Draw` in 358-tonight.js).
 - **His move is known from the morning**, and his whole week can be seen. Camp shows his move, what stops it and the types in tonight's hand; it never shows the damage or who wins (b456).
-- **He reads you (b456, `359-trap.js`).** Cards are played one at a time and stay played. The first always lands. Before the second and third the next slot shows two or three types he is watching (the Fog always three): one is the trap. 60% of the time it is what that villain usually goes for (`XCK`: strongest, pair, most, last); otherwise another type on show.
-- **Caught:** he takes that card, the combo falls to ×1, and what is down still lands. The night is over. You may always hit early instead.
+- **He reads you (b456, `359-trap.js`).** Cards are played one at a time and stay played. The first always lands. After that he waits for one of two or three types (the Fog always three). Every card shows its odds: the type he usually goes for (`XCK`: strongest, pair, most, last) 60%, the others share 40%; a card he isn't watching says SAFE.
+- **Caught is a choice (b457).** Finish the hit at full power and he takes the card, or keep the card and the hit is halved (`xcHalf`); a kept card is held for tomorrow. Either way the night ends. The combo never breaks. You may always hit early instead.
 - **A Mind card** played safely shows his next trap. The Sage's move shows them all night.
-- **Cards he holds** block 35% of their power from every hit, never more than 40% of it. Stopping his move wins back the strongest. Beating him wins back all. If he gets away he keeps up to three and brings them the next week he is the villain.
-- A choice counts the moment it is made: closing the app keeps it, and cards left on the table overnight still land. XP and levels are never touched.
+- **Cards he holds** block 35% of their power from every hit, never more than 40% of it. Three ways home: do the same kind of thing on a later day and it is back in your hand that night (`xcReal`); stop his move (the strongest one); beat him (all). If he gets away he keeps up to three and brings them the next week he is the villain, where any day of that kind wins them back.
+- A choice counts the moment it is made: closing the app keeps it, and cards left on the table overnight still land (a catch you never answered keeps the card, at half). XP and levels are never touched.
 - Hit = the played numbers added up × (1 + pairs). Pairs: Action + Rest, Make + Social, Money + Mind.
 - The villain shows tonight's move and what stops it. Three kinds of night, in a set rhythm: a plain night (**Heal** 5% of its HP, or
   **Block**, your hit is halved), its **signature move**, and the night after that, **Winded**: your hit counts x1.5. So a strong card is worth holding.

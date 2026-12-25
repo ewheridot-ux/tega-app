@@ -74,7 +74,7 @@ function p3RelicNight(cs, d, I, rl, ctx){ ctx=ctx||{}; const has=id=>rl.includes
   const stop=!!I&&I.k!=='open'&&((I.small?cs.filter(c=>Math.round((c.dmg-(c.sb||0))*p3Fade(c,d))<=I.small).length>1:ty.includes(I.stop))||(has('seal')&&ty.includes('money'))||cl==='monk'), dead=[], k=I&&!stop?I.k:I&&I.k==='open'?'open':'';
   if (k==='hide'&&nums.length) dead.push(nums.indexOf(Math.max(...nums))); if (k==='web'&&nums.length>2) dead.push(nums.lastIndexOf(Math.min(...nums)));
   if (dead.length) base=Math.round(base*(1-nums[dead[0]]/Math.max(1,nums.reduce((a,b)=>a+b,0))));
-  const half=k==='block'||(k==='gate'&&cs.length>2), mult=k==='lock'||ctx.brk?1:1+pairs, off=k==='armour'?I.v:0, x=(half?.5:1)*(cl==='monk'?2:1)*(k==='open'?1.5:1)*(1-RULES.shieldPct*(ctx.sh||0));   /* b450: his shields */
+  const half=k==='block'||(k==='gate'&&cs.length>2), mult=k==='lock'?1:1+pairs, off=k==='armour'?I.v:0, x=(half?.5:1)*(ctx.held?RULES.xcHalf:1)*(cl==='monk'?2:1)*(k==='open'?1.5:1)*(1-RULES.shieldPct*(ctx.sh||0));   /* b450: his shields */
   return {base, mult, stop, half, dead, off, dmg:Math.max(0,Math.round(base*mult*x)-off), nums:nums.map((n,i)=>dead.includes(i)?0:n)}; }
 
 /* ---------- the Sunday screen (A) and the change screen (C), drawn on the camp's pixel grid ---------- */

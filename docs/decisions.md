@@ -4,6 +4,8 @@ Full history: docs/decisions-log.md. This page is the current state only. When o
 list every screen it touches (see "Where each rule shows up") and update them all in the same pass.
 
 
+**Dec 24, b457 (the user: too many words on screen; his fighter looked generic; losing a card you had no say in would upset people):** symbols and numbers over sentences, one short help line for the first four nights only; three new fighters made from the user's own portrait; every card shows its trap odds, being caught is a choice between the hit and the card, and doing the same kind of real thing again brings a taken card home.
+
 **Dec 24, b456 (the user: showing the hit took the stake out of the battle; approved this design, "more stuff like this"):** the day decides what you bring, the fight decides whether you win. One card at a time, traps he sets by reading you, stopping early or pushing, and real cards that can be taken and won back. XP and levels are never at stake.
 
 **Dec 24, b455 (the user: think further than my notes):** the fight pushes back on the day. What you do today is what you fight with tonight, his plan is known all day, and Camp says which real thing beats him. Doing more never hurts.
