@@ -1,3 +1,22 @@
-edit dx_mb 1 (64, 64) left before 43.04999999997017
-edit dx_fb 1 (64, 64) left before 43.04999999997017
-left after 41.04999999997017
+edit dx_m_titan 1 (64, 64) left before 41.04999999997017
+edit dx_m_maker 1 (64, 64) left before 41.04999999997017
+edit dx_m_sage 1 (64, 64) left before 41.04999999997017
+edit dx_m_star 1 (64, 64) left before 41.04999999997017
+edit dx_m_monk 1 (64, 64) left before 41.04999999997017
+edit dx_m_tycoon 1 (64, 64) left before 36.04999999997017
+edit dx_f_titan 1 (64, 64) left before 36.04999999997017
+edit dx_f_maker 1 (64, 64) left before 36.04999999997017
+edit dx_f_sage 1 (64, 64) left before 36.04999999997017
+edit dx_f_star 1 (64, 64) left before 36.04999999997017
+edit dx_f_monk 1 (64, 64) left before 31.04999999997017
+edit dx_f_tycoon 1 (64, 64) left before 31.04999999997017
+edit dh_afro 1 (64, 64) left before 31.04999999997017
+edit dh_locs 1 (64, 64) left before 31.04999999997017
+edit dh_curls 1 (64, 64) left before 31.04999999997017
+edit dh_long 1 (64, 64) left before 26.04999999997017
+edit dh_pony 1 (64, 64) left before 26.04999999997017
+edit dh_puffs 1 (64, 64) left before 26.04999999997017
+edit dh_bob 1 (64, 64) left before 26.04999999997017
+edit dh_braids 1 (64, 64) left before 26.04999999997017
+edit dh_fade 1 (64, 64) left before 21.04999999997017
+left after 20.04999999997017
