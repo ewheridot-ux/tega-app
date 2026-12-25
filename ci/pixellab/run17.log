@@ -1,2 +1,22 @@
-pro cx_m 4 (96, 96) left before 92.64999999997008
-left after 82.64999999997008
+edit cx_f 1 (96, 96) left before 82.64999999997008
+edit cx_m_titan 1 (96, 96) left before 82.64999999997008
+edit cx_m_maker 1 (96, 96) left before 82.64999999997008
+edit cx_m_sage 1 (96, 96) left before 82.64999999997008
+edit cx_m_star 1 (96, 96) left before 82.64999999997008
+edit cx_m_monk 1 (96, 96) left before 77.64999999997008
+edit cx_m_tycoon 1 (96, 96) left before 77.64999999997008
+edit cx_f_titan 1 (96, 96) left before 77.64999999997008
+edit cx_f_maker 1 (96, 96) left before 77.64999999997008
+edit cx_f_sage 1 (96, 96) left before 77.64999999997008
+edit cx_f_star 1 (96, 96) left before 72.64999999997008
+edit cx_f_monk 1 (96, 96) left before 72.64999999997008
+edit cx_f_tycoon 1 (96, 96) left before 72.64999999997008
+edit ch_afro 1 (96, 96) left before 72.64999999997008
+edit ch_locs 1 (96, 96) left before 72.64999999997008
+edit ch_curly 1 (96, 96) left before 67.64999999997008
+edit ch_long 1 (96, 96) left before 67.64999999997008
+edit ch_bun 1 (96, 96) left before 67.64999999997008
+edit ch_pony 1 (96, 96) left before 67.64999999997008
+edit ch_bob 1 (96, 96) left before 67.64999999997008
+edit ch_braids 1 (96, 96) left before 62.64999999997008
+left after 61.64999999997008
