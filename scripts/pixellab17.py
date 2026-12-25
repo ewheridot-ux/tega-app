@@ -39,9 +39,9 @@ P = [s for s in json.load(open(f'{D}/plan17.json')) if not os.path.exists(f"{D}/
 while P:   # several at once, and anything waiting for its source goes round again
     now, P2 = [], []
     for s in P:
-        if len(now) >= 3: P2.append(s); continue
+        if len(now) >= 5: P2.append(s); continue
         bal = left()
-        if bal < floor + 14: log('stopping, left', bal); P2 = []; break
+        if bal < floor + 20: log('stopping, left', bal); P2 = []; break
         k = s['kind']
         if k == 'pro':
             body = {'description': s['desc'], 'image_size': {'width': s['w'], 'height': s['w']}, 'no_background': True}
