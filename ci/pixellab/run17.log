@@ -1,11 +1,2 @@
-edit hx_m_sage2 1 (96, 96) left before 109.04999999998017
-edit hx_f_sage2 1 (96, 96) left before 109.04999999998017
-anim hx_m_sage2_idle 7 (112, 112) left before 107.04999999998017
-anim hx_m_sage2_atk 9 (112, 112) left before 106.99999999996999
-anim hx_m_sage2_pow 11 (112, 112) left before 106.9499999999698
-anim hx_m_sage2_hit 5 (112, 112) left before 106.89999999997008
-anim hx_f_sage2_idle 7 (112, 112) left before 106.8499999999699
-anim hx_f_sage2_atk 9 (112, 112) left before 97.79999999997017
-anim hx_f_sage2_pow 11 (112, 112) left before 97.74999999996999
-anim hx_f_sage2_hit 5 (112, 112) left before 97.6999999999698
-left after 92.64999999997008
+pro cx_m 4 (96, 96) left before 92.64999999997008
+left after 82.64999999997008
