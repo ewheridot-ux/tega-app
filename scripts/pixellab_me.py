@@ -85,6 +85,34 @@ if 'hero2-concepts' in MODE:
         for i, x in enumerate(ims): sh.paste(x, (i * w, 0))
         lock('hero2_' + k, sh); log('locked concept', k, len(ims), (w, h), 'was', bal, 'now', left())
     os.remove(mejs); sys.exit(0)
+# ---- stage 2: the chosen frames come back in sealed (ci/private/in_hero2.bin), get their moves, and one standing pose each for the calm scenes
+if 'hero2-anims' in MODE:
+    exec(open('scripts/seed.py').read().split('cmd = sys.argv')[0]); t2 = open_sealed('ci/private/in_hero2.bin'); S2 = Image.open(io.BytesIO(base64.b64decode(t2.split(',', 1)[1]))).convert('RGBA')
+    look = {'a': ('gold-sleeved varsity jacket', 'glowing golden fist'), 'b': ('long crimson scarf that whips behind him', 'giant golden gauntlet crackling with amber lightning'), 'c': ('long black coat with red lining that flares behind him', 'fist blazing with orange fire')}
+    who2 = {'a': 'open black varsity bomber jacket with gold sleeves over a white shirt, dark tapered pants with a gold side stripe, white high-top sneakers', 'b': 'long crimson scarf, sleeveless dark navy hooded vest, one huge ornate gold and steel gauntlet on one arm, dark pants, white high-top sneakers', 'c': 'knee-length black coat with deep red lining, gold shoulder guard, white shirt, black pants, white high-top sneakers'}
+    def strip(name, ims):
+        w, h = ims[0].size; sh = Image.new('RGBA', (w * len(ims), h))
+        for i, x in enumerate(ims): sh.paste(x, (i * w, 0))
+        lock(name, sh)
+    for n, k in enumerate('bac'):
+        f0 = S2.crop(('abc'.index(k) * 128, 0, 'abc'.index(k) * 128 + 128, 128)); w1, w2 = look[k]
+        for nm, fc, act in [
+            ('idle', 8, f'fighting stance idle facing right: bounces lightly on his feet, fists up, breathing, {w1} moves gently, feet planted, seamless loop'),
+            ('atk', 10, f'facing right: quick wind-up, then steps forward and throws a huge fast straight punch to the right with his {w2}, arm fully extended at impact with a burst of light on the fist, {w1} snaps back, then returns to the fighting stance'),
+            ('atk2', 12, f'facing right: crouches low charging power in his {w2} as it glows brighter and brighter, then explodes upward with a massive uppercut to the right with a bright trail of light, then lands back in the fighting stance'),
+            ('hit', 6, f'facing right: gets hit hard, head and chest snap backwards to the left, teeth clenched, slides back on his heels, then recovers into the fighting stance'),
+            ('win', 10, f'facing right: relaxes, stands up tall, raises his {w2} high in the air in victory and holds it there, proud smile')]:
+            bal = left()
+            if bal < 150: log('stopping, left', bal); break
+            ims = run({'first_frame': b64(f0), 'action': act, 'frame_count': fc, 'no_background': True, 'enhance_prompt': True})
+            if not ims: log('none', k, nm); continue
+            strip(f'hero2_{k}_{nm}', ims); log('locked', k, nm, len(ims), ims[0].size, 'was', bal, 'now', left())
+        bal = left()
+        if bal < 150: log('stopping, left', bal); break
+        ims = pro({'description': 'The exact same man as the reference, full body from head to toe, standing upright and relaxed, side view facing right, arms resting at his sides, calm confident expression, feet close together. Outfit: ' + who2[k] + '. Broad shoulders, slightly large head, bright readable colours, thick dark outline, warm rim light, detailed 32-bit pixel art game sprite.', 'image_size': {'width': 64, 'height': 64}, 'no_background': True,
+            'reference_images': [{'image': b64(f0), 'size': {'width': 128, 'height': 128}, 'usage_description': 'The man, his face, glasses, hair, skin, outfit and drawing style'}]})
+        if ims: strip(f'hero2_{k}_stand', ims); log('locked', k, 'stand', len(ims), ims[0].size, 'was', bal, 'now', left())
+    os.remove(mejs); sys.exit(0)
 src = 'me_walk' if 'me_walk' in d else sorted(k for k in d if k.startswith('me_'))[0]
 f0 = frames(src)[0]; pad = Image.new('RGBA', (64, 64)); pad.paste(f0, ((64 - f0.width) // 2, 64 - f0.height - 2), f0)
 for name, action in [('atk', 'side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing'), ('atk2', 'side view, facing right: swings the right arm forward in a strong overhand throw, then returns to standing'), ('idle2', 'standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop')]:
