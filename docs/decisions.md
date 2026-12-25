@@ -4,6 +4,8 @@ Full history: docs/decisions-log.md. This page is the current state only. When o
 list every screen it touches (see "Where each rule shows up") and update them all in the same pass.
 
 
+**Dec 24, b455 (the user: think further than my notes):** the fight pushes back on the day. What you do today is what you fight with tonight, his plan is known all day, and Camp says which real thing beats him. Doing more never hurts.
+
 **Dec 24, b454 (the user's notes):** cards show the goal in the player's own words, not one word. Pairs must be seen: linked in the hand, joined on the table, and ×2 hits twice. No shattering villains and no wobbling people: real frames or stillness. A beaten villain leaves a card.
 
 ## 0. Dec 24 (b453): the overhaul

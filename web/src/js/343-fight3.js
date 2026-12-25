@@ -30,6 +30,8 @@ const V4={
   oldyear:{sig:'lock', stop:'mind', n:'ALMOST', t:'Pairs don’t count'}};
 const V4PLAN=['nSOnSOn','SOnSOnS','nnSOnSO'];
 function v4Of(V){ return V4[V&&V.v4]||V4[V&&V.k]||V4.leak; }
+/* b455: he is sized for hands that hold today's cards, from the first Monday after the build. Weeks already begun keep the health they had */
+function tnOn(w){ const R=R_(); if (!R.tnFrom) R.tnFrom=S.fresh&&S.fresh>=TODAY||weekMonday(THIS_WEEK)>=TODAY&&!((R.n3||{})[THIS_WEEK])?THIS_WEEK:weekShift(THIS_WEEK,1); return w>=R.tnFrom; }
 /* what stops a move, in words */
 function v4Stop(I){ return I.small?'two small cards (a daily or less)':I.stop?`a${I.stop==='action'?'n':''} ${T3N[I.stop]} card`:''; }
 function p3Intent(w,d,V,max){ const m=/^\d{4}-W/.test(w)?weekMonday(w):null; if (d<v4From() || (m&&m<v4From())) return p3Intent0(w,d,V,max);
@@ -53,10 +55,13 @@ function p3Run(w, m, end, V, max, by, N, rlw){ let hp=max, killedOn='', heals=0,
   return {hp, killedOn, heals, plays, windOn}; }
 /* one night's hit: numbers (faded) added, × pairs, halved by an unstopped BLOCK */
 function p3Score(cards, d, I, rl, ctx){ return p3RelicNight(cards, d, I, rl||[], ctx); }   /* b447: one place for the maths, relics or not */
-function p3Pot(a,b,st,gr,ev){ return rpgC('p3pot:'+a+b+(ev?'ev':'')+(st?JSON.stringify(st):'')+(gr?JSON.stringify(gr):''),()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg+(st?RULES.statHp*st5Bonus(st[e.st]):0)+(gr?RULES.grHp*grAdd(gr,{area:e.area,t3:c3Type(e)}):0)+(ev?RULES.grHp*(cardTier(e)-1):0)); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
+/* b455: what a night was really worth: the best three of that day's cards, pairs and all */
+function tnDayPot(L){ const C=L.slice().sort((x,y)=>y[0]-x[0]).slice(0,10), n=C.length; let m=0; for (let i=0;i<n;i++) for (let j=i;j<n;j++) for (let k=j;k<n;k++){ if (k===j&&j!==i) continue; const T=i===j?(k===j?[C[i]]:null):[C[i],C[j],C[k]]; if (!T) continue; const v=T.reduce((s,x)=>s+x[0],0)*p3Mult(T.map(x=>x[1])); if (v>m) m=v; } for (let i=0;i<n;i++) for (let j=i+1;j<n;j++){ const v=(C[i][0]+C[j][0])*p3Mult([C[i][1],C[j][1]]); if (v>m) m=v; } return m; }
+function p3Pot(a,b,st,gr,ev,pr){ if (pr) return rpgC('tnpot:'+a+b+(st?JSON.stringify(st):'')+(gr?JSON.stringify(gr):'')+(ev?'ev':''),()=>{ const by={}; for (const e of actionsIn(a,b)){ const t=c3Type(e); (by[e.d] ||= []).push([e.dmg+(st?RULES.statHp*st5Bonus(st[e.st]):0)+(gr?RULES.grHp*grAdd(gr,{area:e.area,t3:t}):0)+(ev?RULES.grHp*(cardTier(e)-1):0),t]); } return Object.values(by).reduce((t,L)=>t+tnDayPot(L),0); });
+   return rpgC('p3pot:'+a+b+(ev?'ev':'')+(st?JSON.stringify(st):'')+(gr?JSON.stringify(gr):''),()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg+(st?RULES.statHp*st5Bonus(st[e.st]):0)+(gr?RULES.grHp*grAdd(gr,{area:e.area,t3:c3Type(e)}):0)+(ev?RULES.grHp*(cardTier(e)-1):0)); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
 function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.n3||{})[w]||{};
-  const v4=m>=v4From(), adj=pb&&!pb.none?Math.min(clHp(w)>1?1.85:q5On(w)?1.65:v4?1.3:3,Math.max(v4?.55:.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.1:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
-  const base=p3Pot(addDays(m,-28),addDays(m,-1),q5On(w)?st5For(w):null, grFor(w), evOn(w))/4*(v4?RULES.v4Hp:RULES.p3Hp)*q5Hp(w)*clHp(w), max=Math.max(v4?24:RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
+  const v4=m>=v4From(), adj=tnOn(w)&&pb&&!pb.none?Math.min(RULES.tnMax,Math.max(.6,(tnOn(pb.w)?pb.adj||1:1)*(pb.sheltered?1:pb.dead?RULES.tnUp:RULES.tnDown))):pb&&!pb.none?Math.min(clHp(w)>1?1.85:q5On(w)?1.65:v4?1.3:3,Math.max(v4?.55:.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.1:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
+  const base=p3Pot(addDays(m,-28),addDays(m,-1),q5On(w)?st5For(w):null, grFor(w), evOn(w),tnOn(w))/4*(tnOn(w)?RULES.tnHp:v4?RULES.v4Hp:RULES.p3Hp)*q5Hp(w)*clHp(w), max=Math.max(v4?24:RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
   const seen={}, deck=[], by={}, st5=q5On(w)?st5For(w):{};   /* b450: stats make their own cards stronger */
   for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, kk=kindKey(e); if (dkOut(kk,w)) continue; const up=dkUps(kk,w), ev=evOn(w)?cardTier(e)-1:0, sb=st5Bonus(st5[e.st])+ev, c={...e, ev, key, rar:cardRar(e), dmg:dkPow(e.dmg,up,w)+sb, sb, up}; c.t3=c3Type(c); deck.push(c); by[key]=c; }   /* b422: Sunday upgrades and retires count from the next week */
   for (const x of R.spent||[]) if (x.item==='bomb'&&!x.k&&x.d>=m&&x.d<=end){ const key='w|bomb|'+x.d, c={d:x.d, l:'Bomb', dmg:RULES.bombP, area:'MONEY', kind:'bomb', key, rar:'E', up:0, t3:'money', nofade:1}; deck.push(c); by[key]=c; }   /* b446: a bomb is a card like any other, and always in hand the night you buy it */

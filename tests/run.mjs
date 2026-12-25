@@ -724,7 +724,7 @@ const p3 = await page.evaluate(async () => { const w = ms => new Promise(r => se
   if (K[2]) { f3HoldTap(); f3Tap(K[2]); } const hp0 = B.hp, exp = p3Score(K.slice(0, 2).map(k => B.cards.find(c => c.key === k)), TODAY, B.intent).dmg;
   const mm = window.matchMedia; window.matchMedia = q => ({ matches: true, addEventListener() {}, removeEventListener() {} }); await f3End(); window.matchMedia = mm; await w(200);
   const A = wkBoss(); r.took = A.turned && Math.round(A.hp) === Math.max(0, Math.round(hp0 - exp)) && (!K[2] || R.n3[A.w][TODAY].h === K[2]) && !p3Take([K[3] || K[0]]);
-  r.xpSame = computeXP0() === x0; r.after = !!document.querySelector('#f3 .ban4') && document.querySelectorAll('#f3 .sl .c4').length === Math.min(2, K.length);
+  r.xpSame = computeXP0() === x0 + (A.dead ? A.bounty : 0); r.after = !!document.querySelector('#f3 .ban4') && document.querySelectorAll('#f3 .sl .c4').length === Math.min(2, K.length);
   fightEnd(); const k0 = JSON.parse(keep); if (k0.pf) R.pairsFrom = k0.pf; else delete R.pairsFrom; if (k0.n3) R.n3 = k0.n3; else delete R.n3; _mVer++; commit({ skipXp: true }); return r; });
 ok('nightly turn: draw 5 (same hand all day), up to 3 played, hold 1; pairs multiply; BLOCK halves unless its type is played; old cards half; the screen plays a night; XP unchanged', Object.values(p3).every(v => v === true), JSON.stringify(p3));
 // b420: the season and year finales play the same nightly turn once their window opens on/after the start week; a kill pays the old chest

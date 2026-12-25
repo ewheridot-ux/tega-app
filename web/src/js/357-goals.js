@@ -19,4 +19,3 @@ seasonFight=function(q,last){ if (!last&&(!q||q===THIS_Q)){ const pq=quarterOf(a
 const _yearFightG=yearFight;
 yearFight=function(last){ const Y=yearBoss(); if (!last&&!Y.open&&!Y.dead){ toast(`The last fight opens ${nice(Y.opens)}. Every year goal you hit is a card for it.`); if (view!=='year') go('year'); return; } return _yearFightG(last); };
 
-window.pcReady=1; if (_pcLate) try { render(); } catch(e){ console.warn('cards', e); }

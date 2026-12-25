@@ -291,11 +291,11 @@ window.tegaBrief = function(k){ const L=[]; try {
     const dl=(typeof dlAll==='function'?dlAll():[]).filter(x=>!x.done&&x.src!=='check'), due=dl.filter(x=>x.d===k), late=dl.filter(x=>x.d<k);
     if (due.length) L.push(`📌 Due: ${due.slice(0,2).map(x=>x.text).join(', ')}`); if (late.length) L.push(`⏰ ${late.length} overdue`);
     try { const due=lrDue().length, c=lrContinue(); if (due) L.push(`🃏 ${due} card${due===1?'':'s'} to review`); else if (c) L.push(`📚 Learn: ${c.s.t.slice(0,48)}`); } catch(e){}
-    const y=addDays(k,-1); if (!(S.days[y]&&S.days[y].checkin)) L.push('Yesterday was missed — don’t make it two');
+    const y=addDays(k,-1); if (!(S.days[y]&&S.days[y].checkin)) L.push('Yesterday was missed — don’t make it two'); try { const t=tnLine(k); if (t) L.unshift(t); } catch(e){}
   } catch(e){} return L.slice(0,4).join('\n'); };
 /* b360: NPC nudges — the villain, the shopkeep and the strategist speak only when it's true, two a day at most */
 function npcNudges(){ const out=[], [y,m,d]=TODAY.split('-').map(Number), at=(h,mi)=>new Date(y,m-1,d,h,mi||0,0);
-  try { const B=wkBoss(); if (!B.none&&B.live&&!B.dead&&!(B.plays||[]).some(p=>p.on===TODAY)&&!wlGentle()) out.push({id:5700, title:`${B.ic||'👾'} ${vilShort(B)}`, body:`Nobody hit me today. I heal ${Math.round(RULES.healPct*100)}% at midnight.`, at:at(19)}); } catch(e){}
+  try { const B=wkBoss(); if (!B.none&&B.live&&!B.dead&&!(B.plays||[]).some(p=>p.on===TODAY)&&!wlGentle()) out.push({id:5700, title:`${B.ic||'👾'} ${vilShort(B)}`, body:tnNudge(B), at:at(19)}); } catch(e){}
   try { const SB=seasonBoss(); if (SB.fight&&!SB.dead) out.push({id:5701, title:'🗺️ Strategist', body:`The ${String(SB.n).replace(/^The /,'')} showdown is open — ${seasonDeck(SB.q).filter(c=>!c.played).length} cards in your deck.`, at:at(10)}); } catch(e){}
   try { const n=chestsWaiting().length; if (n) out.push({id:5702, title:'💰 Shopkeep', body:`${n} chest${n===1?'':'s'} waiting in the Vault.`, at:at(12,30)}); } catch(e){}
   return out.slice(0,2); }

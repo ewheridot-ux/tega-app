@@ -35,7 +35,7 @@ const _rlSnapC=rlSnap;
 rlSnap=function(){ _rlSnapC(); try { const R=R_(); if (!R.evFrom){ R.evFrom=clFreshWk()?THIS_WEEK:weekShift(THIS_WEEK,1); try { const E=evoState(); for (const [k,L] of Object.entries(mastMap())) E.seen[k]=Math.max(E.seen[k]||1,evoTierU(L.length)); } catch(e){} _mVer++; }   /* counting is complete now: stars you already had don't all pop up at once */ const X=cl3(), k=clNow(); if (!clFreshWk()) return; if (k&&!X.wk[THIS_WEEK]){ X.wk[THIS_WEEK]=k; _mVer++; } const G=(X.gw ||= {}); if (!G[THIS_WEEK]){ G[THIS_WEEK]={...grNow()}; _mVer++; } } catch(e){} };
 
 /* he sizes himself up to all of you: a little more HP in a week that began with a class, and for the clothes it began with */
-function clHp(w){ return (cl3().wk||{})[w]?RULES.clHp:1; }
+function clHp(w){ return (cl3().wk||{})[w]?(tnOn(w)?RULES.tnCl:RULES.clHp):1; }
 function grFor(w){ return ((cl3().gw||{})[w])||null; }
 
 /* ---------- what you wear: the best piece for each area ---------- */

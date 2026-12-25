@@ -59,6 +59,7 @@ jobs:
           node tests/fight.mjs --n 300 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b447: choices matter against every villain
           node tests/taps.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b451: every button takes a real tap, and a whole night is played by finger
           node tests/callout.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b450: the callout, shields and stats
+          node tests/tonight.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b455: Camp keeps its promises
           node tests/quests.mjs --n 120 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b452: season powers, side quests, December
           node tests/champ.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b449: you against last year's you
           node tests/rules.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b446: one rulebook

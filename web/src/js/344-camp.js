@@ -59,8 +59,8 @@ const CAMP=(()=>{
 
   const SEA=[null,['FROST','ic_snow','#3a7ab0'],['BLOOM','ic_bloom','#3f8a4a'],['HEAT','ic_fire','#b8641e'],['HARVEST','ic_harvest','#8a5a1a']];
   let timer=null;
-  async function mount(){ const host=document.getElementById('camp'); if (!host) return; clearInterval(timer); host.innerHTML=''; const k=Math.min(1.4,innerWidth/390);
-    el=document.createElement('div'); el.className='cz'; el.style.transform=`scale(${k})`; host.style.height=(352*S*k)+'px'; host.appendChild(el); const A=window.PXC||{}, me=el, place=(node,x,y,cls)=>{ node.style.position='absolute'; node.style.left=x*S+'px'; node.style.top=y*S+'px'; if (cls) node.className=cls; me.appendChild(node); return node; };   /* b445: a camp draws only into itself; two redraws close together used to double every button */
+  async function mount(){ const host=document.getElementById('camp'); if (!host) return; clearInterval(timer); const old=el&&el.dataset.up?el:null; host.innerHTML='';   /* b455: the last camp stays up until the new one is drawn, so ticking something never blinks */ const k=Math.min(1.4,innerWidth/390);
+    el=document.createElement('div'); el.className='cz'; el.style.transform=`scale(${k})`; host.style.height=(352*S*k)+'px'; if (old){ old.style.pointerEvents='none'; host.appendChild(old); el.style.visibility='hidden'; } host.appendChild(el); const A=window.PXC||{}, me=el, place=(node,x,y,cls)=>{ node.style.position='absolute'; node.style.left=x*S+'px'; node.style.top=y*S+'px'; if (cls) node.className=cls; me.appendChild(node); return node; };   /* b445: a camp draws only into itself; two redraws close together used to double every button */
     const lv=levelFor(computeXP()), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), xp=computeXP(), pct=lv>=MAXLVL?1:Math.max(0,Math.min(1,(xp-lo)/Math.max(1,hi-lo)));
     const B=(()=>{ try { return wkBoss(); } catch(e){ return {none:1}; } })(), night=new Date().getHours()>=18, gold=(()=>{ try { return goldNow(); } catch(e){ return 0; } })();
     // scene
@@ -97,16 +97,18 @@ const CAMP=(()=>{
         const tmp=document.createElement('canvas'); tmp.width=30; tmp.height=9; t5(tmp.getContext('2d'),'FIGHT',1,1,'#fff',OUT); f.imageSmoothingEnabled=false; f.drawImage(tmp,0,0,30,9,38,6,60,18);
         t3(f,nm2,40,27,'#4a2008'); t3(f,sub,40,33,'#4a2008'); const p=place(fb,46,28,'z-fight'); p.setAttribute('role','button'); p.setAttribute('aria-label',`Fight ${vilShort(B)}`); p.onclick=()=>vsFight(); }
       else { const tn=cv(103,26), n=tn.getContext('2d'); btn(n,0,0,103,26,'#3a1a2a'); px(n,3,3,20,18,OUT); if (bi){ n.imageSmoothingEnabled=false; n.drawImage(bi,bi.width*.05,0,bi.width*.9,bi.height*.9,4,4,18,16); }
-        t3(n,B.dead?'BEATEN':B.turned?'COME BACK TOMORROW':'TONIGHT',27,4,'#ffb0c0',OUT); t5(n,fitName(vilShort(B),72,w5),27,11,'#fff',OUT); px(n,78,4,20,4,OUT); px(n,79,5,18,2,'#3a0e18'); px(n,79,5,Math.round(18*Math.max(0,B.hp/Math.max(1,B.max))),2,'#e8344c');
+        t3(n,B.dead?'BEATEN':B.turned?'NIGHT DONE':'TONIGHT',27,4,'#ffb0c0',OUT); t5(n,fitName(vilShort(B),72,w5),27,11,'#fff',OUT); px(n,78,4,20,4,OUT); px(n,79,5,18,2,'#3a0e18'); px(n,79,5,Math.round(18*Math.max(0,B.hp/Math.max(1,B.max))),2,'#e8344c');
         const p=place(tn,46,30,'z-tn'); p.setAttribute('role','button'); p.setAttribute('aria-label',`${vilShort(B)}: ${sub}`); p.onclick=()=>vsFight(); } }
+    // what he does tonight, and what your day is worth against it
+    if (window.pcReady&&me.isConnected) try { tnMount(me); } catch(e){ console.warn('tonight',e); }
     // today's plan as cards
-    const L=campTodos(), D=L.filter(x=>x.done), T=L.filter(x=>!x.done), hd=cv(90,12), h=hd.getContext('2d'); t5(h,'TODAY',1,2,'#fff',OUT); const cnt=D.length+'/'+L.length; btn(h,34,1,w3(cnt)+8,11,PAL.gold,2); t3(h,cnt,38,3,'#2a1405'); place(hd,6,260,'z-hd');
+    const L=campTodos(), D=L.filter(x=>x.done), TR=window.pcReady, T=TR?tnSort(L.filter(x=>!x.done)):L.filter(x=>!x.done), hd=cv(90,12), h=hd.getContext('2d'); t5(h,'TODAY',1,2,'#fff',OUT); const cnt=D.length+'/'+L.length; btn(h,34,1,w3(cnt)+8,11,PAL.gold,2); t3(h,cnt,38,3,'#2a1405'); place(hd,6,260,'z-hd');
     const stack=document.createElement('div'); stack.className='z-stack'; for (let i=0;i<Math.min(3,D.length);i++){ const c=await card(D[i],true); c.style.position='absolute'; c.style.left=i*2*S+'px'; c.style.top=-i*2*S+'px'; stack.appendChild(c); } place(stack,2,274,'z-stack');
     const row=document.createElement('div'); row.className='z-row'; row.setAttribute('data-noswipe','');
-    for (const o of T){ const c=await card(o); c.dataset.id=o.id; c.setAttribute('role','button'); c.setAttribute('aria-label',`Log ${o.l}`); c.onclick=()=>campLog(o.id, c); row.appendChild(c); }
+    for (const o of T){ const c=await card(o); c.dataset.id=o.id; c.setAttribute('role','button'); c.setAttribute('aria-label',`Log ${o.l}`); c.onclick=()=>campLog(o.id, c); if (TR) tnTag(c,o.id); row.appendChild(c); }
     if (!T.length){ const c=cv(140,40), q=c.getContext('2d'); t3(q,L.length?'ALL DONE TODAY':'NOTHING PLANNED YET',2,14,'#e8d8b8',OUT); row.appendChild(c); }
     { const c=cv(30,64), q=c.getContext('2d'); btn(q,4,18,22,26,PAL.plum); px(q,14,24,2,14,'#fff'); px(q,8,30,14,2,'#fff'); c.setAttribute('role','button'); c.setAttribute('aria-label','Add to today'); c.onclick=()=>openQuick(); row.appendChild(c); }
-    place(row,50,272,'z-row'); }
+    place(row,50,272,'z-row'); me.dataset.up='1'; me.style.visibility=''; if (old) old.remove(); }
   async function log(id, c){ if (c){ c.classList.add('lit'); try { hapHit('light'); } catch(e){} } await new Promise(r=>setTimeout(r,c?320:0));
     if (id.startsWith('h:')) toggleHabit(id.slice(2)); else if (id.startsWith('t:')) toggleTop3(+id.slice(2)); }
   return { mount, log, kit:{S,OUT,px,t3,w3,t5,w5,cv,load,shade,circle,btn,PAL,card,lit} };

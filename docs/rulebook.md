@@ -64,7 +64,7 @@ actions of its kind that week**.
 | Tycoon | Luck | Money | Compound | +1 for every card made this week, up to 15 |
 
 - Rank grows with weekly villains beaten in weeks you wore it: II at 3 (its relic), III at 8 (charges in two), IV at 16 (+2 on its own cards).
-- He brings 6% more health in a week that began with a class. Class, clothes and move are written down with each played night.
+- He brings 12% more health in a week that began with a class (6% before b455). Class, clothes and move are written down with each played night.
 
 ## Clothes (b453; they were looks only)
 - Six slots. Each piece belongs to an area and adds to that area's cards in every fight: Common +1, Rare +1, Epic +2, Legendary +3. **Only your best piece per area counts.**
@@ -87,7 +87,9 @@ actions of its kind that week**.
 - From 2027 the year's last boss **is you, last year** (December 15 to January 14), one try a day. Each year goal you hit takes 8% off his health, up to 40%. Without a full last year in the app, the Old Year fights as before.
 
 ## The night
-- One turn a night: draw 5 from this week's deck, play up to 3, hold 1 for tomorrow. Unplayed cards stay in the deck.
+- One turn a night: draw 5, play up to 3, hold 1 for tomorrow. Unplayed cards stay in the deck.
+- **Today is tonight's hand (b455):** the week deals five without looking at today, then everything made today is dealt too, and the five that stay always hold the strongest play among them. One more real thing never makes tonight worse (`tnPool`, `p3Draw` in 358-tonight.js).
+- **His move is known from the morning**, and his whole week can be seen. Camp shows the hit you would land tonight, and what each open thing on the list adds to it (`tnNow`, `tnOpen`).
 - Hit = the played numbers added up × (1 + pairs). Pairs: Action + Rest, Make + Social, Money + Mind.
 - The villain shows tonight's move and what stops it. Three kinds of night, in a set rhythm: a plain night (**Heal** 5% of its HP, or
   **Block**, your hit is halved), its **signature move**, and the night after that, **Winded**: your hit counts x1.5. So a strong card is worth holding.
@@ -106,8 +108,8 @@ actions of its kind that week**.
 
 - On a plain night the same type stops it (Golem: Make).
 - One villain a week, Monday to Sunday night: the pattern most in your way over the last two weeks.
-- HP is sized to you: 60% of your best three cards a night over the last four weeks (never under 24), 10% tougher after a win, 15% easier after an escape,
-  never outside 55-165% (130% before b450; up to 185% in weeks with a class). `node tests/fight.mjs` keeps it honest: thinking must beat throwing your three biggest cards against every villain.
+- HP is sized to you. **From the first Monday after b455:** a third of what your last four weeks could really have hit for, pairs and all (never under 24). 10% tougher after a win, 22% easier after an escape,
+  between 60% and 600%, so a stronger you keeps meeting a stronger him. 12% more in a week with a class. Weeks begun before that keep 60% of the best three cards a night (55-165%; 185% with a class). `node tests/fight.mjs` keeps it honest: thinking must beat throwing your three biggest cards against every villain.
 - Season boss: last week of the season; key results you hit hurt it. The Old Year: December 15 to January 14.
 
 ## Sunday and relics
