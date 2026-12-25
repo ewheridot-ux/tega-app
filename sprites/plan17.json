@@ -1,22 +1,110 @@
 [
  {
-  "id": "cx_fs",
-  "kind": "edit",
-  "from": "cx_f#0",
-  "desc": "Change only her hair to extremely short cropped bright magenta hair close to the skull like a buzz cut, with her ears and neck fully visible in bright green skin. Keep her face, long eyelashes, clothes, pose and size exactly the same."
+  "id": "cz_m_titan_throw",
+  "kind": "anim",
+  "from": "cz_m_titan#0",
+  "pad": 88,
+  "dx": -8,
+  "n": 8,
+  "desc": "standing, facing right: calmly draws his right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
  },
  {
-  "id": "ch_locs2",
-  "kind": "edit",
-  "from": "cx_m#3",
-  "seed": 7,
-  "desc": "Change only the hairstyle to thick smooth dreadlocks down to the shoulders, each lock a solid clean bright magenta strand with a thin dark outline, no dithering, no dots. Keep the face, bright green skin, clothes, pose and size exactly the same."
+  "id": "cz_m_maker_throw",
+  "kind": "anim",
+  "from": "cz_m_maker#0",
+  "pad": 88,
+  "dx": -8,
+  "n": 8,
+  "desc": "standing, facing right: calmly draws his right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
  },
  {
-  "id": "ch_braids2",
-  "kind": "edit",
-  "from": "cx_m#3",
-  "seed": 9,
-  "desc": "Change only the hairstyle to two thick smooth braids falling over the shoulders in front, solid bright magenta with a thin dark outline, no dithering, no dots. Keep the face, bright green skin, clothes, pose and size exactly the same."
+  "id": "cz_m_sage_throw",
+  "kind": "anim",
+  "from": "cz_m_sage#0",
+  "pad": 88,
+  "dx": -8,
+  "n": 8,
+  "desc": "standing, facing right: calmly draws his right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
+ },
+ {
+  "id": "cz_m_star_throw",
+  "kind": "anim",
+  "from": "cz_m_star#0",
+  "pad": 88,
+  "dx": -8,
+  "n": 8,
+  "desc": "standing, facing right: calmly draws his right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
+ },
+ {
+  "id": "cz_m_monk_throw",
+  "kind": "anim",
+  "from": "cz_m_monk#0",
+  "pad": 88,
+  "dx": -8,
+  "n": 8,
+  "desc": "standing, facing right: calmly draws his right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
+ },
+ {
+  "id": "cz_m_tycoon_throw",
+  "kind": "anim",
+  "from": "cz_m_tycoon#0",
+  "pad": 88,
+  "dx": -8,
+  "n": 8,
+  "desc": "standing, facing right: calmly draws his right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
+ },
+ {
+  "id": "cz_f_titan_throw",
+  "kind": "anim",
+  "from": "cz_f_titan#0",
+  "pad": 88,
+  "dx": -8,
+  "n": 8,
+  "desc": "standing, facing right: calmly draws her right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
+ },
+ {
+  "id": "cz_f_maker_throw",
+  "kind": "anim",
+  "from": "cz_f_maker#0",
+  "pad": 88,
+  "dx": -8,
+  "n": 8,
+  "desc": "standing, facing right: calmly draws her right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
+ },
+ {
+  "id": "cz_f_sage_throw",
+  "kind": "anim",
+  "from": "cz_f_sage#0",
+  "pad": 88,
+  "dx": -8,
+  "n": 8,
+  "desc": "standing, facing right: calmly draws her right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
+ },
+ {
+  "id": "cz_f_star_throw",
+  "kind": "anim",
+  "from": "cz_f_star#0",
+  "pad": 88,
+  "dx": -8,
+  "n": 8,
+  "desc": "standing, facing right: calmly draws her right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
+ },
+ {
+  "id": "cz_f_monk_throw",
+  "kind": "anim",
+  "from": "cz_f_monk#0",
+  "pad": 88,
+  "dx": -8,
+  "n": 8,
+  "desc": "standing, facing right: calmly draws her right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
+ },
+ {
+  "id": "cz_f_tycoon_throw",
+  "kind": "anim",
+  "from": "cz_f_tycoon#0",
+  "pad": 88,
+  "dx": -8,
+  "n": 8,
+  "desc": "standing, facing right: calmly draws her right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
  }
 ]
