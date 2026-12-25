@@ -4,6 +4,8 @@ Full history: docs/decisions-log.md. This page is the current state only. When o
 list every screen it touches (see "Where each rule shows up") and update them all in the same pass.
 
 
+**Dec 25, 3am (the user: a real battle is better, keep links, never plagiarize):** Take Back the Day is on trial (`proto/day/`): hold the four parts of your day against him, flames grow like habits. Tonight's Hand is dropped; its character screen and class abilities stay.
+
 **Dec 25, 2am (the user on Draw the Line: it lost the cards, and the customize screen, outfits and options were poor; every class keeps its own iconic move; start with one haircut and change it later):** Tonight's Hand is on trial (`proto/match/`): a hand of seven real cards, play up to five, matching kinds multiply, swap the rest, charms bend it. The character is built in layers (body, skin, eyes, hair, hat, face, outfit and dye) with a full mirror screen. Not in the app until the user has played it.
 
 **Dec 25, later (the user on The Line: too complicated and surface level; make it easy to play and still intricate; characters less buff, cleaner animations):** Draw the Line is on trial (`proto/draw/`): one rule, drop then draw. Not in the app until the user has played it.
