@@ -87,7 +87,7 @@ if 'hero2-concepts' in MODE:
     os.remove(mejs); sys.exit(0)
 # ---- stage 2: the chosen frames come back in sealed (ci/private/in_hero2.bin), get their moves, and one standing pose each for the calm scenes
 if 'hero2-anims' in MODE:
-    exec(open('scripts/seed.py').read().split('cmd = sys.argv')[0]); t2 = open_sealed('ci/private/in_hero2.bin'); S2 = Image.open(io.BytesIO(base64.b64decode(t2.split(',', 1)[1]))).convert('RGBA')
+    ns = {'__name__': 'seedlib'}; exec(open('scripts/seed.py').read().split('cmd = sys.argv')[0], ns); t2 = ns['open_sealed']('ci/private/in_hero2.bin'); S2 = Image.open(io.BytesIO(base64.b64decode(t2.split(',', 1)[1]))).convert('RGBA')
     look = {'a': ('gold-sleeved varsity jacket', 'glowing golden fist'), 'b': ('long crimson scarf that whips behind him', 'giant golden gauntlet crackling with amber lightning'), 'c': ('long black coat with red lining that flares behind him', 'fist blazing with orange fire')}
     who2 = {'a': 'open black varsity bomber jacket with gold sleeves over a white shirt, dark tapered pants with a gold side stripe, white high-top sneakers', 'b': 'long crimson scarf, sleeveless dark navy hooded vest, one huge ornate gold and steel gauntlet on one arm, dark pants, white high-top sneakers', 'c': 'knee-length black coat with deep red lining, gold shoulder guard, white shirt, black pants, white high-top sneakers'}
     def strip(name, ims):
