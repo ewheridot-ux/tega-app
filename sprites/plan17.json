@@ -1,469 +1,85 @@
 [
  {
-  "id": "hx_f_titan",
+  "id": "hx_m_sage2",
   "kind": "edit",
-  "from": "hx_f2#0",
-  "desc": "Change only her clothes to heavy red and steel gladiator armour: one big red shoulder plate, fitted red chest armour covering the whole torso, studded red gauntlets, a steel belt with red leather strips, red shin guards. Keep the bright green skin, the magenta hair, the face, the body pose and the white sneakers exactly the same."
- },
- {
-  "id": "hx_f_maker",
-  "kind": "edit",
-  "from": "hx_f2#0",
-  "desc": "Change only her clothes to an inventor outfit: thick orange leather work apron over a dark brown jacket, brass goggles pushed up on the forehead, one big brass mechanical glove on the front fist, tool belt. Keep the bright green skin, the magenta hair, the face, the body pose and the white sneakers exactly the same."
- },
- {
-  "id": "hx_f_sage",
-  "kind": "edit",
-  "from": "hx_f2#0",
-  "desc": "Change only her clothes to a battle mage outfit: long dark blue hooded coat with the hood down, open at the front with silver trim and glowing pale blue runes, dark shirt covering the whole torso, pale blue glowing hand wraps, coat tails flowing behind. Keep the bright green skin, the magenta hair, the face, the body pose and the white sneakers exactly the same."
- },
- {
-  "id": "hx_f_star",
-  "kind": "edit",
-  "from": "hx_f2#0",
-  "desc": "Change only her clothes to a glamorous stage performer outfit: short shiny purple jacket with gold lining and big gold shoulder tassels, white shirt covering the whole torso, black pants with a gold stripe, gold gloves, a gold star on the chest. Keep the bright green skin, the magenta hair, the face, the body pose and the white sneakers exactly the same."
- },
- {
-  "id": "hx_f_monk",
-  "kind": "edit",
-  "from": "hx_f2#0",
-  "desc": "Change only her clothes to a martial arts monk outfit: wrapped cream white and violet robe covering the torso, violet sash with long ends flowing behind, white hand wraps, wooden bead necklace, loose violet pants. Keep the bright green skin, the magenta hair, the face, the body pose and the white sneakers exactly the same."
- },
- {
-  "id": "hx_f_tycoon",
-  "kind": "edit",
-  "from": "hx_f2#0",
-  "desc": "Change only her clothes to a rich boss outfit: sharp teal suit vest over a rolled up white shirt, long black fur collar coat worn over the shoulders, gold tie, gold rings and a gold watch, dark pants. Keep the bright green skin, the magenta hair, the face, the body pose and the white sneakers exactly the same."
- },
- {
-  "from": "hx_m_titan#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_titan_idle",
-  "n": 6,
-  "desc": "fighting stance idle facing right, bounces lightly, fists up, breathing, clothes move gently, feet planted, seamless loop. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_titan#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_titan_atk",
-  "n": 8,
-  "desc": "facing right: quick wind-up, steps forward and throws one huge fast punch to the right with his armoured fist, arm fully extended with a burst of white and red light at the fist, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_titan#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_titan_pow",
-  "n": 10,
-  "desc": "facing right: slams the ground with both fists sending up a tall red shockwave and flying rocks, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_titan#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_titan_hit",
-  "n": 4,
-  "desc": "facing right: gets hit hard, head and chest snap back to the left, teeth clenched, slides back on the heels. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_maker#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_maker_idle",
-  "n": 6,
-  "desc": "fighting stance idle facing right, bounces lightly, fists up, breathing, clothes move gently, feet planted, seamless loop. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_maker#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_maker_atk",
-  "n": 8,
-  "desc": "facing right: quick wind-up, steps forward and throws one huge fast punch to the right with his brass mechanical glove, arm fully extended with a burst of orange sparks and steam at the fist, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_maker#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_maker_pow",
-  "n": 10,
-  "desc": "facing right: the brass glove whirs, opens and fires a huge blast of orange fire and gears forward to the right, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_maker#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_maker_hit",
-  "n": 4,
-  "desc": "facing right: gets hit hard, head and chest snap back to the left, teeth clenched, slides back on the heels. Skin stays bright green, hair stays bright magenta."
- },
- {
   "from": "hx_m_sage#0",
+  "desc": "Take the hood off his head: the hood hangs down behind the neck, showing his whole head with very short bright magenta hair and bright green ear. Keep the coat, the bright green face, the pose and everything else exactly the same."
+ },
+ {
+  "from": "hx_m_sage2#0",
   "pad": 112,
   "dx": -8,
   "kind": "anim",
-  "id": "hx_m_sage_idle",
+  "id": "hx_m_sage2_idle",
   "n": 6,
   "desc": "fighting stance idle facing right, bounces lightly, fists up, breathing, clothes move gently, feet planted, seamless loop. Skin stays bright green, hair stays bright magenta."
  },
  {
-  "from": "hx_m_sage#0",
+  "from": "hx_m_sage2#0",
   "pad": 112,
   "dx": -8,
   "kind": "anim",
-  "id": "hx_m_sage_atk",
+  "id": "hx_m_sage2_atk",
   "n": 8,
   "desc": "facing right: quick wind-up, steps forward and throws one huge fast punch to the right with his glowing hand, arm fully extended with a burst of pale blue light at the fist, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
  },
  {
-  "from": "hx_m_sage#0",
+  "from": "hx_m_sage2#0",
   "pad": 112,
   "dx": -8,
   "kind": "anim",
-  "id": "hx_m_sage_pow",
+  "id": "hx_m_sage2_pow",
   "n": 10,
   "desc": "facing right: raises both hands as blue runes circle him, then hurls a huge pale blue energy ball to the right, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
  },
  {
-  "from": "hx_m_sage#0",
+  "from": "hx_m_sage2#0",
   "pad": 112,
   "dx": -8,
   "kind": "anim",
-  "id": "hx_m_sage_hit",
+  "id": "hx_m_sage2_hit",
   "n": 4,
   "desc": "facing right: gets hit hard, head and chest snap back to the left, teeth clenched, slides back on the heels. Skin stays bright green, hair stays bright magenta."
  },
  {
-  "from": "hx_m_star#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_star_idle",
-  "n": 6,
-  "desc": "fighting stance idle facing right, bounces lightly, fists up, breathing, clothes move gently, feet planted, seamless loop. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_star#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_star_atk",
-  "n": 8,
-  "desc": "facing right: quick wind-up, steps forward and throws one huge fast punch to the right with his gold glove, arm fully extended with a burst of gold stars at the fist, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_star#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_star_pow",
-  "n": 10,
-  "desc": "facing right: spins around once with a spotlight on him, then kicks high to the right in a shower of gold stars, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_star#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_star_hit",
-  "n": 4,
-  "desc": "facing right: gets hit hard, head and chest snap back to the left, teeth clenched, slides back on the heels. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_monk#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_monk_idle",
-  "n": 6,
-  "desc": "fighting stance idle facing right, bounces lightly, fists up, breathing, clothes move gently, feet planted, seamless loop. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_monk#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_monk_atk",
-  "n": 8,
-  "desc": "facing right: quick wind-up, steps forward and throws one huge fast punch to the right with his open palm, arm fully extended with a burst of violet light at the fist, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_monk#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_monk_pow",
-  "n": 10,
-  "desc": "facing right: breathes in with palms together, then thrusts both palms to the right with a giant violet wave of energy, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_monk#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_monk_hit",
-  "n": 4,
-  "desc": "facing right: gets hit hard, head and chest snap back to the left, teeth clenched, slides back on the heels. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_tycoon#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_tycoon_idle",
-  "n": 6,
-  "desc": "fighting stance idle facing right, bounces lightly, fists up, breathing, clothes move gently, feet planted, seamless loop. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_tycoon#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_tycoon_atk",
-  "n": 8,
-  "desc": "facing right: quick wind-up, steps forward and throws one huge fast punch to the right with his ringed fist, arm fully extended with a burst of gold coins at the fist, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_tycoon#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_tycoon_pow",
-  "n": 10,
-  "desc": "facing right: flips a gold coin in the air, catches it and throws a punch to the right that explodes in a shower of gold coins, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_m_tycoon#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_m_tycoon_hit",
-  "n": 4,
-  "desc": "facing right: gets hit hard, head and chest snap back to the left, teeth clenched, slides back on the heels. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_titan#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_titan_idle",
-  "n": 6,
-  "desc": "fighting stance idle facing right, bounces lightly, fists up, breathing, clothes move gently, feet planted, seamless loop. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_titan#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_titan_atk",
-  "n": 8,
-  "desc": "facing right: quick wind-up, steps forward and throws one huge fast punch to the right with her armoured fist, arm fully extended with a burst of white and red light at the fist, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_titan#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_titan_pow",
-  "n": 10,
-  "desc": "facing right: slams the ground with both fists sending up a tall red shockwave and flying rocks, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_titan#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_titan_hit",
-  "n": 4,
-  "desc": "facing right: gets hit hard, head and chest snap back to the left, teeth clenched, slides back on the heels. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_maker#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_maker_idle",
-  "n": 6,
-  "desc": "fighting stance idle facing right, bounces lightly, fists up, breathing, clothes move gently, feet planted, seamless loop. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_maker#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_maker_atk",
-  "n": 8,
-  "desc": "facing right: quick wind-up, steps forward and throws one huge fast punch to the right with her brass mechanical glove, arm fully extended with a burst of orange sparks and steam at the fist, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_maker#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_maker_pow",
-  "n": 10,
-  "desc": "facing right: the brass glove whirs, opens and fires a huge blast of orange fire and gears forward to the right, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_maker#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_maker_hit",
-  "n": 4,
-  "desc": "facing right: gets hit hard, head and chest snap back to the left, teeth clenched, slides back on the heels. Skin stays bright green, hair stays bright magenta."
- },
- {
+  "id": "hx_f_sage2",
+  "kind": "edit",
   "from": "hx_f_sage#0",
+  "desc": "Take the hood off her head: the hood hangs down behind the neck, showing her whole head with very short bright magenta hair and bright green ear. Keep the coat, the bright green face, the pose and everything else exactly the same."
+ },
+ {
+  "from": "hx_f_sage2#0",
   "pad": 112,
   "dx": -8,
   "kind": "anim",
-  "id": "hx_f_sage_idle",
+  "id": "hx_f_sage2_idle",
   "n": 6,
   "desc": "fighting stance idle facing right, bounces lightly, fists up, breathing, clothes move gently, feet planted, seamless loop. Skin stays bright green, hair stays bright magenta."
  },
  {
-  "from": "hx_f_sage#0",
+  "from": "hx_f_sage2#0",
   "pad": 112,
   "dx": -8,
   "kind": "anim",
-  "id": "hx_f_sage_atk",
+  "id": "hx_f_sage2_atk",
   "n": 8,
   "desc": "facing right: quick wind-up, steps forward and throws one huge fast punch to the right with her glowing hand, arm fully extended with a burst of pale blue light at the fist, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
  },
  {
-  "from": "hx_f_sage#0",
+  "from": "hx_f_sage2#0",
   "pad": 112,
   "dx": -8,
   "kind": "anim",
-  "id": "hx_f_sage_pow",
+  "id": "hx_f_sage2_pow",
   "n": 10,
   "desc": "facing right: raises both hands as blue runes circle her, then hurls a huge pale blue energy ball to the right, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
  },
  {
-  "from": "hx_f_sage#0",
+  "from": "hx_f_sage2#0",
   "pad": 112,
   "dx": -8,
   "kind": "anim",
-  "id": "hx_f_sage_hit",
-  "n": 4,
-  "desc": "facing right: gets hit hard, head and chest snap back to the left, teeth clenched, slides back on the heels. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_star#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_star_idle",
-  "n": 6,
-  "desc": "fighting stance idle facing right, bounces lightly, fists up, breathing, clothes move gently, feet planted, seamless loop. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_star#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_star_atk",
-  "n": 8,
-  "desc": "facing right: quick wind-up, steps forward and throws one huge fast punch to the right with her gold glove, arm fully extended with a burst of gold stars at the fist, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_star#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_star_pow",
-  "n": 10,
-  "desc": "facing right: spins around once with a spotlight on her, then kicks high to the right in a shower of gold stars, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_star#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_star_hit",
-  "n": 4,
-  "desc": "facing right: gets hit hard, head and chest snap back to the left, teeth clenched, slides back on the heels. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_monk#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_monk_idle",
-  "n": 6,
-  "desc": "fighting stance idle facing right, bounces lightly, fists up, breathing, clothes move gently, feet planted, seamless loop. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_monk#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_monk_atk",
-  "n": 8,
-  "desc": "facing right: quick wind-up, steps forward and throws one huge fast punch to the right with her open palm, arm fully extended with a burst of violet light at the fist, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_monk#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_monk_pow",
-  "n": 10,
-  "desc": "facing right: breathes in with palms together, then thrusts both palms to the right with a giant violet wave of energy, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_monk#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_monk_hit",
-  "n": 4,
-  "desc": "facing right: gets hit hard, head and chest snap back to the left, teeth clenched, slides back on the heels. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_tycoon#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_tycoon_idle",
-  "n": 6,
-  "desc": "fighting stance idle facing right, bounces lightly, fists up, breathing, clothes move gently, feet planted, seamless loop. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_tycoon#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_tycoon_atk",
-  "n": 8,
-  "desc": "facing right: quick wind-up, steps forward and throws one huge fast punch to the right with her ringed fist, arm fully extended with a burst of gold coins at the fist, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_tycoon#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_tycoon_pow",
-  "n": 10,
-  "desc": "facing right: flips a gold coin in the air, catches it and throws a punch to the right that explodes in a shower of gold coins, then returns to the fighting stance. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "from": "hx_f_tycoon#0",
-  "pad": 112,
-  "dx": -8,
-  "kind": "anim",
-  "id": "hx_f_tycoon_hit",
+  "id": "hx_f_sage2_hit",
   "n": 4,
   "desc": "facing right: gets hit hard, head and chest snap back to the left, teeth clenched, slides back on the heels. Skin stays bright green, hair stays bright magenta."
  }
