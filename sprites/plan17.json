@@ -1,28 +1,99 @@
 [
  {
-  "id": "hx_m",
-  "kind": "pro",
-  "w": 96,
-  "style": "src_boss",
-  "desc": "IMPORTANT COLOURS: all skin (face, ears, neck, arms, hands) is painted in shades of pure bright green like a chroma key, and the hair and eyebrows in shades of pure bright magenta. No green or magenta anywhere else. A young athletic man with broad shoulders and very short cropped hair, clean shaven. Full body video game hero sprite, side view facing right, slightly large head, big fists, wide low fighting stance with both fists up, ready to attack, confident face, no glasses. Plain white sleeveless shirt, plain dark grey pants, white sneakers. Bright readable colours, thick dark outline, strong rim light, heroic silhouette, detailed 32-bit fighting game pixel art. "
- },
- {
   "id": "hx_f",
   "kind": "pro",
   "w": 96,
   "style": "src_boss",
-  "desc": "IMPORTANT COLOURS: all skin (face, ears, neck, arms, hands) is painted in shades of pure bright green like a chroma key, and the hair and eyebrows in shades of pure bright magenta. No green or magenta anywhere else. A young athletic woman, strong and feminine, narrower waist, very short cropped pixie hair. Full body video game hero sprite, side view facing right, slightly large head, big fists, wide low fighting stance with both fists up, ready to attack, confident face, no glasses. Plain white sleeveless shirt, plain dark grey pants, white sneakers. Bright readable colours, thick dark outline, strong rim light, heroic silhouette, detailed 32-bit fighting game pixel art. "
+  "desc": "IMPORTANT COLOURS: all skin (face, ears, neck, arms, hands) is painted in shades of bright green like a chroma key, and the hair and eyebrows in shades of bright magenta. No green or magenta anywhere else. Heroine athlete character, a grown woman boxer with a short pixie haircut. Full body video game hero sprite, side view facing right, slightly large head, wide fighting stance with both fists up, ready to fight, confident face. Plain white sleeveless sports shirt, plain dark grey pants, white sneakers. Bright readable colours, thick dark outline, strong rim light, detailed 32-bit fighting game pixel art. "
  },
  {
-  "id": "hx_t1",
+  "id": "hx_f2",
   "kind": "edit",
-  "from": "hx_m#0",
-  "desc": "Change only his clothes to a heavy red and steel gladiator armour with a big red pauldron and studded red gauntlets. Keep the green skin, magenta hair, face, pose and white sneakers exactly the same."
+  "from": "hx_m#1",
+  "desc": "Turn this fighter into a woman athlete: narrower shoulders and waist, slimmer arms, softer face with long eyelashes, short pixie haircut, white sports tank top. Keep the bright green skin, magenta hair, the same fighting pose, grey pants and white sneakers."
  },
  {
-  "id": "hx_t2",
+  "id": "hx_m_titan",
   "kind": "edit",
-  "from": "hx_f#0",
-  "desc": "Change only her clothes to a flowing dark blue sage robe with silver trim and a glowing blue crystal bracelet. Keep the green skin, magenta hair, face, pose and white sneakers exactly the same."
+  "from": "hx_m#1",
+  "desc": "Change only his clothes to heavy red and steel gladiator armour: one big red shoulder plate, studded red gauntlets on both fists, a steel belt with red leather strips, red shin guards. Keep the bright green skin, the magenta hair, the face, the body pose and the white sneakers exactly the same."
+ },
+ {
+  "id": "hx_m_maker",
+  "kind": "edit",
+  "from": "hx_m#1",
+  "desc": "Change only his clothes to an inventor and builder outfit: thick orange leather work apron over a dark brown jacket, brass goggles pushed up on the forehead, one big brass mechanical glove on the front fist, tool belt. Keep the bright green skin, the magenta hair, the face, the body pose and the white sneakers exactly the same."
+ },
+ {
+  "id": "hx_m_sage",
+  "kind": "edit",
+  "from": "hx_m#1",
+  "desc": "Change only his clothes to a battle mage outfit: long dark blue hooded coat open at the front with silver trim and glowing pale blue runes, silver chest clasp, pale blue glowing hand wraps, the coat tails flowing behind. Keep the bright green skin, the magenta hair, the face, the body pose and the white sneakers exactly the same."
+ },
+ {
+  "id": "hx_m_star",
+  "kind": "edit",
+  "from": "hx_m#1",
+  "desc": "Change only his clothes to a glamorous stage performer outfit: short shiny purple jacket with gold lining and big gold shoulder tassels, white shirt, tight black pants with a gold stripe, gold gloves, a gold star on the chest. Keep the bright green skin, the magenta hair, the face, the body pose and the white sneakers exactly the same."
+ },
+ {
+  "id": "hx_m_monk",
+  "kind": "edit",
+  "from": "hx_m#1",
+  "desc": "Change only his clothes to a martial arts monk outfit: wrapped cream white and violet robe with one bare shoulder, violet sash with long ends flowing behind, white hand wraps, wooden bead necklace, loose violet pants. Keep the bright green skin, the magenta hair, the face, the body pose and the white sneakers exactly the same."
+ },
+ {
+  "id": "hx_m_tycoon",
+  "kind": "edit",
+  "from": "hx_m#1",
+  "desc": "Change only his clothes to a rich boss outfit: sharp teal three piece suit vest over a rolled up white shirt, long black fur collar coat worn over the shoulders, gold tie, thick gold rings and a gold watch, dark pants. Keep the bright green skin, the magenta hair, the face, the body pose and the white sneakers exactly the same."
+ },
+ {
+  "id": "hh_afro",
+  "kind": "edit",
+  "from": "hx_m#1",
+  "desc": "Change only the hairstyle to a big round afro, all in bright magenta. Keep the face, green skin, clothes and pose exactly the same."
+ },
+ {
+  "id": "hh_locs",
+  "kind": "edit",
+  "from": "hx_m#1",
+  "desc": "Change only the hairstyle to long thick dreadlocks hanging past the shoulders, all in bright magenta. Keep the face, green skin, clothes and pose exactly the same."
+ },
+ {
+  "id": "hh_curly",
+  "kind": "edit",
+  "from": "hx_m#1",
+  "desc": "Change only the hairstyle to a full mop of loose curls, all in bright magenta. Keep the face, green skin, clothes and pose exactly the same."
+ },
+ {
+  "id": "hh_long",
+  "kind": "edit",
+  "from": "hx_m#1",
+  "desc": "Change only the hairstyle to long straight hair flowing down behind the back, all in bright magenta. Keep the face, green skin, clothes and pose exactly the same."
+ },
+ {
+  "id": "hh_bun",
+  "kind": "edit",
+  "from": "hx_m#1",
+  "desc": "Change only the hairstyle to a tall top knot bun with shaved sides, all in bright magenta. Keep the face, green skin, clothes and pose exactly the same."
+ },
+ {
+  "id": "hh_mohawk",
+  "kind": "edit",
+  "from": "hx_m#1",
+  "desc": "Change only the hairstyle to a tall spiky mohawk, all in bright magenta. Keep the face, green skin, clothes and pose exactly the same."
+ },
+ {
+  "id": "hh_braids",
+  "kind": "edit",
+  "from": "hx_m#1",
+  "desc": "Change only the hairstyle to long cornrow braids tied together behind the head, all in bright magenta. Keep the face, green skin, clothes and pose exactly the same."
+ },
+ {
+  "id": "hh_bald",
+  "kind": "edit",
+  "from": "hx_m#1",
+  "desc": "Remove all the hair: a completely bald smooth head with no hair, bright green scalp. Keep the face, eyebrows, clothes and pose exactly the same."
  }
 ]
