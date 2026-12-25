@@ -180,7 +180,6 @@ function gameSnap(){ const g={v:1, d:TODAY, xp:computeXP(), st:{}, b:{}, fx:[], 
   try { for (const [k] of STATS) g.st[k]=statNow(k); } catch(e){}
   try { const V=vault(); if (V.max) g.b.vault=[Math.round(V.hp),'🏦','Vault','$']; } catch(e){}
   try { const W=wyrm(); if (W.need>1) g.b.wyrm=[Math.round(W.hp),'🐉','Wyrm','$']; } catch(e){}
-  try { for (const k of Object.keys(ABOSS)){ const B=aBossState(k); g.b['ab_'+k]=[Math.round(B.hp),B.ic,B.name.replace(/^The /,''),'']; } } catch(e){}
   try { for (const c of cardBosses()) g.b['card_'+c.name]=[Math.round(c.bal),c.ic,c.name,'$']; } catch(e){}
   try { g.fx=rpgFx(TODAY).map(f=>[f.id,f.ic,f.n,f.b?1:0]); } catch(e){}
   try { g.ch=chestsWaiting().length; } catch(e){}
@@ -195,9 +194,6 @@ function hitDiff(a, b){ const L=[]; let boss=false, crit=false; const sameDay=a.
   if (a.d.slice(0,7)===b.d.slice(0,7)) for (const [id,v] of Object.entries(b.b)){ const o=a.b[id]; if (!o) continue; const dmg=o[0]-v[0]; if (dmg<=0.5) continue;
     boss=true; const kill=v[0]<=0.5&&o[0]>0.5, big=kill||(v[3]===''&&dmg>=40);
     if (big) crit=true; L.push({ic:kill?'💀':v[1], t:kill?`${v[2]} defeated`:`${v[2]} −${fmtHit(dmg,v[3])}`, k:kill?'kill':big?'crit':'hit'}); }
-  const had=new Set(a.fx.map(f=>f[0])), has=new Set(b.fx.map(f=>f[0]));
-  if (sameDay) for (const f of a.fx) if (!f[3] && !has.has(f[0])) L.push({ic:'✓', t:`${f[2]} cured`, k:'cure'});
-  for (const f of b.fx) if (f[3] && !had.has(f[0]) && a.d===b.d) L.push({ic:f[1], t:f[2], k:'buff'});
   if ((b.ch||0)>(a.ch||0)) L.push({ic:'🎁', t:b.ch-a.ch>1?`${b.ch-a.ch} chests`:'Chest earned', k:'loot'});
   if ((b.tier||0)>(a.tier||0)) L.push({ic:'🏆', t:`Season tier ${b.tier}`, k:'tier'});
   if (!L.length) return;
@@ -235,9 +231,8 @@ function hitSound(L, dx, dg){ const k=L.some(x=>x.k==='kill')?'kill':L.some(x=>x
 function hitLog(L){ const R=R_(), H=(R.hits ||= {}), g=Date.now(); (H[TODAY] ||= []).push(...L.filter(x=>x.k!=='xp').map(x=>({ic:x.ic,t:x.t,k:x.k,g}))); H[TODAY]=H[TODAY].slice(-40); R.hitLast=g;
   for (const k of Object.keys(H)) if (k<addDays(TODAY,-14)) delete H[k]; }
 function hitShow(L, tries){ if (hitBusy() && (tries||0)<60){ setTimeout(()=>hitShow(L,(tries||0)+1),500); return; } let box=document.getElementById('hitpop'); if (!box){ box=document.createElement('div'); box.id='hitpop'; box.setAttribute('aria-live','polite'); document.body.appendChild(box); }
-  const show=L.slice(0,3), more=L.length-show.length;
-  for (const [i,x] of show.entries()){ const e=document.createElement('div'); e.className='hp-i hp-'+x.k; e.style.animationDelay=(i*.12)+'s'; e.innerHTML=`<span>${x.ic}</span><b>${esc(x.t)}</b>`; box.appendChild(e); setTimeout(()=>e.remove(),2800+i*120); }
-  if (more>0){ const e=document.createElement('div'); e.className='hp-i hp-more'; e.style.animationDelay=(show.length*.12)+'s'; e.textContent=`+${more} more · see Close the day`; box.appendChild(e); setTimeout(()=>e.remove(),3200); } }
+  const show=L.slice(0,2);   /* b457: two messages at most; the rest is in the day's log */
+  for (const [i,x] of show.entries()){ const e=document.createElement('div'); e.className='hp-i hp-'+x.k; e.style.animationDelay=(i*.12)+'s'; e.innerHTML=`<span>${x.ic}</span><b>${esc(x.t)}</b>`; box.appendChild(e); setTimeout(()=>e.remove(),2800+i*120); } }
 function hitUndo(){ try { const R=R_(), A=(R.hits||{})[TODAY]; if (A && R.hitLast) R.hits[TODAY]=A.filter(x=>x.g!==R.hitLast); R.hitLast=0; } catch(e){} }
 // pops wait while a full-screen moment (level-up, chest, sheet) is open
 function hitBusy(){ return [...document.querySelectorAll('#lvs, #chestm, #g-sheet, .modal')].some(e=>{ if (!e.getClientRects().length) return false; const c=getComputedStyle(e); return c.display!=='none' && c.visibility!=='hidden' && +c.opacity>.05; }); }

@@ -3,7 +3,7 @@
  "parts": [
   {
    "file": "head.html",
-   "anchor": "<title>Tega.exe</title>\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght"
+   "anchor": "<title>Tega.exe</title>"
   },
   {
    "file": "css/00-base.css",
@@ -324,6 +324,10 @@
   {
    "file": "js/356-cards.js",
    "anchor": "/* ===================== b453: one card, everywhere"
+  },
+  {
+   "file": "js/357-fighter.js",
+   "anchor": "/* ===================== b457: you, as a fighter."
   },
   {
    "file": "js/357-goals.js",
