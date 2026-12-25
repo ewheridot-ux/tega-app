@@ -1,6 +1,18 @@
-pro hx_m 4 (96, 96) left before 227.4499999999798
-FAILED {"usage": {"type": "usd", "usd": 0.0}, "id": "fe236773-35ab-403c-9004-2206fadeb397", "status": "failed", "created_at": "2026-12-25T06:55:13.208798+00:00", "last_response": {"code": 5000, "type": "error", "error": "Generation blocked by content policy. The image model's safety filter refused this and
+FAILED {"usage": {"type": "usd", "usd": 0.0}, "id": "9aa4a41e-df62-42f1-b299-b2c66b13d024", "status": "failed", "created_at": "2026-12-25T06:57:05.054206+00:00", "last_response": {"code": 5000, "type": "error", "error": "Generation blocked by content policy. The image model's safety filter refused this and
 none hx_f
-edit hx_t1 1 (96, 96) left before 217.4499999999798
-nothing left to do
-left after 216.4499999999798
+edit hx_f2 1 (96, 96) left before 216.4499999999798
+edit hx_m_titan 1 (96, 96) left before 216.4499999999798
+edit hx_m_maker 1 (96, 96) left before 214.4499999999798
+edit hx_m_sage 1 (96, 96) left before 214.4499999999798
+edit hx_m_star 1 (96, 96) left before 214.4499999999798
+edit hx_m_monk 1 (96, 96) left before 211.4499999999798
+edit hx_m_tycoon 1 (96, 96) left before 211.4499999999798
+edit hh_afro 1 (96, 96) left before 211.4499999999798
+edit hh_locs 1 (96, 96) left before 208.4499999999798
+edit hh_curly 1 (96, 96) left before 208.4499999999798
+edit hh_long 1 (96, 96) left before 208.4499999999798
+edit hh_bun 1 (96, 96) left before 205.4499999999798
+edit hh_mohawk 1 (96, 96) left before 205.4499999999798
+edit hh_braids 1 (96, 96) left before 205.4499999999798
+edit hh_bald 1 (96, 96) left before 202.4499999999798
+left after 201.4499999999798
