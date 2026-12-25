@@ -1,4 +1,3 @@
-new dx_m0 1 (64, 64) left before 46.04999999997017
-new dx_m1 1 (64, 64) left before 45.04999999997017
-new dx_m2 1 (64, 64) left before 44.04999999997017
-left after 43.04999999997017
+edit dx_mb 1 (64, 64) left before 43.04999999997017
+edit dx_fb 1 (64, 64) left before 43.04999999997017
+left after 41.04999999997017
