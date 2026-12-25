@@ -34,19 +34,20 @@ def src(s):   # "name" or "name#2" = that frame of a strip, optionally padded to
     im = Image.open(p).convert('RGBA'); h = im.height; im = im.crop((int(i or 0) * h, 0, int(i or 0) * h + h, h)); q = s.get('pad')
     if q: im = im.crop(im.getbbox()); o = Image.new('RGBA', (q, q)); o.paste(im, ((q - im.width) // 2 + s.get('dx', 0), q - im.height - 3)); im = o
     return im
-floor = 25
+floor = 2
 P = [s for s in json.load(open(f'{D}/plan17.json')) if not os.path.exists(f"{D}/{s['id']}.png")]
 while P:   # several at once, and anything waiting for its source goes round again
     now, P2 = [], []
     for s in P:
         if len(now) >= 5: P2.append(s); continue
         bal = left()
-        if bal < floor + 20: log('stopping, left', bal); P2 = []; break
+        if bal < floor + 2: log('stopping, left', bal); P2 = []; break
         k = s['kind']
         if k == 'pro':
             body = {'description': s['desc'], 'image_size': {'width': s['w'], 'height': s['w']}, 'no_background': True}
             if s.get('style'): st = Image.open(f"{D}/{s['style']}.png").convert('RGBA'); st = st.crop((0, 0, st.height, st.height)); body['style_image'] = {'image': b64(st), 'size': {'width': st.width, 'height': st.height}}; body['style_options'] = {'color_palette': False, 'outline': True, 'detail': True, 'shading': True}
             j = start('/generate-image-v2', body)
+        elif k == 'new': j = start('/create-image-pixen', {'description': s['desc'], 'image_size': {'width': s['w'], 'height': s['w']}, 'no_background': True, 'seed': s.get('seed', 1), **({'direction': s['dir']} if s.get('dir') else {}), **({'view': 'side'} if s.get('side') else {})})
         else:
             im = src(s)
             if im is None: P2.append(s); continue

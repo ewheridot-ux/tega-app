@@ -1,110 +1,23 @@
 [
  {
-  "id": "cz_m_titan_throw",
-  "kind": "anim",
-  "from": "cz_m_titan#0",
-  "pad": 88,
-  "dx": -8,
-  "n": 8,
-  "desc": "standing, facing right: calmly draws his right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
+  "id": "dx_m0",
+  "kind": "new",
+  "w": 64,
+  "seed": 11,
+  "desc": "Cute chibi adventure RPG hero, a friendly young man, big round head about a third of his height, large bright expressive eyes, small warm smile, short neat hair, slim small body, standing upright and relaxed, three quarter view facing right, arms loose at his sides. All skin (face, ears, neck, hands) is pure bright green like a chroma key, all hair and eyebrows pure bright magenta. Plain white t-shirt, plain grey trousers, white shoes. Full body, clean crisp pixel clusters, dark outline, soft shading, high quality 32-bit era pixel art character sprite."
  },
  {
-  "id": "cz_m_maker_throw",
-  "kind": "anim",
-  "from": "cz_m_maker#0",
-  "pad": 88,
-  "dx": -8,
-  "n": 8,
-  "desc": "standing, facing right: calmly draws his right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
+  "id": "dx_m1",
+  "kind": "new",
+  "w": 64,
+  "seed": 42,
+  "desc": "Cute chibi adventure RPG hero, a friendly young man, big round head about a third of his height, large bright expressive eyes, small warm smile, short neat hair, slim small body, standing upright and relaxed, three quarter view facing right, arms loose at his sides. All skin (face, ears, neck, hands) is pure bright green like a chroma key, all hair and eyebrows pure bright magenta. Plain white t-shirt, plain grey trousers, white shoes. Full body, clean crisp pixel clusters, dark outline, soft shading, high quality 32-bit era pixel art character sprite."
  },
  {
-  "id": "cz_m_sage_throw",
-  "kind": "anim",
-  "from": "cz_m_sage#0",
-  "pad": 88,
-  "dx": -8,
-  "n": 8,
-  "desc": "standing, facing right: calmly draws his right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "id": "cz_m_star_throw",
-  "kind": "anim",
-  "from": "cz_m_star#0",
-  "pad": 88,
-  "dx": -8,
-  "n": 8,
-  "desc": "standing, facing right: calmly draws his right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "id": "cz_m_monk_throw",
-  "kind": "anim",
-  "from": "cz_m_monk#0",
-  "pad": 88,
-  "dx": -8,
-  "n": 8,
-  "desc": "standing, facing right: calmly draws his right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "id": "cz_m_tycoon_throw",
-  "kind": "anim",
-  "from": "cz_m_tycoon#0",
-  "pad": 88,
-  "dx": -8,
-  "n": 8,
-  "desc": "standing, facing right: calmly draws his right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "id": "cz_f_titan_throw",
-  "kind": "anim",
-  "from": "cz_f_titan#0",
-  "pad": 88,
-  "dx": -8,
-  "n": 8,
-  "desc": "standing, facing right: calmly draws her right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "id": "cz_f_maker_throw",
-  "kind": "anim",
-  "from": "cz_f_maker#0",
-  "pad": 88,
-  "dx": -8,
-  "n": 8,
-  "desc": "standing, facing right: calmly draws her right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "id": "cz_f_sage_throw",
-  "kind": "anim",
-  "from": "cz_f_sage#0",
-  "pad": 88,
-  "dx": -8,
-  "n": 8,
-  "desc": "standing, facing right: calmly draws her right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "id": "cz_f_star_throw",
-  "kind": "anim",
-  "from": "cz_f_star#0",
-  "pad": 88,
-  "dx": -8,
-  "n": 8,
-  "desc": "standing, facing right: calmly draws her right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "id": "cz_f_monk_throw",
-  "kind": "anim",
-  "from": "cz_f_monk#0",
-  "pad": 88,
-  "dx": -8,
-  "n": 8,
-  "desc": "standing, facing right: calmly draws her right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
- },
- {
-  "id": "cz_f_tycoon_throw",
-  "kind": "anim",
-  "from": "cz_f_tycoon#0",
-  "pad": 88,
-  "dx": -8,
-  "n": 8,
-  "desc": "standing, facing right: calmly draws her right arm back, then swings it forward in one smooth easy toss as if throwing a playing card to the right, arm extended to the right with open hand, then lowers the arm and returns to the same relaxed standing pose. Feet stay planted, head stays level, small natural movement. No effects, no glow, no light, no magic, empty hand. Skin stays bright green, hair stays bright magenta."
+  "id": "dx_m2",
+  "kind": "new",
+  "w": 64,
+  "seed": 77,
+  "desc": "Cute chibi adventure RPG hero, a friendly young man, big round head about a third of his height, large bright expressive eyes, small warm smile, short neat hair, slim small body, standing upright and relaxed, three quarter view facing right, arms loose at his sides. All skin (face, ears, neck, hands) is pure bright green like a chroma key, all hair and eyebrows pure bright magenta. Plain white t-shirt, plain grey trousers, white shoes. Full body, clean crisp pixel clusters, dark outline, soft shading, high quality 32-bit era pixel art character sprite."
  }
 ]
