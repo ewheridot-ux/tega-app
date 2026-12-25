@@ -54,7 +54,7 @@ function relicsOwned(){ return rpgC('rlown',()=>{ const lv=levelFor(computeXP())
 function relicsEq(){ const X=rl3(), own=relicsOwned(); if (!X.eq) return own.slice(0,3); return X.eq.filter(id=>own.includes(id)).slice(0,3); }
 /* the relics a week fights with: fixed the first time that week is seen (render calls rlSnap), so later swaps never change it */
 function relicsFor(w){ const X=rl3(); return X.wk[w]||[]; }   /* snapshot only: computing it here would loop through XP */
-function rlSnap(){ try { const X=rl3(); if (!X.wk[THIS_WEEK]){ X.wk[THIS_WEEK]=relicsEq(); _mVer++; } } catch(e){} q5Snap(); }
+function rlSnap(){ try { xcStale(); } catch(e){} try { const X=rl3(); if (!X.wk[THIS_WEEK]){ X.wk[THIS_WEEK]=relicsEq(); _mVer++; } } catch(e){} q5Snap(); }
 /* Spare Ember: in a week that wore it, the first missed day still counts for your streak */
 function rlEmber(k){ try { const X=(R_().rl3||{}).wk||{}, w=isoWeek(k); if (!(X[w]||[]).includes('ember')||k>=TODAY) return false; const m=weekMonday(w);
   for (let d=m; d<TODAY&&d<=addDays(m,6); d=addDays(d,1)) if (!dayActive(d)&&!(S.shieldUsed||{})[d]&&!rpgSafe(d)) return d===k; return false; } catch(e){ return false; } }
@@ -74,7 +74,7 @@ function p3RelicNight(cs, d, I, rl, ctx){ ctx=ctx||{}; const has=id=>rl.includes
   const stop=!!I&&I.k!=='open'&&((I.small?cs.filter(c=>Math.round((c.dmg-(c.sb||0))*p3Fade(c,d))<=I.small).length>1:ty.includes(I.stop))||(has('seal')&&ty.includes('money'))||cl==='monk'), dead=[], k=I&&!stop?I.k:I&&I.k==='open'?'open':'';
   if (k==='hide'&&nums.length) dead.push(nums.indexOf(Math.max(...nums))); if (k==='web'&&nums.length>2) dead.push(nums.lastIndexOf(Math.min(...nums)));
   if (dead.length) base=Math.round(base*(1-nums[dead[0]]/Math.max(1,nums.reduce((a,b)=>a+b,0))));
-  const half=k==='block'||(k==='gate'&&cs.length>2), mult=k==='lock'?1:1+pairs, off=k==='armour'?I.v:0, x=(half?.5:1)*(cl==='monk'?2:1)*(k==='open'?1.5:1)*(1-RULES.shieldPct*(ctx.sh||0));   /* b450: his shields */
+  const half=k==='block'||(k==='gate'&&cs.length>2), mult=k==='lock'||ctx.brk?1:1+pairs, off=k==='armour'?I.v:0, x=(half?.5:1)*(cl==='monk'?2:1)*(k==='open'?1.5:1)*(1-RULES.shieldPct*(ctx.sh||0));   /* b450: his shields */
   return {base, mult, stop, half, dead, off, dmg:Math.max(0,Math.round(base*mult*x)-off), nums:nums.map((n,i)=>dead.includes(i)?0:n)}; }
 
 /* ---------- the Sunday screen (A) and the change screen (C), drawn on the camp's pixel grid ---------- */

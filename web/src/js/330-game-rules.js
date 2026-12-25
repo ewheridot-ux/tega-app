@@ -2,7 +2,7 @@
    Every log in the app is an action with an area and a power (the action table below). XP is paid by the action itself (unchanged);
    the card is the action's second life: you play it against this week's villain. Money goals are money quests, not bosses. */
 const RULES={ bombP:25, dailyP:3, checkinP:2, closeP:2, winP:4, mainP:15, weeklyP:10, sideP:{S:5,M:15,B:40}, gymP:12, prP:5, deadlineP:10, castP:8, optP:10, jobP:35,
-  hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, p3Hp:.36, v4Hp:.6, tnHp:.33, tnUp:1.1, tnDown:.78, tnMax:6, tnCl:1.12, shields:3, shieldPct:.16, shieldHp:.05, statStep:5, statMax:5, statHp:.8, sqHp:1.7, sqHide:.25, sqWind:.25, sqHeal:.12, sideHp:1.5, sideNights:3, sideDays:14, sideRest:28, sideCard:20, finP:10, finAlly:6, healPct:.05, armorMax:8, brokenX:2, mainHp:1.1, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
+  hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, p3Hp:.36, v4Hp:.6, tnHp:.33, tnStat:.35, tnGr:.4, tnUp:1.13, tnDown:.78, tnMax:6, tnCl:1.04, shields:3, shieldPct:.16, shieldHp:.05, statStep:5, statMax:5, statHp:.8, sqHp:1.7, sqHide:.25, sqWind:.25, sqHeal:.12, sideHp:1.5, sideNights:3, sideDays:14, sideRest:28, sideCard:20, finP:10, finAlly:6, healPct:.05, armorMax:8, brokenX:2, mainHp:1.1, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
 const YEAR_BOSS={n:'The Old Year', ic:'⌛', c:'#ffd36b', t:'Everything you said you would do'};
 function areaOfTrack(t){ const a=AREAS.find(x=>(x.tracks||[x.track]).includes(t)); return a?a.k:'MIND'; }
 function areaOf(k){ return AREAS.find(a=>a.k===k)||AREAS[AREAS.length-1]; }
@@ -283,9 +283,11 @@ function ladderHtml(){ return `<div class="lad">${ladder().map(b=>`<button class
 function rulesOpen(){ const P=RULES;
   gSheet(plHead('library','THE RULES · 12', 'Your real life is the deck. Your goals are the quests. The rest is who’s in your way.')+`<div class="cf rules pl-b td1"><ol class="ru-l">
       <li><b>Do something real, get a card.</b> A daily is ${P.dailyP} power, a workout ${P.gymP}, a Top 3 ${P.mainP}. Every action also pays its XP once.</li>
-      <li><b>Today is tonight’s hand.</b> You’re dealt your best cards from today and this week, five in all. Play up to 3, hold 1 for tomorrow.</li>
+      <li><b>Today is tonight’s hand.</b> You’re dealt your best cards from today and this week, five in all. Play up to 3, one at a time. Hold 1 for tomorrow.</li>
       <li><b>Pairs multiply the whole hand.</b> Action with Rest, Make with People, Money with Mind.</li>
-      <li><b>You know his move all day.</b> Camp says what he does tonight, what stops it, and what each thing on your list is worth. Tap it for his whole week.</li>
+      <li><b>You know his move all day.</b> Camp says what he does tonight and what stops it. Tap it for his whole week.</li>
+      <li><b>He reads you.</b> Your first card always lands. After that the next slot shows the types he’s watching, and one is a trap. Play it and he takes that card: your combo breaks and the night ends. Every villain guesses in his own way. A Mind card shows you his next trap.</li>
+      <li><b>Win it back.</b> A card he holds blocks part of your hits. Stop his move and he drops the strongest one. Beat him and they all come home. If he gets away, he brings them back next time. Your XP and level are never at risk.</li>
       <li><b>After a big move he’s winded.</b> That night your hit counts ×1.5. Save something strong for it.</li>
       <li><b>Your weekly goals are his shields.</b> He calls you out on up to ${P.shields}. Each shield still up takes ${Math.round(P.shieldPct*100)}% off your hits. Finish the goal and it breaks.</li>
       <li><b>Your class has one move.</b> Do ${P.clCharge} real things of its kind in a week and it’s ready. Use it once a fight. Classes rank up when you win.</li>

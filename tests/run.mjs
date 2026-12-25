@@ -720,9 +720,9 @@ const p3 = await page.evaluate(async () => { const w = ms => new Promise(r => se
   r.same = JSON.stringify(p3Draw(B, TODAY).map(c => c.key)) === JSON.stringify(wkBoss().cards.map(c => c.key));
   document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove()); fightStart(); await w(300);
   r.screen = !!document.querySelector('#f3 .hand') && document.querySelectorAll('#f3 .hand .c4').length === B.cards.length && !!document.querySelector('#bt.p3');
-  const K = B.cards.map(c => c.key); f3Tap(K[0]); if (K[1]) f3Tap(K[1]); await w(100); r.slots = document.querySelectorAll('#f3 .sl .c4').length === Math.min(2, K.length);
+  let K = B.cards.map(c => c.key); const put = async k => { f3Tap(k); f3Tap(k); for (let i = 0; i < 60 && F3.busy; i++) await w(50); }; await put(K[0]); { const nx = B.cards.find(c => c.key !== K[0] && !F3.xc.mk.trap.includes(c.t3)); if (nx) K = [K[0], nx.key, ...K.filter(k => k !== K[0] && k !== nx.key)]; r.first = F3.sel.length === 1 && F3.xc.mk.show.length > 0; if (nx) await put(nx.key); else K = [K[0]]; } await w(100); r.slots = document.querySelectorAll('#f3 .sl .c4').length === Math.min(2, K.length);
   if (K[2]) { f3HoldTap(); f3Tap(K[2]); } const hp0 = B.hp, exp = p3Score(K.slice(0, 2).map(k => B.cards.find(c => c.key === k)), TODAY, B.intent).dmg;
-  const mm = window.matchMedia; window.matchMedia = q => ({ matches: true, addEventListener() {}, removeEventListener() {} }); await f3End(); window.matchMedia = mm; await w(200);
+  const mm = window.matchMedia; window.matchMedia = q => ({ matches: true, addEventListener() {}, removeEventListener() {} }); await f3End(); window.matchMedia = mm; await w(200); r.noCaught = R.n3[wkBoss().w][TODAY].x.c === null && !R.x5;
   const A = wkBoss(); r.took = A.turned && Math.round(A.hp) === Math.max(0, Math.round(hp0 - exp)) && (!K[2] || R.n3[A.w][TODAY].h === K[2]) && !p3Take([K[3] || K[0]]);
   r.xpSame = computeXP0() === x0 + (A.dead ? A.bounty : 0); r.after = !!document.querySelector('#f3 .ban4') && document.querySelectorAll('#f3 .sl .c4').length === Math.min(2, K.length);
   fightEnd(); const k0 = JSON.parse(keep); if (k0.pf) R.pairsFrom = k0.pf; else delete R.pairsFrom; if (k0.n3) R.n3 = k0.n3; else delete R.n3; _mVer++; commit({ skipXp: true }); return r; });

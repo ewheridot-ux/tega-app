@@ -43,21 +43,23 @@ function p3Intent0(w,d,V,max){ const k=hashN(w+'|'+d)%3===0?'block':'heal'; retu
 /* resolve a fight night by night from the stored turns (the same for the weekly villain and the season/year finales) */
 /* t = the played night, or what you would play right now: its class power and what you wear were written down when it was played */
 function p3Ctx(N,by,d,m,at,t){ t=t||{}; const kinds=x=>((N[x]||{}).p||[]).map(k=>by[k]&&kindKey(by[k])); const y1=addDays(d,-1), y2=addDays(d,-2);
-  return {cl:t.cl||'', gr:t.gr||null, n:t.cl!=='tycoon'?0:t.n!=null?t.n:Object.values(by).filter(c=>c.d<=d).length, off:d>m&&!(N[y1]&&N[y1].p&&N[y1].p.length), at, streak:c=>kinds(y1).includes(kindKey(c))&&kinds(y2).includes(kindKey(c))}; }
+  return {brk:!!(t.x&&t.x.c), cl:t.cl||'', gr:t.gr||null, n:t.cl!=='tycoon'?0:t.n!=null?t.n:Object.values(by).filter(c=>c.d<=d).length, off:d>m&&!(N[y1]&&N[y1].p&&N[y1].p.length), at, streak:c=>kinds(y1).includes(kindKey(c))&&kinds(y2).includes(kindKey(c))}; }
 /* a played card keeps the stars it had that night */
 function p3Card(c,t){ if (!c||!t||!t.ev) return c; const v=t.ev[c.key]||0, e=c.ev||0; return v===e?c:{...c, ev:v, dmg:c.dmg-e+v, sb:(c.sb||0)-e+v}; }
-function p3Run(w, m, end, V, max, by, N, rlw){ let hp=max, killedOn='', heals=0, shield=false, windOn='', half=false; const plays=[], last=TODAY<end?TODAY:end;
+function p3Run(w, m, end, V, max, by, N, rlw){ let tk=(V.grudge||[]).slice(); const back=[]; let hp=max, killedOn='', heals=0, shield=false, windOn='', half=false; const plays=[], last=TODAY<end?TODAY:end;
   for (let d=m; d<=last; d=addDays(d,1)){ const t=N[d], I=p3Intent(w,d,V,max), rl=rlw?rlw(d):[]; let stop=shield; shield=false;
-    if (t&&t.p&&t.p.length){ const cs=t.p.map(k=>p3Card(by[k],t)).filter(Boolean), s=p3Score(cs,d,I,rl,{...p3Ctx(N,by,d,m,t.at,t), sh:q5Up(w,t)}); stop=stop||s.stop; if (rl.includes('purse')&&cs.some(c=>c.t3==='money')){ stop=true; shield=true; } hp=Math.max(0,hp-s.dmg);
-      for (const c of cs) plays.push({on:d, t:t.at||0, dmg:Math.round(c.dmg*p3Fade(c,d)), real:Math.round(s.dmg*(c.dmg/Math.max(1,s.base))), c, x:s.mult});
+    if (t&&t.p&&(t.p.length||t.x)){ const cs=t.p.map(k=>p3Card(by[k],t)).filter(Boolean), s=p3Score(cs,d,I,rl,{...p3Ctx(N,by,d,m,t.at,t), sh:q5Up(w,t)}); stop=stop||s.stop; if (rl.includes('purse')&&cs.some(c=>c.t3==='money')){ stop=true; shield=true; }
+      let dm=s.dmg; if (t.x){ const X=xcNight(s,I,tk); dm=X.dmg; tk=X.left; if (X.back) back.push({d,c:X.back}); if (t.x.c&&by[t.x.c]) tk=[...tk,by[t.x.c]]; }   /* b456: what he holds blocks part of the hit */
+      hp=Math.max(0,hp-dm);
+      for (const c of cs) plays.push({on:d, t:t.at||0, dmg:Math.round(c.dmg*p3Fade(c,d)), real:Math.round(dm*(c.dmg/Math.max(1,s.base))), c, x:s.mult});
       if (hp<=0){ killedOn=d; break; } if (V.sq&&!half&&hp<=max/2){ half=true; if (sqHas(V.sq,2,d)){ hp+=Math.round(max*RULES.sqWind); windOn=d; } } }   /* b452: the season boss gets back up once, unless you took that power */
     if (d<TODAY && (I.k==='heal'||I.k==='flood') && !stop && !(S.days[d]||{}).gentle && !shelterAt(d)){ const h0=hp; hp=Math.min(max,hp+I.v); if (hp>h0) heals++; } }
-  return {hp, killedOn, heals, plays, windOn}; }
+  return {hp, killedOn, heals, plays, windOn, taken:killedOn?[]:tk, back}; }
 /* one night's hit: numbers (faded) added, × pairs, halved by an unstopped BLOCK */
 function p3Score(cards, d, I, rl, ctx){ return p3RelicNight(cards, d, I, rl||[], ctx); }   /* b447: one place for the maths, relics or not */
 /* b455: what a night was really worth: the best three of that day's cards, pairs and all */
 function tnDayPot(L){ const C=L.slice().sort((x,y)=>y[0]-x[0]).slice(0,10), n=C.length; let m=0; for (let i=0;i<n;i++) for (let j=i;j<n;j++) for (let k=j;k<n;k++){ if (k===j&&j!==i) continue; const T=i===j?(k===j?[C[i]]:null):[C[i],C[j],C[k]]; if (!T) continue; const v=T.reduce((s,x)=>s+x[0],0)*p3Mult(T.map(x=>x[1])); if (v>m) m=v; } for (let i=0;i<n;i++) for (let j=i+1;j<n;j++){ const v=(C[i][0]+C[j][0])*p3Mult([C[i][1],C[j][1]]); if (v>m) m=v; } return m; }
-function p3Pot(a,b,st,gr,ev,pr){ if (pr) return rpgC('tnpot:'+a+b+(st?JSON.stringify(st):'')+(gr?JSON.stringify(gr):'')+(ev?'ev':''),()=>{ const by={}; for (const e of actionsIn(a,b)){ const t=c3Type(e); (by[e.d] ||= []).push([e.dmg+(st?RULES.statHp*st5Bonus(st[e.st]):0)+(gr?RULES.grHp*grAdd(gr,{area:e.area,t3:t}):0)+(ev?RULES.grHp*(cardTier(e)-1):0),t]); } return Object.values(by).reduce((t,L)=>t+tnDayPot(L),0); });
+function p3Pot(a,b,st,gr,ev,pr){ if (pr) return rpgC('tnpot:'+a+b+(st?JSON.stringify(st):'')+(gr?JSON.stringify(gr):'')+(ev?'ev':''),()=>{ const by={}; for (const e of actionsIn(a,b)){ const t=c3Type(e); (by[e.d] ||= []).push([e.dmg+(st?RULES.tnStat*st5Bonus(st[e.st]):0)+(gr?RULES.tnGr*grAdd(gr,{area:e.area,t3:t}):0)+(ev?RULES.tnGr*(cardTier(e)-1):0),t]); } return Object.values(by).reduce((t,L)=>t+tnDayPot(L),0); });
    return rpgC('p3pot:'+a+b+(ev?'ev':'')+(st?JSON.stringify(st):'')+(gr?JSON.stringify(gr):''),()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg+(st?RULES.statHp*st5Bonus(st[e.st]):0)+(gr?RULES.grHp*grAdd(gr,{area:e.area,t3:c3Type(e)}):0)+(ev?RULES.grHp*(cardTier(e)-1):0)); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
 function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.n3||{})[w]||{};
   const v4=m>=v4From(), adj=tnOn(w)&&pb&&!pb.none?Math.min(RULES.tnMax,Math.max(.6,(tnOn(pb.w)?pb.adj||1:1)*(pb.sheltered?1:pb.dead?RULES.tnUp:RULES.tnDown))):pb&&!pb.none?Math.min(clHp(w)>1?1.85:q5On(w)?1.65:v4?1.3:3,Math.max(v4?.55:.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.1:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
@@ -66,11 +68,13 @@ function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.
   for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, kk=kindKey(e); if (dkOut(kk,w)) continue; const up=dkUps(kk,w), ev=evOn(w)?cardTier(e)-1:0, sb=st5Bonus(st5[e.st])+ev, c={...e, ev, key, rar:cardRar(e), dmg:dkPow(e.dmg,up,w)+sb, sb, up}; c.t3=c3Type(c); deck.push(c); by[key]=c; }   /* b422: Sunday upgrades and retires count from the next week */
   for (const x of R.spent||[]) if (x.item==='bomb'&&!x.k&&x.d>=m&&x.d<=end){ const key='w|bomb|'+x.d, c={d:x.d, l:'Bomb', dmg:RULES.bombP, area:'MONEY', kind:'bomb', key, rar:'E', up:0, t3:'money', nofade:1}; deck.push(c); by[key]=c; }   /* b446: a bomb is a card like any other, and always in hand the night you buy it */
   for (const c of sdCards(m,end)){ deck.push(c); by[c.key]=c; }   /* b452: side quest prizes */
-  const {hp, killedOn, heals, plays}=p3Run(w, m, end, V, max, by, N, ()=>relicsFor(w));
+  /* b456: what he still has of yours from the last time it was his week */
+  const G={...(pb&&pb.G||{})}; if (pb&&pb.P3) G[pb.k]=pb.dead?[]:(pb.taken||[]).slice().sort((x,y)=>y.dmg-x.dmg).slice(0,3).map(c=>({...c, key:c.grudge?c.key:'g|'+c.key, at0:c.at0||c.d, nofade:1, grudge:1})); const grudge=G[V.k]||[]; for (const c of grudge) by[c.key]=c;
+  const {hp, killedOn, heals, plays, taken, back}=p3Run(w, m, end, {...V,grudge}, max, by, N, ()=>relicsFor(w)); for (const b of back) if (b.c.grudge) deck.push(by[b.c.key]={...b.c, d:b.d});
   const live=m<=TODAY&&TODAY<=end, dead=!!killedOn, bounty=RULES.wkXP+10*heals;
   const B={...V, w, m, end, P3:true, NEW:true, primed:0, esc:false, armor:0, armorLeft:0, broken:false, brokeOn:'', terrain:'clear', syn:{x:1},
     sheltered:(()=>{ for (let k=m;k<=end&&k<=TODAY;k=addDays(k,1)) if (shelterAt(k)) return true; return false; })(), shelterNow:shelterAt(TODAY),
-    ctx:{kind:'wk', id:w}, max, hp, pct:hp/max, dead, killedOn, heals, bounty, adj, deck, n3:N, plays, live, gone:!live&&!dead&&end<TODAY, left:daysBetween(TODAY,end)};
+    ctx:{kind:'wk', id:w}, max, hp, pct:hp/max, dead, killedOn, heals, bounty, adj, deck, taken, back, G, n3:N, plays, live, gone:!live&&!dead&&end<TODAY, left:daysBetween(TODAY,end)};
   B.intent=live&&!dead?p3Intent(w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p);
   B.cards=live&&!dead&&!B.turned?p3Draw(B,TODAY):[]; return B; }
 /* tonight's 5: the card you held last night first, then a fixed shuffle (the same hand every time you open it today) */
@@ -84,9 +88,10 @@ function p3Left(B,d){ const used=new Set(); for (const [k,t] of Object.entries(B
 function p3Best(B,d,hand,cl){ hand=hand||p3Draw(B,d); const I=p3Intent(B.w,d,B,B.max), rl=B.fin?[]:relicsFor(B.w), by={}; for (const c of B.deck) by[c.key]=c; const cx={...p3Ctx(B.n3||{},by,d,B.m,Date.now(),{cl:cl||'', gr:grNow()}), sh:q5Up(B.w)}; let best={dmg:-1,p:[]};
   const pick=(i,cur)=>{ if (cur.length){ const s=p3Score(cur,d,I,rl,cx), v=s.dmg+(s.stop&&(I.k==='heal'||I.k==='flood')?I.v:0); if (v>best.dmg) best={dmg:v,p:cur.slice()}; } if (cur.length===3) return; for (let j=i;j<hand.length;j++){ cur.push(hand[j]); pick(j+1,cur); cur.pop(); } };
   pick(0,[]); const rest=hand.filter(c=>!best.p.includes(c)).sort((a,b)=>b.dmg-a.dmg); return {p:best.p.map(c=>c.key), h:rest[0]?rest[0].key:null}; }
-function p3Take(keys, hold, B, cl){ B=B||wkBoss(); if (!B.P3||!B.live||B.dead||B.turned) return false; const hand=B.cards.map(c=>c.key);
-  keys=[...new Set(keys)].filter(k=>hand.includes(k)).slice(0,3); if (!keys.length) return false; if (hold&&(!hand.includes(hold)||keys.includes(hold))) hold=null;
-  const R=R_(), T={p:keys, h:hold||null, at:Date.now()}, cx=B.ctx||{kind:'wk', id:B.w}; if (cx.kind==='wk'&&q5On(B.w)) T.sh=q5Up(B.w); if (cl&&clCharge(B).ready) T.cl=clNow(); { const g=grNow(); if (Object.keys(g).length) T.gr=JSON.parse(JSON.stringify(g)); } if (T.cl==='tycoon') T.n=B.deck.filter(c=>c.d<=TODAY).length; T.ev={}; for (const k of keys){ const c=B.deck.find(x=>x.key===k); if (c&&c.ev) T.ev[k]=c.ev; }
+function p3T(keys, hold, B, cl, x){ const T={p:keys.slice(), h:hold||null, at:Date.now()}, cx=B.ctx||{kind:'wk', id:B.w}; if (cx.kind==='wk'&&q5On(B.w)) T.sh=q5Up(B.w); if (cl&&clCharge(B).ready) T.cl=clNow(); { const g=grNow(); if (Object.keys(g).length) T.gr=JSON.parse(JSON.stringify(g)); } if (T.cl==='tycoon') T.n=B.deck.filter(c=>c.d<=TODAY).length; T.ev={}; for (const k of keys){ const c=B.deck.find(x=>x.key===k); if (c&&c.ev) T.ev[k]=c.ev; } if (x) T.x={c:x.c||null}; return T; }
+function p3Take(keys, hold, B, cl, x){ B=B||wkBoss(); if (!B.P3||!B.live||B.dead||B.turned) return false; const hand=B.cards.map(c=>c.key);
+  keys=[...new Set(keys)].filter(k=>hand.includes(k)).slice(0,3); if (!keys.length&&!(x&&x.c)) return false; if (hold&&(!hand.includes(hold)||keys.includes(hold))) hold=null;
+  const R=R_(), cx=B.ctx||{kind:'wk', id:B.w}, T=p3T(keys,hold,B,cl,x); delete R.x5;
   if (cx.kind==='wk') ((R.n3 ||= {})[B.w] ||= {})[TODAY]=T; else ((R.n3f ||= {})[cx.kind+':'+cx.id] ||= {})[TODAY]=T;
   _mVer++; if (cx.kind!=='wk'){ const A=finBoss3(cx.kind,cx.id); if (A.dead) finKill(cx.kind,cx.id); } commit({skipXp:true}); return true; }
 
@@ -106,7 +111,7 @@ function f3Mount(B){ const bt=document.getElementById('bt'); if (!bt) return; bt
   F3={B, sel:[], hold:null, busy:false}; setTimeout(()=>{ try { if (F3&&F3.B===B&&!navigator.webdriver) vHello(B); } catch(e){} },600);
   const el=document.createElement('div'); el.id='f3'; el.className=(B.k==='leak'?'dC':'dA');
   el.innerHTML=`<div class="f3s">${f3Stage(B)}
-    <div class="nm"><b>${esc(String(B.n||'').toUpperCase())}</b><span>${esc(vPat(B.k)||B.t||'')}</span><div class="nt">${(B.fin?[]:[0,1,2,3,4,5,6]).map(i=>`<i class="${i<nI||(i===nI&&B.turned)?'done':i===nI?'on':''}">${f3Ico('moon',i===nI&&!B.turned?'#ffe08a':'#9a8cb8',10)}</i>`).join('')}<span class="nl">NIGHT ${nI+1} OF ${nN}</span></div></div>
+    <div class="nm"><b>${esc(String(B.n||'').replace(/^The /i,'').toUpperCase())}</b><span>${esc(vPat(B.k)||B.t||'')}</span><div class="nt">${(B.fin?[]:[0,1,2,3,4,5,6]).map(i=>`<i class="${i<nI||(i===nI&&B.turned)?'done':i===nI?'on':''}">${f3Ico('moon',i===nI&&!B.turned?'#ffe08a':'#9a8cb8',10)}</i>`).join('')}<span class="nl">NIGHT ${nI+1} OF ${nN}</span></div></div>
     ${(()=>{ const rl=B.fin?[]:relicsFor(B.w); if (!rl.length) return ''; const P=window.PXC||{}; const tm=rl.includes('lamp')&&B.left>0?p3Intent(B.w,addDays(TODAY,1),B,B.max):null; return `<div class="rlb">${rl.map(id=>{ const R=RLX.find(r=>r.id===id); return R&&rlSrc(R.ic)?`<button class="rlm" onclick="toast('${esc(R.n)}: ${esc(R.t).replace(/'/g,'’')}')" aria-label="${esc(R.n)}: ${esc(R.t)}"><img src="${rlSrc(R.ic)}" alt=""></button>`:''; }).join('')}${tm?`<span class="rlt">TOMORROW: ${tm.n?tm.n:tm.k==='heal'?'HEAL '+tm.v:'BLOCK'}</span>`:''}</div>`; })()}
     ${I&&!B.turned?`<button class="int ${I.k}" onclick="f3Why()" aria-label="Tonight: ${esc(I.t||I.k)}. ${v4Stop(I)?`Stop it with ${v4Stop(I)}.`:''}">${f3Ico(...(F3IC[I.k]||F3IC.block),18)}<b>${I.v?(I.k==='armour'?'−':'')+I.v:I.k==='block'||I.k==='gate'?'½':I.k==='open'?'×1.5':''}</b>${I.small?`<em>2 SMALL</em>`:I.stop?`<img class="st3" src="${BADGES3['I'+I.stop]}" alt="">`:''}<s></s></button>${I.n?`<div class="itx"><b>${esc(I.n)}</b> ${esc(I.t)}${v4Stop(I)?`<br>Stop it: ${v4Stop(I)}`:''}</div>`:''}`:''}
     <div class="hp4"><b class="v num">${Math.round(B.hp)}</b><div class="bar"><i class="hn" style="width:${B.hp/B.max*100}%"></i><i class="hpre"></i><b class="hdm"></b></div></div>
@@ -238,7 +243,7 @@ function finBoss3(kind,id){ return rpgC('fin3:'+kind+id,()=>{ const [m,end]=finW
   else { const Y=yearBoss(id); for (const c of Y.deck) add({key:'y|'+c.id, l:c.text, area:/^sq-/.test(c.id)?'MODEL':/^ms-/.test(c.id)?'CONTENT':'MIND', dmg:/^sq-/.test(c.id)?RULES.finAlly:RULES.finP, kind:'goal'});
     V={k:'oldyear', stop:'mind'}; need=Math.max(1,Y.need); nm=Y.n; sub='The last boss of the year'; dead0=!!(R_().yboss||{})[id]; }
   const max=Math.round(need*RULES.finP*(V.sq?RULES.sqHp:1)), r=p3Run(kind+id, m, end, V, max, by, N), live=m<=TODAY&&TODAY<=end, dead=dead0||!!r.killedOn;
-  const B={...V, n:nm, t:sub, ctx:{kind,id}, P3:true, fin:true, w:kind+id, m, end, deck, n3:N, max, hp:dead?0:r.hp, pct:(dead?0:r.hp)/max, dead, killedOn:r.killedOn, windOn:r.windOn, heals:r.heals, plays:r.plays, live, left:daysBetween(TODAY,end)};
+  const B={...V, n:nm, t:sub, ctx:{kind,id}, P3:true, fin:true, w:kind+id, m, end, deck, n3:N, max, hp:dead?0:r.hp, pct:(dead?0:r.hp)/max, dead, killedOn:r.killedOn, windOn:r.windOn, heals:r.heals, plays:r.plays, taken:r.taken, back:r.back, live, left:daysBetween(TODAY,end)};
   B.intent=live&&!dead?p3Intent(B.w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p); B.cards=live&&!dead&&!B.turned?p3Draw(B,TODAY):[]; return B; }); }
 /* b435: villains talk (Story Bible). A pattern talking, never a diagnosis. Hits get a speech bubble; the big moments (the fight opening,
    a boss remembering you, the last hit) get a cut-in strip with the villain up close. Lines only — nothing here changes the fight. */

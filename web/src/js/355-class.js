@@ -7,7 +7,7 @@
 const CLS={
   titan: {n:'Titan', st:'STR', ty:['action'], what:'training', relic:'belt', c:'#c8323c', p:'Haymaker', t:'Your strongest card counts two and a half times', d:'You move first and think later.'},
   maker: {n:'Maker', st:'DEX', ty:['make'], what:'things you make', relic:'spot', c:'#c86a1c', p:'Masterwork', t:'Adds 1 to tonight’s multiplier', d:'You’d rather build it than talk about it.'},
-  sage:  {n:'Sage', st:'INT', ty:['mind'], what:'reading, study or reflection', relic:'quill', c:'#2f5fc8', p:'Foresight', t:'Draw four more cards tonight', d:'You read the room, and then the book about it.'},
+  sage:  {n:'Sage', st:'INT', ty:['mind'], what:'reading, study or reflection', relic:'quill', c:'#2f5fc8', p:'Foresight', t:'Draw four more cards and see every trap tonight', d:'You read the room, and then the book about it.'},
   star:  {n:'Star', st:'CHA', ty:['social','work'], what:'people or work', relic:'banner', c:'#b83a94', p:'Spotlight', t:'Any three cards hit as ×3', d:'You show up and people remember it.'},
   monk:  {n:'Monk', st:'WIS', ty:['rest'], what:'rest', relic:'bowl', c:'#6a44c8', p:'Stillness', t:'His move fails and your hit counts double', d:'You know when to stop. It’s a weapon.'},
   tycoon:{n:'Tycoon', st:'LUCK', ty:['money'], what:'money care', relic:'purse', c:'#1f8a4e', p:'Compound', t:'Adds 1 for every card you made this week, up to 15', d:'Small numbers, every day, until they aren’t small.'}};
@@ -67,8 +67,8 @@ function clBtn(B,el){ const C=clCharge(B), slot=el.querySelector('.plays'); if (
   const K=CLS[C.k]; b.style.setProperty('--cc',K.c); b.innerHTML=`${clImg(C.k)}<b>${K.p}</b><span>${[...Array(C.need)].map((_,i)=>`<i class="${i<C.n?'on':''}"></i>`).join('')}</span>`; b.classList.toggle('rdy',C.ready); b.classList.toggle('used',C.used);
   b.setAttribute('aria-label',`${K.p}: ${K.t}. ${C.used?'Already used in this fight':C.ready?'Ready':`${C.n} of ${C.need} charged`}`); b.onclick=clUse; }
 function clUse(){ if (!F3||F3.busy) return; const B=F3.B, C=clCharge(B), K=CLS[C.k], b=F3.el.querySelector('.clb'); if (C.used) return toast(`${K.p} is used up for this fight`); if (!C.ready) return toast(`${K.p}: ${K.t.toLowerCase()}. Charge it with ${C.need-C.n} more (${K.what}) this week`);
-  if (C.k==='sage'){ if (F3.cl) return toast('Already drawn'); const have=new Set(B.cards.map(c=>c.key)), used=new Set(Object.values(B.n3||{}).flatMap(t=>t.p||[])), more=B.deck.filter(c=>c.d<=TODAY&&!have.has(c.key)&&!used.has(c.key)).sort((x,y)=>hashN(x.key+TODAY)-hashN(y.key+TODAY)).slice(0,4); if (!more.length) return toast('No more cards to draw. Everything you have is in your hand');
-    F3.cl='sage'; F3.B={...B, cards:[...B.cards]}; const H=F3.el.querySelector('.hand'); for (const c of more){ F3.B.cards.push(c); const w=f3Card(c,B,TODAY); w.classList.add('drawn'); w.onclick=()=>f3Tap(c.key); H.appendChild(w); } f3Refan(); }
+  if (C.k==='sage'){ if (F3.cl) return toast('Already drawn'); const have=new Set(B.cards.map(c=>c.key)), used=new Set([...Object.values(B.n3||{}).flatMap(t=>t.p||[]),...(B.taken||[]).map(c=>c.key)]), more=B.deck.filter(c=>c.d<=TODAY&&!have.has(c.key)&&!used.has(c.key)).sort((x,y)=>hashN(x.key+TODAY)-hashN(y.key+TODAY)).slice(0,4); if (!more.length) return toast('No more cards to draw. Everything you have is in your hand');
+    F3.cl='sage'; F3.B={...B, cards:[...B.cards]}; const H=F3.el.querySelector('.hand'); for (const c of more){ F3.B.cards.push(c); const w=f3Card(c,B,TODAY); w.classList.add('drawn'); w.onclick=()=>f3Tap(c.key); H.appendChild(w); } f3Refan(); if (F3.xc){ F3.xc.fore=F3.xc.seen=true; xcRound(); } }
   else F3.cl=F3.cl?'':C.k;
   b.classList.toggle('on',!!F3.cl); F3.el.style.setProperty('--cc',K.c); F3.el.classList.toggle('clon',!!F3.cl); try { hapHit('hit'); SFX.play(F3.cl?'boom':'tick'); } catch(e){} f3Render(); }
 const _f3MountC=f3Mount;

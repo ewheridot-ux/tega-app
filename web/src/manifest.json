@@ -334,6 +334,10 @@
    "anchor": "/* ===================== b455: tonight."
   },
   {
+   "file": "js/359-trap.js",
+   "anchor": "/* ===================== b456: he reads you."
+  },
+  {
    "file": "js/360-boot.js",
    "anchor": "(function(){ let RX=null; const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','CANVAS','svg','text','NOSCRIPT','CODE','PRE']);"
   },
