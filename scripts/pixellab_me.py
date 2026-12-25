@@ -51,6 +51,40 @@ for k in d:
         fs = frames(k); sh = Image.new('RGBA', (sum(f.width for f in fs), fs[0].height)); x = 0
         for f in fs: sh.paste(f, (x, 0)); x += f.width
         lock('src_' + k, sh)
+# ---- stage 1 of the fighter: four designs from your own portrait, locked like everything else here
+def left(): return float(requests.get(B + '/balance', headers=H, timeout=60).json()['subscription']['generations'])
+def pro(body):
+    for _ in range(20):
+        r = requests.post(B + '/generate-image-v2', json=body, headers=H, timeout=300)
+        if r.status_code == 429: time.sleep(10); continue
+        if r.status_code >= 300: log('ERR', r.status_code, r.text[:300]); return []
+        r = r.json(); break
+    else: return []
+    t0 = time.time()
+    while time.time() - t0 < 900:
+        time.sleep(6); jj = requests.get(f"{B}/background-jobs/{r['background_job_id']}", headers=H, timeout=60).json()
+        if jj.get('status') == 'completed': r = jj.get('last_response') or {}; return [img(x) for x in (r.get('images') or ([r['image']] if r.get('image') else []))]
+        if jj.get('status') == 'failed': log('FAILED'); return []
+    return []
+MODE = open('ci/run-pixellab').read()
+if 'hero2-concepts' in MODE:
+    p = open('web/art/pxl.js').read(); P = json.JSONDecoder().raw_decode(p[p.index('{'):])[0]; e = P.get('idleHD') or P['idle']; im = Image.open(io.BytesIO(base64.b64decode(e['src'].split(',', 1)[1]))).convert('RGBA'); n = e.get('n') or im.width // im.height; face = im.crop((0, 0, im.width // n, im.height)); face = face.resize((face.width * max(1, 256 // face.width), face.height * max(1, 256 // face.width)), 0)
+    boss = Image.open('sprites/src_boss.png').convert('RGBA') if os.path.exists('sprites/src_boss.png') else None
+    who = 'Same man as the portrait: warm dark brown skin, short black hair, black-rimmed glasses, clean shaven, confident smirk. Full body video game hero sprite, side view facing right, strong athletic build with broad shoulders, slightly large head and big fists, wide low fighting stance with both fists up, ready to attack. Bright readable colours, thick dark outline, strong rim light, heroic silhouette, detailed 32-bit fighting game pixel art. '
+    looks = {'a': 'Outfit: open black varsity bomber jacket with gold sleeves and gold trim over a white shirt, dark tapered pants with a gold side stripe, white high-top sneakers, both fists wrapped in glowing golden bandages.',
+      'b': 'Outfit: long flowing crimson scarf blowing behind him, sleeveless dark navy hooded vest, one huge ornate gold and steel gauntlet on the front arm crackling with amber energy, white high-top sneakers.',
+      'c': 'Outfit: street samurai: knee-length black coat with deep red lining flaring behind him, gold shoulder guard, white shirt, glowing amber energy fists, white high-top sneakers.'}
+    for k, o in looks.items():
+        bal = left()
+        if bal < 150: log('stopping, left', bal); break
+        body = {'description': who + o, 'image_size': {'width': 96, 'height': 96}, 'no_background': True, 'reference_images': [{'image': b64(face), 'size': {'width': face.width, 'height': face.height}, 'usage_description': 'The face, glasses, hair and skin colour of the hero'}]}
+        if boss: body['style_image'] = {'image': b64(boss), 'size': {'width': boss.width, 'height': boss.height}}; body['style_options'] = {'color_palette': False, 'outline': True, 'detail': True, 'shading': True}
+        ims = pro(body)
+        if not ims: log('none', k); continue
+        w, h = ims[0].size; sh = Image.new('RGBA', (w * len(ims), h))
+        for i, x in enumerate(ims): sh.paste(x, (i * w, 0))
+        lock('hero2_' + k, sh); log('locked concept', k, len(ims), (w, h), 'was', bal, 'now', left())
+    os.remove(mejs); sys.exit(0)
 src = 'me_walk' if 'me_walk' in d else sorted(k for k in d if k.startswith('me_'))[0]
 f0 = frames(src)[0]; pad = Image.new('RGBA', (64, 64)); pad.paste(f0, ((64 - f0.width) // 2, 64 - f0.height - 2), f0)
 for name, action in [('atk', 'side view fighter facing right: steps forward and throws one powerful punch with the right fist, body leaning into it, then returns to standing'), ('atk2', 'side view, facing right: swings the right arm forward in a strong overhand throw, then returns to standing'), ('idle2', 'standing still facing right, breathing slowly, shoulders and chest rise a little, feet planted, seamless loop')]:
