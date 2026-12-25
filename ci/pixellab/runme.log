@@ -1,4 +1,4 @@
 keys: ['me_look', 'me_side', 'me_stretch', 'me_walk', 'me_work']
-locked atk 9 (64, 64)
-locked atk2 9 (64, 64)
-locked idle2 7 (64, 64)
+locked concept a 4 (96, 96) was 335.5999999999899 now 325.5999999999899
+locked concept b 4 (96, 96) was 325.5999999999899 now 315.5999999999899
+locked concept c 4 (96, 96) was 315.5999999999899 now 305.5999999999899
