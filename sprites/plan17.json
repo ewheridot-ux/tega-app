@@ -1,128 +1,110 @@
 [
  {
-  "id": "dx_m_titan",
-  "kind": "edit",
-  "from": "dx_mb2#0",
-  "desc": "Change only the clothes to a champion costume: flowing bright red cape over the shoulders with a gold lion clasp, white and gold tunic, wide gold champion belt, brown leather bracers, red boots with gold trim. Rich detailed costume with a strong silhouette. Keep the bald bright green head, bright magenta eyebrows, big eyes, smile, relaxed pose, body size and pixel style exactly the same."
+  "id": "dx_m_titan_sig",
+  "kind": "anim",
+  "from": "dx_m_titan#0",
+  "pad": 80,
+  "dx": -4,
+  "n": 8,
+  "desc": "facing right the whole time with the face always visible: crouches a little, then leaps up with one arm raised high to the sky in a heroic victory pose, red cape whipping behind, and lands back on both feet, then returns to the relaxed standing pose. Smooth clean motion. No glow, no light, no magic effects, no lines. The bald bright green head, magenta eyebrows and big eyes stay exactly the same."
  },
  {
-  "id": "dx_m_maker",
-  "kind": "edit",
-  "from": "dx_mb2#0",
-  "desc": "Change only the clothes to an inventor costume: brown leather apron coat full of tools, big brass goggles hanging around the neck, one large brass mechanical glove with glowing orange gears, a copper backpack with a little chimney pipe, heavy boots. Rich detailed costume with a strong silhouette. Keep the bald bright green head, bright magenta eyebrows, big eyes, smile, relaxed pose, body size and pixel style exactly the same."
+  "id": "dx_f_titan_sig",
+  "kind": "anim",
+  "from": "dx_f_titan#0",
+  "pad": 80,
+  "dx": -4,
+  "n": 8,
+  "desc": "facing right the whole time with the face always visible: crouches a little, then leaps up with one arm raised high to the sky in a heroic victory pose, red cape whipping behind, and lands back on both feet, then returns to the relaxed standing pose. Smooth clean motion. No glow, no light, no magic effects, no lines. The bald bright green head, magenta eyebrows and big eyes stay exactly the same."
  },
  {
-  "id": "dx_m_sage",
-  "kind": "edit",
-  "from": "dx_mb2#0",
-  "desc": "Change only the clothes to a star wizard costume: long flowing midnight blue robe covered in gold stars, a wide gold collar with a glowing blue gem, a big open spell book hanging from the belt, a pale blue lining, pointed blue shoes. Rich detailed costume with a strong silhouette. Keep the bald bright green head, bright magenta eyebrows, big eyes, smile, relaxed pose, body size and pixel style exactly the same."
+  "id": "dx_m_maker_sig",
+  "kind": "anim",
+  "from": "dx_m_maker#0",
+  "pad": 80,
+  "dx": -4,
+  "n": 8,
+  "desc": "facing right the whole time with the face always visible: pulls back the big mechanical glove, then pushes it straight out to the right with the whole arm stretched, body leaning forward, and pulls it back, then returns to the relaxed standing pose. Smooth clean motion. No glow, no light, no magic effects, no lines. The bald bright green head, magenta eyebrows and big eyes stay exactly the same."
  },
  {
-  "id": "dx_m_star",
-  "kind": "edit",
-  "from": "dx_mb2#0",
-  "desc": "Change only the clothes to a pop star costume: sparkling royal purple tailcoat with giant gold shoulder pads and a tall collar, white ruffled shirt, gold microphone on the belt, black trousers with gold lightning bolts, shiny gold platform boots. Rich detailed costume with a strong silhouette. Keep the bald bright green head, bright magenta eyebrows, big eyes, smile, relaxed pose, body size and pixel style exactly the same."
+  "id": "dx_f_maker_sig",
+  "kind": "anim",
+  "from": "dx_f_maker#0",
+  "pad": 80,
+  "dx": -4,
+  "n": 8,
+  "desc": "facing right the whole time with the face always visible: pulls back the big mechanical glove, then pushes it straight out to the right with the whole arm stretched, body leaning forward, and pulls it back, then returns to the relaxed standing pose. Smooth clean motion. No glow, no light, no magic effects, no lines. The bald bright green head, magenta eyebrows and big eyes stay exactly the same."
  },
  {
-  "id": "dx_m_monk",
-  "kind": "edit",
-  "from": "dx_mb2#0",
-  "desc": "Change only the clothes to a mountain monk costume: layered orange and cream robes with one long wide red sash blowing to the side, a necklace of big wooden beads, a small golden bell on the belt, wrapped leggings, straw sandals. Rich detailed costume with a strong silhouette. Keep the bald bright green head, bright magenta eyebrows, big eyes, smile, relaxed pose, body size and pixel style exactly the same."
+  "id": "dx_m_sage_sig",
+  "kind": "anim",
+  "from": "dx_m_sage#0",
+  "pad": 80,
+  "dx": -4,
+  "n": 8,
+  "desc": "facing right the whole time with the face always visible: lifts one arm slowly up high with an open hand like conducting stars, robe lifting in the wind, then sweeps the arm forward and points to the right, then returns to the relaxed standing pose. Smooth clean motion. No glow, no light, no magic effects, no lines. The bald bright green head, magenta eyebrows and big eyes stay exactly the same."
  },
  {
-  "id": "dx_m_tycoon",
-  "kind": "edit",
-  "from": "dx_mb2#0",
-  "desc": "Change only the clothes to a rich merchant king costume: long dark navy velvet coat with thick white fur trim, gold embroidered waistcoat, heavy gold chain with a big coin medal, gold rings, white gloves, shiny black shoes with gold buckles. Rich detailed costume with a strong silhouette. Keep the bald bright green head, bright magenta eyebrows, big eyes, smile, relaxed pose, body size and pixel style exactly the same."
+  "id": "dx_f_sage_sig",
+  "kind": "anim",
+  "from": "dx_f_sage#0",
+  "pad": 80,
+  "dx": -4,
+  "n": 8,
+  "desc": "facing right the whole time with the face always visible: lifts one arm slowly up high with an open hand like conducting stars, robe lifting in the wind, then sweeps the arm forward and points to the right, then returns to the relaxed standing pose. Smooth clean motion. No glow, no light, no magic effects, no lines. The bald bright green head, magenta eyebrows and big eyes stay exactly the same."
  },
  {
-  "id": "dx_f_titan",
-  "kind": "edit",
-  "from": "dx_fb#0",
-  "desc": "Change only the clothes to a champion costume: flowing bright red cape over the shoulders with a gold lion clasp, white and gold tunic, wide gold champion belt, brown leather bracers, red boots with gold trim. Rich detailed costume with a strong silhouette. Keep the bald bright green head, bright magenta eyebrows, big eyes, smile, relaxed pose, body size and pixel style exactly the same."
+  "id": "dx_m_star_sig",
+  "kind": "anim",
+  "from": "dx_m_star#0",
+  "pad": 80,
+  "dx": -4,
+  "n": 8,
+  "desc": "facing right the whole time with the face always visible: leans back dramatically with one hand holding a microphone near the mouth, then throws the other arm up and points at the sky with one foot kicked out, then returns to the relaxed standing pose. Smooth clean motion. No glow, no light, no magic effects, no lines. The bald bright green head, magenta eyebrows and big eyes stay exactly the same."
  },
  {
-  "id": "dx_f_maker",
-  "kind": "edit",
-  "from": "dx_fb#0",
-  "desc": "Change only the clothes to an inventor costume: brown leather apron coat full of tools, big brass goggles hanging around the neck, one large brass mechanical glove with glowing orange gears, a copper backpack with a little chimney pipe, heavy boots. Rich detailed costume with a strong silhouette. Keep the bald bright green head, bright magenta eyebrows, big eyes, smile, relaxed pose, body size and pixel style exactly the same."
+  "id": "dx_f_star_sig",
+  "kind": "anim",
+  "from": "dx_f_star#0",
+  "pad": 80,
+  "dx": -4,
+  "n": 8,
+  "desc": "facing right the whole time with the face always visible: leans back dramatically with one hand holding a microphone near the mouth, then throws the other arm up and points at the sky with one foot kicked out, then returns to the relaxed standing pose. Smooth clean motion. No glow, no light, no magic effects, no lines. The bald bright green head, magenta eyebrows and big eyes stay exactly the same."
  },
  {
-  "id": "dx_f_sage",
-  "kind": "edit",
-  "from": "dx_fb#0",
-  "desc": "Change only the clothes to a star wizard costume: long flowing midnight blue robe covered in gold stars, a wide gold collar with a glowing blue gem, a big open spell book hanging from the belt, a pale blue lining, pointed blue shoes. Rich detailed costume with a strong silhouette. Keep the bald bright green head, bright magenta eyebrows, big eyes, smile, relaxed pose, body size and pixel style exactly the same."
+  "id": "dx_m_monk_sig",
+  "kind": "anim",
+  "from": "dx_m_monk#0",
+  "pad": 80,
+  "dx": -4,
+  "n": 8,
+  "desc": "facing right the whole time with the face always visible: presses both palms together at the chest, then sweeps both arms out in a wide open circle and pushes both open palms forward to the right, long sash flowing, then returns to the relaxed standing pose. Smooth clean motion. No glow, no light, no magic effects, no lines. The bald bright green head, magenta eyebrows and big eyes stay exactly the same."
  },
  {
-  "id": "dx_f_star",
-  "kind": "edit",
-  "from": "dx_fb#0",
-  "desc": "Change only the clothes to a pop star costume: sparkling royal purple tailcoat with giant gold shoulder pads and a tall collar, white ruffled shirt, gold microphone on the belt, black trousers with gold lightning bolts, shiny gold platform boots. Rich detailed costume with a strong silhouette. Keep the bald bright green head, bright magenta eyebrows, big eyes, smile, relaxed pose, body size and pixel style exactly the same."
+  "id": "dx_f_monk_sig",
+  "kind": "anim",
+  "from": "dx_f_monk#0",
+  "pad": 80,
+  "dx": -4,
+  "n": 8,
+  "desc": "facing right the whole time with the face always visible: presses both palms together at the chest, then sweeps both arms out in a wide open circle and pushes both open palms forward to the right, long sash flowing, then returns to the relaxed standing pose. Smooth clean motion. No glow, no light, no magic effects, no lines. The bald bright green head, magenta eyebrows and big eyes stay exactly the same."
  },
  {
-  "id": "dx_f_monk",
-  "kind": "edit",
-  "from": "dx_fb#0",
-  "desc": "Change only the clothes to a mountain monk costume: layered orange and cream robes with one long wide red sash blowing to the side, a necklace of big wooden beads, a small golden bell on the belt, wrapped leggings, straw sandals. Rich detailed costume with a strong silhouette. Keep the bald bright green head, bright magenta eyebrows, big eyes, smile, relaxed pose, body size and pixel style exactly the same."
+  "id": "dx_m_tycoon_sig",
+  "kind": "anim",
+  "from": "dx_m_tycoon#0",
+  "pad": 80,
+  "dx": -4,
+  "n": 8,
+  "desc": "facing right the whole time with the face always visible: flicks a gold coin up in the air with the thumb, watches it, catches it, then points confidently to the right with the other hand on the hip, then returns to the relaxed standing pose. Smooth clean motion. No glow, no light, no magic effects, no lines. The bald bright green head, magenta eyebrows and big eyes stay exactly the same."
  },
  {
-  "id": "dx_f_tycoon",
-  "kind": "edit",
-  "from": "dx_fb#0",
-  "desc": "Change only the clothes to a rich merchant king costume: long dark navy velvet coat with thick white fur trim, gold embroidered waistcoat, heavy gold chain with a big coin medal, gold rings, white gloves, shiny black shoes with gold buckles. Rich detailed costume with a strong silhouette. Keep the bald bright green head, bright magenta eyebrows, big eyes, smile, relaxed pose, body size and pixel style exactly the same."
- },
- {
-  "id": "dh_afro",
-  "kind": "edit",
-  "from": "dx_mb2#0",
-  "desc": "Give him a big round fluffy afro, all in shades of bright magenta with a dark outline, clean solid shapes, no dots. Keep the bright green face, eyebrows, eyes, smile, clothes, pose and size exactly the same."
- },
- {
-  "id": "dh_locs",
-  "kind": "edit",
-  "from": "dx_mb2#0",
-  "desc": "Give him thick dreadlocks down to the shoulders, all in shades of bright magenta with a dark outline, clean solid shapes, no dots. Keep the bright green face, eyebrows, eyes, smile, clothes, pose and size exactly the same."
- },
- {
-  "id": "dh_curls",
-  "kind": "edit",
-  "from": "dx_mb2#0",
-  "desc": "Give him a big mop of bouncy curls, all in shades of bright magenta with a dark outline, clean solid shapes, no dots. Keep the bright green face, eyebrows, eyes, smile, clothes, pose and size exactly the same."
- },
- {
-  "id": "dh_long",
-  "kind": "edit",
-  "from": "dx_mb2#0",
-  "desc": "Give him long silky straight hair falling past the shoulders, all in shades of bright magenta with a dark outline, clean solid shapes, no dots. Keep the bright green face, eyebrows, eyes, smile, clothes, pose and size exactly the same."
- },
- {
-  "id": "dh_pony",
-  "kind": "edit",
-  "from": "dx_mb2#0",
-  "desc": "Give him a high ponytail with a swept fringe, all in shades of bright magenta with a dark outline, clean solid shapes, no dots. Keep the bright green face, eyebrows, eyes, smile, clothes, pose and size exactly the same."
- },
- {
-  "id": "dh_puffs",
-  "kind": "edit",
-  "from": "dx_mb2#0",
-  "desc": "Give him two round afro puffs, one on each side on top of the head, all in shades of bright magenta with a dark outline, clean solid shapes, no dots. Keep the bright green face, eyebrows, eyes, smile, clothes, pose and size exactly the same."
- },
- {
-  "id": "dh_bob",
-  "kind": "edit",
-  "from": "dx_mb2#0",
-  "desc": "Give him a neat chin length bob with a straight fringe, all in shades of bright magenta with a dark outline, clean solid shapes, no dots. Keep the bright green face, eyebrows, eyes, smile, clothes, pose and size exactly the same."
- },
- {
-  "id": "dh_braids",
-  "kind": "edit",
-  "from": "dx_mb2#0",
-  "desc": "Give him two long braids falling over the shoulders, all in shades of bright magenta with a dark outline, clean solid shapes, no dots. Keep the bright green face, eyebrows, eyes, smile, clothes, pose and size exactly the same."
- },
- {
-  "id": "dh_fade",
-  "kind": "edit",
-  "from": "dx_mb2#0",
-  "desc": "Give him a tall flat top with short faded sides, all in shades of bright magenta with a dark outline, clean solid shapes, no dots. Keep the bright green face, eyebrows, eyes, smile, clothes, pose and size exactly the same."
+  "id": "dx_f_tycoon_sig",
+  "kind": "anim",
+  "from": "dx_f_tycoon#0",
+  "pad": 80,
+  "dx": -4,
+  "n": 8,
+  "desc": "facing right the whole time with the face always visible: flicks a gold coin up in the air with the thumb, watches it, catches it, then points confidently to the right with the other hand on the hip, then returns to the relaxed standing pose. Smooth clean motion. No glow, no light, no magic effects, no lines. The bald bright green head, magenta eyebrows and big eyes stay exactly the same."
  }
 ]
