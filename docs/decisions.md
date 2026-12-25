@@ -4,6 +4,8 @@ Full history: docs/decisions-log.md. This page is the current state only. When o
 list every screen it touches (see "Where each rule shows up") and update them all in the same pass.
 
 
+**Dec 25 (the user: the trap is boring; wants a more intricate, fun, mentally challenging card system; no glasses; characters for everybody, women too, costume by class):** The Line is on trial as a playable page (`proto/line/`). Not in the app until the user has played it.
+
 **Dec 24, b457 (the user: too many words on screen; his fighter looked generic; losing a card you had no say in would upset people):** symbols and numbers over sentences, one short help line for the first four nights only; three new fighters made from the user's own portrait; every card shows its trap odds, being caught is a choice between the hit and the card, and doing the same kind of real thing again brings a taken card home.
 
 **Dec 24, b456 (the user: showing the hit took the stake out of the battle; approved this design, "more stuff like this"):** the day decides what you bring, the fight decides whether you win. One card at a time, traps he sets by reading you, stopping early or pushing, and real cards that can be taken and won back. XP and levels are never at stake.
