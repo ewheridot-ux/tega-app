@@ -2,7 +2,7 @@
    Short of nine cards, the things you usually do fill in at half strength. A night writes down its real result (`k`), so nothing done later can change it:
    k.d = what it took off him (in his own health), k.me = your health after it, k.c = clashes played, k.open = the night isn't over.
    Nights from before the Clash keep their own maths. ===================== */
-Object.assign(RULES,{k6Goal:.1, k6Night:5, k6Rest:3, k6Ko:.08, k6Nights:4.4, k6Min:9, k6Deck:14, k6Lift:2, k6Up:1.12, k6Down:.8, clLv:5});
+Object.assign(RULES,{k6Goal:.1, k6Night:5, k6Rest:3, k6Ko:.08, k6Nights:4.4, k6Min:9, k6Deck:14, k6Lift:2, k6Up:1.07, k6Down:.8, clLv:5});
 const K6C={action:'body',rest:'rest',mind:'mind',make:'work',work:'work',money:'money',social:'people'}, K6T={body:'action',rest:'rest',mind:'mind',work:'make',money:'money',people:'social'};
 function k6From(){ const R=R_(); return (R.k6From ||= TODAY); }
 function k6On(d){ return d>=k6From(); }
@@ -29,7 +29,7 @@ function k6Cut(kind,m,deck,need){ if (kind==='sd'||m<k6From()) return 0; return 
 /* ---------- your side ---------- */
 function k6Used(B){ const u=new Set(), add=N=>{ for (const t of Object.values(N||{})) for (const k of t.p||[]) u.add(k); }; add(B.n3); if ((B.ctx||{}).kind==='wk') add((R_().n3||{})[weekShift(B.w,-1)]); return u; }
 function k6Card(c,gr){ const t3=c.t3||c3Type(c); return {key:c.key, k:K6C[t3]||'mind', t3, p:k6Num({...c,t3},gr), n:String(c.l||'').replace(/^⚔\s*/,'').replace(/^(Top 3|Main|Weekly)\s*[:·]\s*/,'').replace(/^Booked:\s*/,'').trim()||'Something real', l:c.l, d:c.d, area:c.area, kind:c.kind, rar:c.rar, st:Math.max(0,(()=>{ try { return cardTier(c)-1; } catch(e){ return 0; } })()), today:c.d===TODAY?1:0}; }
-const K6START=[['action','Walk','BODY'],['rest','Sleep','MIND'],['mind','Journal','MIND'],['make','Make something','DATUM'],['money','Check your money','MONEY'],['social','Text a friend','SOCIAL']];
+const K6START=[['action','Walk','BODY'],['rest','Sleep','MIND'],['mind','Journal','MIND'],['make','Make something','DATUM'],['money','Check your money','MONEY'],['social','Text a friend','SOCIAL'],['action','Stretch your legs','BODY'],['mind','Read','MIND'],['make','Cook','DATUM']];
 function k6Cards(B,d){ d=d||TODAY; const gr=grNow(), used=k6Used(B), lo=addDays(d,-6), out=[], seen=new Set(), add=c=>{ if (!c||used.has(c.key)||seen.has(c.key)||c.d>d||dkSkip(c)&&c.kind!=='bomb') return; seen.add(c.key); out.push(c); };
   const c=B.ctx||{}; if (c.kind==='wk') B.deck.forEach(add); else { B.deck.filter(x=>/^(goal|ally|quest|side)$/.test(x.kind)||c.kind==='sd').forEach(add); (wkBoss().deck||[]).forEach(add); }
   if (weekMonday(isoWeek(d))>lo){ const pw=wkBoss(weekShift(isoWeek(d),-1)); (pw.deck||[]).filter(x=>x.d>=lo).forEach(add); }

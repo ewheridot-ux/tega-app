@@ -50,6 +50,10 @@
    "anchor": "/* b453: classes, the Marshal"
   },
   {
+   "file": "css/90-pages.css",
+   "anchor": "/* ===================== b458: rooms instead of lists (367-pages.js) ===================== */"
+  },
+  {
    "file": "body.html",
    "anchor": "</style>\n"
   },
@@ -360,6 +364,10 @@
   {
    "file": "js/366-clash-app.js",
    "anchor": "/* ===================== b458: the rest of the app, speaking the Clash. Camp shows who he is, the colours you'"
+  },
+  {
+   "file": "js/367-pages.js",
+   "anchor": "/* ===================== b458: the pages that were still lists. Two designs each, chosen by the user (R.dv.<pa"
   },
   {
    "file": "js/360-boot.js",
