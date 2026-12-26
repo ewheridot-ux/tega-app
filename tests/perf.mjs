@@ -229,9 +229,9 @@ if (canTouch) { const r = await page.evaluate(async () => {
 
 // the tab highlight slides; changing section dissolves the old page over the new one; the avatar-style library isn't loaded at start
 { const r = await page.evaluate(async () => { const wait = ms => new Promise(r => setTimeout(r, ms)), out = {};
-    location.hash = 'gym'; await wait(200); location.hash = 'social'; await wait(500); const I = swInfo(); swipeTab(I.i < I.B.length - 1 ? 1 : -1); await wait(90);
+    location.hash = 'gym'; await wait(200); location.hash = 'social'; await wait(500); out.noTabs = !swInfo(); if (out.noTabs) out.pill = out.pillMoving = out.pillGone = true;   /* b459: places are rooms, there are no tabs to slide */ else { const I = swInfo(); swipeTab(I.i < I.B.length - 1 ? 1 : -1); await wait(90);
     const pill = swBar() && swBar().querySelector('.seg-pill'); out.pill = !!pill; out.pillMoving = pill ? getComputedStyle(pill).transitionDuration !== '0s' : false;
-    await wait(500); const on = swBar().querySelector('button.on'); out.pillGone = !swBar().querySelector('.seg-pill') && !on.style.background;
+    await wait(500); const on = swBar().querySelector('button.on'); out.pillGone = !swBar().querySelector('.seg-pill') && !on.style.background; }
     location.hash = 'today'; await wait(400); location.hash = 'money'; await wait(50); out.dissolve = !!document.querySelector('.pg-out'); out.newShown = getComputedStyle(document.getElementById('view')).opacity === '1';
     await wait(450); out.dissolveGone = !document.querySelector('.pg-out') && document.querySelectorAll('#view').length === 1;
     out.noDiceBear = typeof dbLoadState === 'undefined' || dbLoadState === 'idle' || !PXA.me; return out; });
@@ -265,6 +265,9 @@ if (ENGINE === 'chromium') { // b335: finger pass — every page (and its tabs) 
       if (info.max < 200) continue;
       await finger(195, 520, -160); const y1 = await page.evaluate(() => scrollY); await finger(195, 360, 160); const y2 = await page.evaluate(() => scrollY);
       if (!(y1 > info.y + 40 && y2 < y1 - 40)) bad.push(`page ${v}${info.tab ? '/' + info.tab : ''}: ${info.y}→${y1}→${y2}`); } }
+  // b459: every tool in every room
+  for (const [v, k] of await page.evaluate(() => Object.keys(RM).flatMap(v => RM[v].L.filter(x => !x.on).map(x => [v, x.k])))) { await calm(); const info = await page.evaluate(async ([v, k]) => { go(v); RMV[v][1](k === 's' ? 'datum' : k); render(); await new Promise(r => setTimeout(r, 350)); const max = document.documentElement.scrollHeight - innerHeight; scrollTo(0, Math.round(max / 2)); await new Promise(r => setTimeout(r, 120)); return { max, y: scrollY, wide: document.documentElement.scrollWidth > innerWidth + 1 }; }, [v, k]);
+    if (info.wide) bad.push(`tool ${v}/${k} wide`); if (info.max < 200) continue; await finger(195, 520, -160); const y1 = await page.evaluate(() => scrollY); await finger(195, 360, 160); const y2 = await page.evaluate(() => scrollY); if (!(y1 > info.y + 40 && y2 < y1 - 40)) bad.push(`tool ${v}/${k}: ${info.y}→${y1}→${y2}`); }
   // sheets: every no-argument opener named …Open / …Sheet / …Library / …More (found at run time, so new sheets are covered automatically)
   await page.evaluate(async () => { location.hash = 'today'; await new Promise(r => setTimeout(r, 400)); scrollTo(0, 0); });
   const openers = await page.evaluate(() => Object.keys(window).filter(k => /^[a-z]\w*(Open|Sheet|Library|More)$/.test(k) && typeof window[k] === 'function' && window[k].length === 0 && !/Close|Refresh/.test(k)));

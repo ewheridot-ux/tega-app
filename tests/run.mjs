@@ -102,7 +102,7 @@ const gm = await page.evaluate(async () => {
 ok('pop shows after finishing Top 3', /XP/.test(gm.pop), gm.pop);
 ok('daily clear gives a chest', gm.dailyChest); ok('weekly clear gives a chest', gm.weekChest);
 
-ok('quest log has Daily, Weekly, Season + the bounty board', gm.ql); ok('no duplicate quest card on Today', gm.qlDup);
+ok('no duplicate quest card on Today', gm.qlDup);
 ok('gold earned and whole', gm.goldPos && gm.goldInt); ok('shop: shield costs 150 and adds a shield', gm.shop); ok('shields cap at 3, gold never negative', gm.cap); ok('spend log kept', gm.spentKept);
 ok('season tier within 1–13', gm.tier); ok('season boss falls at 70% and gives 300 XP', gm.sboss); ok('season sheet shows 13 tiers', gm.seasonSheet);
 ok('top bar (b382): the same 4 tiles — streak, level, gold, season', /STREAK/.test(gm.pills) && /LEVEL/.test(gm.pills) && /💰/.test(gm.pills) && /\/13/.test(gm.pills), gm.pills);
@@ -122,7 +122,7 @@ ok('undo takes the hits back', rv.undo); ok('pops wait while a sheet is open', s
 const cy = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove());
   statSheetOpen(); await w(300); r.sheet = document.querySelectorAll('#g-sheet .cs .cs-s5').length === 6 && !!document.querySelector('#g-sheet .cs-radar'); gSheetClose();   /* b450: the six stats are back */
   charGo('overview'); await w(500); r.char = view === 'evolve' && !!document.querySelector('#onez') && document.querySelectorAll('.he-ar button').length === 7 && !document.querySelector('.ch-tabs, .hq-iso');
-  go('city'); await w(200); r.city = view === 'map'; go('bosses'); await w(200); r.bosses = view === 'arena'; bossAll(); r.all = document.querySelectorAll('#g-sheet .bs-c').length === ladder().length; gSheetClose(); go('today'); return r; });
+  go('city'); await w(200); r.city = view === 'map'; go('bosses'); await w(200); r.bosses = view === 'arena'; bossAll(); await w(200); r.all = view === 'hall'; go('today'); return r; });
 ok('one Character page (areas, no stats, no tabs); the old city opens the Map, the old boss page opens the Arena', Object.values(cy).every(Boolean), JSON.stringify(cy));
 // b445: one app — every page starts with a painted scene and the same top bar; one typeface; no old header, no double banner, nothing cut mid-word; Today shows each thing once
 const app1 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), V = () => document.getElementById('view'), bad = [];

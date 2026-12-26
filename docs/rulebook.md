@@ -93,7 +93,10 @@ actions of its kind that week**.
 - **Six colors, one small thing each:** Body hits 2, Rest heals 2, Mind shows one of his cards, Work +1 per card you have down, Money draws one, People gives the next card +3. Making and working are one color.
 - **Combos** (neighbours on the ring): Strong smashes his last card, Calm freezes him, Skill doubles your total, Paid refills your hand, Give takes his last card, Team hits with a third of your total.
 - **His health and yours last the week.** You have 40; 5 come back each night and 3 more for every real rest. Knocked down: the night ends and he gets back 8%.
-- **A weekly goal takes 10% off him** the day it is done. Season and year goals take up to 80% off the season and year boss.
+- **A finished goal is a gold card** (b459). It fits any colour, plays as an 8, and takes 10% of his whole health as it lands. It is dealt first and stays yours until you play it, any week, any villain; up to three a night. Season goals are gold cards for the season boss and year goals for the last one: all of a boss's goals together take 80% off him (8% each, five at most, against last year's you). Nothing hits by itself.
+- **The streak is a flame** (b459): 3 days +1, 7 days +2, 21 days +3, 50 days +4, 100 days +5 to every hit you land. It counts what was burning when the day began. A missed day drops it to the last mark, never to nothing; a shield holds it.
+- **Villains beaten in a row** give 2 health each, up to 10.
+- **Goals feed upward** (b459): a week goal feeds a season goal, that feeds a year goal, that feeds a 5-Year one. The link is made by itself when two goals talk about the same thing, and can be changed on the board. When both count the same thing, the year is at least the sum of its seasons.
 - He is 7% tougher after a win, 20% easier after an escape. Class: one ability, always on, switched any day from level 5.
 
 ## The night
@@ -137,7 +140,7 @@ actions of its kind that week**.
 | XP | every real action, wins over villains | level |
 | Level | XP | card frames (5, 15, 30), relics (5, 10, 15), card looks (8) |
 | Area level | that area's actions | new Sunday cards for it |
-| Gold | villains, chests, season tiers | the Market: real rewards first, then looks, shields, a chest, a re-roll, a bomb |
+| Gold | villains, chests, season tiers | the Market: real rewards first, then looks and streak shields (b459: no chests, re-rolls or bombs for sale) |
 | Chests | villains, reviews, milestones | loot and clothes |
 | Season tiers | weeks played and villains beaten | the season track |
 
