@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Throw It or Become It, a rough test</title>
+<meta name="claude:search" content="A rough, plain test of a card battle built from things done in real life. Drag a card at the villain for one big hit, onto yourself so it goes off every turn, or onto a card it fits to combine them. What you become carries on until you fall. Plain cards on a dark page, no pictures.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#22182b;--p:#33253f;--card:#fdf7ea;--ink:#261c30;--t:#fbf4ff;--soft:#c3b3d0;--hot:#ffcf3f;--bad:#ff6a5e;--good:#5fd08a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.3 system-ui,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none}
+main{max-width:460px;height:100dvh;min-height:580px;margin:auto;padding:8px 10px 10px;display:flex;flex-direction:column;gap:7px}
+button{font:inherit;color:inherit;border:0;border-radius:11px;min-height:44px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff}
+.bar{position:relative;height:24px;border-radius:7px;background:#140e1a;overflow:hidden;font-size:14px;font-weight:700;flex:none}
+.bar i,.bar u{position:absolute;inset:0 auto 0 0}.bar span{position:absolute;inset:0;padding:0 8px;display:flex;justify-content:space-between;align-items:center;text-shadow:0 0 3px #000,0 1px 2px #000}
+#foe{background:#4a2140;border-radius:13px;padding:8px;flex:1;min-height:104px;display:flex;flex-direction:column;gap:6px}
+#foe p{margin:auto;font-size:30px;font-weight:800;text-align:center;line-height:1.05}#foe p small{display:block;font-size:15px;font-weight:600;color:#f0c9e2;margin-top:3px}
+#say{text-align:center;font-weight:700;min-height:21px;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#hand{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:80px;gap:6px;height:166px}
+.slot{height:92px;border-radius:11px;border:2px dashed #6b5779;color:var(--soft);display:flex;align-items:center;justify-content:center;font-size:14px}
+.c{position:relative;height:100%;border-radius:10px;background:var(--card);color:var(--ink);padding:6px 7px;border-top:9px solid var(--k);font-weight:700;font-size:15px;line-height:1.05;display:flex;flex-direction:column;justify-content:space-between;touch-action:none;cursor:grab;text-align:left}
+.c small{font-size:13px;font-weight:600;opacity:.75}.c b{font-size:21px;line-height:1;position:absolute;right:6px;top:4px}.c.w{border-image:linear-gradient(90deg,var(--k) 50%,var(--k2) 50%) 1;border-width:9px 0 0;border-style:solid;border-radius:4px}
+.c.g{background:var(--hot);--k:#c98d00}
+.on{outline:3px solid var(--hot);outline-offset:1px}.sel{outline:3px solid #fff}.fire{background:var(--hot)!important}
+.tag{position:absolute;right:4px;bottom:4px;background:var(--ink);color:var(--hot);border-radius:6px;padding:2px 6px;font-size:13px}
+.ghost{position:fixed;z-index:9;pointer-events:none;width:88px;height:80px;opacity:.95}
+#go{min-height:54px;background:var(--good);color:#12301f;font-size:21px;font-weight:800}#go small{font-size:15px;font-weight:700}#go:disabled{opacity:.4}
+.scr{padding:3px;display:flex;flex-direction:column;gap:12px;flex:1;overflow:auto}.scr h1{font-size:34px;line-height:1.05;margin:8px 0 0}.scr p{margin:0;color:var(--soft)}
+.cls{display:grid;grid-template-columns:1fr 1fr;gap:7px}.cls button{background:var(--p);text-align:left;padding:8px 10px;font-weight:700}.cls small{display:block;font-weight:500;color:var(--soft);font-size:14px}.cls [aria-pressed=true]{outline:3px solid var(--hot)}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:4px;font-size:14px;color:#8a7698}.book b{color:var(--hot)}
+.big{background:var(--good);color:#12301f;font-size:21px;font-weight:800;min-height:56px;flex:none}
+.gift{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;height:110px}.gift button{font:inherit;height:100%}
+</style></head><body><main id="m"></main>
+<script src="engine.js"></script>
+<script>{
+const $=i=>document.getElementById(i),COL={body:'#e0483a',rest:'#2f9e9a',mind:'#7a56d6',work:'#e58a1f',money:'#3a9c4e',people:'#e2569b'};
+const V=1,ROAR=['He sizes you up.','He got bigger.','He wants your spot.','He came prepared.'];
+let G={v:V,cl:'titan',best:0,book:[],S:null,scr:'start',gifts:null,seen:0},drag=null,sel=null,busy=0,msg='',isNew='';
+const store=()=>{try{localStorage.setItem('become',JSON.stringify(G))}catch(e){}};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const find=id=>G.S.hand.concat(G.S.spots).find(c=>c&&c.id===id);
+const DO={Strong:'hits harder',Calm:'heals you',Skill:'others grow',Paid:'extra cards',Give:'blocks',Team:'all go harder'};
+function face(c,extra=''){const k=c.g?'':c.w?`--k:${COL[WORD[c.w][0]]};--k2:${COL[WORD[c.w][1]]}`:`--k:${COL[c.k]}`;
+ return[`c${c.w?' w':''}${c.g?' g':''}`,k,`<span>${c.w||(c.g?'Gold':KNAME[c.k])}<br><small>${c.w?DO[c.w]:c.g?'fits anything':c.n===KNAME[c.k]?'':c.n}</small></span><b>${c.g?'★':c.p}</b>${extra}`]}
+const card=(c,extra)=>{const[a,s,h]=face(c,extra);return`<div class="${a}${sel===c.id?' sel':''}" data-c="${c.id}" style="${s}">${h}</div>`};
+function does(o){if(!o)return'';const a=[];if(o.hit)a.push('hit '+o.hit);if(o.heal)a.push('+'+o.heal);if(o.block)a.push('block '+o.block);if(o.cards)a.push('+'+o.cards+(o.cards>1?' cards':' card'));if(o.grow)a.push('grow '+o.grow);if(o.team)a.push('+'+o.team+'%');return a.join(', ')}
+function check(){const w=full(G.S);if(w&&w!==G.S.now){G.S.now=w;isNew=G.book.includes(w)?'':w;if(isNew)G.book.push(w);msg=`You became ${w}! All ×1.5`}else if(!w)G.S.now=''}
+function start(){G.S=newRun(G.cl);G.scr='fight';msg='';draw_()}
+const foeName=n=>n===12?'You, last year':'Villain '+n;
+function draw_(){const S=G.S,m=$('m');sel=sel&&S&&find(sel)?sel:null;
+ if(G.scr==='start'){m.innerHTML=`<div class="scr"><h1>Throw it or become it</h1><p>Drag a card <b>at him</b> for one big hit, <b>onto you</b> to keep it every turn, or <b>onto a card it fits</b>. The cards are a made-up week. In the app they are yours.</p>
+  <div class="cls">${Object.entries(CLASS).map(([k,c])=>`<button data-k="${k}" aria-pressed="${G.cl===k}">${c[0]}<small>${c[1]}</small></button>`).join('')}</div>
+  <p>Who you have been: ${G.book.length} of 20${G.best?`. Furthest: ${G.best}`:''}</p><div class="book">${Object.values(WHO).map(w=>G.book.includes(w)?`<b>${w}</b>`:'<span>?</span>').join('')}</div></div><button class="big" id="s">Start</button>`;
+  m.querySelector('.cls').onclick=e=>{const b=e.target.closest('button');if(b){G.cl=b.dataset.k;draw_()}};$('s').onclick=start;return store()}
+ if(G.scr==='over'){m.innerHTML=`<div class="scr" style="justify-content:center;text-align:center"><p>You made it to</p><h1 style="margin:0">${foeName(S.v)}</h1><p>${S.who?`as <b style="color:var(--hot);font-size:22px">${S.who}</b>`:'with a spot still open'}</p><p>Biggest hit ${S.best}. Furthest ever ${G.best}.<br>${G.book.length} of 20 people found.</p></div><button class="big" id="s">Go again</button><button id="h" style="background:var(--p)">Change class</button>`;
+  $('s').onclick=start;$('h').onclick=()=>{G.scr='start';draw_()};return store()}
+ const r=row(S),h=sum(r,'hit'),sw=swing(S),tk=Math.max(0,sw-sum(r,'block')),heal=sum(r,'heal')+(S.cl==='monk'?2+S.v:0),f=S.foe,win=h>=f.hp;
+ const hp2=Math.min(S.max,S.hp+heal);
+ const foe=`<section id="foe" data-foe><div class="bar"><u style="width:${f.hp/f.max*100}%;background:var(--hot)"></u><i style="width:${Math.max(0,f.hp-h)/f.max*100}%;background:#c0459a"></i><span><b>${foeName(S.v)}</b><b>${f.hp}</b></span></div><p id="fp">${f.hp<=0?'Down!':`Hits you ${sw}<small>then ${swing(S,S.t+1)}, then ${swing(S,S.t+2)}</small>`}</p></section>`;
+ const you=`<div class="bar"><u style="width:${S.hp/S.max*100}%;background:var(--bad)"></u><i style="width:${(win?S.hp:Math.max(0,Math.min(S.hp,hp2-tk)))/S.max*100}%;background:#2f9e5b"></i><span><b>You${S.now?', '+S.now:''}</b><b>${S.hp}</b></span></div>`;
+ const spots=`<div id="row">${S.spots.map((c,i)=>`<div class="slot" data-s="${i}" ${c?'style="border:0;display:block"':''}>${c?card(c,`<span class="tag" style="left:4px;right:4px;bottom:4px;text-align:center" data-t="${i}">${does(r[i])}</span>`).replace('<b>','<b style="position:absolute;right:7px;top:5px">'):'Become'}</div>`).join('')}</div>`;
+ if(G.scr==='gift'){m.innerHTML=foe+`<div id="say">${foeName(S.v)} is down. Take one with you.</div>`+spots+you+`<div class="gift">${G.gifts.map((c,i)=>{const[a,s,x]=face(c);return`<button class="${a}" style="${s};touch-action:manipulation" data-g="${i}">${x}</button>`}).join('')}</div>`;
+  m.querySelector('.gift').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||busy)return;S.gift=G.gifts[+b.dataset.g];G.gifts=null;next(S);G.scr='fight';msg=S.v===12?'It is you, last year.':ROAR[S.v%4];draw_()};return store()}
+ m.innerHTML=foe+`<div id="say" aria-live="polite">${msg||(S.v===1&&S.t===0?'Drag a card up, or onto you':'')}</div>`+spots+you+`<div id="hand">${S.hand.map(c=>card(c)).join('')}</div><button id="go">${win?'Finish him':'Go'} <small>${[h?'hit '+h:'',heal?'heal '+heal:''].filter(Boolean).join(', ')}</small></button>`;
+ $('go').onclick=run;if(sel)light(find(sel));store()}
+function targets(c){const S=G.S,o=[{el:$('foe'),foe:1,t:'Throw '+throwHit(S,c)}];
+ if(!c.g&&S.hand.includes(c))S.spots.forEach((s,i)=>{if(!s)o.push({el:document.querySelector(`[data-s="${i}"]`),spot:i})});
+ for(const d of S.hand.concat(S.spots))if(d&&d!==c){const j=merge(d,c,S);if(j)o.push({el:document.querySelector(`[data-c="${d.id}"]`),on:d,t:j.w||KNAME[j.k]})}
+ return o}
+function light(c){document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));document.querySelectorAll('.hint').forEach(e=>e.remove());if(!c)return;
+ for(const t of targets(c)){t.el.classList.add('on');if(t.foe)$('fp').textContent=t.t;else if(t.on)t.el.insertAdjacentHTML('beforeend',`<span class="tag hint">${t.t}</span>`)}}
+function act(c,t){const S=G.S;sel=null;if(t.foe){const h=toss(S,c);msg=`${c.w||c.n} hits for ${h}`}else if(t.on){const j=join(S,c,t.on);msg=j?`${j.w||j.n} ${j.p}`:''}else{keep(S,c,t.spot);msg=`${c.w||c.n}: part of you now`}
+ check();if(S.foe.hp<=0)won();else draw_()}
+function won(){G.best=Math.max(G.best,G.S.v+1);G.S.gift=null;G.gifts=gifts(G.S);G.scr='gift';busy=1;draw_();setTimeout(()=>busy=0,350)}
+async function run(){if(busy)return;busy=1;sel=null;light();const S=G.S,r=row(S),v=S.foe.hp;$('go').disabled=true;let sofar=0;
+ for(const o of r)if(o){const e=document.querySelector(`[data-t="${o.i}"]`);e?.parentNode.classList.add('fire');sofar+=o.hit;$('fp').textContent='−'+sofar;await wait(170)}
+ const R=go(S);if(!R.dead){$('fp').textContent=`He hits ${R.swing}`;await wait(380)}
+ msg=R.dead?'':R.took?`You hit ${R.h}. He got you for ${R.took}.`:`You hit ${R.h}. Blocked it all!`;busy=0;
+ if(R.dead)return won();if(S.over){G.best=Math.max(G.best,S.v);G.scr='over';busy=0;return draw_()}check();draw_()}
+const hitT=(x,y,ts)=>{let b=null;for(const t of ts){const r=t.el.getBoundingClientRect();if(x>r.left-4&&x<r.right+4&&y>r.top-4&&y<r.bottom+4&&(!b||t.on))b=t}return b};
+$('m').addEventListener('pointerdown',e=>{if(G.scr!=='fight'||busy||drag)return;const el=e.target.closest('[data-c]'),c=el&&find(+el.dataset.c);
+ if(sel){const s=find(sel);if(s&&c!==s){const t=hitT(e.clientX,e.clientY,targets(s));if(t){e.preventDefault();return act(s,t)}}}
+ if(!c){if(sel&&!e.target.closest('button')){sel=null;draw_()}return}
+ drag={c,x:e.clientX,y:e.clientY,id:e.pointerId,moved:0,was:sel===c.id}});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;
+ if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>7){d.moved=1;sel=null;const src=document.querySelector(`[data-c="${d.c.id}"]`);document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));d.g=document.createElement('div');d.g.className=src.className+' ghost';d.g.style.cssText=src.style.cssText;d.g.innerHTML=face(d.c)[2];document.body.append(d.g);src.style.opacity=.3;light(d.c);d.ts=targets(d.c)}
+ if(d.moved){d.g.style.left=e.clientX-44+'px';d.g.style.top=e.clientY-62+'px'}});
+const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;d.g?.remove();
+ if(!d.moved){sel=d.was?null:d.c.id;return draw_()}
+ const t=e.type==='pointerup'&&(hitT(e.clientX,e.clientY,d.ts)||hitT(e.clientX,e.clientY-30,d.ts));if(t)act(d.c,t);else draw_()};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+const boot=d=>{let s=d;try{s=s||JSON.parse(localStorage.getItem('become'))}catch(e){}if(s&&s.v===V){G=s;if(G.S)U=1+Math.max(1,...G.S.hand.concat(G.S.spots,G.gifts||[]).filter(Boolean).map(c=>c.id))}draw_()};
+const H=window.claude?.hot;H?.snapshot?.(()=>G);H?.ready?H.ready(boot):boot(H?.data);
+}</script></body></html>
