@@ -4,6 +4,13 @@ This is the only place the game's rules are written. When a rule changes, change
 in the same update. `node tests/rules.mjs` reads every screen and fails if one mentions a system that is out, or if the maths disagrees.
 Where the Game System Design doc, `decisions.md` or an old comment says something else, this page wins. The story lives in the Story Bible.
 
+## Take It Back (b461, the user's pick Dec 26): what the year is about
+- **You, last year, run this town.** Each of the seven places has one of his villains in it, his flag up, its lights off: Iron Warden in Body, the Fog in Mind, the Leak in Money, the Hermit King in Social, the Algorithm in Content, the Golem in Datum, the Someday Spider in Modeling.
+- **One rule:** each day you do something real in a place takes back a piece of it; beating the villain who holds it takes five. Full, and it's yours: your flag, lights, people. It never goes back.
+- Sizes: Body 30, Money 40, Social 44, Mind 45, Content 66, Modeling 72, Datum 84, scaled down for someone who starts mid-year. A typical year takes the first by March and the last in autumn (`node tests/take.mjs`).
+- It pays no gold and no XP; it is the story, not an economy. Seasons end at a gate with a boss; in December he's on the throne (last year's you). On New Year's Day the town is held by the you from the year that just ended.
+- First opened in November or December, it is already next year's town. Nothing in it may ever mention a missed day.
+
 ## What you do
 1. **One real thing = one card + its XP, once.** Playing or losing a card never changes XP.
 2. **XP and level only go up.** XP is the plain amount: no buffs, debuffs, random or bought multipliers. The one exception is a Hardcore week you

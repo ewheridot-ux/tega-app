@@ -21317,7 +21317,7 @@ plNpc=async function(place,K,key,x,y,cls){ const src=(window.PXK||{})[key+'_idle
    One rule: every day you do something real in a place takes back a piece of it, and beating the villain who holds it takes five more. Fill it and it's yours, and it stays yours.
    Seasons end at a gate with a boss on it; in December he's on the throne. Nothing here can be lost, and nothing is said about days you missed.
    All of it is worked out from your real days (tk); only the date a place fell is written down, once (R.tk). ===================== */
-const TK={BODY:{k:'warden',n:30},MIND:{k:'mind',n:36},MONEY:{k:'leak',n:24},SOCIAL:{k:'social',n:24},CONTENT:{k:'content',n:36},DATUM:{k:'datum',n:40},MODEL:{k:'hustle',n:28}}, TKWIN=5;
+const TK={BODY:{k:'warden',n:30},MIND:{k:'mind',n:45},MONEY:{k:'leak',n:40},SOCIAL:{k:'social',n:44},CONTENT:{k:'content',n:66},DATUM:{k:'datum',n:84},MODEL:{k:'hustle',n:72}}, TKWIN=5;
 const TKN={warden:'Iron Warden',mind:'Fog',leak:'Leak',social:'Hermit King',content:'Algorithm',datum:'Molten Golem',hustle:'Someday Spider'};
 /* the campaign runs a calendar year. First seen in November or December, it is already next year's: a head start, never a week-long year */
 function tkY(){ const f=R_().tk0||TODAY, fy=+f.slice(0,4)+(f.slice(5)>='11-01'?1:0); return Math.max(fy,+TODAY.slice(0,4)); }
