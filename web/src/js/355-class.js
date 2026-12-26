@@ -50,16 +50,18 @@ function clImg(k,cls){ const s=(window.PXK||{})['cls_'+k]; return s?`<img class=
 function rlSrc(ic){ return /^gr:/.test(ic)?(PXW[ic.slice(3)]||{}).src:(window.PXC||{})[ic]; }
 
 /* ---------- the class screen ---------- */
+/* b462: a class is its clothes. The class screen shows you wearing each one, and picking one puts it on everywhere at once */
+const clWear={}; async function clDress(el){ try { if (!window.K6L&&typeof K6L==='undefined') return; pxNeed(); const m={...K6L.me()}; for (const e of el.querySelectorAll('[data-k]')){ const k=e.dataset.k, id=JSON.stringify({...m,k}); clWear[id] ||= await K6L.strip6({...m,k}); if (!el.isConnected) return; e.style.backgroundImage=`url(${clWear[id]})`; } } catch(e){ console.warn('class clothes',e); } }
 let clSel=null;
 function classOpen(k){ const cur=clNow(), sug=clSuggest(); clSel=CLS[k]?k:clSel&&CLS[clSel]&&k!==undefined?clSel:cur||sug; const C=CLS[clSel], r=clRank(clSel), w=clWins(clSel), R=RLX.find(x=>x.id===C.relic), can=clCan(), old=document.getElementById('cls5'), y=old?old.scrollTop:0; old?.remove();
   const el=document.createElement('div'); el.id='cls5'; el.className='modal q5 cls5'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Your class'); el.style.setProperty('--cc',C.c);
-  el.innerHTML=`<div class="q5-in"><div class="cl-top"><button class="q5-x" onclick="this.closest('#cls5').remove()" aria-label="Close">✕</button>${clImg(clSel,'cl-big')}<h2>${C.n}</h2><p>${C.d}</p></div>
-    <div class="cl-g" role="tablist" aria-label="Classes">${Object.keys(CLS).map(x=>`<button role="tab" aria-selected="${x===clSel}" class="${x===clSel?'on':''} ${x===cur?'cur':''}" style="--cc:${CLS[x].c}" onclick="classOpen('${x}')">${clImg(x)}<b>${CLS[x].n}</b>${x===cur?'<em>YOU</em>':!cur&&x===sug?'<em>FITS YOU</em>':''}</button>`).join('')}</div>
+  el.innerHTML=`<div class="q5-in"><div class="cl-top"><button class="q5-x" onclick="this.closest('#cls5').remove()" aria-label="Close">✕</button><i class="cl-me" data-k="${clSel}"></i>${clImg(clSel,'cl-big')}<h2>${C.n}</h2><p>${C.d}</p></div>
+    <div class="cl-g" role="tablist" aria-label="Classes">${Object.keys(CLS).map(x=>`<button role="tab" aria-selected="${x===clSel}" class="${x===clSel?'on':''} ${x===cur?'cur':''}" style="--cc:${CLS[x].c}" onclick="classOpen('${x}')"><i class="cl-w" data-k="${x}"></i><b>${CLS[x].n}</b>${x===cur?'<em>YOU</em>':!cur&&x===sug?'<em>FITS YOU</em>':''}</button>`).join('')}</div>
     <div class="cl-p"><small>ITS ABILITY</small><b>${C.p}</b><span>${C.t}.</span></div>
     <div class="q5-h"><b>RANK ${CL_RN[r]}</b><span>${w} villain${w===1?'':'s'} beaten as a ${C.n}</span></div>
     <div class="cl-r">${CL_RANK.map((n,i)=>`<div class="${i<=r?'on':''}"><i>${CL_RN[i]}</i><b>${i===1&&R?`${R.n}: ${R.t}`:CL_PERK[i]}</b><span>${i===0?'From the start':i<=r?'Yours':`${n-w} more win${n-w===1?'':'s'}`}</span></div>`).join('')}</div>
     <button class="btn q5-f" ${clSel===cur||!can?'disabled':''} onclick="clPick('${clSel}')">${clSel===cur?'THIS IS YOU':can?`BE A ${C.n.toUpperCase()}`:`SWITCHING OPENS AT LEVEL ${RULES.clLv}`}</button></div>`;
-  document.body.appendChild(el); el.scrollTop=y; }
+  document.body.appendChild(el); el.scrollTop=y; clDress(el); }
 
 /* ---------- in the fight: the crest button by your hand ---------- */
 function clBtn(B,el){ const C=clCharge(B), slot=el.querySelector('.plays'); if (!slot) return; if (B.turned||B.dead||!(B.cards||[]).length){ slot.remove(); return; }

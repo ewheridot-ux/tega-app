@@ -11,6 +11,10 @@ Where the Game System Design doc, `decisions.md` or an old comment says somethin
 - It pays no gold and no XP; it is the story, not an economy. Seasons end at a gate with a boss; in December he's on the throne (last year's you). On New Year's Day the town is held by the you from the year that just ended.
 - First opened in November or December, it is already next year's town. Nothing in it may ever mention a missed day.
 
+## Today (b462)
+- One order, everything once: your Top 3, every day, tonight's fight, then to do, wins, goals and the week. The Top 3 is always the biggest thing.
+- **Your class is your clothes.** Picking a class changes what you wear everywhere; changing clothes at the mirror changes your class (same rule for when you can switch). Hair, face, hat and dye are free.
+
 ## What you do
 1. **One real thing = one card + its XP, once.** Playing or losing a card never changes XP.
 2. **XP and level only go up.** XP is the plain amount: no buffs, debuffs, random or bought multipliers. The one exception is a Hardcore week you

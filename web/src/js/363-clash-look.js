@@ -74,6 +74,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 /* b461: the stage. The ground and the people on it move together; shadows, light and a little mist tie them down */
 .scn{position:absolute;inset:0;opacity:0;transition:opacity .25s}.scn.in{opacity:1}.scn canvas{image-rendering:auto}.act .shd{z-index:1;pointer-events:none}.act .foe{z-index:2}.act .me{z-index:3}.act .wx{inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);z-index:2;pointer-events:none}.act .shd:has(+.me){z-index:3}
 .mist{position:absolute;left:-30%;width:160%;height:46px;z-index:2;pointer-events:none;opacity:.34;background:radial-gradient(34% 50% at 22% 60%,var(--m),#0000),radial-gradient(28% 40% at 52% 45%,var(--m),#0000),radial-gradient(36% 52% at 84% 62%,var(--m),#0000);animation:mst 13s ease-in-out infinite alternate}@keyframes mst{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
+.tight .nm,.tight .nm.l,.tight .nm.s{font-size:14px;overflow-wrap:normal;left:4px}
 .bigme .me{left:-56px}.bigme .tall .me,.bigme .stage.tall .me{left:-54px;bottom:134px}
 .on .ask{background:none;box-shadow:none;color:#fff;text-shadow:2px 0 var(--ink),-2px 0 var(--ink),0 2px var(--ink),0 -2px var(--ink);height:32px;line-height:30px}.on .ask.pwr{background:linear-gradient(90deg,#4a1c6000,#4a1c60 20% 80%,#4a1c6000)}.on .fan{background:none;box-shadow:none}
 .on .hud{text-shadow:2px 0 var(--ink),-2px 0 var(--ink),0 2px var(--ink),0 -2px var(--ink)}
