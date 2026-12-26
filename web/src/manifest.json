@@ -390,6 +390,10 @@
    "anchor": "/* ===================== b459: every place on the Map is a room you stand in. No tabs: the things in the room "
   },
   {
+   "file": "js/372-light.js",
+   "anchor": "/* ===================== b461: nobody is pasted on. Every figure in every scene stands on its ground: lit by the pl"
+  },
+  {
    "file": "js/360-boot.js",
    "anchor": "(function(){ let RX=null; const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','CANVAS','svg','text','NOSCRIPT','CODE','PRE']);"
   },

@@ -59,7 +59,7 @@ const CAMP=(()=>{
 
   const SEA=[null,['FROST','ic_snow','#3a7ab0'],['BLOOM','ic_bloom','#3f8a4a'],['HEAT','ic_fire','#b8641e'],['HARVEST','ic_harvest','#8a5a1a']];
   let timer=null;
-  async function mount(){ const host=document.getElementById('camp'); if (!host) return; clearInterval(timer); const old=el&&el.dataset.up?el:null; host.innerHTML='';   /* b455: the last camp stays up until the new one is drawn, so ticking something never blinks */ const k=Math.min(1.4,innerWidth/390);
+  async function mount(){ const lit=c=>c, host=document.getElementById('camp'); if (!host) return; clearInterval(timer); const old=el&&el.dataset.up?el:null; host.innerHTML='';   /* b455: the last camp stays up until the new one is drawn, so ticking something never blinks */ const k=Math.min(1.4,innerWidth/390);
     el=document.createElement('div'); el.className='cz'; el.style.transform=`scale(${k})`; host.style.height=(352*S*k)+'px'; if (old){ old.style.pointerEvents='none'; host.appendChild(old); el.style.visibility='hidden'; } host.appendChild(el); const A=window.PXC||{}, me=el, place=(node,x,y,cls)=>{ node.style.position='absolute'; node.style.left=x*S+'px'; node.style.top=y*S+'px'; if (cls) node.className=cls; me.appendChild(node); return node; };   /* b445: a camp draws only into itself; two redraws close together used to double every button */
     const lv=levelFor(computeXP()), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), xp=computeXP(), pct=lv>=MAXLVL?1:Math.max(0,Math.min(1,(xp-lo)/Math.max(1,hi-lo)));
     const B=(()=>{ try { return wkBoss(); } catch(e){ return {none:1}; } })(), night=new Date().getHours()>=18, gold=(()=>{ try { return goldNow(); } catch(e){ return 0; } })();
