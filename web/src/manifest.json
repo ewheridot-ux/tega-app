@@ -62,6 +62,10 @@
    "anchor": "/* ===================== b461: Take It Back: flags, the Map's signs, the town, a place falling ===================== */"
   },
   {
+   "file": "css/93-places.css",
+   "anchor": "/* ===================== b461: the seven places and the workout, on real ground ===================== */"
+  },
+  {
    "file": "body.html",
    "anchor": "</style>\n"
   },
@@ -400,6 +404,10 @@
   {
    "file": "js/373-take.js",
    "anchor": "/* ===================== b461: TAKE IT BACK (the user's pick, Dec 26). You, last year, run this town. Each of the "
+  },
+  {
+   "file": "js/374-places.js",
+   "anchor": "/* ===================== b461: the seven places, built again. The page grows out of the painting: its own ground r"
   },
   {
    "file": "js/360-boot.js",

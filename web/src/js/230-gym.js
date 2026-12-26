@@ -639,9 +639,10 @@ function gAdd(where,x){ const L=where==='plan'?gPlan().ex:G_().live.ex; L.push({
 
 /* ---------- live workout ---------- */
 let gTick=null;
+addEventListener('pointerdown',()=>{ window._fDown=1; },true); addEventListener('pointerup',()=>{ window._fDown=0; },true); addEventListener('pointercancel',()=>{ window._fDown=0; },true);   /* a workout that opens under your finger doesn't take the finger's tap */
 function gStart(){ const g=G_(); if (!g.live){ glOpen={}; const P=gPlan(); g.live={id:'w'+uid(), d:TODAY, t0:Date.now(), name:P.name, mode:P.mode, ex:P.ex.map(e=>({x:e.x, grp:e.grp, max:e.max, blk:e.blk, sets:e.sets.map(s=>({w:s.w, r:s.r, t:s.t||'n', ok:false}))})), restEnd:0}; gSaveLive(); } gLiveOpen(); }
 function gSaveLive(){ clearTimeout(gSaveLive.t); gSaveLive.t=setTimeout(()=>commit({skipXp:true}),250); }
-function gLiveOpen(){ let m=document.getElementById('g-live'); if(!m){ m=document.createElement('div'); m.id='g-live'; document.body.appendChild(m); } document.body.classList.add('g-noscroll'); gLiveRender(); clearInterval(gTick); gTick=setInterval(gLiveTick,500); }
+function gLiveOpen(){ let m=document.getElementById('g-live'); if(!m){ m=document.createElement('div'); m.id='g-live'; document.body.appendChild(m); m.style.pointerEvents='none'; const on=()=>setTimeout(()=>{ m.style.pointerEvents=''; },260); if (window._fDown) addEventListener('pointerup',on,{once:true}); setTimeout(on,1200); if (!window._fDown) on(); } document.body.classList.add('g-noscroll'); gLiveRender(); clearInterval(gTick); gTick=setInterval(gLiveTick,500); }
 function gLiveClose(){ document.getElementById('g-live')?.remove(); document.body.classList.remove('g-noscroll'); clearInterval(gTick); render(); }
 function gPrevTxt(x){ const H=gHist(x), l=H[H.length-1]; if(!l) return ''; const X=GX[x]; return l.sets.map(z=>X.k==='t'||X.k==='stretch'?z.r+'s':X.k==='cardio'?z.r+' min':(z.w?gShowW(z.w)+'×':'')+z.r).join(', '); }
 /* ---------- live workout: dungeon HUD, focus card, damage pops, rest ring ---------- */
@@ -652,16 +653,13 @@ function glNext(L){ for (const e of L.ex){ let n=0; for (const z of e.sets){ if 
 function glPop(txt, crit){ const m=document.getElementById('g-live'); if(!m) return; const d=document.createElement('div'); d.className='gl-pop'+(crit?' crit':''); d.textContent=txt; m.appendChild(d); setTimeout(()=>d.remove(),1300); }
 function glHud(L){ let dmg=0, ok=0, all=0, prs=0; const segs=[];
   L.ex.forEach(e=>{ const b=gBest(e.x); let top=0; e.sets.forEach(z=>{ all++; if (z.ok){ ok++; dmg+=glDmg(e.x,z); if (GX[e.x]?.base) top=Math.max(top,g1rm(z.w,z.r)); } segs.push(`<i class="${z.ok?'on':''} ${z.t==='w'?'w':''}" style="--mc:${GMC[GX[e.x]?.p[0]]||'#7cc8ff'}"></i>`); }); if (b.e && top>b.e+.01) prs++; });
-  let B=null; try { B=aBoss(); } catch(e){} const hp=B?Math.max(0,B.hp-dmg-prs*B.max*.05):0;
-  return `<div class="gl-hud"><div class="gl-seg">${segs.join('')}</div>
-    ${B?`<div class="gl-boss"><span>🗿</span><i><b style="width:${Math.round(hp/B.max*100)}%"></b></i><span class="num">${Math.round(gShowW(hp)/1000*10)/10}k HP</span></div>`:''}
-    <div class="gl-hr"><span>⚔️ <b class="num">${Math.round(gShowW(dmg)).toLocaleString()}</b> dmg</span><span>${prs?`💥 <b class="num">${prs}</b> crit${prs>1?'s':''}`:`<b class="num">${ok}/${all}</b> sets`}</span><span>✨ <b class="num">+${25+prs*10}</b> XP</span></div></div>`; }
+  return `<div class="gl-hud"><div class="gl-seg">${segs.join('')}</div><div class="gl-hr"><span><b class="num">${ok}</b> of ${all} sets</span><span><b class="num">${Math.round(gShowW(dmg)).toLocaleString()}</b> ${gU()} lifted</span>${prs?`<span class="pr6"><b class="num">${prs}</b> record${prs>1?'s':''}</span>`:''}</div></div>`; }
 function gLiveRender(){ const m=document.getElementById('g-live'), L=G_().live; if(!m||!L) return; const sc=m.querySelector('.gl-body')?.scrollTop||0;
   const done=L.ex.reduce((a,e)=>a+e.sets.filter(z=>z.ok).length,0), all=L.ex.reduce((a,e)=>a+e.sets.length,0);
   const act=glActive(L), act2=L.ex[act]?.grp; let nxSet=false;
   let prevGrp=null; const cards=L.ex.map((e,i)=>{ const X=GX[e.x], prev=gPrevTxt(e.x), t=X.k==='t'||X.k==='stretch', cardio=X.k==='cardio', bw=!X.base, gs=e.grp&&e.grp!==prevGrp, ge=e.grp&&L.ex[i+1]?.grp!==e.grp; prevGrp=e.grp; let n=0;
     const fin=e.sets.every(z=>z.ok), isAct=i===act||(act2&&e.grp===act2), mc=GMC[X.p[0]]||'#7cc8ff';
-    if (fin && !glOpen[i]) return `${gs?`<div class="gl-ss"><span>🔗 Superset</span>`:''}<button class="gl-ex gl-clr" style="--mc:${mc}" onclick="glOpen[${i}]=1;gLiveRender()">${gThumb(e.x)}<span><b>${esc(X.n)}</b><small>CLEARED · ${e.sets.filter(z=>z.t!=='w').length} sets${glDmg(e.x,e.sets[0])?` · ${Math.round(gShowW(e.sets.reduce((a,z)=>a+glDmg(e.x,z),0))).toLocaleString()} dmg`:''}</small></span><em>✓</em></button>${ge?'</div>':''}`;
+    if (fin && !glOpen[i]) return `${gs?`<div class="gl-ss"><span>🔗 Superset</span>`:''}<button class="gl-ex gl-clr" style="--mc:${mc}" onclick="glOpen[${i}]=1;gLiveRender()">${gThumb(e.x)}<span><b>${esc(X.n)}</b><small>DONE, ${(n=>n+(n===1?' set':' sets'))(e.sets.filter(z=>z.t!=='w').length)}${glDmg(e.x,e.sets[0])?`, ${Math.round(gShowW(e.sets.reduce((a,z)=>a+glDmg(e.x,z),0))).toLocaleString()} ${gU()}`:''}</small></span><em>✓</em></button>${ge?'</div>':''}`;
     return `${gs?`<div class="gl-ss"><span>🔗 Superset</span>`:''}<div class="gl-ex ${fin?'done':''} ${e.grp?'in-ss':''} ${isAct?'act':'idle'}" style="--mc:${mc}">
     <div class="gl-eh"><button class="gl-en" onclick="gExInfo('${e.x}')">${gThumb(e.x)}<span><b>${esc(X.n)}${e.max?' <em class="g-max">MAX EFFORT</em>':''}</b><small>${X.side?'per side · ':''}${prev?`last: ${prev}`:X.p.map(p=>GMUS[p]).join(' · ')}</small></span></button><button class="g-ic" onclick="gExMenu('live',${i})" aria-label="More">⋯</button></div>
     ${!cardio?`<button class="gl-restchip" onclick="gRestEdit('${e.x}')">⏱ Rest ${gFmt(gRestFor(e.x))}</button>`:''}${G_().notes[e.x]?`<div class="gl-note">📝 ${esc(G_().notes[e.x])}</div>`:''}
@@ -687,7 +685,7 @@ function gAdj(i,j,f,dir){ const L=G_().live, z=L.ex[i].sets[j], X=GX[L.ex[i].x];
   for (let k=j+1;k<L.ex[i].sets.length;k++){ const q=L.ex[i].sets[k]; if (!q.ok && q.t===z.t) q[f]=z[f]; } gSaveLive(); gLiveRender(); }
 function gIn(i,j,f,v){ const L=G_().live, z=L.ex[i].sets[j]; z[f]= f==='w' ? Math.max(0,gFromU(v)) : Math.max(0,parseInt(v)||0); for (let k=j+1;k<L.ex[i].sets.length;k++){ const q=L.ex[i].sets[k]; if (!q.ok && q.t===z.t) q[f]=z[f]; } gSaveLive(); }
 function gTick1(i,j){ const L=G_().live, e=L.ex[i], z=e.sets[j]; const wasBest=GX[e.x]?.base?gBest(e.x).e:0; z.ok=!z.ok; let pop=null;
-  if (z.ok){ const d=glDmg(e.x,z), crit=wasBest && GX[e.x].base && z.t!=='w' && g1rm(z.w,z.r)>wasBest+.01; if (d||crit) pop=[crit?`CRIT! ${Math.round(gShowW(d)).toLocaleString()}`:`−${Math.round(gShowW(d)).toLocaleString()}`, crit]; try { window.native?.haptic?.(); } catch(_){} }
+  if (z.ok){ const d=glDmg(e.x,z), crit=wasBest && GX[e.x].base && z.t!=='w' && g1rm(z.w,z.r)>wasBest+.01; if (d||crit) pop=[crit?'NEW RECORD':`+${Math.round(gShowW(d)).toLocaleString()} ${gU()}`, crit]; try { window.native?.haptic?.(); } catch(_){} }
   if (z.ok){ const nextInGrp=e.grp && L.ex[i+1]?.grp===e.grp; const rest=GX[e.x].k==='cardio'?0:z.t==='w'?45:gRestFor(e.x); if (!nextInGrp && rest){ L.restEnd=Date.now()+rest*1000; L.restLen=rest; } else L.restEnd=0;
     const ex=e.grp?L.ex.filter(q=>q.grp===e.grp):[e]; if (ex.every(q=>q.sets.every(s=>s.ok)) && gLift(e.x) && e.rir==null) setTimeout(()=>gRirAsk(e.grp?L.ex.indexOf(ex[ex.length-1]):i),350); }
   window.native?.restAlarm?.(G_().live&&G_().live.restEnd); gSaveLive(); gLiveRender(); if (pop) glPop(pop[0],pop[1]); }
