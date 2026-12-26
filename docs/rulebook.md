@@ -86,6 +86,16 @@ actions of its kind that week**.
 - A villain you've beaten stands in your corner against last year's you; the rest stand in his.
 - From 2027 the year's last boss **is you, last year** (December 15 to January 14), one try a day. Each year goal you hit takes 8% off his health, up to 40%. Without a full last year in the app, the Old Year fights as before.
 
+## The Clash (from b458; replaces "The night", the signature moves, traps, shields and class charges below for every night from the day it arrives)
+- **Three clashes a night.** Cards pile up on both sides. Get past his total and he has to answer. Whoever stops or runs out takes the hit: 1 + a quarter of the cards on the table squared.
+- **Your deck is the last seven days.** Today's cards are dealt first; each is played once. Under nine cards, things you usually do fill in at half strength.
+- **A card's number:** 3 to 9 by how big the real thing was, +1/+3/+5 at 7/21/66 times done, up to +3 from its stat, up to +3 from clothes. His weak colors double it.
+- **Six colors, one small thing each:** Body hits 2, Rest heals 2, Mind shows one of his cards, Work +1 per card you have down, Money draws one, People gives the next card +3. Making and working are one color.
+- **Combos** (neighbours on the ring): Strong smashes his last card, Calm freezes him, Skill doubles your total, Paid refills your hand, Give takes his last card, Team hits with a third of your total.
+- **His health and yours last the week.** You have 40; 5 come back each night and 3 more for every real rest. Knocked down: the night ends and he gets back 8%.
+- **A weekly goal takes 10% off him** the day it is done. Season and year goals take up to 80% off the season and year boss.
+- He is 7% tougher after a win, 20% easier after an escape. Class: one ability, always on, switched any day from level 5.
+
 ## The night
 - One turn a night: draw 5, play up to 3, hold 1 for tomorrow. Unplayed cards stay in the deck.
 - **Today is tonight's hand (b455):** the week deals five without looking at today, then everything made today is dealt too, and the five that stay always hold the strongest play among them. One more real thing never makes tonight worse (`tnPool`, `p3Draw` in 358-tonight.js).
