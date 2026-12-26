@@ -36,3 +36,5 @@
 }@keyframes okp{50%{filter:brightness(1.5)}}
 
 .ap-hold span{white-space:nowrap}.ap-hold img{margin-right:-6px}.ap .ap-me button{padding:6px 6px 9px}.ap-me i{display:block;height:72px;background:50%/96px;image-rendering:pixelated;box-shadow:0 0 0 1px #0b071060}.dr button:last-child:nth-child(odd) i{background-size:320px 320px}
+/* the tools wear their place's colours, down to the last small button */
+@layer override{#app .rmt{--rw:var(--w3)!important;--rh:var(--w4)!important;--rs:var(--w2)!important;--c-card:var(--w3)!important;--c-panel:var(--w1)!important;--pl:var(--w3)!important;--ph:var(--w4)!important;--ps:var(--w2)!important}}
