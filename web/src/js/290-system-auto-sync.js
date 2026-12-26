@@ -11,11 +11,11 @@ const AREAS=[
 const AREA_STEPS=[1,4,10,18,28];   // skill nodes unlocked across the area's trees → level 1..5
 function areaInfo(k){ return rpgC('area:'+k,()=>{ const a=AREAS.find(x=>x.k===k); if(!a) return null; const T=a.trees.map(skBuild), on=T.reduce((s,t)=>s+t.on,0), tot=T.reduce((s,t)=>s+t.nodes.length,0), lvl=AREA_STEPS.filter(x=>on>=x).length;
   const next=T.flatMap(t=>t.nodes.filter(n=>n.avail&&!n.on).map(n=>({...n,tree:t.name}))).sort((x,y)=>y.pct-x.pct)[0];
-  return {...a, n:areaName(a.k), T, on, tot, lvl, rank:T[0].ranks[lvl], next, toNext:AREA_STEPS[lvl]!=null?AREA_STEPS[lvl]-on:0}; }); }
+  return {...a, n:areaName(a.k), T, on, tot, lvl, rank:'', next, toNext:AREA_STEPS[lvl]!=null?AREA_STEPS[lvl]-on:0}; }); }
 let skArea=null;
 function areaOpen(k){ const A=areaInfo(k); if(!A) return; const v=(Object.entries(AREA_VIEW).find(([,a])=>a===k)||[])[0]; if (v) go(v); else charGo('overview'); }   // b418: talent trees are gone   // b326: the tree lives on the Character screen now
 function areaSheet(){ const A=areaInfo(skArea); if(!A) return; const st=(()=>{ try { return statAttrs().find(x=>x.n===A.k); } catch(e){ return null; } })();
-  gSheet(`<div class="ar-hd" style="--c:${A.c}"><div><small>${esc(A.n.toUpperCase())}</small><h2 class="g-sh-t" style="margin:0">${esc(A.rank)}</h2></div><span class="ar-lv">LV ${A.lvl}</span></div>
+  gSheet(`<div class="ar-hd" style="--c:${A.c}"><div><small>${esc(A.n.toUpperCase())}</small><h2 class="g-sh-t" style="margin:0">Level ${A.lvl}</h2></div><span class="ar-lv">LV ${A.lvl}</span></div>
     <div class="ar-row"><span>Feats</span><b class="num">${A.on}/${A.tot}</b></div>${A.toNext>0?`<small class="sub">${A.toNext} to LV ${A.lvl+1}</small>`:'<small class="sub">Max level</small>'}
     ${st?`<div class="ar-row"><span>Last 30 days</span><b class="num">${st.v}%</b></div><small class="sub">${esc(st.sub)}</small>`:''}
     ${(AREA_VIEW[view]===A.k)?'':`<button class="btn ghost sm" style="margin:10px 0 4px" onclick="gSheetClose();${A.go}">Go to ${esc(A.n==='Social'?'Circle':A.n==='Mind'?'Today':A.n==='Body'?'Gym':A.n)} ›</button>`}

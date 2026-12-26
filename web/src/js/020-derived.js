@@ -242,7 +242,6 @@ function celebrateDiff(before){
   const newly = evalBadges();
   const xp = computeXP(), lvl = levelFor(xp);
   if (xp > before.xp) xpChip(xp - before.xp);
-  if (newly.length) { newly.forEach(b => toast(b.secret ? `🕵️ Secret badge found: ${b.name}` : `🏆 Badge unlocked: ${b.name}`)); confetti(); }
   if (lvl > before.lvl) { S.lvlAt ||= {}; for (let m=5;m<=MAXLVL;m+=5) if (m>before.lvl && m<=lvl && !S.lvlAt[m]) S.lvlAt[m]=TODAY; }
   if (lvl > before.lvl) { S.lvlSeen=lvl; levelScene(lvl); }
   else if (false) { const ri=ringIdxAt(lvl); toast(lvl>=MAXLVL ? '👑 Level 50 — Apex. Max level.' : lvl%5===0 ? `⬆️ Level ${lvl} — EVOLUTION` : `⬆️ Level ${lvl} · ${titleOf(lvl)}${ri>=0?` — ${RINGS[ri].name} ring${bgIdxAt(lvl)>=0?' + '+BGS[bgIdxAt(lvl)].name+' background':''} unlocked`:''}`); confetti(); }

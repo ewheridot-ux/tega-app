@@ -252,14 +252,14 @@ function pcNext(p){ return ({wax:['🔥 Send to caster',`dStage('${p.id}','cast'
 function pcLast(p){ const L=(p.log||[]).filter(l=>l.d); return L.length?L[L.length-1].d:(p.started||''); }
 function pcToggle(id){ dSelProto=dSelProto===id?null:id; render(); setTimeout(()=>document.getElementById('pc-'+id)?.scrollIntoView({behavior:'smooth',block:'start'}),40); }
 function pcCard(D,p){ const open=dSelProto===p.id, st=PSTAGES.find(x=>x[0]===p.status)||['','',p.status==='failed'?'✖':'◆'], ph=(p.log||[]).filter(l=>l.photo), th=ph[ph.length-1], at=p.status==='cast'&&p.sentOn?daysBetween(p.sentOn,TODAY):null, nx=pcNext(p);
-  return `<div class="pc s-${p.status} ${open?'open':''}" id="pc-${p.id}" data-hold="pc:${p.id}">
-    <div class="pc-h" onclick="pcToggle('${p.id}')" role="button" tabindex="0" aria-expanded="${open}">
-      <div class="pc-th">${th?`<img src="${BLOBURL}${th.photo}" alt="" loading="lazy">`:`<span>${st[2]||'◆'}</span>`}</div>
-      <div class="pc-t"><small>${p.id}${p.collection?` · ${esc(p.collection)}`:''}</small><b>${esc(p.name)}</b>
-        <span class="pc-meta"><span class="pc-st">${st[2]||''} ${esc(st[1]||p.status)}</span><span>${p.hours}h</span>${ph.length?`<span>📷 ${ph.length}</span>`:''}</span>
-        ${at!=null?`<span class="pc-at">at ${esc(p.caster||'the caster')} · ${at===0?'sent today':at===1?'1 day':at+' days'}</span>`:''}</div>
-      <button class="pc-del" onclick="event.stopPropagation();pcDel('${p.id}')" aria-label="Delete ${p.id}">🗑</button></div>
-    <div class="pc-q">${!['cast','complete','failed'].includes(p.status)?`<button class="btn sm" onclick="benchStart('${p.id}')">▶ Session</button>`:''}${nx?`<button class="btn ghost sm" onclick="${nx[1]}">${nx[0]}</button>`:''}<label class="btn ghost sm" style="cursor:pointer">📷<input type="file" accept="image/*" capture="environment" style="display:none" onchange="benchPhoto('${p.id}',this)"></label><button class="btn ghost sm" onclick="pbOpen('${p.id}')" aria-label="Board for ${p.id}">🖼${(p.refs||[]).length?' '+p.refs.length:''}</button><button class="btn ghost sm pc-more" onclick="pcToggle('${p.id}')">${open?'Less ▴':'Details ▾'}</button></div>
+  return `<div class="bpc s-${p.status} ${open?'open':''}" id="pc-${p.id}" data-hold="pc:${p.id}">
+    <div class="bpc-h" onclick="pcToggle('${p.id}')" role="button" tabindex="0" aria-expanded="${open}">
+      <div class="bpc-th">${th?`<img src="${BLOBURL}${th.photo}" alt="" loading="lazy">`:`<span>${st[2]||'◆'}</span>`}</div>
+      <div class="bpc-t"><small>${p.id}${p.collection?` · ${esc(p.collection)}`:''}</small><b>${esc(p.name)}</b>
+        <span class="bpc-meta"><span class="bpc-st">${st[2]||''} ${esc(st[1]||p.status)}</span><span>${p.hours}h</span>${ph.length?`<span>📷 ${ph.length}</span>`:''}</span>
+        ${at!=null?`<span class="bpc-at">at ${esc(p.caster||'the caster')} · ${at===0?'sent today':at===1?'1 day':at+' days'}</span>`:''}</div>
+      <button class="bpc-del" onclick="event.stopPropagation();pcDel('${p.id}')" aria-label="Delete ${p.id}">🗑</button></div>
+    <div class="bpc-q">${!['cast','complete','failed'].includes(p.status)?`<button class="btn sm" onclick="benchStart('${p.id}')">▶ Session</button>`:''}${nx?`<button class="btn ghost sm" onclick="${nx[1]}">${nx[0]}</button>`:''}<label class="btn ghost sm" style="cursor:pointer">📷<input type="file" accept="image/*" capture="environment" style="display:none" onchange="benchPhoto('${p.id}',this)"></label><button class="btn ghost sm" onclick="pbOpen('${p.id}')" aria-label="Board for ${p.id}">🖼${(p.refs||[]).length?' '+p.refs.length:''}</button><button class="btn ghost sm bpc-more" onclick="pcToggle('${p.id}')">${open?'Less ▴':'Details ▾'}</button></div>
     ${open?pieceCard(D,p,'bare'):''}</div>`; }
 function pcDel(id){ const D=ensureDatum(), p=D.prototypes.find(x=>x.id===id); if (!p) return; let m=document.getElementById('pc-delm'); if(!m){ m=document.createElement('div'); m.id='pc-delm'; m.addEventListener('click',e=>{ if(e.target===m) m.remove(); }); document.body.appendChild(m); }
   const n=(p.log||[]).length, ph=(p.log||[]).filter(l=>l.photo).length;

@@ -54,6 +54,10 @@
    "anchor": "/* ===================== b458: rooms instead of lists (367-pages.js) ===================== */"
   },
   {
+   "file": "css/91-world.css",
+   "anchor": "/* ===================== b459: the ladder, the flame, Today, the Map as a world, rooms ===================== *"
+  },
+  {
    "file": "body.html",
    "anchor": "</style>\n"
   },
@@ -368,6 +372,22 @@
   {
    "file": "js/367-pages.js",
    "anchor": "/* ===================== b458: the pages that were still lists. Two designs each, chosen by the user (R.dv.<pa"
+  },
+  {
+   "file": "js/368-ladder.js",
+   "anchor": "/* ===================== b459: one ladder for goals, and the streak as a flame."
+  },
+  {
+   "file": "js/369-today.js",
+   "anchor": "/* ===================== b459: Today under the campfire. The fire has the cards you tap; down here you write t"
+  },
+  {
+   "file": "js/370-world.js",
+   "anchor": "/* ===================== b459: the Map is the world, and it is where you go after Today. One big picture you d"
+  },
+  {
+   "file": "js/371-rooms.js",
+   "anchor": "/* ===================== b459: every place on the Map is a room you stand in. No tabs: the things in the room "
   },
   {
    "file": "js/360-boot.js",

@@ -147,7 +147,7 @@ function rcDel(id){ const L=RC_(), i=L.findIndex(y=>y.id===id); if (i<0) return;
 
 /* ===== shop tabs ===== */
 let shopTab='p';
-function shopTabs(){ return `<div class="sh3-tabs" role="tablist">${[['p','POWER-UPS'],['l','LOOKS'],['r','REWARDS']].map(([k,l])=>`<button role="tab" aria-selected="${shopTab===k}" class="${shopTab===k?'on':''}" onclick="shopTab='${k}';gSheetRefresh()">${l}</button>`).join('')}</div>`; }
+function shopTabs(){ return `<div class="sh3-tabs" role="tablist">${[['p','SHIELDS'],['l','LOOKS'],['r','REWARDS']].map(([k,l])=>`<button role="tab" aria-selected="${shopTab===k}" class="${shopTab===k?'on':''}" onclick="shopTab='${k}';gSheetRefresh()">${l}</button>`).join('')}</div>`; }
 function shopLooks(){ const g=goldNow(), lv=levelFor(computeXP()), K=LK_(), on=lookOpen(), qn=lookQn(), sea=SEASON_T[qn];
   if (!on) return `<div class="sh3-lock">${cardBackImg('sh3-lb','classic')}<div><b>LOOKS OPEN AT LV ${LOOK_LV}</b><small>${(xpForLevel(LOOK_LV)-computeXP()).toLocaleString()} XP to go · card backs and card art, a new pair every season</small></div></div>`;
   const tile=L=>{ const own=lookOwn(L.k), wear=L.t==='back'?lookBack()===L.k:lookSkin()===L.k, sale=lookOnSale(L);

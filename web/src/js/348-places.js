@@ -14,7 +14,7 @@ async function marketMount(){ try { await MAPZ.scene('mkz', 300, async ({place, 
   const base=cv(195,300), g=base.getContext('2d'); px(g,0,0,195,300,OUT); if (A.place_shop) g.drawImage(await load(A.place_shop),-3,10);
   const vg=g.createLinearGradient(0,0,0,300); vg.addColorStop(0,'#0b0710c0'); vg.addColorStop(.14,'#0b071000'); vg.addColorStop(.6,'#0b071000'); vg.addColorStop(.72,'#0b0710c0'); vg.addColorStop(1,'#0b0710'); g.fillStyle=vg; g.fillRect(0,0,195,300); place(base,0,0,'z-bg'); await plNpc(place,K,'npc_shopkeeper',98,124,'z-npc');
   const hd=cv(187,22), h=hd.getContext('2d'); btn(h,0,0,187,22,'#2a8650'); if (A.ic_pouch) h.drawImage(await load(A.ic_pouch),0,0,32,32,3,1,20,20); t5(h,'MARKET',26,7,'#fff',OUT);
-  const tabs=[['r','REWARDS'],['l','LOOKS'],['p','POWER']]; let tx=187-4; const hits=[]; for (const [k,l] of tabs.slice().reverse()){ const w=w3(l)+10; tx-=w; btn(h,tx,4,w-2,14,shopTab===k?'#ffbe3a':'#3a2a50',2); t3(h,l,tx+4,8,shopTab===k?'#2a1405':'#e8d8b8'); hits.push([tx,tx+w,k]); tx-=2; }
+  const tabs=[['r','REWARDS'],['l','LOOKS'],['p','SHIELDS']]; let tx=187-4; const hits=[]; for (const [k,l] of tabs.slice().reverse()){ const w=w3(l)+10; tx-=w; btn(h,tx,4,w-2,14,shopTab===k?'#ffbe3a':'#3a2a50',2); t3(h,l,tx+4,8,shopTab===k?'#2a1405':'#e8d8b8'); hits.push([tx,tx+w,k]); tx-=2; }
   const hp=place(hd,4,26,'z-hd'); hp.onclick=e=>{ const x=e.offsetX/K.S; const t=hits.find(([a,b])=>x>=a&&x<b); if (t){ shopTab=t[2]; render(); } };
   const L=mkRewards(), next=L.find(x=>x.c>g0)||L[L.length-1];
   if (next){ const pace=Math.max(1,goldPace()), wk=Math.max(0,Math.ceil((next.c-g0)/pace)), bn=cv(187,36), b=bn.getContext('2d'); btn(b,0,0,187,36,'#3a7ab0'); if (A[mkIcon(next.n)]) b.drawImage(await load(A[mkIcon(next.n)]),0,0,32,32,4,2,32,32);

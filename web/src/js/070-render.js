@@ -40,8 +40,8 @@ function pageSkeleton(){ const v=document.getElementById('view'); if (!v) return
   if (!tabs) return; if (chip && (tabs.compareDocumentPosition(chip)&Node.DOCUMENT_POSITION_FOLLOWING)) { tabs.before(chip); return; }
   const at=chip||K.find(e=>e.classList.contains('lf-hero')); if (at && at.nextElementSibling!==tabs) at.after(tabs); }
 /* b346: the LIFE RN banner is gone — it stacked a second hero under the zone card and repeated Circle/Learning numbers; each tab opens on its own content */
-const lifeTabs = () => `<div class="seg sec" style="display:flex;width:100%;overflow:hidden">${LIFE.map(([k,l])=>`<button class="${view===k?'on':''}" style="flex:${l.length+2} 1 0;min-width:0;padding:9px 0;font-size:clamp(11px,3.4vw,12.5px);letter-spacing:0" onclick="go('${k}')">${l}</button>`).join('')}</div>`;
-const goalsTabs = () => `<div class="seg sec gtabs" style="display:flex;width:100%;overflow:hidden">${[['today','Today'],...GOALS].map(([k,l])=>`<button class="${view===k?'on':''}" style="flex:${l.length+2} 1 0;min-width:0;padding:9px 0;font-size:clamp(11px,3.4vw,12.5px);letter-spacing:0" onclick="go('${k}')">${l}</button>`).join('')}</div>`;
+let lifeTabs = () => `<div class="seg sec" style="display:flex;width:100%;overflow:hidden">${LIFE.map(([k,l])=>`<button class="${view===k?'on':''}" style="flex:${l.length+2} 1 0;min-width:0;padding:9px 0;font-size:clamp(11px,3.4vw,12.5px);letter-spacing:0" onclick="go('${k}')">${l}</button>`).join('')}</div>`;
+let goalsTabs = () => `<div class="seg sec gtabs" style="display:flex;width:100%;overflow:hidden">${[['today','Today'],...GOALS].map(([k,l])=>`<button class="${view===k?'on':''}" style="flex:${l.length+2} 1 0;min-width:0;padding:9px 0;font-size:clamp(11px,3.4vw,12.5px);letter-spacing:0" onclick="go('${k}')">${l}</button>`).join('')}</div>`;
 const go = v => { if (v!=='today') pxNeed(); if (v==='city') v='map'; if (v==='bosses') v='arena';   // b445: one map, one arena
   if (v === view && location.hash.slice(1) === v) { window.scrollTo({top:0, behavior:'smooth'}); return; } location.hash = v; };
 

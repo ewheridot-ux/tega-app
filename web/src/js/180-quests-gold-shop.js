@@ -86,10 +86,7 @@ function goldEarned(){ return rpgC('goldE',()=>{ const B={}, add=(k,n)=>{ if (n>
 const goldSpent=()=>(R_().spent||[]).reduce((a,x)=>a+(+x.cost||0),0);
 function goldNow(){ return Math.max(0, Object.values(goldEarned()).reduce((a,b)=>a+b,0) - goldSpent()); }
 // ---- shop ----
-const SHOP=[{id:'shield',ic:'🛡️',n:'Streak shield',d:'Saves a missed day · max 3',cost:150,g:'p'},
-  {id:'chest',ic:'🎁',n:'Open a chest now',d:'Instant loot',cost:200,g:'p'},
-  {id:'bomb',ic:'🧨',n:'Bomb card',d:'25-power Money card, in tonight’s hand · one a week',cost:350,g:'p'},
-  {id:'reroll',ic:'🎲',n:'Re-roll the weekly quest',d:'New money quest',cost:75,g:'p'},
+const SHOP=[{id:'shield',ic:'🛡️',n:'Streak shield',d:'Keeps your flame on a day you miss. You can hold 3.',cost:150,g:'p'},
   {id:'rw_food',ic:'🍜',n:'Guilt-free takeout',d:'Order the thing. No tracking guilt.',cost:300,g:'r'},
   {id:'rw_movie',ic:'🎬',n:'Movie or night out',d:'A night out, earned.',cost:450,g:'r'},
   {id:'rw_off',ic:'🛋️',n:'Night off',d:'No tasks tonight — rest is part of the plan.',cost:500,g:'r'},
@@ -117,7 +114,7 @@ function plHead(k, sub, line, right){ const P=ROOMS[k], bg=PXW[P.bg], n=PXW[P.np
 function shopOpen(t){ shopTab=['p','l','r'].includes(t)?t:'p'; gSheetLive(shopBody); }
 function shopBody(){ const g=goldNow(), E=goldEarned(), sl=shieldsLeft(), missed=!dayActive(addDays(TODAY,-1)), cheap=SHOP.filter(it=>it.cost<=g).sort((a,b)=>b.cost-a.cost)[0];
   return (plHead('shop','SPEND YOUR GOLD', missed&&sl<3?'Welcome back! The <y>Streak shield</y> saves a missed day. Want one?':cheap?`You’ve got <y>${g.toLocaleString()} gold</y>. The <y>${esc(cheap.n)}</y> is yours if you want it.`:'Come back with more gold — Top 3s, quests and clears all pay.', `💰 <span class="num">${g.toLocaleString()}</span>`)+`<div class="pl-b td1">${shopTabs()}`+(shopTab==='l'?shopLooks()+'</div>':shopTab==='r'?shopRewards()+'</div>':`
-    ${[['p','Power-ups']].map(([gk,gl])=>`<div class="tag" style="margin:14px 0 6px">${gl}</div><div class="shop">${SHOP.filter(it=>it.g===gk).map(it=>`<div class="shop-i"><span>${PXB['shop_'+it.id]?`<img class="pxb" src="${PXB['shop_'+it.id]}" alt="">`:it.ic}</span><div><b>${it.n}</b><small>${it.d}</small></div><button class="btn sm ${g<it.cost||(it.id==='shield'&&sl>=3)?'ghost':''}" onclick="shopBuy('${it.id}')">${it.cost} 💰</button></div>`).join('')}</div>`).join('')}
+    ${[['p','Streak shield']].map(([gk,gl])=>`<div class="tag" style="margin:14px 0 6px">${gl}</div><div class="shop">${SHOP.filter(it=>it.g===gk).map(it=>`<div class="shop-i"><span>${PXB['shop_'+it.id]?`<img class="pxb" src="${PXB['shop_'+it.id]}" alt="">`:it.ic}</span><div><b>${it.n}</b><small>${it.d}</small></div><button class="btn sm ${g<it.cost||(it.id==='shield'&&sl>=3)?'ghost':''}" onclick="shopBuy('${it.id}')">${it.cost} 💰</button></div>`).join('')}</div>`).join('')}
     ${(()=>{ let e=perfectWeeks(); try { e+=tierShields()+shieldsBought(); } catch(x){} const extra=Math.max(0,e-Object.keys(S.shieldUsed||{}).length-3); return extra?`<div class="shop-sh">➕ ${extra} more shield${extra===1?'':'s'} waiting — one refills you each time you use one.</div>`:''; })()}
     ${(()=>{ const owe=goldSpent()-Object.values(E).reduce((a,b)=>a+b,0); return owe>0?`<div class="shop-sh" style="color:var(--bad)">Gold is ${owe} under — something you were paid for got unticked. New gold fills that first.</div>`:''; })()}
     <div class="shop-sh">🛡️ <b>${sl}/3</b> shields · earned from perfect weeks (all 7 days active) and season tiers 4 & 9, or bought here. When you miss a day, Today offers to use one.</div>

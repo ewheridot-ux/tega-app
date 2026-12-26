@@ -323,7 +323,7 @@ function charSkillsTab(){ const a=AREAS.some(x=>x.k===skArea)?skArea:AREAS[0].k;
     ${cls?`<div class="card sec"><div class="hdr"><h2>Class · ${THIS_Q}</h2><span class="chip">${cls.ic} ${cls.name}</span></div><div class="sub">${esc(cls.sig)}</div>${cq?`<div class="row between" style="font-size:13px;margin-top:8px"><span>🗡️ Class quest · ${esc(cq.label)}</span><b class="num">${cq.n}/${cq.target}</b></div>`:''}<div class="help" style="margin-top:6px">From next season your gear sets do this job — wear all 6 of one set for its class.</div></div>`:''}`; }
 /* b331: Look is one screen — your evolutions as a row of nine (picked ones show, the next one glows; tap any to see its three looks),
    then rings and backgrounds. The old Build/Style split and the route builder are gone. */
-function charLookTab(){ chMode='custom'; ME_MERGED=true; try { return lookEvo()+vCharacter(); } finally { ME_MERGED=false; } }
+function charLookTab(){ chMode='custom'; ME_MERGED=true; try { return ''; } finally { ME_MERGED=false; } }
 function lookEvo(){ const real=levelFor(computeXP()), E=S.evo||{}, L=[2,3,4,5,6,7,8,9,10], nxt=L.find(l=>!E[l]);
   const slot=l=>{ const pk=E[l], cur=l===nxt; return `<button class="lk-s ${pk?'on':''} ${cur?'cur':''}" onclick="lookPick(${l})" aria-label="Evolution at level ${evoLevel(l)}${pk?', '+esc(EVO[l][pk].name):''}"><span class="mini">${pk?avatarSVG(l,'smile',44,E):'<b>?</b>'}</span><small>Lv ${evoLevel(l)}</small></button>`; };
   return `<div class="card sec lk"><div class="hdr"><h2>Evolutions</h2><span class="sub">${L.filter(l=>E[l]).length}/9</span></div><div class="lk-strip">${L.map(slot).join('')}</div>
@@ -344,7 +344,7 @@ function vEvolve(){
   if (!['progress','settings'].includes(stMode)) stMode='progress';
   if (stMode==='settings') return vSettings();
   if (!['overview','look'].includes(chTab)) chTab='overview';   /* b445: the old city is gone; the Map is the one world */
-  if (chTab==='look') return `<button class="btn ghost sm sec" onclick="chTab='overview';render();window.scrollTo(0,0)">‹ Back</button>`+gearPanel()+charLookTab();
+  if (chTab==='look') return `<button class="btn ghost sm sec" onclick="chTab='overview';render();window.scrollTo(0,0)">‹ Back</button>`+gearPanel();
   return `<div class="card sec ch-st">${st5Html()}</div>`+charAreas()+actFeed()+foldCards(statDrop(vStats(),['Furthest behind','Money','Bench time'])+tellsCard(), ['Consistency','XP per week','Your tells','Records'], '', {Consistency:`${[...Array(30)].filter((_,i)=>dayActive(addDays(TODAY,-i))).length} of the last 30 days`, Records:`best streak ${bestDailyStreak()}`})+cityMore();
 }
 function vTrophies(){ stMode='settings'; setTab='trophies'; return vEvolve(); }
