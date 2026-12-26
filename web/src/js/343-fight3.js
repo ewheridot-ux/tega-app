@@ -46,15 +46,18 @@ function p3Ctx(N,by,d,m,at,t){ t=t||{}; const kinds=x=>((N[x]||{}).p||[]).map(k=
   return {held:!!(t.x&&t.x.h), cl:t.cl||'', gr:t.gr||null, n:t.cl!=='tycoon'?0:t.n!=null?t.n:Object.values(by).filter(c=>c.d<=d).length, off:d>m&&!(N[y1]&&N[y1].p&&N[y1].p.length), at, streak:c=>kinds(y1).includes(kindKey(c))&&kinds(y2).includes(kindKey(c))}; }
 /* a played card keeps the stars it had that night */
 function p3Card(c,t){ if (!c||!t||!t.ev) return c; const v=t.ev[c.key]||0, e=c.ev||0; return v===e?c:{...c, ev:v, dmg:c.dmg-e+v, sb:(c.sb||0)-e+v}; }
-function p3Run(w, m, end, V, max, by, N, rlw){ let tk=(V.grudge||[]).slice(); const back=[]; let hp=max, killedOn='', heals=0, shield=false, windOn='', half=false; const plays=[], last=TODAY<end?TODAY:end;
+function p3Run(w, m, end, V, max, by, N, rlw){ let tk=(V.grudge||[]).slice(); const back=[]; let hp=max*(1-(V.cut||0)), killedOn='', heals=0, shield=false, windOn='', half=false; const plays=[], last=TODAY<end?TODAY:end;
   for (let d=m; d<=last; d=addDays(d,1)){ const t=N[d], I=p3Intent(w,d,V,max), rl=rlw?rlw(d):[]; let stop=shield; shield=false;
     if (tk.length){ const W=xcReal(tk,Object.values(by),d,m); if (W.back.length){ tk=W.left; for (const b of W.back) back.push({d,...b}); } }   /* b457: do the same kind of thing again and the card comes home by itself */
+    if (d>=k6From()){ const g=/^\d{4}-W/.test(w)?k6Goals(w,d):0; if (g){ hp=Math.max(0,hp-max*RULES.k6Goal*g); if (hp<=0){ killedOn=d; break; } } }   /* b458: a weekly goal hits him the day you finish it */
+    if (t&&t.k){ const cs=(t.p||[]).map(k=>by[k]).filter(Boolean), was=hp; hp=Math.max(0,hp-t.k.d); for (const c of cs) plays.push({on:d, t:t.at||0, dmg:Math.round((was-hp)/Math.max(1,cs.length)), real:(was-hp)/Math.max(1,cs.length), c, x:1}); if (hp<=0){ killedOn=d; break; }
+      if (V.sq&&!half&&hp<=max/2){ half=true; if (sqHas(V.sq,2,d)){ hp+=Math.round(max*RULES.sqWind); windOn=d; } } if (t.k.ko) hp=Math.min(max,hp+max*t.k.ko); continue; }
     if (t&&t.p&&(t.p.length||t.x)){ const cs=t.p.map(k=>p3Card(by[k],t)).filter(Boolean), s=p3Score(cs,d,I,rl,{...p3Ctx(N,by,d,m,t.at,t), sh:q5Up(w,t)}); stop=stop||s.stop; if (rl.includes('purse')&&cs.some(c=>c.t3==='money')){ stop=true; shield=true; }
       let dm=s.dmg; if (t.x){ const X=xcNight(s,I,tk); dm=X.dmg; tk=X.left; if (X.back) back.push({d,c:X.back}); if (t.x.c&&by[t.x.c]) tk=[...tk,{...by[t.x.c],tk:d}]; }   /* b456: what he holds blocks part of the hit */
       hp=Math.max(0,hp-dm);
       for (const c of cs) plays.push({on:d, t:t.at||0, dmg:Math.round(c.dmg*p3Fade(c,d)), real:Math.round(dm*(c.dmg/Math.max(1,s.base))), c, x:s.mult});
       if (hp<=0){ killedOn=d; break; } if (V.sq&&!half&&hp<=max/2){ half=true; if (sqHas(V.sq,2,d)){ hp+=Math.round(max*RULES.sqWind); windOn=d; } } }   /* b452: the season boss gets back up once, unless you took that power */
-    if (d<TODAY && (I.k==='heal'||I.k==='flood') && !stop && !(S.days[d]||{}).gentle && !shelterAt(d)){ const h0=hp; hp=Math.min(max,hp+I.v); if (hp>h0) heals++; } }
+    if (d<TODAY && d<k6From() && (I.k==='heal'||I.k==='flood') && !stop && !(S.days[d]||{}).gentle && !shelterAt(d)){ const h0=hp; hp=Math.min(max,hp+I.v); if (hp>h0) heals++; } }
   return {hp, killedOn, heals, plays, windOn, taken:killedOn?[]:tk, back}; }
 /* one night's hit: numbers (faded) added, × pairs, halved by an unstopped BLOCK */
 function p3Score(cards, d, I, rl, ctx){ return p3RelicNight(cards, d, I, rl||[], ctx); }   /* b447: one place for the maths, relics or not */
@@ -64,7 +67,7 @@ function p3Pot(a,b,st,gr,ev,pr){ if (pr) return rpgC('tnpot:'+a+b+(st?JSON.strin
    return rpgC('p3pot:'+a+b+(ev?'ev':'')+(st?JSON.stringify(st):'')+(gr?JSON.stringify(gr):''),()=>{ const by={}; for (const e of actionsIn(a,b)) (by[e.d] ||= []).push(e.dmg+(st?RULES.statHp*st5Bonus(st[e.st]):0)+(gr?RULES.grHp*grAdd(gr,{area:e.area,t3:c3Type(e)}):0)+(ev?RULES.grHp*(cardTier(e)-1):0)); return Object.values(by).reduce((t,L)=>t+L.sort((x,y)=>y-x).slice(0,3).reduce((u,v)=>u+v,0),0); }); }
 function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.n3||{})[w]||{};
   const v4=m>=v4From(), adj=tnOn(w)&&pb&&!pb.none?Math.min(RULES.tnMax,Math.max(.6,(tnOn(pb.w)?pb.adj||1:1)*(pb.sheltered?1:pb.dead?RULES.tnUp:RULES.tnDown))):pb&&!pb.none?Math.min(clHp(w)>1?1.85:q5On(w)?1.65:v4?1.3:3,Math.max(v4?.55:.6,(pb.adj||1)*(pb.sheltered?1:pb.dead?1.1:.85))):1, tier=({hard:1.2,easy:.85}[S.weeks?.[w]?.vilTier]||1);
-  const base=p3Pot(addDays(m,-28),addDays(m,-1),q5On(w)?st5For(w):null, grFor(w), evOn(w),tnOn(w))/4*(tnOn(w)?RULES.tnHp:v4?RULES.v4Hp:RULES.p3Hp)*q5Hp(w)*clHp(w), max=Math.max(v4?24:RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
+  const base=p3Pot(addDays(m,-28),addDays(m,-1),q5On(w)?st5For(w):null, grFor(w), evOn(w),tnOn(w))/4*(tnOn(w)?RULES.tnHp:v4?RULES.v4Hp:RULES.p3Hp)*q5Hp(w)*clHp(w), max=k6Wk(w)?k6Hp(w):Math.max(v4?24:RULES.wkHpMin, Math.round(base*adj*tier));   /* sized to what you could have played: your best 3 cards each night of the last 4 weeks */
   const seen={}, deck=[], by={}, st5=q5On(w)?st5For(w):{};   /* b450: stats make their own cards stronger */
   for (const e of actionsIn(m,end)){ const id=e.d+'|'+e.l, n=seen[id]=(seen[id]||0)+1, key='w|'+id+'|'+n, kk=kindKey(e); if (dkOut(kk,w)) continue; const up=dkUps(kk,w), ev=evOn(w)?cardTier(e)-1:0, sb=st5Bonus(st5[e.st])+ev, c={...e, ev, key, rar:cardRar(e), dmg:dkPow(e.dmg,up,w)+sb, sb, up}; c.t3=c3Type(c); deck.push(c); by[key]=c; }   /* b422: Sunday upgrades and retires count from the next week */
   for (const x of R.spent||[]) if (x.item==='bomb'&&!x.k&&x.d>=m&&x.d<=end){ const key='w|bomb|'+x.d, c={d:x.d, l:'Bomb', dmg:RULES.bombP, area:'MONEY', kind:'bomb', key, rar:'E', up:0, t3:'money', nofade:1}; deck.push(c); by[key]=c; }   /* b446: a bomb is a card like any other, and always in hand the night you buy it */
@@ -76,7 +79,7 @@ function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.
   const B={...V, w, m, end, P3:true, NEW:true, primed:0, esc:false, armor:0, armorLeft:0, broken:false, brokeOn:'', terrain:'clear', syn:{x:1},
     sheltered:(()=>{ for (let k=m;k<=end&&k<=TODAY;k=addDays(k,1)) if (shelterAt(k)) return true; return false; })(), shelterNow:shelterAt(TODAY),
     ctx:{kind:'wk', id:w}, max, hp, pct:hp/max, dead, killedOn, heals, bounty, adj, deck, taken, back, G, n3:N, plays, live, gone:!live&&!dead&&end<TODAY, left:daysBetween(TODAY,end)};
-  B.intent=live&&!dead?p3Intent(w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p);
+  B.intent=live&&!dead?p3Intent(w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p&&!(N[TODAY].k&&N[TODAY].k.open));
   B.cards=live&&!dead&&!B.turned?p3Draw(B,TODAY):[]; return B; }
 /* tonight's 5: the card you held last night first, then a fixed shuffle (the same hand every time you open it today) */
 function p3Draw(B,d){ const rl=B.fin?[]:relicsFor(B.w), yk=((B.n3||{})[addDays(d,-1)]||{}).p||[], extra=rl.includes('quill')&&yk.some(k=>(B.deck.find(c=>c.key===k)||{}).t3==='mind')?1:0; const used=new Set(); for (const [k,t] of Object.entries(B.n3||{})) if (k<d) for (const x of t.p||[]) used.add(x);
@@ -243,9 +246,9 @@ function finBoss3(kind,id){ return rpgC('fin3:'+kind+id,()=>{ const [m,end]=finW
     V={k:sbKey(id), v4:'sb'+n, stop:SB3STOP[n]||'rest', sq:sqOn(id)?id:null}; need=Math.max(1,SB.need); nm=SB.n; sub='The season boss'; dead0=!!R_().sboss?.[id]; }
   else { const Y=yearBoss(id); for (const c of Y.deck) add({key:'y|'+c.id, l:c.text, area:/^sq-/.test(c.id)?'MODEL':/^ms-/.test(c.id)?'CONTENT':'MIND', dmg:/^sq-/.test(c.id)?RULES.finAlly:RULES.finP, kind:'goal'});
     V={k:'oldyear', stop:'mind'}; need=Math.max(1,Y.need); nm=Y.n; sub='The last boss of the year'; dead0=!!(R_().yboss||{})[id]; }
-  const max=Math.round(need*RULES.finP*(V.sq?RULES.sqHp:1)), r=p3Run(kind+id, m, end, V, max, by, N), live=m<=TODAY&&TODAY<=end, dead=dead0||!!r.killedOn;
+  V.cut=k6Cut(kind,m,deck,need); const max=Math.round(need*RULES.finP*(V.sq?RULES.sqHp:1)), r=p3Run(kind+id, m, end, V, max, by, N), live=m<=TODAY&&TODAY<=end, dead=dead0||!!r.killedOn;
   const B={...V, n:nm, t:sub, ctx:{kind,id}, P3:true, fin:true, w:kind+id, m, end, deck, n3:N, max, hp:dead?0:r.hp, pct:(dead?0:r.hp)/max, dead, killedOn:r.killedOn, windOn:r.windOn, heals:r.heals, plays:r.plays, taken:r.taken, back:r.back, live, left:daysBetween(TODAY,end)};
-  B.intent=live&&!dead?p3Intent(B.w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p); B.cards=live&&!dead&&!B.turned?p3Draw(B,TODAY):[]; return B; }); }
+  B.intent=live&&!dead?p3Intent(B.w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p&&!(N[TODAY].k&&N[TODAY].k.open)); B.cards=live&&!dead&&!B.turned?p3Draw(B,TODAY):[]; return B; }); }
 /* b435: villains talk (Story Bible). A pattern talking, never a diagnosis. Hits get a speech bubble; the big moments (the fight opening,
    a boss remembering you, the last hit) get a cut-in strip with the villain up close. Lines only — nothing here changes the fight. */
 const V_LINES={

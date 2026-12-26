@@ -15,7 +15,7 @@ function mrSay(){ const B=(()=>{ try { return wkBoss(); } catch(e){ return {none
   const sw=sunWeek(); if (sw&&!dk3().wk[sw]) return {k:'sunday', due:1, t:'It’s deck day. One change: add a card, upgrade one, or retire one.', b:'OPEN MY DECK', go:'sunOpen()'};
   if (B.none) return {k:'none', t:'Nobody to fight yet. Everything you log becomes a card, so log something.', b:'ADD SOMETHING', go:'openQuick()'};
   if (B.dead) return {k:'dead', t:`${who} is down. Next one shows up Monday. Whatever you do until then still counts.`, b:'', go:''};
-  if (B.turned){ const Q=q5Quests(B.w).filter(q=>!q.done); return Q.length?{k:'shield', t:`Tonight’s played. “${q5Short(Q[0].text,44)}” is still holding a shield up for him.`, b:'SEE MY WEEK', go:'q5Go()'}:{k:'rest', t:'Tonight’s played. Go to bed. That counts too.', b:'', go:''}; }
+  if (B.turned){ const Q=q5Quests(B.w).filter(q=>!q.done); return Q.length?{k:'shield', t:`Tonight’s played. “${q5Short(Q[0].text,44)}” hits him the day you finish it.`, b:'SEE MY WEEK', go:'q5Go()'}:{k:'rest', t:'Tonight’s played. Go to bed. That counts too.', b:'', go:''}; }
   const I=B.intent, n=(B.cards||[]).length, stop=I?v4Stop(I):''; if (!n) return {k:'cards', t:`${who} is waiting and you have no cards. One small thing is enough.`, b:'ADD SOMETHING', go:'openQuick()'};
   const C=clCharge(B); if (C.ready) return {k:'power', due:1, t:`Your ${CLS[clNow()].p} is ready. Use it when it hurts most.`, b:'FIGHT', go:'vsFight()'};
   if (I&&I.k==='open') return {k:'open', due:1, t:`${who} is winded tonight. Your hit counts one and a half times. Bring the big one.`, b:'FIGHT', go:'vsFight()'};

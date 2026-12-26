@@ -25,7 +25,7 @@ function clCharge(B){ const k=clNow(); if (!k) return {k:null, n:0, need:RULES.c
   return {k, n:Math.min(n,need), need, used, ready:n>=need&&!used}; }
 function clSuggest(){ const n={}; for (const e of actionsIn(addDays(TODAY,-90),TODAY)){ const t=c3Type(e); for (const k in CLS) if (CLS[k].ty.includes(t)) n[k]=(n[k]||0)+1; } return Object.keys(CLS).sort((a,b)=>(n[b]||0)-(n[a]||0))[0]; }
 function clCan(){ return !clNow()||!!sunWeek(); }
-function clPick(k){ if (!CLS[k]) return; if (!clCan()) return toast('You can change class on Sunday'); const X=cl3(); X.cur=k; if (clFreshWk()) X.wk[THIS_WEEK]=k; _mVer++; commit({skipXp:true}); try { hapHit('kill'); } catch(e){} try { SFX.play('fanfare'); } catch(e){} document.getElementById('cls5')?.remove(); if (F3&&F3.B&&!F3.busy&&!F3.el.classList.contains('champ')) f3Reopen(F3.B); toast(`You’re a ${CLS[k].n}. ${CLS[k].p}: ${CLS[k].t.toLowerCase()}.`); }
+function clPick(k){ if (!CLS[k]) return; if (!clCan()) return toast(`Switching opens at level ${RULES.clLv}`); const X=cl3(); X.cur=k; if (clFreshWk()) X.wk[THIS_WEEK]=k; _mVer++; commit({skipXp:true}); try { hapHit('kill'); } catch(e){} try { SFX.play('fanfare'); } catch(e){} document.getElementById('cls5')?.remove(); if (F3&&F3.B&&!F3.busy&&!F3.el.classList.contains('champ')) f3Reopen(F3.B); toast(`You’re a ${CLS[k].n}. ${CLS[k].p}: ${CLS[k].t.toLowerCase()}.`); }
 /* nothing played yet this week: only then may the class and clothes it is measured with be written down, so no played night can change */
 function clFreshWk(){ return !Object.keys((R_().n3||{})[THIS_WEEK]||{}).length; }
 /* stars on a card (7, 21 and 66 times done) are +1 power each. Starts with a week nothing has been played in, so no past fight moves */
@@ -55,10 +55,10 @@ function classOpen(k){ const cur=clNow(), sug=clSuggest(); clSel=CLS[k]?k:clSel&
   const el=document.createElement('div'); el.id='cls5'; el.className='modal q5 cls5'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Your class'); el.style.setProperty('--cc',C.c);
   el.innerHTML=`<div class="q5-in"><div class="cl-top"><button class="q5-x" onclick="this.closest('#cls5').remove()" aria-label="Close">✕</button>${clImg(clSel,'cl-big')}<h2>${C.n}</h2><p>${C.d}</p></div>
     <div class="cl-g" role="tablist" aria-label="Classes">${Object.keys(CLS).map(x=>`<button role="tab" aria-selected="${x===clSel}" class="${x===clSel?'on':''} ${x===cur?'cur':''}" style="--cc:${CLS[x].c}" onclick="classOpen('${x}')">${clImg(x)}<b>${CLS[x].n}</b>${x===cur?'<em>YOU</em>':!cur&&x===sug?'<em>FITS YOU</em>':''}</button>`).join('')}</div>
-    <div class="cl-p"><small>SIGNATURE MOVE · ONCE A FIGHT</small><b>${C.p}</b><span>${C.t}.</span><em>Charge it: ${clNeed(clSel)} real actions this week (${C.what}).</em></div>
+    <div class="cl-p"><small>ITS ABILITY</small><b>${C.p}</b><span>${C.t}.</span></div>
     <div class="q5-h"><b>RANK ${CL_RN[r]}</b><span>${w} villain${w===1?'':'s'} beaten as a ${C.n}</span></div>
     <div class="cl-r">${CL_RANK.map((n,i)=>`<div class="${i<=r?'on':''}"><i>${CL_RN[i]}</i><b>${i===1&&R?`${R.n}: ${R.t}`:CL_PERK[i]}</b><span>${i===0?'From the start':i<=r?'Yours':`${n-w} more win${n-w===1?'':'s'}`}</span></div>`).join('')}</div>
-    <button class="btn q5-f" ${clSel===cur||!can?'disabled':''} onclick="clPick('${clSel}')">${clSel===cur?'THIS IS YOU':can?`BE A ${C.n.toUpperCase()}`:'CHANGE CLASS ON SUNDAY'}</button></div>`;
+    <button class="btn q5-f" ${clSel===cur||!can?'disabled':''} onclick="clPick('${clSel}')">${clSel===cur?'THIS IS YOU':can?`BE A ${C.n.toUpperCase()}`:`SWITCHING OPENS AT LEVEL ${RULES.clLv}`}</button></div>`;
   document.body.appendChild(el); el.scrollTop=y; }
 
 /* ---------- in the fight: the crest button by your hand ---------- */

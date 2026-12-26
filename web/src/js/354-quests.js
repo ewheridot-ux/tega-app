@@ -7,7 +7,7 @@
 /* ---------- the season boss's four powers ---------- */
 const SQ_N={1:['Freeze','Ice Hide','Second Winter','Snowfall'],2:['Thorns','Bark','Regrowth','Deep Roots'],3:['Scorch','Heat Haze','Second Sun','Dry Wind'],4:['Reap','Black Cloak','Second Harvest','Full Barn']};
 const SQ_IC=[['eye','#ff8a9a'],['shield','#8fb8ff'],['star','#ffbe3a'],['heal','#6fe08a']];
-function sqT(q,i){ const M=V4['sb'+q.slice(-1)]; return [`Some nights: ${M.t.replace(/^./,c=>c.toLowerCase())}`,`Takes ${Math.round(RULES.sqHide*100)}% off every hit`,`Gets back up once, at half health`,'Heals a lot on quiet nights'][i]; }
+function sqT(q,i){ const M=V4['sb'+q.slice(-1)]; return [(F=>`${F.pw[0]}: ${F.pw[1]}`)(K6E.FOES[SEASON_SK[+q.slice(-1)]]),`Takes ${Math.round(RULES.sqHide*100)}% off every hit`,`Gets back up once, at half health`,'Heals more when he knocks you down'][i]; }
 function sqFrom(){ const R=R_(); if (!R.sqFrom){ const [,e]=qBounds(THIS_Q); R.sqFrom=daysBetween(TODAY,e)>=45?THIS_Q:qShift(THIS_Q,1); _mVer++; } return R.sqFrom; }
 function sqOn(q){ return !!q&&!!R_().sqFrom&&q>=R_().sqFrom; }
 function sqKrs(q){ return (S.quarters?.[q]?.objectives||[]).flatMap(o=>(o.krs||[]).filter(k=>+k.target>0).map(k=>({k,o}))); }
@@ -55,7 +55,7 @@ function sdTake(a){ const X=sd5(); if (X.act||!SD()[a]) return; X.act={a,from:TO
 function sdDrop(){ gSheet(`<h2 class="g-sh-t">Drop this quest?</h2><p class="help keep note">You can pick another one right away. This one comes back in ${RULES.sideRest} days.</p><button class="btn" onclick="sdDropYes()">DROP IT</button>`); }
 function sdDropYes(){ const X=sd5(); if (X.act){ X.last[X.act.a]=TODAY; X.act=null; _mVer++; } gSheetClose(); commit({skipXp:true}); }
 function sdBoss(id){ return rpgC('sd:'+id,()=>{ const X=sd5(), Q=(X.act&&X.act.id===id?X.act:null)||(X.done||[]).find(x=>x.id===id); if (!Q||!Q.open) return {dead:true,live:false,fin:true,cards:[],deck:[]}; const k=SD()[Q.a][0], m=Q.open, end=addDays(m,RULES.sideNights-1), N=((R_().n3f||{})['sd:'+id])||{}, deck=sdDeck(Q), by={}; deck.forEach(c=>by[c.key]=c); const V={k,stop:v4Of({k}).stop}, w='sd'+id, max=Q.hp, r=p3Run(w,m,end,V,max,by,N), dead=!!r.killedOn, live=m<=TODAY&&TODAY<=end;
-  const B={...V,n:sdBossName(k),t:SD()[Q.a][1],ctx:{kind:'sd',id},P3:true,fin:true,w,m,end,deck,n3:N,max,hp:r.hp,pct:r.hp/max,dead,killedOn:r.killedOn,heals:r.heals,plays:r.plays,taken:r.taken,back:r.back,live,left:daysBetween(TODAY,end)}; B.intent=live&&!dead?p3Intent(w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p); B.cards=live&&!dead&&!B.turned?p3Draw(B,TODAY):[]; return B; }); }
+  const B={...V,n:sdBossName(k),t:SD()[Q.a][1],ctx:{kind:'sd',id},P3:true,fin:true,w,m,end,deck,n3:N,max,hp:r.hp,pct:r.hp/max,dead,killedOn:r.killedOn,heals:r.heals,plays:r.plays,taken:r.taken,back:r.back,live,left:daysBetween(TODAY,end)}; B.intent=live&&!dead?p3Intent(w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p&&!(N[TODAY].k&&N[TODAY].k.open)); B.cards=live&&!dead&&!B.turned?p3Draw(B,TODAY):[]; return B; }); }
 const _finBoss3b=finBoss3; finBoss3=function(kind,id){ return kind==='sd'?sdBoss(id):_finBoss3b(kind,id); };
 const _finKillb=finKill; finKill=function(kind,id){ if (kind!=='sd') return _finKillb(kind,id); const X=sd5(), Q=X.act; if (!Q||Q.id!==id) return; X.done.push({...Q,d:TODAY}); X.last[Q.a]=TODAY; X.act=null; _mVer++; };
 const _f3Reopenb=f3Reopen; f3Reopen=function(B){ const cx=B.ctx||{}; if (cx.kind!=='sd') return _f3Reopenb(B); const A=sdBoss(cx.id); if (A.dead){ fightEnd(); return sdWon(cx.id); } sdFight(); };

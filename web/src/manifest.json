@@ -342,6 +342,26 @@
    "anchor": "/* ===================== b456: he reads you."
   },
   {
+   "file": "js/361-clash-rules.js",
+   "anchor": "/* ===================== b458: THE CLASH, the nightly fight (the user's call, Dec 26). Rules only, no screen, "
+  },
+  {
+   "file": "js/362-clash-week.js",
+   "anchor": "/* ===================== b458: the Clash on your real week. What you did in the last seven days is the deck, t"
+  },
+  {
+   "file": "js/363-clash-look.js",
+   "anchor": "/* ===================== b458: who you are, in layers: body, hair, hair colour, eyes, face, hat, class. Anyone"
+  },
+  {
+   "file": "js/364-clash-play.js",
+   "anchor": "/* ===================== b458: the Clash, for the eye and the finger. The rules are in 361, your week is in 36"
+  },
+  {
+   "file": "js/366-clash-app.js",
+   "anchor": "/* ===================== b458: the rest of the app, speaking the Clash. Camp shows who he is, the colours you'"
+  },
+  {
    "file": "js/360-boot.js",
    "anchor": "(function(){ let RX=null; const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','CANVAS','svg','text','NOSCRIPT','CODE','PRE']);"
   },
@@ -412,6 +432,10 @@
   {
    "file": "art/pxp.js",
    "out": "art/pxp.js"
+  },
+  {
+   "file": "art/pxk6.js",
+   "out": "art/pxk6.js"
   }
  ]
 }
