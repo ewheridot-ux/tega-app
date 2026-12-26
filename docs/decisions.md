@@ -4,6 +4,8 @@ Full history: docs/decisions-log.md. This page is the current state only. When o
 list every screen it touches (see "Where each rule shows up") and update them all in the same pass.
 
 
+**Dec 25, 6:30pm (the user: losing the plot of a card game):** the game's checklist is written in CLAUDE.md, and the fight is cards again: one thing leads to another (`proto/lead/`).
+
 **Dec 25, 5:40pm (the user: not the chain; something to grind on instinct):** the fight goes live and wordless (`proto/orb/`): pile up a colour, throw it, block in time.
 
 **Dec 25, 5pm (the user: not addicting in an intricate way, too much fluff):** the extras round the fight are cut. The depth is the chain and the habits (`proto/chain/`).
