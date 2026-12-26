@@ -18,7 +18,7 @@ const cardIn=c=>`${img(c)}${c.g?`<div class="gs">${STAR}</div>`:`<b class="pw">$
 const fxIn=c=>{const a=amt(c,full(S)?1.5:1),o=[];if(a.hit)o.push(IC2.hit+a.hit);if(a.heal)o.push(IC2.heal+a.heal);if(a.block)o.push(IC2.block+a.block);if(a.grow)o.push(IC2.grow+'+'+a.grow);if(a.plus!==undefined)o.push(IC2.card+(a.plus?'+'+a.plus:'1'));if(c.w==='Team')o.push(IC2.wake);return o.join('')};
 /* light: one canvas, soft and quick */
 const FX={c:null,P:[],run:0};
-function fxGo(){if(FX.run)return;FX.run=1;let l=performance.now();const f=t=>{const d=Math.min(40,t-l);l=t;const c=FX.c;if(!c||!c.isConnected){FX.P=[];FX.run=0;return}const g=c.getContext('2d');g.setTransform(FX.r,0,0,FX.r,0,0);g.clearRect(0,0,c.width,c.height);g.globalCompositeOperation='lighter';
+function fxGo(){if(FX.run)return;FX.run=1;let l=performance.now();const f=t=>{const d=Math.max(0,Math.min(40,t-l));l=t;const c=FX.c;if(!c||!c.isConnected){FX.P=[];FX.run=0;return}const g=c.getContext('2d');g.setTransform(FX.r,0,0,FX.r,0,0);g.clearRect(0,0,c.width,c.height);g.globalCompositeOperation='lighter';
  FX.P=FX.P.filter(p=>{p.t+=d;if(p.t<0)return 1;const k=p.t/p.ms;if(k>=1){p.end&&p.end();return 0}
   if(p.orb){const e=k*k*(3-2*k),x=p.x+(p.X-p.x)*e,y=p.y+(p.Y-p.y)*e-Math.sin(k*Math.PI)*p.arc;g.fillStyle=p.c;for(let i=0;i<7;i++){const q=Math.max(0,k-i*.035),z=q*q*(3-2*q),u=p.x+(p.X-p.x)*z,v=p.y+(p.Y-p.y)*z-Math.sin(q*Math.PI)*p.arc,s=p.s*(1-i/8);g.globalAlpha=.8-i*.11;g.fillRect(u-s/2,v-s/2,s,s)}g.globalAlpha=1;g.fillStyle='#fff';g.fillRect(x-p.s/4,y-p.s/4,p.s/2,p.s/2)}
   else if(p.ring){g.globalAlpha=1-k;g.strokeStyle=p.c;g.lineWidth=7*(1-k)+1;g.beginPath();g.arc(p.x,p.y,p.s*(1-(1-k)**3),0,7);g.stroke();g.globalAlpha=1}
