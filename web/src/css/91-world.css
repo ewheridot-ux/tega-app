@@ -59,20 +59,20 @@
 /* the tools: big letters on boards made of the same stuff as the place they belong to */
 .rmt{zoom:1.1;padding-bottom:20px;--card:var(--w1);--card2:var(--w3);--c-card:var(--w3);--c-panel:var(--w1);--line:var(--fr);--c-line:var(--fr);--border:var(--fr);--c-magic:var(--fr)}
 @layer override{
-#app#app#app #view .rmt :is(.card,.vf-frame,.g-score,.fb,.bpc,.mm-cl){background:repeating-linear-gradient(var(--w1) 0 34px,var(--w2) 34px 36px)!important;border:0!important;box-shadow:0 0 0 2px var(--c-ink),0 0 0 6px var(--fr),0 0 0 8px var(--c-ink),0 9px 0 7px #0b071060!important;margin:0 6px 24px!important;clip-path:none!important;border-radius:0!important;overflow:visible!important;padding:14px 13px 15px!important}
-#app#app#app #view .rmt .hdr,#app#app#app #view .rmt .card>.tag:first-child,#app#app#app #view .rmt .mm-lab,#app#app#app #view .rmt details.card>summary{background:none!important;box-shadow:none!important;border:0!important;border-bottom:3px dotted var(--fr)!important;margin:0 0 12px!important;padding:0 0 9px!important;min-height:0!important}
-#app#app#app #view .rmt details.card:not([open])>summary{border-bottom:0!important;margin:0!important;padding:0!important}
-#app#app#app #view .rmt :is(.hdr h2,.mm-lab,details.card>summary>span:first-child),#app#app#app #view .rmt .card>.tag:first-child{font:27px/1 var(--f-title)!important;color:var(--ti)!important;text-shadow:2px 2px 0 var(--c-ink)!important;letter-spacing:0!important}
-#app#app#app #view .rmt :is(.sub,small){color:var(--so)!important}
-#app#app#app #view .rmt :is(.check,.ag-r,.bil,.mm-pay,.g-ex,.lc-a,.pc-card,.lr-tiles button){background:var(--w3)!important;border:0!important;box-shadow:0 0 0 2px var(--c-ink),inset 0 2px 0 var(--w4)!important}
-#app#app#app #view .rmt :is(.inp,input:not([type=checkbox]):not([type=range]),textarea,select){background:var(--in)!important;border:0!important;box-shadow:0 0 0 2px var(--c-ink),inset 0 3px 0 #0008,0 0 0 4px var(--fr)!important;color:#fff!important}
-#app#app#app #view .rmt .btn.ghost{background:var(--w4)!important;box-shadow:0 0 0 2px var(--c-ink),inset 0 3px 0 #ffffff40,inset 0 -4px 0 #00000060!important;color:#fff3df!important}
-#app#app#app #view .rmt :is(.infold,.addf)>summary{color:var(--ti)!important}
-#app#app#app #view .rmt :is(.hdr,.card>.tag:first-child,.mm-lab)::before,#app#app#app #view .rmt :is(.hdr,.card)::after{display:none!important}
-#app#app#app #view .rmt :is(.btn.ghost,.chip,.seg button:not(.on)):not(.on){background:var(--w4)!important}
-#app#app#app #view .rmt :is(.lc,.lr-ch,.lr-chap,[class*="lr-c"]:not(button)){background:var(--w2)!important}
-#app#app#app #view .rmt .card>.hdr:has(+*) b.num{color:var(--ti)}
-#app#app#app #view .rmt .empty{color:var(--so)!important;font:21px/1.1 var(--f-body)!important;text-align:left!important;padding:4px 0!important}
+#app#app#app :is(#view,#rm) .rmt :is(.card,.vf-frame,.g-score,.fb,.bpc,.mm-cl){background:repeating-linear-gradient(var(--w1) 0 34px,var(--w2) 34px 36px)!important;border:0!important;box-shadow:0 0 0 2px var(--c-ink),0 0 0 6px var(--fr),0 0 0 8px var(--c-ink),0 9px 0 7px #0b071060!important;margin:0 6px 24px!important;clip-path:none!important;border-radius:0!important;overflow:visible!important;padding:14px 13px 15px!important}
+#app#app#app :is(#view,#rm) .rmt .hdr,#app#app#app :is(#view,#rm) .rmt .card>.tag:first-child,#app#app#app :is(#view,#rm) .rmt .mm-lab,#app#app#app :is(#view,#rm) .rmt details.card>summary{background:none!important;box-shadow:none!important;border:0!important;border-bottom:3px dotted var(--fr)!important;margin:0 0 12px!important;padding:0 0 9px!important;min-height:0!important}
+#app#app#app :is(#view,#rm) .rmt details.card:not([open])>summary{border-bottom:0!important;margin:0!important;padding:0!important}
+#app#app#app :is(#view,#rm) .rmt :is(.hdr h2,.mm-lab,details.card>summary>span:first-child),#app#app#app :is(#view,#rm) .rmt .card>.tag:first-child{font:27px/1 var(--f-title)!important;color:var(--ti)!important;text-shadow:2px 2px 0 var(--c-ink)!important;letter-spacing:0!important}
+#app#app#app :is(#view,#rm) .rmt :is(.sub,small){color:var(--so)!important}
+#app#app#app :is(#view,#rm) .rmt :is(.check,.ag-r,.bil,.mm-pay,.g-ex,.lc-a,.pc-card,.lr-tiles button){background:var(--w3)!important;border:0!important;box-shadow:0 0 0 2px var(--c-ink),inset 0 2px 0 var(--w4)!important}
+#app#app#app :is(#view,#rm) .rmt :is(.inp,input:not([type=checkbox]):not([type=range]),textarea,select){background:var(--in)!important;border:0!important;box-shadow:0 0 0 2px var(--c-ink),inset 0 3px 0 #0008,0 0 0 4px var(--fr)!important;color:#fff!important}
+#app#app#app :is(#view,#rm) .rmt .btn.ghost{background:var(--w4)!important;box-shadow:0 0 0 2px var(--c-ink),inset 0 3px 0 #ffffff40,inset 0 -4px 0 #00000060!important;color:#fff3df!important}
+#app#app#app :is(#view,#rm) .rmt :is(.infold,.addf)>summary{color:var(--ti)!important}
+#app#app#app :is(#view,#rm) .rmt :is(.hdr,.card>.tag:first-child,.mm-lab)::before,#app#app#app :is(#view,#rm) .rmt :is(.hdr,.card)::after{display:none!important}
+#app#app#app :is(#view,#rm) .rmt :is(.btn.ghost,.chip,.seg button:not(.on)):not(.on){background:var(--w4)!important}
+#app#app#app :is(#view,#rm) .rmt :is(.lc,.lr-ch,.lr-chap,[class*="lr-c"]:not(button)){background:var(--w2)!important}
+#app#app#app :is(#view,#rm) .rmt .card>.hdr:has(+*) b.num{color:var(--ti)}
+#app#app#app :is(#view,#rm) .rmt .empty{color:var(--so)!important;font:21px/1.1 var(--f-body)!important;text-align:left!important;padding:4px 0!important}
 }
 .rmt .fb{padding-bottom:110px!important}.rmt .bpc{display:block;overflow:hidden!important}
 @layer override{#app .wld-top,#app .wld-top .cz{pointer-events:none!important}#app .wld-top .cz>*{pointer-events:auto!important}}

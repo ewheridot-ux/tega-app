@@ -1,5 +1,5 @@
 /* ===================== b461: the seven places and the workout, on real ground ===================== */
-.ap{--s1:#1a1220;background:var(--gr) 50% 0/400px auto,#1a1220!important;image-rendering:pixelated}.ap-h{height:318px;box-shadow:0 4px 0 var(--c-ink)}.ap-h::after{background:linear-gradient(#0b0710a0,#0b071000 30%,#0b071000 66%,#0b0710b0)}
+.ap{--s1:#1a1220;background:var(--gr) 50% 0/400px auto,#1a1220!important;image-rendering:pixelated}.ap-h{height:300px;box-shadow:0 4px 0 var(--c-ink)}.ap-h::after{background:linear-gradient(#0b0710a0,#0b071000 30%,#0b071000 66%,#0b0710b0)}
 .ap .ap-n.tkb{left:50%;top:18px;bottom:auto;translate:-50% 0;z-index:3}.ap-n.tkb::before,.ap-n.tkb::after{top:-30px;height:40px;width:6px;background:repeating-linear-gradient(#c8c8d4 0 4px,#6a6a78 4px 8px)}.ap-n.tkb::before{left:22px}.ap-n.tkb::after{right:22px}.ap-n .tkb-b{height:50px;margin:0;gap:4px;padding:0 15px 4px 6px}.ap-n.tkb .tkb-b b{display:block;color:#fff;font:43px/1 var(--f-title);text-shadow:3px 0 var(--c-ink),-3px 0 var(--c-ink),0 3px var(--c-ink),0 -3px var(--c-ink),0 6px var(--c-ink)}.ap-n .tk-f{width:52px;height:60px;margin:-10px -4px 0 -8px;background-size:208px 60px;animation-name:tkfb}
 .ap-lv{position:absolute;z-index:4;left:12px;bottom:14px;padding:3px 11px 6px;font:19px/1 var(--f-num);color:#ffe08a;background:#0b0710d0;box-shadow:0 0 0 2px var(--c-ink)}.ap-lv b{color:#fff;font-size:25px}
 .mine .rm-in>canvas:first-child{filter:brightness(1.12) saturate(1.1)}.ap:not(.mine) .rm-in>canvas:first-child{filter:brightness(.66) saturate(.7) hue-rotate(12deg)}.rm-in .z-shd{z-index:1}.rm-c{filter:none}
@@ -38,3 +38,6 @@
 .ap-hold span{white-space:nowrap}.ap-hold img{margin-right:-6px}.ap .ap-me button{padding:6px 6px 9px}.ap-me i{display:block;height:72px;background:50%/96px;image-rendering:pixelated;box-shadow:0 0 0 1px #0b071060}.dr button:last-child:nth-child(odd) i{background-size:320px 320px}
 /* the tools wear their place's colours, down to the last small button */
 @layer override{#app .rmt{--rw:var(--w3)!important;--rh:var(--w4)!important;--rs:var(--w2)!important;--c-card:var(--w3)!important;--c-panel:var(--w1)!important;--pl:var(--w3)!important;--ph:var(--w4)!important;--ps:var(--w2)!important}}
+.ap .ap-fs{margin:0 -14px}
+.ap .gen6{zoom:1;padding:8px 0 0}
+.ap-gym .ap-b>.ap-g{margin-top:16px;box-shadow:0 0 0 2px var(--c-ink)}.wk6-x .g-th{aspect-ratio:5/4}.wk6{margin-top:8px}
