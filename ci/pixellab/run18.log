@@ -1,0 +1,5 @@
+balance {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":7.449999999969805,"total":2719.5}}
+image area_forge (200, 400) 1
+image map_forge (64, 64) 1
+image area_forge2 (200, 400) 1
+balance after {"credits":{"type":"usd","usd":0.0},"subscription":{"type":"generations","status":"active","plan":"Tier 1: Pixel Apprentice","generations":4.449999999969805,"total":2719.5}}
