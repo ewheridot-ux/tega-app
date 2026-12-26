@@ -58,6 +58,10 @@
    "anchor": "/* ===================== b459: the ladder, the flame, Today, the Map as a world, rooms ===================== *"
   },
   {
+   "file": "css/92-take.css",
+   "anchor": "/* ===================== b461: Take It Back: flags, the Map's signs, the town, a place falling ===================== */"
+  },
+  {
    "file": "body.html",
    "anchor": "</style>\n"
   },
@@ -392,6 +396,10 @@
   {
    "file": "js/372-light.js",
    "anchor": "/* ===================== b461: nobody is pasted on. Every figure in every scene stands on its ground: lit by the pl"
+  },
+  {
+   "file": "js/373-take.js",
+   "anchor": "/* ===================== b461: TAKE IT BACK (the user's pick, Dec 26). You, last year, run this town. Each of the "
   },
   {
    "file": "js/360-boot.js",
