@@ -8,5 +8,7 @@ s+='\n<script src="fixture.js"></script><script src="demo.js"></script>'
 open(O+'/index.html','w').write(s)
 for f in os.listdir(R+'/web/art'): shutil.copy(R+'/web/art/'+f,O+'/art/'+f)
 me=open(O+'/art/me.js').read(); assert len(me)<4000,'me.js is not the stub'
+os.makedirs(O+'/ex')
+for f in os.listdir(R+'/web/ex'): shutil.copy(R+'/web/ex/'+f,O+'/ex/'+f)
 shutil.copy(R+'/web/fonts/Jersey15.ttf',O+'/fonts/'); shutil.copy(R+'/tests/fixture.js',O); shutil.copy(R+'/proto/preview/demo.js',O)
 print({f:os.path.getsize(os.path.join(d,f)) for d,_,F in os.walk(O) for f in F})
