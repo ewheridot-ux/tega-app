@@ -34,7 +34,6 @@ Where the Game System Design doc, `decisions.md` or an old comment says somethin
 | Workout | 12 |
 | Top 3 | 15 |
 | Side quest S / M / Boss | 5 / 15 / 40 |
-| Bomb card (Market, 350 gold, one a week) | 25 |
 
 - Rarity follows power: under 6 Common, 6-14 Rare, 15-29 Epic, 30+ Legendary. Never set by hand.
 - Seven types: Action, Rest, Money, Make, Social, Mind, Work. The area decides the type; rest is always Rest.
@@ -157,5 +156,5 @@ actions of its kind that week**.
 | Season tiers | weeks played and villains beaten | the season track |
 
 ## Out of the game
-The Keeper, lanterns, the Pale and every other piece of the old story; the yearly road; talent trees, stat points to spend, gear XP, Forge, HP, buffs and debuffs, the Shadow, the old city, hand slots, daily charge, Double XP,
+Ask Tega, Plan with Tega and the goals chat (b465, the user's call); the trial fight against last year's you (he is the December boss only); card bosses in Money. The Keeper, lanterns, the Pale and every other piece of the old story; the yearly road; talent trees, stat points to spend, gear XP, Forge, HP, buffs and debuffs, the Shadow, the old city, hand slots, daily charge, Double XP,
 timed hits, damage from worn titles. Fights from before the nightly turn keep the rules they were played under, so no past win changes.

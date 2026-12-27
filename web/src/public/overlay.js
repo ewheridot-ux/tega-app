@@ -71,15 +71,6 @@ function pubPost(ev){ ev.preventDefault(); const t=ev.target.t.value.trim(); if 
 function pubIdeaPosted(id){ const x=(S.ideas||[]).find(i=>i.id===id); if (!x) return; x.stage='posted'; x.posted=TODAY; pubLogPost(x.text); commit(); toast('Posted'); }
 
 /* Ask Tega: the same coach, told only what this player's own save says */
-function coachData(){ const out=[], T=TODAY, add=f=>{ try { const v=f(); if (v) out.push(v); } catch(e){} };
-  add(()=>`Today is ${niceLong(T)}. ${heroName()} is level ${levelFor(computeXP())} with a ${dailyStreak()}-day streak.`);
-  add(()=>{ const d=S.days[T]; return `Check-in: ${d&&d.checkin?`done, energy ${d.checkin.feel}/4`:'not yet'}. Top 3: ${d?d.top3.filter(t=>t.text.trim()).map(t=>(t.done?'[done] ':'')+t.text).join('; ')||'not set':'not set'}.`; });
-  add(()=>`Money: checks expected: ${S.money.checks.filter(c=>!c.got).slice(0,3).map(c=>`${money0(c.amt)} on ${c.d}`).join(', ')||'none'}.`);
-  add(()=>`Gigs: ${gigsL().filter(g=>g.st!=='done').slice(0,6).map(g=>`${g.t} (${g.st})`).join('; ')||'none'}. Projects: ${projL().slice(0,6).map(p=>p.name).join(', ')||'none'}.`);
-  add(()=>`Deadlines in the next 2 weeks: ${dlAll().filter(x=>!x.done&&x.d<=addDays(T,14)).slice(0,6).map(x=>`${x.text} (${x.d})`).join('; ')||'none'}.`);
-  add(()=>S.gym&&S.gym.setup&&S.gym.setup.done?`Gym: ${gWeekCount()}/${G_().setup.days} workouts this week, goal ${GGOAL[G_().setup.goal].n}.`:'');
-  add(()=>`Key results: ${allKRs().filter(k=>k.target).slice(0,10).map(k=>`${k.text} ${k.current||0}/${k.target}`).join('; ')||'none yet'}.`);
-  return out.join('\n'); }
 function okrContext(q){ const L=[`Today ${TODAY}. Planning ${isYr(q)?'yearly':'season'} goals for ${q} (${isYr(q)?q+'-01-01 to '+q+'-12-31':qRange(q).join(' to ')}).`, coachData()];
   const cur=S.quarters[THIS_Q]; if (cur) L.push(`This season so far: ${cur.objectives.map(o=>`${o.title} — ${Math.round(objPct(o)*100)}%`).join(' | ')||'no goals yet'}`);
   const yr=isYr(q)?null:S.years?.[q.slice(0,4)]; if (yr) L.push(`Year goals: ${yr.objectives.map(o=>o.title).join('; ')||'none'}`);
@@ -142,7 +133,6 @@ async function receiptFile(input){ const f=input.files&&input.files[0]; input.va
   receiptForm(); }
 function receiptForm(){ const R=rcDraft||{d:TODAY}; gSheet(`<span class="tag">🧾 Receipt</span><h2 class="g-sh-t">Check it</h2><div class="o-grid"><label class="wide">Store<input class="inp" id="rc-desc" value="${esc(R.desc||'')}" placeholder="Where"></label><label>Amount $<input class="inp" id="rc-amt" inputmode="decimal" value="${R.amt||''}"></label><label>Date<input class="inp" id="rc-d" type="date" value="${R.d||TODAY}"></label></div><button class="btn" style="margin-top:10px;width:100%;justify-content:center" onclick="receiptSave()">Save</button>`); }
 function receiptSave(){ const v=k=>document.getElementById(k).value.trim(), a=Math.abs(num(v('rc-amt'))); if (!(a>0)) return toast('Add the amount'); importTxns([{d:v('rc-d')||TODAY, desc:v('rc-desc')||'Receipt', amt:-a, acct:'Cash'}], S, true); if (S.habits.some(h=>h.id==='expense')) ensureDay(TODAY).habits.expense=true; rcDraft=null; gSheetClose(); commit(); toast('Saved'); }
-function agMoney(){ const W=pubWeekly(), wk=weekMonday(THIS_WEEK), s=(S.money.budget.txns||[]).filter(t=>t.d>=wk&&t.amt<0&&t.cat==='flex').reduce((a,t)=>a-t.amt,0); return `Spending this week: ${money0(s)}${W?` of a ${money0(W)} budget`:', no budget set'}. This is logged by hand or from statements. Never give tax or investment advice.`; }
 
 /* ===== b444: phase 4 — the public app's name, AI permission, reminders, and nothing loaded as code from the internet */
 // (functions, not constants: the page draws itself before a constant down here would exist)
@@ -183,6 +173,3 @@ async function pubRemindAsk(){ if (!window.native||!window.native.notif) return;
   gSheet(`<h2 class="g-sh-t">Want a reminder?</h2><p class="sub" style="font-size:14px;line-height:1.45">Get a note the day before a deadline and on the day, plus a morning start and the Sunday review.</p><button class="btn" style="width:100%;justify-content:center;margin-top:12px" onclick="pubRemindOn()">Remind me</button><button class="btn ghost" style="width:100%;justify-content:center;margin-top:8px" onclick="gSheetClose()">No thanks</button>`); }
 // saving workouts to Apple Health and writing to the calendar are off until turned on
 async function hwSet(on){ try { localStorage.setItem('tega-hw', on?'on':'off'); } catch(e){} render(); if (on&&window.native&&window.native.health) try { await window.native.health(1); } catch(e){} }
-function aiCard(){ const on=pubAiOn(); return `<div class="card sec"><div class="hdr"><h2>AI</h2><span class="sub">${on?'on':'off'}</span></div><button class="check ${on?'on':''}" style="width:100%" onclick="${on?'pubAiSet(false)':'pubAiOk()'}"><div class="box">${on?'✓':''}</div><div class="txt">Let ${esc(pubGuide())} use AI (Claude, by Anthropic)</div></button></div>
-  ${IS_APP()?`<div class="card sec"><div class="hdr"><h2>Reminders</h2></div><button class="btn ghost sm" onclick="pubRemindOn()">Turn on reminders ›</button></div>`:''}
-  <div class="card sec"><div class="hdr"><h2>Privacy & help</h2></div><div class="row" style="gap:8px"><a class="btn ghost sm" href="${pubSite()}/privacy.html" target="_blank" rel="noopener">Privacy policy</a><a class="btn ghost sm" href="${pubSite()}/support.html" target="_blank" rel="noopener">Support</a></div></div>`; }
