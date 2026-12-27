@@ -1,6 +1,6 @@
 """Everything you can put on (b463): hats and wraps, glasses, marks, jewellery. Drawn on the man's face; the app moves face things two up for the woman.
 Pixels of pure magenta take the colour you pick; everything else stays as it is."""
-from engine import N,xx,yy,LX,LY,IX,IY,nat
+from engine import N,xx,yy,LX,LY,IX,IY,nat,SC
 import numpy as np
 INK=(0,0,0,255)
 class W:
@@ -8,7 +8,7 @@ class W:
     def px(s,m,c): 
         s.o[m]=(*c,255) if len(c)==3 else c; return s
     def rect(s,x,y,w,h,c):
-        a,b=nat(x,y); a,b=int(a+.5),int(b+.5); return s.px((IX>=a)&(IX<a+max(1,round(w*.7)))&(IY>=b)&(IY<b+max(1,round(h*.7))),c)
+        a,b=nat(x,y); a,b=int(a+.5),int(b+.5); return s.px((IX>=a)&(IX<a+max(1,round(w*SC)))&(IY>=b)&(IY<b+max(1,round(h*SC))),c)
     def at(s,rows,x,y,K):
         for j,r in enumerate(rows):
             for i,q in enumerate(r):
@@ -25,7 +25,7 @@ class W:
         s.o[m,:3]=np.clip(R,0,255)[m]; s.o[m,3]=255; return s
     def ell(s,cx,cy,rx,ry,c=None,cut=None,**k): m=((xx-cx)/rx)**2+((yy-cy)/ry)**2<=1; m=m if cut is None else m&cut; return s.vol(m,cx,cy,rx,ry,c,**k)
     def line(s,p,c,w=.7):
-        w=max(w,.8)
+        w=max(w,.82)
         for (x0,y0),(x1,y1) in zip(p,p[1:]):
             n=int(max(abs(x1-x0),abs(y1-y0))*2)+1
             for i in range(n+1): u=i/n; s.px((np.abs(xx-(x0+(x1-x0)*u))<w)&(np.abs(yy-(y0+(y1-y0)*u))<w),c)
@@ -102,17 +102,29 @@ w=W(); w.vol((((xx-36.4)/14.4)**2+((yy-19)/8.6)**2<=1)&(yy<=25.6),36,18,15,9,tex
 # ---- on the face: laid pixel by pixel on the small head (near eye 28-31, far eye 36-38, rows 26-28; nose 35,31; mouth 32-36, row 33)
 MG=lambda v:(v,0,v)
 GO,BK,TR,LG=G,(20,14,30),(200,230,255,70),(255,255,255,210)
-def fpx(D,k,n,rows,x,y,K,*a): w=W(); w.at(rows,x,y,K); add(D,k,n,w.out(0),*a)
-fpx(Fc,'glasses','Round glasses',['...ggg...ggg','ggg...ggg..g','..g...g.g..g','..g...g.g..g','...ggg...gg.'],25,25,{'g':GO})
-fpx(Fc,'square','Square glasses',['..ddddd.dddd','dddTTTddTTTd','..dTTTd.dTTd','..ddddd.dddd'],25,25,{'d':MG(110),'T':TR})
-fpx(Fc,'shades','Shades',['kkkkkkkkkkkk','..khkkkkhkkk','..kkkkk.kkkk','...kkk...kk.'],25,26,{'k':BK,'h':(120,120,160)})
-fpx(Fc,'avi','Aviators',['ggggggggggg.','..nhnng.nhng','..nnnng.nnng','...nng...ng.'],25,26,{'g':GO,'n':(60,90,66),'h':(150,190,150)})
-fpx(Fc,'cat','Cat-eye glasses',['..d........d','..dd..d.d.dd','ddddddddddd.','...dTTd.dTd.','...ddd...d..'],25,24,{'d':MG(160),'T':TR})
-fpx(Fc,'hearts','Heart shades',['..dd.dd.d.dd','dddhdddddhdd','..ddddd.dddd','...ddd...dd.','....d.....d.'],25,25,{'d':MG(170),'h':MG(245)})
-fpx(Fc,'visor','Visor',['kkk.........','kkddddddddddd','..dhhhhdddddd','..ddddddddddd'],25,25,{'k':(50,50,70),'d':MG(170),'h':(255,255,255)})
-fpx(Fc,'patch','Eye patch',['........kkkk','......kk....','..kkkk......','kkkkkkk.....','..kkkkk.....','...kkk......'],25,23,{'k':(40,32,52)})
-fpx(Fc,'monocle','Monocle',['.ggg.','g...g','g...g','.ggg.','g....','g....','.g...'],27,25,{'g':GO})
-fpx(Fc,'mask','Mask',['s..ddddddd.','sssdddddddd','...ddeeeedd','s..dddddddd','.ss.dddddd.'],25,30,{'d':MG(190),'e':MG(150),'s':(230,230,240)})
+# the pieces are written for the wider face of before; this carries every pixel to where that feature is now (near eye 28-30, far eye 33-35, rows 27-29; mouth 31-34)
+def nx(x,y):
+    if x<=24: return x+1
+    if x<=31: return x
+    if y>=32: return {32:31,33:32,34:32,35:33,36:34,37:35,38:36,39:37}.get(x,x-2)
+    return {32:31,33:32,34:32,35:32}.get(x,x-3)
+def fpx(D,k,n,rows,x,y,K,*a):
+    w=W()
+    for j,r in enumerate(rows):
+        for i,q in enumerate(r):
+            if q in K: X,Y=x+i,y+j; w.px((IX==nx(X,Y))&(IY==(Y+1 if Y<=29 else Y)),K[q])
+    add(D,k,n,w.out(0),*a)
+def g6(k,n,rows,y,K): w=W(); w.at(rows,25,y,K); add(Fc,k,n,w.out(0))   # drawn on the new face: near lens 27-31, far lens 32-36
+g6('glasses','Round glasses',['...ggg..ggg.','ggg...gg...g','..g...gg...g','..g...gg...g','...ggg..ggg.'],26,{'g':GO})
+g6('square','Square glasses',['..dddddddddd','dddTTTddTTTd','..dTTTddTTTd','..dTTTddTTTd','..ddddd.dddd'],26,{'d':MG(120),'T':TR})
+g6('shades','Shades',['kkkkkkkkkkkk','..khkkkkhkkk','..kkkkkkkkkk','...kkk..kkk.'],27,{'k':BK,'h':(120,120,160)})
+g6('avi','Aviators',['gggggggggggg','..nhnnggnhnn','..nnnng.nnnn','...nnn..nnn.'],27,{'g':GO,'n':(60,90,66),'h':(150,190,150)})
+g6('cat','Cat-eye glasses',['..d........d','..dddd..dddd','ddddddddTTTd','..dTTTddTTTd','...ddd..ddd.'],25,{'d':MG(160),'T':TR})
+g6('hearts','Heart shades',['..dd.dddd.dd','dddhdddddhdd','..dddddddddd','...ddd..ddd.','....d....d..'],26,{'d':MG(170),'h':MG(245)})
+g6('visor','Visor',['kkkkkkkkkkkkk','kkddddddddddd','..dhhhhdddddd','..ddddddddddd'],26,{'k':(50,50,70),'d':MG(170),'h':(255,255,255)})
+g6('patch','Eye patch',['.........kkk','.......kk...','.....kk.....','..kkkkk.....','kkkkkkk.....','..kkkkk.....','...kkk......'],23,{'k':(40,32,52)})
+g6('monocle','Monocle',['...ggg.','..g...g','..g...g','..g...g','...ggg.','..g....','..g....','...g...'],26,{'g':GO})
+g6('mask','Mask',['ss.ddddddddd','..ddddddddddd','..dddeeeedddd','ss.ddddddddd','...dddddddd.'],30,{'d':MG(190),'e':MG(150),'s':(230,230,240)})
 D=dict
 fpx(M,'freckles','Freckles',['f.....f..f','.f.f...f..','f.....f...'],28,29,{'f':(110,44,26,150)})
 fpx(M,'blush','Blush',['bbb.....bb','.bb.....b.'],28,30,{'b':(240,80,96,110)})

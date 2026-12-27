@@ -2,8 +2,8 @@
 A layer is a small picture: red = how lit (0 ink .. 250), green = how far from the root (for tips), blue = which lock (for streaks)."""
 import numpy as np, math
 N=64
-# b465: one head for everybody, 17 pixels wide on a body four heads tall. Shapes are written in the old, bigger units and land on the small grid through this map
-SC=.70; HX,HY=22,17
+# b465: one head for everybody, 12 pixels of face on a body four heads tall. Shapes are written in the old, bigger units and land on the small grid through this map
+SC=.62; HX,HY=23,19
 nat=lambda x,y:((x-24)*SC+HX,(y-18)*SC+HY)
 def bez(p,n=60):
     p=np.array(p,float)
@@ -17,13 +17,15 @@ LX,LY=.55,-.83
 IY,IX=np.mgrid[0:N,0:N]; xx=(IX-HX)/SC+24.; yy=(IY-HY)/SC+18.
 class Hair:
     def __init__(s,body,sil,skin):
-        s.f=body=='f'; s.sil=sil; s.skin=skin; s.L={k:dict(v=np.zeros((N,N)),a=np.zeros((N,N)),i=np.zeros((N,N)),m=np.zeros((N,N),bool)) for k in 'FB'}; s.k='F'; s.n=0; s.rng=np.random.RandomState(7)
-    def M(s,p): return [tuple(q) for q in p]
+        s.f=body=='f'; s.sil=sil; s.skin=skin; s.L={k:dict(v=np.zeros((N,N)),a=np.zeros((N,N)),i=np.zeros((N,N)),m=np.zeros((N,N),bool)) for k in 'FB'}; s.k='F'; s.crown=0; s.n=0; s.rng=np.random.RandomState(7)
+    def M(s,p):   # hair stays close to the head: whatever would stick out far is drawn in
+        g=lambda d,r,k: d if abs(d)<=r else np.sign(d)*(r+(abs(d)-r)*k)
+        return [(36.6+g(x-36.6,11,.62),y) for x,y in p]
     def on(s,k): s.k=k; return s
     def put(s,mask,v,al,i):
         L=s.L[s.k]; L['v'][mask]=v[mask] if hasattr(v,'shape') else v; L['a'][mask]=al[mask] if hasattr(al,'shape') else al; L['i'][mask]=i[mask] if hasattr(i,'shape') else i; L['m']|=mask
     def lock(s,p,w=2,w1=None,mid=None,kind='',tone=0,a0=0,a1=1,sheen=.22,raw=0,sep=1,per=3.4,amp=.0,wave=5.):
-        w*=1.1; w1=None if w1 is None else max(.62,w1*1.1); per=max(per*1.25,4.3)
+        w*=1.1; w1=None if w1 is None else max(.8,w1*1.1); w=max(w,.82); per=max(per*1.42,4.9)
         c=bez(p if raw else s.M(p)); d=np.r_[0,np.cumsum(np.hypot(*np.diff(c,axis=0).T))]; ln=d[-1]; t=d/max(ln,1e-6)
         if amp:   # a wave in it
             g=np.gradient(c,axis=0); g/=np.maximum(1e-6,np.hypot(g[:,0],g[:,1]))[:,None]; c=c+np.c_[-g[:,1],g[:,0]]*(np.sin(d/wave*2*np.pi+s.n)*amp*np.minimum(1,t*4))[:,None]
@@ -47,15 +49,15 @@ class Hair:
         for i in range(n): u=i/max(1,n-1); s.lock([tuple(q) for q in A*(1-u)+B*u],w,sep=i%2 if n>4 else 1,tone=tn[i%len(tn)]+k.get('tone0',0),**{a:b for a,b in k.items() if a!='tone0'})
         return s
     def coil(s,cx,cy,rx,ry,grain=3.1,rough=.7,tone=0,raw=0,shape=None,cut=None,al=(0,1)):
-        grain=grain*1.22 if grain<8 else grain; """a cloud of coils: a round body, lit like a ball, its surface and its edge made of little curls"""
-        (cx,cy),=s.M([(cx,cy)]) if not raw else [(cx,cy)]; pts=[]; r=np.random.RandomState(int(cx*7+cy*13+rx*3)); step=grain*.86; row=0; y=cy-ry-2
+        grain=grain*1.4 if grain<8 else grain; """a cloud of coils: a round body, lit like a ball, its surface and its edge made of little curls"""
+        (cx,cy),=s.M([(cx,cy)]) if not raw else [(cx,cy)]; rx=rx if rx<=12 else 12+(rx-12)*.6; ry=ry if ry<=11 else 11+(ry-11)*.7; pts=[]; r=np.random.RandomState(int(cx*7+cy*13+rx*3)); step=grain*.86; row=0; y=cy-ry-2
         while y<cy+ry+2:
             x=cx-rx-2+(row%2)*grain*.5
             while x<cx+rx+2: pts.append((x+r.uniform(-.5,.5),y+r.uniform(-.45,.45))); x+=grain
             y+=step; row+=1
         P=np.array(pts); inside=((P[:,0]-cx)/rx)**2+((P[:,1]-cy)/ry)**2<=1 if shape is None else shape(P[:,0],P[:,1],cx,cy,rx,ry); P=P[inside]
         if not len(P): return s
-        D=np.sqrt((xx[...,None]-P[:,0])**2+(yy[...,None]-P[:,1])**2); j=D.argmin(-1); d=D.min(-1); R=grain*rough; m=d<=R
+        D=np.sqrt((xx[...,None]-P[:,0])**2+(yy[...,None]-P[:,1])**2); j=D.argmin(-1); d=D.min(-1); R=grain*rough; m=(d<=R) if shape is not None else (d<=R*1.6)&(((xx-cx)/(rx+.7))**2+((yy-cy)/(ry+.7))**2<=1)
         gx,gy=(P[j,0]-cx)/rx,(P[j,1]-cy)/ry; ball=.5+.34*(gx*LX+gy*LY)+.06*np.sqrt(np.clip(1-gx**2-gy**2,0,1)); lx,ly=(xx-P[j,0])/R,(yy-P[j,1])/R; loc=lx*LX+ly*LY
         v=ball+tone+.2*np.clip(loc,-1,1); v=np.where((d>R*.62)&(loc<-.25),v-.2,v)
         if cut is not None: m&=cut
@@ -81,10 +83,13 @@ class Hair:
         # never over the eyes
         if k=='F' and face:
             e=np.zeros((N,N),bool); 
-            e[26:30,28:32]=1; e[26:30,36:39]=1
+            e[27:30,29:31]=1; e[27:30,33:35]=1
+            if getattr(s,'open',0): e[27:35,28:36]=1   # the face is never behind the hair
             m&=~e
+            if getattr(s,'open',0):   # a crown is round: shave the square corners off the top of the head
+                m&=~((yy<24)&(yy>14.4)&(np.abs(xx-36.6)>6)&(np.abs(xx-36.6)<16)&(((xx-36.6)/14.6)**2+((yy-28)/13.4)**2>1)) if s.crown else True
         if not m.any(): return None
-        o=np.zeros((N,N,4),'uint8'); v=np.floor(np.clip(L['v'],0,.999)*6)/5
+        o=np.zeros((N,N,4),'uint8'); v=np.floor(np.clip(L['v'],0,.999)*5)/4
         o[...,0]=np.where(m,np.clip(28+v*222,28,250),0); o[...,1]=np.where(m,L['a']*250,0); o[...,2]=np.where(m,L['i'],0); o[...,3]=m*255
         d=(np.roll(m,1,0)|np.roll(m,-1,0)|np.roll(m,1,1)|np.roll(m,-1,1))&~m
         if k=='F':

@@ -12,7 +12,7 @@ def tintH(L,r):
 def tintF(L,sk,hr,eye='#5a3418'):
     o=L.copy(); a=L[...,3]>0; c=L[...,0]; v=L[...,1]/250.; S=ramp(SKIN[sk],v); m=a&(c==10); o[m,:3]=S[m]
     for k in (20,21): m=a&(c==k); o[m,:3]=(hx(eye)*(v[...,None]*1.25))[m].clip(0,255)
-    m=a&(c==30); o[m,:3]=ramp(HAIR[hr],v)[m]; m=a&(c==40); lp=ramp(SKIN[sk],np.full(v.shape,.12))*.75+np.array([190,70,80])*.25; o[m,:3]=(lp*(.8+v[...,None]*.55)).clip(0,255)[m]; m=a&(c==250); o[m,:3]=np.repeat(L[...,1:2],3,2)[m]; m=a&(c==0); o[m,:3]=(22,8,24); return o
+    m=a&(c==30); o[m,:3]=ramp(HAIR[hr],v)[m]; m=a&(c==40); lp=ramp(SKIN[sk],np.full(v.shape,.16))*.82+np.array([190,70,80])*.18; o[m,:3]=(lp*(.8+v[...,None]*.55)).clip(0,255)[m]; m=a&(c==250); o[m,:3]=(np.repeat(L[...,1:2],3,2)*.62+np.array(hx(SKIN[sk][3]))*.38)[m]; m=a&(c==0); o[m,:3]=(22,8,24); return o
 def over(c,l):
     if l is not None: m=l[...,3]>90; c[m]=l[m]
 WC=['#3c0a1a','#8a1c32','#d23a4c','#ff8a86']

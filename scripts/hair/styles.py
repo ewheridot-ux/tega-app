@@ -3,7 +3,7 @@ S={}
 def style(name,cat):
     def d(fn): S[fn.__name__]=(name,cat,fn); return fn
     return d
-def make(k,b,sil,skin): h=Hair(b,sil,skin); S[k][2](h); return h
+def make(k,b,sil,skin): h=Hair(b,sil,skin); h.open=1; h.crown=S[k][1] in('long','curly') and k not in('curlybun','curlytop') or k in ('pony','pigtails','twoblock','curtains','sidepart','bowl','braids','locs','twists','bob','wavybob'); S[k][2](h); return h
 DOWN=None
 def bun(h,x,y,r,dark=0):
     (x,y),=h.M([(x,y)]); d=((xx-x)/r)**2+((yy-y)/(r*.92))**2; gx,gy=(xx-x)/r,(yy-y)/r; a=np.arctan2(gy,gx); q=(np.sqrt(np.maximum(d,0))*2.1+a/6.283)%1; v=.54+dark+.32*(gx*LX+gy*LY)+np.where(q<.22,-.26,.05); h.n+=1; h.put(d<=1,np.clip(v,.08,1),np.clip(.35+d*.5,0,1),90)
