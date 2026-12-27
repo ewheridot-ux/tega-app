@@ -192,25 +192,4 @@ function titleWear(i){ const t=(titlesAll().filter(x=>x[2])[i]||[])[0]; if (!t) 
 
 /* b388→b390: THE LEVEL ROAD — a full-screen journey: you, your level, the next unlock as a showcase card, then the road of every unlock.
    Nothing you already use is ever locked; features not built yet show as silhouettes marked COMING. */
-const LV_ROAD=[[1,'The whole game',1,'b:home','Today, Week, Season, Year, 5-Year, Sunday review'],[5,'Blue card frame',1,'f:R','Your portrait and cards wear blue'],[5,'Relic: Spare Life',1,'r:rl_ember','One missed day a week keeps your streak'],[8,'Card backs + card art',1,'p:cardback','Shop › Looks: a new pair every season'],[10,'Relic: Twin Rings',1,'r:rl_twin','Two cards of the same type count as a pair'],[15,'Purple card frame',1,'f:E','Your portrait and cards wear purple'],[15,'Relic: Spyglass',1,'r:rl_lamp','See tomorrow’s move too'],[30,'Gold card frame',1,'f:L','The legendary frame'],[50,'Legend',1,'p:trophy','Max level']];   /* b446: hand slots, classes and gear effects are out of the rules; the relics that really open at these levels are in */
-function lrArt(a){ const [t,k]=a.split(':'); if (t==='b') return `<img src="${bldSrc(k)}" alt="">`; if (t==='p') return PXW[k]?`<img src="${PXW[k].src}" alt="">`:''; if (t==='e') return `<b class="lr-e">${k}</b>`; if (t==='r') return (window.PXC||{})[k]?`<img src="${PXC[k]}" alt="">`:'';
-  if (t==='f') return PXW['card2_'+k]?`<img class="lr-fr" src="${PXW['card2_'+k].src}" alt="">`:''; return ''; }
-function levelRoadOpen(){ const xp=computeXP(), lv=levelFor(xp), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:clamp((xp-lo)/Math.max(1,hi-lo),0,1), segs=Math.round(pct*20);
-  const next=LV_ROAD.find(r=>r[0]>lv && r[2]) || LV_ROAD.find(r=>r[0]>lv), toNext=next?Math.max(0,xpForLevel(next[0])-xp):0;
-  const groups=[...new Set(LV_ROAD.map(r=>r[0]))]; let side=0, placed=false;
-  const node=(l,items)=>{ const have=l<=lv, isNext=next&&l===next[0]; side^=1;
-    return `<div class="lr-row ${side?'l':'r'} ${have?'have':isNext?'next':'lock'} ${[10,20,30,50].includes(l)?'big':''}"><span class="lr-node"><i>${l}</i></span><div class="lr-items">${items.map(([,t,b,a,d])=>`<div class="lr-it ${b?'':'soon'}"><span class="lr-ic">${lrArt(a)}${!have&&!b?'<em>?</em>':''}</span><span class="lr-tx"><b>${esc(t)}</b><small>${esc(d)}</small>${b?'':'<u>COMING</u>'}</span></div>`).join('')}</div></div>`; };
-  const rows=[]; for (const l of groups){ if (!placed && l>lv){ rows.push(`<div class="lr-row me"><span class="lr-node"><i class="lr-av">${(()=>{ try { return meArt(44); } catch(e){ return ''; } })()}</i></span><div class="lr-items"><div class="lr-you">YOU ARE HERE · LV ${lv}</div></div></div>`); placed=true; } rows.push(node(l, LV_ROAD.filter(r=>r[0]===l))); }
-  if (!placed) rows.push(`<div class="lr-row me"><span class="lr-node"><i class="lr-av">${(()=>{ try { return meArt(44); } catch(e){ return ''; } })()}</i></span><div class="lr-items"><div class="lr-you">YOU ARE HERE · LV ${lv}</div></div></div>`);
-  const done=groups.filter(l=>l<=lv).length, litPct=Math.round(rows.findIndex(r=>/lr-row me/.test(r))/Math.max(1,rows.length-1)*100);
-  let m=document.getElementById('lvr'); if (!m){ m=document.createElement('div'); m.id='lvr'; m.setAttribute('role','dialog'); m.setAttribute('aria-label','Level road'); (document.getElementById('app')||document.body).appendChild(m); }
-  m.innerHTML=`<div class="lvr-in"><button class="lvr-x" onclick="document.getElementById('lvr').remove()" aria-label="Close">✕</button>
-    <div class="lvr-kick">THE LEVEL ROAD</div>
-    <div class="lvr-hero"><div class="lvr-pf hud-pic fr-${frTier(lv)}">${(()=>{ try { return charAnim(96)||meArt(96); } catch(e){ return ''; } })()}</div>
-      <div class="lvr-id"><span class="lvr-gem"><small>LV</small><b class="num">${lv}</b></span><b class="lvr-t">${esc(String(titleNow()||titleOf(lv)).toUpperCase())}</b>
-        <i class="lvr-xp">${[...Array(20)].map((_,k)=>`<u class="${k<segs?'f':''}"></u>`).join('')}</i><small class="num">${lv>=MAXLVL?'MAX LEVEL':`${(hi-xp).toLocaleString()} XP to level ${lv+1}`}</small></div></div>
-    ${next?`<div class="lvr-next"><div class="lvr-nk">NEXT UNLOCK · LV ${next[0]}</div><div class="lvr-card"><span class="lvr-cf" style="background-image:url(${(PXW.card2_E||{}).src||''})"><span class="lvr-ca">${lrArt(next[3])}</span><b>${esc(next[1].toUpperCase())}</b></span></div><div class="lvr-nt"><b>${esc(next[4])}</b><span class="num">${toNext.toLocaleString()} XP to go</span>${next[2]?'':'<u>COMING</u>'}</div></div>`:''}
-    <div class="lvr-sum"><span><b class="num">${done}</b> of ${groups.length} stops reached</span><span>nothing you use is ever locked</span></div>
-    <div class="lvr-road" style="--lit:${litPct}%">${rows.join('')}</div>
-    <button class="lvr-go" onclick="document.getElementById('lvr').remove();charGo('overview')">YOUR CHARACTER ›</button></div>`;
-  setTimeout(()=>{ try { const me=m.querySelector('.lr-row.me'), sc=m.querySelector('.lvr-in'); if (me&&sc) sc.scrollTo({top:Math.max(0,me.offsetTop-sc.clientHeight*.55),behavior:'smooth'}); } catch(e){} }, 900); }
+/* b468: the level road lives in 377-road.js */

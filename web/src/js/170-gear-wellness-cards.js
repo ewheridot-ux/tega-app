@@ -159,7 +159,7 @@ function codexOpen(st){ if (st){ const i=CODEX_ORDER.indexOf(st); if (i>=0) cxI=
 function gBagFocus(s){ const b=document.getElementById('gr-bag'); if (!b) return; b.scrollIntoView({behavior:'smooth',block:'center'}); b.querySelectorAll('.gr-b').forEach(x=>x.classList.toggle('hl',x.dataset.s===s)); if (!b.querySelector(`.gr-b[data-s="${s}"]`)) toast('No '+s+' yet. Chests have it'); }
 
 function rpgSync(){ if (!richness(S)) return 0; const R=R_(); let n=0; try { gSeed(); if (gWorn().length||Object.keys(GR_().hist).length) gStamp(); } catch(e){} n+=wlComeback(); if (R.lvl0==null) R.lvl0=levelFor(computeXP());
-  const lv=levelFor(computeXP()); for (let l=R.lvl0+1; l<=lv; l++) n+=chestGive('lvl:'+l, `Reached level ${l}`);
+  const lv=levelFor(computeXP()); for (let l=R.lvl0+1; l<=lv; l++) n+=chestGive('lvl:'+l, `Reached level ${l}`, l>=40&&l%10===0?3:l>=20&&l%10===0?2:l===10?1:0);
   const V=vault(); if (V.max){ [[.75,'vault75','The Vault · cracked'],[.5,'vault50','The Vault · breached'],[.25,'vault25','The Vault · wide open'],[0,'vaultkill','The Vault · broken']].forEach(([p,k,s])=>{ if (V.pct<=p && V.hits.length) n+=chestGive(k,s,k==='vaultkill'?3:1); }); }
   const Wy=wyrm(); if (Wy.need>1){ if (Wy.pct<=.5) n+=chestGive('wyrm50','Tax Wyrm · wounded',1); if (Wy.hp<=0) n+=chestGive('wyrmkill','Tax Wyrm · slain',2); }
   for (const f of factions().list) if (repTier(f.rep).i===4) n+=chestGive('exalted:'+f.n, `Exalted with ${f.n}`, 2);

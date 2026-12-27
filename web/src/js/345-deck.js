@@ -45,13 +45,17 @@ const RLX=[
   {id:'ember', n:'Spare Life', t:'One missed day a week keeps your streak', src:'Reach LV 5', ic:'rl_ember', lv:5},
   {id:'twin', n:'Twin Rings', t:'Two cards of the same type count as a pair', src:'Reach LV 10', ic:'rl_twin', lv:10},
   {id:'lamp', n:'Spyglass', t:'See his move for tomorrow too', src:'Reach LV 15', ic:'rl_lamp', lv:15},
+  {id:'wind', n:'Second Wind', t:'Once a night, a hit that would knock you out leaves you at 1', src:'Reach LV 20', ic:'gr:gr_datum_acc', lv:20},   /* b468: the level road goes on; these three only do something in the Clash */
+  {id:'wraps', n:'Last Round', t:'Your last clash of the night hits half again as hard', src:'Reach LV 25', ic:'gr:gr_body_hands', lv:25},
+  {id:'watch', n:'Gold Watch', t:'Gold cards hit half again as hard', src:'Reach LV 32', ic:'gr:gr_money_acc', lv:32},
   {id:'bowl', n:'Prayer Beads', t:'Rest cards hit for 4 more', src:'Monk, rank II', ic:'gr:gr_mind_acc'}];
 function rl2From(){ const R=R_(); return (R.rl2From ||= addDays(TODAY,1)); }
 function localDay(t){ return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); }
 function rl3(){ const R=R_(); return (R.rl3 ||= {eq:null, wk:{}, road:[]}); }
 function relicsOwned(){ return rpgC('rlown',()=>{ const lv=levelFor(computeXP()), sb=R_().sboss||{}, Q=Object.keys(sb).map(q=>+q.slice(-1)), sr=(()=>{ try { return [...storyRelics(), ...clRelics()]; } catch(e){ return []; } })(), road=[...(rl3().road||[]), ...sr];
   return RLX.filter(r=>(r.lv&&lv>=r.lv)||(r.q&&Q.includes(r.q))||road.includes(r.id)).map(r=>r.id); }); }
-function relicsEq(){ const X=rl3(), own=relicsOwned(); if (!X.eq) return own.slice(0,3); return X.eq.filter(id=>own.includes(id)).slice(0,3); }
+const rlMax=()=>levelFor(computeXP())>=RULES.rl4?4:3;   /* b468: a fourth relic at level 36 */
+function relicsEq(){ const X=rl3(), own=relicsOwned(), n=rlMax(); if (!X.eq) return own.slice(0,n); return X.eq.filter(id=>own.includes(id)).slice(0,n); }
 /* the relics a week fights with: fixed the first time that week is seen (render calls rlSnap), so later swaps never change it */
 function relicsFor(w){ const X=rl3(); return X.wk[w]||[]; }   /* snapshot only: computing it here would loop through XP */
 function rlSnap(){ try { xcStale(); } catch(e){} try { const X=rl3(); if (!X.wk[THIS_WEEK]){ X.wk[THIS_WEEK]=relicsEq(); _mVer++; } } catch(e){} q5Snap(); }
@@ -59,7 +63,7 @@ function rlSnap(){ try { xcStale(); } catch(e){} try { const X=rl3(); if (!X.wk[
 function rlEmber(k){ try { const X=(R_().rl3||{}).wk||{}, w=isoWeek(k); if (!(X[w]||[]).includes('ember')||k>=TODAY) return false; const m=weekMonday(w);
   for (let d=m; d<TODAY&&d<=addDays(m,6); d=addDays(d,1)) if (!dayActive(d)&&!(S.shieldUsed||{})[d]&&!rpgSafe(d)) return d===k; return false; } catch(e){ return false; } }
 function relicSwap(id){ if (!sunWeek()) return toast('Relics swap on Sundays'); const X=rl3(), own=relicsOwned(); if (!own.includes(id)) return; let eq=relicsEq();
-  eq=eq.includes(id)?eq.filter(x=>x!==id):eq.length<3?[...eq,id]:[...eq.slice(1),id]; X.eq=eq; _mVer++; commit({skipXp:true}); relicsOpen(); }
+  eq=eq.includes(id)?eq.filter(x=>x!==id):eq.length<rlMax()?[...eq,id]:[...eq.slice(1),id]; X.eq=eq; _mVer++; commit({skipXp:true}); relicsOpen(); }
 /* a relic-aware night: the card numbers after relics, the pairs, the stop */
 function p3RelicNight(cs, d, I, rl, ctx){ ctx=ctx||{}; const has=id=>rl.includes(id); let first=true, work=true;
   const cl=ctx.cl||'', gr=ctx.gr||{};   /* b453: the class power used tonight, and what you wear */

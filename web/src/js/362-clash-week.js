@@ -2,7 +2,7 @@
    Short of nine cards, the things you usually do fill in at half strength. A night writes down its real result (`k`), so nothing done later can change it:
    k.d = what it took off him (in his own health), k.me = your health after it, k.c = clashes played, k.open = the night isn't over.
    Nights from before the Clash keep their own maths. ===================== */
-Object.assign(RULES,{k6Goal:.1, k6GoldP:8, k6GoldN:3, k6Night:5, k6Rest:3, k6Ko:.08, k6Nights:4.4, k6Min:9, k6Deck:14, k6Lift:2, k6Up:1.07, k6Down:.8, clLv:5});
+Object.assign(RULES,{k6Goal:.1, k6GoldP:8, k6GoldN:3, k6Night:5, k6Rest:3, k6Ko:.08, k6Nights:4.4, k6Min:9, k6Deck:14, k6Lift:2, k6Up:1.07, k6Down:.8, clLv:5, rl4:36});
 const K6C={action:'body',rest:'rest',mind:'mind',make:'work',work:'work',money:'money',social:'people'}, K6T={body:'action',rest:'rest',mind:'mind',work:'make',money:'money',people:'social'};
 function k6From(){ const R=R_(); return (R.k6From ||= TODAY); }
 function k6On(d){ return d>=k6From(); }

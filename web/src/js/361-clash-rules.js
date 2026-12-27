@@ -50,14 +50,16 @@ const fit=(a,b)=>!a||!b||a===b?null:a.gold||b.gold?(a.gold&&b.gold?'Skill':GF[a.
 function sum(X){X.tot=Math.max(0,X.pile.reduce((a,c)=>a+c.v,0)+(X.bonus||0));return X.tot}
 function lay1(S,w,c,v){const X=S[w];X.hand.splice(X.hand.indexOf(c),1);c.v=v;X.pile.push(c);S.n++;if(w==='me'){S.played.push(c.key);X.next=0;S.dbl=0;if(c.k==='work')S.ban=1}sum(X)}
 const dmg=(S,n)=>{const x=Math.max(1,Math.round(n*(1-S.hide))),d=Math.min(S.he.hp,x);S.he.hp-=d;S.dealt+=d;S.big=Math.max(S.big,d);if(!S.he.hp)S.over=1;return d};
+/* b468: the Gold Watch makes a goal's card hit half again as hard */
+const goldHit=(S,c)=>S.he.max*(c.gv||.1)*(has(S,'watch')?1.5:1);
 const cure=(S,n)=>{const h=Math.min(S.me.max-S.me.hp,n);S.me.hp+=h;return h};
 /* one card: it lands, then does its small thing */
-function play(S,c,r){const R={v:worth(S,c),m:match(S,c)};lay1(S,'me',c,R.v);const X=S.me;if(c.gold)R.gold=dmg(S,S.he.max*(c.gv||.1));
+function play(S,c,r){const R={v:worth(S,c),m:match(S,c)};lay1(S,'me',c,R.v);const X=S.me;if(c.gold)R.gold=dmg(S,goldHit(S,c));
   if(c.k==='body')R.hit=dmg(S,T.verbHit);if(c.k==='rest')R.heal=cure(S,T.verbHeal*(has(S,'bowl')?2:1));if(c.k==='mind'){const h=S.he.hand.filter(x=>!x.seen);if(h.length){const q=h[(r||Math.random)()*h.length|0];q.seen=1;R.peek=q.id}}if(c.k==='money')R.got=take(X,1,r).length;if(c.k==='people'){X.next=T.next;R.next=1}
   pass(S);return R}
 const drop1=X=>{const c=X.pile.pop();if(c){delete c.v;c.p=c.b}sum(X);return c};
 const combo=(S,a,b)=>S.ice?null:fit(a,b);
-function power(S,a,b,r){const w=combo(S,a,b),R={w},X=S.me,Y=S.he;if(!w)return null;const va=worth(S,a);R.va=va;lay1(S,'me',a,va);const vb=worth(S,b);R.vb=vb;lay1(S,'me',b,vb);S.combos++;for(const c of[a,b])if(c.gold)R.gold=(R.gold||0)+dmg(S,S.he.max*(c.gv||.1));if(S.cl==='maker'){X.bonus=(X.bonus||0)+5;sum(X)}
+function power(S,a,b,r){const w=combo(S,a,b),R={w},X=S.me,Y=S.he;if(!w)return null;const va=worth(S,a);R.va=va;lay1(S,'me',a,va);const vb=worth(S,b);R.vb=vb;lay1(S,'me',b,vb);S.combos++;for(const c of[a,b])if(c.gold)R.gold=(R.gold||0)+dmg(S,goldHit(S,c));if(S.cl==='maker'){X.bonus=(X.bonus||0)+5;sum(X)}
   if(w==='Strong'&&Y.pile.length){R.c={...topOf(Y)};Y.used.push(drop1(Y));if(has(S,'belt')&&Y.pile.length)Y.used.push(drop1(Y))}
   if(w==='Calm')S.frozen=1;
   if(w==='Skill'){R.from=X.tot;X.bonus=(X.bonus||0)+X.tot;sum(X);if(has(S,'quill'))take(X,1,r)}
@@ -68,9 +70,11 @@ function power(S,a,b,r){const w=combo(S,a,b),R={w},X=S.me,Y=S.he;if(!w)return nu
 function pass(S){S.long=Math.max(S.long,S.n);if(S.me.tot>S.he.tot)S.turn='he'}
 const heatMe=S=>S.cl==='monk'?Math.ceil(heat(S.n)/2):heat(S.n);
 /* what he takes if you win it: the flame is on your side only */
-const heatHe=S=>S.n?heat(S.n)+(S.fl||0):0;
+/* b468: Last Round, every third clash (a night has three) */
+const lastR=S=>has(S,'wraps')&&S.t%3===2;
+const heatHe=S=>S.n?Math.ceil((heat(S.n)+(S.fl||0))*(lastR(S)?1.5:1)):0;
 /* the clash is over: w lost it */
-function settle(S,w,r){const h=w==='me'?heatMe(S):heat(S.n),R={w,n:S.n,h};if(w==='he')R.h=dmg(S,heatHe(S));else{S.me.hp=Math.max(0,S.me.hp-h);if(!S.me.hp)S.over=-1}
+function settle(S,w,r){const h=w==='me'?heatMe(S):heat(S.n),R={w,n:S.n,h};if(w==='he')R.h=dmg(S,heatHe(S));else{S.me.hp=Math.max(0,S.me.hp-h);if(!S.me.hp&&has(S,'wind')&&!S.wu){S.me.hp=1;S.wu=1;R.wind=1}if(!S.me.hp)S.over=-1}
   for(const q of['me','he']){const Y=S[q];for(const c of Y.pile)if(!c.given){delete c.v;delete c.seen;c.p=c.b;Y.used.push(c)}else{delete c.v;delete c.given;delete c.seen;S.he.used.push(c)}Y.pile=[];Y.tot=0;Y.bonus=0;Y.word=''}
   S.n=0;S.frozen=S.fog=S.ice=S.hd=0;S.me.next=0;S.t++;if(!S.over&&S.t>=S.max)S.over=2;if(S.over)return R;if(S.cl==='tycoon')S.me.hand.forEach(c=>c.p<c.b+5&&c.p++);S.charge=Math.min(3,S.charge+1);
   R.got=take(S.me,Math.max(T.md,3-S.me.hand.length),r);R.hgot=take(S.he,Math.max(T.draw,3-S.he.hand.length),r);if(has(S,'lamp')&&!S.he.hand.some(c=>c.seen)&&S.he.hand[0])S.he.hand[0].seen=1;S.lead=has(S,'sundial')?'me':S.lead==='he'?'me':'he';S.turn=S.lead;if(S.turn==='me'&&!S.me.hand.length)S.turn=S.lead='he';return R}

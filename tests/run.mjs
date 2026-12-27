@@ -1474,12 +1474,10 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   const B = wkBoss(); if (!B.none) { window.__noIntro = true; vsFight(); await new Promise(z => setTimeout(z, 400)); const t = document.querySelector('.bt-box.foe .bt-sub'); r.k = B.k; r.tag = !!t && t.textContent.includes(vPat(B.k)); const bx = t ? t.getBoundingClientRect() : {right:1e9}; r.inside = bx.right <= innerWidth && bx.left >= 0; document.querySelector('.bt')?.remove(); } else r.tag = r.inside = true;
   openReview(THIS_WEEK); cerI = CER_STEPS.findIndex(x => x[1] === 'villain'); cerRender(); await new Promise(z => setTimeout(z, 200)); r.cer = document.querySelectorAll('#cer .cer-vc .cer-pt').length === document.querySelectorAll('#cer .cer-vc').length && document.querySelectorAll('#cer .cer-vc').length > 0; document.getElementById('cer')?.remove(); go('today'); return r; });
   ok('b391: villain patterns — fight (under its name, b396) + line, Sunday pick, not on Week', Object.entries(vp).every(([k,v]) => k === 'k' || v), JSON.stringify(vp)); }
-// b390: LEVEL opens the full-screen level road — hero with XP, next unlock card, the road with you-are-here, unbuilt ones COMING; nothing you use is locked
+// b468: LEVEL opens the level road (its own checks are in tests/road.mjs)
 { const lr = await page.evaluate(async () => { const r = {}; go('today'); await new Promise(z => setTimeout(z, 100)); document.querySelector('.pills.hud4 .lv').click(); await new Promise(z => setTimeout(z, 200));
-  const m = document.getElementById('lvr'), lv = levelFor(computeXP()); r.open = !!m && getComputedStyle(m).position === 'fixed'; r.me = !!m.querySelector('.lr-row.me'); r.next = !!m.querySelector('.lvr-next .lvr-cf img, .lvr-next .lvr-cf');
-  r.have = m.querySelectorAll('.lr-row.have').length === [...new Set(LV_ROAD.filter(x => x[0] <= lv).map(x => x[0]))].length; r.coming = m.querySelectorAll('.lr-it.soon').length === LV_ROAD.filter(x => !x[2]).length;
-  m.querySelector('.lvr-x').click(); r.closed = !document.getElementById('lvr'); return r; });
-  ok('b390: level road — full screen, next unlock card, you are here, unlocked/locked/coming', Object.values(lr).every(Boolean), JSON.stringify(lr)); }
+  const m = document.getElementById('rd6'); r.open = !!m && getComputedStyle(m).position === 'fixed'; r.me = !!m.querySelector('.rd6-r.me'); m.querySelector('.rd6-x').click(); r.closed = !document.getElementById('rd6'); return r; });
+  ok('b468: the level road opens, shows where you are, closes', Object.values(lr).every(Boolean), JSON.stringify(lr)); }
 // b389: Easier to use — five switches on this phone (bigger text, high contrast, colour-blind shapes, reduce motion, quiet)
 { const ax = await page.evaluate(async () => { const r = {}; view = 'evolve'; stMode = 'settings'; setTab = 'app'; render(); await new Promise(z => setTimeout(z, 100));
   r.card = document.querySelectorAll('#view .a11y-r').length === 5; a11ySet('cb'); r.cb = document.documentElement.classList.contains('a11y-cb'); a11ySet('cb'); r.cbOff = !document.documentElement.classList.contains('a11y-cb');

@@ -143,13 +143,13 @@ actions of its kind that week**.
 
 ## Sunday and relics
 - Your deck grows by choice: on Sunday add a card, upgrade one (+15%, at least 1 power, up to three times), or retire one.
-- Three relic slots, swapped on Sundays. Relics come from the season bosses, your class at rank II (or a yearly road picked before b453), and levels 5, 10 and 15. None are sold.
+- Three relic slots, swapped on Sundays. Relics come from the season bosses, your class at rank II (or a yearly road picked before b453), and levels 5, 10, 15, 20, 25 and 32. A fourth slot opens at level 36. None are sold.
 
 ## What each reward is for
 | | From | For |
 |---|---|---|
 | XP | every real action, wins over villains | level |
-| Level | XP | card frames (5, 15, 30), relics (5, 10, 15), card looks (8) |
+| Level | XP | something at every level to 30, then the big ones to 50 (`LV_ROAD` in 377-road.js): badge (5, 15, 30, 50), relics (5, 10, 15, 20, 25, 32), a fourth relic slot (36), a gold card (8, 16, 24, 32, 40), card looks (8), outfit colors, flag cloths, backdrops, strikes. A chest every level; blue at 10, purple at 20 and 30, gold at 40 and 50 |
 | Area level | that area's actions | new Sunday cards for it |
 | Gold | villains, chests, season tiers | the Market: real rewards first, then looks and streak shields (b459: no chests, re-rolls or bombs for sale) |
 | Chests | villains, reviews, milestones | loot and clothes |
