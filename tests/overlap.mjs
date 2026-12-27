@@ -2,7 +2,7 @@
    words that cover other words, words cut off, and things past the edge of the screen. node tests/overlap.mjs [--w 375,390,430] */
 import pw from '../node_modules/playwright/index.js';import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';
 const R=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),WEB=R+'/web',arg=k=>{const i=process.argv.indexOf(k);return i<0?null:process.argv[i+1]},WS=(arg('--w')||'375,390,430').split(',').map(Number);
-const b=await pw.chromium.launch();let bad=0;const seen=new Set();
+const b=await pw[process.env.PW_ENGINE||'chromium'].launch();let bad=0;const seen=new Set();
 for(const w of WS){const ctx=await b.newContext({viewport:{width:w,height:w===375?667:w===390?844:932},hasTouch:true});await ctx.addInitScript(()=>{window.claude={use:()=>new Promise(r=>setTimeout(()=>r(null),800))};window.__noBootQuote=1});
 await ctx.route('https://tega.test/**',async r=>{const p=r.request().url().split('tega.test/')[1].split('?')[0]||'app.html',f=p==='fixture.js'?R+'/tests/fixture.js':path.join(WEB,p);fs.existsSync(f)?await r.fulfill({body:fs.readFileSync(f),contentType:p.endsWith('.html')?'text/html':p.endsWith('.js')?'application/javascript':undefined}):await r.fulfill({status:404,body:''})});await ctx.route(/^https:\/\/(?!tega\.test)/,r=>r.abort());
 const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,160)));await p.goto('https://tega.test/app.html');await p.waitForFunction(()=>typeof S!=='undefined'&&S&&document.getElementById('view'));await p.waitForTimeout(1200);await p.addScriptTag({url:'https://tega.test/fixture.js'});await p.addScriptTag({path:R+'/proto/preview/demo.js'});await p.waitForTimeout(2600);

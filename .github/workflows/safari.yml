@@ -1,0 +1,25 @@
+name: Safari engine check
+# Plays the app on the iPhone's browser engine with made-up data. Builds no app. Push to the safari-check branch to run it.
+on: { push: { branches: [safari-check] }, workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  safari:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund >/dev/null 2>&1; npm i --no-save --no-audit --no-fund playwright@1.48.2 && npx playwright install webkit
+      - run: PW_ENGINE=webkit node tests/firstopen.mjs --shots shots
+      - if: always()
+        run: PW_ENGINE=webkit node tests/mirror.mjs
+      - if: always()
+        run: PW_ENGINE=webkit node tests/clash.mjs
+      - if: always()
+        run: PW_ENGINE=webkit node tests/overlap.mjs
+      - if: always()
+        run: PW_ENGINE=webkit node tests/perf.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: safari-shots, path: shots, retention-days: 7 }
