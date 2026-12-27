@@ -29,7 +29,8 @@ GO=(240,176,48); MAIN=dict(titan=(204,34,42),maker=(226,112,28),sage=(44,66,150)
 def blank(): return np.zeros((H,W,4),'uint8')
 def cape(o,nx,ny,c,l0,l1,r0,r1,bot,f,fold=4.2,jag=1.4):
     t=np.clip((yy-ny-3)/bot,0,1); w=np.sin(f*1.1+t*4)*2.2*t; L=nx-l0-(l1-l0)*t**1.25-w-f_push(f)*t; Rr=nx+r0+(r1-r0)*t-w*.5; m=(yy>=ny+3)&(yy<=ny+3+bot+jag*np.sin((xx-nx)*1.1+f))&(xx>=L)&(xx<=Rr); u=(xx-L)/np.maximum(1,Rr-L); tex=.13*np.sin(u*np.pi*fold+t*1.5)-.18*(u>.72)-.1*t; vol(o,m,nx-6,ny+16,16,40,c,k=.2,base=.5,tex=tex)
-def f_push(f): return [0,0,1,3,5,5,4,2,1][int(f)%9]
+PUSH=None
+def f_push(f): return PUSH if PUSH is not None else 0
 def dress(k,body,nx,ny,f,b):
     """what goes behind and in front of this class's body. nx,ny = the collar"""
     back,front=blank(),blank(); a=body[...,3]>0; r,g,bl=[body[...,i].astype(int) for i in range(3)]; mx,mn=body[...,:3].max(2).astype(int),body[...,:3].min(2).astype(int); lum=(mx+mn)/2; sat=(mx-mn); c=MAIN[k]; rel=yy-ny; near=np.abs(xx-nx)
@@ -50,35 +51,69 @@ def dress(k,body,nx,ny,f,b):
     if k=='tycoon':
         cape(back,nx,ny,(38,34,62),9,12,8,9,39,f,fold=4,jag=.4); fur=((rel>=0)&(rel<=5.4)&(near>=3.4)&(near<=11)&(rel>=(near-3)*.42)&(rel<=(near-3)*.42+4.6)); vol(front,fur,nx-3,ny+3,11,5,(236,226,210),base=.6,tex=np.where(((xx*2+yy*3)%4)<1.5,-.16,.05)); bt=a&(rel>=17)&(rel<=18)&(near<7); body[bt,:3]=(236,176,60)
     return back,front
+# ---- a man and a woman are not the same drawing. How wide each row is, from the collar down: shoulders, chest, waist, hips, thigh, foot
+SHAPE={'m':([0,3,9,14,18,23,30,45,60],[1.12,1.3,1.26,1.12,1.04,1.02,1.04,1.04,1.05]),'f':([0,3,9,14,18,23,30,45,60],[.86,.88,.96,.7,.8,1.22,1.14,.94,.9])}
+def shape(o,nx,ny,b,hw=7.5,top=0):
+    R,V=SHAPE[b]; h,w=o.shape[:2]; c=nx-1; out=o.copy(); x=np.arange(w).astype(float)
+    for y in range(max(0,int(ny)+top),h):
+        s=np.interp(y-ny,R,V); d=x-c; q=np.where(np.abs(d)<=hw*s,d/s,d-np.sign(d)*hw*(s-1)); j=np.clip(np.round(c+q).astype(int),0,w-1); out[y]=o[y,j]
+    return out
+def skirt(o,nx,ny,c,y0,y1,w0,w1,f=0,trim=None):
+    r=yy-ny; t=np.clip((r-y0)/(y1-y0),0,1); half=w0+(w1-w0)*t; cx=nx-1-np.sin(f)*2*t; hem=y1+1.3*np.cos((xx-cx)*.9); m=(r>=y0)&(r<=hem)&(np.abs(xx-cx)<=half); u=(xx-cx)/np.maximum(1,half); vol(o,m,nx-3,ny+(y0+y1)/2,w1+3,(y1-y0),c,k=.24,base=.5,tex=np.where(np.abs((u*3.1)%1-.5)<.16,-.17,.04)+.06*np.cos(u*3))
+    if trim: q=m&~np.roll(m,-1,0); o[q,:3]=trim
+def wear_f(k,o,nx,ny,f):
+    if k=='star': skirt(o,nx,ny,(128,42,158),17,28,6.4,11.5,f,(255,214,96))
+    if k=='titan': skirt(o,nx,ny,(196,34,44),18,25,7.4,10,f,(255,206,90))
+def sig(b,k,st,th):
+    """the signature move, frame by frame, on the bigger sheet"""
+    import moves as M
+    w0,h0,f0=W,H,FOOT; M.grid(M.W,M.H,FOOT+M.OY); fr=[]
+    try:
+        for i,q in enumerate(M.P[k],0):
+            bf,arm,lean,dx,dy,push=q[:6]; legs=q[6:]; global PUSH; PUSH=push; p=POS[b][k][bf]; a=clean(th[:,bf*88:(bf+1)*88],*p); gy=p[1]; pic=None
+            if arm is not None: pic,a,ay,ln=M.cut_arm(a,48+p[0]+(6 if b=='f' else 7),31+p[1]+5)
+            nn,lab,stt,_=comps(a[...,3]>0); [a.__setitem__(lab==q,0) for q in range(1,nn) if stt[q,4]<14]; a=np.delete(a,[y+gy for y in CUT],0); o=blank(); sy=FOOT-(86+gy-len(CUT))+1; X0=12+M.OX
+            o[max(0,sy):sy+a.shape[0],X0:X0+88]=a[:H-sy]; nx,ny=48+p[0]+X0,31+p[1]+sy; hip=ny+24
+            if k=='titan': lm=(o[...,:3].max(2).astype(int)+o[...,:3].min(2).astype(int))/2; q=(o[...,3]>0)&(yy>FOOT-10)&(lm>30); o[q,:3]=(np.array([120,74,40])*(.5+lm[...,None]/255.*1.1)).clip(0,255)[q]
+            if legs:   # the legs, one by one
+                L=o.copy(); L[:hip+1]=0; o[hip+1:]=0; split=nx-2; fl,bl=L.copy(),L.copy(); fl[:,:split]=0; bl[:,split:]=0; o2=blank(); M.lay(o2,M.turn(bl,nx-5,hip,legs[1],nx-4,hip-1)); M.lay(o2,M.turn(fl,nx+3,hip,legs[0],nx+1,hip-1)); M.lay(o2,o); o=o2
+            bk,ft=dress(k,o,nx,ny,i,b)
+            o=shape(o,nx,ny,b); bk=shape(bk,nx,ny,b); ft=shape(ft,nx,ny,b,top=-3)
+            if b=='f': wear_f(k,ft if k=='star' and legs else o,nx,ny,i)
+            sx=nx+7.2*np.interp(3,*SHAPE[b])-1.6; S0=(sx,ny+5.4); hd=(sx+3,ny+22)
+            if pic is not None:
+                ax=48+p[0]+(6 if b=='f' else 7); cut=9; up,fo=pic.copy(),pic.copy(); up[:,ax+cut+1:]=0; fo[:,:ax+cut-1]=0; r=lambda d:(np.cos(np.radians(d)),np.sin(np.radians(d))); E=(S0[0]+r(arm[0])[0]*cut,S0[1]+r(arm[0])[1]*cut); hd=(E[0]+r(arm[1])[0]*(ln-cut-2),E[1]+r(arm[1])[1]*(ln-cut-2)); A=blank(); M.lay(A,M.turn(up,ax,ay,arm[0],*S0)); M.lay(A,M.turn(fo,ax+cut,ay,arm[1],*E)); M.lay(o,M.ink(A))
+            hy=FOOT-26; T=lambda l:M.turn(l,nx-1,hy,lean,nx-1+dx,hy+dy); t=np.radians(lean); mv=lambda x,y:((x-nx+1)*np.cos(t)-(y-hy)*np.sin(t)+nx-1+dx,(x-nx+1)*np.sin(t)+(y-hy)*np.cos(t)+hy+dy)
+            bk,o,ft=T(bk),T(o),T(ft); nn,lab,stt,_=comps(o[...,3]>0); [o.__setitem__(lab==q,0) for q in range(1,nn) if stt[q,4]<20]; hd=mv(*hd); cx,cy=mv(nx,ny); gb,gf=blank(),blank(); M.fxs(k,i,gb,gf,hd,(cx,cy),FOOT); M.lay(o,ft)
+            fr.append((bk,o,(gb,gf),(int(round(cx-31)),int(round(cy-36)))))
+    finally: M.grid(w0,h0,f0); PUSH=None
+    return fr
 def build():
-    out={}
+    import sys; me=sys.modules[__name__]; sys.modules['body']=me; out={}
     for b in 'mf':
         for k in K:
-            st=load(f'cz_{b}_{k}'); th=load(f'cz_{b}_{k}_throw'); P=POS[b][k]; dx0=12; fr=[]
-            r0=P[0]; J=[(clean(st,0,0),r0[0]+dx0,(0,0),0)]
-            for f in range(9): J.append((clean(th[:,f*88:(f+1)*88],*P[f]),dx0,P[f],f))
-            for n,(a,dx,p,f) in enumerate(J):
-                gy=r0[1] if n else 0; lift=0; a=np.delete(a,[y+gy for y in CUT],0); ys=np.where((a[...,3]>0).any(1))[0]
-                o=blank(); bot=(86+gy-len(CUT)) ; sy=FOOT-bot+1
-                for y,x in zip(*np.where(a[...,3]>0)):
-                    Y,X=y+sy,x+dx
-                    if 0<=Y<H and 0<=X<W: o[Y,X]=a[y,x]
-                nx,ny=48+p[0]+dx,31+p[1]+sy; bk,ft=dress(k,o,nx,ny,f,b); fr.append((bk,o,ft,(17+p[0]+dx,-5+p[1]+sy)))
-            out[b,k]=fr
+            st=load(f'cz_{b}_{k}'); th=load(f'cz_{b}_{k}_throw'); p=POS[b][k][0]; a=np.delete(clean(st,0,0),CUT,0); o=blank(); sy=FOOT-(86-len(CUT))+1; dx=p[0]+12
+            for y,x in zip(*np.where(a[...,3]>0)):
+                if 0<=y+sy<H and 0<=x+dx<W: o[y+sy,x+dx]=a[y,x]
+            nx,ny=48+dx,31+sy; bk,ft=dress(k,o,nx,ny,0,b); o=shape(o,nx,ny,b); bk=shape(bk,nx,ny,b); ft=shape(ft,nx,ny,b,top=-3)
+            if b=='f': wear_f(k,o,nx,ny,0)
+            out[b,k]=[(bk,o,ft,(17+dx,-5+sy))],sig(b,k,st,th)
     return out
-if __name__=='__main__':
-    import sys; sys.path.insert(0,os.path.dirname(S[:-1])); sys.argv=['x']; import view; from view import *
-    B=build(); lk=[('fair','blond','quiff'),('gold','black','twoblock'),('tan','black','middle'),('deep','black','hightop'),('fair','red','beach'),('peach','brown','sidebraid')]; Z=3; w,h=88,100; sh=Image.new('RGB',(6*w*Z,4*h*Z),(106,90,136))
+if __name__=='__main__':   # a look at every move: python3 scripts/hair/body.py OUT.png [m|f]
+    import sys,os as _o; sys.path.insert(0,_o.path.dirname(_o.path.abspath(__file__))); o0=sys.argv[1]; bb=sys.argv[2] if len(sys.argv)>2 else 'mf'; sys.argv=['x']; import view; from view import *
+    D=build(); lk=[('fair','blond','quiff'),('gold','black','twoblock'),('tan','black','curlytop'),('deep','black','hightop'),('fair','red','swept'),('peach','brown','sidepart')]; lf=[('gold','black','straight'),('fair','red','pony'),('brown','black','bob'),('peach','blond','wavy'),('deep','black','puffs'),('tan','brown','lob')]
     def paint(o,sk):
         o=o.copy(); r,g,b=[o[...,i].astype(int) for i in range(3)]; m=(o[...,3]>90)&(g>40)&(r<g*.82)&(b<g*.76); o[m,:3]=ramp(SKIN[sk],(g-45)/195.)[m]; return o
-    n=0
-    for f in (0,6):
-        for b in 'mf':
-            for i,k in enumerate(K):
-                bk,o,ft,(ax,ay)=B[b,k][f]; L=lk[(i+(b=='f')*3)%6]; hd=comp(L[2],L[0],L[1],eye=list(HD.EYE)[n%9],jaw=list(HD.JAW)[n%5]); c=blank(); 
-                import styles as ST
-                for l in (bk,paint(o,L[0]),ft): q=l[...,3]>90; c[q]=l[q]
+    rowsz=[]
+    for b in bb:
+        for i,k in enumerate(K):
+            L=(lk if b=='m' else lf)[i]; hd=comp(L[2],L[0],L[1]); fr=D[b,k][1]; h,w=fr[0][1].shape[:2]; sh=Image.new('RGB',(w*13,h),(106,90,136)); s0=D[b,k][0]
+            for n,(bk,o,ft,(ax,ay)) in enumerate(s0+fr):
+                c=np.zeros_like(o); j=lambda l:c.__setitem__(l[...,3]>90,l[l[...,3]>90]); (j(ft[0]) if type(ft) is tuple else 0); ft=ft[1] if type(ft) is tuple else ft; j(bk); j(paint(o,L[0]))
                 for y,x in zip(*np.where(hd[...,3]>90)):
-                    if 0<=y+ay<H and 0<=x+ax<W: c[y+ay,x+ax]=hd[y,x]
-                j=Image.fromarray(c).crop((8,2,8+w,2+h)).resize((w*Z,h*Z),0); sh.paste(j,((n%6)*w*Z,(n//6)*h*Z),j); n+=1
-    sh.save('/tmp/a.png')
+                    if 0<=y+ay<c.shape[0] and 0<=x+ax<c.shape[1]: c[y+ay,x+ax]=hd[y,x]
+                j(ft); f=Image.fromarray(c); sh.paste(f,(n*w,h-f.height),f)
+            rowsz.append(sh)
+    S_=Image.new('RGB',(rowsz[0].width,sum(r.height for r in rowsz))); y=0
+    for r in rowsz: S_.paste(r,(0,y)); y+=r.height
+    S_.save(o0)

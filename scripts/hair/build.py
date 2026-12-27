@@ -6,11 +6,15 @@ P=os.path.join(D,'../../web/src/art/pxk6.js'); s=open(P).read(); p0,p1=s.index('
 def url(o): f=io.BytesIO(); Image.fromarray(o).save(f,'PNG',optimize=True); return 'data:image/png;base64,'+base64.b64encode(f.getvalue()).decode()
 def sheet(T): C=16; o=np.zeros((-(-len(T)//C)*N,C*N,4),'uint8'); [o.__setitem__((slice(i//C*N,i//C*N+N),slice(i%C*N,i%C*N+N)),t) for i,t in enumerate(T)]; return url(o)
 F={}
-for (b,k),fr in body.build().items():
-    n=len(fr); bk=np.zeros((body.H,body.W*n,4),'uint8'); bd=bk.copy()
+def strip(fr,split=0):
+    h,w=fr[0][1].shape[:2]; n=len(fr); P=[np.zeros((h,w*n,4),'uint8') for _ in range(4)]
     for i,(back,o,ft,at) in enumerate(fr):
-        q=ft[...,3]>90; o[q]=ft[q]; o[o[...,3]>0,3]=255; sl=slice(i*body.W,(i+1)*body.W); bk[:,sl]=back; bd[:,sl]=o
-    F[f'{b}_{k}']={'src':url(bd),'bk':url(bk),'at':[[int(v) for v in f[3]] for f in fr]}
+        sl=slice(i*w,(i+1)*w); P[0][:,sl]=back
+        if split: P[2][:,sl]=ft[1]; P[3][:,sl]=ft[0]
+        else: q=ft[...,3]>90; o[q]=ft[q]
+        o[o[...,3]>0,3]=255; P[1][:,sl]=o
+    return {'bk':url(P[0]),'src':url(P[1]),**({'fx':url(P[2]),'fb':url(P[3])} if split else {}),'at':[[int(v) for v in f[3]] for f in fr],'w':w,'h':h}
+for (b,k),(st,mv) in body.build().items(): F[f'{b}_{k}']=strip(st); F[f'{b}_{k}_sig']=strip(mv,1)
 T=[]
 def tile(o):
     if o is None: return -1
