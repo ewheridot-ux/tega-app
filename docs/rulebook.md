@@ -98,7 +98,7 @@ actions of its kind that week**.
 - From 2027 the year's last boss **is you, last year** (December 15 to January 14), one try a day. Each year goal you hit takes 8% off his health, up to 40%. Without a full last year in the app, the Old Year fights as before.
 
 ## The Clash (from b458; replaces "The night", the signature moves, traps, shields and class charges below for every night from the day it arrives)
-- **Three clashes a night.** Cards pile up on both sides. Get past his total and he has to answer. Whoever stops or runs out takes the hit: 1 + a quarter of the cards on the table squared.
+- **You fight until you're out of cards** (b469), knocked down, or you leave: what you didn't play stays for tomorrow, and one more real thing today opens the fight again. Cards pile up on both sides. Get past his total and he has to answer. Whoever stops or runs out takes the hit: 1 + a quarter of the cards on the table squared.
 - **Your deck is the last seven days.** Today's cards are dealt first; each is played once. Under nine cards, things you usually do fill in at half strength.
 - **A card's number:** 3 to 9 by how big the real thing was, +1/+3/+5 at 7/21/66 times done, up to +3 from its stat, up to +3 from clothes. His weak colors double it.
 - **Six colors, one small thing each:** Body hits 2, Rest heals 2, Mind shows one of his cards, Work +1 per card you have down, Money draws one, People gives the next card +3. Making and working are one color.

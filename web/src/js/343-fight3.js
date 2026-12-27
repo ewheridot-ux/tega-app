@@ -79,7 +79,7 @@ function wkBoss3(w,V,pb){ const m=weekMonday(w), end=addDays(m,6), R=R_(), N=(R.
   const B={...V, w, m, end, P3:true, NEW:true, primed:0, esc:false, armor:0, armorLeft:0, broken:false, brokeOn:'', terrain:'clear', syn:{x:1},
     sheltered:(()=>{ for (let k=m;k<=end&&k<=TODAY;k=addDays(k,1)) if (shelterAt(k)) return true; return false; })(), shelterNow:shelterAt(TODAY),
     ctx:{kind:'wk', id:w}, max, hp, pct:hp/max, dead, killedOn, heals, bounty, adj, deck, taken, back, G, n3:N, plays, live, gone:!live&&!dead&&end<TODAY, left:daysBetween(TODAY,end)};
-  B.intent=live&&!dead?p3Intent(w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p&&!(N[TODAY].k&&N[TODAY].k.open));
+  B.intent=live&&!dead?p3Intent(w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p&&!(N[TODAY].k&&N[TODAY].k.open)); if (B.turned&&live&&!dead&&k6More(B)) B.turned=false;
   B.cards=live&&!dead&&!B.turned?p3Draw(B,TODAY):[]; return B; }
 /* tonight's 5: the card you held last night first, then a fixed shuffle (the same hand every time you open it today) */
 function p3Draw(B,d){ const rl=B.fin?[]:relicsFor(B.w), yk=((B.n3||{})[addDays(d,-1)]||{}).p||[], extra=rl.includes('quill')&&yk.some(k=>(B.deck.find(c=>c.key===k)||{}).t3==='mind')?1:0; const used=new Set(); for (const [k,t] of Object.entries(B.n3||{})) if (k<d) for (const x of t.p||[]) used.add(x);
@@ -248,7 +248,7 @@ function finBoss3(kind,id){ return rpgC('fin3:'+kind+id,()=>{ const [m,end]=finW
     V={k:'oldyear', stop:'mind'}; need=Math.max(1,Y.need); nm=Y.n; sub='The last boss of the year'; dead0=!!(R_().yboss||{})[id]; }
   V.need=need; const max=Math.round(need*RULES.finP*(V.sq?RULES.sqHp:1)), r=p3Run(kind+id, m, end, V, max, by, N), live=m<=TODAY&&TODAY<=end, dead=dead0||!!r.killedOn;
   const B={...V, n:nm, t:sub, ctx:{kind,id}, P3:true, fin:true, w:kind+id, m, end, deck, n3:N, max, hp:dead?0:r.hp, pct:(dead?0:r.hp)/max, dead, killedOn:r.killedOn, windOn:r.windOn, heals:r.heals, plays:r.plays, taken:r.taken, back:r.back, live, left:daysBetween(TODAY,end)};
-  B.intent=live&&!dead?p3Intent(B.w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p&&!(N[TODAY].k&&N[TODAY].k.open)); B.cards=live&&!dead&&!B.turned?p3Draw(B,TODAY):[]; return B; }); }
+  B.intent=live&&!dead?p3Intent(B.w,TODAY,V,max):null; B.turned=!!(N[TODAY]&&N[TODAY].p&&!(N[TODAY].k&&N[TODAY].k.open)); if (B.turned&&live&&!dead&&k6More(B)) B.turned=false; B.cards=live&&!dead&&!B.turned?p3Draw(B,TODAY):[]; return B; }); }
 /* b435: villains talk (Story Bible). A pattern talking, never a diagnosis. Hits get a speech bubble; the big moments (the fight opening,
    a boss remembering you, the last hit) get a cut-in strip with the villain up close. Lines only — nothing here changes the fight. */
 const V_LINES={
