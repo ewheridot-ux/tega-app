@@ -3,7 +3,7 @@ const K6H={body:'#dc4338',rest:'#8a5ad8',mind:'#2f9ad8',work:'#e6842a',money:'#2
 /* six colours everywhere: making things and working are one */
 PC_T.work=PC_T.make; T3C.work=T3C.make; BADGES3.Iwork=BADGES3.Imake; BADGES3.Dwork=BADGES3.Dmake; Object.assign(T3N,{action:'Body',make:'Work',social:'People'}); Object.assign(PC_AREA,{action:'Body',make:'Work'});
 function k6Sym(k,s){ return `<i class="k6s" style="background:${K6H[k]}${s?`;width:${s}px;height:${s}px`:''}"><img src="${BADGES3['I'+K6T[k]]}" alt="${K6E.KNAME[k]}"></i>`; }
-function k6Word(a,b){ return K6E.WS.find(w=>K6E.WORD[w].includes(a)&&K6E.WORD[w].includes(b)&&a!==b)||''; }
+
 /* tonight, once per change: him, what you open with, the combos you hold, and what each open thing would add */
 tnNow=function(){ return rpgC('k6now:'+TODAY,()=>{ let B; try { B=wkBoss(); } catch(e){ return null; } if (!B||B.none||!B.P3||!B.live) return null; const F=K6E.FOES[k6Foe(B)], o={B,F,by:{},best:{ids:[]}}; if (B.dead||B.turned) return {...o,done:B.dead?'dead':'played'};
   const L=k6Cards(B), real=L.filter(c=>!c.old), H=L.slice(0,5+(clNow()==='sage'?1:0)), KS=new Set(H.map(c=>c.k)), W=K6E.WS.filter(w=>K6E.WORD[w].every(k=>KS.has(k)));

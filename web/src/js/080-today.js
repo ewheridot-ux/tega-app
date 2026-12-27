@@ -2,31 +2,7 @@
 /* ---------- home: one-job top card, next-up strip, collapsed extras ---------- */
 let homeOpen = {inits:false, tracks:false};
 function dayXpFor(k){ const d=S.days[k]; let x=questsDoneOn(k).reduce((s,q)=>s+(QSIZE[q.size]?.xp||0),0) + S.wins.filter(w=>w.d===k).length*XP.win; if(d){ const h=Object.values(d.habits||{}).filter(Boolean).length; const base=d.top3.filter(t=>t.done).length*XP.top3 + h*XP.habit + (S.habits.length&&h>=habitNeed(d)?XP.dayBonus:0) + (d.checkin?XP.checkin:0); x += base + rareXp(k, base) + rpgAdj(k, base); } return x; }
-function nextUp(){
-  const M=S.money, C=M.checks, d=S.days[TODAY], dow=parseD(TODAY).getDay(), hr=new Date().getHours();
-  const strip=(ic,title,sub,act,tone,hold)=>`<button class="nextup sec" ${hold?`data-hold="${hold}"`:''} onclick="${act}" style="${tone?`box-shadow:inset 3px 0 0 ${tone}`:''}"><span class="nu-ic">${ic}</span><span class="nu-t"><b>${title}</b><small>${sub}</small></span><span class="nu-go">›</span></button>`;
-  if (S.gym?.live) return (Date.now()-S.gym.live.t0)>3*3600e3 ? strip('💪','Unfinished workout','Finish or discard it','go(\'gym\')','var(--warn)') : strip('💪','Workout in progress','Resume','gLiveOpen()','var(--good)');
-  const sh=shieldOffer(); if (sh) return strip('🛡️','Yesterday was missed — use a shield?',`Keeps your streak alive · ${shieldsLeft()} left`,`useShield('${sh}')`,'var(--accent2)');
-  const rs=resetDue(); if (rs && (S.rsSnooze||{})[rs]!==TODAY) return `<div class="sr-strip sec"><button class="nextup" onclick="openReview('${rs}')" style="box-shadow:inset 3px 0 0 var(--accent2)"><span class="nu-ic">🔁</span><span class="nu-t"><b>Sunday Review</b><small>3 min · 🎁 inside</small></span><span class="nu-go">›</span></button><button class="mm-dis" aria-label="Dismiss" onclick="(S.rsSnooze ||= {})['${rs}']=TODAY;commit({skipXp:true})">✕</button></div>`;
-  const todo=C.find(c=>c.got && openMoves(c).length);
-  if (todo){ const n=openMoves(todo).length; return strip('💵',`${money0(todo.amt)} landed · ${n} move${n===1?'':'s'}`,`Tax Buffer first: ${money0(todo.split.tax)}`,"moneyTab='waterfall';go('money')",'var(--good)'); }
-  const late=C.filter(c=>!c.got && c.d<TODAY).sort((a,b)=>a.d.localeCompare(b.d))[0];
-  if (false && late) return strip('⏳',`${money0(late.amt)} check is ${daysBetween(late.d,TODAY)}d late`,`expected ${nice(late.d)} · ${esc(late.note||'')}`,"moneyTab='waterfall';go('money')",'var(--warn)');
-  { const U=prepUpcoming(1).filter(e=>prepDone(e)<prepList(e).length); if (U.length && (U[0].start===TODAY ? hr<12 : hr>=12)) { const e=U[0]; return strip('📸',`${esc(e.c)} ${e.start===TODAY?'today':'tomorrow'}`,`Prep ${prepDone(e)}/${prepList(e).length} · tap for checklist`,`prepOpen('${e.id}')`,'var(--modeling)'); } }
-  { const ac=awayCity(); if (ac && !(S.travel&&S.travel.on) && (S.travel||{}).dismiss!==TODAY) return `<div class="sr-strip sec"><button class="nextup" onclick="travelSheet();setTimeout(()=>{const i=document.getElementById('tr-city'); if(i&&!i.value) i.value=${JSON.stringify(ac).replace(/"/g,'&quot;')};},40)" style="box-shadow:inset 3px 0 0 var(--accent2)"><span class="nu-ic">✈️</span><span class="nu-t"><b>In ${esc(ac)} today?</b><small>Travel mode: hotel gym, paused habits</small></span><span class="nu-go">›</span></button><button class="mm-dis" aria-label="Dismiss" onclick="T_().dismiss=TODAY;commit({skipXp:true})">✕</button></div>`; }
-  if (dow===0 && hr>=12 && S.buddy && S.buddy.name && S.buddy.sent!==THIS_WEEK) return strip('👊',`Send your week to ${esc(S.buddy.name.split(' ')[0])}`,'One tap · card + text','buddySend()','var(--accent)');
-  const fnc=formNeedsClips(); if (fnc) return strip('🎬',`Form ${fnc} — refresh your clips`,'Your videos still show your old look','formSheet()','var(--gold)');
-  const pe=pendingEvo(); if (pe) return strip('🧬',`Evolution ready — Lv ${evoLevel(pe)}`,'Pick your path',`openEvo(${pe})`,'var(--gold)');
-  const dlo=dlAll().filter(x=>!x.done && x.src!=='check'), dlLate=dlo.find(x=>x.d<TODAY), dlx=dlo.find(x=>x.d>=TODAY), dl=dlx?[dlx.d,dlx.text]:null, dd=dl?daysBetween(TODAY,dl[0]):99;
-  if (false && dlLate) return strip('⏰',esc(dlLate.text),`${daysBetween(dlLate.d,TODAY)}d overdue · hold for options`,"dlSheetOpen()",'var(--bad)','dl:'+dlLate.id);
 
-  const soon=C.filter(c=>!c.got).sort((a,b)=>a.d.localeCompare(b.d))[0];
-  if (false && soon && daysBetween(TODAY,soon.d)<=3) return strip('💵',`${money0(soon.amt)} expected ${daysBetween(TODAY,soon.d)===0?'today':nice(soon.d)}`,esc(soon.note||''),"moneyTab='waterfall';go('money')");
-  if ((dow===0||dow===1) && !week(dow===1?weekShift(THIS_WEEK,-1):THIS_WEEK).review?.done) return strip('🗓️','Sunday review','The week recap is ready',`curWeek=${dow===1?'weekShift(THIS_WEEK,-1)':'THIS_WEEK'};go('week')`);
-  if (hr>=18 && d && d.checkin && !S.wins.some(w=>w.d===TODAY)) return strip('★','Log a win from today','One line, before you close the day',"document.getElementById('winInput')?.scrollIntoView({block:'center'});document.getElementById('winInput')?.focus()");
-
-  return '';
-}
 /* ---------- intrigue: reactive voice, rare days, streak shields, journey map, gallery ---------- */
 function observeAll(){
   const out=[], hr=new Date().getHours(), salt=dayHash(TODAY)+hr;
@@ -122,7 +98,7 @@ function renderArtOne(){
 }
 function artProtoSel(cur, onch){ const ps=ensureDatum().prototypes; return `<select class="inp" style="width:100%;box-sizing:border-box;margin-top:8px" onchange="${onch}" aria-label="Datum design link"><option value="">Not a Datum design</option><option value="datum" ${cur==='datum'?'selected':''}>◆ Datum design · no piece yet</option>${ps.map(p=>`<option value="${p.id}" ${cur===p.id?'selected':''}>◆ ${p.id} · ${esc(p.name)}</option>`).join('')}</select>`; }
 function artFor(pid){ return (S.art||[]).filter(a=>a.proto===pid).sort((a,b)=>a.d<b.d?-1:1); }
-function artThumbs(list){ return `<div class="strip">${list.map(a=>`<img src="${BLOBURL}${a.imgs[a.imgs.length-1]}" alt="${esc(a.title||'sketch')}" title="${esc(a.title||'')} · ${nice(a.d)}" style="cursor:pointer" data-hold="art:${a.id}" onclick="openArt('${a.id}')">`).join('')}</div>`; }
+
 // b306: a piece's design — change or clear its library design any time, attach / detach sketches from the art wall.
 // Sketches not on a piece show only in the attach picker (they used to repeat on every piece card).
 function artDatumBlock(p){ const D=ensureDatum(), mine=artFor(p.id);

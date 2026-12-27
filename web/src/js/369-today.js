@@ -8,7 +8,7 @@ function tdGoal(t){ if (!(t.text||'').trim()) return null; const c={l:t.text,are
 function tdIdeas(d){ const T=(d.top3||[]).map(t=>t.text||''); return weekInits(THIS_WEEK).filter(i=>!week(THIS_WEEK).inits[i.id]&&!T.some(x=>ldLike(x,i.text)>0)).slice(0,3); }
 function tdTake(id){ const i=weekInits(THIS_WEEK).find(x=>x.id===id), d=ensureDay(curDay), n=d.top3.findIndex(t=>!(t.text||'').trim()); if (!i||n<0) return; d.top3[n].text=k6GoalNm(i.text); d.top3[n].track=i.track||''; commit({skipXp:true}); }
 function tdQuestAdd(e){ e.preventDefault(); const i=document.getElementById('tdJob'), t=i.value.trim(); if (!t) return false; S.quests.push({id:uid(),text:t,size:'S',track:'',defn:'',created:TODAY,done:''}); commit({skipXp:true}); return false; }
-function tdK(t){ const T3=c3Type({l:t.text||'',area:areaOfTrack(t.track)||'MIND',kind:'main'}); return K6C[T3]||'mind'; }
+
 vToday=function(){ idleStart(); if (curDay===TODAY&&shelterOn()&&!window._shFull) return shelterView();
   const d=day(curDay), isT=curDay===TODAY, w=isoWeek(curDay), hr=new Date().getHours(), rest=wlGentle(curDay), wins=S.wins.filter(x=>x.d===curDay), T3=(rest?d.top3.slice(0,1):d.top3), PH=['A money move','Something to build','Something for you'], F=flame();
   const area=(t,i)=>`<label class="td-ar" style="--c:${T[t.track]?tColor(t.track):'#7a6a90'}"><b>${T[t.track]?esc(T[t.track].name.split(' ')[0]):'Area'}</b>${trackSelect(t.track,`setTop3Track(${i},this.value)`)}</label>`;

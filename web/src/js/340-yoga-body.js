@@ -194,9 +194,7 @@ function dungeonCard(){ const D=aDungeon(), left=7-((parseD(TODAY).getDay()+6)%7
 function dungeonXP(){ const g=S.gym; if (!g||!g.dun) return 0; let x=0; for (const w of Object.keys(g.dun)) if (addDays(weekMonday(w),6)>=GAME_START && aDungeon(w).clear) x+=150; return x; }
 
 // Today: the night stretch shows up from 6pm until it's done (and stays as a quiet ✓ after)
-function yogaToday(){ try { const h=new Date().getHours(), done=yogaDoneOn(TODAY); if (h<18 && !done) return ''; const f=yogaPick(), F=YFLOWS[f], st=yogaStreak();
-  return done ? `<div class="qr sec yg-strip on"><i>🌙</i><span>Stretch done</span>${st>1?`<em>🔥 ${st}</em>`:''}</div>`
-    : `<button class="qr sec yg-strip" onclick="yogaStart('${f}')"><i>🌙</i><span>${F[0].replace(/^\S+\s/,'')}</span><em>${Math.round(yogaSecs(f)/60)} min</em><u>›</u></button>`; } catch(e){ return ''; } }
+
 // Fitbod-style consistency calendar: 12 weeks, gym days by volume, night yoga as a dot
 function gCalCard(){ const g=G_(), wk=[...Array(12)].map((_,i)=>weekShift(isoWeek(TODAY),i-11)), vol={}; for (const s of g.sessions) vol[s.d]=(vol[s.d]||0)+Math.max(1,gVol(s));
   const gd=gymDays(), mx=Math.max(1,...Object.values(vol)), lvl=k=>!gd.has(k)?0:vol[k]?1+Math.min(3,Math.floor(vol[k]/mx*4)):1, Y=new Set((S.yoga?.log||[]).map(x=>x.d));
@@ -558,31 +556,10 @@ function wfTodo(){
       ${sp.draw>0?`<div class="help keep note" style="margin-top:8px;color:var(--warn)">This check doesn't cover its share of bills — ${money0(sp.draw)} short.</div>`:''}
       <div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn ghost sm" onclick="dismissMoves('${c.id}')">Already handled</button></div></div>`; }).join('');
 }
-function wfTiles(P, nextPay){
-  const owed=P.future.reduce((a,c)=>a+c.amt,0), nx=P.rows[0], dd=nx?daysBetween(TODAY,nx.d):0, yr=Math.max(S.money.checks.filter(c=>c.got&&(c.gotOn||c.d).startsWith(THIS_Y)).reduce((a,c)=>a+c.amt,0), stmtReceived(THIS_Y).reduce((a,r)=>a+r.amt,0)), tgap=Math.max(0,stmtReceived(THIS_Y).reduce((a,r)=>a+r.amt,0)*S.money.s.taxRate-(S.money.taxPaid||[]).reduce((a,p)=>a+p.amt,0)-(bal('tax')));
-  return `<div class="grid g4 sec acct-tiles">
-    <div class="stat"><b class="num" style="color:var(--good)">${nx?money0(nx.amt):'—'}</b><small>${nx?`next check · ${nice(nx.d)} · ${dd<0?(-dd)+'d late':dd===0?'today':'in '+dd+'d'}`:'no checks scheduled'}</small></div>
-    <div class="stat"><b class="num">${money0(owed)}</b><small>still owed · ${P.future.length} checks</small></div>
-    <div class="stat"><b class="num">${money0(yr)}</b><small>received in ${THIS_Y}</small></div>
-    <div class="stat"><b class="num" style="color:${tgap>0?'var(--warn)':'var(--fg)'}">${money0(tgap)}</b><small>${THIS_Y} tax gap · Jan 15</small></div>
-  </div>`;
-}
+
 let wfOpen=null, wfAll=false;
-function wfUpcoming(P){
-  const rows=P.rows, B=S.money.budget, msum={}; for (const r of rows) msum[r.d.slice(0,7)]=(msum[r.d.slice(0,7)]||0)+r.amt;
-  const show = wfAll ? rows : rows.slice(0,6); let cur=null;
-  const chip=(l,v,c)=>v>0.5?`<span class="chip" style="${c?'color:'+c:''}">${l}&nbsp;<b class="num">${money0(v)}</b></span>`:'';
-  return `<div class="card sec"><div class="hdr"><h2>Upcoming checks</h2><span class="sub">${rows.length} left</span></div>
-    <div class="help" style="margin-bottom:10px">Dates are when each one is expected. When an agency deposit shows up in Bank of America it's matched to its check here and the moves appear at the top${bankThrough()?` · bank history through ${nice(bankThrough())}`:''}. Tap a check for its split.</div>
-    <div class="stack" style="gap:6px;grid-template-columns:minmax(0,1fr)">${show.map((r,i)=>{ const m=r.d.slice(0,7), dd=daysBetween(TODAY,r.d); const hdr=m!==cur?`<div class="row between" style="margin:${i?10:0}px 2px 0"><span class="tag">${parseD(r.d).toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span><span class="tag num">${money0(msum[m])}</span></div>`:''; cur=m;
-      return hdr+`<details class="ck" ${wfOpen===r.id?'open':''} ontoggle="wfOpen=this.open?'${r.id}':(wfOpen==='${r.id}'?null:wfOpen)"><summary><span class="ck-d"><b>${nice(r.d)}</b><small style="${dd<0?'color:var(--warn)':''}">${dd<0?(-dd)+'d late':dd===0?'today':dd<=60?'in '+dd+'d':parseD(r.d).getFullYear()}</small></span><span class="ck-n">${esc(r.note||'')}</span><b class="num">${money0(r.amt)}</b></summary>
-        <div class="ck-b"><div class="row" style="gap:6px">${chip('Tax',r.tax)}${chip('Bills',r.bills)}${chip('Spending',r.flex)}${chip('Emergency',r.efAdd)}${chip('Tax gap',r.cu)}${chip('Cards',r.cards,'var(--accent)')}${chip('House',r.house)}${chip(r.retLabel,r.ret)}${chip('Short',r.draw,'var(--bad)')}</div>
-          <div class="row" style="gap:6px;margin-top:10px"><button class="btn sm" id="landed-${r.id}" onclick="verifyLanded('${r.id}')">Check bank now</button>${unverifiedId===r.id?`<button class="btn ghost sm" onclick="markGot('${r.id}',true)">Mark landed anyway</button>`:''}<input class="inp" type="date" value="${r.d}" style="padding:6px 10px;font-size:13px;width:auto" onchange="setCheckDate('${r.id}',this.value)" aria-label="Expected date"><button class="btn ghost sm" onclick="delCheck('${r.id}')">Remove</button></div></div></details>`; }).join('')||'<div class="empty">💸 No checks scheduled</div>'}</div>
-    ${rows.length>6?`<button class="btn ghost sm" style="margin-top:10px;width:100%" onclick="wfAll=!wfAll;render()">${wfAll?'Show fewer':`Show all ${rows.length}`}</button>`:''}
-    <form class="inline" style="margin-top:10px;flex-wrap:wrap" onsubmit="return addCheck(event)"><input class="inp" type="date" required style="max-width:160px"><input class="inp num" type="number" placeholder="amount" required min="1" style="max-width:120px"><input class="inp" placeholder="job / invoice"><button class="btn sm">Add check</button></form>
-  </div>`;
-}
-function setCheckAmt(id,v){ const c=S.money.checks.find(c=>c.id===id), a=+v; if(!c||!(a>0)) return; c.amt=Math.round(a*100)/100; commit({skipXp:true}); toast('Check updated · split recalculated'); }
+
+
 function setCheckDate(id,v){ const c=S.money.checks.find(c=>c.id===id); if(!c||!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; c.d=v; S.money.checks.sort((a,b)=>a.d.localeCompare(b.d)); commit({skipXp:true}); }
 let delCheckArmed=null;
 function delCheck(id){ if (delCheckArmed!==id){ delCheckArmed=id; toast('Tap Remove again to delete this check'); setTimeout(()=>{ if(delCheckArmed===id) delCheckArmed=null; },3000); return; } delCheckArmed=null; S.money.checks=S.money.checks.filter(c=>c.id!==id); commit({skipXp:true}); }
@@ -609,12 +586,7 @@ function detectDeposits(txs, keyAcct){
   return n;
 }
 let mAdj=false;
-function bucketsCard(sinceSep, paidTot, efFull){ const s=S.money.s, taxNeed=Math.max(0,sinceSep*s.taxRate-paidTot);
-  const cz=(()=>{ try { const r=projection().rows.find(r=>r.cardsLeft!=null&&r.cardsLeft<=0.5); return r?'$0 by '+nice(r.d)+', '+r.d.slice(0,4):''; } catch(e){ return ''; } })();
-  const B=[['🛡️','Emergency fund','efNow',efTarget(),efFull?'full by '+nice(efFull.d):(bal('ef')>=efTarget()?'full':''),'var(--good)'],['💳','Credit cards owed','__cards',0,(cardList().map(c=>c.name).join(' → ')||'none')+(cz?' · '+cz:''),'var(--accent)'],['📊','Tax buffer','taxBufNow',Math.max(0,taxOwedSoFar()-(S.money.taxPaid||[]).reduce((a,p)=>a+(+p.amt||0),0)),taxBehind()>0.5?(()=>{ const sh=taxShortApril(); return `behind ${money0(taxBehind())} · catch-up starts once the cards hit $0`+(sh>50?` · ~${money0(sh)} paid after Apr 15`:' · covered by Apr 15'); })():'on track','var(--warn)'],['🌱',`Roth IRA ${THIS_Y}`,'rothYtd',s.rothLimit,'','var(--accent)'],['🏠','House fund','houseNow',0,'starts when the emergency fund is full','var(--fg)']];
-  return `<div class="card sec"><div class="hdr"><h2>Buckets</h2><button class="btn ${mAdj?'':'ghost'} sm" onclick="mAdj=!mAdj;render()">${mAdj?'Done':'Adjust'}</button></div>
-    <div class="stack" style="gap:14px;grid-template-columns:minmax(0,1fr)">${B.map(([ic,l,k,target,sub,col])=>{ const v=k==='__cards'?cardDebt():+s[k]||0; return `<div><div class="row between" style="gap:8px;flex-wrap:nowrap"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${ic} <b>${l}</b></span>${mAdj&&k!=='__cards'?`<input class="inp num" type="number" inputmode="decimal" step="any" style="width:110px;padding:6px 10px;text-align:right" value="${v}" onchange="setMoney('${k}',this.value)" aria-label="${l} balance">`:`<b class="num" style="white-space:nowrap">${money0(v)}${target?`<span class="sub" style="font-weight:500"> / ${money0(target)}</span>`:''}</b>`}</div>${target?`<div class="bar" style="margin-top:6px;height:6px"><b style="width:${Math.round(clamp(v/Math.max(1,target),0,1)*100)}%;background:${col}"></b></div>`:''}${sub?`<div class="sub" style="font-size:13px;margin-top:3px">${sub}</div>`:''}</div>`; }).join('')}</div>
-    <div class="help" style="margin-top:12px">Balances go up when you tick a move on a landed check. Use Adjust to correct one by hand.</div></div>`; }
+
 function vMoney(){
   if (mcpLib && modOn('bank') && !bankBusy && bankStale() && (dbReady || !dbRef)) setTimeout(()=>bankRefresh(false), 0); // first open of Money each day pulls fresh bank data
   moneyTab = MONEY_ALIAS[moneyTab] || moneyTab;
@@ -648,17 +620,8 @@ function moneyBits(){
       <div class="help keep note" style="margin-top:8px">Fixed costs: <b class="num">${money0(fixedMo())}/mo</b> → ${money0(fixedMo()/perMo())} per check · Emergency target: <b class="num">${money0(efTarget())}</b> (${s.efMonths} months).</div>`)}
   </div>` };
 }
-function depositHtml(r){ return `<div class="flow">
-  <div class="fl"><small>→ Tax Buffer</small><b class="num" style="color:var(--bad)">${money0(r.tax)}</b><i>Capital One</i></div>
-  <div class="fl"><small>Bills (stay)</small><b class="num">${money0(r.bills)}</b><i>checking</i></div>
-  <div class="fl"><small>Spending (stay)</small><b class="num" style="color:var(--accent)">${money0(r.flex)}</b><i>yours</i></div>
-  <div class="fl"><small>→ Emergency</small><b class="num" style="color:var(--good)">${r.draw?money0(-r.draw):money0(r.efAdd)}</b><i>HYSA</i></div>
-  ${r.cards?`<div class="fl"><small>→ Credit cards</small><b class="num" style="color:var(--accent)">${money0(r.cards)}</b><i>${esc(cardList().map(c=>c.name).join(' → ')||'cards')}</i></div>`:''}
-  ${r.house?`<div class="fl"><small>→ House</small><b class="num">${money0(r.house)}</b><i>HYSA bucket</i></div>`:''}
-  <div class="fl"><small>→ ${r.retLabel}</small><b class="num">${money0(r.ret)}</b><i>${ME.broker}</i></div>
-  ${r.cu?`<div class="fl"><small>→ 2026 tax gap</small><b class="num">${money0(r.cu)}</b><i>for April</i></div>`:''}
-</div>`; }
-function calcDeposit(e){ e.preventDefault(); const amt=+document.getElementById('depAmt').value||0; const s=S.money.s; document.getElementById('depOut').innerHTML=depositHtml(waterfall(amt,{ef:bal('ef'),buf:bal('tax'),cush:0,house:0,cards:cardDebt(),behind:taxBehind(),nLeft:1+S.money.checks.filter(x=>!x.got&&x.d<TAX_CATCHUP_BY).length},TODAY)); return false; }
+
+
 function setMoney(k,v){ S.money.s[k]=+v||0; commit(); }
 let mcpLib = null, unverifiedId = null;
 (async()=>{ try { if (window.claude && typeof claude.use==='function') mcpLib = await claude.use('mcp'); if (mcpLib && typeof view!=='undefined' && view==='money') render(); } catch(e){} })();
@@ -666,7 +629,7 @@ let mcpLib = null, unverifiedId = null;
 /* ---- live bank data: balances + new transactions, once a day ---- */
 let bankBusy=false, bankTriedDay='', bankTriedAt=0, bankErr='';
 function bankStale(){ return Date.now()-(S.money.budget.syncedAt||0)>3600e3 && Date.now()-bankTriedAt>3600e3; }
-const instAcct = i => /bank of america/i.test(i||'') ? 'BofA' : /discover/i.test(i||'') ? 'Discover' : /capital one/i.test(i||'') ? 'Capital One Savor' : null;
+
 function acctLabel(x){ const i=x.institution||'', n=x.name||''; if (/bank of america/i.test(i)) return 'BofA'; if (/discover/i.test(i)) return 'Discover'; if (/capital one/i.test(i)) return /savor/i.test(n)?'Capital One Savor':'Capital One '+n.replace(/^360 /,''); if (/pnc/i.test(i)) return 'PNC '+n; if (/fidelity/i.test(i)) return (ME.broker+" ")+n; return (i.split(/\s|-/)[0]||'Bank')+' '+n; }
 const isDebt = t => /credit|loan|mortgage/i.test(t||'');
 const acctKind = a => (isDebt(a.type) || (!a.type && a.bal<0)) ? 'debt' : /broker|invest|retire|ira|401/i.test((a.type||'')+' '+(a.name||'')) ? 'invest' : 'cash';
@@ -716,24 +679,7 @@ async function bankRefresh(manual){
   } catch(e){ bankErr = bankErrText(e && e.code || ''); }
   bankBusy=false; render();
 }
-function acctDash(){
-  const B=S.money.budget, A=(B.accounts||[]).filter(a=>a.bal!=null), all=B.accounts||[];
-  const sum = k => A.filter(a=>acctKind(a)===k).reduce((s,a)=>s+a.bal,0);
-  const cash=sum('cash'), inv=sum('invest'), debt=-sum('debt'), net=cash+inv-debt, max=Math.max(1,...A.map(a=>Math.abs(a.bal)));
-  const oldest = A.map(a=>a.asOf).filter(Boolean).sort()[0]; const stale = oldest && daysBetween(oldest,TODAY) > 2;
-  const when = B.syncedAt ? (B.syncedDay===TODAY?'today ':nice(B.syncedDay)+' ')+new Date(B.syncedAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}) : (B.pulled?nice(B.pulled):'never');
-  const col = {cash:'var(--good)', invest:'var(--accent2)', debt:'var(--bad)'}, lab = {cash:'Cash', invest:'Invested', debt:'Owed'};
-  return `<div class="card sec"><div class="hdr"><h2>Accounts</h2><button class="btn ghost sm" onclick="bankRefresh(true)" ${bankBusy?'disabled':''}>${bankBusy?'Updating…':'↻ Refresh'}</button></div>
-    <div class="grid g4 acct-tiles" style="margin-bottom:12px">
-      <div class="stat"><b class="num" style="color:var(--good)">${money0(cash)}</b><small>cash</small></div>
-      <div class="stat"><b class="num">${money0(inv)}</b><small>invested</small></div>
-      <div class="stat"><b class="num" style="color:var(--bad)">${money0(debt)}</b><small>owed</small></div>
-      <div class="stat"><b class="num" style="color:${net<0?'var(--bad)':'var(--good)'}">${net<0?'−':''}${money0(Math.abs(net))}</b><small>net worth</small></div>
-    </div>
-    <div class="stack" style="gap:0;grid-template-columns:minmax(0,1fr)">${all.map(a=>{ const k=acctKind(a); return `<div class="row between" style="gap:10px;flex-wrap:nowrap;min-width:0;padding:10px 0;border-top:1px solid var(--line)"><div style="min-width:0;flex:1"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px">${esc(a.name)}</b><div class="sub" style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.inst?esc(a.inst)+(a.mask?' ····'+esc(a.mask):''):esc(a.note||'')}${a.asOf?' · '+nice(a.asOf):''}</div></div><b class="num" style="white-space:nowrap;color:${a.bal==null?'var(--muted)':k==='debt'?'var(--bad)':'var(--fg)'}">${a.bal==null?'—':(a.bal<0?'−':'')+'$'+Math.abs(a.bal).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></div>`; }).join('')||'<div class="empty">🏦 No accounts yet</div>'}</div>
-    ${bankErr?`<div class="help keep note" style="margin-top:10px;color:var(--warn)">${esc(bankErr)}</div>`:''}
-    <div class="help keep note" style="margin-top:10px">Updated ${when}${stale?` · newest bank balance is from ${nice(oldest)}`:''}</div></div>`;
-}
+
 async function verifyLanded(id){
   const c=S.money.checks.find(c=>c.id===id); if(!c) return;
   const btn=document.getElementById('landed-'+id); if(btn){ btn.disabled=true; btn.textContent='checking…'; }
@@ -753,7 +699,7 @@ async function verifyLanded(id){
 }
 function markGot(id, manual=false){ const c=S.money.checks.find(c=>c.id===id); c.got=true; c.gotOn=TODAY; c.verified=false; unverifiedId=null; const q=S.quarters[THIS_Q]; const kr=q?.objectives.find(o=>o.track==='modeling')?.krs.find(k=>/checks received/i.test(k.text)&&!k.src); if(kr) kr.current++; commit(); toast(`Logged ${money0(c.amt)}. Move ${money0(c.amt*S.money.s.taxRate)} to Tax Buffer today.`); }
 function unGot(id){ const c=S.money.checks.find(c=>c.id===id); if (c.unsched){ S.money.checks=S.money.checks.filter(x=>x.id!==id); } c.got=false; delete c.gotOn; delete c.split; delete c.done; delete c.dismissed; if (c.expAmt){ c.amt=c.expAmt; delete c.expAmt; } c.verified=false; c.note=(c.note||'').replace(' · ✓ bank',''); const q=S.quarters[THIS_Q]; const kr=q?.objectives.find(o=>o.track==='modeling')?.krs.find(k=>/checks received/i.test(k.text)&&!k.src); if(kr&&kr.current>0) kr.current--; commit({skipXp:true}); }
-function addCheck(e){ e.preventDefault(); const [d,a,n]=e.target.querySelectorAll('input'); S.money.checks.push({id:uid(),d:d.value,amt:+a.value,note:n.value.trim()||'manual',got:false}); commit({skipXp:true}); return false; }
+
 function addTaxPaid(e){ e.preventDefault(); const [d,a]=e.target.querySelectorAll('input'); const who=e.target.querySelector('select').value; S.money.taxPaid.push({id:uid(),d:d.value,who,amt:+a.value}); commit(); return false; }
 function delTaxPaid(id){ S.money.taxPaid=S.money.taxPaid.filter(p=>p.id!==id); commit({skipXp:true}); }
 

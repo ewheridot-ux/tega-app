@@ -145,8 +145,7 @@ function hidFold(k){ const H=hidStore(k), rows=[];
 
 /* ===================== Avatar steady · b145 ===================== */
 // before the cloud copy loads, show a blank card instead of the default skin
-function avWait(size){ if (!AV_CLIPS) return _dbSettled ? '' : `<div class="av-ph" style="width:${size}px;height:${Math.round(size*1.2)}px"></div>`; if (_dbSettled || charSlot()) return ''; const c=avCache(); const st=`width:${size}px;height:${Math.round(size*1.2)}px`;
-  return c.src && c.poster ? `<span class="av-stack" style="${st}"><img class="av-still" src="${c.poster}" alt=""><video class="anim av-v" src="${c.src}" ${avPoster(c.src)} preload="auto" autoplay muted loop playsinline style="${st}"></video></span>` : `<div class="av-ph" style="${st}"></div>`; }
+
 function pfpMini(stg){ if (S.fresh){ const o=lookSVG(36,{sq:1}); if (o) return o; }   /* b442 */
   const k=AV_CLIPS&&clipFor('char_idle'), r=k&&A_()[k], still=AV_CLIPS&&((r&&r.poster) || (avCache().poster));
   if (still && (r || !_dbSettled)) return `<img class="pfp-v" src="${still}" alt="">`;
@@ -183,18 +182,7 @@ function clipFor(base){ const A=A_(); for (let f=formNow(); f>=1; f--){ const k=
 function formClipsDone(f){ return ['char_idle','char_tired','char_hype'].filter(b=>A_()[akey(b,f)]).length; }
 function formNeedsClips(){ const f=formNow(); if (f<=baseForm()) return 0; if (!CHAR_BASE.some(b=>clipFor(b))) return 0; if ((S.formSkip||{})[f]) return 0; return formClipsDone(f)===0 ? f : 0; }
 // your character, cut out, standing in the room video
-let roomPlace=false;
-function roomMeRec(){ const s=charSlot(); const r=s&&A_()[s]; if (r&&r.cut) return r; const k=clipFor('char_idle'); const i=k&&A_()[k]; return i&&i.cut?i:null; }
-function roomBaked(){ const hr=new Date().getHours(), night=hr>=20||hr<6, k=night&&A_().room_night?'room_night':A_().room_day?'room_day':'room_night'; return !!(A_()[k]&&A_()[k].me); }
-function roomMe(){ if (roomBaked()) return ''; const r=roomMeRec(); if (!r) return ''; const P=S.roomMe||{x:50,y:30,w:36};
-  return `<canvas class="room-me" data-cut="${BLOBURL}${r.cut}" data-keep="me:${r.cut}" style="left:${P.x}%;top:${P.y}%;width:${P.w}%"></canvas>`; }
-function roomTap(e){ if (!roomPlace) return; if (roomPlace==='f') return frameTap(e); const w=e.currentTarget.getBoundingClientRect(), P=(S.roomMe ||= {x:50,y:30,w:36});
-  P.x=Math.round(Math.max(0,Math.min(100,(e.clientX-w.left)/w.width*100))); P.y=Math.round(Math.max(-20,Math.min(90,(e.clientY-w.top)/w.height*100-P.w*0.6))); roomPlace=false; commit({skipXp:true}); toast('Moved'); }
-function roomSize(v){ (S.roomMe ||= {x:50,y:30,w:36}).w=+v; const c=document.querySelector('.room-me'); if (c) c.style.width=v+'%'; clearTimeout(roomSize.t); roomSize.t=setTimeout(()=>commit({skipXp:true}),400); }
-function roomCtl(){ if (!document.querySelector || !(A_().room_day||A_().room_night)) return '';
-  if (roomBaked()) return `<div class="room-ctl sec">${frameBtn()}</div>`;
-  if (!roomMeRec()) return `<div class="room-ctl sec">${frameBtn()}<span class="help">You’re not in the room yet — tell Claude “cut me out for the room”.</span></div>`;
-  const P=S.roomMe||{w:36}; return `<div class="room-ctl sec"><button class="btn ghost sm" onclick="roomPlace=roomPlace?false:'me';render()">${roomPlace==='me'?'Cancel':'📍 Move me'}</button>${frameBtn()}<label>Size<input type="range" min="14" max="70" value="${P.w}" oninput="roomSize(this.value)"></label></div>`; }
+
 // stacked clip: top half = picture, bottom half = cut-out mask
 function mountCuts(){ for (const c of document.querySelectorAll('canvas.room-me:not([data-on])')){ c.dataset.on=1; const v=document.createElement('video'); v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute('playsinline',''); v.autoplay=true; v.src=c.dataset.cut;
     const off=document.createElement('canvas'), ox=off.getContext('2d',{willReadFrequently:true}), cx=c.getContext('2d');
@@ -220,15 +208,6 @@ function formSheet(f){ f=f||formNow(); let m=document.getElementById('fsh'); if(
 
 /* ---- art frames in the room video · b146 ---- */
 let frIdx=0, frA=null;
-function roomArt(){ const F=S.roomFrames||[], art=roomItems().art; return F.map((r,i)=>{ const a=art[i]; if(!a||!r) return ''; return `<img class="room-art" src="${BLOBURL}${a.imgs[a.imgs.length-1]}" alt="" style="left:${r.x}%;top:${r.y}%;width:${r.w}%;height:${r.h}%">`; }).join(''); }
-function roomHint(){ return roomPlace==='f' ? `Canvas ${frIdx+1}: tap its ${frA?'bottom-right':'top-left'} corner` : 'Tap where you want to be'; }
-function frameBtn(){ const n=(S.roomFrames||[]).filter(Boolean).length; return roomPlace==='f' ? `<button class="btn ghost sm" onclick="roomPlace=false;frA=null;render()">Done</button>` : `<button class="btn ghost sm" onclick="roomPlace='f';frIdx=0;frA=null;S.roomFrames=[];render()">🖼 ${n?`Frames (${n}) · redo`:'Set art frames'}</button>`; }
-function frameTap(e){ const w=e.currentTarget.getBoundingClientRect(), x=(e.clientX-w.left)/w.width*100, y=(e.clientY-w.top)/w.height*100;
-  if (!frA){ frA={x,y}; render(); return; }
-  const r={x:+Math.min(frA.x,x).toFixed(1), y:+Math.min(frA.y,y).toFixed(1), w:+Math.abs(x-frA.x).toFixed(1), h:+Math.abs(y-frA.y).toFixed(1)}; frA=null;
-  if (r.w<2||r.h<2){ toast('Too small — try again'); render(); return; }
-  (S.roomFrames ||= [])[frIdx]=r; frIdx++; if (frIdx>=3){ roomPlace=false; toast('Frames set — your newest art hangs there'); } commit({skipXp:true}); }
-
 
 /* ---- instant avatar on open · b147: remember the clip + a still of its first frame on this device ---- */
 let _avC=null;
@@ -252,24 +231,8 @@ function stillEl(slot, a, cls, opts){ const kind=slot.split('_')[0], ar=a.ar||0;
 
 
 /* ===================== Cracks as the boss takes damage · b151 ===================== */
-function crRand(seed){ let a=seed>>>0; return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
-function bossCracks(which,B,hit){ const dead=which==='vault'?(B.hp<=0&&B.max>0):(B.hp<=0&&B.need>1); if (dead) return '';
-  const dmg=Math.max(0,Math.min(1,1-(B.pct||0))); if (!(B.max>0) || dmg<0.02) return '';
-  const N=8, n=Math.min(N,Math.max(1,Math.ceil(dmg*N))), V=which==='vault', cx=50, cy=V?40:44, rx=V?17:26, ry=V?17:9;
-  const paths=[]; for (let i=0;i<n;i++){ const r=crRand((V?101:202)*31+i*7919); const a0=r()*Math.PI*2, d0=.25+r()*.45; let x=cx+Math.cos(a0)*rx*d0, y=cy+Math.sin(a0)*ry*d0; const pts=[[x,y]]; let ang=a0+(r()-.5)*.6;
-    const segs=4+Math.floor(r()*3), len=(V?3.2:3.6)*(.7+dmg*.6); for (let k=0;k<segs;k++){ ang+=(r()-.5)*1.1; x+=Math.cos(ang)*len; y+=Math.sin(ang)*len*(V?1:.7); pts.push([+x.toFixed(1),+y.toFixed(1)]);
-      if (k===1 && r()<.6){ const b=ang+(r()<.5?.9:-.9); pts.push('M'+x.toFixed(1)+' '+y.toFixed(1)+' L'+(x+Math.cos(b)*len*.9).toFixed(1)+' '+(y+Math.sin(b)*len*.9).toFixed(1)+' M'+x.toFixed(1)+' '+y.toFixed(1)); } }
-    let d='M'+pts[0][0]+' '+pts[0][1]; for (const p of pts.slice(1)) d+= typeof p==='string' ? ' '+p : ' L'+p[0]+' '+p[1]; paths.push(d); }
-  const fresh=hit?n-1:-1, last=paths[n-1]&&paths[n-1].match(/M([\d.]+) ([\d.]+)/);
-  const shards=hit&&last?[0,1,2,3,4,5].map(i=>{ const a=i/6*Math.PI*2+.3; return `<path class="cr-shard" d="M0 0l1.6 -.6l-.5 1.7z" style="--sx:${(Math.cos(a)*14).toFixed(1)}px;--sy:${(Math.sin(a)*14-6).toFixed(1)}px;transform:translate(${last[1]}px,${last[2]}px)" fill="${V?'#c9ccd4':'#2f9e5f'}"/>`; }).join(''):'';
-  return `<svg class="b-cracks ${V?'cv':'cw'}" viewBox="0 0 100 75" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><filter id="crg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".7"/></filter></defs>
-    ${paths.map((d,i)=>`<g class="cr ${i===fresh?'fresh':''}"><path d="${d}" class="cr-glow" filter="url(#crg)"/><path d="${d}" class="cr-dark"/><path d="${d}" class="cr-core"/></g>`).join('')}${shards}</svg>`; }
-
 
 /* ---- drawn room with your moving character · b153 ---- */
-function roomLive(){ if (pxwOn()) return `<div class="room-live">${roomSVG('back')}<canvas class="room-walk" width="360" height="236" aria-hidden="true"></canvas>${roomSVG('front')}</div>`; const r=roomMeRec(); if (!r) return roomSVG();
-  return `<div class="room-live">${roomSVG('back')}<canvas class="room-me rl" data-cut="${BLOBURL}${r.cut}" data-keep="me:${r.cut}"></canvas>${roomSVG('front')}</div>`; }
-
 
 /* ---- no play button: if the phone blocks autoplay (Low Power Mode), keep the still and start on first touch · b154 ---- */
 function animKick(){ for (const v of document.querySelectorAll('video.anim,video.pfp-v')) if (v.paused) v.play().catch(()=>{}); }

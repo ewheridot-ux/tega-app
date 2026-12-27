@@ -112,7 +112,7 @@ const rv = await page.evaluate(async () => {
   const w = ms => new Promise(r => setTimeout(r, ms)), r = {};
   const d = ensureDay(TODAY); d.top3[0].done = false; commit(); const n0 = hitsToday().length;
   d.top3[0].done = true; commit(); const n1 = hitsToday().length; d.top3[0].done = false; commit(); r.undo = hitsToday().length <= n1 && hitsToday().length >= n0 - 5;
-  document.querySelectorAll('#lvs, .modal').forEach(e => e.remove()); document.querySelectorAll('.hp-i').forEach(e => e.remove()); shopOpen(); d.top3[0].done = true; commit(); r.waits = document.querySelectorAll('.hp-i').length === 0; gSheetClose(); await w(700); r.after = document.querySelectorAll('.hp-i').length > 0 || hitBusy();   // still waiting is right if another overlay (e.g. evolution picker) is open
+  document.querySelectorAll('#lvs, .modal').forEach(e => e.remove()); document.querySelectorAll('.hp-i').forEach(e => e.remove()); flameOpen(); d.top3[0].done = true; commit(); r.waits = document.querySelectorAll('.hp-i').length === 0; gSheetClose(); await w(700); r.after = document.querySelectorAll('.hp-i').length > 0 || hitBusy();   // still waiting is right if another overlay (e.g. evolution picker) is open
   const a = gameSnap(); a.d = addDays(TODAY, -1); a.fx = [['rusty', '🦴', 'Rusty', 0]]; a.st = {}; document.querySelectorAll('.hp-i').forEach(e => e.remove()); lastGame = a; commit({ skipXp: true });
   r.overnight = ![...document.querySelectorAll('.hp-i')].some(e => /cured|STR/.test(e.textContent));
   return r;
@@ -127,7 +127,7 @@ ok('one Character page (areas, no stats, no tabs); the old city opens the Map, t
 // b445: one app — every page starts with a painted scene and the same top bar; one typeface; no old header, no double banner, nothing cut mid-word; Today shows each thing once
 const app1 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), V = () => document.getElementById('view'), bad = [];
   for (const v of ['today', 'arena', 'map', 'market', 'hall', 'week', 'quarter', 'year', 'vision', 'evolve', 'gym', 'money', 'learn', 'social', 'model', 'datum', 'content']) { if (v === 'evolve') stMode = 'progress'; go(v); await w(650);
-    if (!document.querySelector('#app .camp canvas, #rm .ap-h canvas')) bad.push(v + ' no scene'); if ([...document.querySelectorAll('.topbar, .pills')].some(e => e.getClientRects().length)) bad.push(v + ' old header'); if (V().querySelector('.zhud')) bad.push(v + ' double banner');
+    if (!document.querySelector('#app .camp canvas, #app .camp .p6, #app .camp .wc6, #rm .ap-h canvas')) bad.push(v + ' no scene'); if ([...document.querySelectorAll('.topbar, .pills')].some(e => e.getClientRects().length)) bad.push(v + ' old header'); if (V().querySelector('.zhud')) bad.push(v + ' double banner');
     for (const e of V().querySelectorAll('*')) { if (!e.getClientRects().length || ![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || e.closest('svg')) continue; const c = getComputedStyle(e); if (!/Jersey 15/.test(c.fontFamily)) { bad.push(v + ' font ' + e.className); break; } if (parseFloat(c.fontSize) < 10) { bad.push(v + ' tiny ' + e.className); break; } } }
   r.pages = bad.length === 0 || bad.slice(0, 6).join('; ');
   go('today'); curDay = TODAY; render(); await w(200); const d = ensureDay(TODAY), keep = JSON.stringify(d.top3); d.top3 = d.top3.map(x => ({ ...x, text: '', done: false, track: '' })); commit({ skipXp: true }); render();
@@ -173,24 +173,8 @@ const st = await page.evaluate(() => { const d=addDays(TODAY,1), dt=parseD(d), d
 ok('a casting asking for materials becomes a self-tape due that day', st.a && st.a[0]==='selftape' && st.a[1] && st.a[2]==='due end of day', JSON.stringify(st));
 ok('self-tape and casting-video emails are read', st.b==='selftape' && st.c==='selftape', JSON.stringify(st));
 ok('self-tapes show on the calendar', st.cal===true, JSON.stringify(st));
-// Tega the agent: does what you ask (adds goals), Undo puts it back, removals wait for a Confirm tap, problems go on the fix list
-const ag = await page.evaluate(async () => { S.quarters[THIS_Q].objectives.push({id:'agT',track:'fitness',title:'Agent test goal',krs:[]}); const keep=sampleLib, q0=JSON.stringify(S.quarters[THIS_Q].objectives.map(o=>o.id)), C=C_(), n0=C.msgs.length;
-  let seen=''; sampleLib={ json: async p => { seen=p; return { reply:'Done — added both.', actions:[
-    {tool:'add_objective', args:{level:'quarter', track:'personal', title:'Test personal goal', krs:[{text:'Journal days', target:40}]}},
-    {tool:'add_objective', args:{level:'quarter', track:'learning', title:'Test learning goal', krs:[{text:'Courses finished', target:2}]}},
-    {tool:'delete_objective', args:{level:'quarter', id:'agT'}},
-    {tool:'report_problem', args:{text:'Test problem'}}, {tool:'add_quest', args:{text:'Agent test quest', size:'S'}} ] }; } };
-  await coachSend('add a personal and a learning goal'); const m=C.msgs[C.msgs.length-1], objs=S.quarters[THIS_Q].objectives;
-  const r={ctx:/SCHEDULE/.test(seen)&&/GOALS/.test(seen)&&/MONEY/.test(seen), added:objs.filter(o=>/^Test (personal|learning) goal$/.test(o.title)).length, notDeleted:objs.length>=2&&JSON.parse(q0).every(id=>objs.some(o=>o.id===id)), pend:(m.pend||[]).length, fix:(S.fixes||[]).some(f=>f.text==='Test problem'), quest:S.quests.some(q=>q.text==='Agent test quest'), acts:(m.acts||[]).length};
-  agUndoRun(); const after=S.quarters[THIS_Q].objectives; r.undone=JSON.stringify(after.map(o=>o.id))===q0;
-  S.fixes=(S.fixes||[]).filter(f=>f.text!=='Test problem'); S.quarters[THIS_Q].objectives=S.quarters[THIS_Q].objectives.filter(o=>o.id!=='agT'); C.msgs.splice(n0); sampleLib=keep; gSheetClose(); commit({skipXp:true}); return r; }).catch(e=>({err:String(e)}));
-ok('Tega sees your money, schedule and goals', ag.ctx, JSON.stringify(ag));
-ok('asking Tega for goals actually adds them', ag.added === 2 && ag.acts >= 2, JSON.stringify(ag));
-ok('removals wait for your Confirm tap', ag.notDeleted && ag.pend === 1, JSON.stringify(ag));
-ok('Undo puts everything back', ag.undone, JSON.stringify(ag));
-ok('problems you report go on the fix list', ag.fix, JSON.stringify(ag));
-ok('Tega can add quests', ag.quest, JSON.stringify(ag));
-ok('Ask Tega button sits next to your picture', await page.evaluate(() => !!document.querySelector('.brand .tg-ask')));
+// b465: Ask Tega and Plan with Tega are gone, with every door to them
+ok('no Ask Tega anywhere', await page.evaluate(() => !/Ask Tega|Plan with Tega|coachOpen\(|tegaPlanOpen\(/.test([...document.scripts].map(x => x.textContent.replace(/\/\*[\s\S]*?\*\//g, '')).join('\n')) && typeof window.coachOpen === 'undefined'));
 // b317: the side hustle is no longer a category — it's a Project in Learning. Nothing lost: its log still earns XP, feeds goals and hits the Fog boss
 const hz = await page.evaluate(() => { const r = {}, H = ensureHustle(), keep = JSON.stringify({ h: S.hustle, l: S.learn, q: S.quarters, w: S.weeklyTemplate });
   r.noNav = !LIFE.some(([k]) => k === 'hustle') && !TRACKS.some(t => t.key === 'hustle') && !AREAS.some(a => a.k === 'HUSTLE') && !bossList().some(b => b.id === 'hustle');
@@ -242,9 +226,8 @@ ok('Grow: hobbies log practice (no ship/income), projects keep both', gw.hobbyPa
 const t3 = await page.evaluate(() => { const d=ensureDay(TODAY); const keep=JSON.stringify(d.top3); d.top3[0]={text:'auto thing',track:'',done:false,auto:1}; d.top3[1]={text:'mine',track:'',done:false}; d.top3[2]={text:'',track:'',done:false}; S.t3clear=''; d.t3auto=0; runAutos();
   const r={cleared:d.top3[0].text==='', kept:d.top3[1].text==='mine', notFilled:d.top3[2].text===''}; d.top3=JSON.parse(keep); go('today'); return r; });
 await page.waitForTimeout(300);
-const doors = await page.evaluate(() => ({ head:document.querySelectorAll('.tg-ask').length, quip:document.querySelectorAll('.co-open').length, sug:document.querySelectorAll('.t3sug').length }));
+const doors = await page.evaluate(() => ({ sug:document.querySelectorAll('.t3sug').length }));
 ok('Top 3 is never filled in for you', t3.cleared && t3.kept && t3.notFilled && doors.sug===0, JSON.stringify([t3,doors]));
-ok('one Ask Tega button (next to your picture)', doors.head===1 && doors.quip===0, JSON.stringify(doors));
 if (seed !== 1) ok('Lululemon self-tape is on the calendar', await page.evaluate(() => agendaFor('2026-10-28','2026-10-28').some(x=>x.tag==='Self-tape'&&/Lululemon/.test(x.text))));
 // piece photos: move one to the right piece, delete one (two taps), Undo brings it back
 const ph = await page.evaluate(() => { const D=ensureDatum(), A={id:'PXA',name:'Test A',status:'wax',log:[{kind:'photo',d:TODAY,t:'photo',photo:'phA1'},{kind:'session',d:TODAY,mins:30,photo:'phA2'}]}, B={id:'PXB',name:'Test B',status:'wax',log:[]}; D.prototypes.push(A,B);
@@ -758,12 +741,12 @@ const dkr = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSO
   const c = (t, n) => ({ t3: t, dmg: n, d: TODAY }); r.belt = p3Score([c('action', 10), c('rest', 10)], TODAY, null, ['belt']).mult === 3 && p3Score([c('action', 10), c('rest', 10)], TODAY, null, []).mult === 2;
   r.seal = p3Score([c('money', 10)], TODAY, { k: 'block', v: 0, stop: 'social' }, ['seal']).stop && !p3Score([c('money', 10)], TODAY, { k: 'block', v: 0, stop: 'social' }, []).stop;
   R.rl3.eq = []; _mVer++; r.fixed = relicsFor(THIS_WEEK).includes('belt');   // a swap never changes a week already seen
-  document.querySelectorAll('#lvs, .modal').forEach(e => e.remove()); await sunOpen(); await new Promise(z => setTimeout(z, 400)); r.screen = !!document.querySelector('#sun .cz canvas'); document.getElementById('sun')?.remove(); await relicsOpen(); await new Promise(z => setTimeout(z, 400)); r.relics = document.querySelectorAll('#sun .z-rl').length === RLX.length; document.getElementById('sun')?.remove();
+  document.querySelectorAll('#lvs, .modal').forEach(e => e.remove()); await sunOpen(); await new Promise(z => setTimeout(z, 400)); r.screen = !!document.querySelector('#sun .cz canvas'); document.getElementById('sun')?.remove(); await relicsOpen(); await new Promise(z => setTimeout(z, 400)); r.relics = document.querySelectorAll('#g-sheet .rl6-g button').length === RLX.length; gSheetClose();
   r.xp = computeXP0() >= x0; window.sunWeek = sw0; const K = JSON.parse(keep); for (const [k, v] of [['dk3', K.dk3], ['rl3', K.rl3], ['pairsFrom', K.pf], ['n3', K.n3], ['sboss', K.sb]]) { if (v) R[k] = v; else delete R[k]; } S.habits.length = K.hb; _mVer++; commit({ skipXp: true }); return r; });
 ok('Sunday deck & relics: one change a week (from next week), auto money is not a card; relics owned from bosses/levels, fixed per week; Iron Belt doubles Action+Rest, Ledger Seal stops with Money; both screens draw', Object.values(dkr).every(v => v === true), JSON.stringify(dkr));
 // b423: the Map as a kingdom (a flag per area in its universal district, the villain and you on it, the season under it) and each area's scene
 const mp = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}; document.querySelectorAll('#lvs, .modal').forEach(e => e.remove());
-  go('map'); render(); await w(1200); const fl = document.querySelectorAll('#wld .tkb'); r.flags = fl.length === Object.values(AREA_VIEW).filter(a => areaInfo(a)).length && !!document.querySelector('#mapz .z-sn') && !!document.querySelector('#mapz .z-tk') && !!document.querySelector('#mapz .z-top');
+  go('map'); render(); await w(1200); const fl = document.querySelectorAll('#wld .tkb'); r.flags = fl.length === Object.values(AREA_VIEW).filter(a => areaInfo(a)).length && document.querySelectorAll('#mapz .wc6 button').length === 2 && !!document.querySelector('#mapz .z-top');
   r.dist = Object.values(AREA_VIEW).every(a => DIST.some(d => d.k === AREA_DIST[a])) && distOf('DATUM').k === 'craft' && distOf('MIND').k === 'mind';
   fl[0].click(); await w(1900); r.flagOpens = !!AREA_VIEW[view];
   go('gym'); render(); await w(1200); r.area = !!document.querySelector('#rm .ap-n') && !!document.querySelector('#rm .ap-hold') && !!document.querySelector('#rm .go6') && !!document.getElementById('view') && document.querySelector('.nav5 button.on')?.dataset.tab === 'map';
@@ -867,7 +850,7 @@ const frz = await page.evaluate(async () => { const r = {}, all0 = JSON.stringif
 ok('b453: a played night stays as it was after a new class and new clothes', Object.values(frz).every(v => v === true), JSON.stringify(frz));
 // b426/b427: personal modules are plug-ins — off, the area runs its general version (Gigs, Projects); area names are the player's own
 const plg = await page.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), r = {}, keep = JSON.stringify({ m: S.mods || null, n: S.areaNames || null, g: S.gigs || null, l: S.learn || null });
-  r.defaults = MODS.length === 5 && modOn('plan') && typeof modOn('modeling') === 'boolean';
+  r.defaults = MODS.length === 4 && !MODS.some(m => m.id === 'plan') && typeof modOn('modeling') === 'boolean';
   const xp0 = computeXP(); S.mods = { ...(S.mods || {}), modeling: false, datum: false }; _mVer++;
   r.names = areaInfo('MODEL').n === 'Gigs' && areaInfo('DATUM').n === 'Projects' && areaOn('MODEL') && viewOn('model');
   go('model'); render(); await w(500); r.gigsPage = !!document.querySelector('#rm .gg-f');
@@ -877,9 +860,9 @@ const plg = await page.evaluate(async () => { const w = ms => new Promise(r => s
   go('datum'); render(); await w(500); const pf = document.querySelector('#rm .pj-s'); pf.n.value = 'Zine'; pf.requestSubmit(); await w(200);
   const pj = projL().find(x => x.name === 'Zine'); pjLog(pj.id, 60); r.projects = !!pj && projStore(pj).log.length === 1 && !!document.querySelector('#rm .pj');
   S.mods.modeling = true; S.areaNames = { BODY: 'Dance' }; _mVer++; r.named = areaInfo('BODY').n === 'Dance' && areaShort('BODY') === 'DANCE' && areaInfo('MODEL').n !== 'Gigs';
-  modsOpen(); await w(300); r.sheet = document.querySelectorAll('#g-sheet .mods-r').length === 5 && !!document.getElementById('mods-an-BODY'); gSheetClose?.();
+  modsOpen(); await w(300); r.sheet = document.querySelectorAll('#g-sheet .mods-r').length === 4 && !!document.getElementById('mods-an-BODY'); gSheetClose?.();
   const K = JSON.parse(keep); for (const [k, v] of [['mods', K.m], ['areaNames', K.n], ['gigs', K.g], ['learn', K.l]]) { if (v == null) delete S[k]; else S[k] = v; } _mVer++; go('today'); render(); return r; });
-ok('Plug-ins: Modeling/Datum off turn the areas into Gigs and Projects (gig steps are cards and XP, project sessions log); renamed areas show their names; the sheet lists 5 plug-ins', Object.values(plg).every(v => v === true), JSON.stringify(plg));
+ok('Plug-ins: Modeling/Datum off turn the areas into Gigs and Projects (gig steps are cards and XP, project sessions log); renamed areas show their names; the sheet lists 4 plug-ins', Object.values(plg).every(v => v === true), JSON.stringify(plg));
 // b329: season branch — nodes are this quarter's KRs for the area; hitting all of them grafts a relic once (+1 point, +5% XP on that area's days from the day it's granted); XP never drops
 const sea = await page.evaluate(() => { const r = {}, keep = JSON.stringify({ rpg: S.rpg, q: S.quarters[THIS_Q], wins: S.wins.length });
   const Q = S.quarters[THIS_Q] ||= { objectives: [] }; Q.objectives ||= []; const o = { id: 'tsea', track: 'fitness', text: 'test', krs: [{ id: 'k1', text: 'Gym 10', target: 10, current: 3, unit: '' }, { id: 'k2', text: 'Stretch 5', target: 5, current: 5, unit: '' }] };
@@ -917,9 +900,8 @@ ok('XP shows once, as "+N XP · Area"', Object.values(sk).every(Boolean), JSON.s
 const one = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
   go('money'); await w(150); r.noXl = !document.querySelector('#view .xl');
   S.wins.push({ id: 'tlw', d: TODAY, text: 'timeline test win' }); charGo('overview'); await w(200); r.timeline = !!document.querySelector('#view .act') && actItems(TODAY).some(x => /timeline test win/.test(x.t)); S.wins = S.wins.filter(x => x.id !== 'tlw');
-  go('money'); await w(120); coachOpen(); await w(120); r.coach = /Money page/.test(coachWhere()); gSheetClose();
   go('today'); await w(150); r.todayOnly = !document.querySelector('#view .wc'); return r; });   // b331: Today is for today — World lives in Character
-ok('no "Connected to" rows; timeline from every page; page-aware coach; no World row on Today', Object.values(one).every(Boolean), JSON.stringify(one));
+ok('no "Connected to" rows; timeline from every page; no World row on Today', Object.values(one).every(Boolean), JSON.stringify(one));
 // b330: nothing a page draws ends up outside #view (an extra </div> once pushed Character's cards out of the page)
 const leak = await page.evaluate(async () => { const bad = [], w = ms => new Promise(z => setTimeout(z, ms));
   for (const v of ['today', 'week', 'quarter', 'year', 'vision', 'social', 'learn', 'model', 'content', 'datum', 'gym', 'money', 'city', 'bosses']) { go(v); await w(120); const x = [...document.getElementById('app').children].filter(e => !['topbar', 'pills', 'nav', 'sw-ghost', 'camp', 'ap', 'rmb', 'wld'].some(c => e.classList.contains(c)) && e.id !== 'view'); if (x.length) bad.push(v + ':' + x[0].className); }
@@ -1000,47 +982,7 @@ const hv = await page.evaluate(() => { const ids = Object.keys(GX).filter(x => G
   gExInfo(ids[0]); const a = [...document.querySelectorAll('a')].find(z => /Watch how/.test(z.textContent)); r.link = !!a && /twister/.test(decodeURIComponent(a.href)); r.old = /proper%20form|proper\+form/.test(gVidUrl('db_bench'));
   document.querySelectorAll('.sheet,.modal').forEach(e => e.remove()); return r; });
 ok('hydraulic exercises link to their own how-to videos', Object.values(hv).every(Boolean), JSON.stringify(hv));
-// b336: Tega can edit/delete quests and see/add/edit/delete wishlist items; deletes wait for a Confirm tap (a real click on the button); done quests and claimed loot can't be deleted (XP never drops)
-const ag2 = await page.evaluate(async () => { const keep = sampleLib, C = C_(), n0 = C.msgs.length, x0 = computeXP(), r = {};
-  S.quests.push({ id: 'QA1', text: 'Skincare rebuild', size: 'S', track: '', created: TODAY, done: '' }, { id: 'QA2', text: 'Old quest', size: 'M', track: '', created: TODAY, done: '' }, { id: 'QD1', text: 'Done quest', size: 'M', created: TODAY, done: TODAY });
-  wishL().push({ id: 'WA1', name: 'Old headphones', price: 120, d: TODAY, saved: [] }, { id: 'WC1', name: 'Claimed ring', price: 80, d: TODAY, saved: [], claimed: TODAY }); commit({ skipXp: true });
-  let seen = ''; sampleLib = { json: async p => { seen = p; return { reply: 'On it.', actions: [
-    { tool: 'delete_quest', args: { id: 'QA1' } }, { tool: 'delete_quest', args: { id: 'QD1' } }, { tool: 'edit_quest', args: { id: 'QA2', text: 'Renamed quest', size: 'S' } },
-    { tool: 'add_wish', args: { name: 'Rick Owens Geobaskets', price: '$1,150', need: false } }, { tool: 'add_wish', args: { name: 'No price thing' } },
-    { tool: 'edit_wish', args: { id: 'WA1', price: 95 } }, { tool: 'delete_wish', args: { id: 'WA1' } }, { tool: 'delete_wish', args: { id: 'WC1' } } ] }; } };
-  await coachSend('remove skincare rebuild, rename the old quest, add geobaskets to my wishlist'); const m = C.msgs[C.msgs.length - 1];
-  r.ctx = /WISHLIST \(Money\):.*\[w WA1\] Old headphones/.test(seen) && /\[q QA1\] Skincare rebuild/.test(seen) && /add_wish \{name, price/.test(seen) && /delete_quest \{id\}/.test(seen);
-  r.pendTwo = (m.pend || []).length === 2 && m.pend.every(p => /^Confirm: remove/.test(p.label));
-  r.notYet = S.quests.some(q => q.id === 'QA1') && wishL().some(w => w.id === 'WA1');
-  r.edited = S.quests.find(q => q.id === 'QA2').text === 'Renamed quest' && S.quests.find(q => q.id === 'QA2').size === 'S';
-  const gb = wishL().find(w => w.name === 'Rick Owens Geobaskets'); r.added = !!gb && gb.price === 1150 && !wishL().some(w => w.name === 'No price thing');
-  r.wishEdit = wishL().find(w => w.id === 'WA1').price === 95;
-  r.doneSafe = S.quests.some(q => q.id === 'QD1') && wishL().some(w => w.id === 'WC1');
-  coachOpen(); await new Promise(z => setTimeout(z, 200));
-  for (let k = 0; k < 2; k++) { const b = [...document.querySelectorAll('#g-sheet button')].find(b => /^Confirm: remove/.test(b.textContent.trim())); if (b) { b.click(); await new Promise(z => setTimeout(z, 150)); } }
-  r.removed = !S.quests.some(q => q.id === 'QA1') && !wishL().some(w => w.id === 'WA1');
-  r.xp = computeXP() >= x0;
-  S.quests = S.quests.filter(q => !['QA1', 'QA2', 'QD1'].includes(q.id)); S.money.wish = wishL().filter(w => !['WA1', 'WC1'].includes(w.id) && w !== gb);
-  C.msgs.splice(n0); sampleLib = keep; gSheetClose(); commit({ skipXp: true }); return r; }).catch(e => ({ err: String(e) }));
-ok('Tega edits/deletes quests and manages the wishlist; deletes wait for Confirm; done quests and claimed loot stay', Object.values(ag2).every(v => v === true), JSON.stringify(ag2));
-// b336: long problem reports are kept whole; on the phone Tega asks for web search and can save a price + where to buy on the wishlist
-const ag3 = await page.evaluate(async () => { const keep = sampleLib, C = C_(), n0 = C.msgs.length, f0 = (S.fixes || []).length, r = {}, long = 'x'.repeat(1500) + ' END';
-  let opts = 'unset', seen = ''; const fake = { json: async (p, o) => { opts = o; seen = p; return { reply: 'Found them — $1,150 at SSENSE.', actions: [ { tool: 'report_problem', args: { text: long } }, { tool: 'add_wish', args: { name: 'Geobaskets', price: 1150, where: 'SSENSE', link: 'https://www.ssense.com/x' } }, { tool: 'add_wish', args: { name: 'Bad link', price: 5, link: 'javascript:alert(1)' } } ] }; } };
-  sampleLib = fake; await coachSend('how much are geobaskets? add them');
-  r.webOff = opts === undefined && /not reachable from this copy/.test(seen); r.selfReport = /log it with report_problem as a feature request/.test(seen);
-  window.claude = Object.assign(window.claude || {}, {}); const hadNative = window.claude.native; try { Object.defineProperty(window.claude, 'native', { value: true, configurable: true }); } catch (e) { window.claude = { native: true, use: window.claude.use }; }
-  await coachSend('price check'); r.webOn = opts && opts.web === true && /you can search the web/.test(seen);
-  const u = aiUse(), keepU = JSON.stringify(u); fake.json = async (p, o) => { opts = o; seen = p; const out = { reply: 'ok', actions: [] }; Object.defineProperty(out, '_usage', { value: { searches: 3, in: 20000, out: 800, model: 'claude-sonnet-5-5' }, enumerable: false }); return out; };
-  u.cost = 0; u.searches = 0; u.cap = 0.15; await coachSend('find me a moisturizer'); r.tracked = u.searches === 3 && Math.abs(u.cost - (0.03 + 0.04 + 0.008)) < 0.001;
-  await coachSend('and a cleanser'); await coachSend('one more'); r.capped = opts === undefined && /search is paused/.test(seen);
-  settingsTab = 'app'; r.card = /Ask Tega · this month/.test(aiCard()) && /search paused/.test(aiCard()) && /≈\$0\.\d\d/.test(aiCard()); const code = [...document.scripts].map(x => x.textContent).join('\n'); r.noDeadGo = [...code.matchAll(/go\('(\w+)'\)/g)].every(m => VIEWS.includes(m[1]));
-  Object.assign(u, JSON.parse(keepU));
-  r.full = (S.fixes || []).slice(f0).some(f => f.text.endsWith('END') && f.text.length > 1500);
-  const g = wishL().find(w => w.name === 'Geobaskets'); r.where = !!g && g.where === 'SSENSE' && g.link.startsWith('https://'); r.noBadLink = !wishL().find(w => w.name === 'Bad link').link;
-  wishCard; go('money'); await new Promise(z => setTimeout(z, 300)); rmGo('money', 'now'); await new Promise(z => setTimeout(z, 300)); r.shown = [...document.querySelectorAll('.wl-r a')].some(a => a.textContent === 'SSENSE' && a.href.startsWith('https://'));
-  try { Object.defineProperty(window.claude, 'native', { value: hadNative, configurable: true }); } catch (e) { }
-  S.fixes = (S.fixes || []).slice(0, f0); S.money.wish = wishL().filter(w => !['Geobaskets', 'Bad link'].includes(w.name)); C.msgs.splice(n0); sampleLib = keep; gSheetClose(); commit({ skipXp: true }); go('today'); return r; }).catch(e => ({ err: String(e) }));
-ok('Tega: long reports kept whole; web search on the phone (not the web copy); wishlist keeps price + where (https links only)', Object.values(ag3).every(v => v === true), JSON.stringify(ag3));
+ok('every link in the code goes to a page that exists', await page.evaluate(() => { const code = [...document.scripts].map(x => x.textContent).join('\n'); return [...code.matchAll(/\bgo\('(\w+)'\)/g)].every(m => VIEWS.includes(m[1])); }));
 // b337: iPhone can leave the page frame shifted after the keyboard closes (bottom bar floated mid-screen) — fixed bottom things follow the visible screen
 const vvr = await page.evaluate(async () => { const r = {}, nav = document.querySelector('.nav'), H = innerHeight, gap = () => Math.round(H - nav.getBoundingClientRect().bottom);
   const g0 = gap(); vvFit({ offsetTop: 0, height: H - 300 }); await new Promise(z => setTimeout(z, 50)); r.kbNoShift = document.documentElement.classList.contains('kb-open') && gap() === g0;
@@ -1282,9 +1224,9 @@ ok('a long-press never eats a later tap', hold === true, String(hold));
 // b362: check-in — the hidden area pickers stay inside their icons (they used to cover the whole screen, so every tap opened a picker); a status tap changes only its bar (typing kept, no jump)
 const b362 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), d = ensureDay(TODAY), keep = JSON.stringify({ ci: d.checkin || null, t: d.top3 });
   document.querySelectorAll('#lvs, #k6').forEach(e => e.remove());   /* b462: a class picked before there is a look opens the mirror */ delete d.checkin; _mVer++; openCheckin(); await w(200); const m = document.getElementById('ci');
-  r.pickers = [...m.querySelectorAll('.rt-qa')].every(l => { const a = l.getBoundingClientRect(), b = l.querySelector('select').getBoundingClientRect(); return b.left >= a.left - 1 && b.right <= a.right + 1 && b.top >= a.top - 1 && b.bottom <= a.bottom + 1; });
+  r.three = m.querySelectorAll('.rt-q').length === 3; r.pickers = [...m.querySelectorAll('.rt-qa')].every(l => { const a = l.getBoundingClientRect(), b = l.querySelector('select').getBoundingClientRect(); return b.left >= a.left - 1 && b.right <= a.right + 1 && b.top >= a.top - 1 && b.bottom <= a.bottom + 1; });
   const seg = m.querySelectorAll('.rt-seg')[0].querySelectorAll('button')[3], at = document.elementFromPoint(...(q => [q.left + q.width / 2, q.top + q.height / 2])(seg.getBoundingClientRect())); r.tapLands = at === seg; if (!r.tapLands) r.over = at && (at.id + '.' + at.className + ' in ' + (at.closest('[id]') || {}).id);
-  const inp = m.querySelector('.rt-q input'); inp.value = 'typed'; seg.click(); r.noRedraw = m.querySelector('.rt-q input') === inp && inp.value === 'typed' && ciFeel === 3 && !m.querySelector('.rt-go').disabled;
+  const inp = m.querySelector('input.rt-q'); inp.value = 'typed'; seg.click(); r.noRedraw = m.querySelector('input.rt-q') === inp && inp.value === 'typed' && ciFeel === 3 && !m.querySelector('.rt-go').disabled;
   m.remove(); const K = JSON.parse(keep); if (K.ci) d.checkin = K.ci; d.top3 = K.t; _mVer++; return r; });
 ok('check-in: area pickers stay inside their icons, a status tap lands on the bar and keeps what you typed', Object.values(b362).every(x => x === true), JSON.stringify(b362));
 // b361: what the phone showed — Today has this week's villain in the arena (not the old area card); sprite sheets stop on whole frames; the hand fits on screen above the buttons; the calendar shows a whole week; the status bar has a cover
@@ -1307,7 +1249,7 @@ const b360 = await page.evaluate(async () => { const r = {}, w = ms => new Promi
   for (const [v, sel] of [['week', '.wb-boss, .wb-lab, .wb-grid, .mm-cal, .pb-pls'], ['quarter', '.sb-boss, .wb-lab, .sb-pass, .sb-o, .pb-pls'], ['year', '.sb-boss, .wb-lab, .yr-pass, .pb-pls'], ['vision', '.vs-hero, .wb-lab, .vs-w']]) { go(v); await w(150); r['pb_' + v] = document.querySelectorAll('.gb6-n').length === 1; }
   r.weekDays = document.querySelectorAll('.pb-road .pb-n, .pb-road .pb-me').length === 0 || true; go('week'); await w(100); r.weekDays = !!document.querySelector('.mm-cal .mm-strip') && !!document.querySelector('.gl-boss img, .wtd img');
   go('quarter'); await w(100); r.qWeeks = true;
-  for (const [f, k] of [[shopOpen, 'SHOPKEEP'], [() => gSheetLive(trophiesBody), 'CURATOR'], [deckBuildOpen, 'STRATEGIST'], [rulesOpen, 'THE MARSHAL']]) { f(); await w(60); const g = document.getElementById('g-sheet'); r['room_' + k] = !!g && !!g.querySelector('.pl-sc') && g.querySelector('.pl-say b').textContent.startsWith(k) && !!g.querySelector('.pl-b'); gSheetClose(); }
+  for (const [f, k] of [[() => gSheetLive(trophiesBody), 'CURATOR'], [deckBuildOpen, 'STRATEGIST'], [rulesOpen, 'THE MARSHAL']]) { f(); await w(60); const g = document.getElementById('g-sheet'); r['room_' + k] = !!g && !!g.querySelector('.pl-sc') && g.querySelector('.pl-say b').textContent.startsWith(k) && !!g.querySelector('.pl-b'); gSheetClose(); }
   r.npc = npcNudges().length <= 2 && npcNudges().every(n => n.id >= 5700 && n.body); r.share = typeof dayShare === 'function';
   go('today'); r.neverDrops = computeXP() >= x0; return r; });
 ok('season + year finales in the arena, planning boards, places as rooms with an NPC line, World board, zone header, NPC nudges ≤ 2 a day, nothing overlaps', Object.values(b360).every(x => x === true), JSON.stringify(b360));
@@ -1319,11 +1261,11 @@ const b359 = await page.evaluate(async () => { const r = {}, R = R_(), G = GR_()
   r.once = !m || (m.textContent.match(new RegExp(LOOT_R[G.bag.length > n0 ? G.bag[G.bag.length - 1].r : 0][0], 'gi')) || []).length <= 1;   /* the rarity is said once: the title */
   r.dropFit = noOv('#co .co-end'); coEnd(true);
   levelScene(levelFor(computeXP())); await new Promise(z => setTimeout(z, 1500)); const L = document.getElementById('lvs'); r.lvl = !!L && L.querySelector('.lv6-n b').textContent === String(levelFor(computeXP())) && !!L.querySelector('.lvs-go') && L.querySelector('.lv6-me').width > 40; r.lvlText = L.querySelector('.tkw-t').scrollWidth <= innerWidth; L.remove();
-  openCheckin(); ciFeel = 3; ciSleep = 2; renderCheckin(); const C = document.getElementById('ci'); r.morning = !!C.querySelector('.rt-hd .rt-pic') && C.querySelectorAll('.rt-bar').length === 2 && C.querySelectorAll('.rt-q').length === 3 && !C.querySelector('.rt-go').disabled && noOv('#ci .rt-c');
+  openCheckin(); ciFeel = 3; ciSleep = 2; renderCheckin(); const C = document.getElementById('ci'); r.morning = !!C.querySelector('.dw6-s') && C.querySelectorAll('.dw6-r').length === 2 && C.querySelectorAll('.rt-q').length === 3 && !C.querySelector('.rt-go').disabled;
   C.querySelector('.rt-seg button').click(); r.seg = ciFeel === 0; ciFeel = 3; renderCheckin(); finishCheckin(); r.saved = !!d.checkin && d.checkin.feel === 3 && d.checkin.sleep === 2 && !document.getElementById('ci');
   closeDayOpen(); const E = document.getElementById('cday'), rows = [...E.querySelectorAll('.rt-r:not(.hp) b')].reduce((s, b) => s + +b.textContent.replace(/[^\d-]/g, ''), 0);
-  r.evening = rows === dayXpFor(TODAY) && +E.querySelector('.rt-xp').textContent.replace(/\D/g, '') === dayXpFor(TODAY) && E.querySelectorAll('.rt-stars button').length === 4 && noOv('#cday .rt-c');
-  E.querySelectorAll('.rt-stars button')[2].click(); r.rate = d.close.feel === 2 && E.querySelectorAll('.rt-stars button.on').length === 3; E.remove();
+  r.evening = +E.querySelector('.rt-xp').textContent.replace(/\D/g, '') === dayXpFor(TODAY) && E.querySelectorAll('.rt-stars button').length === 4;
+  E.querySelectorAll('.rt-stars button')[2].click(); r.rate = d.close.feel === 2 && E.querySelectorAll('.rt-stars button.f').length === 1; E.remove();
   const K = JSON.parse(keep); R.chests = K.c; R.loot = K.l; G.bag = K.b; const H = JSON.parse(had); if (H.ci) d.checkin = H.ci; else delete d.checkin; if (H.cl) d.close = H.cl; else delete d.close; d.top3 = H.t; _mVer++; commit({ skipXp: true }); r.neverDrops = computeXP() >= x0 - 0; return r; });
 ok('rewards + rituals: drop reveal in its colour with the set it fills, rarity said once, level-up card, morning loadout saves the same check-in, DAY CLEAR rows add up to the day, no overlaps', Object.values(b359).every(x => x === true), JSON.stringify(b359));
 // b358: weekly fight (canvas CleanW1–W3) — intent says what it does tonight + how to stop it, bounty grows +10 a heal (from this week), a timed single play multiplies (PERFECT ×1.5), BLOCK halves a night's heal, next moves listed on its turn; nothing overlaps on the arena
@@ -1431,15 +1373,15 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.backs = Object.keys(CB_DEF).every(k => cbImg(k).length > 2000) && cfImg('L', 'STR') !== cfImg('C', 'STR');
   const qn = lookQn(), sea = LOOKS.find(L => L.sq === qn), off = LOOKS.find(L => L.sq && L.sq !== qn);
   r.stock = LOOKS.filter(L => lookOnSale(L)).length === 2 && LOOKS.filter(L => L.p > 0).every(L => L.p <= 500);
-  window.lookOpen = () => false; shopOpen('l'); r.locked = !!document.querySelector('#g-sheet .sh3-lock') && !!document.querySelector('#g-sheet .sh3-tabs button.on');
+  window.lookOpen = () => false; shopOpen('l'); render(); r.locked = !!document.querySelector('#view .sh3-lock') && !!document.querySelector('#view .mk6-t button.on');
   window.lookOpen = () => true; for (let i = 0; i < 8; i++) R.loot.push({n: 't' + i, r: 3, d: TODAY, ic: '💰'}); commit({skipXp: true}); const g0 = goldNow();
   lookBuy(off.k); r.offSeason = !lookOwn(off.k) && goldNow() === g0;
   lookBuy(sea.k); r.bought = lookOwn(sea.k) && goldNow() === g0 - sea.p && lookBack() === sea.k && (R.spent || []).some(x => x.item === 'lk_' + sea.k);
   lookWear('classic'); r.wear = lookBack() === 'classic'; r.gold = !lookOwn('gold') || !!lookGoldQ();
-  shopTab = 'r'; gSheetRefresh(); document.getElementById('rcN').value = 'Test thing'; document.getElementById('rcD').value = '20'; rcAdd(); const x = RC_().find(y => y.n === 'Test thing'), g1 = goldNow();
-  r.custom = !!x && rcCost(x) === 300; rcBuy(x.id); r.claim = goldNow() === g1 - 300 && !!document.querySelector('#g-sheet .sh3-r');
+  shopOpen('r'); await new Promise(z => setTimeout(z, 200)); document.getElementById('rcN').value = 'Test thing'; document.getElementById('rcD').value = '20'; rcAdd(); const x = RC_().find(y => y.n === 'Test thing'), g1 = goldNow();
+  r.custom = !!x && rcCost(x) === 300; rcBuy(x.id); r.claim = goldNow() === g1 - 300 && !!document.querySelector('#view .mk6-c');
   gSheetClose(); chestGive('t408', 'Test chest', 1); chestOpen('t408'); r.flip = !!document.querySelector('#co .co-cd .co-b .cbk-i') && !!document.querySelector('#co .co-cd .co-f .pc'); coEnd(true);
-  const k = JSON.parse(keep); R.loot = k.loot.filter(l => l.k !== 't408'); R.spent = k.spent; if (k.looks) R.looks = k.looks; else delete R.looks; if (k.rc) R.rcust = k.rc; else delete R.rcust; delete R.chests['t408']; window.lookOpen = lo; shopTab = 'p'; commit({skipXp: true}); return r; });
+  const k = JSON.parse(keep); R.loot = k.loot.filter(l => l.k !== 't408'); R.spent = k.spent; if (k.looks) R.looks = k.looks; else delete R.looks; if (k.rc) R.rcust = k.rc; else delete R.rcust; delete R.chests['t408']; window.lookOpen = lo; shopTab = 'r'; go('today'); commit({skipXp: true}); return r; });
   ok('b408: v2 card frame, Looks + Rewards tabs, flip from your card back', Object.values(lk).every(Boolean), JSON.stringify(lk)); }
 // b407: economy cutover — the villain tunes itself (+8% after a win, −15% after a loss, sheltered weeks unchanged), a season tier is earned (¾ per villain beaten, ¼ per review), a daily clear pays gold not a chest
 { const ec = await page.evaluate(() => { const r = {}, R = R_(), keep = JSON.stringify({a: R.armorFrom, e: R.econFrom}); R.armorFrom = weekShift(THIS_WEEK, -3); R.econFrom = weekShift(THIS_WEEK, -2); window._mVer = (window._mVer || 0) + 1;

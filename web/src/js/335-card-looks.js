@@ -4,7 +4,7 @@
    Inside: class-coloured panel, name bar, art window, type line, parchment rules box. No icons inside the card. */
 window.CF_CLS={STR:'#e8434f',DEX:'#f08a2c',INT:'#3f7cf0',CHA:'#e04fb8',WIS:'#8a5cf0',LUCK:'#2fb96a',X:'#8a8098'};
 window.CF_NAME={STR:'STRENGTH',DEX:'DEXTERITY',INT:'INTELLECT',CHA:'CHARISMA',WIS:'WISDOM',LUCK:'FORTUNE',X:'ARMOR'};
-const CF_RN={C:'COMMON',R:'RARE',E:'EPIC',L:'LEGENDARY'};
+
 const CF_MT={C:['#d4d7de','#a7acb7','#7b808c','#4f535d','#2c2f36'],R:['#ffffff','#d8eefa','#93c6e2','#4b87aa','#1c3c52'],E:['#fbeaff','#dcaaf8','#a86ce2','#6a32a8','#2e1050'],L:['#fffbe0','#ffe27a','#f2b63a','#a8701a','#4a2c04']};
 function cfRR(x,y,w,h,o){ o=o||[3,2,1]; const n=o.length; let d=`M${x} ${y+n}`; for (let k=n-1;k>=0;k--) d+=`H${x+o[k]}V${y+k}`; d+=`H${x+w-o[0]}`; for (let k=0;k<n;k++) d+=`V${y+k+1}H${x+w-(o[k+1]||0)}`;
   d+=`V${y+h-n}`; for (let k=n-1;k>=0;k--) d+=`H${x+w-o[k]}V${y+h-k}`; d+=`H${x+o[0]}`; for (let k=0;k<n;k++) d+=`V${y+h-k-1}H${x+(o[k+1]||0)}`; return d+'Z'; }

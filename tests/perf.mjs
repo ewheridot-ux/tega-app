@@ -240,18 +240,6 @@ if (canTouch) { const r = await page.evaluate(async () => {
   ok('start: the avatar-style library is not loaded (your pixel avatar doesn\'t need it)', r.noDiceBear);
 }
 
-if (ENGINE === 'chromium') { // b335: a real finger drag inside Ask Tega scrolls the chat up; it must not drag the sheet closed (same rule for any sheet with its own scroller)
-  await page.evaluate(() => { try { evoSnooze = true; closeEvo(); } catch (e) { } document.querySelectorAll('.modal').forEach(e => e.remove()); const C = C_(), keep = C.msgs.slice(); window.__coKeep = keep; C.msgs = []; for (let i = 0; i < 24; i++) C.msgs.push({ r: i % 2 ? 'a' : 'u', t: 'Message ' + i + ' with enough words to wrap onto a second line on a phone.' }); coachOpen(); });
-  await page.waitForTimeout(500);
-  const cdp = await page.context().newCDPSession(page), box = await page.locator('#co-list').boundingBox(), x = Math.round(box.x + box.width / 2), y = Math.round(box.y + 40);
-  const st0 = await page.evaluate(() => document.getElementById('co-list').scrollTop);
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); for (let i = 1; i <= 12; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + 200 * i / 12 }] }); await page.waitForTimeout(16); } await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(500);
-  const co = await page.evaluate(() => { const l = document.getElementById('co-list'); return { open: !!l, st: l ? l.scrollTop : -1 }; });
-  ok('Ask Tega: finger drag scrolls the chat up, sheet stays open', co.open && co.st < st0 - 50, JSON.stringify({ st0, ...co }));
-  await page.evaluate(() => { if (!document.getElementById('co-list')) coachOpen(); document.getElementById('co-list').scrollTop = 0; }); await page.waitForTimeout(300);
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); for (let i = 1; i <= 12; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + 220 * i / 12 }] }); await page.waitForTimeout(16); } await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(500);
-  ok('Ask Tega: at the top of the chat, pulling down still closes the sheet', await page.evaluate(() => !document.getElementById('co-list')));
-  await page.evaluate(() => { C_().msgs = window.__coKeep || []; }); }
 if (ENGINE === 'chromium') { // b335: finger pass — every page (and its tabs) and every sheet: a real finger drag scrolls whatever is under it, both ways, and never drags a sheet closed
   const cdp2 = await page.context().newCDPSession(page);
   const finger = async (x, y, dy) => { await cdp2.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); for (let i = 1; i <= 10; i++) { await cdp2.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + dy * i / 10 }] }); await page.waitForTimeout(16); } await cdp2.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(350); };

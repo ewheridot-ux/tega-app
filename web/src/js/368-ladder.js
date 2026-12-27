@@ -14,7 +14,7 @@ function ldUps(lv,at){ return lv==='q'?ldKRs((S.years||{})[at.slice(0,4)]).map((
 function ldUp(lv,at,k){ return k.up?ldUps(lv,at).find(u=>u.id===k.up)||null:null; }
 /* a link nobody made yet: the one above that talks about the same thing, or the only one in that area */
 function ldAuto(){ let on=0; try { const go1=(lv,at,L)=>{ for (const {k,o} of L){ if (k.up||k.upOff) continue; const U=ldUps(lv,at).filter(u=>!u.ok), same=U.filter(u=>u.track===o.track), R=U.map(u=>({u,s:ldLike(k.text,u.t)*2+(u.track===o.track?1:0)})).sort((a,b)=>b.s-a.s)[0]; const u=R&&R.s>=3?R.u:same.length===1?same[0]:null; if (u){ k.up=u.id; on++; } } }; go1('q',THIS_Q,ldKRs((S.quarters||{})[THIS_Q])); go1('y',THIS_Y,ldKRs((S.years||{})[THIS_Y])); } catch(e){ console.warn('ladder',e); } return on; }
-const ldUnit=k=>(k.unit||'')+'|'+(String(k.text||'').toLowerCase().match(/\d[\d,.]*\s*k?\s+([a-z]{3,})/)||[])[1];
+
 function ldKids(id){ const o=[]; for (const [q,Q] of Object.entries(S.quarters||{})) for (const x of ldKRs(Q)) if (x.k.up===id) o.push({...x,q}); return o; }
 /* same thing counted at both levels: the year is at least the sum of its seasons. It only ever goes up */
 function ldFeed(){ let on=0; try { for (const {k} of ldKRs((S.years||{})[THIS_Y])){ if (k.src||krDataKey(k)||+k.target<=1) continue; const C=ldKids(k.id).filter(c=>c.q.startsWith(THIS_Y)&&+c.k.target>1&&(k.unit||'')===(c.k.unit||'')&&ldLike(c.k.text,k.text)>0); if (!C.length) continue; const n=C.reduce((a,c)=>a+Math.min(+c.k.target,+c.k.current||0),0); if (n>(+k.current||0)){ k.current=n; on++; } } } catch(e){} return on; }

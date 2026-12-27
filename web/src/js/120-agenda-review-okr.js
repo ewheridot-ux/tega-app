@@ -236,7 +236,7 @@ function cerVilOpts(R){ const P=weekShift(R,1), m=weekMonday(P), out=[];
   out.sort((a,b)=>a.r-b.r); let B=null; try { B=wkBoss(R); } catch(e){}
   if (B && !B.none && !B.dead){ const i=out.findIndex(x=>x.k===B.st); if (i>0) out.unshift(out.splice(i,1)[0]); if (i>=0) out[0].back=1; }
   return out.map((x,i)=>({...x, tier:i===0?'hard':i<3?'mid':'easy'})); }
-function cerChip(L,cls){ return `<i class="${cls||''}">${L}</i>`; }
+
 function cerCard(text,track,r,extra=''){ const a=(PXW['cart_'+(T3_ART[track]||'main')]||{}).src||'', n=(TRACKS.find(t=>t.key===track)||{}).name||track||'';
   return `<div class="wb-c tc r-${r} ${pxc('card2_'+r)}"><i class="tc-cb" aria-hidden="true"></i><span class="tc-n">${esc(String(n).toUpperCase())}</span><span class="tc-a">${a?`<img src="${a}" alt="">`:''}</span><span class="tc-x"><span>${esc(text)}</span></span>${extra}</div>`; }
 /* b394: lose the week, keep the lesson — an insight card from what your log shows about where it won; ×2 against it next time */

@@ -81,7 +81,7 @@ function wkAutoLink2(){ const R=[[/bench day (mon|tue|wed|thu|fri|sat|sun)/i,m=>
   for (const i of L){ if (i.src || i.srcTried) continue; i.srcTried=1; for (const [re,src,n] of R){ const m=re.exec(i.text||''); if (!m) continue; i.src=src(m); i.target=n(m); break; } } }
 // ONE SOURCE OF TRUTH: every count in the app (skill trees, goals, recaps, week view, bosses, stats) asks fact() — never re-derives it
 function fact(key, a='0000-01-01', b=TODAY){ return rpgC('f:'+key+a+b,()=>{ const F=ksrcAll().find(x=>x[1]===key); if(!F) return 0; try { return +F[5](a,b)||0; } catch(e){ return 0; } }); }
-const isPastDay = k => k<=TODAY;
+
 function ksrcAll(){ const hab=(S.habits||[]).filter(h=>h.id!=='gym').map(h=>['Habits','habit:'+h.id,`${h.name} (days)`,h.icon,'',(a,b)=>dCount(a,b,d=>d.habits?.[h.id])]);
   const subs=((S.learn||{}).subjects||[]).filter(x=>x.kind==='custom').map(x=>['Learning','learn:'+x.id,`${x.name} lessons done`,x.icon||'✦','',(a,b)=>(x.lessons||[]).filter(l=>l.done&&l.done>=a&&l.done<=b).length]);
   for (const x of ((S.learn||{}).subjects||[]).filter(x=>x.kind==='project'&&x.link!=='hustle')) subs.push(['Learning','proj:'+x.id,`${x.name} hours`,x.icon||'🛠️','h',(a,b)=>Math.round((x.log||[]).filter(l=>l.d>=a&&l.d<=b).reduce((s,l)=>s+(+l.mins||0),0)/6)/10]);   // b317
@@ -144,16 +144,6 @@ function wkSide(w,i){ if (!i.src) return ''; const n=(week(w).prog||{})[i.id] ??
 const ARANK=['E','D','C','B','A','S'], ARCOL={E:'#8b93a7',D:'#5aa0ff',C:'#36d1a0',B:'#f5c542',A:'#ff8a3d',S:'#ff4fd8'};
 const aRank = sc => ARANK[sc>=1050?5:sc>=850?4:sc>=650?3:sc>=450?2:sc>=250?1:0];
 const aMRank = v => ARANK[v>=160?5:v>=130?4:v>=100?3:v>=70?2:v>=40?1:0];
-const aNextAt = sc => [250,450,650,850,1050].find(t=>sc<t)||null;
-function aStats(){ const g=G_(), su=g.setup, since=addDays(TODAY,-27), L=g.sessions.filter(s=>s.d>=since&&s.d<=TODAY);
-  const sc=gScore(), days=new Set(L.map(s=>s.d)).size, cons=Math.min(1,days/Math.max(1,(su.days||3)*4));
-  const hard=L.reduce((a,s)=>a+s.ex.reduce((b,e)=>b+(gLift(e.x)?e.sets.filter(z=>z.t!=='w').length:0),0),0)/4;
-  const mob=L.reduce((a,s)=>a+s.ex.reduce((b,e)=>{ const k=GX[e.x]?.k; return b+(k==='cardio'?e.sets.reduce((c,z)=>c+(+z.r||0),0):k==='stretch'?e.sets.reduce((c,z)=>c+(+z.r||0),0)/60:0); },0),0);
-  const ym=(S.yoga?.log||[]).filter(x=>x.d>=since).reduce((a,x)=>a+(+x.mins||0),0);
-  const R=Object.values(gFatigue()).map(x=>x.pct), rec=R.length?R.reduce((a,b)=>a+b,0)/R.length:100;
-  const sl=[...Array(7)].map((_,i)=>S.days[addDays(TODAY,-i)]?.checkin?.sleep).filter(v=>v!=null), slp=sl.length?sl.reduce((a,b)=>a+b,0)/sl.length/4:.6;
-  return { STR:Math.min(99,Math.round(sc/12)), VIT:Math.min(99,Math.round(60*cons+40*Math.min(1,hard/Math.max(1,(su.days||3)*15)))), AGI:Math.min(99,Math.round((mob+ym)/1.6)), REC:Math.min(99,Math.round(rec*.7+slp*100*.3)), sc, rank:aRank(sc) }; }
-const ASTAT=[['STR','Strength','strength score'],['VIT','Vitality','showing up + weekly sets'],['AGI','Agility','cardio, stretch + night yoga minutes, last 4 weeks'],['REC','Recovery','muscle recovery + your sleep']];
 
 /* ---------- daily quest + penalty ---------- */
 function aQday(k){ const g=G_(); g.q ||= {}; return g.q[k] ||= {done:{}}; }
@@ -173,7 +163,7 @@ function aQuest(k){ k=k||TODAY; const g=G_(), Q=aQday(k), su=g.setup, sess=g.ses
   for (const x of L){ x.ok=!!(x.auto||Q.done[x.k]); }
   return {L, Q, all:L.every(x=>x.ok), n:L.filter(x=>x.ok).length}; }
 function aPenalty(){ const y=addDays(TODAY,-1), g=G_(), Q=(g.q||{})[y]; if (!Q || !Q.due) return false; return !g.sessions.some(s=>s.d===y); }
-function aQTick(k){ const Q=aQday(TODAY); Q.done[k]=!Q.done[k]; const x0=computeXP(); commit({skipXp:true}); if (document.querySelector('#g-sheet .a-sys')) aSysSheet(); const q=aQuest(); if (q.all && !Q.cleared){ Q.cleared=1; commit({skipXp:true}); aSys('DAILY QUEST COMPLETE',`+${computeXP()-x0} XP · the System approves.`); } }
+
 function aQuestXP(){ const g=S.gym; if(!g||!g.q) return 0; let x=0; for (const [k,Q] of Object.entries(g.q)){ const n=Object.values(Q.done||{}).filter(Boolean).length; x+=n*5+(Q.cleared?20:0); } return x; }
 
 /* ---------- monthly boss: The Iron Warden (volume = damage, records = crits) ---------- */
@@ -182,22 +172,9 @@ function aBoss(){ const g=G_(), m=TODAY.slice(0,7), prevM=[1,2].map(i=>{ const d
   const max=Math.max(20000, Math.round((past.length?past.reduce((a,b)=>a+b,0)/past.length:20000)*1.1/1000)*1000);
   const S_=g.sessions.filter(s=>s.d.slice(0,7)===m).sort((a,b)=>a.d.localeCompare(b.d)), hits=S_.map(s=>({d:s.d, dmg:Math.round(gVol(s)+(s.prs||[]).length*max*.05), crit:(s.prs||[]).length, sid:s.id}));
   const dealt=hits.reduce((a,h)=>a+h.dmg,0); return {max, hp:Math.max(0,max-dealt), dealt, hits, dead:dealt>=max, m}; }
-function aBossBar(B){ const pct=Math.max(0,B.hp/B.max); return `<div class="a-boss" role="button" tabindex="0" onclick="bossOpen()" style="cursor:pointer"><div class="row between"><b>🗿 The Iron Warden</b><span class="a-dim">${B.dead?'DEFEATED':MON3[+B.m.slice(5)-1]+' gate'}</span></div><div class="a-hp"><i style="width:${Math.round(pct*100)}%"></i></div><div class="row between a-dim"><span>${Math.round(gShowW(B.hp)).toLocaleString()} / ${Math.round(gShowW(B.max)).toLocaleString()} ${gU()} HP</span><span>with the bosses ›</span></div></div>`; }
+
 
 /* ---------- system window on the Workout tab ---------- */
-function aSysCard(){ try { const st=aStats(), q=aQuest(), B=aBoss(), g=G_(); aRankCheck(st);
-  return `<div class="a-sys sec"><div class="a-hd"><span>◆ SYSTEM</span><button class="a-rank" style="--rc:${ARCOL[st.rank]}" onclick="aPotential()" aria-label="Rank ${st.rank}, see your potential">${st.rank}<small>RANK</small></button></div>
-    <div class="a-stats">${ASTAT.map(([k,n,h])=>`<button onclick="aStatInfo('${k}')"><small>${k}</small><b class="num">${st[k]}</b><i><u style="width:${st[k]}%"></u></i></button>`).join('')}</div>
-    <div class="a-q"><div class="row between"><b>DAILY QUEST</b><span class="a-dim">${q.n}/${q.L.length}${q.all?' · CLEARED':''}</span></div>
-      ${q.L.map(x=>`<button class="a-qr ${x.ok?'on':''} ${x.pen?'pen':''}" ${x.auto?'disabled':''} onclick="aQTick('${x.k}')"><span>${x.ok?'■':'□'}</span>${esc(x.t)}${x.auto?'<em>auto</em>':''}</button>`).join('')}
-      </div>
-    ${aBossBar(B)}</div>`; } catch(e){ console.warn('arise',e); return ''; } }
-function aStatInfo(k){ const st=aStats(), m=ASTAT.find(x=>x[0]===k); gSheet(`<div class="a-sys" style="margin:0"><div class="a-hd"><span>◆ ${m[1].toUpperCase()}</span></div><div class="a-big num">${st[k]}</div><div class="a-dim" style="font-size:13px">From ${m[2]}.</div>
-  <div class="a-dim" style="margin-top:10px;font-size:13px">${k==='STR'?`Strength score ${st.sc}. Rank ${st.rank}${aNextAt(st.sc)?` · ${aNextAt(st.sc)-st.sc} to ${ARANK[ARANK.indexOf(st.rank)+1]}`:' · max rank'}`:k==='VIT'?'Hit your days per week and keep ~15 hard sets per workout.':k==='AGI'?'Add cardio or stretches to workouts. A 20-min walk on rest days counts.':'Train fresh muscles and log sleep in your check-in.'}</div></div>`); }
-function aRankCheck(st){ const g=G_(); if (!g.sessions.length) return; if (!g.rank){ g.rank=st.rank; return; } if (ARANK.indexOf(st.rank)>ARANK.indexOf(g.rank)){ g.rank=st.rank; setTimeout(()=>{ commit({skipXp:true}); aSys('RANK UP',`You are now ${st.rank}-Rank.`,st.rank); confetti(); },300); } }
-function aSys(title, body, big){ document.getElementById('a-pop')?.remove(); const m=document.createElement('div'); m.id='a-pop'; m.className='a-pop'; m.onclick=()=>m.remove();
-  m.innerHTML=`<div class="a-sys a-popw"><div class="a-hd"><span>◆ SYSTEM NOTICE</span></div>${big?`<div class="a-big" style="color:${ARCOL[big]}">${big}</div>`:''}<b class="a-pt">${esc(title)}</b><div class="a-dim">${esc(body)}</div><div class="a-dim" style="margin-top:10px;font-size:13px">tap to close</div></div>`;
-  document.body.appendChild(m); try { window.native?.haptic?.(); } catch(e){} setTimeout(()=>m.remove(),6000); }
 
 /* ---------- potential: 90-day projection ---------- */
 function aPotential(){ const g=G_(), sc=gScore(), pts=[56,42,28,14,0].map(n=>gScore(addDays(TODAY,-n))).filter((v,i,a)=>v>0);

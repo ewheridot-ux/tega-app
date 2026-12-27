@@ -14,12 +14,7 @@ function areaInfo(k){ return rpgC('area:'+k,()=>{ const a=AREAS.find(x=>x.k===k)
   return {...a, n:areaName(a.k), T, on, tot, lvl, rank:'', next, toNext:AREA_STEPS[lvl]!=null?AREA_STEPS[lvl]-on:0}; }); }
 let skArea=null;
 function areaOpen(k){ const A=areaInfo(k); if(!A) return; const v=(Object.entries(AREA_VIEW).find(([,a])=>a===k)||[])[0]; if (v) go(v); else charGo('overview'); }   // b418: talent trees are gone   // b326: the tree lives on the Character screen now
-function areaSheet(){ const A=areaInfo(skArea); if(!A) return; const st=(()=>{ try { return statAttrs().find(x=>x.n===A.k); } catch(e){ return null; } })();
-  gSheet(`<div class="ar-hd" style="--c:${A.c}"><div><small>${esc(A.n.toUpperCase())}</small><h2 class="g-sh-t" style="margin:0">Level ${A.lvl}</h2></div><span class="ar-lv">LV ${A.lvl}</span></div>
-    <div class="ar-row"><span>Feats</span><b class="num">${A.on}/${A.tot}</b></div>${A.toNext>0?`<small class="sub">${A.toNext} to LV ${A.lvl+1}</small>`:'<small class="sub">Max level</small>'}
-    ${st?`<div class="ar-row"><span>Last 30 days</span><b class="num">${st.v}%</b></div><small class="sub">${esc(st.sub)}</small>`:''}
-    ${(AREA_VIEW[view]===A.k)?'':`<button class="btn ghost sm" style="margin:10px 0 4px" onclick="gSheetClose();${A.go}">Go to ${esc(A.n==='Social'?'Circle':A.n==='Mind'?'Today':A.n==='Body'?'Gym':A.n)} ›</button>`}
-    ${areaExtra(A.k)}<div style="margin-top:14px">${featBar(A.k)}</div>`); document.querySelector('#g-sheet .g-sheet')?.classList.add('ar-sheet'); }
+
 
 /* ===================== automations (b185): things the app now just does ===================== */
 const AUTO_LOG = (S0=>S0)(null);
@@ -30,11 +25,7 @@ function autoNote(k,msg){ const A=(S.autoLog ||= []); A.unshift({d:TODAY,k,msg})
 // 1) Top 3: empty slots get pre-filled each morning from what's due, booked and behind (marked so you can see it)
 // today's slots stay empty until you write them: anything the app filled in by itself (and you haven't done) is cleared once
 function t3Clear(){ if (S.t3clear===TODAY) return; S.t3clear=TODAY; for (const [k,d] of Object.entries(S.days||{})) if (k>=TODAY) for (const t of d.top3||[]) if (t.auto && !t.done){ t.text=''; t.track=''; delete t.auto; } }
-function autoTop3(){ const d=ensureDay(TODAY); if (d.t3auto) return; const free=d.top3.filter(t=>!t.text.trim()).length; if (!free) { d.t3auto=1; return; }
-  let sg=[]; try { sg=t3Sug(TODAY).filter(x=>!d.top3.some(t=>t.text===x.text)); } catch(e){}
-  const money=sg.find(x=>['modeling','financial','grillz','cad'].includes(x.track)); const order=[...(money?[money]:[]), ...sg.filter(x=>x!==money)];
-  let n=0; for (const t of d.top3){ if (t.text.trim()) continue; const x=order.shift(); if (!x) break; t.text=x.text; t.track=x.track||''; t.auto=1; n++; }
-  d.t3auto=1; if (n) autoNote('top3',`Filled ${n} of today's Top 3`); }
+
 // 2) habits that tick themselves
 /* b317: one thing you did ticks everything that's about it — habits with a matching name and Top 3 items say the same thing.
    Each activity is matched by words, so habits you add later (“Stretch”, “Mobility”, “Practice guitar”) link up by themselves. */
@@ -71,7 +62,7 @@ function autoCarry(){ const wk=ensureWeek(THIS_WEEK); if (wk.carried) return; wk
 function autoCloseWorkout(){ const g=S.gym; if (!g||!g.live||Date.now()-g.live.t0<6*3600e3) return; try { const n=g.live.ex.reduce((a,e)=>a+e.sets.filter(z=>z.ok).length,0);
     if (n) { if (!autoCloseWorkout.q){ autoCloseWorkout.q=1; setTimeout(()=>{ try { gFinish(); autoNote('gym','Closed a workout left open'); } catch(e){} autoCloseWorkout.q=0; },0); } }
     else { g.trash ||= []; g.trash.push({...g.live, d:g.live.d||TODAY, deletedAt:TODAY, discarded:1}); g.live=null; autoNote('gym','Cleared an empty workout left open'); } } catch(e){ console.warn('autoclose',e); } }
-function autoToday(){ const L=(S.autoLog||[]).filter(x=>x.d===TODAY); if (!L.length) return ''; return `<div class="auto-l">✦ ${L.map(x=>esc(x.msg)).join(' · ')}</div>`; }
+
 // chase the agency: once a month, when the oldest unpaid job is 9+ months old, a draft is queued for the daily sync to put in Gmail
 function autoChase(){ try { const st=stmtNow(), P=mPipe(), E=mAll(), un=E.filter(e=>P[e.id]&&P[e.id].stage==='invoiced').sort((a,b)=>a.start.localeCompare(b.start)), old=un[0];
   if (!old || daysBetween(old.start,TODAY)<270) { S.chaseQ=null; return; }
@@ -122,54 +113,18 @@ window.tegaNativeSync = ()=>liveRefresh('resume');
 /* ===================== b186: one place for everything ===================== */
 // every section belongs to one of the 7 areas; its chip opens that area's level + skill trees
 const AREA_VIEW={learn:'MIND',model:'MODEL',datum:'DATUM',content:'CONTENT',gym:'BODY',money:'MONEY',social:'SOCIAL'};
-function areaChipOld(k){ try { const A=areaInfo(k); if(!A) return ''; const span=A.toNext>0?(AREA_STEPS[A.lvl]-(AREA_STEPS[A.lvl-1]||0)):1, got=A.toNext>0?span-A.toNext:1;
-  return `<button class="ar-chip sec" style="--c:${A.c}" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its page"><b>${A.k}</b><span class="num">LV ${A.lvl}</span><small>${esc(k==='money'?(()=>{ try { const R=moneyRank(); return R.r[1]; } catch(e){ return A.rank||''; } })():(A.rank||''))}${tFree(k)?` · <b class="tt-dot">${tFree(k)} pt${tFree(k)===1?'':'s'}</b>`:''}</small><i><u style="width:${Math.round(got/span*100)}%"></u></i><em>›</em></button>`; } catch(e){ return ''; } }
+
 /* b339: one HUD on every area page, in that page's color — the area's level (feats to the next LV), its boss, and the quests waiting here.
    Every page keeps its own world; this part never moves, so your eye always knows where the game is. */
-function zoneBoss(k){ try { const W=wkBoss();
-  if (!W.none&&(W.area===k||areaOf(k).st===W.st)) return {ic:W.dead?'💀':W.ic, n:W.n.replace(/^The /,''), hp:W.hp, max:W.max, dead:W.dead, txt:W.dead?'beaten':`${Math.round(W.hp)} / ${W.max} HP · weekly`, go:'vsFight()'};   /* b361: this week's villain stands on its own area first */
-  if (k==='MONEY'||k==='MODEL'){ const Q=moneyQuests().filter(q=>!q.done&&(k==='MODEL'?/owed/.test(q.n):!/owed/.test(q.n)))[0]; if (Q) return {ic:'💰', n:Q.n, hp:Q.of-Q.have, max:Q.of, dead:false, txt:`${money0(Q.have)} / ${money0(Q.of)}`, go:"go('money')"}; }
-  if (!W.none){ if (W.area===k||areaOf(k).st===W.st) return {ic:W.dead?'💀':W.ic, n:W.n.replace(/^The /,''), hp:W.hp, max:W.max, dead:W.dead, txt:W.dead?'beaten':`${Math.round(W.hp)} / ${W.max} HP · weekly`, go:'vsFight()'};
-    const t=cityTrophies()[k]; return t?{ic:'🏆', n:`${t} trophy${t===1?'':'s'}`, hp:0, max:1, dead:true, txt:'this season', go:'vsFight()'}:null; }
-  if (k==='MONEY'||k==='MODEL') return null;
-  const ab=x=>{ const B=aBossState(x); return {ic:B.dead?'💀':B.ic, n:B.name.replace(/^The /,''), hp:B.hp, max:B.max, dead:B.dead, txt:B.dead?'defeated':`${Math.round(B.hp)} / ${B.max} HP`, go:`bossSheet('${x}')`}; };
-  if (k==='MIND') return ab('mind'); if (k==='SOCIAL') return ab('social'); if (k==='CONTENT') return ab('content'); if (k==='DATUM') return ab('datum');
-  if (k==='BODY'){ return null; const B=aBoss(); if (!B.max) return null; return {ic:B.dead?'💀':'🗿', n:'Iron Warden', hp:B.hp, max:B.max, dead:B.dead, txt:B.dead?'defeated':`${Math.round(gShowW(B.hp)).toLocaleString()} ${gU()} left`, go:"bossSheet('warden')"}; }
-  if (k==='MODEL'){ const V=vault(); if (!V.max) return null; return {ic:'🏦', n:'The Vault', hp:V.hp, max:V.max, dead:V.hp<=0.5, txt:V.hp<=0.5?'cleared':`${money0(V.hp)} still owed`, go:"bossSheet('vault')"}; }
-  if (k==='MONEY'){ const L=[]; try { const W=wyrm(); if (W.need>1) L.push({ic:'🐉', n:'Tax Wyrm', hp:W.hp, max:W.max, dead:W.hp<=0.5, txt:W.hp<=0.5?'slain':`${money0(W.hp)} to set aside`, go:"bossSheet('wyrm')"}); } catch(e){}
-    try { for (const c of cardBosses()) if (!c.dead) L.push({ic:c.ic, n:c.name, hp:c.hp, max:c.max, dead:false, txt:`${money0(c.hp)} left`, go:"bossSheet('cards')"}); } catch(e){}
-    const alive=L.filter(b=>!b.dead).sort((a,b)=>a.hp/a.max-b.hp/b.max); return alive[0]||L[0]||null; }
-  } catch(e){} return null; }
-function zoneHud(k){ try { const A=areaInfo(k); if (!A) return ''; const span=A.toNext>0?(AREA_STEPS[A.lvl]-(AREA_STEPS[A.lvl-1]||0)):1, got=A.toNext>0?span-A.toNext:span, pts=tFree(k);
-  const rank=k==='MONEY'?(()=>{ try { return moneyRank().r[1]; } catch(e){ return A.rank||''; } })():(A.rank||'');
-  const tr=new Set([A.track].concat(k==='MIND'?['learning']:[])), Q=(S.quests||[]).filter(q=>!q.done && tr.has(q.track));
-  const B=zoneBoss(k), bp=B?Math.max(B.dead?0:2,Math.round(B.hp/Math.max(1,B.max)*100)):0;
-  const bk=(()=>{ for (let t=Math.min(5,Math.max(1,A.lvl)); t>=1; t--){ const x=hqK(A.track+'_'+t); if (x) return x; } return null; })(), st=(AREAS.find(a=>a.k===k)||{}).st||'', next=A.toNext>0?A.toNext:0;   /* b360: canvas ZoneA — the zone's own building grows with its level */
-  return `<div class="zhud za sec td1" style="--c:${A.c}" data-zone="${k}">
-    <button class="zh-top" onclick="areaOpen('${k}')" aria-label="${esc(A.n)} level ${A.lvl}, open its page">
-      <div class="za-tags"><b class="za-n">${esc(areaShort(k))}</b><span class="za-r">${esc(String(rank).toUpperCase())} · LV <span class="num">${A.lvl}</span></span></div>
-      ${bk&&PXT[bk]?`<img class="za-b" src="${PXT[bk].src}" alt="">`:''}
-      <div class="za-st"><span></span><small>${next?`${next} to next rank`:'top rank'}</small></div>
-      <div class="zh-bar"><u style="width:${Math.round(got/span*100)}%"></u></div>
-    </button>
-    ${B?`<button class="zh-boss za-boss ${B.dead?'dead':''}" onclick="${B.go}" aria-label="Boss ${esc(B.n)}: ${esc(B.txt)}"><span class="zh-bi">${B.ic}</span><span class="zh-bm"><b>${esc(String(B.n).toUpperCase())}${B.dead?' · BEATEN':''}</b><span class="zh-hp"><u style="width:${bp}%"></u></span><small>${esc(B.txt)}</small></span></button>`:''}
-    </div>`; } catch(e){ return areaChipOld(k); } }
-function statPick(html, titles){ const t=document.createElement('template'); t.innerHTML=html; return [...t.content.children].filter(e=>titles.includes((e.querySelector('h2')?.textContent||'').trim())).map(e=>e.outerHTML).join(''); }
+
 function statDrop(html, titles){ const t=document.createElement('template'); t.innerHTML=html; return [...t.content.children].filter(e=>!titles.includes((e.querySelector('h2')?.textContent||'').trim())).map(e=>e.outerHTML).join(''); }
 // stats that belong to one area live in that area's sheet, not on Character
-function areaExtra(k){ try {
-  if (k==='MONEY') return statPick(vStats(),['Money']);
-  if (k==='DATUM') return statPick(vStats(),['Bench time']);
-  if (k==='BODY') return sleepCard();
-  return ''; } catch(e){ return ''; } }
+
 // Social's page: the Circle (people, hangouts) + the accountability buddy
 function vSocial(){ return vCircle() + buddyCard(); }
 // Settings: the app, plus the character's Build / Style / Cards
 let setTab='app';
-function vSettingsAll(){ const T=[['app','App'],['build','Build'],['custom','Style'],['trophies','Cards']]; if (!T.some(([k])=>k===setTab)) setTab='app';
-  const seg=`<div class="seg sec" style="display:flex;width:100%;overflow:hidden">${T.map(([k,l])=>`<button class="${setTab===k?'on':''}" style="flex:1;min-width:0;padding:8px 2px;font-size:13px" onclick="setTab='${k}';render()">${l}</button>`).join('')}</div>`;
-  if (setTab==='app') return seg+vSettings();
-  chMode=setTab; ME_MERGED=true; try { return seg+vCharacter(); } finally { ME_MERGED=false; } }
+
 // deadlines: only in Today's calendar. Overdue ones sit on the card; the full list opens as a sheet.
 function dlLateCount(){ try { return dlAll().filter(x=>!x.done&&x.d<TODAY).length; } catch(e){ return 0; } }
 function agOverdue(){ try { const L=dlAll().filter(x=>!x.done&&x.d<addDays(TODAY,-1)); if(!L.length) return '';
@@ -205,22 +160,7 @@ function vfHero(I,W,ig,tk){ const N=vfNext(I), x=N.x, P=x?(PILLARS.find(p=>p[0]=
   <div class="vf-tiles sec"><div><small>IG LAST</small><b>${ig.gap===null?'—':gapTxt(ig.gap).replace(' days','d').replace(' day','d')}</b></div><div class="${tkGap!==null&&tkGap>30?'bad':''}"><small>TIKTOK LAST</small><b>${tkGap===null?'—':gapTxt(tkGap).replace(' days','d').replace(' day','d')}</b></div><div><small>FOLLOWERS</small><b>${fol?(+fol).toLocaleString('en-US'):'—'}</b></div></div>`; }
 
 /* ===================== The Iron Warden as a raid boss (b189) ===================== */
-const WARDEN_MAP=["..........kkkkkkkk..........", ".........kllllllllk.........", ".........kleeiieelk.........", ".........kiiiiiiiik.........", "...kkkkk.kddddddddk.kkkkk...", "..klllllkkiiiiiiiikklllllk..", ".kllllllliiiiiiiiiilllllllk.", ".klllllliiiiirriiiiillllllk.", ".kllllliiiiirrrriiiiilllllk.", ".klllldiiiiirrrriiiiidllllk.", ".kdddddkiiiiirriiiiikdddddk.", "kllk.kdiiiiiiiiiiiiiidk.kllk", "kllk.kdiiiidiiiidiiiidk.kllk", "kllk..kiiiiiiiiiiiiiik..kllk", "kllk..kdddddkkkkdddddk..kllk", "kllk...kiiiik..kiiiik...kllk", "kllk...kliiik..kiiilk...kllk", "klllk..kliiik..kiiilk..klllk", "kllllk.kliiik..kiiilk.kllllk", "kddddk.kdddik..kidddk.kddddk", "kddddk.kddddk..kddddk.kddddk", ".kkkk.kllllk....kllllk.kkkk.", "......kddddk....kddddk......", "......kkkkkk....kkkkkk......"];
-const WARDEN_CRACK=[[12,6],[13,7],[12,8],[19,12],[8,12],[20,6],[6,9],[21,9],[11,16],[17,17]];
-const WARDEN_PH=[[.66,'Dormant','🗿'],[.33,'Awake','⚡'],[.0001,'Cracked','💢'],[0,'Shattered','💀']];
-function wardenPhase(pct){ for (const p of WARDEN_PH) if (pct>=p[0]) return p; return WARDEN_PH[3]; }
-function wardenArt(B){ const pct=B.max?B.hp/B.max:1, dmg=1-pct, C={k:'#140b22',l:'#a59cc0',i:'#6e6688',d:'#3e3654',e:B.dead?'#3e3654':'#f0d4ff',r:B.dead?'#3e3654':'#c084fc'};
-  let r=''; WARDEN_MAP.forEach((row,y)=>{ for (let x=0;x<row.length;x++){ const c=row[x]; if (C[c]) r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${C[c]}"/>`; } });
-  const nC=Math.round(dmg*WARDEN_CRACK.length); WARDEN_CRACK.slice(0,nC).forEach(([x,y])=>{ r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#140b22"/>`; });
-  return `<svg viewBox="-4 -3 36 30" class="bossart warden ${B.dead?'dead':''}" shape-rendering="crispEdges" role="img" aria-label="The Iron Warden, ${wardenPhase(pct)[1].toLowerCase()}"><ellipse cx="14" cy="24.5" rx="13" ry="2" fill="rgba(0,0,0,.35)"/>${B.dead?'':'<ellipse cx="14" cy="9" rx="6" ry="6" fill="rgba(192,132,252,.18)"/>'}${r}</svg>`; }
-function wardenCard(){ try { const B=aBoss(); if (!B.max) return ''; const pct=B.hp/B.max, ph=wardenPhase(pct), u=gU(), w=v=>Math.round(gShowW(v)).toLocaleString();
-  const hits=B.hits.slice().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,5);
-  return `<div class="card sec boss warden"><div class="row between"><span class="tag">Raid boss · ${MON3[+B.m.slice(5)-1]}</span><span class="chip">${ph[2]} ${ph[1]}</span></div>
-    <h2 style="margin:6px 0 2px">The Iron Warden</h2><div class="sub" style="font-size:13px">Every ${u} you lift is damage. PRs crit. New gate every month.</div>
-    <div class="arena">${PXW.warden_idle?(pxOn()?bossSprite('warden',{hp:B.hp,max:B.max,pct:B.hp/B.max},false):`<img class="bossimg ${B.dead?'dead':''}" src="${PXW.warden_still.src}" alt="The Iron Warden">`):wardenArt(B)}</div>
-    <div class="hp big"><b style="width:${Math.max(B.hp>0?1:0,Math.round(pct*100))}%"></b><span class="num">${w(B.hp)} / ${w(B.max)} ${u}</span></div>
-    ${hits.length?`<div class="hits">${hits.map(h=>`<div><span class="sub num">${nice(h.d)}</span><b class="num" style="color:var(--good)">−${w(h.dmg)}</b>${h.crit?`<small class="sub">${h.crit} crit${h.crit>1?'s':''}</small>`:''}</div>`).join('')}</div>`:`<div class="help keep note" style="margin-top:8px">No hits this month yet.</div>`}
-    <button class="btn ghost sm" style="margin-top:10px" onclick="go('gym')">⚔️ Train to hit it ›</button></div>`; } catch(e){ return ''; } }
+
 function bossOpen(){ bossGo(''); }
 
 /* ===================== b192: one live loop + XP multiplier ===================== */

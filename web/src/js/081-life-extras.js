@@ -21,8 +21,7 @@ function seasonCard(){ const se=season(); let T={tier:0,played:0,kills:[]}, SB=n
 /* ---------- rival: a shadow levelling at the pace of the 5-year plan ---------- */
 const PLAN_DAYS=1826;
 function rival(){ const start=Object.keys(S.days).sort()[0]||TODAY, el=Math.max(0,daysBetween(start,TODAY)), top=xpForLevel(MAXLVL), rx=Math.min(top,Math.round(top*el/PLAN_DAYS)), xp=computeXP(), perDay=top/PLAN_DAYS; return {start, xp:rx, lvl:levelFor(rx), mine:xp, diff:xp-rx, days:Math.round(Math.abs(xp-rx)/perDay), perDay:Math.round(perDay)}; }
-function shadowPeek(){ const r=rival(), ahead=r.diff>=0, k=n=>n>=1000?(Math.round(n/100)/10)+'k':n, sz=ahead?58:66;
-  return `<button class="shpeek ${ahead?'ahead':'behind'}" onclick="event.stopPropagation();stMode='progress';go('evolve')" aria-label="Your Shadow is level ${r.lvl}, ${ahead?`${r.diff} XP behind you`:`${-r.diff} XP ahead of you`}">${avatarSVG(stageOf(r.lvl),'neutral',sz,S.evo||{},null,{locked:true})}<b style="background:${ahead?'var(--good)':'var(--bad)'}">${ahead?'+':'−'}${k(Math.abs(r.diff))}</b></button>`; }
+
 /* b364: side quests are bounties — posted on the Quest Log's board; Today only shows how many are open */
 function bountyBoard(k){ const open=openQuests().filter(q=>q.size!=='B'&&!q.mq).reverse(), today=questsDoneOn(k).length;
   return `<div class="bty td1"><div class="bty-h"><b>BOUNTY BOARD</b><span>${open.length} open${today?` · <span class="num">${today}</span> cleared today`:''}</span></div>
@@ -30,13 +29,7 @@ function bountyBoard(k){ const open=openQuests().filter(q=>q.size!=='B'&&!q.mq).
     <button class="bty-post" onclick="gSheetClose();openQuick()">＋ POST A BOUNTY</button></div>`; }
 function bountyChip(){ const n=(S.quests||[]).filter(q=>!q.done).length; return n?`<button class="td1 bty-chip" onclick="questLogOpen()">${pxImg('ck_side','px-i')}<b>BOUNTIES · <span class="num">${n}</span></b><i>›</i></button>`:''; }
 function homeStrips(){ const parts=[rareBanner(),annBanner()].filter(x=>x&&x.trim());   /* b364: the bank 'landed' notice left Today (Money has it) */ if(!parts.length) return ''; return `<div class="strips ${parts.length>1?'multi':''}">${parts.join('')}</div>`; }
-function rivalCard(slim){ const r=rival(), my=levelFor(r.mine), ahead=r.diff>=0, mx=Math.max(r.mine,r.xp,1);
-  if (slim) return `<button class="nextup sec" onclick="stMode='progress';go('evolve')" style="box-shadow:inset 3px 0 0 ${ahead?'var(--good)':'var(--bad)'}"><span class="nu-ic">👤</span><span class="nu-t"><b>Shadow · Lv ${r.lvl}</b><small>${ahead?`You’re ${r.diff.toLocaleString('en-US')} XP ahead of your 5-year pace`:`He’s ${(-r.diff).toLocaleString('en-US')} XP ahead · ${r.days} day${r.days===1?'':'s'} to catch up`}</small></span><span class="nu-go">›</span></button>`;
-  const line = ahead ? `You’re ${r.diff.toLocaleString('en-US')} XP ahead · about ${r.days} day${r.days===1?'':'s'} of his pace` : `He’s ${(-r.diff).toLocaleString('en-US')} XP ahead · about ${r.days} day${r.days===1?'':'s'} to catch up`;
-  const rowb=(lab,xp,col)=>`<div class="row" style="gap:8px;flex-wrap:nowrap;align-items:center;font-size:13px"><span style="width:52px;flex:none" class="sub">${lab}</span><div class="bar" style="flex:1"><b style="width:${Math.max(2,Math.round(xp/mx*100))}%;background:${col}"></b></div><span class="num" style="width:62px;text-align:right;flex:none">${xp.toLocaleString('en-US')}</span></div>`;
-  return `<div class="card sec" ${slim?'style="padding:14px 16px"':''}><div class="hdr"><h2>Shadow</h2><span class="sub">Lv ${r.lvl} · ${ahead?'you’re ahead':'he’s ahead'}</span></div>
-    <div class="stack" style="gap:6px;grid-template-columns:minmax(0,1fr)">${rowb('You · '+my,r.mine,'var(--fg)')}${rowb('Shadow',r.xp,'var(--muted)')}</div>
-    <div class="sub" style="margin-top:8px">${line}</div>${(()=>{ try { const G=ghost(), gm=Math.max(G.me,G.gh,1); return `<div class="tag" style="margin:14px 0 6px">vs ${esc(G.label)}</div><div class="stack" style="gap:6px;grid-template-columns:minmax(0,1fr)">${[['Now',G.me,'var(--fg)'],['Then',G.gh,'var(--muted)']].map(([lab,xp,col])=>`<div class="row" style="gap:8px;flex-wrap:nowrap;align-items:center;font-size:13px"><span style="width:52px;flex:none" class="sub">${lab}</span><div class="bar" style="flex:1"><b style="width:${Math.max(2,Math.round(xp/gm*100))}%;background:${col}"></b></div><span class="num" style="width:62px;text-align:right;flex:none">${xp.toLocaleString('en-US')}</span></div>`).join('')}</div><div class="sub" style="margin-top:6px;color:${G.ahead?'var(--good)':'var(--bad)'}">${G.ahead?`+${G.me-G.gh}`:`−${G.gh-G.me}`} XP vs then</div>`; } catch(e){ return ''; } })()}${slim?'':`<div class="help" style="margin-top:8px">The Shadow is you on schedule: he earns ${r.perDay} XP every day, no days off, and hits Lv ${MAXLVL} exactly five years after your first day (${nice(r.start)}).</div>`}</div>`; }
+
 /* ---------- level-up scene ---------- */
 function lvsClose(){ const m=document.getElementById('lvs'); if(!m || Date.now()-(+m.dataset.at||0)<900) return; m.remove(); }
 // the level-up shows YOUR character: its level-up clip, else its idle clip, else its last still, else the drawn avatar
@@ -60,7 +53,7 @@ function levelScene(lvl){ pxNeed(); sprPlay('levelup'); try { SFX.play('level');
 }
 /* ---------- idle: small movements so he feels alive ---------- */
 let idleIv=null;
-function idleEmote(mood,isToday,d){ const hr=new Date().getHours(); if(!isToday) return ''; if (hr>=23||hr<5) return `<span class="emote zz" aria-hidden="true"><b>z</b><b>z</b><b>z</b></span>`; if (d&&d.checkin&&!d.top3.some(t=>t.text.trim())) return `<span class="emote dots" aria-hidden="true"><b></b><b></b><b></b></span>`; if (mood==='hype') return `<span class="emote spark" aria-hidden="true"><b>✦</b><b>✦</b><b>✦</b></span>`; return ''; }
+
 function idleTick(){ if (document.hidden || view!=='today' || _swGesture || _swPair || _swBusy) return; /* b303: never mid-swipe (it forces a layout) */ const el=document.querySelector('.hero .avatar>svg'); if(!el) return; const a=['i-tilt','i-hop','i-look','i-nod','i-tilt2'][Math.floor(Math.random()*5)]; el.classList.remove('i-tilt','i-hop','i-look','i-nod','i-tilt2'); void el.getBoundingClientRect(); el.classList.add(a); }
 function idleStart(){ if (idleIv || (window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) return; idleIv=setInterval(idleTick,5200); }
 /* ---------- the room: fills with what you've actually earned ---------- */
@@ -92,24 +85,7 @@ function roomSVG(mode){
     ${mode==='back'?'':`<svg x="118" y="34" width="124" height="149" viewBox="${PXA.me?'0 0 96 115':'0 0 200 240'}" overflow="hidden"><g class="rm-bust">${bust}</g></svg>`}
     ${mode==='back'?'':front}</svg>`;
 }
-function vRoom(){
-  const R=roomItems(), row=(on,ic,name,sub)=>`<div class="row" style="gap:10px;flex-wrap:nowrap;font-size:13px;${on?'':'opacity:.5'}"><span style="width:22px;text-align:center;flex:none">${on?ic:'🔒'}</span><span style="min-width:0"><b>${on?name:'???'}</b><div class="sub">${sub}</div></span></div>`;
-  return `<div class="card sec" style="padding:10px">${roomLive()}</div>
-  <div class="card sec"><div class="hdr"><h2>What’s in the room</h2></div>
-    <div class="stack" style="gap:10px;grid-template-columns:minmax(0,1fr)">
-      ${row(true,'🪟','The window','Shows your real time of day')}
-      ${row(R.st>0,'🪴','The plant',R.st?`${R.st} day streak. It grows a leaf every two days and wilts if you break it.`:'Start a streak')}
-      ${row(R.art.length>0,'🖼️','Frames on the wall',R.art.length?`Your ${Math.min(3,R.art.length)} newest piece${R.art.length===1?'':'s'} from the art wall`:'Post a piece to the art wall')}
-      ${row(R.ps.length>0,'◆','Grillz shelf',R.ps.length?`${R.ps.length} piece${R.ps.length===1?'':'s'}. Blue is wax, gold is cast.`:'Start a Datum piece')}
-      ${row(R.badges>0,'🏆','Trophy shelf',R.badges?`${R.badges} badge${R.badges===1?'':'s'}`:'Earn a badge')}
-      ${row(R.g.n>0,'🎸','The guitar',R.g.n?(R.g.wk?'Played this week, so it’s polished':'Dusty. Play this week to shine it up.'):'Log a guitar session')}
-      ${row(R.landed>0,'🫙','The coin jar',R.landed?`${R.landed} check${R.landed===1?'':'s'} landed`:'Land a check')}
-      ${row(R.bm>0,'🕯️','Wax and carver on the desk',R.bm?'You’ve been at the bench this week':'Bench time this week puts tools on the desk')}
-      ${row(R.artWk>0,'📱','The iPad',R.artWk?'You posted art this week':'Post art this week')}
-      ${row(R.posts>0,'🤳','The phone',R.posts?'You logged a post this week':'Log a post this week')}
-      ${(()=>{ let ck=0, ord=0, owe=1; try { ck=mAll().filter(e=>e.t==='job'&&ME.clientRe.test(e.c)&&e.s!=='cancelled').reduce((a,e)=>a+e.days,0); ord=ensureDatum().orders.filter(o=>['deposit','in-production','delivered','closed'].includes(o.status)).length; owe=mOwed(mPipe()); } catch(e){} return row(ck>=25,'🖤',(ME.client+" poster"),ck>=25?`${ck} days on set for ${ME.clientS}`:("25 "+ME.client+" days"))+row(ord>0,'🧾','First Datum receipt, framed',ord?`${ord} paid order${ord===1?'':'s'}`:'Your first paid Datum order')+row(owe<1,'💸',("\"Paid in full\" letter from "+ME.ag),owe<1?(ME.ag+" is caught up"):(ME.ag+" pays your balance down to $0")); })()}
-    </div></div>`;
-}
+
 /* ---------- datum lookbook: a swipeable brand deck built from your own pieces ---------- */
 function closeLook(){ const m=document.getElementById('lb'); if(m) m.remove(); document.documentElement.style.overflow=''; }
 function openLook(){
@@ -203,7 +179,7 @@ function tkCard(){
     ${top.length?`<div class="tag" style="margin:12px 0 6px">Top videos · all time</div><div class="stack" style="gap:6px;grid-template-columns:minmax(0,1fr)">${top.map(x=>`<a href="${esc(x.link)}" target="_blank" rel="noopener" style="display:block;padding:10px 12px;border-radius:var(--r2);background:var(--card2);color:var(--fg);text-decoration:none"><div class="row between" style="gap:8px;flex-wrap:nowrap"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px">${esc(x.cap||'video')}</span><span class="sub" style="flex:none">${x.ts.slice(0,4)}</span></div><div class="sub num" style="margin-top:4px">${k(x.views)} views · ${x.likes} likes · ${x.comments} comments · ${x.shares} shares</div></a>`).join('')}</div>`:''}</div>`;
 }
 function ideaAdd(e){ e.preventDefault(); const el=document.getElementById('ideaNew'), t=el.value.trim(); if(!t) return false; (S.ideas ||= []).push({id:uid(), text:t.slice(0,140), d:TODAY, done:'', stage:'idea', pillar:pillarOf(t)}); commit({skipXp:true}); setTimeout(()=>document.getElementById('ideaNew')?.focus(),0); return false; }
-function ideaToggle(id){ const x=(S.ideas||[]).find(x=>x.id===id); if(!x) return; x.done=x.done?'':TODAY; commit({skipXp:true}); if (x.done) toast('Shot. Now log the post when it’s up.'); }
+
 function ideaDel(id){ S.ideas=(S.ideas||[]).filter(x=>x.id!==id); commit({skipXp:true}); }
 /* ---------- skill trees: branching nodes that only light up from logged work ---------- */
 let skTree='datum', skSel=null;
@@ -314,27 +290,7 @@ function renderSkill(){ const T=skBuild(skTree), n=T.by[skSel]; if(!n){ closeSki
     ${!n.avail?`<div class="help" style="margin-top:12px">Progress still counts while it’s locked. It lights up the moment everything before it is unlocked.</div>`:''}</div>`; }
 /* b331: one tree per area. Feats (real milestones) no longer have their own tree — they show as the "next point" bar above the talent
    tree, and the full list is one tap away. Same feats, same points, same XP. */
-function featAll(a){ const A=areaInfo(a); return (A?A.trees:[]).flatMap(k=>{ const T=skBuild(k); return T.nodes.map(n=>({...n, c:T.c})); }); }
-function featBar(a){ const L=featAll(a), on=L.filter(n=>n.on).length, nx=L.filter(n=>n.avail&&!n.on).sort((p,q)=>q.pct-p.pct)[0];
-  return `<button class="fb" onclick="featsSheet('${a}')"><span class="fb-t"><small>Next point</small><b>${nx?esc(nx.name):'All feats done'}</b></span>${nx?`<span class="fb-bar"><u style="width:${Math.round(nx.pct*100)}%"></u></span><em>${Math.round(nx.pct*100)}%</em>`:''}<i>${on}/${L.length} ›</i></button>`; }
-function featsSheet(a){ const L=featAll(a), A=AREAS.find(x=>x.k===a), nx=L.filter(n=>n.avail&&!n.on).sort((p,q)=>q.pct-p.pct), dn=L.filter(n=>n.on), later=L.filter(n=>!n.avail&&!n.on);
-  const row=(n,st)=>`<div class="fs-r ${st}"><i>${st==='on'?'✓':st==='nx'?Math.round(n.pct*100)+'%':'·'}</i><span><b>${esc(n.name)}</b>${st==='nx'?`<small>${(+n.v||0).toLocaleString('en-US')} / ${(+n.t||0).toLocaleString('en-US')} ${esc(n.u||'')}</small>`:''}</span></div>`;
-  gSheet(`<div class="hdr"><h2>${esc(A.n)} feats</h2><span class="sub">${dn.length}/${L.length}</span></div><div class="sub" style="margin:-4px 0 10px">Each feat = 1 talent point.</div>
-    ${nx.length?`<div class="tag" style="margin:6px 0">Next</div>${nx.slice(0,6).map(n=>row(n,'nx')).join('')}`:''}
-    ${dn.length?`<div class="tag" style="margin:12px 0 6px">Done</div>${dn.map(n=>row(n,'on')).join('')}`:''}
-    ${later.length?`<div class="tag" style="margin:12px 0 6px">Later · ${later.length}</div>${later.slice(0,8).map(n=>row(n,'lk')).join('')}`:''}`); }
-function vSkills(){
-  const AA=skArea?areaInfo(skArea):null, keys=AA?AA.trees:Object.keys(SK_TREES), all=keys.map(skBuild), T=all.find(t=>t.key===skTree)||all[0], rows=Math.max(...T.nodes.map(n=>n.row))+1, RH=100, H=rows*RH+24, X=[50,150,250], Y=r=>52+r*RH;
-  const lines=T.nodes.flatMap(n=>n.req.map(r=>{ const a=T.by[r], lit=a.on&&n.on, half=a.on&&!n.on, x1=X[a.col], y1=Y(a.row), x2=X[n.col], y2=Y(n.row), my=(y1+y2)/2; return `<path d="M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}" fill="none" stroke="${lit?T.c:half?T.c:'currentColor'}" stroke-width="${lit?3:2}" ${lit?'':`stroke-dasharray="${half?'5 5':'2 6'}"`} opacity="${lit?1:half?.7:.25}" vector-effect="non-scaling-stroke"/>`; })).join('');
-  const next=T.nodes.filter(n=>n.avail&&!n.on).sort((a,b)=>b.pct-a.pct)[0];
-  const acts=SK_ACTS.map(([r,l])=>`<div class="skact" style="top:${Y(r)-RH/2+13}px"><span>${l}</span></div>`).join('');
-  return `<div class="tchips" style="margin:0 -2px 12px">${all.length<2?'':all.map(t=>`<button class="${t.key===T.key?'on':''}" onclick="skTree='${t.key}';skArea?areaSheet():render()">${t.ic} ${esc(t.name)} <span class="num">${t.on}/${t.nodes.length}</span></button>`).join('')}</div>
-  <div class="card sec" style="box-shadow:inset 0 3px 0 ${T.c};padding-bottom:10px"><div class="hdr"><h2>${T.ic} ${esc(T.name)}</h2><span class="chip" style="background:${T.c};color:#111">${esc(AA?T.ranks[AA.lvl]:T.rank)}</span></div>
-    <div class="row between sub" style="margin-bottom:6px"><span>${T.on} of ${T.nodes.length} unlocked</span><span>${next?`closest: ${esc(next.name)} · ${Math.round(next.pct*100)}%`:T.on===T.nodes.length?'tree complete':''}</span></div>${bar(T.on/T.nodes.length,T.c)}
-    <div class="sktr" style="height:${H}px">${acts}<svg viewBox="0 0 300 ${H}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>
-      ${T.nodes.map(n=>`<button class="skorb ${n.on?'on':n.avail?'av':'lk'} ${n.cap?'cap':''}" style="left:${X[n.col]/3}%;top:${Y(n.row)}px;--c:${T.c};--p:${Math.round(n.pct*360)}deg" onclick="openSkill('${n.id}')" aria-label="${esc(n.name)}, ${n.on?'unlocked':n.avail?Math.round(n.pct*100)+' percent':'locked'}"><span>${n.avail||n.on?n.ic:'🔒'}</span><small>${esc(n.name)}</small></button>`).join('')}</div>
-    <div class="help">Tap a node for what it needs. Nothing can be ticked by hand: nodes light up from work logged elsewhere, and a node only unlocks once everything feeding into it has. The year bands are pacing for the 5-year plan, not locks; you can run ahead.</div></div>`;
-}
+
 /* ---------- your tells: patterns he has noticed in your own data ---------- */
 function tells(){
   const first=Object.keys(S.days).sort()[0]||TODAY, days=[]; for (let k=first; k<TODAY; k=addDays(k,1)) days.push(k);

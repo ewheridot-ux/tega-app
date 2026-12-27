@@ -1,6 +1,6 @@
 /* ===================== b205: Money = all your money · Overview · Income · Spending · Plan · Taxes ===================== */
 const STREAMS=[['model','Modeling','📸','#ff7ad9'],['datum','Datum','💎','#ffd166'],['cad','Side hustle','🚀','#c6ff4d'],['other','Other','➕','#a8b3c7']];
-const STREAM_OF=k=>STREAMS.find(x=>x[0]===k)||STREAMS[3];
+
 function incStream(t){ if (t.stream) return t.stream; const d=String(t.desc||'').toUpperCase();
   if (/MODEL MANAGE|ACTIVE MODEL|MODELS INC/.test(d) || ME.payRe.test(d) || ME.agRe.test(d)) return 'model';
   if (/SHOPIFY|ETSY|SQUARE|STRIPE|DATUM|GRILL/.test(d)) return 'datum';
@@ -16,32 +16,12 @@ function setStream(id,k){ const t=S.money.budget.txns.find(t=>t.id===id); if(!t)
 // Datum's own books: money in from Datum, money out on Datum (its write-offs)
 function datumBooks(from, to){ const inc=incomeBy(from,to).datum, exp=S.money.budget.deductibles.filter(x=>x.cat==='datum'&&x.d>=from&&x.d<=to).reduce((a,x)=>a+(+x.amt||0),0); return {inc, exp, profit:inc-exp}; }
 // one line, one number: where each dollar of a check goes
-function splitRows(r){ const cards=cardList().map(c=>c.name).join(' → ');
-  return [['📊','Taxes',r.catchup>0.5?`Tax Buffer · 32.2% ${money0(r.taxBase)} + catch-up ${money0(r.catchup)}`:'Tax Buffer (Capital One)',r.tax,'#ff6b6b'],['🏠','Bills',r.billNames&&r.billNames.length?`due before next check: ${r.billNames.join(', ')} + groceries`:'groceries until next check · stays in checking',r.bills,'#a8b3c7'],['🛍️','Spending','yours',r.flex,'#7ee2ff'],
-    ['🛡️','Emergency',r.draw?'covers the bills gap':'HYSA',r.draw?-r.draw:r.efAdd,'#2fbf71'],['💳','Credit cards',cards||'cards',r.cards,'#b98cff'],
-    ['🏡','House','HYSA bucket',r.house,'#f5c542'],['🌱',r.retLabel==='Roth'?'Roth IRA':'SEP IRA',(ME.broker),r.ret,'#39ff9f']].filter(x=>Math.abs(x[3])>0.5); }
-function splitBar(rows,total){ return `<div class="pc-bar">${rows.filter(x=>x[3]>0).map(x=>`<i style="flex:${x[3]};background:${x[4]}"></i>`).join('')}</div>`; }
-function splitList(rows){ return `<div class="pc-list">${rows.map(([ic,l,where,v,c])=>`<div class="pc-r"><span class="pc-dot" style="background:${c}"></span><span class="pc-l"><b>${ic} ${l}</b><small>${esc(where)}</small></span><b class="num">${v<0?'−':''}${money0(Math.abs(v))}</b></div>`).join('')}</div>`; }
-function payCard(P){ const nx=P.rows[0]; if (!nx) return `<div class="card sec"><div class="empty">💸 No modeling checks scheduled</div></div>`;
-  const dd=daysBetween(TODAY,nx.d), rows=splitRows(nx);
-  return `<div class="card sec pc-card"><div class="row between" style="align-items:flex-end"><div><div class="tag">Next check</div><b class="num pc-amt">${money0(nx.amt)}</b></div><span class="sub" style="text-align:right">${nice(nx.d)}<br><b style="color:${dd<0?'var(--warn)':'var(--fg)'}">${dd<0?(-dd)+' days late':dd===0?'today':'in '+dd+' days'}</b></span></div>
-    ${splitBar(rows)}${splitList(rows)}
-    <details class="pc-edit"><summary>Edit amount or date</summary><div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><input class="inp num" type="number" inputmode="decimal" value="${nx.amt}" style="width:110px" onchange="setCheckAmt('${nx.id}',this.value)" aria-label="Amount"><input class="inp" type="date" value="${nx.d}" style="width:auto" onchange="setCheckDate('${nx.id}',this.value)" aria-label="Date"><button class="btn sm" id="landed-${nx.id}" onclick="verifyLanded('${nx.id}')">Check bank</button></div></details></div>`; }
-function upcomingCompact(P){ const rows=P.rows.slice(1,7); if(!rows.length) return '';
-  return `<div class="card sec"><div class="hdr"><h2>After that</h2><span class="sub">${P.rows.length-1} more · ${money0(P.rows.slice(1).reduce((a,r)=>a+r.amt,0))}</span></div>
-    <div class="stack" style="gap:6px;grid-template-columns:minmax(0,1fr)">${rows.map(r=>`<details class="ck" ${wfOpen===r.id?'open':''} ontoggle="wfOpen=this.open?'${r.id}':(wfOpen==='${r.id}'?null:wfOpen)"><summary><span class="ck-d"><b>${nice(r.d)}</b></span><span class="ck-n">${splitRows(r).filter(x=>x[3]>0&&!['Bills','Spending'].includes(x[1])).map(x=>`<i class="pc-mini" style="background:${x[4]}"></i>`).join('')}</span><b class="num">${money0(r.amt)}</b></summary><div class="ck-b">${splitList(splitRows(r))}
-      <div class="row" style="gap:6px;margin-top:10px"><button class="btn sm" id="landed-${r.id}" onclick="verifyLanded('${r.id}')">Check bank</button>${unverifiedId===r.id?`<button class="btn ghost sm" onclick="markGot('${r.id}',true)">Mark landed</button>`:''}<input class="inp num" type="number" inputmode="decimal" value="${r.amt}" style="padding:6px 10px;font-size:13px;width:96px" onchange="setCheckAmt('${r.id}',this.value)" aria-label="Amount"><input class="inp" type="date" value="${r.d}" style="padding:6px 10px;font-size:13px;width:auto" onchange="setCheckDate('${r.id}',this.value)" aria-label="Expected date"><button class="btn ghost sm" onclick="delCheck('${r.id}')">Remove</button></div></div></details>`).join('')}</div>
-    <form class="inline" style="margin-top:10px;flex-wrap:wrap" onsubmit="return addCheck(event)"><input class="inp" type="date" required style="max-width:160px"><input class="inp num" type="number" placeholder="amount" required min="1" style="max-width:120px"><input class="inp" placeholder="job"><button class="btn sm">Add check</button></form></div>`; }
-function streamsCard(){ const m=TODAY.slice(0,7), mo=incomeBy(m+'-01',TODAY), yr=incomeBy(THIS_Y+'-01-01',TODAY), tot=Object.values(mo).reduce((a,b)=>a+b,0);
-  const recent=S.money.budget.txns.filter(isIncomeTx).slice(0,6);
-  return `<div class="card sec"><div class="hdr"><h2>Income</h2><span class="sub">this month <b class="num" style="color:var(--fg)">${money0(tot)}</b></span></div>
-    <div class="st-grid">${STREAMS.map(([k,l,ic,c])=>`<div class="st-s" style="--c:${c}"><small>${ic} ${l}</small><b class="num">${money0(mo[k])}</b><span class="sub">${money0(yr[k])} in ${THIS_Y}</span></div>`).join('')}</div>
-    ${recent.length?`<div class="tag" style="margin:12px 0 4px">Latest deposits</div>${recent.map(t=>`<div class="row between" style="gap:8px;flex-wrap:nowrap;padding:6px 0;border-top:1px solid var(--line)"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px">${nice(t.d)} · ${esc(t.desc)}</span><span class="row" style="gap:6px;flex-wrap:nowrap"><b class="num" style="color:var(--good)">+${money0(t.amt)}</b><select class="inp" style="width:auto;padding:4px 6px;font-size:13px" onchange="setStream('${t.id}',this.value)">${STREAMS.map(([k,l])=>`<option value="${k}" ${incStream(t)===k?'selected':''}>${l}</option>`).join('')}</select></span></div>`).join('')}`:''}</div>`; }
+
 function datumCard(){ const m=TODAY.slice(0,7), a=datumBooks(m+'-01',TODAY), y=datumBooks(THIS_Y+'-01-01',TODAY);
   return `<div class="card sec"><div class="hdr"><h2>💎 Datum books</h2></div>
     <div class="home3"><div><b class="num" style="color:var(--good)">${money0(a.inc)}</b><small>sales · month</small></div><div><b class="num" style="color:var(--bad)">${money0(a.exp)}</b><small>costs · month</small></div><div><b class="num" style="color:${a.profit<0?'var(--bad)':'var(--good)'}">${a.profit<0?'−':''}${money0(Math.abs(a.profit))}</b><small>profit · month</small></div></div>
     <div class="sub" style="margin-top:8px">${THIS_Y}: ${money0(y.inc)} in · ${money0(y.exp)} out · <b style="color:${y.profit<0?'var(--bad)':'var(--good)'}">${y.profit<0?'−':''}${money0(Math.abs(y.profit))}</b></div></div>`; }
-function vIncome(){ const b=moneyBits(); return `${wfTodo()}${payCard(b.P)}${upcomingCompact(b.P)}${incomeMini()}${b.moreFold}`; }
+
 // income by source: one compact card (month + year), latest deposits folded
 function incomeMini(){ const m=TODAY.slice(0,7), mo=incomeBy(m+'-01',TODAY), yr=incomeBy(THIS_Y+'-01-01',TODAY), recent=S.money.budget.txns.filter(isIncomeTx).slice(0,6);
   return `<div class="card sec"><div class="hdr"><h2>Income</h2><span class="sub">${parseD(m+'-01').toLocaleDateString('en-US',{month:'short'})} · ${THIS_Y}</span></div>
@@ -50,12 +30,7 @@ function incomeMini(){ const m=TODAY.slice(0,7), mo=incomeBy(m+'-01',TODAY), yr=
 // the brokerage as a growth goal
 function invNow(){ return (S.money.budget.accounts||[]).filter(a=>a.bal!=null&&acctKind(a)==='invest').reduce((s,a)=>s+a.bal,0); }
 function invLog(){ const M=S.money; M.invHist ||= {}; const v=invNow(); if (v>0) M.invHist[TODAY]=Math.round(v*100)/100; }
-function growthCard(){ const M=S.money, G=(M.growth ||= {target:10000}), v=invNow(), pct=clamp(v/(G.target||1),0,1);
-  const H=Object.entries(M.invHist||{}).sort(), ago=H.filter(([d])=>d<=addDays(TODAY,-30)).pop(), ch=ago?v-ago[1]:null;
-  const cz=(()=>{ try { const r=projection().rows.find(r=>r.cardsLeft!=null&&r.cardsLeft<=0.5); return r?nice(r.d)+', '+r.d.slice(0,4):''; } catch(e){ return ''; } })();
-  return `<div class="card sec"><div class="hdr"><h2>🌱 ${ME.broker} growth</h2><span class="sub num">${money0(v)} / <input class="inp num" type="number" inputmode="decimal" value="${G.target}" style="width:96px;padding:4px 8px;display:inline-block" onchange="S.money.growth.target=+this.value||10000;commit({skipXp:true})" aria-label="Growth target"></span></div>
-    <div class="bar" style="height:10px"><b style="width:${Math.round(pct*100)}%;background:var(--good)"></b></div>
-    <div class="sub" style="margin-top:8px">${ch!=null?`${ch>=0?'+':'−'}${money0(Math.abs(ch))} in 30 days · `:''}${cardDebt()>0.5?`Roth deposits paused until the cards hit $0${cz?' ('+cz+')':''}`:'Roth deposits are on'}</div></div>`; }
+
 /* ===================== Financial independence (b258): Mom's roadmap — $1.5M in today's dollars by 55 ===================== */
 // her assumptions: 7%/yr (monthly compounding), 3% inflation, monthly amount +10% a year for 15 years then +5%. Start: what you have now.
 // what the money plan sends to investing each month: Mom's FI amount (with its yearly raises) once it starts, else the old Roth setting
@@ -100,18 +75,14 @@ function fiCard(){ try { const F=FI_(), A=fiActual(), ym=TODAY.slice(0,7), plan=
       <div class="fi-ms">${[2027,2028,2029,2030,2031].map(y=>`<div><span>End of ${y}</span><b class="num">${money0(fiPlanAt(y+'-12'))}</b><small>${money0(fiMonthly(F,Math.max(0,ymDiff(F.from,y+'-06'))))}/mo</small></div>`).join('')}</div>
       <div class="row" style="gap:6px;margin-top:8px">${(S.years['2027']?.objectives||[]).some(o=>o.fi)?'':`<button class="btn ghost sm" onclick="fiGoal2027()">🎯 Add to 2027 goals</button>`}</div>
       <div class="help keep" style="margin-top:8px">Projection, not a promise: 7%/yr, 3% inflation, +10%/yr for 15 years then +5%. Investing starts once the cards are $0 and the emergency fund is full — ask a CPA which account (Roth, SEP-IRA, Solo 401(k)).</div></details></div>`; } catch(e){ return ''; } }
-function vMoneyPlan(){ const b=moneyBits(); return `${netCard()}${cardsCard(b.P)}${goalsCard(b)}${vBills()}`; }
+
 function netWorth(){ return (S.money.budget?.accounts||[]).filter(a=>a.bal!=null).reduce((a,x)=>a+x.bal,0); }
 function netCard(){ const B=S.money.budget, A=(B.accounts||[]).filter(a=>a.bal!=null), sum=k=>A.filter(a=>acctKind(a)===k).reduce((t,a)=>t+a.bal,0), cash=sum('cash'), inv=sum('invest'), debt=-sum('debt'), net=cash+inv-debt;
   const when=B.syncedAt?(B.syncedDay===TODAY?'today':nice(B.syncedDay)):'never';
   return `<div class="card sec"><div class="row between" style="align-items:flex-start"><div><div class="tag">Net worth</div><b class="num nw-big" style="color:${net<0?'var(--bad)':'var(--good)'}">${net<0?'−':''}${money0(Math.abs(net))}</b></div></div>
     <div class="nw-3"><span><b class="num" style="color:var(--good)">${money0(cash)}</b><small>cash</small></span><span><b class="num">${money0(inv)}</b><small>invested</small></span><span><b class="num" style="color:var(--bad)">${money0(debt)}</b><small>owed</small></span></div>
     <details class="pc-edit"><summary>${(B.accounts||[]).length} accounts · history through ${(()=>{ const th=bankThrough(); return th?nice(th):'—'; })()}</summary>${(B.accounts||[]).map(a=>`<div class="row between" style="gap:8px;flex-wrap:nowrap;padding:7px 0;border-top:1px solid var(--line)"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px">${esc(a.name)} <span class="sub" style="font-size:13px">${esc((a.inst||'').split(/ - /)[0])}</span></span><b class="num" style="${a.bal<0?'color:var(--bad)':''}">${a.bal==null?'—':(a.bal<0?'−':'')+money0(Math.abs(a.bal))}</b></div>`).join('')}${bankErr?`<div class="help keep note" style="color:var(--warn)">${esc(bankErr)}</div>`:''}</details></div>`; }
-function cardsCard(P){ const L=cardList(); if(!L.length) return ''; const tot=L.reduce((t,c)=>t+c.bal,0), cz=P.rows.find(r=>r.cardsLeft!=null&&r.cardsLeft<=0.5), s=S.money.s;
-  const meta={Savor:{lim:1000,min:+s.minCap1||25,due:27},Discover:{lim:3000,min:+s.minDisc||35,due:3}};
-  return `<div class="card sec"><div class="hdr"><h2>💳 Cards</h2><span class="sub num">${money0(tot)} owed</span></div>
-    ${L.map(c=>{ const m0=meta[c.name]||{lim:c.bal,min:0,due:null}, m={lim:c.limit||m0.lim, min:c.minDue!=null?c.minDue:m0.min, due:c.dueDate?+c.dueDate.slice(8):m0.due}, pct=clamp(c.bal/(m.lim||c.bal||1),0,1.2); return `<div class="cc-r"><div class="row between"><b>${esc(c.name)}</b><b class="num">${money0(c.bal)}<span class="sub" style="font-weight:500"> / ${money0(m.lim)}</span></b></div><div class="bar" style="height:8px;margin:6px 0 4px"><b style="width:${Math.min(100,Math.round(pct*100))}%;background:${pct>=1?'var(--bad)':'var(--accent)'}"></b></div><div class="sub" style="font-size:13px">min ${money0(m.min)}${m.due?` · due the ${m.due}${m.due===3?'rd':'th'}`:''}${pct>1?' · over limit':''}</div></div>`; }).join('')}
-    <div class="sub" style="margin-top:8px">Every check's leftover goes here, smallest first, until both are $0.</div></div>`; }
+
 function goalsCard(b){ const s=S.money.s, M=S.money, G=(M.growth ||= {target:10000}), inv=invNow(), ef=bal('ef'), eft=efTarget();
   const row=(ic,l,v,t,sub,k,col)=>`<div class="gl-r"><div class="row between"><span>${ic} <b>${l}</b></span><b class="num">${money0(v)}<span class="sub" style="font-weight:500"> / ${k==='growth'?`<input class="inp num" type="number" inputmode="decimal" value="${t}" style="width:84px;padding:2px 6px;display:inline-block" onchange="S.money.growth.target=+this.value||10000;commit({skipXp:true})">`:money0(t)}</span></b></div><div class="bar" style="height:8px;margin:6px 0 4px"><b style="width:${Math.round(clamp(v/(t||1),0,1)*100)}%;background:${col}"></b></div>${sub?`<div class="sub" style="font-size:13px">${sub}</div>`:''}</div>`;
   return `<div class="card sec"><div class="hdr"><h2>Goals</h2><button class="btn ${mAdj?'':'ghost'} sm" onclick="mAdj=!mAdj;render()">${mAdj?'Done':'Edit'}</button></div>
@@ -122,14 +93,7 @@ function goalsCard(b){ const s=S.money.s, M=S.money, G=(M.growth ||= {target:100
 function vMoneyTaxes(){ const b=moneyBits(), s=S.money.s, sh=taxShortApril(); return `${taxDebtCard()}${taxCard()}
   ${taxBehind()>0.5?`<div class="help sec keep" style="margin:-6px 4px 12px">Catch-up starts once the cards hit $0.</div>`:''}
   ${b.taxFold}${datumCard()}${vDeduct()}`; }
-function vMoneyOverview(){ const b=moneyBits(), F=flexNow(), m=TODAY.slice(0,7), inc=incomeBy(m+'-01',TODAY), inTot=Object.values(inc).reduce((a,v)=>a+v,0);
-  const out=S.money.budget.txns.filter(t=>t.d.startsWith(m)&&t.amt<0&&['flex','fixed','deduct'].includes(t.cat)).reduce((a,t)=>a-t.amt,0), nx=b.P.rows[0];
-  const cz=(()=>{ const r=b.P.rows.find(r=>r.cardsLeft!=null&&r.cardsLeft<=0.5); return r?nice(r.d):''; })();
-  const tile=(tab,big,small,col)=>`<button class="stat ov-t" onclick="setMoneyTab('${tab}')"><b class="num" style="${col?'color:'+col:''}">${big}</b><small>${small}</small></button>`;
-  return `${moneyQuestsCard()}${acctDash()}
-    <div class="card sec"><div class="hdr"><h2>${parseD(m+'-01').toLocaleDateString('en-US',{month:'long'})}</h2><span class="sub">in vs out</span></div>
-      <div class="home3"><div><b class="num" style="color:var(--good)">${money0(inTot)}</b><small>in</small></div><div><b class="num" style="color:var(--bad)">${money0(out)}</b><small>out</small></div><div><b class="num" style="color:${inTot-out<0?'var(--bad)':'var(--good)'}">${inTot-out<0?'−':'+'}${money0(Math.abs(inTot-out))}</b><small>net</small></div></div></div>
-    <div class="grid g2 sec ov-grid">${tile('income', nx?money0(nx.amt):'—', nx?'next check · '+nice(nx.d):'no check scheduled', 'var(--good)')}${tile('spending', F?money0(Math.max(0,F.left)):'—', 'safe to spend', F&&F.left<0?'var(--bad)':'')}${tile('plan', money0(cardDebt()), cz?'cards · $0 by '+cz:'on credit cards', 'var(--accent)')}${tile('plan', money0(invNow()), (ME.broker+" · growth goal"), '')}</div>`; }
+
 
 // "It arrived": land the next check on the day it came, then re-plan every check after it every 2 weeks from that day
 // keep what's still owed the same, re-cut into equal checks every 14 days from the day this one landed
@@ -139,42 +103,15 @@ function replanBiweekly(c, d, per){ per=+per||+S.money.s.payAmt||4000; const a=c
   S.money.checks=S.money.checks.filter(x=>x.got); let k=1;
   while (owed>0.5 && k<200){ const amt=Math.min(per, Math.round(owed*100)/100); S.money.checks.push({id:uid(), d:addDays(d,14*k), amt, note:ME.ag+' · every 2 weeks'}); owed-=amt; k++; }
   S.money.checks.sort((x,y)=>x.d.localeCompare(y.d)); S.money.s.payEvery=14; S.money.s.payFrom=d; }
-function checkArrived(id){ const c=S.money.checks.find(c=>c.id===id); if(!c) return; const d=document.getElementById('arrD')?.value||TODAY, a=+document.getElementById('arrA')?.value||c.amt, per=+document.getElementById('arrP')?.value||a;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d>TODAY) return toast('Pick the day it arrived');
-  c.got=true; c.gotOn=d; c.d=d; if (Math.abs(a-c.amt)>1) c.expAmt=c.amt; c.amt=a; c.verified=false; c.note=(c.note||'')+' · marked by hand'; c.split=splitFor(c); c.done={}; delete c.dismissed;
-  const kr=S.quarters[quarterOf(d)]?.objectives.find(o=>o.track==='modeling')?.krs.find(k=>/checks received/i.test(k.text)&&!k.src); if(kr) kr.current++;
-  replanBiweekly(c, d, per);
-  commit(); confetti(); toast(`Logged ${money0(a)} on ${nice(d)} · next ${nice(addDays(d,14))}, then every 2 weeks`); }
+
 
 /* b218 money: one ordered page — what landed, what's next (no guessed amounts), what's due, debt, goals */
 function bankThrough(){ const T=(S.money.budget?.txns||[]); let m=''; for (const t of T) if (t.d>m) m=t.d; return m; }
 function freshLine(){ const B=S.money.budget, th=bankThrough(), age=th?daysBetween(th,TODAY):null;
   return `<div class="mn-fresh"><span>🏦 Bank data through <b>${th?nice(th):'—'}</b>${age>2?` <em>· banks lag 2–4 days</em>`:''}</span><button class="btn ghost sm" onclick="bankRefresh(true)" ${bankBusy?'disabled':''}>${bankBusy?'…':'↻'}</button></div>${bankErr?`<div class="help keep note" style="color:var(--warn);margin:-4px 6px 10px">${esc(bankErr)}</div>`:''}`; }
 function lastLanded(){ return S.money.checks.filter(c=>c.got).sort((a,b)=>(b.gotOn||b.d).localeCompare(a.gotOn||a.d))[0]; }
-function nextCheckCard(P){ const nx=P.rows[0]; if (!nx) return `<div class="card sec"><div class="tag">Next check</div><div class="sub" style="margin-top:6px">Nothing expected.</div></div>`;
-  const dd=daysBetween(TODAY,nx.d), ll=lastLanded(), owe=agencyOwed();
-  const nn=P.rows[1], bills=Math.round(nx.bills||0), flex=Math.round(nx.flex||0), cd=cardDebt(), tb=taxBehind();
-  const CL=cardList(), rest=[cd>0.5?['💳',CL[0]?CL[0].name:'Credit cards',CL.map(c=>`${c.name} ${money0(c.bal)}`).join(' → ')+' · smallest first']:null, tb>0.5?['📊','Tax catch-up',`${money0(tb)} behind`]:null, (bal('ef'))<efTarget()-.5?['🛡️','Emergency fund',`${money0(bal('ef'))} of ${money0(efTarget())}`]:null, ['🌱','Roth IRA','']].filter(Boolean);
-  return `<div class="card sec nc-card">
-    <div class="tag">Next check</div><b class="nc-when">${dd<0?'Any day now':dd===0?'Today':nice(nx.d)}</b><div class="sub">${dd<0?`was expected ${nice(nx.d)} · shows up here once the bank posts it`:dd===0?'expected today':`expected in ${dd} days`}</div>
-    <div class="nc-amt">Amount: <b>unknown until it lands</b></div>
-    <div class="nc-ref">${ll?`<span>Last check <b class="num">${money0(ll.amt)}</b> · ${nice(ll.gotOn||ll.d)}</span>`:''}${owe>0.5?`<span>${ME.ag} still owes you <b class="num">${money0(owe)}</b></span>`:''}</div>
-    <div class="tag" style="margin:14px 0 6px">When it lands</div>
-    <ol class="nc-steps">
-      <li><span>📊</span><b>Taxes</b><em>32% of it</em><small>Tax Buffer</small></li>
-      <li><span>🏠</span><b>Bills</b><em class="num">${money0(bills)}</em><small>${nx.billNames&&nx.billNames.length?'due before the next check: '+esc(nx.billNames.join(', '))+' + groceries':'groceries until the next check'}</small></li>
-      <li><span>🛍️</span><b>Spending</b><em class="num">${money0(flex)}</em><small>yours</small></li>
-      <li><span>${rest[0][0]}</span><b>Everything left</b><em>→ ${rest[0][1]}</em><small>${rest[0][2]?rest[0][2]+' · ':''}${rest.length>1?'then '+rest.slice(1).map(r=>r[1].toLowerCase()).join(' → '):''}</small></li>
-    </ol>
-    ${payNoticeCard()?'':`<details class="pc-edit"><summary>Already in your bank?</summary><div class="sub" style="margin:6px 0 2px">Bank feed runs ~4 days behind.</div>${landForm()}</details>`}
-    <details class="pc-edit"><summary>Change expected date</summary><div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><input class="inp" type="date" value="${nx.d}" style="width:auto" onchange="setCheckDate('${nx.id}',this.value)" aria-label="Expected date"><button class="btn sm" id="landed-${nx.id}" onclick="verifyLanded('${nx.id}')">Check bank</button>${unverifiedId===nx.id?`<button class="btn ghost sm" onclick="markGot('${nx.id}',true)">Mark landed</button>`:''}</div></details></div>`; }
-function dueSoonCard(days=14){ const s=S.money.s, end=addDays(TODAY,days);
-  const rows=[...BILLS,...CARDS].map(b=>{ const paid=billPaidThisCycle(b), due=billDueThisMonth(b.day), late=!paid&&due<TODAY, next=paid?billNext(b.day,addDays(due,1)):late?due:due; return {...b, amt:+s[b.key]||0, paid, late, next}; })
-    .filter(r=>!r.paid && r.next<=end).sort((a,b)=>a.next.localeCompare(b.next));
-  const tot=rows.reduce((a,r)=>a+r.amt,0);
-  return `<div class="card sec"><div class="hdr"><h2>Due next 2 weeks</h2><span class="sub num">${money0(tot)}</span></div>
-    ${rows.length?`<div class="du-list">${rows.map(r=>{ const dd=daysBetween(TODAY,r.next); return `<div class="du-r"><span class="du-d ${r.late||dd<=3?'hot':''}"><b>${parseD(r.next).toLocaleDateString('en-US',{month:'short'})}</b>${parseD(r.next).getDate()}</span><span class="du-n"><b>${r.icon} ${esc(r.name.replace(/ minimum$/,' card'))}</b><small>${r.late?(r.auto?'not seen in the bank yet':'was due — pay it'):dd===0?'today':dd===1?'tomorrow':'in '+dd+' days'} · ${r.auto?'autopay':'pay by hand'}</small></span><b class="num">${money0(r.amt)}</b></div>`; }).join('')}</div>`:'<div class="sub">Nothing due in the next 2 weeks.</div>'}
-    <button class="btn ghost sm" style="margin-top:10px;width:100%;justify-content:center" onclick="setMoneyTab('accounts');setTimeout(()=>document.getElementById('billsAll')?.scrollIntoView({behavior:'smooth'}),60)">All bills</button></div>`; }
+
+
 /* ===================== On schedule? (b260): each bucket, real account balance vs the plan ===================== */
 // buckets read your real accounts when they're linked; otherwise the number you keep in the app
 const SB=[['tax','📊','Tax Buffer'],['ef','🛡️','Emergency fund'],['cards','💳','Credit cards'],['house','🏡','House fund'],['ret','📈','Investing (FI plan)']];
@@ -210,7 +147,7 @@ function sbRows(){ return SB.map(([k,ic,n])=>{ const A=sbActual(k), plan=sbPlan(
     const st=Math.abs(diff)<=tol?'on':diff>0?'ahead':'behind'; return {k,ic,n,v:A.v,src:A.src,plan,diff,st}; }).filter(r=>r && !(r.k==='house' && !r.v && !r.plan)); }
 let sbEdit=false;
 function sbLink(k, name, on){ const L=sbLinks(); L[k]=(L[k]||[]).filter(n=>n!==name); if (on) L[k].push(name); commit({skipXp:true}); }
-function sbReset(){ S.money.sched=sbBaseline(); commit({skipXp:true}); toast('📅 New schedule from today'); }
+
 // b278: each bucket's goal + when the plan gets there, so the card shows how far you are from the plan AND from the finish line
 function sbGoal(k){ try { const P=projection().rows, B=sbSched(), s=S.money.s, when=f=>{ const r=P.find(f); return r?nice(r.d):null; };
   if (k==='tax'){ const T=taxState(), short=taxShortApril(); return {goal:T.need, label:'2026 tax bill', by:'Apr 15', note:short>1?`On this plan you’re ${money0(short)} short by Apr 15 — the catch-up only gets what’s left after bills, spending and cards.`:'On this plan the 2026 bill is covered by Apr 15.', warn:short>1}; }
@@ -226,12 +163,7 @@ function sbBar(r){ const G=sbGoal(r.k); if (!G) return ''; if (!(G.goal>0)) retu
     <div class="sb-v"><span><b class="num">${money0(v)}</b> ${G.paid?'paid off':'saved'}</span><span>goal <b class="num">${money0(G.goal)}</b> · ${esc(G.label)}${G.by?` · ${esc(G.by)}`:''}</span></div>
     ${r.st==='behind'?`<div class="sb-miss">Missing <b class="num">${money0(Math.abs(r.diff))}</b> vs the plan — ${r.k==='cards'?`pay ${money0(Math.abs(r.diff))} more toward cards`:`move ${money0(Math.abs(r.diff))} into ${esc(r.n)}`} to catch up</div>`:''}
     ${G.note?`<div class="sb-note ${G.warn?'warn':''}">${G.note}</div>`:''}`; }
-function schedCard(){ try { const R=sbRows(); if (!R.length) return ''; const B=sbSched(), behind=R.filter(r=>r.st==='behind').length, A=sbAccts();
-  return `<div class="card sec sb-c"><div class="hdr"><h2>📅 On schedule?</h2><span class="row" style="gap:6px"><span class="sub">${behind?`${money0(R.filter(r=>r.st==='behind').reduce((a,r)=>a+Math.abs(r.diff),0))} missing`:'all on track'}</span><button class="btn ${sbEdit?'':'ghost'} sm" onclick="sbEdit=!sbEdit;render()">${sbEdit?'Done':'Link accounts'}</button></span></div>
-    ${R.map(r=>`<div class="sb-r"><div class="row between" style="flex-wrap:nowrap;gap:8px"><span style="min-width:0"><b>${r.ic} ${r.n}</b><small>${esc(r.src)}</small></span><span class="sb-chip ${r.st}">${r.st==='on'?'on track':`${r.st} ${money0(Math.abs(r.diff))}`}</span></div>
-      ${sbBar(r)||`<div class="sb-v"><span><b class="num">${money0(r.v)}</b> now</span><span>plan today <b class="num">${money0(r.plan)}</b></span></div>`}
-      ${sbEdit&&r.k!=='cards'?`<div class="sb-l">${A.length?A.filter(a=>acctKind(a)!=='debt').map(a=>{ const on=(sbLinks()[r.k]||[]).includes(a.name); return `<button class="${on?'on':''}" onclick="sbLink('${r.k}',${JSON.stringify(a.name).replace(/"/g,'&quot;')},${!on})">${on?'✓ ':''}${esc(a.name.replace(/\s*····\d+/,''))}</button>`; }).join(''):'<small class="sub">No bank accounts synced yet</small>'}</div>`:''}</div>`).join('')}
-    <div class="help keep" style="margin-top:8px">Bar = how far you are toward the goal · white line = where you should be from the checks that actually landed since ${nice(B.at)} (a smaller check lowers the line, it doesn’t make you “behind”) · red stripes = money a check covered that hasn’t been moved. Linked buckets read your real bank balances. ${sbEdit?`<button class="linkbtn" onclick="sbReset()">Start a new schedule from today</button>`:''}</div></div>`; } catch(e){ return ''; } }
+
 
 /* ---- b280: the bottom line — the order your money goes, where each step stands, and the three answers that matter ---- */
 function bottomLine(){ try { const P=projection(), s=S.money.s, R=P.rows, mon=d=>d?MON3[+d.slice(5,7)-1]+' '+d.slice(0,4):null, last=R.length?R[R.length-1].d:TODAY;

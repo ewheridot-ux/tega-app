@@ -42,11 +42,7 @@ function sprOn(){ return pxOn() && (S ? S.sprite!==false : true); }
 function sprPlay(name){ SPR.once=name; SPR.onceAt=performance.now(); }
 const SPR_FX={ idle:[6,140,1], hype:[8,90,0], flex:[8,110,0], tired:[6,260,1], levelup:[12,90,0], money:[8,110,0], locked:[4,160,1], missed:[6,150,0] };
 function sprMood(){ return 'idle'; }
-function sprMoodAll(){ const now=performance.now();
-  if (SPR.once){ const P=PXL[SPR.once], [n,ms]=P?[P.n,P.ms]:SPR_FX[SPR.once]; if (now-SPR.onceAt < n*ms + (P?900:n*ms)) return SPR.once; SPR.once=null; }
-  try { if (G_().live || ensureDatum().session) return 'locked'; } catch(e){}
-  const h=new Date().getHours(), ci=S.days?.[TODAY]?.checkin; if ((ci && ci.feel!=null && ci.feel<=1) || h<5 || (R_&&R_().deb&&false)) return 'tired';
-  return 'idle'; }
+
 function sprBase(img){ const src=img.currentSrc||img.src; if (SPR.base && SPR.src===src) return SPR.base; if (!img.complete || !img.naturalWidth) return null;
   const W=64, H=Math.round(64*img.offsetHeight/Math.max(1,img.offsetWidth)) || 80, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
   const nw=img.naturalWidth, nh=img.naturalHeight, ar=W/H, nar=nw/nh; let sx=0,sy=0,sw=nw,sh=nh; if (nar>ar){ sw=nh*ar; sx=(nw-sw)/2; } else { sh=nw/ar; sy=(nh-sh)*.35; }

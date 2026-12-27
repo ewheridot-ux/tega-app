@@ -70,7 +70,7 @@ function vContent(){
 
 
 /* ===================== Suggested OKRs: built from where you are, refreshed by Claude on demand ===================== */
-function K_(text,target,unit,due,how){ return {text,target,unit:unit||'',due:due||'',how:how||''}; }   // hoisted: the seed block uses it
+   // hoisted: the seed block uses it
 /* OKR_SUGGEST: in the private seed block (b330) */
 function okrContext(q){
   const lines=[]; const E=(()=>{ try{return mAll();}catch(e){return [];} })(), jobs=E.filter(e=>e.t==='job'&&e.s!=='cancelled');

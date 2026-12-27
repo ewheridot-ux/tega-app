@@ -8,7 +8,7 @@ const habitDays = (w,h) => weekDays(w).filter(k => S.days[k]?.habits?.[h]).lengt
 const krPct = kr => kr.target ? clamp(kr.current/kr.target,0,1) : 0;
 const objPct = o => o.krs.length ? o.krs.reduce((s,k)=>s+krPct(k),0)/o.krs.length : 0;
 const weekInits = w => [...((S.tplCut && w>=S.tplCut) ? (S.weeklyTemplate||[]) : (S.tplOld||S.weeklyTemplate||[])), ...(S.weeks[w]?.extra||[])];
-function weekPct(w){ const wk = week(w), list = weekInits(w); if(!list.length) return 0; return list.filter(i=>wk.inits[i.id]).length/list.length; }
+
 function dailyPct(w){ let done=0,total=0; for (const k of weekDays(w)) { const d=S.days[k]; if(!d) continue; for(const t of d.top3){ if(t.text.trim()){ total++; if(t.done) done++; } } const h=Object.values(d.habits); total+=S.habits.length; done+=h.filter(Boolean).length; } return total? done/total : 0; }
 
 function dailyStreak(){ let n=0, k=TODAY; if(!dayOn(k)) k=addDays(k,-1); while(dayOn(k)){ n++; k=addDays(k,-1); if(n>4000) break; } return n; }
@@ -137,10 +137,7 @@ function bgsCard(real){
 const ringIdxAt = l => { const i=RINGS.findIndex(r=>r.lv===l); return i; };
 function ringCss(lvl){ const r=RINGS[S.ring]; if (r && r.lv<=lvl) return r.css; const th=pathTheme(stageOf(lvl),S.evo||{}); return th.key?`linear-gradient(135deg,${th.frame},${th.frame}66)`:'linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7)'; }
 function setRing(i){ const lvl=levelFor(computeXP()); if (i>=0 && (!RINGS[i] || RINGS[i].lv>lvl)){ const gap=RINGS[i].lv-lvl; toast(gap<=2?'Close. Keep going.':gap<=10?'A few levels out.':'Further than you can see.'); return; } if (i<0) delete S.ring; else S.ring=i; commit({skipXp:true}); }
-function ringsCard(lvl){ const have=RINGS.filter(r=>r.lv<=lvl).length, nx=RINGS.find(r=>r.lv>lvl);
-  return `<div class="card sec"><div class="hdr"><h2>Rings</h2><span class="sub">${have}/${RINGS.length} unlocked${nx?` · next at Lv ${nx.lv}`:''}</span></div>
-    <div class="help keep" style="margin-bottom:10px">A new ring unlocks at every level between evolutions. Tap one to wear it around your character.</div>
-    <div class="rings"><button class="ringsw ${S.ring==null?'on':''}" onclick="setRing(-1)" title="Path default"><i style="background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7)"></i><small>auto</small></button>${RINGS.map((r,i)=>`<button class="ringsw ${S.ring===i?'on':''} ${r.lv>lvl?'lock':''}" onclick="setRing(${i})" title="${r.name} · Lv ${r.lv}"><i style="background:${r.css}"></i><small>${r.lv>lvl?'Lv '+r.lv:esc(r.name)}</small></button>`).join('')}</div></div>`; }
+
 
 /* ===================== badges ===================== */
 const BADGES = [
@@ -259,6 +256,6 @@ function xpChip(n){ if (window._bulkQuiet || !(n>0)) return; const a=AREAS.find(
   const html=`<b class="tx" style="--c:${a?a.c:'#39ff9f'}">+${Math.round(n).toLocaleString('en-US')} XP${a?` · ${esc(a.n.split(' ')[0])}`:''}</b>`; _xpChip={html, t:Date.now()};
   if (el.classList.contains('show') && !el.querySelector('.tx')) { el.insertAdjacentHTML('beforeend',html); return; }
   el.innerHTML=html; el.classList.add('show','xp'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show','xp'),1800); }
-function toastXp(n){ xpChip(n); }
+
 function confetti(){ const c=document.getElementById('confetti'); const cols=['#8b5cf6','#22d3ee','#fbbf24','#22c55e','#f97316','#ec4899']; for(let i=0;i<60;i++){ const p=document.createElement('i'); p.style.left=Math.random()*100+'vw'; p.style.background=cols[i%cols.length]; p.style.animationDelay=(Math.random()*.4)+'s'; p.style.transform=`rotate(${Math.random()*360}deg)`; c.appendChild(p); setTimeout(()=>p.remove(),2000);} }
 

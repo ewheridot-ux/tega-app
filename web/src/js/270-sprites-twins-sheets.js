@@ -3,7 +3,7 @@ const PXW_IMG = {}; for (const k in PXW){ const im=new Image(); im.src=PXW[k].sr
 const pxwReady = k => PXW_IMG[k] && PXW_IMG[k].complete && PXW_IMG[k].naturalWidth;
 function pxwFrame(x, k, f, dx, dy, flip, scale){ const S2=PXW[k], im=PXW_IMG[k]; if (!S2 || !pxwReady(k)) return false; const s=scale||1, w=S2.w, h=S2.h;
   x.save(); if (flip){ x.translate(Math.round(dx+w*s), Math.round(dy)); x.scale(-1,1); x.drawImage(im, f*w, 0, w, h, 0, 0, w*s, h*s); } else x.drawImage(im, f*w, 0, w, h, Math.round(dx), Math.round(dy), w*s, h*s); x.restore(); return true; }
-const pxwOn = () => { try { return pxOn() && !!PXW.me_walk; } catch(e){ return false; } };
+
 
 /* ---- room: Tega walks between stations and does things ---- */
 const RW = { x:180, tx:180, act:'idle', until:0, face:1, last:0, i:0 };
@@ -68,7 +68,7 @@ function twinItems(){ const L=[], add=(key,kind,text,get,set)=>{ const w=twinWor
 function twinMatch(a,b){ if (a.kind===b.kind && a.kind!=='t3') return false; if (a.kind==='kr'&&b.kind==='kr') return false;
   let n=0; for (const w of a.w) if (b.w.has(w)) n++; const m=Math.min(a.w.size,b.w.size);
   return (n>=2 && n>=Math.ceil(m*.6)) || (m===1 && n===1 && Math.max(a.w.size,b.w.size)<=2 && [...a.w][0].length>=6); }
-function twinsOf(key){ const L=twinItems(), x=L.find(i=>i.key===key); return x ? L.filter(y=>y!==x && twinMatch(x,y)) : []; }
+
 function twinSync(){ const L=twinItems(), prev=S.twinSeen, now={}; for (const x of L) now[x.key]=x.get();
   if (!prev){ for (const x of L) if (now[x.key]) for (const y of L) if (y!==x && !y.get() && twinMatch(x,y)) y.set(true); }
   else { const changed=L.filter(x=>(x.key in prev) && prev[x.key]!==now[x.key]), touched=new Set(changed.map(x=>x.key));
@@ -77,38 +77,16 @@ function twinSync(){ const L=twinItems(), prev=S.twinSeen, now={}; for (const x 
 
 /* ===================== character sheets (b181): Goals and Stats ===================== */
 const CS_COL={hustle:'#c6ff4d',modeling:'#ff3df2',grillz:'#ffe14d',content:'#4dd8ff',cad:'#7cf0c5',financial:'#39ff9f',personal:'#ff9ad5',relationships:'#b98cff',fitness:'#ff5a5a',learning:'#8fb8ff'};
-const CS_AB={hustle:'HUSTLE',modeling:'MODEL',grillz:'DATUM',content:'CONTENT',cad:'CAD',financial:'MONEY',personal:'MIND',relationships:'SOCIAL',fitness:'BODY',learning:'LEARN'};
+
 function csRadar(A){ const n=A.length; if (n<3) return ''; const cx=100, cy=100, r=74, pt=(i,k)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return [cx+r*k*Math.cos(a), cy+r*k*Math.sin(a)]; };
   const ring=k=>`<polygon points="${A.map((_,i)=>pt(i,k).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="1"/>`;
   const axes=A.map((_,i)=>{ const [x,y]=pt(i,1); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`; }).join('');
   const lab=A.map((a,i)=>{ const [x,y]=pt(i,1.2); return `<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="middle" class="cs-rl" fill="${a.c}">${a.n}</text>`; }).join('');
   const shape=A.map((a,i)=>pt(i,Math.max(.04,a.v/100)).map(v=>v.toFixed(1)).join(',')).join(' ');
   return `<svg viewBox="-14 -6 228 214" class="cs-radar" role="img" aria-label="${A.map(a=>a.n+' '+a.v).join(', ')}">${ring(.33)}${ring(.66)}${ring(1)}${axes}<polygon points="${shape}" fill="color-mix(in srgb,var(--accent) 22%,transparent)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>${A.map((a,i)=>{ const [x,y]=pt(i,Math.max(.04,a.v/100)); return `<rect x="${(x-3).toFixed(1)}" y="${(y-3).toFixed(1)}" width="6" height="6" fill="${a.c}"/>`; }).join('')}${lab}</svg>`; }
-function csHead(sub){ const xp=computeXP(), lvl=levelFor(xp), lo=xpForLevel(lvl), hi=lvl<MAXLVL?xpForLevel(lvl+1):xp, p=hi>lo?Math.round((xp-lo)/(hi-lo)*100):100;
-  return `<div class="cs-head"><div class="cs-av">${pfpMini(stageOf(lvl))}</div><div class="cs-hi"><b>LV ${lvl} · ${esc(titleOf(lvl))}</b><div class="cs-bar"><i style="width:${p}%"></i></div><small>${xp.toLocaleString()} XP · ${Math.max(0,hi-xp).toLocaleString()} to Lv ${lvl+1}${sub?' · '+sub:''}</small></div></div>`; }
-function csAttrs(A){ return `<div class="cs-attrs">${A.map(a=>{ const I=AREAS.some(x=>x.k===a.n)?areaInfo(a.n):null; return `<button class="cs-at" style="--c:${a.c}" onclick="${I?`areaOpen('${a.n}')`:(a.go||'')}"><span>${a.n}${I?`<em>LV ${I.lvl}</em>`:''}</span><i><u style="width:${a.v}%"></u></i><b class="num">${a.v}</b>${a.sub?`<small>${esc(a.sub)}${I?` · ${esc(I.rank)}`:''}</small>`:''}</button>`; }).join('')}</div>`; }
-function csTiles(T){ return `<div class="cs-tiles">${T.map(([v,l,c])=>`<div style="--c:${c}"><b class="num">${v}</b><small>${l}</small></div>`).join('')}</div>`; }
 
 // Goals: how far along each area's goals are, for the period on screen
-function goalSheet(v){ try {
-  let A=[], title='', sub='', tiles=[];
-  if (v==='week'){ const w=curWeek, wk=week(w), L=weekInits(w), done=L.filter(i=>wk.inits[i.id]).length, by={};
-    for (const i of L){ const t=i.track||'personal'; (by[t] ||= [0,0])[1]++; if (wk.inits[i.id]) by[t][0]++; }
-    A=Object.entries(by).map(([t,[d,n]])=>({n:CS_AB[t]||t.toUpperCase(),c:CS_COL[t]||'var(--accent)',v:Math.round(d/n*100),sub:`${d}/${n}`}));
-    const [a]=wRange(w), left=Math.max(0,daysBetween(TODAY,addDays(a,6))+ (w===THIS_WEEK?1:0));
-    title=`WEEK ${w.slice(-2)}`; sub=`${done}/${L.length} goals${w===THIS_WEEK?` · ${left} day${left===1?'':'s'} left`:''}`;
-    const dl=(S.dl||[]).filter(x=>!x.done&&x.d<=addDays(TODAY,7)).length; tiles=[[`${done}/${L.length}`,'goals',CS_COL.financial],[`${Math.round(dailyPct(w)*100)}%`,'daily tasks',CS_COL.content],[String(dl),'due in 7 days',dl?'#ff5a5a':CS_COL.grillz]];
-  } else if (v==='quarter' || v==='year'){ const isQ=v==='quarter', key=isQ?curQ:curY, O=((isQ?S.quarters:S.years)[key]||{}).objectives||[]; if (!O.length) return '';
-    const by={}; for (const o of O){ (by[o.track||'personal'] ||= []).push(objPct(o)); }
-    A=Object.entries(by).map(([t,ps])=>({n:CS_AB[t]||t.toUpperCase(),c:CS_COL[t]||'var(--accent)',v:Math.round(ps.reduce((a,b)=>a+b,0)/ps.length*100)}));
-    const krs=O.flatMap(o=>o.krs||[]), hit=krs.filter(krHit).length, [a,b]=isQ?qRange(key):yRange(key), pace=clamp(daysBetween(a,TODAY)/Math.max(1,daysBetween(a,b)),0,1), all=Math.round(O.reduce((s,o)=>s+objPct(o),0)/O.length*100);
-    const behind=O.filter(o=>objPct(o)<1 && objPct(o)-pace<-.05).length;
-    title=isQ?key.replace('-',' '):key; sub=`${all}% · ${Math.round(pace*100)}% of the time gone`;
-    tiles=[[`${hit}/${krs.length}`,'key results hit',CS_COL.financial],[`${all}%`,'overall',CS_COL.content],[String(behind),'behind pace',behind?'#ff5a5a':CS_COL.grillz]];
-  } else return '';
-  A.sort((x,y)=>TRACKS.findIndex(t=>CS_AB[t.key]===x.n)-TRACKS.findIndex(t=>CS_AB[t.key]===y.n));
-  return `<div class="card sec cs"><div class="cs-t"><span>&gt; ${title} SHEET</span><small>${esc(sub)}</small></div>${csHead('')}${A.length>=3?csRadar(A):''}${csAttrs(A)}${csTiles(tiles)}</div>`;
-  } catch(e){ console.warn('goal sheet',e); return ''; } }
+
 
 // Stats: what you actually did in the last 30 days, scored against a healthy pace
 function statAttrs(){
@@ -123,40 +101,10 @@ function statAttrs(){
     {n:'SOCIAL',c:CS_COL.relationships,v:pct(ev,4),sub:`${ev} hangouts`,go:"go('social')"},
     {n:'MIND',c:CS_COL.personal,v:Math.round((pct(jr,20)+pct(sv('habit:read'),20)+pct(sv('habit:morning'),20))/3),sub:`${jr} journal · ${sv('habit:read')} read · ${sv('habit:morning')} morning days`}];
   return A; }
-function statSheet(){ try {
-  const A=statAttrs();
-  const st=streaks(), xw=weekXp(THIS_WEEK), q=(S.quests||[]).filter(x=>x.done&&x.done>=addDays(TODAY,-6)).length;
-  const top=A.slice().sort((x,y)=>y.v-x.v)[0], low=A.slice().sort((x,y)=>x.v-y.v)[0];
-  return `<div class="card sec cs"><div class="cs-t"><span>&gt; CHARACTER</span><small>last 30 days</small></div>${csHead('')}${csRadar(A)}${csAttrs(A)}
-    <div class="cs-note">Strongest: <b style="color:${top.c}">${top.n}</b> · Weakest: <b style="color:${low.c}">${low.n}</b> — ${esc(low.sub)}</div>
-    ${csTiles([[String(dailyStreak()),'day streak',CS_COL.grillz],[String(xw),'XP this week',CS_COL.financial],[String(q),'quests · 7d',CS_COL.content]])}
-    <div class="cs-links"><button onclick="gSheetLive(trophiesBody)">🏆 Trophies</button><button onclick="questLogOpen()">📜 Quest log</button><button onclick="shopOpen()">💰 Shop</button><button onclick="stMode='settings';setTab='trophies';render()">🃏 Cards & loot</button></div></div>`;
-  } catch(e){ console.warn('stat sheet',e); return ''; } }
+
 
 /* ===================== goal rings (b182): week · quarter · year at a glance ===================== */
-function goalRings(v){ try {
-  const wk=week(THIS_WEEK), WL=weekInits(THIS_WEEK), wDone=WL.filter(i=>wk.inits[i.id]).length, wP=WL.length?wDone/WL.length:0;
-  const QO=S.quarters?.[THIS_Q]?.objectives||[], qP=QO.length?QO.reduce((s,o)=>s+objPct(o),0)/QO.length:0;
-  const YO=S.years?.[THIS_Y]?.objectives||[], yP=YO.length?YO.reduce((s,o)=>s+objPct(o),0)/YO.length:0;
-  const [qs,qe]=qRange(THIS_Q), pace=clamp(daysBetween(qs,TODAY)/Math.max(1,daysBetween(qs,qe)),0,1), wLeft=Math.max(1,Math.ceil((daysBetween(TODAY,qe)+1)/7));
-  const [ys,ye]=yRange(THIS_Y), ypace=clamp(daysBetween(ys,TODAY)/Math.max(1,daysBetween(ys,ye)),0,1);
-  const C={w:'#39ff9f',q:'#4dd8ff',y:'#ffe14d'};
-  const arc=(r,p,c,on)=>{ const L=2*Math.PI*r; return `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${c}" stroke-opacity=".18" stroke-width="10"/><circle cx="80" cy="80" r="${r}" fill="none" stroke="${c}" stroke-width="${on?12:10}" stroke-linecap="butt" stroke-dasharray="${(L*clamp(p,0,1)).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 80 80)"/>`; };
-  const svg=`<svg viewBox="0 0 160 160" class="gr-svg" role="img" aria-label="Week ${Math.round(wP*100)}%, quarter ${Math.round(qP*100)}%, year ${Math.round(yP*100)}%">${arc(70,wP,C.w,v==='week')}${arc(55,qP,C.q,v==='quarter')}${arc(40,yP,C.y,v==='year'||v==='vision')}</svg>`;
-  const yInc=(()=>{ const k=YO.flatMap(o=>o.krs||[]).find(k=>/income/i.test(k.text)); return k?`$${(+k.current/1000).toFixed(1)}k / $${(+k.target/1000).toFixed(0)}k`:''; })();
-  const leg=[['WEEK',wP,C.w,`${wDone}/${WL.length}`,'week'],['QUARTER',qP,C.q,`⏳ ${Math.round(pace*100)}%`,'quarter'],['YEAR',yP,C.y,yInc,'year']].map(([t,p,c,s,k])=>`<button class="gr-l ${v===k?'on':''}" style="--c:${c}" onclick="go('${k}')"><small>${t}</small><b class="num">${Math.round(p*100)}%</b><span>${esc(s)}</span></button>`).join('');
-  // key results behind / on pace this season
-  const krs=QO.flatMap(o=>(o.krs||[]).map(k=>({k,o}))).filter(x=>+x.k.target>0);
-  const gap=x=>krPct(x.k)-pace;
-  const behind=krs.filter(x=>!krHit(x.k) && gap(x)<-.05).sort((a,b)=>gap(a)-gap(b)).slice(0,4);
-  const onT=krs.filter(x=>krHit(x.k) || gap(x)>=-.05);
-  const needTxt=x=>{ const t=+x.k.target, c=+x.k.current||0; if (t<=1) return 'not done yet'; const per=Math.ceil((t-c)/wLeft); return `need ${x.k.unit==='$'?'$'+per.toLocaleString():per} a week`; };
-  const fmt=x=>x.k.unit==='$'?`$${Math.round(+x.k.current||0).toLocaleString()} / $${Math.round(+x.k.target).toLocaleString()}`:`${Math.round((+x.k.current||0)*10)/10} / ${x.k.target}`;
-  const bh=behind.map(x=>`<button class="gr-b" onclick="go('quarter')"><span>${esc(x.k.text.replace(/\s*\([^)]*\)\s*$/,''))}</span><b class="num" style="color:${CS_COL[x.o.track]||'var(--accent)'}">${fmt(x)}</b><small>${needTxt(x)}</small></button>`).join('');
-  return `<div class="card sec grg"><div class="gr-top">${svg}<div class="gr-leg">${leg}</div></div>
-    ${v!=='week'?'':behind.length?`<div class="gr-box bad"><div class="gr-h">⚠️ FALLING BEHIND</div>${bh}</div>`:`<div class="gr-box"><div class="gr-h">✨ ALL ON PACE</div></div>`}
-    ${v==='week'&&onT.length?`<div class="gr-box"><div class="gr-h">ON TRACK · ${onT.length}</div><div class="gr-on">${onT.slice(0,8).map(x=>esc(x.k.text.replace(/\s*\([^)]*\)\s*$/,''))).join(' · ')}${onT.length>8?` · +${onT.length-8} more`:''}</div></div>`:''}</div>`;
-  } catch(e){ console.warn('goal rings',e); return ''; } }
+
 
 /* ===================== b343: goals that fit your life ===================== */
 /* Tega reads what you actually do and fixes goals that can't move or no longer mean anything — then says what it changed and why (Undo puts it back, and that rule leaves it alone):
@@ -228,42 +176,10 @@ function hqData(){ let A=[]; try { A=statAttrs(); } catch(e){} const act=Object.
   return HQB.map((b,i)=>{ const life=Math.round(b.life()*10)/10, AI=areaInfo(b.a), lvl=AI?AI.lvl:0, next=b.steps[lvl]; const at=act[b.a]||{v:0,sub:''};
     const span=AI&&AI.toNext>0?(AREA_STEPS[lvl]-(AREA_STEPS[lvl-1]||0)):1, prog=AI&&AI.toNext>0?1-AI.toNext/span:1;
     return {...b,i,x:29+i*50,life,lvl,next,act:at.v,sub:at.sub,on:AI?AI.on:0,tot:AI?AI.tot:1,prog}; }); }
-function hqBuildingSvg(b, night){ const w=46, x0=b.x-23, base=196, h=b.lvl? 56+b.lvl*18 : 30, y=base-h, ol='#0d0d12';
-  if (!b.lvl) return `<g class="hq-b" onclick="hqTap(${b.i})" role="button" aria-label="${b.n}, not built yet"><rect x="${x0+3}" y="${y}" width="${w-6}" height="${h}" fill="none" stroke="${b.c}" stroke-width="2" stroke-dasharray="4 3" opacity=".7"/><path d="M${x0+3} ${base} L${x0+w-3} ${y} M${x0+3} ${y} L${x0+w-3} ${base}" stroke="${b.c}" stroke-width="1" opacity=".4"/><rect x="${x0+12}" y="${base-10}" width="22" height="8" fill="#ffb020" stroke="${ol}" stroke-width="1.5"/></g>`;
-  const rows=Math.max(1,Math.floor((h-24)/14)), tot=rows*2, lit=Math.round(b.act/100*tot);
-  let win=''; for (let r=0;r<rows;r++) for (let c=0;c<2;c++){ const n=r*2+c, on=n<lit; win+=`<rect x="${x0+9+c*18}" y="${y+12+r*14}" width="10" height="8" fill="${on?(night?'#ffe08a':'#fff6c8'):(night?'#1a1830':'#2b3350')}" stroke="${ol}" stroke-width="1"/>`; }
-  const roof = {Studio:`<rect x="${b.x-3}" y="${y-12}" width="6" height="12" fill="${ol}"/><path d="M${b.x} ${y-12} L${b.x-14} ${y-30} L${b.x+14} ${y-30}z" fill="${b.c}" opacity="${night?.35:.18}"/>`,
-    Forge:`<rect x="${x0+30}" y="${y-16}" width="9" height="16" fill="#5a4a3a" stroke="${ol}" stroke-width="1.5"/>${b.act>0?`<g class="hq-smoke"><rect x="${x0+31}" y="${y-24}" width="5" height="5" fill="#9aa"/><rect x="${x0+34}" y="${y-32}" width="4" height="4" fill="#9aa" opacity=".6"/></g>`:''}`,
-    Tower:`<rect x="${b.x-1.5}" y="${y-26}" width="3" height="26" fill="${ol}"/><rect class="hq-blink" x="${b.x-3}" y="${y-30}" width="6" height="5" fill="${b.c}"/>`,
-    Gym:`<g transform="translate(${b.x-14} ${y-10})"><rect x="0" y="2" width="5" height="9" fill="${b.c}" stroke="${ol}"/><rect x="5" y="5" width="18" height="3" fill="${ol}"/><rect x="23" y="2" width="5" height="9" fill="${b.c}" stroke="${ol}"/></g>`,
-    Bank:`<path d="M${x0-1} ${y} L${b.x} ${y-14} L${x0+w+1} ${y}z" fill="${b.c}" stroke="${ol}" stroke-width="2"/>`,
-    Plaza:`<g>${[0,1,2,3,4].map(k=>`<rect x="${x0+k*9.2}" y="${y-6}" width="9.2" height="8" fill="${k%2?'#fff':b.c}" stroke="${ol}" stroke-width="1"/>`).join('')}</g>`,
-    Library:`<path d="M${x0+6} ${y} A17 15 0 0 1 ${x0+w-6} ${y}z" fill="${b.c}" stroke="${ol}" stroke-width="2"/>`}[b.n]||'';
-  const flag = b.lvl>=3 ? `<rect x="${x0+4}" y="${y-18}" width="2" height="18" fill="${ol}"/><path class="hq-flag" d="M${x0+6} ${y-18} h10 l-3 4 l3 4 h-10z" fill="${b.c}"/>` : '';
-  return `<g class="hq-b" onclick="hqTap(${b.i})" role="button" aria-label="${b.n}, level ${b.lvl}">${roof}${flag}<rect x="${x0}" y="${y}" width="${w}" height="${h}" fill="color-mix(in srgb, ${b.c} 22%, #14121f)" stroke="${ol}" stroke-width="2"/><rect x="${x0}" y="${y}" width="${w}" height="5" fill="${b.c}"/>${win}<rect x="${b.x-6}" y="${base-14}" width="12" height="14" fill="${ol}"/><rect x="${b.x-4}" y="${base-12}" width="8" height="12" fill="${b.c}" opacity=".55"/><text x="${b.x}" y="${base+9}" text-anchor="middle" class="hq-lv" fill="${b.c}">${b.lvl}</text></g>`; }
-function hqScene(D){ const hr=new Date().getHours(), night=hr<6||hr>=19, dusk=hr>=17&&hr<19;
-  const sky=night?['#0b0a1e','#1d1840']:dusk?['#3a2350','#ff8a5c']:['#2a5d9e','#8fd0ff'];
-  const stars=night?[...Array(18)].map((_,i)=>`<rect x="${(i*53)%356}" y="${(i*29)%90+4}" width="2" height="2" fill="#fff" opacity="${.3+(i%3)*.25}"/>`).join(''):'';
-  const orb=night?`<circle cx="310" cy="30" r="11" fill="#f4f1d8"/><circle cx="315" cy="27" r="10" fill="${sky[0]}"/>`:`<circle cx="310" cy="32" r="13" fill="#ffe08a"/>`;
-  return `<svg viewBox="0 0 360 236" class="hq-svg" role="img" aria-label="Your HQ"><defs><linearGradient id="hqsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
-    <rect width="360" height="236" fill="url(#hqsky)"/>${stars}${orb}<g class="hq-cloud"><rect x="40" y="40" width="34" height="8" fill="#fff" opacity="${night?.08:.5}"/><rect x="48" y="34" width="18" height="8" fill="#fff" opacity="${night?.08:.5}"/></g>
-    <rect x="0" y="150" width="360" height="46" fill="${night?'#120f24':'#3b4a6b'}" opacity=".5"/>
-    ${D.map(b=>hqBuildingSvg(b,night)).join('')}
-    <rect x="0" y="196" width="360" height="40" fill="${night?'#16141f':'#3a3a44'}"/><rect x="0" y="196" width="360" height="3" fill="#0d0d12"/>${[...Array(9)].map((_,i)=>`<rect x="${i*42+8}" y="224" width="20" height="3" fill="#ffe08a" opacity=".5"/>`).join('')}</svg>`; }
+
+
 function hqLive(){ const D=hqData(); hqStatic(D);
   return `<div class="hq-live"><canvas class="hq-iso" width="${ISO.W}" height="${ISO.H}" role="img" aria-label="Your HQ. Tap a building." onclick="hqHit(event,this)"></canvas></div>`; }
 function hqTap(i){ const b=hqData()[i]; if(!b) return; areaOpen(b.a); }
-function vHQ(){
-  const V=(()=>{ try { return vault(); } catch(e){ return {}; } })(), Wy=(()=>{ try { return wyrm(); } catch(e){ return {}; } })(), se=season();
-  const W=(()=>{ try { return world(); } catch(e){ return null; } })(), ws=W?wmStats(W):null, lm=(()=>{ try { return landmarks(); } catch(e){ return {done:[],todo:[]}; } })(), an=(()=>{ try { return annToday().length; } catch(e){ return 0; } })();
-  const bossSub=(()=>{ let Wd={}; try { Wd=aBoss(); } catch(e){} const n=(V.max&&V.hp>0?1:0)+(Wy.max&&Wy.need>1&&Wy.hp>0?1:0)+(Wd.max&&!Wd.dead?1:0); return n?`${n} awake`:'none awake'; })();
-  const Dd=hqData(), CY=hqCity(Dd), nx=CY.next, base=HQ_ERA[CY.era][0], pctE=nx?Math.round((CY.sum-base)/(nx[0]-base)*100):100;
-  return `<div class="card sec hq-card"><div class="row between" style="padding:0 2px 6px;gap:8px"><span class="tag">HQ · Year ${CY.year} of 5</span><span class="sub" style="font-size:13px">${CY.eraName}${nx?` → ${nx[1]} at ${nx[0]} levels`:' · max'}</span></div>
-    <div class="hq-era"><i><u style="width:${pctE}%"></u></i><span class="num">${CY.sum}/35</span></div>${hqLive()}</div>
-  <div class="card sec hq-more" style="padding-top:6px;padding-bottom:6px">
-        ${W?lazyFold('hq_world','✈️ World',`${ws.cities} cities · ${ws.countries} countries`,()=>wmCard(W)+wmPassport(W)):''}
 
-    ${lazyFold('hq_dates','📅 Dates to remember',an?`${an} today`:'next up',()=>annCard())}
-    ${lazyFold('hq_map','🗺️ Landmarks',`${lm.done.length} of ${lm.done.length+lm.todo.length}`,()=>{ const h=vJourney(); const t=document.createElement('template'); t.innerHTML=h; const c=[...t.content.children].find(e=>/The map/.test(e.querySelector('h2')?.textContent||'')); return c?c.outerHTML:''; })}
-  </div>`; }
 const hShort=h=>String(h.name||'').split(/[\s\/·]+/)[0];

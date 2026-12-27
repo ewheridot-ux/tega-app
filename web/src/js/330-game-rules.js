@@ -89,7 +89,7 @@ function cardType(c){ if (!c) return 'attack'; if (c.armor) return 'break'; if (
 const CT={attack:{n:'ATTACK',c:'#ffcf4a'},break:{n:'BREAK',c:'#e8dccb'},focus:{n:'FOCUS',c:'#6ff2ff'},rest:{n:'REST',c:'#dfe8ff'}};
 /* b396: each villain is weak to one card type (new-rule weeks) — cards of that type glow in your hand */
 const VWEAK={warden:'focus', datum:'attack', hustle:'break', social:'attack', mind:'rest', leak:'break', content:'attack'};
-const VWEAK_T={attack:'Attacks hit +25%', break:'Each quest also hits for 15', focus:'Focus gives +75%', rest:'Each Rest also hits for 10'};
+
 /* b397: synergies (new-rule weeks) — RESTED: an Attack the day after you played a Rest hits +25%; SECOND WIND: after a hard day (energy 1 or less at check-in or close) your first Attack hits +50% */
 function dayYou(d){ const D=S.days?.[d]; if (!D) return false; return !!(D.checkin||D.close||D.gentle||D.shelterStep||(D.top3||[]).some(t=>t.done)||Object.values(D.habits||{}).some(Boolean)||Object.values(R_().played||{}).some(p=>p.on===d)); }   /* b402: did YOU show up that day (not just a bank deposit) */
 function dayHard(d){ const D=S.days?.[d]; if (!D) return false; const f=[D.checkin?.feel, D.close?.feel].filter(x=>x!=null); return f.length>0 && Math.min(...f)<=1; }
@@ -235,7 +235,7 @@ function vsHtml(B, play){ const lv=levelFor(computeXP()), sky=meSky(), n=wkHand(
     <div class="vs-boss">${btBoss(B)}</div>
     <div class="vs-np foe"><b>${esc(String(B.n||'').toUpperCase())}</b><span>${esc(String(B.t||'').toUpperCase())}</span><i class="vs-hp"><u style="width:${Math.max(B.dead?0:1,Math.round(B.pct*100))}%"></u></i></div>
     <span class="vs-go">${B.dead?'BEATEN ✓':`FIGHT ▶${n?` · ${n}`:''}`}</span></div>`; }
-function vsReveal(B){ try { if (localStorage.getItem('tg.vs')===B.w) return false; localStorage.setItem('tg.vs',B.w); return !(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){ return false; } }
+
 function vsFight(){ const B=wkBoss(); if (B.none) return wkFightOpen(); if (window.__noIntro) return fightStart();   /* b361: the intro shows with Reduce Motion too (it just doesn't move) */
   const m=document.createElement('div'); m.id='vs-full'; m.className='modal vs-full'; m.innerHTML=vsHtml(B,true); document.body.appendChild(m); try { navigator.vibrate?.(15); } catch(e){}
   setTimeout(()=>{ fightStart(); setTimeout(()=>m.remove(),60); }, 2800); }   /* b370: ~3 s intro from the Today villain banner */
@@ -326,36 +326,6 @@ function fightOpen(k, last){ if (!ABOSS[k]) return; const B=aBossState(k), I=abI
 const GAME_START='2026-10-20'; // bosses, combos and coins went live here — nothing before it earns their XP
 function bossXP(){ let x=0; try { for (const k of Object.keys(ABOSS)){ let m='2026-10'; const now=TODAY.slice(0,7); while (m<=now){ const B=aBossState(k,m); if (B.dead && B.killedOn>=GAME_START) x+=300; const d=new Date(+m.slice(0,4), +m.slice(5,7), 1); m=dkey(d).slice(0,7); } } } catch(e){} return x; }
 // one row per area: the area's boss, alive or dead, with its HP
-function rosterRows(){ const R=[];
-  try { const V=vault(); if (V.max) R.push({k:'vault', area:'MODEL', c:'#ff3df2', ic:'🏦', name:'The Vault', title:'Hoard of the Agency', pct:V.pct, hp:money0(V.hp), max:money0(V.max), dead:V.hp<=0, phase:phaseOf(V.pct)[1]}); } catch(e){}
-  for (const k of ['datum','content']) { const B=aBossState(k); R.push({k, area:B.area, c:B.c, ic:B.ic, name:B.name, title:B.title, pct:B.pct, hp:Math.round(B.hp), max:B.max, dead:B.dead, phase:B.phase}); }
-  try { const W=aBoss(); if (W.max) R.push({k:'warden', area:'BODY', c:'#ff5a5a', ic:'🗿', name:'The Iron Warden', title:'Keeper of the Monthly Gate', pct:W.hp/W.max, hp:Math.round(gShowW(W.hp)).toLocaleString(), max:Math.round(gShowW(W.max)).toLocaleString()+' '+gU(), dead:!!W.dead, phase:wardenPhase(W.hp/W.max)[1]}); } catch(e){}
-  try { const Wy=wyrm(); if (Wy.need>1) R.push({k:'wyrm', area:'MONEY', c:'#39ff9f', ic:'🐉', name:'The Tax Wyrm', title:'Coiled on the Buffer', pct:Wy.pct, hp:money0(Wy.hp), max:money0(Wy.max), dead:Wy.hp<=0, phase:(WYRM_PH.find(p=>Wy.pct>=p[0])||WYRM_PH[3])[1]}); } catch(e){}
-  try { const cb=cardBosses().find(b=>!b.dead); if (cb) R.push({k:'cards', area:'MONEY', c:'#39ff9f', ic:cb.ic, name:cb.name, title:cb.title, pct:cb.pct, hp:money0(cb.hp), max:money0(cb.max), dead:false, phase:cb.pct>.66?'Full power':cb.pct>.33?'Wounded':'Cornered'}); } catch(e){}
-  for (const k of ['social','mind']) { const B=aBossState(k); R.push({k, area:B.area, c:B.c, ic:B.ic, name:B.name, title:B.title, pct:B.pct, hp:Math.round(B.hp), max:B.max, dead:B.dead, phase:B.phase}); }
-  return R; }
-function bossRoster(){ const R=rosterRows(), up=R.filter(r=>!r.dead).length;
-  return `<div class="card sec br-card"><div class="hdr"><h2>⚔️ Bosses</h2><button class="btn ghost sm" onclick="bossGo('')">All ${R.length} ›</button></div><div class="sub" style="margin:-6px 0 6px">${up} awake · ${R.length-up} down · ${MON3[+TODAY.slice(5,7)-1]} gates</div>
-    ${R.map(r=>`<button class="br-r ${r.dead?'dead':''}" style="--c:${r.c}" onclick="bossGo('${r.k==='cards'?'card-'+r.name:r.k}')"><span class="br-ic">${r.dead?'💀':r.ic}</span><span class="br-m"><span class="br-t"><b>${esc(r.name)}</b><em>${r.area}</em></span><i class="br-hp"><u style="width:${Math.max(r.dead?0:2,Math.round(r.pct*100))}%"></u></i><small>${r.dead?'Defeated':esc(r.phase)} · ${r.hp} / ${r.max}</small></span><span class="br-go">›</span></button>`).join('')}
-    <div class="sub" style="margin-top:8px">Gates reset on the 1st · beat one for 300 XP.</div></div>`; }
-function bossSheet(k){ if (ABOSS[k]) return fightOpen(k); let html='';
-  if (k==='vault') html=raidCard('vault')+`<div class="help keep" style="padding:0 6px">The money ${ME.ag} still owes you. Every agency check — typed in or found by the bank — is a hit.</div>`;
-  else if (k==='wyrm') html=raidCard('wyrm');
-  else if (k==='warden') html=wardenCard();
-  else if (k==='cards') html=bossesCard();
-  else { const B=aBossState(k), hit=B.E.filter(e=>!e.heal).slice(0,8), hl=B.E.filter(e=>e.heal).slice(0,3);
-    html=`<div class="ab-sheet" style="--c:${B.c}"><div class="row between"><span class="tag">${B.area} boss · ${MON3[+B.m.slice(5)-1]} gate</span><span class="chip">${B.dead?'💀 Defeated':B.phase}</span></div>
-      <h2 style="margin:6px 0 0">${B.name}</h2><div class="sub" style="font-style:italic">${B.title}</div>
-      <div class="ab-arena ph${B.dead?3:B.phases.indexOf(B.phase)}"><span>${B.dead?'💀':B.ic}</span></div>
-      <div class="hp big"><b style="width:${Math.max(B.dead?0:1,Math.round(B.pct*100))}%"></b><span class="num">${Math.round(B.hp)} / ${B.max} HP</span></div>
-      <p class="ab-lore">${B.lore}</p>
-      <div class="ab-ph">${B.phases.map((p,i)=>`<span class="${p===B.phase||(B.dead&&i===3)?'on':''}">${p}</span>`).join('')}</div>
-      <div class="ab-grid"><div><div class="tag">⚔️ How to hit it</div>${B.hits.map(([a,b])=>`<div class="row between ab-li"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
-        <div><div class="tag">🩸 Its attack</div><div class="ab-li"><b>${B.attack[0]}</b><div class="sub">${B.attack[1]}</div></div><div class="tag" style="margin-top:10px">🎁 Loot</div><div class="ab-li">${B.loot}</div></div></div>
-      <div class="tag" style="margin-top:12px">This month</div>${hit.length?`<div class="hits">${hit.map(h=>`<div><span class="sub num">${nice(h.d)}</span><b class="num" style="color:var(--good)">−${h.dmg}</b><small class="sub">${esc(h.l)}${h.crit?' · crit':''}</small></div>`).join('')}</div>`:'<div class="help keep note">No hits yet this month.</div>'}
-      ${hl.length?`<div class="hits" style="margin-top:6px">${hl.map(h=>`<div><span class="sub num">${nice(h.d)}</span><b class="num" style="color:var(--bad)">+${-h.dmg}</b><small class="sub">${esc(h.l)}</small></div>`).join('')}</div>`:''}
-      <button class="btn sm" style="margin-top:12px;width:100%;justify-content:center" onclick="gSheetClose();${B.go}">⚔️ Go hit it ›</button></div>`; }
-  gSheet(html); }
 
 /* ===================== b226: animated boss art (SVG + CSS) ===================== */
 function golemArt(pct, dead){ const heat=dead?0:Math.max(.25,pct), cr=`rgba(255,${Math.round(90+80*heat)},20,${(.35+.65*heat).toFixed(2)})`;
@@ -402,53 +372,10 @@ function fogArt(pct, dead){ const sun=dead?1:Math.max(0,1-pct);
     ${dead?'':`<g class="ba-blink" style="transform-origin:100px 92px"><ellipse cx="88" cy="92" rx="7" ry="4" fill="#ff9ad5"/><ellipse cx="112" cy="92" rx="7" ry="4" fill="#ff9ad5"/><circle cx="88" cy="92" r="2" fill="#2a1030"/><circle cx="112" cy="92" r="2" fill="#2a1030"/></g>`}
     ${dead?`<path d="M30 120 Q100 96 170 120" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><text x="100" y="138" text-anchor="middle" font-size="11" fill="#fff" opacity=".85">clear skies</text>`:''}
   </svg>`; }
-function stingerArt(pct, dead){ return `<svg viewBox="0 0 200 150" class="ba ${dead?'ba-dead':''}"><defs><linearGradient id="scard" x1="0" x2="1"><stop offset="0" stop-color="#2b2f3a"/><stop offset="1" stop-color="#4a5163"/></linearGradient></defs>
-    <ellipse cx="100" cy="134" rx="62" ry="7" fill="#000" opacity=".3"/>
-    <g class="${dead?'':'ba-bob'}">
-      <g class="${dead?'':'ba-tail'}" style="transform-origin:138px 96px"><path d="M138 96 Q170 92 168 62 Q166 36 140 34" stroke="#c0392b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M138 96 Q170 92 168 62 Q166 36 140 34" stroke="#ff7a59" stroke-width="3" fill="none" stroke-dasharray="6 6"/><path d="M142 26 L128 36 L144 42 Z" fill="#ffd166" stroke="#7a2b12" stroke-width="1.5"/></g>
-      <rect x="58" y="76" width="84" height="52" rx="8" fill="url(#scard)" stroke="#111" stroke-width="2.5"/>
-      <rect x="68" y="90" width="16" height="12" rx="2" fill="#d4b35a"/><path d="M68 96 H84 M76 90 V102" stroke="#8a6a12" stroke-width="1"/>
-      <text x="100" y="121" text-anchor="middle" font-size="7" fill="#ffb199" font-family="monospace">•••• 1176</text>
-      <circle cx="122" cy="90" r="4" fill="${dead?'#555':'#ff453a'}" class="ba-eye"/><circle cx="132" cy="90" r="4" fill="${dead?'#555':'#ff453a'}" class="ba-eye"/>
-      <g class="${dead?'':'ba-snapL'}" style="transform-origin:62px 90px"><path d="M62 90 L36 80 L22 66" stroke="#c0392b" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M22 66 L10 58 M22 66 L12 74" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/></g>
-      <g class="${dead?'':'ba-snapR'}" style="transform-origin:62px 112px"><path d="M62 112 L34 122 L20 136" stroke="#c0392b" stroke-width="6" fill="none" stroke-linecap="round"/></g>
-      ${[0,1,2].map(i=>`<path d="M${74+i*22} 128 L${70+i*22} 140" stroke="#c0392b" stroke-width="4" stroke-linecap="round" class="ba-leg" style="animation-delay:${i*.15}s"/>`).join('')}
-    </g></svg>`; }
-function drakeArt(pct, dead){ return `<svg viewBox="0 0 200 150" class="ba ${dead?'ba-dead':''}"><defs><linearGradient id="dscale" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#d4581a"/></linearGradient></defs>
-    <g class="${dead?'':'ba-flap'}" style="transform-origin:100px 70px"><path d="M100 70 L30 30 L46 62 L20 64 L44 82 Z" fill="#b8481a" stroke="#4a1a08" stroke-width="2.5"/><path d="M100 70 L170 30 L154 62 L180 64 L156 82 Z" fill="#b8481a" stroke="#4a1a08" stroke-width="2.5"/></g>
-    <g class="${dead?'':'ba-bob'}">
-      <path d="M70 130 Q60 96 84 80 L116 80 Q140 96 130 130 Z" fill="url(#dscale)" stroke="#4a1a08" stroke-width="3"/>
-      ${[0,1,2,3].map(i=>`<path d="M${82+i*12} ${96+(i%2)*8} l6 -6 l6 6" stroke="#ffd2a8" stroke-width="2" fill="none" opacity=".7"/>`).join('')}
-      <path d="M76 82 Q74 44 100 40 Q126 44 124 82 Z" fill="url(#dscale)" stroke="#4a1a08" stroke-width="3"/>
-      <path d="M82 46 L74 26 L90 42 M118 46 L126 26 L110 42" fill="#ffd166" stroke="#4a1a08" stroke-width="2"/>
-      <ellipse cx="90" cy="58" rx="5" ry="${dead?1:4}" fill="${dead?'#333':'#fff3b0'}" class="ba-eye"/><ellipse cx="110" cy="58" rx="5" ry="${dead?1:4}" fill="${dead?'#333':'#fff3b0'}" class="ba-eye"/>
-      <path d="M92 74 Q100 80 108 74" stroke="#4a1a08" stroke-width="2.5" fill="none"/><circle cx="95" cy="70" r="1.6" fill="#4a1a08"/><circle cx="105" cy="70" r="1.6" fill="#4a1a08"/>
-      ${dead?'':[0,1,2].map(i=>`<circle cx="${96+i*4}" cy="66" r="4" fill="#bbb" opacity=".6" class="ba-smoke" style="animation-delay:${i*.6}s"/>`).join('')}
-      <circle cx="100" cy="104" r="11" fill="#ff7a1a" stroke="#4a1a08" stroke-width="2"/><text x="100" y="108" text-anchor="middle" font-size="9" font-weight="900" fill="#4a1a08">D</text>
-    </g></svg>`; }
 
 /* ===================== b226: the Bosses page — every boss, animated, in one place ===================== */
 function bossList(){ return ladder().map(b=>({id:b.id, area:b.sub, c:b.c, name:b.n, title:b.sub, pct:b.pct, dead:b.dead, hpT:b.hp!=null?String(Math.round(b.hp)):Math.round(b.pct*100)+'%', maxT:b.max!=null?b.max+' HP':'100%', phase:b.dead?'Beaten':'Awake', phases:['Awake','Beaten'], lore:'', how:[['Play your cards',b.cards+' ready']], attack:['Heals','when you go quiet'], loot:'XP · chest · trophy', hits:[], art:()=>{ const k=b.k||(b.id==='year'?'oldyear':b.id==='season'?SEASON_SK[+THIS_Q.slice(-1)]:''), src=k&&bigStill(k); return src?`<img class="bp-art${b.dead?' dead':''}" src="${src}" alt="">`:`<div class="cf-ic">${b.dead?'💀':b.ic}</div>`; }, go:b.open})); }   /* b363: the real villain art, not its emoji */
-function bossListOld(){ const L=[];
-  try { const V=vault(); if (V.max) L.push({id:'vault', area:'MODEL', c:'#ff3df2', name:'The Vault', title:'Hoard of the Agency', pct:V.pct, dead:V.hp<=0, hpT:money0(V.hp), maxT:money0(V.max), phase:phaseOf(V.pct)[1], phases:VAULT_PH.map(p=>p[1]),
-    lore:'Your agency’s ledger, swollen with money you already earned on set. It doesn’t fight — it just sits on your pay and waits for you to forget.',
-    how:[['An agency check lands','its full amount'],['You type in a check the bank hasn’t posted','counts right away']], attack:['Slow Pay','every month a job stays unpaid, it gets harder to pry loose — chase the oldest invoice'], loot:'Broke the Bank trophy · big XP chest',
-    hits:V.hits.map(h=>({d:h.d, v:'−'+money0(h.amt), l:'check landed'})), art:()=> (pxOn()&&PXW.vault_idle)?bossSprite('vault',V,0):vaultArt(V,0), go:"go('model')"}); } catch(e){}
-  for (const k of ['datum','content']) L.push(abItem(k));
-  try { const W=aBoss(); if (W.max){ const u=gU(), w=v=>Math.round(gShowW(v)).toLocaleString(); L.push({id:'warden', area:'BODY', c:'#ff5a5a', name:'The Iron Warden', title:'Keeper of the Monthly Gate', pct:W.hp/W.max, dead:!!W.dead, hpT:w(W.hp), maxT:w(W.max)+' '+u, phase:wardenPhase(W.hp/W.max)[1], phases:['Dormant','Stirring','Cracked','Broken'],
-    lore:'A stone sentinel that measures you in weight moved. A new gate rises on the 1st of every month, sized to what you lifted before.',
-    how:[[`Every ${u} you lift`,'1 HP'],['A personal record','crit']], attack:['New gate','it rebuilds every month — miss a month and it’s waiting'], loot:'Iron trophy · rank points',
-    hits:W.hits.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(h=>({d:h.d, v:'−'+w(h.dmg), l:h.crit?h.crit+' crit':'session'})), art:()=>PXW.warden_idle?(pxOn()?bossSprite('warden',{hp:W.hp,max:W.max,pct:W.hp/W.max},false):`<img class="bossimg ${W.dead?'dead':''}" src="${PXW.warden_still.src}" alt="">`):wardenArt(W), go:"go('gym')"}); } } catch(e){}
-  try { const Wy=wyrm(); if (Wy.need>1) L.push({id:'wyrm', area:'MONEY', c:'#39ff9f', name:'The Tax Wyrm', title:'Coiled on the Buffer', pct:Wy.pct, dead:Wy.hp<=0, hpT:money0(Wy.hp), maxT:money0(Wy.max), phase:(WYRM_PH.find(p=>Wy.pct>=p[0])||WYRM_PH[3])[1], phases:WYRM_PH.map(p=>p[1]),
-    lore:'A coin-scaled serpent that eats 32% of every check you get. Its HP is your tax gap — what you owe since January minus what you’ve set aside or paid.',
-    how:[['Tax Buffer move ticked on a check','its amount'],['Estimated payment logged','its amount'],['A write-off confirmed','32% of it']], attack:['Hoard','every check that lands grows it by 32% of the check'], loot:'Wyrmslayer trophy · big XP chest',
-    hits:Wy.hits.map(h=>({d:h.d, v:'−'+money0(h.amt), l:h.l||'set aside'})), art:()=> (pxOn()&&PXW.wyrm_idle)?bossSprite('wyrm',Wy,0):wyrmArt(Wy,0), go:"go('money');setMoneyTab('taxes')"}); } catch(e){}
-  try { for (const b of cardBosses()) L.push({id:'card-'+b.name, area:'MONEY', c:b.name==='Savor'?'#ff6b5a':'#ff9a3c', name:b.name, title:b.title, pct:b.pct, dead:b.dead, hpT:money0(b.hp), maxT:money0(b.max), phase:b.dead?'Slain':b.pct>.66?'Full power':b.pct>.33?'Wounded':'Cornered', phases:['Full power','Wounded','Cornered','Slain'],
-    lore:b.name==='Savor'?'A scorpion made of plastic and late fees. It’s the smaller one — and it’s over its $1,000 limit, so it strikes first.':'An orange drake that hoards your old purchases. Bigger and slower — it gets its turn after the Stinger falls.',
-    how:[['A card payment you tick on a check','its amount'],['Paid to $0','+500 XP kill']], attack:['Interest','~27% a year gets added back every month you carry a balance'], loot:'+500 XP · card freed for good',
-    hits:b.hits.map(h=>({d:h.d, v:'−'+money0(h.amt), l:'payment'})), art:()=>bossArtFor(b.name,b.pct,b.dead,b.name==='Savor'?stingerArt:drakeArt), go:"go('money')"}); } catch(e){}
-  for (const k of ['social','mind']) L.push(abItem(k));   // b317: the Someday Spider retired with the side hustle
-  return L; }
+
 const BOSS_SPR={hustle:'spider',datum:'golem', content:'algo', social:'hermit', mind:'fog', Savor:'stinger', Discover:'drake'};
 function bossArtFor(key, pct, dead, svg){ const sp=BOSS_SPR[key]; if (sp && PXW[sp+'_idle'] && pxOn()) return bossSprite(sp, {hp:dead?0:Math.max(1,pct*100), max:100, pct}, 0); if (sp && PXW[sp+'_idle']) return `<img class="bossimg ${dead?'dead':''}" style="image-rendering:pixelated" src="${(PXW[sp+'_still']||PXW[sp+'_idle']).src}" alt="">`; return svg(pct, dead); }
 function abItem(k){ const B=aBossState(k), A={datum:golemArt, content:algoArt, social:hermitArt, mind:fogArt, hustle:(p,d)=>`<div class="bossimg ${d?'dead':''}" style="font-size:72px;display:grid;place-items:center">🕷️</div>`}[k];
@@ -457,10 +384,7 @@ function abItem(k){ const B=aBossState(k), A={datum:golemArt, content:algoArt, s
 let bossFocus=null;
 function bossGo(id){ bossFocus=id; go('bosses'); setTimeout(()=>document.getElementById('boss-'+id)?.scrollIntoView({behavior:'smooth',block:'start'}),120); }
 function vBosses(){ return `<div class="bp-head sec"><button class="btn ghost sm" onclick="stMode='progress';go('evolve')">‹ Profile</button><div><h1>Bosses</h1><div class="sub">Weekly · season · year</div></div></div><div class="card sec">${ladderHtml()}</div>${moneyQuestsCard()}`; }
-function vBossesOld(){ const L=bossList(), up=L.filter(b=>!b.dead).length, mo=MON3[+TODAY.slice(5,7)-1], left=monthDays(TODAY.slice(0,7))-(+TODAY.slice(8,10));
-  return `<div class="bp-head sec"><button class="btn ghost sm" onclick="stMode='progress';go('evolve')">‹ Profile</button><div><h1>⚔️ Bosses</h1><div class="sub">${up} awake · ${L.length-up} down · ${mo} gates close in ${left} day${left===1?'':'s'}</div></div></div>
-    <div class="bp-jump sec">${L.map(b=>`<button style="--c:${b.c}" class="${b.dead?'dead':''}" onclick="document.getElementById('boss-${b.id}')?.scrollIntoView({behavior:'smooth',block:'start'})"><i>${b.dead?'💀':''}</i>${esc(b.name.replace(/^The /,''))}</button>`).join('')}</div>
-    ${L.map(bossCardHtml).join('')}`; }
+
 function bossCardHtml(b){ const pi=b.dead?b.phases.length-1:Math.max(0,b.phases.indexOf(b.phase));
       return `<div class="card sec bp-card ${b.dead?'dead':''} ${bossFocus===b.id?'focus':''}" id="boss-${b.id}" style="--c:${b.c}">
       <div class="row between"><span class="bp-area">${b.area}</span><span class="chip">${b.dead?'💀 Defeated':esc(b.phase)}</span></div>

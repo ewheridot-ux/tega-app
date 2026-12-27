@@ -103,8 +103,8 @@ function shopBuy(id){ const it=SHOP.find(x=>x.id===id); if (!it) return; if (gol
   if (id==='reroll'){ const q=weekQ(isoWeek(TODAY)), O=mqOpts().filter(t=>'💰 '+t!==q.text); if (O.length) q.text='💰 '+O[Math.floor(Math.random()*O.length)]; }
   commit({skipXp:true});
   toast(id==='shield'?'🛡️ Shield bought':id==='bomb'?'🧨 A bomb card is in tonight’s hand':id==='chest'?'🎁 Chest added — open it from your loot':id==='reroll'?'🎲 New weekly quest':`${it.ic} ${it.n} — enjoy it, you earned it`); }
-function bombPick(){ const it=SHOP.find(x=>x.id==='bomb'); gSheet(`<span class="tag">Boss bomb · ${it.cost} 💰</span><h2 class="g-sh-t">Which boss?</h2><div class="shop">${Object.entries(ABOSS).map(([k,B])=>{ let st=null; try { st=aBossState(k); } catch(e){} return `<div class="shop-i"><span>${bossMini('ab_'+k)||B.ic||'👹'}</span><div><b>${esc(B.n||B.name||k)}</b><small>${st?`${Math.round(st.hp)}/${st.max} HP`:''}</small></div><button class="btn sm" onclick="bombBoss('${k}')">Bomb</button></div>`; }).join('')}</div>`); }
-function bombBoss(k){ const it=SHOP.find(x=>x.id==='bomb'); if (goldNow()<it.cost) return toast(`Need ${it.cost-goldNow()} more 💰`); const R=R_(); (R.spent ||= []).push({d:TODAY, item:'bomb', cost:it.cost, k}); commit({skipXp:true}); gSheetClose(); toast('🧨 Boom — 25 damage'); }
+
+
 /* b360: places (canvas Shop/Hall/Deck/Quests/Rules T4) — every place is a room with someone in it who tells you the one thing that matters now. Stills only: NPCs don't loop. */
 const ROOMS={shop:{bg:'int_shop',npc:'npc_shopkeeper',t:'ITEM SHOP',who:'SHOPKEEP',c:'#ffd36b'},hall:{bg:'int_hall',npc:'npc_curator',t:'THE HALL',who:'CURATOR',c:'#b46cff'},war:{bg:'int_war',npc:'npc_strategist',t:'WAR ROOM',who:'STRATEGIST',c:'#ff7a5c'},
   guild:{bg:'int_guild',npc:'npc_guildmaster',t:'QUEST LOG',who:'GUILD',c:'#7dffa8'},library:{bg:'int_library',npc:'npc_marshal',t:'HOW TO PLAY',who:'THE MARSHAL',c:'#6cc6ff'},
@@ -124,8 +124,7 @@ function shopBody(){ const g=goldNow(), E=goldEarned(), sl=shieldsLeft(), missed
 function questLogData(){ const d=S.days[TODAY]||day(TODAY), t3=d.top3.filter(t=>(t.text||'').trim()), t3d=t3.filter(t=>t.done).length, h=Object.values(d.habits||{}).filter(Boolean).length;
   const WL=weekInits(THIS_WEEK), wk=week(THIS_WEEK), mq=weekQ(THIS_WEEK), wTot=WL.length+(mq?1:0), wDone=WL.filter(i=>wk.inits[i.id]).length+(mq&&mq.done?1:0);
   return {t3d, h, hTot:S.habits.length, daily:dayClear(TODAY), wDone, wTot, weekly:weekClear(THIS_WEEK), mq, tier:seasonTrack().tier}; }
-function questLine(){ if (curDay!==TODAY) return ''; const Q=questLogData();
-  return `<button class="ql-line" onclick="questLogOpen()"><span>📜</span><b>Quest log</b><i>·</i><span class="${Q.weekly?'ok':''}">week ${Q.wDone}/${Q.wTot||0}</span>${Q.daily?'<i>·</i><span class="ok">day cleared ✓</span>':''}<em>›</em></button>`; }
+
 // trophies: titles, ranks and badges in one place (they used to be separate counters)
 function trophiesBody(){ const T=titlesAll(), U=T.filter(t=>t[2]), MR=(()=>{ try { return moneyRank(); } catch(e){ return null; } })(), cur=titleNow();
   const ranks=AREAS.map(a=>{ const I=areaInfo(a.k); return I?`<div class="tr-r" style="--c:${a.c}"><span>${esc(a.n)}</span><b>${esc(I.rank)}</b><em>LV ${I.lvl}</em></div>`:''; }).join('');
@@ -206,7 +205,7 @@ const SWM=(()=>{ let ctx=null, timer=null, step=0, gain=null;
     off(){ try { if (gain&&ctx) gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.6); const t=timer; timer=null; setTimeout(()=>clearInterval(t),650); } catch(e){} } }; })();
 function swrOpen(q){ swrQ=q||THIS_Q; swrI=0; swrRender(); SWM.on(); }
 function swrClose(){ swrT.forEach(clearTimeout); swrT=[]; SWM.off(); document.getElementById('swr')?.remove(); }
-function swrPick(st){ const R=R_(), nq=nextQ(swrQ); (R.sFocus ||= {})[nq]=st; commit({skipXp:true}); const m=document.getElementById('swr'); m?.querySelectorAll('.sw-pk button').forEach(b=>b.classList.add(b.dataset.s===st?'won':'gone')); SFX.play('loot'); SWM.duck(); hapHit('break'); swrT.push(setTimeout(()=>{ swrI++; swrRender(); },1300)); }
+
 function swrNext(){ SWM.on(); const m=document.getElementById('swr'); if (!m) return; swrI++; swrRender(); }
 function swrCount(el,to,ms,tick){ if (!el) return; const t0=performance.now(), f=()=>{ const k=Math.min(1,(performance.now()-t0)/ms), v=Math.round(to*(1-Math.pow(1-k,3))); if (el.textContent!==String(v)&&tick) SFX.play('tick'); el.textContent=v; if (k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
 function swrBurst(n,glyph,col){ return [...Array(n)].map((_,i)=>{ const a=i/n*Math.PI*2+(i%3)*.3, r=110+(i*53)%120; return `<i style="--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r)}px;--r:${(i*67)%360}deg;--d:${(i%5)*.03}s;color:${col}">${glyph}</i>`; }).join(''); }

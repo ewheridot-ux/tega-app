@@ -38,7 +38,7 @@ function remember(){
 /* ---------- weekly reset: one guided flow (recap → clean up → next week → money) ---------- */
 let rsStep=0, rsW=null, rsCarry={}, rsKill={}, rsPush={}, rsQuest={};
 function resetWeek(){ return new Date().getDay()===0 ? THIS_WEEK : weekShift(THIS_WEEK,-1); }
-function resetDue(){ const dow=new Date().getDay(), R=resetWeek(), wk=week(R); if (wk.reset || wk.review?.done) return null; if (dow===0) return R; if (dow<=2 && Object.keys(S.days).some(k=>isoWeek(k)===R)) return R; return null; }
+
 function rsLeft(R){
   const wk=week(R), ex=(wk.extra||[]).filter(i=>!wk.inits[i.id]);
   const stale=(S.quests||[]).filter(q=>!q.done && q.created && daysBetween(q.created,TODAY)>=7);
@@ -47,7 +47,7 @@ function rsLeft(R){
   return {ex,stale,late,t3};
 }
 function openReset(w){ return openReview(w); }
-function openResetOld(w){ rsW=w||resetWeek(); rsStep=0; rsCarry={}; rsKill={}; rsPush={}; rsQuest={}; for (const i of rsLeft(rsW).ex) rsCarry[i.id]=true; renderReset(); }
+
 function closeReset(){ const m=document.getElementById('rs'); if (m) m.remove(); }
 function rsAutoTracks(){ const wk=ensureWeek(rsW), sug=trackSuggest(rsW); wk.review.tracks ||= {}; for (const t of TRACKS) if (sug[t.key] && !wk.review.tracks[t.key]) wk.review.tracks[t.key]=sug[t.key].v; commit({skipXp:true}); renderReset(); }
 function rsTrack(t,v){ const wk=ensureWeek(rsW); wk.review.tracks ||= {}; wk.review.tracks[t] = wk.review.tracks[t]===v ? '' : v; commit({skipXp:true}); renderReset(); }
@@ -107,22 +107,10 @@ function finishReset(){
 /* ---------- voice: the character's lines (local pool + lines written by Claude in Tega's voice) ---------- */
 let voiceIdx=0, voiceBusy=false, sampleLib=null;
 (async()=>{ try { if (window.claude && typeof claude.use==='function') sampleLib = await claude.use('sample'); if (sampleLib && typeof view!=='undefined' && view==='evolve') render(); } catch(e){} })();
-function voiceBucket(){ const hr=new Date().getHours(), d=S.days[TODAY]; if (hr>=22||hr<5) return 'night'; if (d && d.top3.some(t=>t.text.trim()) && d.top3.every(t=>t.done)) return 'done'; if (hr<12 && !d?.checkin) return 'morning'; return 'day'; }
-function voiceAI(){ const v=S.voice; if (!v || v.d!==TODAY || !v.lines) return []; const b=voiceBucket(), L=v.lines; return [...(L[b]||[]), ...(b==='day'?[]:(L.day||[]))]; }
-function voicePool(mood,k){ return rpgC('voice:'+mood+':'+k+':'+new Date().getHours(), ()=>voicePool0(mood,k)).slice(); }   // b298: once per data version and hour
-function voicePool0(mood,k){
-  const hr=new Date().getHours(), no=new Set(S.voiceNo||[]), Q=QUOTES[mood]||QUOTES.neutral, sh=(parseInt(TODAY.replace(/-/g,''),10)+hr)%Q.length;
-  const q=[...Q.slice(sh),...Q.slice(0,sh)];
-  if (k!==TODAY) return q.slice(0,4);
-  const obs=observeAll(), ai=voiceAI(), mem=remember(), out=[];
-  const n=Math.max(obs.length, ai.length, mem.length);
-  for (let i=0;i<n;i++){ if (ai[i]) out.push(ai[i]); if (obs[i]) out.push(obs[i]); if (mem[i]) out.push(mem[i]); }
-  if (!S.days[TODAY]?.checkin && hr<12) out.push(...QUOTES.morning.slice(sh%QUOTES.morning.length).slice(0,2));
-  out.push(...q.slice(0,4));
-  return [...new Set(out)].filter(x=>!no.has(x));
-}
-function voiceLine(mood,k){ const p=voicePool(mood,k); return p.length ? p[voiceIdx%p.length] : pick(QUOTES.neutral); }
-function voiceNext(mood,k){ petLine=null; voiceIdx++; const el=document.getElementById('quip'); if (!el) return; el.style.opacity=0; setTimeout(()=>{ el.textContent=voiceLine(mood,k); el.style.opacity=1; },120); }
+
+
+   // b298: once per data version and hour
+
 function voiceFacts(){
   const d=S.days[TODAY], F=flexNow(), st=dailyStreak(), f=[], now=new Date();
   f.push(`time: ${now.toLocaleDateString('en-US',{weekday:'long'})} ${now.toTimeString().slice(0,5)}`);
@@ -180,27 +168,7 @@ async function voiceGen(quiet){
     if (!quiet) toast(e&&e.code==='not_granted'?'No problem. He’ll stick to the built-in lines.':e&&e.code==='rate_limited'?'Too many asks right now. Try again in a bit.':'Couldn’t write new lines just now. Try again later.');
   }
 }
-function voiceRate(i,up){
-  const all=voiceAllToday(), t=all[i]; if (!t) return;
-  const A=(S.voiceLiked ||= []), B=(S.voiceNo ||= []), from=up?B:A, to=up?A:B;
-  const j=from.indexOf(t); if (j>=0) from.splice(j,1);
-  const h=to.indexOf(t); if (h>=0) to.splice(h,1); else to.push(t);
-  while (A.length>20) A.shift(); while (B.length>20) B.shift();
-  commit({skipXp:true});
-}
-function voiceAllToday(){ const v=S.voice; if (!v||v.d!==TODAY||!v.lines) return []; return ['morning','day','done','night'].flatMap(k=>v.lines[k]||[]); }
-function voiceCard(){
-  const all=voiceAllToday(), A=new Set(S.voiceLiked||[]), B=new Set(S.voiceNo||[]);
-  return `<div class="card sec"><div class="hdr"><h2>Voice</h2><span class="sub">${all.length?'written today':'built-in lines'}</span></div>
-    <div class="sub" style="margin-bottom:8px">Tell him how you talk. The more specific, the more he sounds like you.</div>
-    <textarea rows="3" style="width:100%;box-sizing:border-box" placeholder="e.g. dry, sarcastic, I roast myself, I say “be so fr” a lot, never corny, references to Chicago and anime" onchange="S.voiceNotes=this.value.trim().slice(0,600);commit({skipXp:true})">${esc(S.voiceNotes||'')}</textarea>
-    ${sampleLib?`<button class="btn" style="margin-top:10px;width:100%;justify-content:center" ${voiceBusy?'disabled':''} onclick="voiceGen()">${voiceBusy?'Writing…':all.length?'Write a new set':'Write today’s lines'}</button>
-    <div class="row between" style="margin-top:10px;gap:10px;flex-wrap:nowrap"><span class="sub" style="min-width:0">Write a fresh set when I check in each morning</span><button class="btn ghost sm" onclick="S.voiceAuto=!S.voiceAuto;commit({skipXp:true})" aria-pressed="${!!S.voiceAuto}">${S.voiceAuto?'On':'Off'}</button></div>
-    <div class="help" style="margin-top:8px">Fresh lines come from Tega, using today’s numbers.</div>`
-    :`<div class="help" style="margin-top:8px">Fresh daily lines aren’t available in this view, so he’s using the built-in ones.</div>`}
-    ${all.length?`<div class="stack" style="gap:6px;margin-top:12px;grid-template-columns:minmax(0,1fr)">${all.map((t,i)=>`<div class="row between" style="gap:8px;flex-wrap:nowrap;padding:8px 12px;border-radius:var(--r2);background:var(--card2);${B.has(t)?'opacity:.45':''}"><span style="min-width:0;font-size:13px;${B.has(t)?'text-decoration:line-through':''}">${esc(t)}</span><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="iconbtn" style="background:${A.has(t)?'var(--gold)':'var(--card)'}" onclick="voiceRate(${i},true)" aria-label="That’s me" aria-pressed="${A.has(t)}">👍</button><button class="iconbtn" style="background:${B.has(t)?'var(--muted)':'var(--card)'}" onclick="voiceRate(${i},false)" aria-label="Not me" aria-pressed="${B.has(t)}">👎</button></span></div>`).join('')}</div><div class="help" style="margin-top:8px">👍 teaches him what’s you. 👎 retires the line and steers the next set away from it.</div>`:''}
-  </div>`;
-}
+
 const RARE_FROM='2026-10-05';
 const RARE_CH=['Send the one message you have been avoiding','Twenty minutes at the bench before anything else','Post something unpolished','Walk for thirty minutes with no phone','Clear the oldest quest on your list','Text someone you have not spoken to in a month','Put every tool on the bench back in its place'];
 function dayHash(k){ let h=7; for (let i=0;i<k.length;i++) h=(h*31+k.charCodeAt(i))>>>0; return h; }
@@ -213,8 +181,8 @@ function rareBanner(){ const r=rareDay(TODAY); if(!r) return ''; const d=S.days[
 const dayOn = k => dayActive(k) || !!(S.shieldUsed && S.shieldUsed[k]) || rpgSafe(k) || rlEmber(k);
 function perfectWeeks(){ const ws=new Set(Object.keys(S.days).map(isoWeek)); let n=0; for (const w of ws) if (w<THIS_WEEK && weekDays(w).every(dayActive)) n++; return n; }
 const shieldsLeft = () => { let earned=perfectWeeks(), cap=3; try { earned+=tierShields()+shieldsBought()+treeShields(); cap=shieldCap(); } catch(e){} return Math.max(0, Math.min(cap, earned - Object.keys(S.shieldUsed||{}).length)); };
-function shieldOffer(){ const y=addDays(TODAY,-1); return shieldsLeft()>0 && !dayOn(y) && dayOn(addDays(y,-1)) ? y : null; }
-function useShield(k){ if (shieldsLeft()<=0) return; (S.shieldUsed ||= {})[k]=TODAY; commit({skipXp:true}); toast('🛡️ Shield used — the streak holds'); }
+
+
 function landmarks(){
   const D=ensureDatum(), M=S.money, L=[], add=(ic,name,date)=>L.push({ic,name,date:date||''}), min=a=>a.filter(Boolean).sort()[0]||'';
   const lvl=levelFor(computeXP()), logs=D.prototypes.flatMap(p=>p.log||[]), H=M.hist||[];
@@ -273,47 +241,16 @@ function vToday(){
   ${(()=>{ const ms=homeStrips(); return ms?`<div class="td-loot sec">${ms}</div>`:''; })()}${bountyChip()}`:''}${S.datum&&S.datum.session?benchCard():''}`;
 }
 /* b338: the hero shows the climb (XP bar to the next level, today's gain) and the fight (the boss closest to falling this month) */
-function homeXpBar(xp, lvl, base, need, pct){ const today=dayXpFor(curDay), left=Math.max(0,need-xp), max=lvl>=MAXLVL;
-  return `<button class="hxp" onclick="go('evolve')" aria-label="${max?'Max level':`${left} XP to level ${lvl+1}`}">
-    <div class="hxp-top"><b>${max?'MAX LEVEL':`→ Lv ${lvl+1}`}</b><span class="num">${today?`+${today} today`:'no XP yet today'}</span></div>
-    <div class="hxp-bar"><b style="width:${Math.round(pct*100)}%"></b>${today&&!max?`<i style="left:${Math.max(0,Math.round(pct*100)-Math.round(Math.min(today,xp-base)/Math.max(1,need-base)*100))}%;width:${Math.round(Math.min(today,xp-base)/Math.max(1,need-base)*100)}%"></i>`:''}</div>
-    <small class="num">${max?'every level cleared':`${left.toLocaleString()} XP to go`}</small></button>`; }
+
 function homeBossPick(){ try { const L=Object.keys(ABOSS).map(k=>aBossState(k)).filter(B=>!B.dead); if (!L.length) return null;
     const hitToday=B=>B.E.some(e=>e.d===TODAY&&e.dmg>0); return L.sort((a,b)=>((b.hand.length>0)-(a.hand.length>0))||(hitToday(b)-hitToday(a))||(a.pct-b.pct))[0]; } catch(e){ return null; } }
-function homeBoss(){ const W=wkBoss(); if (!W.none) return homeWk(W); const B=homeBossPick(); if (!B) return `<div class="hboss dead"><span class="hb-ic">💀</span><div><b>Every boss is down this month</b><small>New ones spawn on the 1st</small></div></div>`;
-  const tip=(B.hits[0]||[])[0]||'', dmgToday=B.E.filter(e=>e.d===TODAY&&e.dmg>0).reduce((a,e)=>a+e.dmg,0);
-  return `<button class="hboss" style="--c:${B.c}" onclick="bossSheet('${B.k}')" aria-label="Boss ${esc(B.name)}, ${Math.round(B.hp)} of ${B.max} HP">
-    <span class="hb-ic ph${B.phases.indexOf(B.phase)}">${B.ic}</span>
-    <div class="hb-m"><div class="hb-top"><b>${esc(B.name.replace(/^The /,''))}</b><span class="chip">${esc(B.phase)}</span></div>
-      <div class="hp"><b style="width:${Math.max(1,Math.round(B.pct*100))}%"></b><span class="num">${Math.round(B.hp)} / ${B.max} HP</span></div>
-      <small>${B.hand.length?`<b class="hb-cards">${B.hand.length} card${B.hand.length===1?'':'s'} to play</b>`:`${dmgToday?`−${Math.round(dmgToday)} HP today · `:''}${esc(tip.toLowerCase())} → card`}</small></div></button>`; }
-function homeWk(B){ const n=wkHand(B).length, A=areaOf(B.area);
-  return `<button class="hboss" style="--c:${B.c}" onclick="wkFightOpen()" aria-label="Weekly villain ${esc(B.n)}, ${Math.round(B.hp)} of ${B.max} HP">
-    <span class="hb-ic">${B.dead?'💀':pxImg(B.k+'_still','hb-px')||B.ic}</span>
-    <div class="hb-m"><div class="hb-top"><b>${esc(B.n.replace(/^The /,''))}</b><span class="chip">${B.dead?'Beaten':B.st+' ×2'}</span></div>
-      <div class="hp"><b style="width:${Math.max(B.dead?0:1,Math.round(B.pct*100))}%"></b><span class="num">${Math.round(B.hp)} / ${B.max} HP</span></div>
-      <small>${B.dead?'Trophy won · next villain Monday':n?`<b class="hb-cards hb-play">▶ Play ${n} card${n===1?'':'s'}</b> · ${B.left}d left`:`${B.left}d left · ${esc(B.st)} cards hit ×2`}</small></div></button>`; }
+
+
 /* b343: quests have tiers you can see — Main is legendary gold, Weekly epic purple, Side rare blue, Dailies common green, bosses red.
    Same colour, badge and check shape wherever a quest shows, so the kind of quest reads before the words do. */
 function qHead(t,ic,label,right){ return `<div class="qh qh-${t}"><span class="qh-pill"><span aria-hidden="true">${ic}</span>${label}</span>${right?`<span class="qh-r num">${right}</span>`:''}</div>`; }
 /* b313: home shows quests again — side quests, this week (initiatives + money quest) and one season line; the old “More” fold is gone */
-function homeWins(isToday){ const mu=isToday?String(nextUp()||''):'', L=S.wins.filter(x=>x.d===curDay&&!(/landed/.test(x.text)&&/landed/.test(mu))), open=homeOpen.win;   /* b352: the loot banner already says it */
-  return `<div class="td-wins">${L.map(x=>`<span class="td-win" data-hold="win:${x.id}">${pxImg('ck_win','px-i')||'★'}${esc(x.text)}</span>`).join('')}${open?'':`<button class="td-win add" onclick="homeOpen.win=true;render();setTimeout(()=>document.getElementById('winInput')?.focus(),60)">＋ Win</button>`}</div>
-    ${open?`<form class="inline td-winf" onsubmit="homeOpen.win=false;return addWin(event)"><input class="inp" id="winInput" maxlength="140" placeholder="What did you win?" autocomplete="off"><button class="btn">Add</button></form>`:''}`; }
-function homeWeek(){ const Q=questLogData(), WL=weekInits(THIS_WEEK), wk=week(THIS_WEEK), SB=seasonBoss(), T=seasonTrack(), se=season();
-  const row=(on,txt,act,sub)=>`<div class="check ${on?'on':''}" onclick="${act}"><div class="box">${on?'✓':''}</div><div class="txt">${txt}${sub?` <span class="sub">· ${sub}</span>`:''}</div></div>`;
-  const left=Math.max(0,daysBetween(TODAY,wRange(THIS_WEEK)[1]));
-  const wkH=(WL.length||Q.mq)?`<div class="qt-wrap qt-week">${qHead('week','📅','Weekly quests',`${Q.wDone}/${Q.wTot}${Q.weekly?' 🔥':` · ⏳${left}d`}`)}
-    <div class="stack qt qt-week">${(()=>{ const pg=i=>{ if (!i.src) return ''; const n=(wk.prog||{})[i.id] ?? wkProg(THIS_WEEK,i) ?? 0, t=wkTargetOf(i,THIS_WEEK); return t?`<span class="qpg"><i style="width:${Math.min(100,Math.round(n/t*100))}%"></i></span><span class="sub num">${Math.round(n*10)/10}/${t}</span>`:''; };
-      const rows=[...WL.map(i=>[!!wk.inits[i.id],row(!!wk.inits[i.id],esc(i.text)+pg(i),`toggleInit('${THIS_WEEK}','${i.id}')`)]), ...(Q.mq?[[!!Q.mq.done,row(!!Q.mq.done,esc(Q.mq.text.replace(/^💰 /,'')),Q.mq.done?`questUndo('${Q.mq.id}')`:`questDone('${Q.mq.id}')`,'money quest')]]:[])];
-      const todo=rows.filter(r=>!r[0]), done=rows.filter(r=>r[0]), all=homeOpen.wkAll, L=all?[...todo,...done]:todo.slice(0,4);   // open goals first, 4 at a glance
-      return L.map(r=>r[1]).join('')+(rows.length>L.length||all?`<button class="btn ghost sm" style="width:100%" onclick="homeOpen.wkAll=!homeOpen.wkAll;render()">${all?'Show fewer':`Show all ${rows.length}${done.length?` · ${done.length} done`:''}`}</button>`:''); })()}</div></div>`
-    :`<button class="btn ghost sm" style="margin-top:14px" onclick="go('week')">Set this week’s goals ›</button>`;
-  return wkH; }
-function homeQuests(noWeek){ const Q=questLogData(), WL=weekInits(THIS_WEEK), SB=seasonBoss(), se=season();
-  const seasonL=`<button class="ql-line qt-boss" style="margin-top:14px" onclick="${SB.cards?'seasonFight()':'seasonOpen()'}"><span>${SB.ic}</span><b>${SB.dead?esc(SB.n)+' defeated':'Defeat '+esc(SB.n)}</b><i>·</i><span>${SB.cards&&!SB.dead?(SB.fight?`fight · ${seasonDeck(SB.q).filter(c=>!c.played).length} cards`:`${SB.hits} cards`):SB.hp?`${SB.hits}/${SB.need}`:'set goals'}</span><em>›</em></button>`;
-  return questsCard(TODAY).replace(/\n  <\/div>$/, '')+(noWeek?'':homeWeek())+seasonL+(()=>{ const Y=yearBoss(); return `<button class="ql-line qt-boss" style="margin-top:8px" onclick="yearFight()"><span>${Y.dead?'💀':Y.ic}</span><b>${Y.dead?esc(Y.n)+' defeated':'Defeat '+esc(Y.n)}</b><i>·</i><span>${Y.open?'showdown':Y.deck.length+' cards'}</span><em>›</em></button>`; })()+`\n  </div>`; }
-function shiftDay(n){ const k=addDays(curDay,n); if(k>TODAY) return; curDay=k; render(); }
+
 function toggleTop3(i){ const d=ensureDay(curDay); if(!d.top3[i].text.trim()){ toast('Write it first'); return; } d.top3[i].done=!d.top3[i].done; if (!d.top3[i].done && d.top3[i].autoDone) d.top3[i].autoOff=1; krCredit('t3:'+curDay+':'+i, d.top3[i].text, d.top3[i].track, d.top3[i].done); commit(); if(d.top3.every(t=>t.done)){ toast('Top 3 done. That\'s the day. 🔥'); sprPlay('hype'); } }
 function setTop3(i,v){ const d=ensureDay(curDay); d.top3[i].text=v; commit({skipXp:true}); }
 function setTop3Track(i,v){ const d=ensureDay(curDay); d.top3[i].track=v; commit({skipXp:true}); }
@@ -324,42 +261,9 @@ function toggleInit(w,id){ const wk=ensureWeek(w); wk.inits[id]=!wk.inits[id]; (
 
 
 /* b370: Today's pieces — the boss banner, the line, the battle cards */
-const VTAG={leak:'Drain of the small purchases',fog:'Thinks for you so you don\u2019t',hermit:'Keeps you home',warden:'All or nothing',golem:'Tomorrow, always tomorrow',spider:'Spins every thought twice'};
+
 const T3_ART={modeling:'post',content:'post',grillz:'bench',financial:'paid',fitness:'gym',personal:'checkin',relationships:'checkin',learning:'main',hustle:'main'};
-function tdBoss(W){ if (!W || W.none) return homeBoss(); const max=W.max||W.full||Math.max(1,W.hp), pct=W.dead?0:Math.max(0,Math.min(1,W.hp/max)), it=btIntent(W);
-  return `<button class="tb td1" onclick="vsFight()" aria-label="Fight ${esc(W.n)}"><img src="${bigStill(W.k)||''}" alt=""><span class="tb-t"><small>${W.dead?'BEATEN THIS WEEK':'VILLAIN · TAP TO FIGHT'}</small><b>${esc(String(W.n).toUpperCase())}</b>${VTAG&&VTAG[W.k]?`<em>${esc(VTAG[W.k])}</em>`:''}</span>
-    ${it?`<span class="tb-in">NEXT MOVE: ${esc(it.t)} · ${esc(it.stop).toUpperCase()}</span>`:''}<span class="tb-hp"><i style="width:${Math.round(pct*100)}%"></i><b class="num">${!W.dead&&W.armorLeft>0?`🛡${W.armorLeft} · `:''}${W.dead?'0':Math.round(W.hp)} HP</b></span></button>`; }
-function tdLine(W,d,t3done){ const it=W&&!W.none?btIntent(W):null, v=W&&!W.none?vilShort(W):'';
-  if (!d.checkin) return 'Check in first — 30 seconds, and it sets today’s board.';
-  if (W&&W.dead) return `${v} is down. Anything you play now is bonus XP.`;
-  if (t3done===3) return 'Hand cleared. Everything else today is extra damage.';
-  if (it && /HEAL/.test(it.t)) return `${v} heals tonight unless you play a card. One is enough.`;
-  if (it && /ESCAPE/.test(it.t)) return `${v} escapes at midnight. Play your hand to finish it.`;
-  if (!d.top3.some(t=>t.text.trim())) return 'Deal your hand: three things that move the week.';
-  return `${3-t3done} card${3-t3done===1?'':'s'} left to play. ${v} is watching.`; }
-function t3Quest(t, w){ const L=weekInits(w); if (t.q) return L.find(q=>q.id===t.q)||null; if (!t.text.trim()) return null;
-  const words=t.text.toLowerCase().match(/[a-z]{4,}/g)||[]; return L.find(q=>{ const qt=String(q.text||'').toLowerCase(); return words.some(x=>qt.includes(x.slice(0,5))); })||(t.track?L.find(q=>q.track===t.track):null)||null; }
-function tdCard(t,i,W,w){ const filled=!!t.text.trim(), q=filled?t3Quest(t,w):null, r=!filled?'C':t.done&&day(curDay).top3.every(x=>x.done)?'L':q?'E':'R', art=(PXW['cart_'+(T3_ART[t.track]||'main')]||{}).src||'';
-  const area=T[t.track]?T[t.track].name.split(' ')[0].toUpperCase():['MONEY','BUILD','LIFE'][i];
-  return `<div class="tc r-${r} ${pxc('card2_'+r)} ${t.done?'done':''} ${filled?'':'empty'}" data-hold="t3:${i}" role="button" tabindex="0" onclick="${filled?`toggleTop3(${i})`:`t3Edit(${i})`}" aria-label="${filled?(t.done?'Undo ':'Play ')+esc(t.text):'Write card '+(i+1)}">
-    <span class="tc-g num">${t.done?'✓':RULES.mainP}</span><i class="tc-cb" aria-hidden="true"></i><span class="tc-n">${area}</span>
-    <span class="tc-a">${art?`<img src="${art}" alt="">`:''}</span>${t.done?'<b class="tc-st">PLAYED</b>':''}
-    <span class="tc-x ${t.when?'w':''}"><span>${filled?esc(t.text):`<i>${['Money move','Build','Life'][i]}</i>`}</span>${t.when?`<small>⏱ ${esc(t.when)}</small>`:''}</span>
-    <span class="tc-p">${q?'→ '+esc(String(q.text).replace(/\s*\(.*\)$/,'')):filled?'+ link a quest':'tap to write'}</span>
-    <button class="tc-e" onclick="event.stopPropagation();t3Edit(${i})" aria-label="Edit card ${i+1}">✎</button></div>`; }
-function t3Edit(i){ const d=ensureDay(curDay), t=d.top3[i], w=isoWeek(curDay), L=weekInits(w), cur=t3Quest(t,w);
-  gSheet(`<div class="te"><h2 class="g-sh-t">Card ${['I','II','III'][i]}</h2>
-    <textarea class="inp te-t" id="te-t" rows="2" maxlength="80" placeholder="${['Money move','Build','Life'][i]}">${esc(t.text)}</textarea>
-    <div class="te-l">AREA</div><div class="te-ch">${Object.values(T).filter(x=>TRACKS.some(k=>k.key===x.key)).map(x=>`<button class="${t.track===x.key?'on':''}" onclick="t3Set(${i},'track','${x.key}',this)">${x.icon} ${esc(x.name.split(' ')[0])}</button>`).join('')}</div>
-    <div class="te-l">HITS WHICH QUEST</div><div class="te-ch">${L.map(q=>`<button class="${cur&&cur.id===q.id?'on':''}" onclick="t3Set(${i},'q','${q.id}',this)">${esc(String(q.text).slice(0,34))}</button>`).join('')||'<span class="sub">No weekly quests yet</span>'}</div>
-    <div class="te-l">WHEN (OPTIONAL)</div><input class="inp" id="te-w" maxlength="40" placeholder="after coffee" value="${esc(t.when||'')}">
-    <button class="btn good te-ok" onclick="t3Save(${i})">Save card</button></div>`); }
-function t3Set(i,k,v,el){ const d=ensureDay(curDay); d.top3[i][k]=d.top3[i][k]===v?'':v; el.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on')); if (d.top3[i][k]) el.classList.add('on'); commit({skipXp:true}); }
-function t3Save(i){ const d=ensureDay(curDay); d.top3[i].text=((document.getElementById('te-t')||{}).value||'').trim(); d.top3[i].when=((document.getElementById('te-w')||{}).value||'').trim(); commit({skipXp:true}); gSheetClose(); render(); }
 
 /* b372: the portrait frame upgrades with your level; the quote lives behind a 💬 on your picture */
 function frTier(l){ return l>=30?'L':l>=15?'E':l>=5?'R':'C'; }
-function quotePop(el){ const was=document.getElementById('qpop'); if (was){ was.remove(); if (was.dataset.k===String(SAGE.indexOf(sageNow()))) { sageNext(); } }
-  const q=sageNow(), r=el.getBoundingClientRect(), m=document.createElement('div'); m.id='qpop'; m.dataset.k=String(SAGE.indexOf(q)); m.className='qpop'; m.setAttribute('data-hold','sage:'+SAGE.indexOf(q));
-  m.innerHTML=sageHtml(); m.style.left=Math.max(10,Math.min(innerWidth-290,r.left-8))+'px'; m.style.top=(r.bottom+8)+'px'; m.onclick=()=>m.remove(); document.body.appendChild(m);
-  clearTimeout(quotePop.t); quotePop.t=setTimeout(()=>m.remove(),7000); }
+

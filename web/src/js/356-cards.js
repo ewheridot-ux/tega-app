@@ -215,7 +215,7 @@ f3Render=function(){ _f3RenderP(); if (!F3||!F3.el||F3.el.classList.contains('ch
   const P=cbPairs(S1,rl), W=[...el.querySelectorAll('.sl .c4')], old=(F3.pairs||[]).length; W.forEach((w,i)=>{ const on=P.some(p=>p.includes(i)); w.classList.toggle('lit',on); w.classList.toggle('cmbd',on); }); F3.pairs=P.map(([i,j])=>[i,j,T3C[S1[i].t3],T3C[S1[j].t3]]);
   el.querySelectorAll('.cmb5').forEach(e=>e.remove()); const T=el.querySelector('.slots'); P.forEach(([i,j],n)=>{ const e=document.createElement('b'); e.className='cmb5'+(P.length>old?' in':''); e.textContent='×2'; e.style.left=((i+j)/2*104+48)+'px'; e.style.top=(j-i>1?4:62)+'px'; if (P.length>1) e.textContent='+1'; T.appendChild(e); }); if (P.length) cbArc();
   if (P.length>old){ const p=P[P.length-1], nm=cbName(S1[p[0]],S1[p[1]]); el.querySelectorAll('.cbn5').forEach(e=>e.remove()); const b=document.createElement('div'); b.className='cbn5'; b.innerHTML=`<b>${nm}</b>`; el.querySelector('.f3s').appendChild(b); setTimeout(()=>b.remove(),1500); try { SFX.play('coin'); hapHit('hit'); } catch(e){} const mu=el.querySelector('.mu'); mu.classList.remove('kick'); void mu.offsetWidth; mu.classList.add('kick'); } } catch(e){ console.warn('pairs',e); } };
-function s5x(m){ return m===2?'twice':m===3?'three times':m+' times'; }
+
 const _p3DrawS=p3Draw;
 p3Draw=function(B,d){ const h=_p3DrawS(B,d); try { return d===TODAY&&B.live!==false?cbSort(h,B.fin?[]:relicsFor(B.w)):h; } catch(e){ return h; } };
 const _f3MountS=f3Mount;

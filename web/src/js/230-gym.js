@@ -378,7 +378,7 @@ const ytEmbedOK = () => !(window.claude && window.claude.native) && !/^capacitor
 /* b322: the claude.ai web copy runs in a viewer that blocks every embedded page from another site (frame-src 'self'),
    so a YouTube player there is just a black box — on the web copy the pose keeps its drawing and the demo opens in YouTube */
 const ytCanFrame = () => !(window.claude && !window.claude.native);
-const ytThumb = v => `https://i.ytimg.com/vi/${encodeURIComponent(v)}/hqdefault.jpg`;
+
 /* b312: on the phone, play through our own https page (docs/yt.html on GitHub Pages) — YouTube accepts that address */
 const YT_HOST = 'https://ewheridot-ux.github.io/tega-app/yt.html';
 function ytSrc(v, o={}){ if (ytEmbedOK()){ const p=new URLSearchParams({playsinline:'1',rel:'0',modestbranding:'1',iv_load_policy:'3'}); if(o.start) p.set('start',String(+o.start||0)); if(o.loop){ p.set('loop','1'); p.set('playlist',v); } if(o.autoplay) p.set('autoplay','1'); if(o.mute) p.set('mute','1'); if(o.controls===0) p.set('controls','0'); return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v)}?${p}`; }

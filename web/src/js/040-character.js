@@ -67,7 +67,7 @@ const DB_LOOK = { // what you can cycle through yourself
 };
 function dbLook(){ const L = S.dbLook || {}; return Object.fromEntries(Object.entries(DB_LOOK).map(([k,v])=>[k, v.list.includes(L[k]) ? L[k] : v.def])); }
 let prefsRef = null;
-function dbLookStep(k, d){ const v = DB_LOOK[k]; const cur = dbLook()[k]; const i = (v.list.indexOf(cur) + d + v.list.length) % v.list.length; S.dbLook = {...dbLook(), [k]: v.list[i]}; commit({skipXp:true}); if (prefsRef) prefsRef.set({dbLook:S.dbLook, evo:S.evo||{}, updatedAt:Date.now()}).catch(()=>{}); }
+
 // off-mood faces: tired / sad / focused get their own eyes & mouth; your chosen look is used for smile / neutral / hype
 const DB_MOOD = { focused:{eyes:'variant11', mouth:'variant09'}, tired:{eyes:'variant17', mouth:'variant05'}, sad:{eyes:'variant03', mouth:'variant16'} };
 const DB_GLASSES = {'Clear engineer frames':'variant02','Carbon visor':'variant04','Rectangular silver shades':'variant01'};
@@ -178,13 +178,7 @@ async function loadDiceBear(){
   }
   dbLoadState = 'error'; render();
 }
-function avatarStyleToggle(){
-  if (dbLoadState==='idle') setTimeout(loadDiceBear, 0);   // b302: the style library loads when this picker is on screen, not at every start
-  const look = dbLook();
-  const status = dbLoadState==='loading' ? '<span class="sub">loading art…</span>' : dbLoadState==='error' ? '<span class="sub" style="color:#ef4444">art couldn\'t load — <a href="#" onclick="dbLoadState=\'idle\';loadDiceBear();return false">retry</a></span>' : '';
-  if (!dbLib) return `<div class="row" style="gap:6px;align-items:center"><span class="tag">Look</span>${status}</div>`;
-  return `<div class="row" style="gap:6px 14px;align-items:center;flex-wrap:wrap"><span class="tag">Look</span>${Object.entries(DB_LOOK).map(([k,v])=>`<span class="row" style="gap:4px;align-items:center;font-size:13px"><span class="sub">${v.label}</span><button class="btn ghost sm" style="padding:2px 8px" onclick="dbLookStep('${k}',-1)">◀</button><span class="num" style="min-width:34px;text-align:center">${v.list.indexOf(look[k])+1}/${v.list.length}</span><button class="btn ghost sm" style="padding:2px 8px" onclick="dbLookStep('${k}',1)">▶</button></span>`).join('')}</div>`;
-}
+
 
 const avatarCache = new Map();
 /* ---- b267: your character in PixelLab pixel art — base from your picture, every build piece and mood is a layer ---- */

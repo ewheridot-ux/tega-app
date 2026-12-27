@@ -108,7 +108,7 @@ function travelSet(on){ const T=T_(), city=(document.getElementById('tr-city')||
   if (S.gym && S.gym.profiles){ if (on){ T.prevProf=S.gym.prof; const p=T.prof||(S.gym.profiles.find(x=>x.id!=='main')||{}).id; if (p){ S.gym.prof=p; S.gym.plan=null; } } else if (T.prevProf){ S.gym.prof=T.prevProf; S.gym.plan=null; } }
   if (on){ T.since=TODAY; ensureDay(TODAY).travel=T.city||'away'; } else { const d=S.days[TODAY]; if (d && d.travel && T.since===TODAY) delete d.travel; }
   gSheetClose(); commit({skipXp:true}); toast(on?`✈️ Travel mode on${T.city?' · '+T.city:''}`:'🏠 Welcome back'); }
-function awayCity(){ try { const e=mAll().find(e=>e.d.includes(TODAY)&&!['cancelled','released','declined','nobook'].includes(e.s)&&e.loc&&!/chicago|chi\b|il\b/i.test(e.loc)); return e?e.loc:''; } catch(err){ return ''; } }
+
 
 /* ---------- 6. Shoot-day prep + calendar ---------- */
 const PREP_BASE=['Confirm call time & address','Line-up / haircut','Skin: cleanse + moisturize','Nails clean & short','Sleep 8 hours','Pack ID, charger, comp card','Neutral underwear + plain tee','Leave 20 min early','Water + a snack'];
@@ -193,14 +193,7 @@ function receiptSave(){ const desc=document.getElementById('rc-desc').value.trim
   if (!amt) return toast('Add the amount'); S.money.budget.deductibles.push({id:uid(), txn:null, d, desc:desc||'Receipt', amt, acct:'receipt', cat, ok:true, note:'scanned', img:(rcDraft||{}).img}); rcDraft=null; gSheetClose(); commit(); toast(`🧾 ${money0(amt)} filed as a write-off`); }
 
 /* ---------- 8. Sleep & energy insights (Me → Progress) ---------- */
-function sleepCard(){ const days=[...Array(14)].map((_,i)=>addDays(TODAY,-13+i)), ck=k=>S.days[k]&&S.days[k].checkin;
-  const any=days.some(k=>ck(k)&&ck(k).sleep!=null); const all=Object.keys(S.days).filter(k=>ck(k)&&ck(k).sleep!=null);
-  const t3=k=>S.days[k].top3.filter(t=>t.done).length, gym=k=>S.days[k].habits&&S.days[k].habits.gym?1:0, avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
-  const good=all.filter(k=>ck(k).sleep>=3), bad=all.filter(k=>ck(k).sleep<=1); let tip='';
-  if (good.length>=3&&bad.length>=3){ const a=avg(good.map(t3)), b=avg(bad.map(t3)), ga=avg(good.map(gym)), gb=avg(bad.map(gym)); tip=`After 7h+ sleep you finish <b>${a.toFixed(1)}</b> of your Top 3 vs <b>${b.toFixed(1)}</b> on short nights${ga>gb+.15?`, and you hit the gym ${Math.round((ga-gb)*100)}% more often`:''}.`; }
-  return `<div class="card sec"><div class="hdr"><h2>Sleep & energy</h2><span class="sub">last 14 days</span></div>
-    ${any?`<div class="sl-bars">${days.map(k=>{ const c=ck(k); return `<div title="${nice(k)}"><i class="e" style="height:${c?(c.feel+1)*18:0}%"></i><i class="s" style="height:${c&&c.sleep!=null?(c.sleep+1)*18:0}%"></i><small>${parseD(k).toLocaleDateString('en-US',{weekday:'narrow'})}</small></div>`; }).join('')}</div><div class="g-legend"><span style="--c:var(--accent2)">Energy</span><span style="--c:var(--accent)">Sleep</span></div>`:''}
-    <div class="help keep note" style="margin-top:8px">${tip||'Log sleep in your morning check-in. After a week or two this shows how sleep changes your days.'}</div></div>`; }
+
 
 /* ---------- 9. Accountability buddy (Me → Settings) ---------- */
 function B_(){ return (S.buddy ||= {name:'', phone:''}); }

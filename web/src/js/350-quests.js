@@ -12,18 +12,7 @@ function questRow(q, k){
   </div>`;
 }
 let qcAll=false, qcDone=false;
-function questsCard(k){
-  const boss = activeBoss(), open = openQuests().filter(q=>q.size!=='B' && !q.mq).reverse(), today = questsDoneOn(k);   // the money quest lives under “This week”
-  const smalls = today.filter(q=>q.size==='S').length, show = qcAll ? open : open.slice(0,6);
-  const recent = (S.quests||[]).filter(q=>q.done).sort((a,b)=>b.done.localeCompare(a.done)).slice(0,12);
-  return `<div class="card sec" style="margin-top:14px">
-    <div class="hdr qt-side" style="align-items:center">${qHead('side','🗡️','Side quests','')}<span class="row" style="gap:10px;flex-wrap:nowrap"><span class="sub num">${today.length?`✓ ${today.length}`:''}</span><button class="iconbtn" style="background:var(--fg);color:var(--bg);font-size:20px;font-weight:700" onclick="openQuick()" aria-label="New quest">＋</button></span></div>
-    ${smalls>0?`<div class="qcombo" aria-label="${Math.min(5,smalls)} of 5 for a combo">${[0,1,2,3,4].map(i=>`<i class="${i<smalls?'on':''}"></i>`).join('')}${smalls>=5?'<b>🔥 combo</b>':''}</div>`:''}
-    <div class="stack qt qt-side">${boss?questRow(boss,k):''}${show.map(q=>questRow(q,k)).join('')}</div>
-    ${open.length>6?`<button class="btn ghost sm" style="margin-top:10px;width:100%" onclick="qcAll=!qcAll;render()">${qcAll?'Show fewer':`Show all ${open.length}`}</button>`:''}
-    ${recent.length?`<details style="margin-top:12px" ${qcDone?'open':''} ontoggle="qcDone=this.open"><summary>Cleared${today.length?` ${k===TODAY?'today':nice(k)} · ${today.length}`:` · ${recent.length} recent`}</summary><div class="stack" style="margin-top:8px">${recent.map(q=>questRow(q,k)).join('')}</div></details>`:''}
-  </div>`;
-}
+
 /* quick-add sheet: the + in the bar */
 let qsSize='S';
 function openQuick(){ qsSize='S'; renderQuick('', '', true); }
@@ -113,7 +102,7 @@ function statMonthShift(n){ const [y,m]=(statMonth||TODAY.slice(0,7)).split('-')
 function dayPts(k){ const d=S.days[k]; const q=questsDoneOn(k).length; if(!d) return q; return d.top3.filter(t=>t.done).length + Object.values(d.habits||{}).filter(Boolean).length + (d.checkin?1:0) + q; }
 const dayLvl = p => p>=8?4:p>=5?3:p>=2?2:p>=1?1:0;
 let stMode='progress', ringAll=false, routeEd=null, chMode='room';
-function resetLook(){ S.dbLook=null; avatarCache.clear(); commit({skipXp:true}); if (prefsRef) prefsRef.set({dbLook:null, evo:S.evo||{}, updatedAt:Date.now()}).catch(()=>{}); toast('Look reset'); }
+
 function weekXp(w){ const wk=S.weeks[w]; return weekDays(w).reduce((a,k)=>a+dayXpFor(k),0) + (wk?Object.values(wk.inits||{}).filter(Boolean).length*XP.init + (wk.review?.done?XP.review:0):0); }
 function benchMinsByWeek(){ const m={}; for (const p of ensureDatum().prototypes) for (const l of (p.log||[])) { const w=isoWeek(l.d); m[w]=(m[w]||0)+(+l.mins||0); } return m; }
 function vStats(){
@@ -230,18 +219,14 @@ function syncCard(){ if (!IS_APP() || !(modOn('sync')||modOn('bank'))) return ''
     <div class="stack" style="gap:6px">${R.map(r=>`<div class="row between ss-r"><span>${r.i} ${r.n}</span><b style="color:${r.bad?'#ff6b6b':'var(--muted)'};font-weight:${r.bad?700:500}">${r.bad?'● ':''}${r.txt}</b></div>`).join('')}</div>
     <button class="btn ghost sm" style="margin-top:10px" onclick="window.native?.pull?.();syncStLoad(true);toast('Checking…')">Check now</button></div>`; }
 // on Today: one slim warning line only when something is broken
-function syncWarn(){ if (!IS_APP()) return ''; syncStLoad(); const R=syncRows(); if (!R) return ''; const b=R.filter(r=>r.bad&&r.txt!=='none yet'); if (!b.length) return '';
-  return `<button class="sync-warn sec" onclick="stMode='settings';setTab='app';go('evolve')">⚠️ ${b.map(r=>`${r.n} · ${r.txt}`).join(' · ')}<em>›</em></button>`; }
+
 // problems you told Tega about — one tap copies them for Claude (kept private: the code repo is public, so they never go there)
 function fixCard(){ const F=(S.fixes||[]).filter(f=>!f.done); if (!F.length) return '';
   return `<div class="card sec"><div class="hdr"><h2>🛠️ Fix list for Claude</h2><span class="sub">${F.length} open</span></div>${F.slice(-6).reverse().map(f=>`<div class="sub" style="font-size:13px;padding:6px 0;border-top:1px solid var(--line)">${esc(f.text)}<br><small>${new Date(f.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})} · ${esc(f.build||'')}</small></div>`).join('')}
     <div class="row" style="gap:6px;margin-top:8px"><button class="btn sm" onclick="fixCopy()">📋 Copy for Claude</button><button class="btn ghost sm" onclick="fixClear()">Mark all fixed</button></div></div>`; }
 function fixCopy(){ const F=(S.fixes||[]).filter(f=>!f.done), t='Tega.exe fix list ('+BUILD+'):\n'+F.map((f,i)=>`${i+1}. ${f.text} [${f.at.slice(0,10)} · ${f.build} · on ${f.view}]`).join('\n'); try { navigator.clipboard.writeText(t); toast('Copied — paste it to Claude'); } catch(e){ toast('Couldn’t copy'); } }
 function fixClear(){ for (const f of (S.fixes||[])) f.done=TODAY; commit({skipXp:true}); toast('Fix list cleared'); }
-const LIFE_PALS=[['blush','Blush',['#fbedf1','#e9a6b8','#6d8bd1']],['sage','Sage',['#e6f1e6','#98c4a2','#c4855a']],['sand','Sand',['#f8eed7','#e6bd6c','#5e7fae']],['lavender','Lavender',['#eeebfb','#b1a4e3','#de8aa2']],
-  ['sky','Sky',['#e5f1fa','#8dbbdd','#df9a6e']],['peach','Peach',['#fdeee4','#f2ad86','#5f9d93']],['night','Night',['#1f222b','#c3a6ee','#7fd1c0']],['pop','Pop',['#ffe3ee','#ff4f8b','#2b59ff']]];
-function palSet(k){ S.lifePal=k; commit({skipXp:true}); toast('Circle, Hustle and Learning use '+(LIFE_PALS.find(p=>p[0]===k)||[,k])[1]); }
-const palCard=()=>`<div class="tag" style="margin:14px 0 6px">Circle · Hustle · Learning colors</div><div class="pal-row">${LIFE_PALS.map(([k,l,c])=>`<button class="pal-b ${(S.lifePal||'blush')===k?'on':''}" onclick="palSet('${k}')"><i>${c.map(x=>`<b style="background:${x}"></b>`).join('')}</i>${l}</button>`).join('')}</div>`;
+
 function vSettings(){ const sk=document.documentElement.getAttribute('data-skin')||'classic'; let ap='crt', zm=1; try { ap=localStorage.getItem('tega-appr')||(sk==='crt'?'crt':'classic'); zm=+localStorage.getItem('tega-zoom')||1; } catch(e){}
   const phone=IS_APP() ? `<div class="card sec"><div class="hdr"><h2>This phone</h2></div>
     <button class="check ${lockOn()?'on':''}" style="width:100%" onclick="lockSet(${!lockOn()})"><div class="box">${lockOn()?'✓':''}</div><div class="txt">Face ID to open the app</div></button>
@@ -277,15 +262,7 @@ let ME_MERGED=false;
 let chTab='overview';
 function charGo(t,a){ try { gSheetClose(); } catch(e){} if (t==='skills') t='overview'; chTab=t||'overview'; if (a){ skArea=a; try { const A=areaInfo(a); if (A&&!A.trees.includes(skTree)) skTree=A.trees[0]; } catch(e){} } stMode='progress';
   if (view==='evolve'){ render(); window.scrollTo(0,0); } else go('evolve'); }
-function charHead(){ const xp=computeXP(), lv=levelFor(xp), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1));   // streak, shields, gold and season live in the pills up top — not repeated here
-  const pct=lv>=MAXLVL?100:Math.round((xp-lo)/Math.max(1,hi-lo)*100);
-  // b331: the 30-day shape sits beside you — the overview reads at a glance
-  const R=(()=>{ try { return csRadar(statAttrs()); } catch(e){ return ''; } })();
-  return `<div class="card sec ch-hd"><div class="ch-hd-r"><button class="avatar ringed ch-av" style="--ringc:${ringCss(lv)}" onclick="levelScene(${lv})" aria-label="Replay your level-up">${avatarSVG(stageOf(lv),'smile',84,S.evo||{})}<span class="lvlpip num">${lv}</span></button>
-    ${R?`<div class="ch-rad cs" aria-label="Last 30 days by area">${R}<small>last 30 days</small></div>`:''}
-    <button class="iconbtn ch-gear" onclick="stMode='settings';setTab='app';render();window.scrollTo(0,0)" aria-label="Settings">⚙️</button>
-    <div class="ch-hd-t"><b>Lv ${lv} · ${esc(titleOf(lv))}</b>${titleNow()?`<div class="ttl-now">« ${esc(titleNow())} »</div>`:''}<div class="ch-xp"><u style="width:${pct}%"></u></div><small class="sub">${lv>=MAXLVL?'Max level':`${(hi-xp).toLocaleString()} XP to Lv ${lv+1} · ${weekXp(THIS_WEEK).toLocaleString()} this week`}</small></div></div>
-    </div>`; }
+
 /* b330: one timeline — everything you did, from every page, newest first, coloured by area. Built from the records each page already
    keeps (nothing new is stored, nothing counted twice): wins, gym and stretch sessions, Top 3 done, posts and outreach, art, guitar,
    lessons, days on set, check-ins. */
@@ -314,24 +291,10 @@ function charAreas(){ const L=statAttrs(), A30=Object.fromEntries(L.map(a=>[a.n,
       <span class="ch-bar"><u style="width:${a.v}%"></u></span></button>`; }).join('');
   return `<div class="card sec"><div class="hdr"><h2>Areas</h2></div><div class="ch-ar">${rows}</div>
 </div>`; }
-function charSkillsTab(){ const a=AREAS.some(x=>x.k===skArea)?skArea:AREAS[0].k; skArea=a; const A=areaInfo(a); if (A&&!A.trees.includes(skTree)) skTree=A.trees[0];
-  const go=(AREA_VIEW&&Object.entries(AREA_VIEW).find(([v,k])=>k===a)||[])[0], cls=classFor(THIS_Q), cq=classQuest(THIS_Q);
-  return `<div class="ch-ats sec" role="tablist">${AREAS.map(x=>`<button role="tab" aria-selected="${x.k===a}" class="${x.k===a?'on':''}" style="--c:${x.c}" onclick="skArea='${x.k}';render()">${esc(x.n.split(' ')[0])}${tFree(x.k)?`<i>${tFree(x.k)}</i>`:''}</button>`).join('')}</div>
-    <div class="card sec ch-sk"><div class="row between" style="align-items:baseline;margin-bottom:10px"><div><b style="font-size:17px">${esc(A.n)}</b> <span class="sub">LV ${A.lvl} · ${esc(A.rank||'')}</span></div>${go?`<button class="linkbtn" onclick="go('${go}')">Go to ${esc(A.n==='Social'?'Circle':A.n.split(' ')[0])} ›</button>`:''}</div>
-      ${featBar(a)}${tTree(a)}</div>${gForgeStrip(a)}
-    ${areaExtra(a)}
-    ${cls?`<div class="card sec"><div class="hdr"><h2>Class · ${THIS_Q}</h2><span class="chip">${cls.ic} ${cls.name}</span></div><div class="sub">${esc(cls.sig)}</div>${cq?`<div class="row between" style="font-size:13px;margin-top:8px"><span>🗡️ Class quest · ${esc(cq.label)}</span><b class="num">${cq.n}/${cq.target}</b></div>`:''}<div class="help" style="margin-top:6px">From next season your gear sets do this job — wear all 6 of one set for its class.</div></div>`:''}`; }
+
 /* b331: Look is one screen — your evolutions as a row of nine (picked ones show, the next one glows; tap any to see its three looks),
    then rings and backgrounds. The old Build/Style split and the route builder are gone. */
-function charLookTab(){ chMode='custom'; ME_MERGED=true; try { return ''; } finally { ME_MERGED=false; } }
-function lookEvo(){ const real=levelFor(computeXP()), E=S.evo||{}, L=[2,3,4,5,6,7,8,9,10], nxt=L.find(l=>!E[l]);
-  const slot=l=>{ const pk=E[l], cur=l===nxt; return `<button class="lk-s ${pk?'on':''} ${cur?'cur':''}" onclick="lookPick(${l})" aria-label="Evolution at level ${evoLevel(l)}${pk?', '+esc(EVO[l][pk].name):''}"><span class="mini">${pk?avatarSVG(l,'smile',44,E):'<b>?</b>'}</span><small>Lv ${evoLevel(l)}</small></button>`; };
-  return `<div class="card sec lk"><div class="hdr"><h2>Evolutions</h2><span class="sub">${L.filter(l=>E[l]).length}/9</span></div><div class="lk-strip">${L.map(slot).join('')}</div>
-    ${nxt?`<div class="sub" style="font-size:13px;margin-top:8px">${real>=evoLevel(nxt)?`Lv ${evoLevel(nxt)} evolution ready`:`Next at Lv ${evoLevel(nxt)} · ${Math.max(0,xpForLevel(evoLevel(nxt))-computeXP()).toLocaleString()} XP away`}</div>`:''}</div>`; }
-function lookPick(l){ const E=S.evo||{}, pk=E[l], real=levelFor(computeXP());
-  gSheet(`<div class="hdr"><h2>Lv ${evoLevel(l)} · ${esc(LEVELS[l-1]||'')}</h2><span class="sub">${pk?'picked':real>=evoLevel(l)?'ready':'preview'}</span></div>
-    <div class="lk-opts">${Object.entries(PATHS).map(([k,p])=>`<div class="lk-o ${pk===k?'on':''} ${pk&&pk!==k?'off':''}"><span class="mini">${avatarSVG(l,'smile',96,{...E,[l]:k})}</span><b>${p.icon} ${esc(EVO[l][k].name)}</b><small>${esc(p.name)}</small></div>`).join('')}</div>
-    <div class="sub" style="margin-top:10px">${pk?'Locked in.':`You pick when you reach Lv ${evoLevel(l)}.`}</div>`); }
+
 /* b445: chests, loot and badges open from the Hall */
 function badgesBody(){ chMode='trophies'; ME_MERGED=true; try { return `<h2 class="g-sh-t">Loot and badges</h2>`+vCharacter(); } finally { ME_MERGED=false; } }
 function badgesOpen(){ gSheetLive(badgesBody); }
@@ -438,14 +401,7 @@ function weekRecap(w){
   const focus = !bench ? 'One bench session, timer on' : posts<2 ? 'Two posts published' : low && low[1]<3 ? `${low[0].name} on 3 days` : 'Same again — hold the streak';
   return {active:days.filter(dayActive).length, n:days.length, t3w, t3d, habDone:hab.reduce((a,[,n])=>a+n,0), quests, bench, landed, flex, posts, props:L.filter(l=>l.kind==='proposal').length, out:L.filter(l=>l.kind==='outreach').length, slipped, focus, best:hab.slice().sort((a,b)=>b[1]-a[1])[0]};
 }
-function recapCard(w, slim){ const r=weekRecap(w), rv=week(w).review||{}, hrs=m=>m>=60?(Math.round(m/6)/10)+'h':m+'m';
-  const tile=(v,l)=>`<div class="stat"><b class="num">${v}</b><small>${l}</small></div>`;
-  return `<div class="card sec" style="margin-top:14px"><div class="hdr"><h2>Week recap</h2><span class="sub">${nice(weekMonday(w))} – ${nice(addDays(weekMonday(w),6))}${w===THIS_WEEK?' · so far':''}</span></div>
-    ${slim?'':`<div class="grid g4 acct-tiles" style="margin-bottom:12px">${tile(`${r.active}<span class="sub" style="font-size:14px;font-weight:600"> /${r.n}</span>`,'active days')}${tile(`${r.t3d}<span class="sub" style="font-size:14px;font-weight:600"> /${r.t3w}</span>`,'Top 3 done')}${tile(r.habDone,'habit ticks')}${tile(r.quests,'quests cleared')}</div>`}
-    <div class="row" style="gap:6px;margin-bottom:12px">${slim?`<span class="chip">Top 3 ${r.t3d}/${r.t3w}</span><span class="chip">⚔️ ${r.quests} quest${r.quests===1?'':'s'}</span>`:''}<span class="chip">◆ Bench ${r.bench?hrs(r.bench):'0'}</span><span class="chip">📱 ${r.posts} post${r.posts===1?'':'s'}</span><span class="chip">📨 ${r.props} proposal${r.props===1?'':'s'}</span><span class="chip">🤝 ${r.out} outreach</span>${r.landed?`<span class="chip">💵 ${money0(r.landed)} landed</span>`:''}<span class="chip">Spending money ${money0(r.flex)}</span></div>
-    ${r.best&&r.best[1]?`<div style="font-size:14px;margin-bottom:8px"><b>Held up:</b> ${r.best[0].icon} ${esc(r.best[0].name)} on ${r.best[1]} day${r.best[1]===1?'':'s'}</div>`:''}
-    ${r.slipped.length?`<div class="tag" style="margin-bottom:6px">What slipped</div><ul style="margin:0 0 12px;padding-left:18px;font-size:14px;line-height:1.6">${r.slipped.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<div style="font-size:14px;margin-bottom:12px">Nothing slipped. Clean week.</div>`}
-    <div class="row between" style="gap:10px;padding:12px 14px;border-radius:var(--r2);background:var(--card2);flex-wrap:nowrap"><div style="min-width:0"><div class="tag">Next week’s one thing</div><b>${esc(r.focus)}</b></div>${rv.oneThing===r.focus?'<span class="chip">✓ set</span>':`<button class="btn sm" onclick="setReview('${w}','oneThing',${JSON.stringify(r.focus).replace(/"/g,'&quot;')})">Use it</button>`}</div></div>`; }
+
 
 /* ---------- TROPHIES ---------- */
 function claimBadge(k){ if(S.badges[k]) delete S.badges[k]; else { S.badges[k]=TODAY; toast('🏆 '+BADGES.find(b=>b.key===k).name); confetti(); } commit({skipXp:true}); }
@@ -455,10 +411,10 @@ function importJson(){ try{ const o=JSON.parse(document.getElementById('impTxt')
 let resetArmed=false; function resetAll(){ if(!resetArmed){ resetArmed=true; toast('Tap Reset again to wipe everything'); setTimeout(()=>resetArmed=false,3000); return; } S=seed(); evoSnooze=false; closeEvo(); commit({skipXp:true}); }
 
 /* ---------- theme ---------- */
-function toggleTheme(){ const r=document.documentElement; const dark = r.getAttribute('data-theme')==='dark' || (!r.getAttribute('data-theme') && !matchMedia('(prefers-color-scheme: light)').matches); r.setAttribute('data-theme', dark?'light':'dark'); try{localStorage.setItem('okrquest-theme', dark?'light':'dark');}catch(e){} }
+
 document.documentElement.setAttribute('data-theme','dark');   // b445: one look
-function skinGet(){ return 'crt'; }
-function skinSet(k){ document.documentElement.setAttribute('data-skin',k); try{ localStorage.setItem('okrquest-skin',k); }catch(e){} if (S){ S.skin=k; commit({skipXp:true}); } else render(); }
+
+
 document.documentElement.setAttribute('data-skin','crt');
 
 /* ---------- boot ---------- */

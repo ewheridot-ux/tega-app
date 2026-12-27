@@ -22,18 +22,8 @@ function lrGoNext(id){ lrTab=id; const jump=()=>setTimeout(()=>{ const c=documen
   if (view==='learn'){ render(); jump(); } else { location.hash='learn'; jump(); } }
 /* b330: two-way doorways — the bottom of each page links to the pages that feed it and the pages it feeds, so a booking, a sale or a
    payment is one tap from everywhere it matters. Labels only: each number lives on its own page. Add a page → add its line here. */
-const XLINKS={
-  money:[['📸','Modeling statement',"mTab='book';go('model')"],['◆','Datum orders',"dView='biz';go('datum')"],['📅','Bills & deadlines','dlSheetOpen()'],['🎯','Money goals',"go('quarter')"]],
-  model:[['💵','Checks in Money',"moneyTab='now';go('money')"],['🧾','Taxes',"moneyTab='taxes';go('money')"],['📅','Calendar','dlSheetOpen()'],['📱','Post from a shoot',"ctTab='plan';go('content')"]],
-  datum:[['💵','Revenue in Money',"moneyTab='now';go('money')"],['📚','Datum craft lessons',"lrTab='datum';go('learn')"],['📱','Post a piece',"ctTab='plan';go('content')"],['🎯','Datum goals',"go('quarter')"]],
-  content:[['📸','Shoots',"mTab='now';go('model')"],['◆','Datum pieces',"dView='bench';go('datum')"],['✏️','Drawing lessons',"lrTab='draw';go('learn')"],['🎸','Guitar lessons',"lrTab='guitar';go('learn')"]],
-  gym:[['🧘','Night stretch',"gTab='recovery';go('gym')"],['📅','This week',"go('week')"]],
-  learn:[['◆','Datum bench',"dView='bench';go('datum')"],['🎨','Art & guitar',"ctTab='create';go('content')"],['🎯','Learning goals',"lrTab='goals';go('learn')"]],
-  social:[['📅','Calendar','dlSheetOpen()'],['📸','Shoots & travel',"mTab='now';go('model')"],['🎯','Circle goals',"go('quarter')"]],
-  quarter:[['❄️','Season hub','seasonOpen()']],
-  week:[['📅','Calendar','dlSheetOpen()'],['❄️','Season hub','seasonOpen()']],
-  today:[['📅','Calendar','dlSheetOpen()'],['❄️','Season hub','seasonOpen()'],['🧭','Timeline',"charGo('overview')"]]};
-function xlinks(){ const L=XLINKS[view]; if (!L) return ''; return `<div class="xl sec"><small>Connected to</small><div>${L.map(([ic,t,go])=>`<button onclick="${go.replace(/"/g,'&quot;')}"><i>${ic}</i>${esc(t)}<em>›</em></button>`).join('')}</div></div>`; }
+
+
 /* b330: every page has the same skeleton — (Life's header) → the area chip → the page's tabs → the page. A page's own hero sits under
    its tabs, so the tabs are always in the same place when you move between pages. Done once after each render, for every page. */
 function pageSkeleton(){ const v=document.getElementById('view'); if (!v) return; const K=[...v.children], chip=K.find(e=>e.classList.contains('zhud')||e.classList.contains('ar-chip')), tabs=K.find(e=>e.matches('.seg.sec')&&e.querySelector('button.on'));
@@ -101,25 +91,7 @@ function render(){
   if (_dbSettled && richness(S)>0 && !document.getElementById('lvs')?.classList.contains('show')) { if (S.lvlSeen===undefined) S.lvlSeen=Math.max(1,lvl-1); if (lvl<S.lvlSeen) S.lvlSeen=lvl; if (lvl>S.lvlSeen) { S.lvlSeen=lvl; setTimeout(()=>{ levelScene(lvl); saveLocal(); scheduleDbWrite(); },400); } }
 }
 function renderSync(){ const el=document.getElementById('sync'); if(!el) return; el.className='sync '+(dbStatus==='cloud'?'on':''); el.title = dbStatus==='cloud'?'synced':dbStatus==='error'?'sync error':'this device only'; el.innerHTML=`<i></i>`; }
-const ICONS = {
-  goals:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg>',
-  model:'<svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>',
-  add:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg>',
-  today:'<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>',
-  quests:'<svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',
-  week:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
-  quarter:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
-  year:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 14h3M13 14h3M8 17h3"/></svg>',
-  vision:'<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
-  datum:'<span class="dlg dl-mark" style="width:27px" aria-hidden="true"></span>',
-  money:'<svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M16.5 7.5c0-1.9-2-3-4.5-3s-4.5 1.1-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3.3-2 3.2-4.5 3.2-4.5-1.2-4.5-3.2"/></svg>',
-  content:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M10 9v6l5-3z"/></svg>',
-  life:'<svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c0-4.2 3-7.2 8-7.2 0 4.2-3 7.2-8 7.2z"/><path d="M12 15.5c0-3.2-2.6-5.6-7-5.6 0 3.2 2.6 5.6 7 5.6z"/></svg>',
-  gym:'<svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>',
-  deadlines:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>',
-  trophies:'<svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg>',
-  evolve:'<svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>',
-};
+
 
 /* ---------- character: vibe, mood, quotes, check-in, petting ---------- */
 /* b310: the line under your character is a quote from someone who did the work. Only quotes with a solid source (book, letter, speech, interview) — no internet misattributions. */
@@ -237,12 +209,11 @@ function moodFor(k){ const v=vibeFor(k); const d=S.days[k]; const t3=d?d.top3.fi
   const d=document.createElement('div'); d.id='bootq'; d.setAttribute('aria-hidden','true'); d.innerHTML=`<b>TEGA.exe</b><p>“${q.replace(/</g,'&lt;')}”</p>`;
   const put=()=>{ (document.body||document.documentElement).appendChild(d); setTimeout(()=>{ d.classList.add('out'); setTimeout(()=>d.remove(),450); }, 1500); };
   if (document.body) put(); else document.addEventListener('DOMContentLoaded',put,{once:true}); } catch(e){} })();
-function quipFor(mood,k){ const hr=new Date().getHours(); const d=S.days[k]; if(mood==='neutral' && hr<12 && !d?.checkin) return pick(QUOTES.morning); const st=streaks(); if(mood==='neutral' && st.daily>2 && TODAY===k) return `${st.daily} day streak. don’t fumble it.`; return pick(QUOTES[mood]||QUOTES.neutral, hr); }
+
 let petLine = null, petT=0;
 /* b340: fewer words on Today — the quote waits behind your character: tap him for one (tap again for the next, hold it to save); it tucks away after a bit */
 let quoteOn=false, quoteT=0;
-function petAvatar(){ const d=ensureDay(curDay); if(curDay===TODAY && !d.checkin){ openCheckin(); return; } d.pets=(d.pets||0)+1; const el=document.querySelector('.avatar'); if(el){ el.classList.remove('bounce'); void el.offsetWidth; el.classList.add('bounce'); }
-  if (quoteOn) sageNext(); else quoteOn=true; commit({skipXp:true}); clearTimeout(quoteT); quoteT=setTimeout(()=>{ quoteOn=false; if (view==='today') render(); }, 12000); }
+
 /* morning check-in */
 let ciStep=0, ciFeel=null;
 function openCheckin(){ ciStep=0; ciFeel=null; ciSleep=null; renderCheckin(); }

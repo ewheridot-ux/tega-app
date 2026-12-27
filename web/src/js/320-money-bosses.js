@@ -7,13 +7,7 @@ function cardBosses(){ const M=S.money; M.cardMax ||= {}; const H=cardHits();
   return cardsAll().map(c=>{ M.cardMax[c.name]=Math.max(+M.cardMax[c.name]||0, c.bal); const max=Math.max(M.cardMax[c.name],1), hits=H.filter(h=>h.name===c.name);
     return {...c, max, hp:c.bal, pct:clamp(c.bal/max,0,1), dead:c.bal<=0.5, hits, ic:(CARD_BOSS[c.name]||['💳'])[0], title:(CARD_BOSS[c.name]||['','Card'])[1], lim:c.limit||CARD_LIM[c.name]||0}; })
     .sort((a,b)=>(a.dead-b.dead)||a.bal-b.bal); }
-function bossesCard(){ const B=cardBosses(); if (!B.length) return ''; const live=B.filter(b=>!b.dead), cur=live[0];
-  return `<div class="card sec cb-card"><div class="hdr"><h2>⚔️ Card bosses</h2><span class="sub num">${money0(live.reduce((a,b)=>a+b.hp,0))} HP left</span></div>
-    ${B.map(b=>{ const on=b===cur, ph=b.dead?'Slain':b.pct>.66?'Full power':b.pct>.33?'Wounded':'Cornered';
-      return `<div class="cb-b ${on?'on':''} ${b.dead?'dead':''}"><div class="cb-ic">${b.dead?'💀':b.ic}</div><div class="cb-m"><div class="row between"><b>${esc(b.name)} <span class="sub" style="font-weight:500">· ${b.title}</span></b><span class="chip">${on?'⚔️ fighting':b.dead?'🏆':'waiting'}</span></div>
-        <div class="hp"><b style="width:${Math.max(b.dead?0:2,Math.round(b.pct*100))}%"></b><span class="num">${b.dead?'$0':money0(b.hp)} / ${money0(b.max)}</span></div>
-        <div class="sub" style="font-size:13px">${b.dead?`Paid off 💀`:`${b.lim&&b.hp>b.lim+1?`<b style="color:var(--bad)">over its ${money0(b.lim)} limit</b> · `:''}${ph}${b.hits.length?` · last hit ${money0(b.hits[0].amt)} ${nice(b.hits[0].d)}`:''}`}</div></div></div>`; }).join('')}
-    <div class="sub" style="margin-top:8px">Every card payment you tick is a hit. 10 XP per $100 · 500 XP per kill. Smallest boss first.</div></div>`; }
+
 // clean check: every move ticked within 48h of landing. Chain them for a combo.
 function cleanChain(){ const L=S.money.checks.filter(c=>c.got && c.split && (c.gotOn||'')>='2026-10-19').sort((a,b)=>(a.gotOn||a.d).localeCompare(b.gotOn||b.d)); let run=0, best=0, xp=0; const res=[];
   for (const c of L){ const st=c.landedAt||c.gotOn, clean=!c.dismissed && c.sortedOn && daysBetween(st,c.sortedOn)<=2, open=!c.sortedOn && !c.dismissed && daysBetween(st,TODAY)<=2;
@@ -35,10 +29,7 @@ function moneyRank(){ const C=cardsAll(), s=S.money.s; const tests=[()=>C.every(
   let i=0; while (i<tests.length && tests[i]()) i++; const nx=MRANKS[i+1];
   const hint=(()=>{ if (i===0){ const o=C.filter(c=>c.bal>(c.limit||CARD_LIM[c.name]||1e12)+1); return o.map(c=>`${c.name} ${money0(c.bal-(c.limit||CARD_LIM[c.name]))} over`).join(' · '); } if (i===1) return `${money0(C.reduce((a,c)=>a+c.bal,0))} left on cards`; if (i===2) return `${money0(taxBehind())} tax gap`; if (i===3) return `${money0(Math.max(0,fixedMo()*3-(bal('ef'))))} to go`; if (i===4) return `${money0(Math.max(0,(+(S.money.growth||{}).target||10000)-invNow()))} to go`; return ''; })();
   return {i, r:MRANKS[i], next:nx, hint}; }
-function rankCard(){ const R=moneyRank(), M=S.money;
-  if ((M.rankMax??-1)<R.i){ if (M.rankMax!=null) setTimeout(()=>{ confetti(); toast(`${R.r[0]} Rank up: ${R.r[1]}`); S.wins.push({id:uid(), d:TODAY, text:`${R.r[0]} Money rank: ${R.r[1]}`}); commit(); },300); M.rankMax=R.i; }
-  return `<div class="mr-card sec"><div class="mr-steps">${MRANKS.map((r,j)=>`<i class="${j<R.i?'done':j===R.i?'on':''}" title="${r[1]}">${r[0]}</i>`).join('')}</div>
-    <div class="mr-t"><b>${R.r[0]} ${R.r[1]}</b>${R.next?`<span>next: ${R.next[0]} ${R.next[1]} — ${R.next[2]}${R.hint?` · <b>${R.hint}</b>`:''}</span>`:'<span>top rank</span>'}</div></div>`; }
+
 function moneyXP(){ let x=0; try { x+=Math.floor(tdPaidIn(GAME_START,'2099-12-31')/100)*10; } catch(e){}   // b304: 10 XP per $100 toward old tax bills
   x+=wishXP();   // b316: claimed wishlist loot, paid from what you stashed
   try { x+=Math.floor(cardHits().reduce((a,h)=>a+h.amt,0)/100)*10 + Object.entries(S.money.cardDead||{}).filter(([n,d])=>d>=GAME_START).length*500 + cleanChain().xp + coinXP(); } catch(e){} return x; }
@@ -53,8 +44,7 @@ function mqOpts(){ const cur=cardBosses().find(b=>!b.dead), F=flexNow(); return 
 function moneyQuest(){ const wk=isoWeek(TODAY), M=S.money; if (M.mqWeek===wk) return; M.mqWeek=wk; const cur=cardBosses().find(b=>!b.dead), F=flexNow();
   const opts=mqOpts();
   const t=opts[(parseInt(wk.slice(-2))||0)%opts.length]; S.quests ||= []; S.quests.push({id:uid(), text:'💰 '+t, size:'M', track:'financial', defn:'', created:TODAY, done:'', mq:wk}); setTimeout(()=>commit({skipXp:true}),0); }
-function mqCard(){ const q=(S.quests||[]).find(q=>q.mq===isoWeek(TODAY)); if (!q) return '';
-  return `<div class="card sec mq-card"><div class="row between"><span class="tag">💰 Money quest</span>${q.done?'<span class="chip">✓ done</span>':''}</div><div class="check ${q.done?'on':''}" style="margin-top:8px" onclick="${q.done?'':`questDone('${q.id}')`}"><div class="box">${q.done?'✓':''}</div><div class="txt">${esc(q.text.replace(/^💰 /,''))}</div></div></div>`; }
+
 
 /* ===================== b225: a boss for every area — monthly gates, real data, they fight back ===================== */
 const ABOSS={
@@ -147,7 +137,7 @@ function trophyCards(){ return rpgC('trophies',()=>{ const C=[], now=TODAY.slice
   for (const l of R.loot||[]) if (l.r>=2 && l.d>=GAME_START) C.push({t:l.n, d:l.d, r:l.r>=3?'L':'E', c:LOOT_R[l.r][1]});
   const L=Object.keys(ABOSS).map(k=>aBossState(k)).filter(B=>!B.dead).map(B=>({t:B.name.replace(/^The /,''), lock:1, c:B.c}));
   return {got:C.sort((a,b)=>b.d.localeCompare(a.d)), lock:L}; }); }
-function hexPts(n, r, vals){ return vals.map((v,i)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return (Math.cos(a)*r*v).toFixed(1)+','+(Math.sin(a)*r*v).toFixed(1); }).join(' '); }
+
 /* b364: tap your picture → your character sheet: framed portrait, the six stats with their icons, where each comes from, the shape of your build */
 function statSheetOpen(){ const xp=computeXP(), lv=levelFor(xp), stg=stageOf(lv), lo=xpForLevel(lv), hi=xpForLevel(Math.min(MAXLVL,lv+1)), pct=lv>=MAXLVL?1:clamp((xp-lo)/Math.max(1,hi-lo),0,1);
   /* b418: stats are gone — the sheet shows your area levels, which come from real milestones */

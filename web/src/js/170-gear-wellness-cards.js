@@ -29,7 +29,7 @@ function gBonusOn(k){ const H=(R_().gear||{}).hist; if (!H) return {}; if (H[k])
 function gFx(k){ try { if (leanOn(k)) return null; const B=gBonusOn(k); if (!B||!Object.keys(B).length) return null; const A=new Set(actionsIn(k,k).map(e=>e.area)); let m=0; for (const [a,v] of Object.entries(B)) if (A.has(a)) m+=v; return m>0?{id:'gear',ic:'🛡️',n:'Gear',b:1,m:Math.round(m*100)/100,t:'Your gear on the areas you worked today'}:null; } catch(e){ return null; } }
 function gCardX(st){ let x=1; const sc=gSetCount(); for (const it of gWorn()) if (areaStat(it.a)===st) x+=GEAR_R[it.r].cd; for (const [a,n] of Object.entries(sc)) if (n>=4 && areaStat(a)===st) x+=.2; return x; }
 function gLegCrit(c){ for (const it of gWorn()) if (it.r===3 && it.a===c.area){ const L=gearSet(it.a).leg; if ((L.kind&&c.kind===L.kind)||(L.k&&L.k.test(c.l||''))) return true; } return false; }
-function gClass(){ const sc=gSetCount(), a=Object.keys(sc).find(k=>sc[k]>=6); return a?gearSet(a).cls:''; }
+
 function gMaxR(a){ try { const inv=tInvested(a), top=TTREES[a].nodes.some(n=>n.k==='cap'&&tRank(n.id)>0); return top?3:inv>=8?2:inv>=3?1:0; } catch(e){ return 0; } }   // the tree decides what you can forge
 function gNew(a,s,r,src){ const G=GR_(), it={id:'g'+uid(), a, s, r, got:TODAY, src:src||''}; G.bag.push(it); return it; }
 function gWeights(){ const n={}; for (const e of actionsIn(addDays(TODAY,-6),TODAY)) n[e.area]=(n[e.area]||0)+e.dmg; const L=AREAS.map(A=>[A.k, (n[A.k]||0)+1]); return L; }
@@ -47,22 +47,14 @@ let gfA=null, gfS='tool', gfR=0;
 function gCraft(){ const G=GR_(), a=gfA||AREAS[0].k, c=GEAR_R[gfR].cost; if (gfR>gMaxR(a)) return toast('Grow that area’s skill tree to forge this'); if (G.shards<c) return toast(`Needs ${c} shards`); G.shards-=c; const it=gNew(a,gfS,gfR,'forge'); commit({skipXp:true}); gItemOpen(it.id); toast(`Forged ${grName(it)}`); }
 /* first run: every area you put tree points into hands you a starter piece — nothing you earned is lost */
 function gSeed(){ const G=GR_(); if (G.seeded) return; G.seeded=TODAY; try { for (const A of AREAS){ const inv=tInvested(A.k); if (!inv) continue; const r=inv>=15?2:inv>=6?1:0, it=gNew(A.k,'tool',r,'starter'); if (!G.worn.tool || r>(gItem(G.worn.tool)||{r:-1}).r){ const s=['tool','hands','body','head','feet','acc'].find(x=>!G.worn[x]); if (s){ it.s=s; G.worn[s]=it.id; } } } gStamp(); } catch(e){} }
-function grScore(){ return gWorn().reduce((s,it)=>s+(it.r+1)*25+gLv(it)*8,0); }
-function gTotals(){ const L=gLoadout(), xp=Object.values(L).reduce((s,v)=>s+v,0), st={}; for (const [k] of STATS){ const x=gCardX(k); if (x>1) st[k]=x; }
-  return {xp:Math.round(xp*100), areas:Object.keys(L).length, cards:Object.entries(st).map(([k,x])=>`${k} +${Math.round((x-1)*100)}%`).join(' · ')}; }
+
+
 function gItemOpen(id){ const it=gItem(id); if (!it) return; const R=GEAR_R[it.r], G=GR_(), A=areaOf(it.a), worn=G.worn[it.s]===id, cur=gItem(G.worn[it.s]), up=it.r<3?GEAR_R[it.r+1]:null, sl=GEAR_SLOTS.find(x=>x[0]===it.s)[1];
   gSheet(`<div class="wr-one r${R.l}"><div class="wr-top"><i>${gIcon(it)}</i><div><h2>${esc(grName(it))}</h2><span class="wr-r">${R.n} · ${sl}</span></div></div>
     <p class="wr-big">+${RULES.gearP[it.r]} on every ${esc(A.n)} card</p><p>Only your best ${esc(A.n)} piece counts.${!worn&&cur?` Takes the place of your ${esc(grName(cur))} (+${RULES.gearP[cur.r]} ${esc(areaOf(cur.a).n)}).`:''}</p>
     <button class="btn wr-c" onclick="${worn?`gUnequip('${it.s}')`:`gEquip('${id}')`}">${worn?'TAKE OFF':'PUT ON'}</button>
     <div class="mr-l">${up?`<button onclick="gUpgrade('${id}')" ${G.shards<up.cost?'class="dim"':''}>Make it ${up.n}<br><small>${up.cost} scraps · you have ${G.shards}</small></button>`:''}<button onclick="gSalvage('${id}')">Take apart<br><small>+${R.sh} scraps</small></button></div></div>`); }
-function gForgeOpen(){ const G=GR_(); gfA=gfA||AREAS[0].k; const mx=gMaxR(gfA); if (gfR>mx) gfR=mx; const c=GEAR_R[gfR].cost, it={a:gfA,s:gfS,r:gfR};
-  gSheet(`<div class="gr-forge td1"><h2 class="g-sh-t">Forge</h2><div class="gr-sh"><b>${G.shards}</b> shards</div>
-    <div class="gr-pick">${AREAS.map(A=>`<button class="${A.k===gfA?'on':''}" style="--c:${A.c}" onclick="gfA='${A.k}';gForgeOpen()">${esc(gearSet(A.k).set)}</button>`).join('')}</div>
-    <div class="gr-pick">${GEAR_SLOTS.map(([s,l])=>`<button class="${s===gfS?'on':''}" onclick="gfS='${s}';gForgeOpen()">${l}</button>`).join('')}</div>
-    <div class="gr-pick">${GEAR_R.map((R,i)=>`<button class="r${R.l} ${i===gfR?'on':''}" ${i>mx?'disabled':''} onclick="gfR=${i};gForgeOpen()">${i>mx?'🔒 ':''}${R.n}</button>`).join('')}</div>
-    <div class="gr-prev r${GEAR_R[gfR].l}"><i>${gIcon(it,'gr-big')}</i><span><b>${esc(grName(it))}</b><small>+${Math.round(GEAR_R[gfR].xp*100)}% ${esc(areaOf(gfA).n)} XP${GEAR_R[gfR].cd?` · ${areaStat(gfA)} cards +${Math.round(GEAR_R[gfR].cd*100)}%`:''}</small></span></div>
-    ${mx<3?`<div class="gr-lock">${mx<1?'Rare':mx<2?'Epic':'Legendary'} unlocks as your ${esc(areaOf(gfA).n)} skill tree grows</div>`:''}
-    <button class="btn gr-go" onclick="gCraft()" ${G.shards<c?'disabled':''}>Forge · ${c} shards</button></div>`); }
+
 function gearPanel(){ gSeed(); const G=GR_(), best=grBest(), bon=Object.entries(best), ch=chestsWaiting().length, sh=a=>esc(String(areaOf(a).n).split(/[\s&]/)[0]);
   const ico=(it,ghost)=>`<i class="${ghost?'gh':''}">${gIcon(it)}</i>`;
   const slot=([s,l],i)=>{ const it=gItem(G.worn[s]), on=it&&best[it.a]===it; return it?`<button class="wr-s r${GEAR_R[it.r].l}" onclick="gItemOpen('${it.id}')" aria-label="${esc(grName(it))}, plus ${RULES.gearP[it.r]} on ${esc(areaOf(it.a).n)} cards">${ico(it)}<b>${esc(grName(it))}</b><em class="${on?'':'no'}">+${RULES.gearP[it.r]} ${sh(it.a)}</em></button>`
@@ -75,11 +67,7 @@ function gearPanel(){ gSeed(); const G=GR_(), best=grBest(), bon=Object.entries(
   ${ch?`<button class="btn wr-c" onclick="chestNext()">${pxImg('chest_L','gr-si')} OPEN ${ch} CHEST${ch===1?'':'S'}</button>`:''}</section>`; }
 
 /* b354: every skill tree's Forge row — what the tree has unlocked for this area's gear, and how much of the set you own */
-function gForgeStrip(a){ const S0=gearSet(a), mx=gMaxR(a), inv=tInvested(a), own=new Set(GR_().bag.filter(it=>it.a===a).map(it=>it.s)), need=['','3 points in this tree','8 points in this tree','the capstone'];
-  return `<div class="gr-strip td1 sec"><div class="gr-h"><b>FORGE · ${esc(S0.set.toUpperCase())} SET</b><span class="num">${own.size}/6 owned</span></div>
-    <div class="gr-tiers">${GEAR_R.map((R,i)=>`<button class="gr-tier r${R.l} ${i<=mx?'on':''}" onclick="gfA='${a}';gfR=${Math.min(i,mx)};gForgeOpen()" aria-label="${R.n} ${i<=mx?'unlocked':'locked'}"><i>${gIcon({a,s:'tool',r:i},'gr-i')}</i><b>${R.n.toUpperCase()}</b><small>${i<=mx?'unlocked':esc(need[i])}</small></button>`).join('')}</div>
-    <div class="gr-set6">${GEAR_SLOTS.map(([s,l])=>`<span class="${own.has(s)?'on':''}" title="${l}">${gIcon({a,s,r:own.has(s)?1:0},'gr-i')}</span>`).join('')}</div>
-    <div class="gr-note">${mx<3?`Points you spend here also unlock rarer ${esc(S0.set)} gear · ${inv} in so far`:`Every ${esc(S0.set)} piece is forgeable`} · all 6 = ${esc(S0.cls)} class</div></div>`; }
+
 /* ===================== b356: wellness mechanics — rest is rewarded, a rough day is allowed, coming back pays, HP is how you're doing.
    Nothing here ever takes XP away. Rested/comeback count only from the day this shipped (R.well.from), so past days never change. ===================== */
 function WL_(){ const R=R_(); return (R.well ||= {from:TODAY}); }
@@ -105,8 +93,7 @@ function wlHPOpen(){ const H=wlHP(), g=wlGentle(), row=(ic,l,p)=>`<div class="wl
     <p class="wl-s">HP never costs you XP. Days off build Rested XP for when you’re back.</p>
     <button class="wl-go ${g?'':restLeft()?'y':'off'}" onclick="wlGentleSet(${!g})" ${!g&&!restLeft()?'aria-disabled="true"':''}>${g?'END REST DAY':restLeft()?'🌙 TAKE A REST DAY':'🌙 REST DAY USED THIS WEEK'}</button>
     <p class="wl-s">Rest day: you get a ☾ Rest card, the villain can’t heal, your streak is safe. One a week.</p></div>`); }
-function wlHud(){ const H=wlHP(), seg=Math.round(H.v/10), g=wlGentle();
-  return `<button class="wl-hp ${H.v<40?'lo':''}" onclick="wlHPOpen()" aria-label="HP ${H.v} of 100${g?', rest day':''}"><em>HP</em><i>${[...Array(10)].map((_,k)=>`<u class="${k<seg?'f':''}"></u>`).join('')}</i><b class="num">${g?'🌙':H.v}</b></button>`; }
+
 /* ===================== b357: card depth — habit mastery (7 / 21 / 66 uses), keywords by kind, foils for perfect weeks, CBT counter cards, Boss Codex.
    Every effect is fixed into a play's x when you play it, so past fights never change. ===================== */
 const KW={gym:['COMBO','+10% per|gym in a row'],bench:['CRIT+','+15% crit'],post:['CRIT+','+15% crit'],paid:['CRIT+','+15% crit'],booking:['CRIT+','+15% crit'],
@@ -135,7 +122,7 @@ function vPat(k){ return VPAT[k]||''; }
 function vSay(k){ return (CODEX[k]||{}).feeds||''; }
 const CODEX_ORDER=['LUCK','STR','DEX','INT','CHA','WIS'];
 function codexOf(k){ return CODEX[k]||{feeds:'“Not today.”',weak:['Do the smallest version now']}; }
-function counterCards(a,b){ return (R_().counters||[]).filter(x=>x.d>=a&&x.d<=b); }
+
 let ctrSt=null;
 function ctrOpen(st){ const B=wkBoss(), V=villain(st||(B&&!B.none?B.st:'WIS')); ctrSt=V.st; const C=codexOf(V.k), done=(R_().counters||[]).some(x=>x.d===TODAY&&x.k===V.k);
   gSheet(`<div class="ctr td1"><div class="ctr-art">${vilArt(V,1,false)}</div>
@@ -230,31 +217,11 @@ function titleSet(t){ R_().title=t; commit({skipXp:true}); toast(`Title: ${t}`);
 function titleNow(){ const t=R_().title; return t && titlesAll().some(x=>x[0]===t&&x[2]) ? t : ''; }
 
 /* ---------- UI: Today strip ---------- */
-function fxTip(i){ const f=rpgFx(TODAY)[i]; if (f) toast(`${f.ic} ${f.n}${f.m?` · ${f.m>0?'+':''}${Math.round(f.m*100)}% XP`:''} — ${f.t}`); }
+
 // b247: the buff row is icons only — green = buff, red = debuff, ⚙️ = your perks, 🎁 = chests. Tap one for its line.
 const FX_PERK=new Set(['titan','steady','strat','poly','sage']);
-const FX_FIX={rusty:["go('gym')",'Go train'],cob:["go('datum')",'Open the bench'],hermit:["go('social')",'Log a hangout'],over:["moneyTab='spending';go('money')",'See spending'],curse:["moneyTab='now';go('money')",'Feed the Wyrm']};
-function fxAll(){ const F=rpgFx(TODAY).slice(), rd=rareDay(TODAY); if (rd&&rd.type==='double') F.unshift({id:'double',ic:'⚡',n:'2× XP day',b:1,m:1,t:'Random double-XP day — everything counts twice'}); return F; }
-const fxEff=f=>[f.m?`${f.m>0?'+':'−'}${Math.round(Math.abs(f.m)*100)}% XP`:'', ...Object.entries(f.st||{}).map(([k,v])=>`${k} ${v>0?'+':'−'}${Math.abs(v)}`)].filter(Boolean).join(' · ');
-function rpgStrip(){ try { const F=fxAll(), perk=F.filter(f=>FX_PERK.has(f.id)), rest=F.filter(f=>!FX_PERK.has(f.id)), up=rest.filter(f=>f.b), down=rest.filter(f=>!f.b), cw=chestsWaiting(), ch=cw.length, X=xpMult(TODAY);
-  /* b371: buffs read as buffs — a BUFF / DEBUFF tag, the name, ▲/▼; chests get their own gold button */
-  const nm=f=>esc(String(f.n||'').split(/[\s·:—-]+/)[0].slice(0,9));
-  const chip=(f,cls)=>`<button class="fxi ${cls}" onclick="fxPop(event,'${f.id}')" aria-label="${esc(f.n)}"><i>${f.ic}</i><b>${nm(f)}</b><u>${cls==='buff'?'▲':'▼'}</u></button>`;
-  const top=cw.reduce((m,c)=>Math.max(m,+(c[1]?.r??c[1]?.min??0)||0),0);
-  return `<div class="fx-row sec" role="group" aria-label="Buffs and debuffs"><div class="fx-scroll">${up.length||perk.length?'<span class="fx-lab up">BUFFS</span>':''}${up.map(f=>chip(f,'buff')).join('')}${perk.length?`<button class="fxi perk" onclick="fxPop(event,'perks')" aria-label="${perk.length} perks active"><i>⚙️</i><b>Perks ${perk.length}</b></button>`:''}${down.length?'<span class="fx-lab dn">DEBUFFS</span>':''}${down.map(f=>chip(f,'debuff')).join('')}${!F.length?'<span class="fx-none">no buffs today</span>':''}</div>
-    <button class="fx-x num ${X.total>=1?'up':'down'}" onclick="xpSheet()" aria-label="XP multiplier today">×${X.total.toFixed(2).replace(/\.?0+$/,'')}<small>XP</small></button></div>${ch?`<button class="fx-chest" onclick="chestNext()" aria-label="${ch} chests waiting — open"><span class="fc-i">${pxImg('chest_'+'CREL'[Math.min(3,top)],'fc-img')||'🎁'}</span><span class="fc-t"><b>${ch} CHEST${ch===1?'':'S'} READY</b><small>loot inside · tap to open</small></span><span class="fc-go">OPEN</span></button>`:''}`; } catch(e){ return ''; } }
+
 function fxPopClose(){ document.getElementById('fxpop')?.remove(); }
-function fxPop(ev, id){ ev.stopPropagation(); const was=document.getElementById('fxpop'); if (was && was.dataset.id===id){ fxPopClose(); return; } fxPopClose();
-  const F=fxAll(); let html='';
-  const one=f=>`<div class="fp-l"><span>${f.ic}</span><div><b>${esc(f.n)}</b>${fxEff(f)?`<em class="${f.b?'up':'down'}">${fxEff(f)}</em>`:''}<small>${esc(String(f.t||'').replace(/\s*Cure:.*$/,''))}</small></div></div>`;
-  if (id==='perks') html=F.filter(f=>FX_PERK.has(f.id)).map(one).join('')+`<button class="fp-b" onclick="fxPopClose();stMode='progress';go('evolve')">Skill tree ›</button>`;
-  else if (id==='chest'){ const n=chestsWaiting().length; html=`<div class="fp-l"><span>🎁</span><div><b>${n} chest${n===1?'':'s'} waiting</b><small>Loot inside — open to collect</small></div></div><button class="fp-b" onclick="fxPopClose();chestNext()">Open</button>`; }
-  else { const f=F.find(x=>x.id===id); if (!f) return; const fx=FX_FIX[id]; html=one(f)+(fx?`<button class="fp-b" onclick="fxPopClose();${fx[0]}">${fx[1]} ›</button>`:''); }
-  const p=document.createElement('div'); p.id='fxpop'; p.dataset.id=id; p.className='fxpop'; p.innerHTML=html; document.body.appendChild(p);
-  const r=ev.currentTarget.getBoundingClientRect(), w=Math.min(290, innerWidth-24); p.style.width=w+'px';
-  p.style.left=Math.max(12, Math.min(innerWidth-w-12, r.left+r.width/2-w/2))+'px'; p.style.top=(r.bottom+window.scrollY+8)+'px';
-  setTimeout(()=>document.addEventListener('click', fxPopClose, {once:true}),0); }
-function rpgStatus(){ return rpgStrip(); }
 
 /* b403: SHELTER — a safety layer for a low week. 3 check-ins at energy 0–1 within 5 days turns it on: the fight pauses (no heals, no escape, the week can't count as a loss),
    reminders go quiet, Today shows one small step and a text-a-friend card. 2 better check-ins end it, or "I'm okay". The friend's name and number live only in your own data. */

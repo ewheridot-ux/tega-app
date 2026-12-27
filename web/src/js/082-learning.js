@@ -1,7 +1,7 @@
 /* ---- b290: Learning — its own page and its own look (a study notebook). Datum craft lessons, the drawing path, and your Learning goals in one place ---- */
 let lrTab='datum';
 const LR_LOOKS=[['zine','Zine'],['notebook','Notebook'],['chalk','Chalkboard'],['library','Library'],['gallery','Gallery']];
-function lrLook(){ const i=LR_LOOKS.findIndex(([k])=>k===(S.learnLook||'zine')); S.learnLook=LR_LOOKS[(i+1)%LR_LOOKS.length][0]; commit({skipXp:true}); }
+
 /* b292: Learning is a list of subjects you keep adding to. Datum craft and Drawing have their own built-in paths; every other subject
    (Guitar first) has lessons you add or let Tega suggest, a log of what you got out of each, and links to related pages. Archived, never deleted. */
 const LR_SEED_GTR=[['Tune up and hold the pick','tuning a guitar and holding a pick beginner'],['First chords: D, A and E','justin guitar first chords D A E beginner'],['One-minute chord changes','one minute chord changes guitar exercise'],['Strumming: down-up in time','beginner strumming pattern down up guitar'],['G and C chords','beginner G and C chord guitar lesson'],['Your first 4-chord song','easy 4 chord songs guitar beginner lesson'],['Reading tabs','how to read guitar tabs beginner'],['Power chords','power chords beginner guitar lesson']].map(([t,q],i)=>({id:'g'+i,t,url:'https://www.youtube.com/results?search_query='+encodeURIComponent(q),src:'YouTube search',mins:15}));
@@ -199,8 +199,7 @@ function lrRecap(){ const dow=parseD(TODAY).getDay(); if (dow!==0&&dow!==1) retu
 // ---- the top of Learning, and the one line on Home
 function lrTopStrip(){ const due=lrDue().length, on=lrActDays().has(TODAY), st=lrStreak();
   return `<div class="lt-top"><div class="lt-chips"><span class="lt-d10 ${on?'on':''}">${on?'✓':'○'} Daily 10${st?` · 🔥 ${st}`:''}</span>${due?`<button class="lt-chip" onclick="lrReview()">🃏 ${due} card${due===1?'':'s'} due</button>`:''}</div></div>`; }
-function learnToday(){ try { if (!lrSubs().some(x=>!x.archived)) return ''; const due=lrDue().length, on=lrActDays().has(TODAY), st=lrStreak(), c=lrContinue();
-  return `<button class="qr sec lt-home ${on?'on':''}" onclick="${due?'lrReview()':c?'lrContinueGo()':"go('learn')"}"><i>${on?'✓':'📚'}</i><span>${on?'Daily 10 done':c?esc(c.s.t):'Learning'}</span>${due?`<em>${due} card${due===1?'':'s'}</em>`:st?`<em>🔥 ${st}</em>`:''}<u>›</u></button>`; } catch(e){ return ''; } }
+
 /* b317: Grow — one place for anything you're getting better at. Pick a type when you add it; each gets its own plan,
    and all of it pays the same XP, moves the Learning track and your goals, and hits the Fog. */
 const LR_TYPES={skill:['✦','Skill','What do you want to learn? (e.g. Photoshop)'], book:['📖','Book','Book title (e.g. Atomic Habits)'], language:['🗣️','Language','Which language? (e.g. Spanish)'], hobby:['🎨','Hobby','Which hobby? (e.g. guitar, painting)'], project:['🛠️','Project','What are you building? (e.g. Etsy shop)']};
@@ -217,7 +216,7 @@ function lrAddLesson(ev,id){ ev.preventDefault(); const f=ev.target, t=f.t.value
   (lrSub(id).lessons ||= []).push({id:uid(), t:t.slice(0,90), url:u||'https://www.youtube.com/results?search_query='+encodeURIComponent(t+' '+lrSub(id).name), src:u?'':'YouTube search', mins:+f.m.value||0}); commit({skipXp:true}); return false; }
 function lrDone(id,lid){ const x=lrSub(id), l=(x.lessons||[]).find(z=>z.id===lid); if (!l) return; l.done=l.done?null:TODAY;
   if (x.type==='book' && l.done && (x.lessons||[]).every(z=>z.done) && !x.finished){ x.finished=TODAY; S.wins.push({id:uid(), d:TODAY, text:`📖 Finished ${x.name}`}); setTimeout(()=>{ confetti(); toast(`📖 Finished ${x.name} · +${LXP.book} XP`); },300); } if (l.done) (x.log ||= []).push({id:uid(), d:TODAY, t:l.t, out:''}); else x.log=(x.log||[]).filter(g=>!(g.t===l.t&&g.d===TODAY&&!g.out)); commit(); lrRankCheck(); if (l.done) setTimeout(()=>lrNode(id,lid,1),120); else if (document.getElementById('g-sheet')) lrNode(id,lid); }
-function lrDelLesson(id,lid){ const x=lrSub(id); x.lessons=(x.lessons||[]).filter(z=>z.id!==lid); commit({skipXp:true}); }
+
 function lrLogOut(id,gid,v){ const g=(lrSub(id).log||[]).find(z=>z.id===gid); if (g){ g.out=v.trim(); commit(); } }
 function lrLogAdd(ev,id){ ev.preventDefault(); const f=ev.target; if (!f.t.value.trim()) return false; (lrSub(id).log ||= []).push({id:uid(), d:TODAY, t:f.t.value.trim().slice(0,90), out:f.o.value.trim()}); commit(); return false; }
 async function lrSuggest(id){ const x=lrSub(id); if (lrBusy) return; if (typeof sampleLib==='undefined'||!sampleLib||!sampleLib.json) return toast('Tega can’t suggest right now — add lessons by hand');

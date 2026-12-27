@@ -216,7 +216,7 @@ function sheetInnerScrolled(t,sheet){ for (let el=t; el && el!==sheet.parentNode
 function netState(){ document.body.classList.toggle('offline', !navigator.onLine); }
 addEventListener('offline', netState); addEventListener('online', ()=>{ netState(); try { scheduleDbWrite(); } catch(e){} setTimeout(()=>liveRefresh('online'),800); toast('Back online · syncing'); }); setTimeout(netState,500);
 // ---- appearance + text size (per phone)
-function apprSet(k){ try { localStorage.setItem('tega-appr',k); } catch(e){} if (k==='auto'){ skinSet('classic'); document.documentElement.removeAttribute('data-theme'); try { localStorage.removeItem('okrquest-theme'); } catch(e){} } else skinSet(k); }
+
 function zoomSet(z){ try { localStorage.setItem('tega-zoom',String(z)); } catch(e){} zoomApply(); render(); }
 function zoomApply(){ let z=1; try { z=+localStorage.getItem('tega-zoom')||1; } catch(e){} document.documentElement.style.setProperty('--zoom', z); const a=document.getElementById('app'); if (a) a.style.zoom = z===1?'':z; }
 setTimeout(zoomApply, 0);
@@ -251,7 +251,7 @@ function searchRender(){ const out=document.getElementById('sr-out'); if (!out) 
   try { grp('Goals', allKRs().filter(k=>has(k.text)).map(k=>[k.text, `${k.current||0} / ${k.target||'?'}`, `go('quarter')`])); grp('Quests', (S.quests||[]).filter(x=>has(x.text)).map(x=>[x.text, x.done?'cleared':'open', `go('today')`])); grp('Wins', (S.wins||[]).filter(w=>has(w.text)).map(w=>[w.text, nice(w.d), `curDay=${J(w.d)};go('today')`])); } catch(e){}
   out.innerHTML = G.join('') || '<div class="sub" style="padding:10px 2px">Nothing found.</div>'; }
 // ---- loading placeholders
-const skel = (n=3) => `<div class="card sec skel-card">${'<i class="skel"></i>'.repeat(n)}</div>`;
+
 // ---- phone extras: badge, calendar, widgets, Face ID (no-ops in the browser)
 let _phT=null;
 function phoneSync(){ if (!IS_APP()) return; clearTimeout(_phT); _phT=setTimeout(()=>{ try {
@@ -492,7 +492,7 @@ document.addEventListener('contextmenu',e=>{ const b=e.target.closest&&e.target.
   render=function(){ if (typing() && Date.now()-_userAct>900){ deferred=true; return; } deferred=false; return _r.apply(this,arguments); };
   document.addEventListener('focusout', ()=>{ if (deferred) setTimeout(()=>{ if (deferred && !typing()) render(); },30); }); }
 
-function t3fit(el){ el.style.height='auto'; el.style.height=el.scrollHeight+'px'; }
+
 // b302: all boxes in one pass — set, then measure, then size (was a forced layout per box, every render)
 { const _r=render; render=function(){ const out=_r.apply(this,arguments); try { const L=[...document.querySelectorAll('.top3 textarea.t3in')]; for (const el of L) el.style.height='auto'; const h=L.map(el=>el.scrollHeight); L.forEach((el,i)=>el.style.height=h[i]+'px'); } catch(e){} return out; }; }
 

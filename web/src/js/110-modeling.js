@@ -19,11 +19,11 @@ const mShortRate = r => { const m=String(r).match(/(£|€|\$)?\s?\d[\d,.]*\s?(k
 const mGross = e => e.rn ? e.rn*e.days : 0;
 const mDates = e => { if(!e.d.length) return 'date ?'; const a=e.d[0], b=e.end; const y=a.slice(0,4)!==TODAY.slice(0,4)?', '+a.slice(0,4):''; return a===b?nice(a)+y : (e.d.length>2 && daysBetween(a,b)+1!==e.d.length ? e.d.map(nice).join(' · ') : nice(a)+' – '+nice(b))+y; };
 const mBadge = e => { const [l,c]=MT[e.t]||[e.t,'#94a3b8']; return `<span class="mm-b" style="--c:${c}">${l}</span>`; };
-const mLink = e => e.url ? `<a class="btn sm" href="${e.url}" target="_blank" rel="noopener">📎 Email</a>` : '';
+
 function mSet(id, s){ const M=mState(); if (M.st[id]===s) delete M.st[id]; else M.st[id]=s; commit({skipXp:true}); }
 /* ---- pipeline: option → confirmed → shot → invoiced → paid ---- */
 const PIPE = [['option','Option'],['confirmed','Confirmed'],['shot','Shot'],['invoiced','Invoiced'],['paid','Paid']];
-const PAID_THRU = '2025-08-25'; // you said this was the last job paid as of Sep 2026 — older work assumed settled
+ // you said this was the last job paid as of Sep 2026 — older work assumed settled
 const mNet = j => (j.rn || (ME.clientRe.test(j.c)?5000:0)) * j.days * 0.8;
 function mPipe(){ const k=_mVer+'|'+TODAY+'|'+Math.floor(Date.now()/600000); if (_pCacheV===k && _pCache) return _pCache; _pCacheV=k; return (_pCache=mPipe0()); }
 // a shoot day is done once its booked end time passes (no time given → 6pm)
@@ -118,7 +118,7 @@ function mNote(id,k,v){ const M=mState(); M.notes ||= {}; const n=(M.notes[id] |
 
 /* ---- page ---- */
 let mDay=null, mHist='jobs';
-function mPaint(){ render(); }
+
 function mHide(ids){ const M=mState(); M.hide ||= {}; for (const id of [].concat(ids)) M.hide[id]=TODAY; commit({skipXp:true}); }
 function mYear(y, jobs){ const ys=jobs.filter(j=>j.start.startsWith(y)); const bm={}; for(const j of ys){ const k=j.start.slice(5,7); bm[k]=(bm[k]||0)+j.days; } const best=Object.entries(bm).sort((a,b)=>b[1]-a[1])[0]; const bc={}; for(const j of ys) bc[j.c]=(bc[j.c]||0)+j.days; const top=Object.entries(bc).sort((a,b)=>b[1]-a[1])[0];
   return {y, days:ys.reduce((a,j)=>a+j.days,0), g:ys.reduce((a,j)=>a+mGross(j),0), cl:Object.keys(bc).length, best:best?parseD(`${y}-${best[0]}-01`).toLocaleDateString('en-US',{month:'long'}):'', top:top?top[0]:''}; }

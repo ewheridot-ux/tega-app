@@ -28,7 +28,7 @@ const dSpent = () => ensureDatum().expenses.filter(e=>e.status==='purchased').re
 const dPlanned = () => ensureDatum().expenses.reduce((a,e)=>a+(+e.planned||0),0);
 const dRevenue = () => ensureDatum().orders.filter(o=>o.status==='delivered'||o.status==='closed').reduce((a,o)=>a+(+o.price||0),0);
 const dActivePhase = () => { const D=ensureDatum(); return DPHASES.find(p=>D.phases[p.n]?.status==='active') || DPHASES[1]; };
-const phasePct = n => { const D=ensureDatum(), p=DPHASES[n-1], t=D.phases[n]?.tasks||{}; const done=p.tasks.filter((_,i)=>t[i]).length; return p.tasks.length? done/p.tasks.length : 0; };
+
 function syncDatumKRs(){ // Datum numbers → quarter KRs
   const q=S.quarters[THIS_Q]; if(!q) return; const o=q.objectives.find(o=>o.track==='grillz'); if(!o) return;
   const D=ensureDatum(); const paid=D.orders.filter(o=>['deposit','in-production','delivered','closed'].includes(o.status)).length;

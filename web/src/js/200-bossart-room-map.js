@@ -1,7 +1,6 @@
 /* ===================== Boss art: The Vault & The Tax Wyrm ===================== */
 var _bossHit={};
-function bossHitCheck(which, B){ const R=R_(), seen=(R.seen ||= {}), n=B.hits.length; if (_bossHit[which]) { const a=_bossHit[which]; delete _bossHit[which]; seen[which]=n; return a; }
-  if (seen[which]==null){ seen[which]=n; return 0; } if (n>seen[which]){ const a=B.hits[0]?.amt||0; seen[which]=n; setTimeout(()=>commit({skipXp:true}),1600); return a; } return 0; }
+
 function vaultArt(B, hit){ const p=B.pct, dead=B.hp<=0&&B.max>0, ph=p<.25?3:p<.5?2:p<.75?1:0;
   const bolts=[...Array(12)].map((_,i)=>{ const a=i*Math.PI/6; return `<circle cx="${100+44*Math.cos(a)}" cy="${75+44*Math.sin(a)}" r="3.2" fill="#3a4048"/>`; }).join('');
   const spokes=[0,120,240].map(d=>`<g transform="rotate(${d} 100 75)"><rect x="97" y="33" width="6" height="12" rx="2" fill="#3a4048"/><circle cx="100" cy="31" r="4" fill="#f5c542" stroke="#8a6a12" stroke-width="1.2"/></g>`).join('');
@@ -83,12 +82,8 @@ function charSlot(){ try { const F=rpgFx(TODAY), d=S.days[TODAY]||{}; const good
 const AV_CLIPS=false; // b240: no animated profile picture
 function charAnim(size){ if (!AV_CLIPS) return ''; const s=charSlot(); if (!s) return ''; const a=A_()[s], st=`width:${size}px;height:${Math.round(size*1.2)}px`, still=a.poster||(avCache().src===BLOBURL+a.id?avCache().poster:'');
   return still ? `<span class="av-stack" style="${st}"><img class="av-still" src="${still}" alt="">${animEl(s,'av-v',{style:st})}</span>` : animEl(s,'av-v',{style:st}); }
-function roomAnim(){ const hr=new Date().getHours(), night=hr>=20||hr<6, s=night&&A_().room_night?'room_night':A_().room_day?'room_day':A_().room_night?'room_night':null; return s ? `<div class="room-wrap ${roomPlace?'placing':''}" onclick="roomTap(event)">${animEl(s,'room-v')}${roomArt()}${roomMe()}${roomPlace?`<div class="room-hint">${roomHint()}</div>`:''}</div>` : ''; }
-function bossAnim(which, B, hit){ const dead=which==='vault'?(B.hp<=0&&B.max>0):(B.hp<=0&&B.need>1);
-  if (dead) return A_()[which+'_dead'] ? `<div class="boss-vw">${animEl(which+'_dead','boss-v',{once:1})}</div>` : A_()[which+'_idle']?.t==='img' ? `<div class="boss-vw st-dead">${animEl(which+'_idle','boss-v')}</div>` : '';
-  if (!A_()[which+'_idle']) return '';
-  const h = hit && A_()[which+'_hit'] ? animEl(which+'_hit','boss-v',{once:1,next:which+'_idle'}) : '';
-  return `<div class="boss-vw ${hit&&!h?'b-hit':''}">${h||animEl(which+'_idle','boss-v')}${hit?`<span class="b-dmg2">−${money0(hit)}</span>`:''}</div>`; }
+
+
 /* lottie playback (loaded only if a Lottie clip is used) */
 let lottieP=null;
 function lottieLib(){ if (window.lottie) return Promise.resolve(window.lottie); if (!lottieP) lottieP=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js'; s.onload=()=>res(window.lottie); s.onerror=rej; document.head.appendChild(s); }); return lottieP; }
@@ -97,13 +92,8 @@ async function mountLotties(){ const els=[...document.querySelectorAll('[data-lo
     if (el.dataset.next) an.addEventListener('complete',()=>{ const a=A_()[el.dataset.next]; if (!a) return; an.destroy(); el.dataset.lottie=BLOBURL+a.id; el.dataset.loop='1'; delete el.dataset.next; delete el.dataset.on; mountLotties(); }); } catch(e){} } }
 (()=>{ try { let t=null; new MutationObserver(()=>{ if (t) return; t=setTimeout(()=>{ t=null; if (document.querySelector('[data-lottie]:not([data-on])')) mountLotties(); },60); }).observe(document.documentElement,{childList:true,subtree:true}); } catch(e){} })();
 /* uploads */
-async function animUp(slot, input){ const f=input.files&&input.files[0]; input.value=''; if (!f) return; if (!benchAssets) return toast('Uploading isn’t available in this view');
-  const isJson=/json$/i.test(f.type)||/\.json$/i.test(f.name); const isImg=/^image\//.test(f.type); if (!isJson && !isImg && !/^video\//.test(f.type)) return toast('Use a video, a picture, or a Lottie .json');
-  if (f.size>20*1024*1024) return toast('Over 20 MB — export a shorter or smaller clip');
-  if (isJson){ try { const j=JSON.parse(await f.text()); if (!j.layers) throw 0; } catch(e){ return toast('That .json isn’t a Lottie animation'); } }
-  toast('Uploading…'); try { const r=await benchAssets.upload(f, isJson?{type:'application/json'}:(f.type?undefined:{type:'video/mp4'})); const old=A_()[slot]; if (old) (S.animOld ||= []).push({...old, slot, replacedOn:TODAY}); A_()[slot]={id:r.id, t:isJson?'lottie':isImg?'img':'video', at:TODAY}; commit({skipXp:true}); toast('🎬 Live — it plays automatically'); }
-  catch(e){ toast(e&&e.code==='quota_or_state'?'Out of storage — remove a clip first':'Upload failed — try again'); } }
-function animDel(slot){ const a=A_()[slot]; if (!a) return; (S.animOld ||= []).push({...a, slot, replacedOn:TODAY}); delete A_()[slot]; commit({skipXp:true}); toast('Removed — back to the built-in art'); }
+
+
 function animPrompt(slot){ const s=ANIM_SLOTS.find(x=>x[0]===slot); if (!s) return; let m=document.getElementById('anp'); if(!m){ m=document.createElement('div'); m.id='anp'; m.addEventListener('click',e=>{ if(e.target===m) m.remove(); }); document.body.appendChild(m); }
   m.className='modal'; m.innerHTML=`<div class="card ci-card"><div class="row between"><span class="tag">Prompt · ${esc(s[1])}</span><button class="x" onclick="document.getElementById('anp').remove()" aria-label="Close">✕</button></div>
     <div class="help keep note" style="margin:6px 0 8px">Source image: <b>${ANIM_SRC[s[3]][0]} ${ANIM_SRC[s[3]][1]}</b>. Paste this into Runway, Kling or Pika with that image.</div>
@@ -122,15 +112,7 @@ async function animExport(kind){ if (!dlLib) return toast('Saving files isn’t 
     else { blob=await svgPng(wyrmArt({hp:1,need:2,max:2,pct:1,hits:[]},0).replace(/<g class="w-smoke">.*?<\/g>/,'').replace('<svg ','<svg width="1000" height="750" '),1280,960,'#0f1a15',[1000,750]); }
     await dlLib.save({filename:`tega-${kind}.png`, data:blob}); toast('Saved — upload it to the video tool'); }
   catch(e){ if (e&&e.code==='declined') return; toast('Couldn’t make the image — try again'); } }
-function animStudio(){ const n=Object.keys(A_()).length, groups=[['Character','char'],['Room','room'],['Bosses','vault'],['','wyrm']];
-  const row=([base,name0,where])=>{ const isC=CHAR_BASE.includes(base), slot=isC?akey(base,formNow()):base, a=A_()[slot], fb=isC&&!a?clipFor(base):null, name=isC?`Form ${formNow()} · ${name0.replace(/^Character · /,'')}`:name0;
-    return `<div class="an-row"><div class="an-t"><b>${a?'✅':fb?'↩️':'◻️'} ${esc(name)}</b><small>${esc(where)}${a?` · ${a.t==='lottie'?'Lottie':a.t==='img'?'picture · app-animated':'video'} · ${nice(a.at)}${a.cut?' · ✂️ cut out':''}`:fb?' · using your earlier clip':''}</small></div>
-    <div class="an-act"><button class="btn ghost sm" onclick="animPrompt('${base}')">Prompt</button><label class="btn sm" style="cursor:pointer">${a?'Replace':'Upload'}<input type="file" accept="video/mp4,video/webm,video/quicktime,image/png,image/jpeg,image/webp,application/json,.json" style="display:none" onchange="animUp('${slot}',this)"></label>${a?`<button class="x" onclick="animDel('${slot}')" aria-label="Remove ${esc(name)}">✕</button>`:''}</div></div>`; };
-  const body=`<div class="an-steps"><div><b>1</b>Save a source image</div><div><b>2</b>Runway, Kling or Pika: image + prompt → MP4</div><div><b>3</b>Upload it here</div></div>
-    <div class="an-src">${Object.entries(ANIM_SRC).filter(([k])=>k==='char').map(([k,[ic,l]])=>`<button onclick="animExport('${k}')"><span>${ic}</span>${l}</button>`).join('')}</div>
-    <div class="stack" style="gap:6px;margin-top:12px">${ANIM_SLOTS.filter(x=>x[3]==='char').map(row).join('')}</div>
-    <div class="help keep" style="margin-top:10px"><b>Out of video credits?</b> Upload a still picture to any idle or room slot — the app animates it for you (floating, glow, coins, smoke, dust, hits and defeat). Bosses also take a Lottie .json from LottieFiles. Clips stay muted and loop; anything you haven’t uploaded keeps the built-in animation.</div>`;
-  return `<div class="card sec" style="padding:4px 18px">${infold('anims','🎬 Character clips',`${CHAR_BASE.filter(b=>clipFor(b)).length}/${CHAR_BASE.length}`,body)}</div>`; }
+
 
 /* ===================== World map v2 · b130 ===================== */
 const WM_LAND=[
@@ -238,7 +220,5 @@ function wmCard(W){ const S2=wmStats(W);
   return `<div class="card sec wm2"><div class="wm2-head"><div><span class="tag">World</span><div class="wm2-big"><b class="num">${S2.cities}</b>/${ZONES.length} cities · <b class="num">${S2.countries}</b> countries</div></div><div class="wm2-mini"><span><b class="num">${S2.miles.toLocaleString()}</b> mi flown</span><span><b class="num">${S2.days}</b> days away</span></div></div>
     <div class="wm2-frame">${wmSvg(W)}<div class="wm2-chips">${[['world','🌎 World'],['usa','🇺🇸 USA'],['eur','🇪🇺 Europe']].map(([k,l])=>`<button data-k="${k}" class="${wmReg===k?'on':''}" onclick="wmRegion('${k}')">${l}</button>`).join('')}</div></div>
     ${wmCity(W)}</div>${(setTimeout(()=>wmApply(wmView||WM_VIEWS.usa),0),'')}`; }
-function vWorld(){ const W=world(), F=factions();
-  return wmCard(W)+wmPassport(W)+`<div class="card sec"><div class="hdr"><h2>Reputation</h2><span class="sub">${F.list.filter(f=>repTier(f.rep).i>=1).length} friendly or better</span></div>
-    <div class="stack" style="gap:10px">${[F.one, ...F.list.filter(f=>f.jobs).slice(0,8), F.dc].map(f=>`<div class="facr"><b>${esc(f.n)}</b>${repBar(f.rep)}</div>`).join('')}</div></div>`+vJourney(); }
+
 

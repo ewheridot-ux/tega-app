@@ -41,7 +41,7 @@ function hqFountainBig(B,fx,fy,night){ const {P}=ISO, O='#1c1a28', st={top:night
   const q=P(fx+.35,fy+.35,4); const wd=night?'#5a3e2c':'#8a5a2e', pp=night?'#d8cfb8':'#fff3d6';
   B.rect(q[0]-6,q[1]-11,12,8,O); B.rect(q[0]-5,q[1]-10,10,6,wd); B.rect(q[0]-4,q[1]-9,3,4,pp); B.rect(q[0],q[1]-9,4,2,pp); B.rect(q[0],q[1]-6,3,1,pp); B.px(q[0]-3,q[1]-9,'#ff4f87'); B.px(q[0]+1,q[1]-9,'#ff4f87');
   B.rect(q[0]-4,q[1]-3,1,3,O); B.rect(q[0]+3,q[1]-3,1,3,O); }
-function hqFountain(B,fx,fy,night){ const {P}=ISO; B.box(fx-.45,fy-.45,.9,.9,0,3,{top:night?'#2a4a7a':'#7fc6e8',left:'#9a9aa8',right:'#7a7a88'},'#1c1a28'); const c=P(fx,fy,3); B.rect(c[0],c[1]-6,1,6,'#9a9aa8'); B.rect(c[0]-1,c[1]-7,3,1,night?'#9fd7ff':'#d9f3ff'); }
+
 function hqBillboard(B,bx,by,night,CY){ const {P}=ISO, p=P(bx,by); B.rect(p[0]-5,p[1]-12,1,12,'#1c1a28'); B.rect(p[0]+5,p[1]-12,1,12,'#1c1a28'); B.rect(p[0]-7,p[1]-21,15,9,'#1c1a28'); B.rect(p[0]-6,p[1]-20,13,7,night?'#1b4a66':'#4dd8ff'); B.rect(p[0]-4,p[1]-18,9,1,'#ffffff'); B.rect(p[0]-4,p[1]-16,6,1,'#ffffff'); }
 function hqMonument(B,mx,my,night,i){ const {P}=ISO; B.box(mx-.25,my-.25,.5,.5,0,3,{top:'#d9d6cc',left:'#a8a598',right:'#8a8778'},'#1c1a28'); const c=P(mx,my,3), g=night?'#c9a23a':'#ffd25e'; B.rect(c[0],c[1]-7,2,5,g); B.rect(c[0],c[1]-9,2,2,g); B.px(c[0]-1,c[1]-6,g); B.px(c[0]+2,c[1]-8-(i%2),g); }
 const HQ_ERA=[[0,'Outpost'],[5,'Village'],[12,'Town'],[20,'City'],[28,'Metropolis']];
@@ -55,12 +55,7 @@ function hqCity(D){ const sum=D.reduce((a,b)=>a+b.lvl,0); let era=0; HQ_ERA.forE
 /* ---- HQ runtime: static town cached, small things animated, Tega walks the sidewalk ---- */
 const HQI={ key:'', img:null, art:null, hw:{gx:6, tx:6, act:'idle', until:0, face:1, last:0, i:0, t0:0}, car:-3, cloud:0 };
 function hqNight(){ if (window.__hqNight!=null) return window.__hqNight; const h=new Date().getHours(); return h<6||h>=19; }
-function hqTunnels(night){ const B=new ISO.Buf(), O=hqPal(night).out, rock={top:night?'#3a3f4a':'#8d93a0',left:night?'#2a2e37':'#6c717d',right:night?'#1f222a':'#555a65'};
-  // west mouth (far end) and east mouth (near end) straddle the road rows 8..10
-  B.box(0,7.9,.9,2.2,0,15,rock,O); B.box(13.1,7.9,.9,2.2,0,15,rock,O);
-  // dark openings facing the road
-  for (let u=0; u<13; u++) for (let v=0; v<10; v++){ const dx=Math.abs(u-6); if (v>7 && dx>4) continue; if (v>8 && dx>2) continue; B.facePx('R',0,7.9,.9,2.2,0,u+2,v,v>=9-Math.floor(dx/3)?'#3a3f4a':'#05040a'); }
-  const c=document.createElement('canvas'); c.width=ISO.W; c.height=ISO.H; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(B.d.buffer), ISO.W, ISO.H),0,0); return c; }
+
 function hqStatic(D){ const night=hqNight(), CY=hqCity(D); HQI.city=CY; HQI.boss=hqBossMarks(); const key=JSON.stringify([night,CY,D.map(b=>[b.k,b.lvl,b.on,Math.round(b.act/10)])]);
   if (HQI.key!==key){ const B=hqDraw(D,{night,city:CY}); const id=new ImageData(new Uint8ClampedArray(B.d.buffer.slice(0)), ISO.W, ISO.H); HQI.img=id; HQI.key=key; HQI.ckey=null; HQI.LSprops=B.props||[]; HQI.night=night; HQI.D=D; HQI.boxes=hqBoxes(D); HQI.fg=null; if (B.fg){ const fc=document.createElement('canvas'); fc.width=ISO.W; fc.height=ISO.H; fc.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(B.fg.d.buffer), ISO.W, ISO.H),0,0); HQI.fg=fc; } }
   return HQI.img; }
@@ -73,9 +68,7 @@ function hqHit(ev, c){ const r=c.getBoundingClientRect(), ax=(ev.clientX-r.left)
   if (hit.place){ hqPlaceFlash(hit.place); return new Function(HQ_PLACE[hit.place].go)(); } hqTap(hit.i); }
 // tapping a place's name under the map lifts that building for a moment, so the row and the map read as one thing
 function hqPlaceFlash(k){ HQI.flash={k, t:performance.now()}; }
-function hqCarSprite(){ if (HQI.carC) return HQI.carC; const B=new ISO.Buf(); const {P}=ISO; // tiny iso car, drawn once off-screen near grid origin
-  B.box(0,0,1.1,.6,1,3,{top:'#ff5a7a',left:'#d63a5e',right:'#a82848'},'#1c1a28'); B.box(.25,.1,.6,.45,4,2,{top:'#bfeaff',left:'#7fc6e8',right:'#5aa0c4'},'#1c1a28');
-  const c=document.createElement('canvas'); c.width=ISO.W; c.height=ISO.H; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(B.d.buffer), ISO.W, ISO.H),0,0); HQI.carC=c; HQI.carO=P(0,0,0); return c; }
+
 // b331: the still parts of the city are composed once (sky / ground + every sprite behind the people / sprites in front of them),
 // then each frame only draws what moves: clouds, smoke, the fountain spray, townsfolk, pigeons, leaves
 function hqCompose(){ const W=ISO.W, H=ISO.H, mk=()=>{ const a=document.createElement('canvas'); a.width=W; a.height=H; return a; }, night=HQI.night, Z=ISO.Z, SB=ISO.OY-4*Z;
@@ -117,21 +110,6 @@ function hqFrame(c, now){ const D=HQI.D; if (!D||!HQI.img) return; if (HQI.ckey!
   if (HQI.fg) px.drawImage(HQI.fg,0,0);
   devFit(c, c.offsetWidth||360, (c.offsetWidth||360)*H/W); const x=c.getContext('2d'); x.imageSmoothingEnabled=false; x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,c.width,c.height);
   x.drawImage(art,0,0,c.width,c.height); x.drawImage(pl,0,0,c.width,c.height); }
-function hqWalker(x, c, now){ const k=c.width/ISO.W, W=HQI.hw, D=HQI.D; if (!PXW.me_walk || !pxwReady('me_walk')) return;
-  const dt=Math.min(100, now-(W.last||now)); W.last=now;
-  const stops=(HQI.boxes||[]).slice().sort((a,b)=>a.door-b.door); const top=D.slice().sort((a,b)=>b.act-a.act)[0];
-  if (W.act==='walk'){ const dd=W.tx-W.gx, step=0.0011*dt; if (Math.abs(dd)<=step){ W.gx=W.tx; W.act=W.next; W.t0=now; W.until=now+W.dur; } else { W.gx+=Math.sign(dd)*step; W.face=Math.sign(dd); } }
-  else if (now>W.until){ if (W.act!=='idle'&&W.act!=='rest'){ W.act='rest'; W.t0=now; W.until=now+800+Math.random()*900; } else { const s=stops[(W.i++)%Math.max(1,stops.length)]; if (s){ W.tx=Math.max(.4,Math.min(HQ_GX-.6,s.door)); const isTop=top&&s.k===top.k; W.next=isTop?'me_work':'me_look'; W.dur=isTop?5200:2400; W.act='walk'; W.t0=now; } } }
-  const kk=W.act==='walk'?'me_walk':W.act==='rest'||W.act==='idle'?'me_side':W.act; const S2=PXW[kk]||PXW.me_side; if(!S2) return;
-  const fps=kk==='me_walk'?110:kk==='me_work'?140:170, f=S2.n>1?Math.floor((now-(W.t0||0))/fps)%S2.n:0, flip=W.face<0&&(kk==='me_walk'||kk==='me_side');
-  const feet=ISO.P(W.gx,HQ_SW,0), sc=k*26/S2.h, dx=feet[0]*k-S2.w*sc/2, dy=feet[1]*k-S2.h*sc+2*k;
-  x.fillStyle='rgba(0,0,0,.28)'; x.fillRect(feet[0]*k-5*k, feet[1]*k, 10*k, 1.5*k);
-  x.imageSmoothingEnabled=false; const kk2=PXW[kk]?kk:'me_side', ff=PXW[kk]?f:0;
-  const o=hqWalker.o ||= document.createElement('canvas'); o.width=S2.w; o.height=S2.h; const ox=o.getContext('2d'); ox.imageSmoothingEnabled=false; ox.clearRect(0,0,o.width,o.height); pxwFrame(ox, kk2, ff, 0, 0, flip, 1);
-  ox.globalCompositeOperation='source-in'; ox.fillStyle=HQI.night?'rgba(255,230,160,.9)':'rgba(255,255,255,.95)'; ox.fillRect(0,0,o.width,o.height); ox.globalCompositeOperation='source-over';
-  const rr=Math.max(1,Math.round(k*.6)); for (const [a,b] of [[rr,0],[-rr,0],[0,rr],[0,-rr]]) x.drawImage(o, dx+a, dy+b, S2.w*sc, S2.h*sc);
-  pxwFrame(x, kk2, ff, dx, dy, flip, sc); }
-
 
 // b264: more life on the square — fountain spray, pigeons, strollers, bench sitters, birds, falling leaves/snow/petals, fireflies & lamp glow at night
 const HQ_TREES=era=>[[2.7,-.4],[5.7,-.4],[8.7,-.4],[11.7,-.4],[-.4,2.7],[-.4,5.7],[-.4,8.7]].concat(era>=1?[[14.8,2.7],[14.8,5.7],[14.8,8.7]]:[]);   // one per alley, never in the square

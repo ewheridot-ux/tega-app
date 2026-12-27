@@ -53,104 +53,30 @@ function cstCRM(){ const D=ensureDatum(); return (D.cst ||= {crm:{}, own:[]}); }
 function cstHere(){ try { const E=liveE().filter(e=>e.d.some(k=>k<=TODAY&&k>=addDays(TODAY,-3))).sort((a,b)=>(b.d.filter(k=>k<=TODAY).pop()||'').localeCompare(a.d.filter(k=>k<=TODAY).pop()||''));
   for (const e of E){ const z=e.t==='travel'?zoneOfText(e.loc||''):zoneOfE(e); if (z) return z; } } catch(err){} return 'chi'; }
 function cstAll(){ const C=cstCRM(); return CASTERS.map(c=>({...c, id:c.pid})).concat((C.own||[]).map(o=>({...o, own:1}))); }
-function cstUsed(c){ return ensureDatum().prototypes.filter(p=>p.caster && c.n.toLowerCase().includes(p.caster.toLowerCase().slice(0,10))).length; }
+
 function cstSet(id,f,v){ const C=cstCRM(); (C.crm[id] ||= {})[f]=v; commit({skipXp:true}); }
 function cstStars(id,n){ const C=cstCRM(); (C.crm[id] ||= {}).my=(C.crm[id].my===n?0:n); commit({skipXp:true}); }
-function cstAdd(ev){ ev.preventDefault(); const f=ev.target, g=k=>f.querySelector(`[name=${k}]`).value.trim(); if (!g('n')) return false; cstCRM().own.push({id:'own'+uid(), k:cstCity||cstHere(), n:g('n'), a:g('a'), ph:g('ph'), r:null, rc:null, nt:'Added by you'}); commit({skipXp:true}); toast('Caster saved'); return false; }
+
 function cstDel(id){ const C=cstCRM(); C.own=C.own.filter(o=>o.id!==id); delete C.crm[id]; commit({skipXp:true}); }
-function cstMaps(c){ return c.pid?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.n+' '+(c.a||''))}&query_place_id=${c.pid}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.n+' '+(c.a||''))}`; }
+
 function cstCopy(t){ try { navigator.clipboard.writeText(t).then(()=>toast('Copied '+t),()=>toast(t)); } catch(e){ toast(t); } }
 function cstZoneOf(q){ q=String(q||'').trim(); if (!q) return null; const z=zoneOfText(q); if (z) return z; const u=q.toUpperCase();
   const m=/\b(\d{5})\b/.exec(q); if (m){ const n=+m[1].slice(0,3); if (n>=606&&n<=608) return 'chi'; if ((n>=100&&n<=104)||(n>=110&&n<=114)||(n>=070&&n<=073)) return 'nyc'; if (n>=900&&n<=918) return 'la'; if (n>=460&&n<=462) return 'ind'; if (n>=330&&n<=334) return 'mia'; if (n===750||n===751||n===920||n===921||n===930||n===931||n===940) return /\b75\d{3}\b|\b9[234]\d{3}\b/.test(q)&&!/USA|, ?[A-Z]{2} \d{5}/.test(q)?'par':null; if (n>=200&&n<=201) return /\b201\d\d\b/.test(q)?'mil':null; }
   if (/\b(EC|WC)\d|\b(N|E|SE|SW|W|NW)\d{1,2}[A-Z]?\s?\d[A-Z]{2}\b/.test(u)) return 'lon'; return null; }
 function cstWhere(ev){ ev.preventDefault(); const v=ev.target.querySelector('input').value.trim(); const C=cstCRM(); C.where=v; const z=cstZoneOf(v); if (z){ cstCity=z; } commit({skipXp:true}); if (v && !z) toast('Not one of your saved cities — use “Search near” below'); return false; }
-function dCastersOld(){ const C0=cstCRM(), here=cstZoneOf(C0.where)||cstHere(), city=cstCity||here, Z=ZONES.find(z=>z.k===city)||ZONES[0], C=cstCRM();
-  const list=cstAll().filter(c=>c.k===city&&!(C.hideTrade&&(C.crm[c.id]||{}).trade==='yes')).map(c=>({...c, m:C.crm[c.id]||{}})).sort((a,b)=>{ const rank=x=>(x.m.st==='used'?3:x.m.st==='quoted'?2:x.m.st==='call'?1:x.m.st==='nope'?-2:0); return rank(b)-rank(a) || ((b.r||0)*Math.log2(2+(b.rc||0)))-((a.r||0)*Math.log2(2+(a.rc||0))); });
-  const cities=ZONES.filter(z=>cstAll().some(c=>c.k===z.k));
-  const card=c=>{ const m=c.m, used=cstUsed(c), open=cstOpen===c.id; return `<div class="cst ${m.st==='nope'?'dim':''}"><button class="cst-h" onclick="cstOpen=cstOpen==='${c.id}'?null:'${c.id}';render()">
-      <div class="cst-t"><b>${esc(c.n)}</b><small>${esc((c.a||'').split(',').slice(0,2).join(','))}</small>${c.nt?`<small class="cst-nt">${esc(c.nt)}</small>`:''}</div>
-      <div class="cst-r">${c.r?`<b>★ ${c.r.toFixed(1)}</b><small>${c.rc} review${c.rc===1?'':'s'}</small>`:'<small>no reviews</small>'}${m.st?`<span class="cst-st s-${m.st}">${CST_ST.find(s=>s[0]===m.st)[1]}</span>`:''}${used?`<span class="cst-st s-used">${used} piece${used===1?'':'s'}</span>`:''}</div></button>
-    ${open?`<div class="cst-b">
-      <div class="cst-act">${c.ph?`<button class="btn ghost sm" onclick="cstCopy('${esc(c.ph)}')">📞 ${esc(c.ph)}</button>`:''}<a class="btn ghost sm" href="${cstWeb(c)}" target="_blank" rel="noopener">🌐 Website</a><a class="btn ghost sm" href="${cstMaps(c)}" target="_blank" rel="noopener">📍 Maps</a><button class="btn sm" onclick="cstSend(${JSON.stringify(c.n).replace(/"/g,'&quot;')})">🔥 Send a piece</button></div>
-      <div class="cst-seg">${CST_ST.slice(1).map(([k,l])=>`<button class="${m.st===k?'on':''}" onclick="cstSet('${c.id}','st',${m.st===k?"''":`'${k}'`})">${l}</button>`).join('')}</div>
-      <button class="cst-trade t-${m.trade||'u'}" onclick="cstTrade('${c.id}')">${TRADE.find(t=>t[0]===(m.trade||''))[1]}</button><label class="cst-w">Website<input class="inp" value="${esc(m.web||'')}" placeholder="paste their site to replace the auto-search" inputmode="url" onchange="cstSet('${c.id}','web',this.value.trim())"></label>${cstHist(c)}<div class="cst-f"><label>Quote<input class="inp" value="${esc(m.q||'')}" placeholder="$/g, setup fee" onchange="cstSet('${c.id}','q',this.value)"></label><label>Turnaround<input class="inp" value="${esc(m.ta||'')}" placeholder="e.g. 5 days" onchange="cstSet('${c.id}','ta',this.value)"></label></div>
-      <textarea class="inp" placeholder="notes — who you talked to, metals, minimums" onchange="cstSet('${c.id}','nt',this.value)">${esc(m.nt||'')}</textarea>
-      <div class="row between" style="margin-top:6px"><span class="cst-my">${[1,2,3,4,5].map(n=>`<button onclick="cstStars('${c.id}',${n})" aria-label="${n} stars">${n<=(m.my||0)?'★':'☆'}</button>`).join('')}<small class="sub">your rating</small></span>${c.own?`<button class="x" onclick="cstDel('${c.id}')" aria-label="Remove">✕</button>`:''}</div></div>`:''}</div>`; };
-  return (mcpLib?yLive():'')+`<div class="card sec"><div class="row between"><span class="tag">${mcpLib?'Saved casters':'Casters near you'}</span><span class="sub" style="font-size:13px">${city===here?(C.where&&cstZoneOf(C.where)?'📍 from your location':'📍 where your bookings put you'):'browsing'}</span></div>
-    ${mcpLib?'':(C.where?cstPick(C.where):'')}
-    <h2 style="font-size:24px;margin:4px 0 10px">${Z.ic} ${esc(Z.n)}</h2>
-    <div class="tchips" style="margin:0 -2px 12px;gap:6px">${cities.map(z=>`<button class="${z.k===city?'on':''}" onclick="cstCity='${z.k}';cstOpen=null;render()">${z.ic} ${esc(z.n)}${z.k===here?' 📍':''}</button>`).join('')}</div>
-    <div class="stack" style="gap:8px">${list.map(card).join('')||'<div class="empty">🍃 None saved</div>'}</div>
-    <a class="btn ghost" style="width:100%;justify-content:center;margin-top:12px" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('jewelry casting near '+Z.n)}" target="_blank" rel="noopener">🔎 More casters near ${esc(Z.n)}</a>
-    <a class="btn ghost" style="width:100%;justify-content:center;margin-top:8px" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('jewelry casting near me')}" target="_blank" rel="noopener">📍 Casters near me right now</a></div>
-  <div class="card sec">${infold('cstask','Before you hand over a wax','6 questions',`<ol class="cst-ask">${CST_ASK.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`)}</div>
-  <div class="card sec">${infold('cstadd','Add a caster you found',`${(C.own||[]).length} added`,`<form class="stack" style="gap:8px" onsubmit="return cstAdd(event)"><input class="inp" name="n" placeholder="name" required><input class="inp" name="a" placeholder="address / area"><input class="inp" name="ph" placeholder="phone"><button class="btn">Save to ${esc(Z.n)}</button></form>`)}</div>`; }
-
 
 /* recommendation + directions · b134 */
 const CST_MODES=[['transit','🚇','Transit','r','transit'],['driving','🚗','Drive','d','driving'],['walking','🚶','Walk','w','walking']];
-function cstScore(c, m){ m=m||{}; let s=(c.r||3.5)*Math.log2(2+(c.rc||0)); if (/ask if|ask about/i.test(c.nt||'')) s*=.55; if (m.st==='used') s+=12; else if (m.st==='quoted') s+=6; else if (m.st==='call') s+=1; if (m.st==='nope') s=-1; if (m.my) s+=(m.my-3)*3; return s; }
-function cstWhy(c, m){ const w=[]; if (m.st==='used') w.push('you’ve used them'); else if (m.st==='quoted') w.push(`quoted you${m.q?' '+m.q:''}`); if (m.my>=4) w.push(`you rated ${m.my}★`); if (c.r) w.push(`★${c.r.toFixed(1)} from ${c.rc} review${c.rc===1?'':'s'}`); if (/ask if|ask about/i.test(c.nt||'')) w.push('call first to confirm they cast'); else w.push('casts in-house'); if (m.ta) w.push(`${m.ta} turnaround`); return w.join(' · '); }
-function cstDir(c, where, mode, app){ const M=CST_MODES.find(x=>x[0]===mode)||CST_MODES[0], dest=c.n+', '+(c.a||'');
-  return app==='apple' ? `https://maps.apple.com/?saddr=${encodeURIComponent(where)}&daddr=${encodeURIComponent(c.a||dest)}&dirflg=${M[3]}`
-    : `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(where)}&destination=${encodeURIComponent(dest)}${c.pid?`&destination_place_id=${c.pid}`:''}&travelmode=${M[4]}`; }
+
 function cstMode(m){ cstCRM().mode=m; commit({skipXp:true}); }
-function cstPick(where){ const C=cstCRM(), z=cstZoneOf(where), mode=C.mode||'transit';
-  if (!z) return `<div class="cst-pick none"><b>No saved casters near ${esc(where)} yet</b><div class="sub" style="font-size:13px;margin:4px 0 10px">Tell Claude the city and it’ll add them. Meanwhile:</div><a class="btn" style="width:100%;justify-content:center" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('jewelry casting near '+where)}" target="_blank" rel="noopener">🔎 Search casters near ${esc(where)}</a></div>`;
-  const L=cstAll().filter(c=>c.k===z).map(c=>({c, m:C.crm[c.id]||{}})).map(x=>({...x, s:cstScore(x.c,x.m)})).filter(x=>x.s>=0).sort((a,b)=>b.s-a.s);
-  if (!L.length) return '';
-  const [best,...rest]=L, b=best.c, btns=(c)=>`<div class="cst-go"><a class="btn" href="${cstDir(c,where,mode,'google')}" target="_blank" rel="noopener">Google Maps</a><a class="btn ghost" href="${cstDir(c,where,mode,'apple')}" target="_blank" rel="noopener"> Apple Maps</a></div>`;
-  return `<div class="cst-pick"><div class="row between"><span class="tag" style="color:var(--gold)">★ Best pick near ${esc(where)}</span></div>
-    <b class="cst-pn">${esc(b.n)}</b><div class="sub" style="font-size:13px">${esc((b.a||'').split(',').slice(0,2).join(','))}</div>
-    <div class="cst-why">${esc(cstWhy(b,best.m))}</div>
-    <div class="cst-modes">${CST_MODES.map(([k,ic,l])=>`<button class="${mode===k?'on':''}" onclick="cstMode('${k}')">${ic} ${l}</button>`).join('')}</div>
-    ${btns(b)}
-    ${b.ph?`<button class="btn ghost sm" style="margin-top:8px" onclick="cstCopy('${esc(b.ph)}')">📞 ${esc(b.ph)} · call ahead</button>`:''}
-    ${rest.length?`<div class="cst-alt"><div class="tag" style="margin:12px 0 6px">Backups</div>${rest.slice(0,2).map(x=>`<div class="cst-alt-r"><div><b>${esc(x.c.n)}</b><small>${esc(cstWhy(x.c,x.m))}</small></div><a class="btn ghost sm" href="${cstDir(x.c,where,mode,'google')}" target="_blank" rel="noopener">Go</a></div>`).join('')}</div>`:''}</div>`; }
+
 
 /* ===================== Live caster search via Yelp · b135 ===================== */
-const YQ=[['jewelry casting','Jewelry casting'],['lost wax casting','Lost wax'],['metal foundry casting','Foundry'],['jewelry 3d printing casting','3D print + cast'],['custom grillz','Grillz makers']];
-var yS={busy:false, err:'', open:null};
+
+
 function ySt(){ const C=cstCRM(); return (C.ys ||= {q:'jewelry casting', where:C.where||'', open:false, from:'addr', res:null}); }
-function yIsCaster(b){ const t=(b.name+' '+(b.categories||[]).map(c=>c.alias).join(' ')).toLowerCase(); return /cast|foundr|3dprinting/.test(t); }
-function yAddr(b){ return String(b.location?.address1||'').split('\n').map(s=>s.trim()).filter(Boolean).join(', '); }
-function yMi(b){ const d=+(b.mi??b.distance_meters); return isFinite(d)?(d<0.1?'<0.1':d.toFixed(1))+' mi':''; }
-async function ySearch(ev){ if (ev) ev.preventDefault(); const Y=ySt(); const f=document.getElementById('yWhere'); if (f) Y.where=f.value.trim(); if (!Y.where) return toast('Type an address or ZIP first'), false;
-  if (!mcpLib) return toast('Live search needs the app open in Claude'), false; yS.busy=true; yS.err=''; render();
-  try { Y.q='jewelry casting'; const call=q=>mcpLib.callTool('Yelp','yelp_search_local_businesses',{query:q, location:Y.where, limit:8, is_open_now:!!Y.open}).then(r=>(r&&r.payload!==undefined)?r.payload:r).catch(()=>null);
-    const [p1,p2]=await Promise.all([call('jewelry casting'),call('casting')]); if (!p1&&!p2) throw {}; const seen=new Set(), p={businesses:[...(p1?.businesses||[]),...(p2?.businesses||[])].filter(b=>!seen.has(b.id)&&seen.add(b.id))}, perr=(p1||p2)?.error; if (perr&&!p.businesses.length) throw {message:perr};
-    if (p?.error) throw {message:p.error};
-    const L=(p?.businesses||[]).filter(b=>!b.is_closed&&yIsCaster(b)).map(b=>({id:b.id, n:b.name, r:b.rating, rc:b.review_count, ph:b.phone, url:b.url, a:yAddr(b), mi:b.distance_meters, price:b.price, cats:(b.categories||[]).map(c=>c.alias), caster:yIsCaster(b), quote:b.cta_type==='request_quote', resp:b.response_time_text}));
-    { const z=cstZoneOf(Y.where); if (z) for (const c of cstAll().filter(c=>c.k===z && !L.some(b=>cstNorm(b.n)===cstNorm(c.n)||cstNorm(b.n).startsWith(cstNorm(c.n))||cstNorm(c.n).startsWith(cstNorm(b.n))))) L.push({id:'g_'+(c.pid||c.id), n:c.n, r:c.r, rc:c.rc||0, ph:c.ph, url:cstMaps(c), a:c.a, mi:null, price:null, cats:[], caster:true, src:'g'}); }
-    L.sort((a,b)=>((a.mi==null)-(b.mi==null))||((+a.mi||99)-(+b.mi||99))||((b.r||0)-(a.r||0)));
-    Y.res={at:Date.now(), where:Y.where, q:Y.q, list:L}; const C=cstCRM(); C.where=Y.where; commit({skipXp:true}); }
-  catch(e){ yS.err=e&&(e.code==='not_granted'||e.code==='server_not_connected')?'Allow Yelp for this page when it asks, then search again.':'Yelp didn’t answer — try again.'; }
-  yS.busy=false; render(); return false; }
-function yQ(q){ ySt().q=q; ySearch(); }
-function yToggleOpen(){ const Y=ySt(); Y.open=!Y.open; ySearch(); }
-function yFrom(v){ ySt().from=v; commit({skipXp:true}); }
+
 function yMapAddr(a){ return String(a||'').split(', ').filter(x=>!/^(ste|suite|unit|fl|floor|#|room|rm)\b/i.test(x)).join(', '); }
-function yDir(b0, app){ const b={...b0, a:yMapAddr(b0.a)}, Y=ySt(), mode=cstCRM().mode||'transit', M=CST_MODES.find(x=>x[0]===mode)||CST_MODES[0], origin=Y.from==='addr'?Y.res?.where||Y.where:'';
-  return app==='apple' ? `https://maps.apple.com/?${origin?`saddr=${encodeURIComponent(origin)}&`:''}daddr=${encodeURIComponent(b.a)}&dirflg=${M[3]}`
-    : `https://www.google.com/maps/dir/?api=1${origin?`&origin=${encodeURIComponent(origin)}`:''}&destination=${encodeURIComponent(b.n+', '+b.a)}&travelmode=${M[4]}`; }
-function ySave(i){ const b=ySt().res?.list?.[i]; if (!b) return; const C=cstCRM(); if (C.own.some(o=>o.yid===b.id)) return toast('Already saved'); C.own.push({id:'y_'+b.id, yid:b.id, k:cstZoneOf(b.a)||cstZoneOf(ySt().res.where)||'other', n:b.n, a:b.a, ph:b.ph, r:b.r?Math.round(b.r*10)/10:null, rc:b.rc, url:b.url, nt:b.caster?'From Yelp':'From Yelp — ask if they cast'}); (C.crm['y_'+b.id] ||= {}).st='call'; commit({skipXp:true}); toast('Saved to your casters · marked To call'); }
-function yLive(){ const Y=ySt(), R=Y.res, mode=cstCRM().mode||'transit';
-  const card=(b,i)=>{ const open=yS.open===b.id; return `<div class="yr ${open?'on':''}"><button class="yr-h" onclick="yS.open=yS.open==='${b.id}'?null:'${b.id}';render()">
-      <span class="yr-n">${i+1}</span><div class="yr-t"><b>${esc(b.n)}</b><small>${b.r?`<span class="yr-star">★ ${b.r.toFixed(1)}</span> (${b.rc})`:'No reviews yet'}${b.price?` · ${b.price}`:''}${b.mi!=null?` · ${yMi(b)}`:''}</small><small>${esc(b.a)}</small></div>
-      ${cstTradeOf(b.n)?`<span class="yr-tag ${cstTradeOf(b.n)==='yes'?'':'c'}" style="margin-right:4px">${cstTradeOf(b.n)==='yes'?'🏢 Biz only':'✅ Individuals'}</span>`:''}</button>
-    ${open?`<div class="yr-b">
-      <div class="cst-modes">${CST_MODES.map(([k,ic,l])=>`<button class="${mode===k?'on':''}" onclick="cstMode('${k}')">${ic} ${l}</button>`).join('')}</div>
-      <div class="cst-go"><a class="btn" href="${yDir(b,'google')}" target="_blank" rel="noopener">Google Maps</a><a class="btn ghost" href="${yDir(b,'apple')}" target="_blank" rel="noopener">Apple Maps</a></div>
-      <div class="cst-act"><a class="btn ghost sm" href="${cstWeb({id:'y_'+b.id,n:b.n,a:b.a})}" target="_blank" rel="noopener">🌐 Website</a><a class="btn ghost sm" href="${b.url}" target="_blank" rel="noopener">${b.src==='g'?'📍 Google listing':'<span style="color:#d32323;font-weight:900">y</span> Yelp'}</a>${b.ph?`<button class="btn ghost sm" onclick="cstCopy('${esc(b.ph)}')">📞 ${esc(b.ph.replace(/^\+1(\d{3})(\d{3})(\d{4})$/,'($1) $2-$3'))}</button>`:''}<button class="btn ghost sm" onclick="ySave(${i})">＋ Save</button><button class="btn ghost sm" onclick="cstSend(${JSON.stringify(b.n).replace(/"/g,'&quot;')})">🔥 Send a piece</button></div>
-      ${b.quote?`<div class="help keep note">Takes quote requests on Yelp${b.resp?` · replies in ~${esc(b.resp)}`:''} — tap “Yelp page”.</div>`:''}</div>`:''}</div>`; };
-  return `<div class="card sec ysearch"><div class="row between"><span class="tag">Find casters</span><span class="sub" style="font-size:13px">live from Yelp</span></div>
-    <form class="yw" onsubmit="return ySearch(event)"><span>📍</span><input id="yWhere" class="inp" placeholder="Address or ZIP" value="${esc(Y.where||'')}" autocomplete="postal-code" enterkeyhint="search"><button class="btn sm" ${yS.busy?'disabled':''}>${yS.busy?'…':'Search'}</button></form>
-    <div class="tchips" style="margin:8px -2px 0;gap:6px"><button class="${Y.open?'on':''}" onclick="yToggleOpen()">🕒 Open now</button><button class="${cstCRM().hideTrade?'on':''}" onclick="cstHideTrade()">🏢 Hide business-only</button></div>
-    ${yS.err?`<div class="help keep note" style="color:var(--warn);margin-top:8px">${esc(yS.err)}</div>`:''}
-    ${R?`<div class="row between" style="margin:12px 0 6px"><span class="sub" style="font-size:13px">${R.list.length} result${R.list.length===1?'':'s'} near <b>${esc(R.where)}</b> · metal casters only</span><a class="sub" style="font-size:13px" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(R.q+' near '+R.where)}" target="_blank" rel="noopener">See on map ↗</a></div>
-      <div class="yfrom"><span>Directions from</span><button class="${Y.from==='addr'?'on':''}" onclick="yFrom('addr')">${esc(R.where)}</button><button class="${Y.from==='me'?'on':''}" onclick="yFrom('me')">My location</button></div>
-      <div class="stack" style="gap:8px;margin-top:8px">${R.list.filter(b=>!(cstCRM().hideTrade&&cstTradeOf(b.n)==='yes')).map(card).join('')||'<div class="empty">No metal casters on Yelp near there — try a nearby ZIP or the city’s jewelry district.</div>'}</div>`
-      :`<div class="help keep" style="margin-top:10px">Type where you are and tap Search — results, ratings, distance, website and directions, like Maps.</div>`}</div>`; }
 
 /* ===================== Casters ⇄ rest of Datum · b136 ===================== */
 function cstNorm(s){ const b=String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' '), x=b.replace(/\b(inc|llc|ltd|co|corp|corporation|the|and|jewelry|jewelers|casting|castings)\b/g,' ').replace(/\s+/g,' ').trim(); return x||b.replace(/\b(inc|llc|ltd|corp)\b/g,' ').replace(/\s+/g,' ').trim(); }
@@ -189,8 +115,6 @@ function cstTaskLink(t){ if (!/casting|caster|production partners/i.test(t)) ret
 /* trade-only tag · b137 */
 const TRADE=[['','Business only?'],['yes','🏢 Business only'],['no','✅ Takes individuals']];
 function cstTrade(id){ const m=(cstCRM().crm[id] ||= {}); m.trade=m.trade==='yes'?'no':m.trade==='no'?'':'yes'; commit({skipXp:true}); }
-function cstTradeOf(name){ const c=cstMatch(name); return c?(cstCRM().crm[c.id]||{}).trade||'':''; }
-function cstHideTrade(){ const C=cstCRM(); C.hideTrade=!C.hideTrade; commit({skipXp:true}); }
 
 /* ===================== Casters v3 · vetted drop-off + mail-in · b140 ===================== */
 const VET=[
@@ -239,7 +163,7 @@ function dCasters(){ const C=cstCRM(), HC=C.hidden||{}, all=vetAll().filter(c=>!
 /* ===================== Datum XP + piece picker · b141 ===================== */
 const DXP={cast:25, finishing:15, qc:10, complete:50};
 function datumXP(){ try { return ensureDatum().prototypes.reduce((a,p)=>a+Object.keys(p.stageAt||{}).reduce((b,k)=>b+(DXP[k]||0),0),0); } catch(e){ return 0; } }
-function withXp(fn, label){ const x0=computeXP(); fn(); const d=computeXP()-x0; toast(`${label}${d>0?` · +${d} XP`:''}`); }
+
 function cstSend(name){ const D=ensureDatum(), L=D.prototypes.filter(p=>!['complete','failed','cast'].includes(p.status)); if (!L.length) return toast('No piece ready to send — they’re all out or finished');
   const pre=L.find(p=>p.id===dSelProto)||L.find(p=>p.status==='wax')||L[0];
   let m=document.getElementById('pick-p'); if(!m){ m=document.createElement('div'); m.id='pick-p'; m.addEventListener('click',e=>{ if(e.target===m) m.remove(); }); document.body.appendChild(m); }

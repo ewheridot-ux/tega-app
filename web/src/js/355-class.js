@@ -43,7 +43,7 @@ function grBest(){ const o={}; for (const it of gWorn()) if (!o[it.a]||it.r>o[it
 function grNow(){ return rpgC('grnow',()=>{ const o={}; try { for (const [a,it] of Object.entries(grBest())) o[a]=RULES.gearP[it.r]||0; const k=clNow(); if (k&&clRank(k)>=3) o._t=Object.fromEntries(CLS[k].ty.map(t=>[t,RULES.clCard])); } catch(e){} return o; }); }
 /* what clothes (by area) and a rank IV class (by type) add to one card */
 function grAdd(gr,c){ return gr?(gr[c.area]||0)+((gr._t||{})[c.t3]||0):0; }
-function grLine(it){ return `+${RULES.gearP[it.r]} on every ${areaOf(it.a).n} card in a fight`; }
+
 
 /* ---------- pictures ---------- */
 function clImg(k,cls){ const s=(window.PXK||{})['cls_'+k]; return s?`<img class="${cls||'cl-i'}" src="${s}" alt="">`:`<img class="${cls||'cl-i'}" src="${(PXW['st_'+CLS[k].st.toLowerCase()]||{}).src||''}" alt="">`; }

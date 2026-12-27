@@ -251,45 +251,4 @@ const cleanDesc = d => { let x=(d||'').replace(/\s*·.*$/,'').replace(/^(MOBILE 
   x = w.join(' ') || x; return x.toLowerCase().replace(/(^|[\s&'-])[a-z]/g,c=>c.toUpperCase()).slice(0,26); };
 
 /* ===================== cut back: suggestions from real spending ===================== */
-function spendPeriods(){ const got=S.money.checks.filter(c=>c.got).map(c=>c.gotOn||c.d).sort(); const out=[];
-  for (let i=0;i<got.length-1;i++){ const a=got[i], b=got[i+1]; const tx=S.money.budget.txns.filter(t=>t.d>=a&&t.d<b&&isSpendTx(t)); const raw=tx.reduce((x,t)=>x-t.amt,0), days=Math.max(1,daysBetween(a,b)); out.push({a,b,raw,days,spent:raw/days*14}); } return out.slice(-4); }
-function tipToggle(id){ const T=(S.money.tips ||= {}); if (T[id]) delete T[id]; else T[id]=TODAY; commit({skipXp:true}); }
-function setFlexTo(n){ S.money.s.flexPerCheck=Math.round(n); commit(); toast('Spending money set to $'+Math.round(n)+' per check'); }
-function vTips(){
-  const s=S.money.s, F=flexNow(), T=S.money.tips||{}, from=addDays(TODAY,-30), tx=S.money.budget.txns.filter(t=>t.d>=from&&isSpendTx(t));
-  const by={}; for (const t of tx){ const k=t.sc||spendCat(t); (by[k] ||= []).push(t); }
-  const sum = a => (a||[]).reduce((x,t)=>x-t.amt,0), tot=sum(tx), per=spendPeriods(), avg=per.length?per.reduce((a,p)=>a+p.spent,0)/per.length:0;
-  const top = k => (by[k]||[]).slice().sort((a,b)=>a.amt-b.amt);
-  const tips=[], add=(id,icon,title,body,save,pri=0) => { if (save>0 || pri || /subs|paypal|other|atm/.test(id)) tips.push({id,icon,title,body,save,pri}); };
-  if (by.travel) add('travel','✈️',`Trips ${money0(sum(by.travel))}`,`Work trips? Mark them write-offs.`,0,1);
-  if (by.shop){ const t=top('shop'); add('shop48','🛍️',`Shopping ${money0(sum(by.shop))}`,`Biggest: ${esc(cleanDesc(t[0].desc))} ${money0(-t[0].amt)}. Wait 48h on $50+.`, sum(by.shop)/2); }
-  if (by.food){ const n=by.food.length; add('food','🍔',`Eating out ${money0(sum(by.food))}`,`${n}× · cap at 2 a week.`, Math.max(0,sum(by.food)-sum(by.food)/n*8.6)); }
-  if (sum(by.fun)>=40) add('fun','🎟️',`Going out ${money0(sum(by.fun))}`,`One big night per check.`, sum(by.fun)/2);
-  if (sum(by.ride)>=40) add('ride','🚗',`Rides ${money0(sum(by.ride))}`,`CTA for personal trips.`, sum(by.ride)/2);
-  if (by.cash){ const atm=by.cash.filter(t=>/PAI|ATMS? /i.test(t.desc)&&!/BKOFAMERICA|BOFA/i.test(t.desc)); if (atm.length) add('atm','🏧',`${atm.length} ATM fees`,`Use BofA ATMs.`, atm.length*6); }
-  if (sum(by.people)>=40) add('people','🤝',`Sent to friends ${money0(sum(by.people))}`,`Log what you're owed.`,0);
-  if (by.other){ const t=top('other'); add('other','❓',`Unlabeled ${money0(sum(by.other))}`,`${t.slice(0,2).map(x=>`${esc(cleanDesc(x.desc))} ${money0(-x.amt)}`).join(', ')} — tag them.`, 0); }
-  const subs=S.money.budget.txns.filter(t=>t.amt<0&&-t.amt<=40&&t.d>=addDays(TODAY,-40)&&/RECURRING|SPOTIFY|NETFLIX|HULU|APPLE\.COM|ICLOUD|UBER \*ONE|AMAZON PRIME|PRIME VIDEO|NINTENDO|VITAL CARE|ADOBE|YOUTUBE/i.test(t.desc));
-  if (subs.length){ const u={}; for (const t of subs) u[cleanDesc(t.desc).split(' ')[0]]=-t.amt; add('subs','🔁',`Subscriptions ${money0(Object.values(u).reduce((a,b)=>a+b,0))}/mo`,Object.keys(u).join(' · ')+' · Switch', 0); }
-  if (!S.money.billPaid?.paypal) add('paypal','⚠️','PayPal −$500','Pay first — collections.',0,2);
-  tips.sort((a,b)=>(b.pri-a.pri)||(b.save-a.save));
-  const possible=tips.reduce((a,t)=>a+t.save,0), doing=tips.filter(t=>T[t.id]).reduce((a,t)=>a+t.save,0), nDoing=tips.filter(t=>T[t.id]).length;
-  const lastAmt=F?.last?.amt||4000, room=Math.max(0,lastAmt*(1-s.taxRate)-fixedMo()/perMo()), v=Math.round(Math.min(avg, room*0.5)/25)*25;
-  const perCheck = x => x/ (30.4/14);
-  const tipHtml = t => `<div class="tip ${T[t.id]?'on':''}"><span class="tip-i">${t.icon}</span><div class="tip-m"><b>${t.title}</b><span>${t.body}</span></div><div class="tip-r">${t.save>=5?`<span class="tip-s num">${money0(t.save)}</span>`:''}<button class="tip-c ${T[t.id]?'on':''}" onclick="tipToggle('${t.id}')" aria-label="${T[t.id]?'Doing it':'Try this'}">${T[t.id]?'✓':'+'}</button></div></div>`;
-  return `<div class="card sec">
-    <div class="hdr" style="margin-bottom:0"><h2>${avg>s.flexPerCheck?'Get back on track':'On track'}</h2></div>
-    <div class="spc-rule" style="margin-top:10px"><div><b class="num">${money0(s.flexPerCheck)}</b><small>budget</small></div><div><b class="num" style="color:${avg>s.flexPerCheck?'var(--bad)':'var(--good)'}">${money0(avg)}</b><small>you average</small></div><div><b class="num">${money0(tot)}</b><small>last 30d</small></div></div>
-    ${avg>s.flexPerCheck && v>s.flexPerCheck?`<div class="row between" style="margin-top:10px;gap:8px;flex-wrap:nowrap"><span class="sub">Per 2 weeks. Too tight?</span><button class="btn ghost sm" onclick="setFlexTo(${v})">Make it ${money0(v)}</button></div>`:''}
-    <div class="tally">
-      <div class="row between" style="align-items:baseline"><span class="tag">Savings tally</span><span class="sub num">${nDoing} of ${tips.filter(t=>t.save>=5).length} moves</span></div>
-      <div class="tally-n"><b class="num">${money0(doing)}</b><span class="num">/ ${money0(possible)} a month</span></div>
-      ${bar(possible?doing/possible:0,'var(--good)')}
-      <div class="sub num" style="font-size:13px">${doing?`≈ ${money0(perCheck(doing))} back per check · ${money0(doing*12)} a year`:'Tap + on a move to add it.'}</div>
-    </div>
-    <div class="stack" style="gap:8px;margin-top:12px">${tips.length?tips.slice(0,4).map(tipHtml).join('')+(tips.length>4?`<details class="tipmore"><summary>${tips.length-4} more</summary><div class="stack" style="gap:8px;margin-top:8px">${tips.slice(4).map(tipHtml).join('')}</div></details>`:''):'<div class="empty">📊 Needs a few more days of data</div>'}</div>
-  </div>`;
-}
-
-
 

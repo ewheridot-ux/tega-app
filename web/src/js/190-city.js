@@ -1,5 +1,5 @@
 /* ===================== b248: the city — the game's home base (opened from your picture, top left) ===================== */
-const CITY_BOSS={MODEL:['vault'],DATUM:['ab_datum'],CONTENT:['ab_content'],BODY:['warden'],MONEY:['wyrm'],SOCIAL:['ab_social'],MIND:['ab_mind']};
+
 // b273: mini PixelLab boss portraits for the town (first idle frame; defeated → last frame of the defeat animation, greyed)
 function bossMini(id, dead){ const k=['vault','wyrm','warden'].includes(id)?id:BOSS_SPR[String(id).replace(/^ab_/,'')]; if (!k) return null;
   if (window.PXM&&PXM[k]) return `<i class="bmini${dead?' dead':''}" style="background-image:url('${PXM[k]}');background-size:100% 100%"></i>`;
@@ -13,12 +13,8 @@ function cityMore(){ const W=(()=>{ try { return world(); } catch(e){ return nul
     ${lazyFold('hq_map','🗺️ Landmarks',`${lm.done.length} of ${lm.done.length+lm.todo.length}`,()=>{ const h=vJourney(); const t=document.createElement('template'); t.innerHTML=h; const c=[...t.content.children].find(e=>/The map/.test(e.querySelector('h2')?.textContent||'')); return c?c.outerHTML:''; })}</div>`; }
 /* b331: World = City + Bosses + Collection in one tab. The map is the screen; bosses sit on their buildings (tap → its card);
    the places of the city are where the collection lives — quest board, shop, vault (loot & trophies), titles, season gate. */
-function worldCard(){ try { const L=bossList(), up=L.filter(b=>!b.dead), ch=chestsWaiting().length, Q=questLogData(), lead=up.slice().sort((a,b)=>a.pct-b.pct)[0];
-  return `<button class="qr sec wc" onclick="charGo('world')"><i>🏙️</i><span>World</span><em>${up.length} awake${ch?` · 🎁 ${ch}`:''}</em><u>›</u></button>`; } catch(e){ return ''; } }
-function worldPlaces(){ const Q=(()=>{ try { return questLogData(); } catch(e){ return {}; } })(), ch=(()=>{ try { return chestsWaiting().length; } catch(e){ return 0; } })(), g=(()=>{ try { return goldNow(); } catch(e){ return 0; } })(), tier=(()=>{ try { return seasonTrack().tier; } catch(e){ return 0; } })();
-  const P=[['📜','Quest board',`${Q.t3d||0}/3 today`,'questLogOpen()',Q.daily&&Q.weekly?'':'!'],['💰','Shop',`${g} gold`,'shopOpen()',''],['🎁','Vault',ch?`${ch} chest${ch===1?'':'s'}`:'loot & trophies','worldVault()',ch||''],
-    ['🏆','Titles',`${titlesAll().filter(t=>t[2]).length} earned`,'gSheetLive(trophiesBody)',''],[season().ic,'Season gate',`tier ${tier}/13`,'seasonOpen()','']];
-  return `<div class="wp sec">${P.map(([ic,t,sub,on,b])=>`<button class="wp-p" onclick="${on}"><span>${ic}</span><b>${t}</b><small>${sub}</small>${b?`<i>${b}</i>`:''}</button>`).join('')}</div>`; }
+
+
 function worldVault(){ chMode='trophies'; ME_MERGED=true; let h=''; try { h=vCards(); } finally { ME_MERGED=false; } const n=chestsWaiting().length, G=goldNow(); gSheet(plHead('vault','TREASURY · CHESTS · LOOT', n?`Something on the shelf has your name on it. Go on — open it.`:'Shelves are empty. Clear a day, beat a villain, I\'ll have something for you.', `💰 <span class="num">${G.toLocaleString()}</span>`)+`<div class="pl-b td1">${h}</div>`); }
 // b331: every map marker (quest board, bosses) — the places are tapped on the building itself, named in the row under the map — laid out in one pass, in screen px, so no two touch
 function cityMarks(D,B,Q){ const box=document.getElementById('cy-mk'), W=box.offsetWidth||330, H=box.offsetHeight||W*ISO.H/ISO.W, k=W/ISO.W, R=13, GAP=2*R+2, put=[], out=[];
@@ -46,23 +42,7 @@ function vCity(){ const D=hqData(), CY=hqCity(D), B=cityBosses(), Q=questLogData
 function cityHand(id){ try { const k=String(id).replace(/^ab_/,''); const n=id==='wk'?wkHand(wkBoss()).length:ABOSS[k]?aBossState(k).hand.length:0; return n?`<em class="cy-hand num">${n}</em>`:''; } catch(e){ return ''; } }
 
 /* ---------- UI: Stats tab ---------- */
-function vRpgStats(){ const R=R_(), free=ptsFree(), P=perks(), F=rpgFx(TODAY), cls=classFor(THIS_Q), cq=classQuest(THIS_Q), T=titlesAll(), open=R.respec===THIS_Q+':open';
-  const rows=STATS.map(([k,ic,name,src])=>{ const base=rpgBase()[k], pt=tStatPts(k), now=statNow(k), mod=now-base-pt, nx=null;
-    return `<div class="st-row"><span class="st-ic">${ic}</span><div class="st-m"><div class="row between"><b>${k} <span class="sub" style="font-weight:500">${name}</span></b><b class="num" style="${mod<0?'color:var(--bad)':mod>0?'color:var(--good)':''}">${now}${mod?` <small>(${mod>0?'+':''}${mod})</small>`:''}</b></div>
-      <span class="st-bar"><b style="width:${Math.min(100,base/40*100)}%"></b><i style="width:${Math.min(100,pt/40*100)}%"></i></span><small class="sub">${esc(src)}${pt?` · +${pt} from ${T_STAT[k].map(a=>AREAS.find(x=>x.k===a).n).join(' & ')} talents`:''}</small></div>
-      </div>`; }).join('');
 
-  return `
-  <div class="card sec"><div class="hdr"><h2>Stats</h2><button class="chip" style="border:0;cursor:pointer;${free?'background:var(--gold);color:#1a1200':''}" onclick="charGo('skills')">🌳 ${free} talent point${free===1?'':'s'}</button></div>
-    <div class="help" style="margin:-4px 0 10px">Real life sets the base; talents you take in each area add on top.</div>
-    <div class="stack" style="gap:12px">${rows}</div></div>
-  <div class="card sec"><div class="hdr"><h2>Class · ${THIS_Q}</h2>${cls?`<span class="chip">${cls.ic} ${cls.name}</span>`:''}</div>
-    ${cls?`<div class="sub" style="margin-bottom:8px">${esc(cls.sig)}</div>${cq?`<div class="row between" style="font-size:13px"><span>🗡️ Class quest · ${esc(cq.label)}</span><b class="num">${cq.n}/${cq.target}</b></div><span class="st-bar" style="margin-top:6px"><b style="width:${Math.min(100,cq.n/cq.target*100)}%"></b></span>`:''}`
-      :`<div class="help keep" style="margin-bottom:10px">Pick one for the rest of this season. It locks until Season Close.</div>${classPickHtml(THIS_Q)}`}
-    <div class="cls-m">${Object.entries(CLASSES).map(([k,c])=>`<span>${c.ic} ${'★'.repeat(classMastery(k))||'<i class="sub">no stars</i>'}</span>`).join('')}</div></div>
-
-  <div class="card sec"><div class="hdr"><h2>Title</h2><span class="sub">${T.filter(t=>t[2]).length}/${T.length}</span></div>
-    ${(()=>{ const btn=([t,how,ok])=>`<button class="ttl ${ok?'':'lock'} ${titleNow()===t?'on':''}" ${ok?`onclick="titleSet(${JSON.stringify(t).replace(/"/g,'&quot;')})"`:'disabled'} title="${esc(how)}"><b>${ok?esc(t):'???'}</b><small>${esc(how)}</small></button>`, U=T.filter(x=>x[2]), Lk=T.filter(x=>!x[2]); return `<div class="titles">${U.map(btn).join('')}</div>${Lk.length?`<details class="ttl-more"><summary>${Lk.length} locked</summary><div class="titles">${Lk.map(btn).join('')}</div></details>`:''}`; })()}</div>`; }
 function classPickHtml(q){ const cur=R_().cls[q]; if (q>qOf(TT_().mig)) return `<button class="btn ghost sm" style="width:100%;justify-content:center" onclick="charGo('skills')">🌳 Your specializations live in Skills ›</button>`; return `<div class="cls-pick">${Object.entries(CLASSES).map(([k,c])=>`<button class="${cur===k?'on':''}" onclick="pickClass('${q}','${k}')"><span>${c.ic}</span><b>${c.name}</b><small>${esc(c.sig)}</small></button>`).join('')}</div>`; }
 
 /* ---------- UI: Cards (collection) ---------- */
@@ -74,39 +54,11 @@ function vCards(){ const R=R_(), F=factions().list, caught=F.filter(f=>f.jobs>0)
     ${L.length?`<div class="lgrid">${lootGroup(L).map(([it,n])=>`<div class="litem" style="--rc:${LOOT_R[it.r][1]}" title="${esc(it.src)} · ${nice(it.d)}"><span>${it.ic}</span><b>${esc(it.n)}${n>1?` <i class="num">×${n}</i>`:''}</b><small>${LOOT_R[it.r][0]}</small></div>`).join('')}</div>`:'<div class="empty">🎁 Chests drop for hard things</div>'}</div>`; }
 
 /* ---------- UI: World ---------- */
-function vWorldOld(){ const W=world(), Z=Object.values(W), open=Z.filter(z=>z.open), F=factions();
-  const arcs=open.filter(z=>!z.home).map(z=>{ const mx=(102+z.x)/2, my=Math.min(81,z.y)-28-Math.abs(z.x-102)/6; return `<path d="M102 81 Q${mx} ${my} ${z.x} ${z.y}" class="wm-arc"/>`; }).join('');
-  const nodes=Z.map(z=>z.open?`<g class="wm-n" onclick="wmSel='${z.k}';render()"><circle cx="${z.x}" cy="${z.y}" r="${5+z.lvl*1.4}" class="wm-c ${z.done?'done':''} ${wmSel===z.k?'sel':''}"/><text x="${z.x+(z.lx||0)}" y="${z.ly!=null?z.y+z.ly:z.y-9-z.lvl}" text-anchor="${z.la||'middle'}" class="wm-t">${z.n}</text></g>`:`<g><circle cx="${z.x}" cy="${z.y}" r="9" class="wm-fog"/><text x="${z.x}" y="${z.y+3}" class="wm-q">?</text></g>`).join('');
-  const sel=W[wmSel]||W.chi;
-  return `
-  <div class="card sec wm"><div class="row between"><span class="tag">World</span><span class="sub">${open.length}/${Z.length} cities</span></div>
-    <svg viewBox="0 0 360 180" class="wm-svg" role="img" aria-label="World map"><path d="M8 60 C40 40 80 52 120 58 S170 70 180 96 S150 150 120 168 M240 30 C270 18 320 20 352 40 S350 80 330 90 S280 70 260 60Z" class="wm-land"/>${arcs}${nodes}</svg>
-    <div class="zone"><div class="row between"><b style="font-size:17px">${sel.ic} ${sel.n}</b><span class="chip">Lv ${sel.lvl} · ${sel.n_} day${sel.n_===1?'':'s'}</span></div>
-      <div class="stack" style="gap:6px;margin-top:10px">${sel.quests.map(([t,ok])=>`<div class="zq ${ok?'on':''}"><span>${ok?'✅':'◻️'}</span>${esc(t)}</div>`).join('')}</div>
-      ${sel.done?`<div class="help keep note" style="margin-top:8px">Cleared · title “Made It in ${sel.n}” unlocked</div>`:''}</div></div>
-  ${raidCard('vault')}${raidCard('wyrm')}
-  <div class="card sec"><div class="hdr"><h2>Reputation</h2><span class="sub">${F.list.filter(f=>repTier(f.rep).i>=1).length} friendly or better</span></div>
-    <div class="stack" style="gap:10px">${[F.one, ...F.list.filter(f=>f.jobs).slice(0,8), F.dc].map(f=>`<div class="facr"><b>${esc(f.n)}</b>${repBar(f.rep)}</div>`).join('')}</div></div>
-  ${vJourney()}`; }
+
 var wmSel='nyc';
-function raidCard(which){ const B=which==='vault'?vault():wyrm(); if (!B.max || (which==='wyrm' && B.need<=1)) return '';
-  const ph=which==='vault'?phaseOf(B.pct):(()=>{ for (const p of WYRM_PH) if (B.pct>=p[0]) return p; return WYRM_PH[3]; })();
-  const name=which==='vault'?'The Vault':'The Tax Wyrm', sub='';
-  return `<div class="card sec boss ${which}"><div class="row between"><span class="tag">Raid boss</span><span class="chip">${ph[2]} ${ph[1]}</span></div>
-    <h2 style="margin:6px 0 2px">${name}</h2><div class="sub" style="font-size:13px">${sub}</div><div class="arena">${(()=>{ const hit=bossHitCheck(which,B); return (pxOn() && PXW[which+'_idle']) ? bossSprite(which,B,hit) : which==='vault'?vaultArt(B,hit):wyrmArt(B,hit); })()}</div>
-    <div class="hp big"><b style="width:${Math.max(B.hp>0?1:0,Math.round(B.pct*100))}%"></b><span class="num">${money0(B.hp)} / ${money0(B.max)}</span></div>
-    ${which==='wyrm'?`<div class="sub" style="margin-top:8px;font-size:13px">HP = your tax gap after write-offs. Every Tax Buffer move you tick on a check is a hit.</div><button class="btn ghost sm" style="margin-top:8px" onclick="gSheetClose();moneyTab='taxes';go('money')">⚔️ Hit it ›</button>`:''}
-    ${B.hits.length?`<div class="hits">${B.hits.slice(0,5).map(h=>`<div><span class="sub num">${h.d?nice(h.d):'—'}</span><b class="num" style="color:var(--good)">−${money0(h.amt).replace('$','$')}</b>${h.l?`<small class="sub">${esc(h.l)}</small>`:''}</div>`).join('')}</div>`:`<div class="help keep note" style="margin-top:8px">No hits yet.</div>`}</div>`; }
-function raidMini(){ try { return raidCard('vault')+raidCard('wyrm'); } catch(e){ return ''; } }
 
 /* ---------- UI: Week (ghost + hardcore) ---------- */
-function rpgWeekCards(w){ if (w!==THIS_WEEK) return ''; try { const G=ghost(), st=hcState(w), mon=weekDays(w)[0]===TODAY, P=perks();
-  const gm=Math.max(G.me,G.gh,1);
-  let hc='';
-  if (st) hc=`<div class="card sec hc ${st.fail?'dead':''}"><div class="row between"><b>💀 Hardcore week</b><span class="chip">${st.fail?'ended '+nice(st.fail):st.clean?'cleared':'alive · 2× XP'}</span></div><div class="sub" style="margin-top:6px;font-size:13px">${st.H.h.map(id=>esc(S.habits.find(h=>h.id===id)?.name||id)).join(' · ')} every day · travel & set days exempt</div></div>`;
-  else if (mon) hc=`<div class="card sec hc"><div class="row between"><b>💀 Go Hardcore this week?</b><span class="sub">today only</span></div><div class="sub" style="font-size:13px;margin:6px 0 10px">3 habits · double XP · one miss ends it.</div><div class="hc-pick">${S.habits.map(h=>`<button class="${hcPick.includes(h.id)?'on':''}" onclick="hcPick.includes('${h.id}')?hcPick=hcPick.filter(x=>x!=='${h.id}'):hcPick.length<3&&hcPick.push('${h.id}');render()">${h.icon||''} ${esc(h.name)}</button>`).join('')}</div><button class="btn" style="width:100%;justify-content:center;margin-top:10px" onclick="hcStart()" ${hcPick.length===3?'':'disabled'}>Start Hardcore</button></div>`;
-  let sight=''; if (P.sight){ try { const T=tells(); const t=(T.found||[])[hashN(THIS_WEEK)%Math.max(1,(T.found||[]).length)]; if (t) sight=`<div class="help sec keep" style="margin:-4px 4px 10px">🔮 Second Sight · ${t.ic||''} ${esc(t.t||'')}</div>`; } catch(e){} }
-  return `${hc}${sight}`; } catch(e){ return ''; } }
+
 
 /* ===================== Year OKR suggestions + cascade · b127 ===================== */
 const isYr = k => /^\d{4}$/.test(String(k||''));
@@ -129,7 +81,5 @@ function openCascade(y){ let m=document.getElementById('casc'); if(!m){ m=docume
     <div class="casc">${qs.map(q=>{ const d=qFromYear(q), has=S.quarters[q]?.objectives?.length; return `<div class="casc-r"><div><b>${q.replace('-',' ')}</b><small class="sub">${d?`${d.objectives.length} objectives · ${d.objectives.reduce((a,o)=>a+o.krs.length,0)} key results`:''}${has?' · current plan set':''}</small></div><button class="btn sm ${has?'ghost':''}" onclick="document.getElementById('casc').remove();openOkrSug('${q}')">${has?'Rebuild':'Review'}</button></div>`; }).join('')}
       <div class="casc-r"><div><b>Each week</b><small class="sub">From this season’s goals.</small></div><span>🗓️</span></div>
       <div class="casc-r"><div><b>Each day</b><small class="sub">Top 3 suggestions follow the week, plus any ${y} deadline inside 3 weeks.</small></div><span>☀️</span></div></div></div>`; }
-function yearFlow(y){ const Y=S.years[y]; if (!Y) return ''; const qs=[1,2,3,4].map(i=>`${y}-Q${i}`);
-  return `<div class="card sec"><div class="row between"><span class="tag">Flows into</span><button class="btn ghost sm" onclick="openOkrSug('${y}')">✨ Suggest / rework ${y}</button></div>
-    <div class="yflow">${qs.map(q=>{ const has=S.quarters[q]?.objectives?.length, past=q<THIS_Q; return `<button class="${has?'on':''} ${q===THIS_Q?'cur':''}" ${past?'disabled':''} onclick="${has?`curQ='${q}';go('quarter')`:`openOkrSug('${q}')`}"><b>${q.split('-')[1]}</b><small>${past&&!has?'—':has?'set':'plan'}</small></button>`; }).join('')}</div></div>`; }
+
 

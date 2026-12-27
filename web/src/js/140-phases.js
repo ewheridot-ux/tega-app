@@ -9,17 +9,6 @@ function roadOpen(){ let m=document.getElementById('road'); if(!m){ m=document.c
     ${today.length?`<button class="btn ghost sm" style="margin-top:10px" onclick="roadUndo()">Undo today's road session</button>`:''}</div>`; }
 function roadLog(kind){ const D=ensureDatum(); D.road ||= []; if (!D.road.some(r=>r.d===curDay&&r.kind===kind)) D.road.push({id:uid(), d:curDay, kind}); ensureDay(curDay).habits.datum=true; document.getElementById('road')?.remove(); commit(); toast('◆ Road session counted'); }
 function roadUndo(){ const D=ensureDatum(); D.road=(D.road||[]).filter(r=>r.d!==curDay); ensureDay(curDay).habits.datum=false; document.getElementById('road')?.remove(); commit({skipXp:true}); }
-function t3Sug(k){ const out=[], add=(text,track)=>{ if (text && !out.some(o=>o.text===text)) out.push({text:text.slice(0,70),track}); };
-  try { for (const e of mAll()) { if (['cancelled','released','declined','nobook'].includes(e.s) || !e.d.includes(k)) continue; add(e.t==='job'?`Crush the ${e.c} shoot`:`${(MT[e.t]||[e.t])[0]} — ${e.c}`, 'modeling'); } } catch(err){}
-  try { for (const x of agendaFor(k, addDays(k,2))) { if (x.tag==='Due') add(x.text.replace(/\s*\(.*\)$/,''), dlTypeOf(x.text)==='money'?'financial':'personal'); if (x.tag==='Bill' && x.d===k && !/✓ paid|autopay/.test(x.text)) add(`Pay ${x.text.split(' $')[0]}`, 'financial'); } } catch(err){}
-  const one=(week(weekShift(isoWeek(k),-1)).review||{}).oneThing; if (one) add(one, /bench|datum|grill/i.test(one)?'grillz':'personal');
-  try { const Q=S.quarters[THIS_Q]; if (Q) for (const o of Q.objectives) for (const kr of o.krs) if (kr.target===1 && !krHit(kr)){ const due=krDue(kr,THIS_Q); if (due && daysBetween(k,due)<=14) add(kr.text.replace(/\s*\([^)]*\)\s*$/,''), o.track); } } catch(err){}
-  try { const Y=S.years[k.slice(0,4)]; if (Y) for (const o of Y.objectives) for (const kr of o.krs) if (+kr.target===1 && !krHit(kr)){ const due=krDueY(kr,k.slice(0,4)); if (due && due>=k && daysBetween(k,due)<=21) add(kr.text.replace(/\s*\([^)]*\)\s*$/,''), o.track); } } catch(err){}
-  if (awayOn(k)) add('Datum road session (15 min)', 'grillz'); else add('Bench session, timer on', 'grillz');
-  if (weekRecap(isoWeek(k)).posts<2) add('Post one piece', 'content');
-  return out.slice(0,5); }
-function t3Fill(text,track){  const d=ensureDay(curDay), i=d.top3.findIndex(t=>!t.text.trim()); if (i<0){ toast('Top 3 is full'); return; } d.top3[i].text=text; if (track) d.top3[i].track=track; commit({skipXp:true}); }
-
 
 /* ===================== Phase 2 · money truth: checks follow the statement, real 2026 tax, debt payoff ===================== */
 function syncChecksFromStmt(){
@@ -85,41 +74,10 @@ function taxCard(){
     <div class="help" style="margin-top:8px">You're taxed when ${ME.ag} actually pays you, not when you shoot — so the $${Math.round(agencyOwed()).toLocaleString()} they still owe is taxed in the year it lands. ${pre?`${money0(pre)} landed before September, when the waterfall's set-aside started. `:''}Ask the CPA how much of this your ${ME.employer} W-2 withholding already covers.</div>
     <form class="ct-add" style="margin-top:10px" onsubmit="return wyrmFeed(event)"><input class="inp" type="number" min="1" step="1" inputmode="decimal" placeholder="$ just set aside for taxes"><button class="btn sm">Set aside</button></form></div>`;
 }
-let debtExtra=null;
-function debtCard(){
-  const A=(S.money.budget?.accounts||[]).filter(a=>a.bal<0), s=S.money.s; if (!A.length) return '';
-  const tally=(()=>{ try { const T=S.money.tips||{}; return 0; } catch(e){ return 0; } })();
-  const extra = debtExtra!==null ? debtExtra : (S.money.debtExtra ?? 200);
-  const debts=A.map(a=>({name:a.name.replace(/ Card$/,''), bal:-a.bal, min:/auto|loan/i.test(a.name)?(+s.car||0):Math.max(35,Math.round(-a.bal*0.03)), apr:/auto|loan/i.test(a.name)?0.07:0.27})).sort((a,b)=>a.bal-b.bal);
-  // snowball: smallest first, roll each payment into the next
-  let month=0, freed=0; const done={}; const bals=debts.map(d=>d.bal);
-  while (month<360 && bals.some(b=>b>0.5)){ month++; let pool=extra+freed; debts.forEach((d,i)=>{ if (bals[i]<=0.5) return; bals[i]+=bals[i]*d.apr/12; const pay=Math.min(bals[i], d.min); bals[i]-=pay; });
-    for (let i=0;i<debts.length;i++){ if (bals[i]<=0.5) continue; const p=Math.min(bals[i],pool); bals[i]-=p; pool-=p; if (bals[i]<=0.5 && !done[i]){ done[i]=month; freed+=debts[i].min; } break; }
-    debts.forEach((d,i)=>{ if (bals[i]<=0.5 && !done[i]){ done[i]=month; freed+=d.min; } }); }
-  const when=m=>{ const d=new Date(parseD(TODAY)); d.setMonth(d.getMonth()+m); return d.toLocaleDateString('en-US',{month:'short',year:'numeric'}); };
-  return `<div class="card sec"><div class="hdr"><h2>Debt payoff</h2><span class="sub num">${money0(debts.reduce((a,d)=>a+d.bal,0))} owed</span></div>
-    <div class="stack" style="gap:10px">${debts.map((d,i)=>`<div class="db-r"><div><b>${esc(d.name)}</b><small>${money0(d.bal)} · min ${money0(d.min)}/mo · ~${Math.round(d.apr*100)}% APR</small></div><span class="num">${done[i]?when(done[i]):'—'}</span></div>`).join('')}</div>
-    <label class="db-x">Extra toward debt each month <input class="inp num" type="number" inputmode="decimal" value="${extra}" onchange="S.money.debtExtra=+this.value||0;debtExtra=null;commit({skipXp:true})"></label>
-    <div class="help">Cards first, smallest balance first — every modeling check sends what's left after the emergency fund to them until they're $0. Then the car loan.</div></div>`;
-}
-
 
 /* ===================== Phase 3 · plans connect: weekly moves from OKRs, year rolls up, Datum checklist ↔ OKRs ===================== */
-function weekMoves(w){
-  const out=[], add=(text,track)=>{ if (text && !out.some(o=>o.text.toLowerCase()===text.toLowerCase())) out.push({text:text.slice(0,80),track}); };
-  const one=(week(weekShift(w,-1)).review||{}).oneThing; if (one) add(one, /bench|datum|grill/i.test(one)?'grillz':'personal');
-  const days=weekDays(w), Q=S.quarters[quarterOf(days[0])]||S.quarters[THIS_Q];
-  if (Q){ const [,qe]=qRange(quarterOf(days[0])), wl=Math.max(1,daysBetween(days[0],qe)/7), cands=[];
-    for (const o of Q.objectives) for (const k of o.krs){ if (krHit(k)) continue;
-      if (k.target===1){ const due=krDue(k,quarterOf(days[0])); if (due && due<=addDays(days[6],14)) cands.push({pri:due<=days[6]?0:1, text:k.text.replace(/\s*\([^)]*\)\s*$/,'')+(due<=days[6]?` (by ${parseD(due).toLocaleDateString('en-US',{weekday:'short'})})`:''), track:o.track}); continue; }
-      const left=(+k.target||0)-(+k.current||0); if (left<=0 || k.unit==='$') continue; const n=Math.ceil(left/wl); const pace=(+k.current||0)/(+k.target||1); cands.push({pri:2+pace, text:`${k.text.replace(/\s*\([^)]*\)/g,'')}: ${n} this week`, track:o.track}); }
-    cands.sort((a,b)=>a.pri-b.pri).slice(0,4).forEach(c=>add(c.text,c.track)); }
-  let away=[]; try { away=days.filter(k=>awayOn(k)); } catch(e){}
-  if (away.length) add(`Datum road sessions on ${away.map(k=>parseD(k).toLocaleDateString('en-US',{weekday:'short'})).join(', ')}`,'grillz');
-  const bench=days.find(k=>{ const g=parseD(k).getDay(); return g>=1&&g<=5&&!away.includes(k)&&k>=TODAY; }); if (bench) add(`Bench day ${parseD(bench).toLocaleDateString('en-US',{weekday:'long'})}`,'grillz');
-  return out.slice(0,6);
-}
-function applyMoves(w, force){ const wk=ensureWeek(w); if (wk.movesAt && !force) return; for (const m of weekMoves(w)) if (!weekInits(w).some(i=>i.text.toLowerCase()===m.text.toLowerCase())) wk.extra.push({id:uid(), track:m.track, text:m.text, gen:1}); wk.movesAt=TODAY; }
+
+
 function syncYearKRs(){ try {
   for (const [y,Y] of Object.entries(S.years||{})){ const qs=Object.keys(S.quarters||{}).filter(q=>q.startsWith(y));
     for (const o of Y.objectives||[]) for (const k of o.krs||[]){ if (k.src) continue; let v=null;

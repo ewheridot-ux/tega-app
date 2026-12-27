@@ -43,7 +43,7 @@ function statVal(k){ return (rpgBase()[k]||0)+tStatPts(k); }
 function perksLegacy(){ const P={}; for (const [k] of STATS) for (const [lv,id] of PERKS[k]) if ((rpgBase()[k]||0)+(+R_().pts[k]||0)>=lv) P[id]=1; return P; }
 function perks(){ return perksOn(TODAY); }
 function ptsFree(){ try { return AREAS.reduce((s,A)=>s+tFree(A.k),0); } catch(e){ return 0; } }
-function statAdd(k,n){ charGo('skills'); }
+
 function respecOpen(){ const R=R_(); if ((R.respecUsed||'')===THIS_Q) return toast('Already reset this season'); const n=tRespec(); R.respecUsed=THIS_Q; commit({skipXp:true}); toast(n?`🔄 ${n} talent point${n===1?'':'s'} back — spend them again`:'Nothing to reset'); }
 
 /* ===================== b325: talent trees — the real skill tree for YOU =====================
@@ -227,7 +227,7 @@ const T_STAT={STR:['BODY'],CHA:['MODEL','SOCIAL'],DEX:['DATUM'],INT:['CONTENT'],
 const tStatPts=st=>(T_STAT[st]||[]).reduce((s,a)=>s+tInvested(a),0);
 // ---- views
 let tSel=null, tAreaTab='tree';
-function tSpec(a){ const T=TTREES[a], by=[0,0,0]; for (const n of T.nodes) if (n.b<3) by[n.b]+=tRank(n.id); const mx=Math.max(...by); return mx?T.br[by.indexOf(mx)]:null; }
+
 /* b327: five ways to see a talent tree — each its own layout, font and frame. Pick on the Skills tab; it remembers.
    arcade   — neon columns, pixel frames (Press Start / VT323)
    jrpg     — a 16-bit RPG menu window: blue gradient, white rounded double border, ▶ cursor (Pixelify Sans / DotGothic16)
@@ -237,7 +237,7 @@ function tSpec(a){ const T=TTREES[a], by=[0,0,0]; for (const n of T.nodes) if (n
 // b328: one shape for every area, grown like a real tree — roots and a trunk at the bottom, one fork into three limbs (the
 // specializations) that spread wider as they climb, twigs sprouting off them, and the capstone floating above the canopy as its crown.
 // Limbs never come back together. Side limbs sit lower than the middle one so labels never collide. The look comes from the area's page.
-const TT_TH={MONEY:'money',BODY:'body',MODEL:'holo',DATUM:'chrome',CONTENT:'vf',SOCIAL:'street',MIND:'ink'};
+
 // b329b: one line-icon set for the trees (game trees use one icon style, not mixed pictures)
 const TI={dumbbell:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',flame:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9z"/>',heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
   moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',walk:'<circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v4M8 12l3-4 4 2 2 3M11 8l-1 5"/>',shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
@@ -251,70 +251,18 @@ const TI={dumbbell:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',flame:'<pa
   brush:'<path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12c-3 0-5 2-5 5 0 2-1 3-2 3 4 1 8 0 8-4"/>',people:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/>',
   plane:'<path d="M3 11l18-8-8 18-2-8z"/><path d="M11 13L21 3"/>',hammer:'<path d="M14 4l6 6-3 3-6-6z"/><path d="M12 9L4 17l3 3 8-8"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/>'};
-const TI_C={any:'star',gym:'dumbbell',stretch:'moon',move:'walk',pr:'star',gymweek:'flame',good:'heart',checkin:'heart',early:'sun',journal:'pencil',top3:'target',learn:'book',datum:'gem',order:'coin',longbench:'clock',benchphoto:'camera',
-  cast:'case',job:'camera',road:'plane',outreach:'mail',post:'mega',art:'brush',guitar:'music',make:'bulb',hang:'people',party:'heart',parents:'chat',pay:'coin',money:'chart',budget:'shield'};
-const TI_ID={grip:'dumbbell',warmup:'flame',limber:'moon',prhunter:'star',ironlungs:'wind',ironwill:'shield',titan:'hammer',adrenaline:'bolt',phoenix:'sun',apex:'crown',
-  frugal:'shield',compound:'chart',hustler:'coin',taxward:'key',jackpot:'gift',closer:'case',vaultkeeper:'lock',dividend:'chart',windfall:'bolt',freedom:'crown',
-  camera:'camera',silver:'chat',reachout:'mail',runway:'walk',roadwarrior:'plane',buzz:'mega',spotlight:'bulb',bookedsolid:'book',bigname:'star',theface:'crown',
-  steady:'hammer',firstsale:'coin',sketchbook:'pencil',flow:'clock',shopkeep:'building',cadwiz:'gem',mwhands:'star',rushorder:'flame',shotlist:'camera',jeweler:'crown',
-  poster:'mega',dailysketch:'brush',calluses:'music',algohacker:'eye',gallery:'building',riffvault:'folder',goviral:'bolt',musemode:'bulb',encore:'star',creator:'crown',
-  makeplans:'people',loyal:'heart',foodie:'leaf',lifeparty:'star',callhome:'chat',explorer:'map',hermitslayer:'shield',rally:'mega',crewnight:'moon',connector:'crown',
-  quick:'book',earlybird:'sun',sage:'leaf',polymath:'bulb',deepwork:'target',innervoice:'pencil',eureka:'bolt',fogcutter:'wind',clarity:'eye',enlightened:'crown',
-  ironbody:'dumbbell',secondwind:'wind',deepsleep:'moon',calm:'leaf',fortune:'leaf',lucky:'gift',headliner:'star',callback:'loop',portfolio:'folder',cobweb:'shield',golemslayer:'flame',moodboard:'folder',
-  ideamachine:'bulb',processshots:'camera',repertoire:'music',magnetic:'moon',neveralone:'shield',nightowl:'moon',strategist:'target',sight:'eye'};
-const TI_A={BODY:'dumbbell',MONEY:'coin',MODEL:'camera',DATUM:'gem',CONTENT:'mega',SOCIAL:'people',MIND:'book'};
+
 const tIco=k=>`<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${TI[k]||TI.star}</svg>`;
-const tIcoOf=n=>tIco(TI_ID[n.id]||TI_C[n.fx.c]||TI_A[n.a]);
+
 // b329 layout: bottom-up like the games — START at the root, each branch fans out and closes twice, middle branch a step higher
-const TT_POS={root:[[17,622],[50,604],[83,622]], m1:[[8,520],[41,502],[73,520]], m2:[[27,520],[59,502],[92,520]], nt:[[17,410],[50,392],[83,410]],
-  m3:[[8,306],[41,288],[73,306]], m4:[[27,306],[59,288],[92,306]], ks:[[17,186],[50,166],[83,186]]};
+
 const TT_H=800, TT_START={x:50,y:722}, TT_CAP={x:50,y:52};
-const ttXY=n=>n.k==='cap'?TT_CAP:{x:TT_POS[n.k][n.b][0], y:TT_POS[n.k][n.b][1]};
+
 let pgSel=null;
 /* b355: the skill tree as a pixel grid board (FFX Sphere Grid / Path of Exile) — the area's own carved-stone board, forged frames by node kind
    (socket · notable · keystone · crown capstone), stepped paths that light gold as you learn, name plates, and a details panel under the board
    instead of a pop-up. Bottom-up: your area's emblem (its gear) at the root, the crown at the top. */
-const PG_FR={root:'tf_notable',nt:'tf_notable',m1:'tf_minor',m2:'tf_minor',m3:'tf_minor',m4:'tf_minor',ks:'tf_key',cap:'tf_cap'};
-const PG_SZ={tf_minor:42,tf_notable:54,tf_key:66,tf_cap:82};
-function pgIc(ic){ try { const k=String(ic).replace(/\uFE0F/g,''); return PXE[k]?`<img class="pxe" src="${PXE[k]}" alt="${ic}" draggable="false">`:ic; } catch(e){ return ic; } }
-function pgSrc(k){ return (PXW[k]||{}).src||''; }
-function tTree(a){ const T=TTREES[a], A=AREAS.find(x=>x.k===a), free=tFree(a), W=342;
-  const st=Object.fromEntries(T.nodes.map(n=>[n.id,tState(n.id)])), own=id=>st[id].r>0, reach=id=>own(id)||st[id].cls==='open';
-  const X=p=>p.x/100*W, path=(p,q)=>{ const ym=Math.round((p.y+q.y)/2); return `M${X(p)} ${p.y} V${ym} H${X(q)} V${q.y}`; };
-  const L=[]; const ln=(p,q,c)=>{ const d=path(p,q); L.push(`<path class="pg-o" d="${d}"/><path class="pg-l ${c}" d="${d}"/>`); };
-  for (const n of T.nodes){ if (n.k==='cap') continue; if (n.k==='root') ln(TT_START,ttXY(n),own(n.id)?'lit':'half');
-    for (const pid of n.p){ const q=TNODE[pid]; if (q.b===n.b && q.t<n.t) ln(ttXY(q),ttXY(n),own(pid)&&own(n.id)?'lit':own(pid)&&reach(n.id)?'half':''); } }
-  for (const [u,v] of T.x){ const p=ttXY(TNODE[u]), q=ttXY(TNODE[v]); L.push(`<path class="pg-o" d="M${X(p)} ${p.y} H${X(q)}"/><path class="pg-l x ${own(u)&&own(v)?'lit':''}" d="M${X(p)} ${p.y} H${X(q)}"/>`); }
-  const ks=T.nodes.filter(n=>n.k==='ks'); for (const n of ks){ const p=ttXY(n); L.push(`<path class="pg-o" d="${path(p,TT_CAP)}"/><path class="pg-l ${own(n.id)&&T.nodes.some(c=>c.k==='cap'&&own(c.id))?'lit':''}" d="${path(p,TT_CAP)}"/>`); }
-  const sel=TNODE[pgSel]&&TNODE[pgSel].a===a?pgSel:(T.nodes.find(n=>st[n.id].cls==='open')||T.nodes.find(n=>n.k==='root'&&st[n.id].cls!=='max')||T.nodes[0]).id;
-  const plate=n=>['root','nt','ks','cap'].includes(n.k);
-  const node=n=>{ const s0=st[n.id], p=ttXY(n), f=PG_FR[n.k], z=PG_SZ[f], cls=s0.cls;
-    return `<button class="pg-n k-${n.k} s-${cls} ${n.id===sel?'sel':''}" style="left:${p.x}%;top:${p.y}px;--z:${z}px" onclick="pgSel='${n.id}';render()" aria-label="${esc(n.n)}, ${TT_KIND[n.k]}, ${s0.r} of ${n.r}${cls==='open'?', ready to learn':''}">
-      <img class="pg-f" src="${pgSrc(f)}" alt=""><span class="pg-ic">${pgIc(n.ic)}</span>${n.r>1?`<i class="pg-pips">${Array.from({length:n.r},(_,i)=>`<u class="${i<s0.r?'on':''}"></u>`).join('')}</i>`:''}</button>
-      ${plate(n)?`<span class="pg-pl k-${n.k} ${s0.r?'on':''}" style="left:${p.x}%;top:${p.y+z/2+(n.r>1?12:6)}px">${esc(n.n.toUpperCase())}</span>`:''}`; };
-  const R=tRelics(a), rel=R.map((r,i)=>{ const [nm,ic]=tSeaName(r.q), x=50+(i%2?1:-1)*(18+Math.floor(i/2)*10); return `<button class="pg-rel" style="left:${x}%;top:${TT_START.y+6}px" onclick="toast('${ic} ${nm} relic · +5% XP on ${TCN[TT_COND[a]]} since ${nice(r.at)} · +1 point')" aria-label="${nm} relic">${ic}</button>`; }).join('');
-  const yrs=[[118,'YR 5'],[250,'YR 4'],[350,'YR 3'],[460,'YR 2'],[565,'YR 1']];
-  return `<div class="pg td1" style="--c:${A.c};--pl:url(${pgSrc('tf_plate')})">
-    <div class="pg-hd"><div class="pg-ttl"><b>${esc(A.n.toUpperCase())}</b><span>SKILL TREE · LV ${areaInfo(a).lvl}</span></div><div class="pg-pts ${free?'on':''}"><b class="num">${free}</b><small>POINT${free===1?'':'S'}</small></div></div>
-    <div class="pg-bd" style="height:${TT_H}px;--bg:url(${pgSrc('tbg_'+a.toLowerCase())})"><i class="pg-grid"></i>
-      <svg class="pg-svg" viewBox="0 0 ${W} ${TT_H}" preserveAspectRatio="none" aria-hidden="true">${L.join('')}</svg>
-      ${T.nodes.map(node).join('')}
-      <button class="pg-st" style="left:${TT_START.x}%;top:${TT_START.y}px" onclick="toast('${free?`${free} ${esc(A.n)} point${free===1?'':'s'} to spend`:`Earn ${esc(A.n)} points with its feats`}')" aria-label="${esc(A.n)} start"><img class="pg-f" src="${pgSrc('tf_start')}" alt="">${gIcon({a,s:'tool',r:Math.max(0,gMaxR(a))},'pg-em')}</button>${rel}
-    </div>
-    ${tDetail(sel)}
-    ${tSeaHtml(a)}
-    <div class="tt-foot">${tEarned(a)} earned from ${esc(A.n)} feats${R.length?` · ${R.length} from relics`:''} · ${tCost(a)} spent${T.nodes.some(n=>tGift(n.id))?' · old perks kept free':''}</div></div>`; }
-function tDetail(id){ const s0=tState(id), n=s0.n, A=AREAS.find(x=>x.k===n.a), T=TTREES[n.a], br=n.k==='cap'?['Capstone','👑']:T.br[n.b];
-  const need=s0.r>=n.r?'':!s0.deed?`${Math.min(s0.gv,s0.goal).toLocaleString('en-US')} / ${s0.goal.toLocaleString('en-US')} ${esc(tUnit(n.g[0]))}`:!s0.tierOk?`${s0.need} points in ${esc(A.n)} first · you have ${s0.inv}`:!s0.prevOk?`learn ${s0.prev.map(z=>esc(z.n)).join(' or ')} first`:!s0.free?`a ${esc(A.n)} point · earn one with its feats`:'';
-  const ab=n.fx.ab&&s0.r?(tAbReady(id)?`<button class="pg-go y" onclick="tUse('${id}')">⚡ ACTIVATE</button>`:`<button class="pg-go" disabled>RECHARGING · ${esc(nice(addDays(tAbLast(id),n.fx.cd)))}</button>`):'';
-  const S0=n.k==='cap'?gearSet(n.a):null;
-  return `<div class="pg-dt ${pxc('ui_dialog')}"><div class="pg-dh"><span class="pg-dic s-${s0.cls}"><img class="pg-f" src="${pgSrc(PG_FR[n.k])}" alt=""><span class="pg-ic">${pgIc(n.ic)}</span></span>
-      <div><b>${esc(n.n.toUpperCase())}</b><span>${esc(String(br[0]).toUpperCase())} · ${String(TT_KIND[n.k]).toUpperCase()} · YEAR ${tYear(n)}${n.r>1?` · ${s0.r}/${n.r}`:''}</span></div></div>
-    <p class="pg-eff">${esc(tDesc(n,Math.max(1,s0.r)))}${n.r>1&&s0.r>0&&s0.r<n.r?`<small>Next rank: ${esc(tDesc(n,s0.r+1))}</small>`:''}</p>
-    ${S0?`<div class="pg-leg">${gIcon({a:n.a,s:'tool',r:3},'gr-i')}<span><b>★ LEGENDARY RECIPE</b><small>${esc(S0.set)} gear · ${esc(S0.leg.n)}: ${esc(S0.leg.t)}</small></span></div>`:''}
-    ${need?`<div class="pg-need"><small>NEEDS</small><span>${need}</span>${!s0.deed?`<i><u style="width:${Math.max(0,Math.min(100,s0.gv/s0.goal*100))}%"></u></i><em>Year ${tYear(n)} goal · on pace by ${esc(tMonth(tGoalBy(n)))}</em>`:''}</div>`:''}
-    ${ab||(s0.r>=n.r?`<button class="pg-go done" disabled>✓ MASTERED</button>`:`<button class="pg-go ${s0.can?'y':''}" ${s0.can?`onclick="tLearn('${id}')"`:'disabled'}>${s0.can?'LEARN · 1 POINT':'LOCKED'}</button>`)}
-    ${tGift(id)?'<div class="pg-gift">Kept from your old perks — free</div>':''}</div>`; }
+
 function tSeaHtml(a){ const s=tSeason(a), A=AREAS.find(x=>x.k===a), [nm,ic]=tSeaName(s.q), left=Math.max(0,daysBetween(TODAY,qRange(s.q)[1])), dn=s.nodes.filter(x=>x.done).length;
   const row=s.nodes.map((x,i)=>`<button class="tt-sn ${x.done?'on':''}" onclick="tSeaKR('${a}',${i})"><i>${x.done?'✓':Math.round(x.pct*100)+'%'}</i><small>${esc((x.k.text||'').slice(0,34))}</small></button>`).join('');
   return `<div class="tt-sea"><div class="tt-sea-h"><b>${ic} ${esc(nm)} branch</b><small>${s.nodes.length?`${dn}/${s.nodes.length} · `:''}${left} day${left===1?'':'s'} left</small></div>
@@ -334,11 +282,7 @@ function tOpen(id){ const s0=tState(id), n=s0.n, A=AREAS.find(x=>x.k===n.a), T=T
     ${n.k==='cap'?(()=>{ const S0=gearSet(n.a); return `<div class="tt-leg td1">${gIcon({a:n.a,s:'tool',r:3},'gr-i')}<span><b>★ LEGENDARY RECIPE</b><small>Learn this to forge Legendary ${esc(S0.set)} gear · ${esc(S0.leg.n)}: ${esc(S0.leg.t)}</small></span></div>`; })():''}<div class="tt-eff">${esc(tDesc(n,Math.max(1,s0.r)))}${n.r>1&&s0.r<n.r&&s0.r>0?`<div class="sub">Next rank: ${esc(tDesc(n,s0.r+1))}</div>`:''}${tGift(id)?'<div class="sub">Kept from your old perks — free</div>':''}</div>
     ${reqs?`<div class="tag" style="margin:14px 0 6px">${s0.r?'Next rank needs':'Needs'}</div>${reqs}`:''}
     ${s0.r<n.r?`<button class="btn" style="width:100%;justify-content:center;margin-top:14px" ${s0.can?`onclick="tLearn('${id}')"`:'disabled'}>${s0.can?`Learn${s0.r?' next rank':''} · 1 point`:s0.deed?'Not yet':'Do the work first'}</button>`:`<div class="tt-maxed">${s0.r?'MAXED':''}</div>`}${ab}</div>`); }
-function tHub(){ const rows=AREAS.map(A=>{ const I=areaInfo(A.k), f=tFree(A.k), sp=tSpec(A.k), own=TTREES[A.k].nodes.filter(n=>tRank(n.id)).length;
-    return `<button class="tt-hrow" style="--c:${A.c}" onclick="tAreaTab='tree';areaOpen('${A.k}')"><b>${esc(A.n)}</b><span>LV ${I.lvl} · ${esc(I.rank||'')}${sp?` · ${sp[1]} ${esc(sp[0])}`:''}</span><small>${own}/${TTREES[A.k].nodes.length} talents · 5-year tree</small>${f?`<em>${f}</em>`:'<i>›</i>'}</button>`; }).join('');
-  const tot=AREAS.reduce((s,A)=>s+tFree(A.k),0);
-  return `<div class="tt-sh"><span class="tag">Skills</span><h2 class="g-sh-t">Your talent trees</h2><div class="sub" style="margin-bottom:12px">Each area earns points from its own feats — real progress only. Spend them to shape who you’re becoming.${tot?` <b style="color:var(--gold)">${tot} to spend.</b>`:''}</div>
-    <div class="tt-hub">${rows}</div><button class="btn ghost sm" style="width:100%;justify-content:center;margin-top:12px" onclick="charGo('overview')">Stats · titles ›</button></div>`; }
+
 /* ---------- classes ---------- */
 const CLASSES={
   road:{ic:'🧳',name:'Road Warrior',sig:'Travel, casting & set days earn 1.5×',test:k=>jobDay(k)||travelDay(k)||castDay(k),quest:['Days on the road',k=>jobDay(k)||travelDay(k)||castDay(k),12]},
@@ -357,8 +301,8 @@ function hcState(w){ const H=R_().hc[w]; if (!H) return null; const days=weekDay
   for (const k of days){ if (k<H.at) continue; if (k>=TODAY) break; const d=S.days[k]||{}; if (travelDay(k)||jobDay(k)) continue; if (!H.h.every(id=>d.habits?.[id])){ fail=k; break; } }
   return {H, fail, clean:!fail&&days[6]<TODAY, live:!fail&&days[6]>=TODAY}; }
 function hcOn(k){ const st=hcState(isoWeek(k)); return !!st && k>=st.H.at && (!st.fail || k<st.fail); }
-let hcPick=[];
-function hcStart(){ const w=THIS_WEEK; if (hcPick.length!==3) return toast('Pick exactly 3 habits'); if (weekDays(w)[0]!==TODAY) return toast('Hardcore only starts on a Monday'); R_().hc[w]={h:hcPick.slice(), at:TODAY}; hcPick=[]; commit({skipXp:true}); confetti(); toast('💀 Hardcore week on — double XP while clean'); }
+
+
 function hcClean(){ return Object.keys(R_().hc).filter(w=>hcState(w)?.clean).length; }
 
 /* ---------- party bonds ---------- */
@@ -447,10 +391,10 @@ function world(){ return rpgC('world',()=>{ const W={}; for (const z of ZONES) W
   return W; }); }
 
 /* ---------- raids ---------- */
-const VAULT_PH=[[.75,'Sealed','🔒'],[.5,'Cracked','🔓'],[.25,'Breached','💥'],[0.0001,'Wide Open','🏦'],[0,'Broken','👑']];
+
 function vault(){ return rpgC('vault',()=>{ try { const P=mPipe(), st=stmtNow(), hits=agencyDeposits().filter(t=>t.d>st.asOf).map(t=>({d:t.d,amt:t.amt})).sort((a,b)=>b.d.localeCompare(a.d)); const hp=mOwed(P), max=hp+hits.reduce((a,h)=>a+h.amt,0); return {hp,max,hits,pct:max?hp/max:0}; } catch(e){ return {hp:0,max:0,hits:[],pct:0}; } }); }
-function phaseOf(p){ for (const ph of VAULT_PH) if (p>=ph[0]) return ph; return VAULT_PH[VAULT_PH.length-1]; }
-const WYRM_PH=[[.66,'Coiled','🐉'],[.33,'Wounded','🩸'],[0.0001,'Cornered','⚔️'],[0,'Slain','🗡️']];
+
+
 function wyrm(){ return rpgC('wyrm',()=>{ const s=S.money.s; let need=0; try { need=taxOwedSoFar(); } catch(e){}
   const paidL=(S.money.taxPaid||[]).filter(p=>!p.d||p.d>='2026-01-01'), hp=taxState().gap;
   const hits=[...paidL.map(p=>({d:p.d||'',amt:p.amt,l:'estimated payment'})), ...R_().wyrm.map(h=>({d:h.d,amt:h.amt,l:'set aside'}))].sort((a,b)=>(b.d||'').localeCompare(a.d||''));
@@ -465,10 +409,6 @@ function craftQ(p){ const L=p.log||[], sess=L.filter(l=>l.kind==='session').leng
   const chance=Math.min(40,5+Math.round(hrs*2))+(perks().mwhands?15:0), mw=p.status==='complete' && (hashN(p.id+':mw')%100)<chance;
   return {score, i, name:QTIER[i][1], next:QTIER[i+1]?.[0], chance, mw, rec}; }
 function craftChip(p){ const q=craftQ(p); return `<span class="qchip" style="--qc:${RARE[q.i][1]}">${q.mw?'✦ Masterwork · ':''}${q.name}</span>`; }
-function recipeSet(pid, v){ const R=R_(); if (v) R.recipe[pid]=v; else delete R.recipe[pid]; commit({skipXp:true}); }
-function recipeList(){ const D=ensureDatum(); return [...new Set((D.learning||[]).map(l=>l.resource).filter(Boolean))]; }
-function recipeHtml(p){ const L=recipeList(); if (!L.length) return `<div class="help" style="margin-top:8px">📜 Finish a lesson in Learn to unlock recipes — a piece made with one gets a quality bonus.</div>`;
-  return `<div class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap;align-items:center"><span class="tag" style="flex:none">📜 Recipe</span><select class="inp" style="flex:1;min-width:0" onchange="recipeSet('${p.id}',this.value)"><option value="">none</option>${L.map(x=>`<option ${R_().recipe[p.id]===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`; }
 
 /* ---------- ghost ---------- */
 function ghost(){ return rpgC('ghost',()=>{ const [qs]=qRange(THIS_Q), pq=qShift(THIS_Q,-1), [ps]=qRange(pq), n=daysBetween(qs,TODAY), prev=Object.keys(S.days).filter(k=>k>=ps&&k<qs).length>=14; let me=0, gh=0, label;

@@ -1,7 +1,7 @@
 /* ===================== b458: the pages that were still lists. The user's picks, Dec 26: the Hall is a trophy room, goals are a board, your character is a gear room, the walls are cut stone.
    A page still waiting for a pick has two designs in R.dv.<page> ('a' | 'b', 'a' until they choose). ===================== */
 function dv(k){ return ((R_().dv||{})[k])||'a'; }
-function dvSet(k,v){ (R_().dv ||= {})[k]=v; dvWalls(); _mVer++; commit({skipXp:true}); render(); }
+
 const dvEsc=s=>esc(String(s||'').replace(/\s*\([^)]*\)\s*$/,''));
 /* the wall behind every page, painted once: planks or cut stone, never a grid of lines */
 const _dvW={}; function dvTile(k){ k='b'; if (_dvW[k]) return _dvW[k]; const W=96, H=96, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'), px=(x,y,w,h,q)=>{ g.fillStyle=q; g.fillRect(((x%W)+W)%W,y,w,h); if (((x%W)+W)%W+w>W) g.fillRect(((x%W)+W)%W-W,y,w,h); }; let s=11; const r=()=>(s=(s*16807)%2147483647)/2147483647;
