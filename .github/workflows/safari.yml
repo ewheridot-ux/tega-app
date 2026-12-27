@@ -4,13 +4,13 @@ on: { push: { branches: [safari-check] }, workflow_dispatch: {} }
 permissions: { contents: write }
 jobs:
   safari:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest   # the same WebKit; GitHub often has no Mac free
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm install --no-audit --no-fund >/dev/null 2>&1; npm i --no-save --no-audit --no-fund playwright@1.48.2 && npx playwright install webkit chromium
+      - run: npm install --no-audit --no-fund >/dev/null 2>&1; npm i --no-save --no-audit --no-fund playwright@1.48.2 && npx playwright install --with-deps webkit chromium >/dev/null
       - name: The iPhone build's own checks, all of them, none hiding the next
         run: |
           bad=0; t(){ echo "== $*"; node tests/"$@" > /tmp/o.txt 2>&1 || { bad=1; echo "FAILED $*"; grep '✗\|Error' /tmp/o.txt; tail -4 /tmp/o.txt; }; }
