@@ -4,7 +4,7 @@ on: { push: { branches: [safari-check] }, workflow_dispatch: {} }
 permissions: { contents: write }
 jobs:
   safari:
-    runs-on: ubuntu-latest   # the same WebKit; GitHub often has no Mac free
+    runs-on: ubuntu-24.04   # the same WebKit; GitHub often has no Mac free
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
