@@ -3,22 +3,22 @@ S={}
 def style(name,cat):
     def d(fn): S[fn.__name__]=(name,cat,fn); return fn
     return d
-def make(k,b,sil,skin): h=Hair(b,sil,skin); h.open=1; h.crown=S[k][1] in('long','curly') and k not in('curlybun','curlytop') or k in ('pony','pigtails','twoblock','curtains','sidepart','bowl','braids','locs','twists','bob','wavybob'); S[k][2](h); return h
+def make(k,b,sil,skin): h=Hair(b,sil,skin); S[k][2](h); return h
 DOWN=None
 def bun(h,x,y,r,dark=0):
     (x,y),=h.M([(x,y)]); d=((xx-x)/r)**2+((yy-y)/(r*.92))**2; gx,gy=(xx-x)/r,(yy-y)/r; a=np.arctan2(gy,gx); q=(np.sqrt(np.maximum(d,0))*2.1+a/6.283)%1; v=.54+dark+.32*(gx*LX+gy*LY)+np.where(q<.22,-.26,.05); h.n+=1; h.put(d<=1,np.clip(v,.08,1),np.clip(.35+d*.5,0,1),90)
 # ---------------- coily
 @style('Round afro','coily')
 def afro(h):
-    h.on('B').coil(35.5,25,19,18,tone=-.1); h.on('F').cap(tone=-.05,front=25.5,burn=34); head=~((xx>30.5)&(yy>(23.6 if 0 else 25.2))); h.coil(35.5,23,18.5,16.5,cut=head&~((yy>30)&(xx>24)&(xx<33)),tone=.02)
+    h.on('B').coil(35.5,25,19,18,tone=-.1); h.on('F').cap(tone=-.05,front=25.5,burn=34); head=~((xx>30.5)&(yy>(23.6 if h.f else 25.2))); h.coil(35.5,23,18.5,16.5,cut=head&~((yy>30)&(xx>24)&(xx<33)),tone=.02)
 @style('Short coils','coily')
-def twa(h): h.cap(front=26,burn=35); h.coil(36.3,24,12.8,8.6,grain=2.6,cut=~((xx>31)&(yy>(24 if 0 else 25.6)))&(yy<31))
+def twa(h): h.cap(front=26,burn=35); h.coil(36.3,24,12.8,8.6,grain=2.6,cut=~((xx>31)&(yy>(24 if h.f else 25.6)))&(yy<31))
 @style('High top','coily')
 def hightop(h):
-    h.cap(tex='buzz',tone=-.12,front=25.5); h.coil(36.8,14,11,12.5,grain=2.8,rough=.8,shape=lambda x,y,cx,cy,rx,ry:(abs(x-cx)<rx-.6-.9*np.clip((y-cy)/9,0,1))&(y>cy-8.6)&(y<cy+9.6),cut=yy<(24.4 if 0 else 25.4))
+    h.cap(tex='buzz',tone=-.12,front=25.5); h.coil(36.8,14,11,12.5,grain=2.8,rough=.8,shape=lambda x,y,cx,cy,rx,ry:(abs(x-cx)<rx-.6-.9*np.clip((y-cy)/9,0,1))&(y>cy-8.6)&(y<cy+9.6),cut=yy<(24.4 if h.f else 25.4))
 @style('Coil top fade','coily')
 def coilfade(h):
-    h.cap(tex='buzz',tone=-.16,front=25.5); h.coil(37.5,18.5,11.5,7,grain=3,cut=yy<(24.4 if 0 else 26))
+    h.cap(tex='buzz',tone=-.16,front=25.5); h.coil(37.5,18.5,11.5,7,grain=3,cut=yy<(24.4 if h.f else 26))
 @style('360 waves','coily')
 def waves(h): h.cap(tex='waves',front=25.8)
 @style('Afro puffs','coily')
@@ -33,7 +33,7 @@ def highpuff(h):
     h.coil(35,11.4,11.4,8.4,grain=3)
 @style('Frohawk','coily')
 def frohawk(h):
-    h.cap(tex='buzz',tone=-.16,front=25.5); h.coil(35,17,14,9.5,grain=3,shape=lambda x,y,cx,cy,rx,ry:(((x-cx)/rx)**2+((y-cy)/ry)**2<=1)&(y<cy+4+(x-cx)*.16),cut=yy<(25 if 0 else 26.3)); h.coil(24.5,25,4,7,grain=2.8,tone=-.08)
+    h.cap(tex='buzz',tone=-.16,front=25.5); h.coil(35,17,14,9.5,grain=3,shape=lambda x,y,cx,cy,rx,ry:(((x-cx)/rx)**2+((y-cy)/ry)**2<=1)&(y<cy+4+(x-cx)*.16),cut=yy<(25 if h.f else 26.3)); h.coil(24.5,25,4,7,grain=2.8,tone=-.08)
 @style('Bantu knots','coily')
 def bantu(h):
     h.cap(tone=-.12,front=25.5)
@@ -204,7 +204,8 @@ def topknot(h):
 def flip(h):
     h.on('B').sheet([(34,20),(24,32),(18.6,45)],[(40,20),(49.6,32),(54,43)],8,2.7,w1=1.4,tone0=-.12); h.on('F').cap(front=24.4,burn=33,grow=1,tone=-.08); h.sheet([(34,17),(26,20),(24,33),(18.4,44)],[(34,18),(31.6,22),(30,32),(27,43)],5,2.4,w1=1.2); h.sheet([(34,18.6),(39,20),(44.6,23),(48.6,28)],[(34,17),(43,14.8),(50.4,22),(50.4,33)],6,2.3,w1=1.2)
 
-# ---------------- b465: straight, wavy and curly hair for everybody else
+# ================= beards, grown the same way, in the hair's colour
+# ---------------- the 37 drawn later, on this head too
 def cap2(h,**k): h.cap(**{**dict(front=25,burn=34,grow=1,tone=-.08),**k})
 def back_(h,l=62,w=0,x0=21,x1=50,amp=0,w1=1.6): h.on('B').sheet([(34,20),(x0+1.4,34),(x0,l)],[(40,20),(x1,34),(x1-.4,l-2)],9,2.7,w1=w1,tone0=-.12,amp=amp,wave=11); h.on('F')
 @style('French crop','short')
@@ -301,7 +302,7 @@ def beard(name):
     def d(fn): B[fn.__name__]=(name,fn); return fn
     return d
 def jaw(h,top=37.5,tone=-.05,v0=0):
-    f=1.7 if 0 else 0; X=xx+(.7 if 0 else 0); Y=yy+f; m=h.skin&(Y>=np.where(X<33,34.6,np.where(X<37,top+1.4,top+1)))&(X>=29.6)&(Y<43.6); m&=~((Y>=39.6)&(Y<=41.6)&(X>=37.4)&(X<=42.6)); return m
+    f=1.7 if h.f else 0; X=xx+(.7 if h.f else 0); Y=yy+f; m=h.skin&(Y>=np.where(X<33,34.6,np.where(X<37,top+1.4,top+1)))&(X>=29.6)&(Y<43.6); m&=~((Y>=39.6)&(Y<=41.6)&(X>=37.4)&(X<=42.6)); return m
 @beard('Stubble')
 def stubble(h): m=jaw(h)&(((xx+yy)%2)==0); h.put(m,.2,np.zeros((N,N)),30)
 @beard('Moustache')
@@ -315,7 +316,34 @@ def beardS(h): m=jaw(h); v=.34+.2*np.clip((xx-30)/14,0,1)+.08*(((xx*3+yy*5)%4)<2
 @beard('Full beard')
 def beard_(h):
     m=jaw(h); h.put(m,np.full((N,N),.3),np.zeros((N,N)),30)
-    h.sheet([(30.6,35),(30.8,40),(34.6,46)],[(46,38.6),(45.6,42),(42.6,46.4)],9,1.8,w1=1,sheen=.12); f=1.7 if 0 else 0; h.erase((yy+f>=39.6)&(yy+f<=41.4)&(xx>=37.4)&(xx<=42.4)&h.skin,'F'); stache(h)
+    h.sheet([(30.6,35),(30.8,40),(34.6,46)],[(46,38.6),(45.6,42),(42.6,46.4)],9,1.8,w1=1,sheen=.12); f=1.7 if h.f else 0; h.erase((yy+f>=39.6)&(yy+f<=41.4)&(xx>=37.4)&(xx<=42.4)&h.skin,'F'); stache(h)
+@beard('Long beard')
+def beardL(h):
+    beard_(h); h.sheet([(33,41.6),(33,47),(36.4,56)],[(45.4,41.6),(45,47),(41.4,56)],8,2,w1=.9,sheen=.14)
+@beard('Braided beard')
+def beardP(h): beard_(h); h.lock([(38.6,44),(38.8,50),(38.6,58)],2.6,1.2,kind='braid',per=3.8)
+B['beard']=B.pop('beard_')
+
+B={}
+def beard(name):
+    def d(fn): B[fn.__name__]=(name,fn); return fn
+    return d
+def jaw(h,top=37.5,tone=-.05,v0=0):
+    f=1.7 if h.f else 0; X=xx+(.7 if h.f else 0); Y=yy+f; m=h.skin&(Y>=np.where(X<33,34.6,np.where(X<37,top+1.4,top+1)))&(X>=29.6)&(Y<43.6); m&=~((Y>=39.6)&(Y<=41.6)&(X>=37.4)&(X<=42.6)); return m
+@beard('Stubble')
+def stubble(h): m=jaw(h)&(((xx+yy)%2)==0); h.put(m,.2,np.zeros((N,N)),30)
+@beard('Moustache')
+def stache(h): h.lock([(40.6,38.8),(38.4,39),(36.6,40.4)],1.1,.7,sheen=0); h.lock([(41,38.8),(43,39),(44.6,40.2)],1,.7,sheen=0)
+@beard('Handlebar')
+def handlebar(h): h.lock([(40.8,38.8),(37.4,39.4),(35,40),(33.4,37.8)],1.3,.6,sheen=.2); h.lock([(41,38.8),(43.4,39.4),(45.4,39.8),(46.4,37.6)],1.2,.6,sheen=.2)
+@beard('Goatee')
+def goatee(h): stache(h); h.coil(40,43,3,1.9,grain=2.4)
+@beard('Short beard')
+def beardS(h): m=jaw(h); v=.34+.2*np.clip((xx-30)/14,0,1)+.08*(((xx*3+yy*5)%4)<2); h.put(m,v,np.zeros((N,N)),30); stache(h)
+@beard('Full beard')
+def beard_(h):
+    m=jaw(h); h.put(m,np.full((N,N),.3),np.zeros((N,N)),30)
+    h.sheet([(30.6,35),(30.8,40),(34.6,46)],[(46,38.6),(45.6,42),(42.6,46.4)],9,1.8,w1=1,sheen=.12); f=1.7 if h.f else 0; h.erase((yy+f>=39.6)&(yy+f<=41.4)&(xx>=37.4)&(xx<=42.4)&h.skin,'F'); stache(h)
 @beard('Long beard')
 def beardL(h):
     beard_(h); h.sheet([(33,41.6),(33,47),(36.4,56)],[(45.4,41.6),(45,47),(41.4,56)],8,2,w1=.9,sheen=.14)

@@ -9,7 +9,8 @@
 - PixelLab had about 4 generations left, so the character's faces, hair and moves were made in code instead, and the user was only told they were "rebuilt". They found out by seeing it get worse.
 - **When a tool, credit or key runs out or runs low, stop and tell the user first:** what ran out, what it means for how the result will look, and the choices. Do not work around it quietly.
 - When showing art, say how it was made (PixelLab, code, or an old frame edited). Never call a workaround "rebuilt" or "back".
-- The character is on hold until the user picks: top up PixelLab, or bring back the b464 characters.
+- **b467, Dec 26 9:48pm, the user: "go back to the old pixellab generations for now".** The app uses the b464 characters again: PixelLab bodies, faces and signature moves (`dx_*`), hair, hats and marks from code (`scripts/hair/`, all 85 hairstyles and 87 pieces kept). Face shape, eye shape, brows, nose and mouth choices are gone with the code faces. Don't change them until PixelLab refills (about Jan 1-2; the plan is active, its leftovers carry over).
+- **Then:** redraw at the Marshal's proportions in PixelLab: one character first, shown to the user, then the other 11 (base, idle, signature move; a clearly different man and woman). An edit costs about 2 generations, a move about 1, a new base about 10. `scripts/hair_next/` holds the four-heads-tall code version (its heads, measurements and moves are only reference). Skip b465's and b466's notes on `head.py`, `body.py`, `moves.py`: those files live there now.
 
 ## Source lives in web/src (b366)
 `web/app.html` is BUILT from the parts in `web/src/` (listed in order in `web/src/manifest.json`: css/, js/ by area, art/ for the big sprite blobs).
