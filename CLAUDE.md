@@ -5,6 +5,12 @@
 - **Dec 24, the user's call: stop offering to ship each fix.** Work on `game-first` through as much of the app as possible; only bring up a build when the whole overhaul is worth showing, or when something on the phone is broken.
 - Whenever you ship (push / publish), end that reply with a short "Shipping in this update" summary of everything in it. Only when shipping.
 
+## Say it before you swap it (Dec 26, 9:39pm, the user: "why didn't you tell me", a big mistake)
+- PixelLab had about 4 generations left, so the character's faces, hair and moves were made in code instead, and the user was only told they were "rebuilt". They found out by seeing it get worse.
+- **When a tool, credit or key runs out or runs low, stop and tell the user first:** what ran out, what it means for how the result will look, and the choices. Do not work around it quietly.
+- When showing art, say how it was made (PixelLab, code, or an old frame edited). Never call a workaround "rebuilt" or "back".
+- The character is on hold until the user picks: top up PixelLab, or bring back the b464 characters.
+
 ## Source lives in web/src (b366)
 `web/app.html` is BUILT from the parts in `web/src/` (listed in order in `web/src/manifest.json`: css/, js/ by area, art/ for the big sprite blobs).
 - Edit the part, then `node scripts/app-src.mjs pack` (rebuilds web/app.html byte for byte). Commit both.
