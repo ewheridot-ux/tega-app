@@ -46,7 +46,7 @@ const RLX=[
   {id:'twin', n:'Twin Rings', t:'Two cards of the same type count as a pair', src:'Reach LV 10', ic:'rl_twin', lv:10},
   {id:'lamp', n:'Spyglass', t:'See his move for tomorrow too', src:'Reach LV 15', ic:'rl_lamp', lv:15},
   {id:'wind', n:'Second Wind', t:'Once a night, a hit that would knock you out leaves you at 1', src:'Reach LV 20', ic:'gr:gr_datum_acc', lv:20},   /* b468: the level road goes on; these three only do something in the Clash */
-  {id:'wraps', n:'Last Round', t:'Your last clash of the night hits half again as hard', src:'Reach LV 25', ic:'gr:gr_body_hands', lv:25},
+  {id:'wraps', n:'Last Round', t:'Every third clash hits him half again as hard', src:'Reach LV 25', ic:'gr:gr_body_hands', lv:25},
   {id:'watch', n:'Gold Watch', t:'Gold cards hit half again as hard', src:'Reach LV 32', ic:'gr:gr_money_acc', lv:32},
   {id:'bowl', n:'Prayer Beads', t:'Rest cards hit for 4 more', src:'Monk, rank II', ic:'gr:gr_mind_acc'}];
 function rl2From(){ const R=R_(); return (R.rl2From ||= addDays(TODAY,1)); }

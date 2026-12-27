@@ -44,7 +44,7 @@ rulesOpen=function(){ const P=RULES; gSheet(plHead('library','THE RULES','Your r
       <li><b>Colors do things.</b> ${K6RING.map(k=>`${k6Sym(k)} ${K6E.VERB[k]}`).join(', ')}.</li>
       <li><b>Two cards that fit are a combo.</b> ${K6E.WS.map(w=>`${k6Sym(K6E.WORD[w][0])}${k6Sym(K6E.WORD[w][1])} <b>${w}</b> ${K6E.WSAY[w]}`).join('. ')}.</li>
       <li><b>His weak colors count double.</b> They’re printed on his last card.</li>
-      <li><b>Three clashes a night, one week.</b> His health and yours carry over. Sleep, rest and recovery bring yours back faster.</li>
+      <li><b>Fight until you’re out of cards.</b> Or leave and keep the rest for tomorrow. His health and yours last the week. Sleep, rest and recovery bring yours back faster.</li>
       <li><b>A finished goal is a gold card.</b> It fits any color and takes ${Math.round(P.k6Goal*100)}% off him when it lands. Keep it until you want it.</li>
       <li><b>Your streak is a flame.</b> ${FLAME.slice(1).map(([n],i)=>`${n} days: +${i+1}`).join(', ')} to every hit you land. Miss a day and it only drops one step.</li>
       <li><b>Beat villains in a row</b> and you get 2 more health for each, up to 10.</li>

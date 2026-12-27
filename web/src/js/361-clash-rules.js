@@ -1,7 +1,7 @@
 /* ===================== b458: THE CLASH, the nightly fight (the user's call, Dec 26). Rules only, no screen, so tests can play it by themselves.
    Cards pile up on both sides. Get past his total and he has to answer; get stuck and you take the hit, and every card on the table makes the hit bigger.
    Each colour does one small thing as it lands. Two cards that fit are a combo: one move bigger than both. His hand is hidden, his habit isn't.
-   A night is three clashes. His health and yours last all week.
+   A night lasts until you are out of cards (b469: it used to stop after three clashes, with cards still in your hand; the user: "it's not fair"). His health and yours last all week.
    A goal you finished is a gold card: any colour, and it takes a share of his whole health (gv) as it lands. Your day streak is a flame (fl): it adds to every hit you land. ===================== */
 const K6E=(()=>{
 const KS=['body','rest','mind','work','money','people'],KNAME={body:'Body',rest:'Rest',mind:'Mind',work:'Work',money:'Money',people:'People'};
@@ -28,7 +28,7 @@ const FOES={
  drake:{ai:'warden',t:'Saves his biggest for last',pw:['Hoard','doubles his total','double'],c:C5(['Claw',4,'rb'],['Tail',5,'mp'],['Smoke',3,'wm'],['Wingbeat',5,'kr'],['Fire',8,'rp'])},
  you:{ai:'you',t:'Fights like you do',pw:['Strong','smashes your last card','eat'],c:C5(['Strong',6,'mw'],['Calm',5,'bk'],['Skill',5,'pr'],['Give',6,'bm'],['Team',7,'wk'])}};
 const CODE={b:'body',r:'rest',m:'mind',w:'work',k:'money',p:'people'};
-const T={clashes:3,ht:.25,mhp:40,cap:6,draw:3,md:2,start:5,verbHit:2,verbHeal:2,next:3};
+const T={clashes:99,ht:.25,mhp:40,cap:6,draw:3,md:2,start:5,verbHit:2,verbHeal:2,next:3};
 let U=1;const setU=n=>{U=n},shuffle=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 /* the hit on the table: every card makes it jump more than the last one did */
 const heat=n=>n<1?0:Math.round(1+n*n*T.ht);
@@ -70,14 +70,14 @@ function power(S,a,b,r){const w=combo(S,a,b),R={w},X=S.me,Y=S.he;if(!w)return nu
 function pass(S){S.long=Math.max(S.long,S.n);if(S.me.tot>S.he.tot)S.turn='he'}
 const heatMe=S=>S.cl==='monk'?Math.ceil(heat(S.n)/2):heat(S.n);
 /* what he takes if you win it: the flame is on your side only */
-/* b468: Last Round, every third clash (a night has three) */
+/* b468: Last Round, every third clash */
 const lastR=S=>has(S,'wraps')&&S.t%3===2;
 const heatHe=S=>S.n?Math.ceil((heat(S.n)+(S.fl||0))*(lastR(S)?1.5:1)):0;
 /* the clash is over: w lost it */
 function settle(S,w,r){const h=w==='me'?heatMe(S):heat(S.n),R={w,n:S.n,h};if(w==='he')R.h=dmg(S,heatHe(S));else{S.me.hp=Math.max(0,S.me.hp-h);if(!S.me.hp&&has(S,'wind')&&!S.wu){S.me.hp=1;S.wu=1;R.wind=1}if(!S.me.hp)S.over=-1}
   for(const q of['me','he']){const Y=S[q];for(const c of Y.pile)if(!c.given){delete c.v;delete c.seen;c.p=c.b;Y.used.push(c)}else{delete c.v;delete c.given;delete c.seen;S.he.used.push(c)}Y.pile=[];Y.tot=0;Y.bonus=0;Y.word=''}
   S.n=0;S.frozen=S.fog=S.ice=S.hd=0;S.me.next=0;S.t++;if(!S.over&&S.t>=S.max)S.over=2;if(S.over)return R;if(S.cl==='tycoon')S.me.hand.forEach(c=>c.p<c.b+5&&c.p++);S.charge=Math.min(3,S.charge+1);
-  R.got=take(S.me,Math.max(T.md,3-S.me.hand.length),r);R.hgot=take(S.he,Math.max(T.draw,3-S.he.hand.length),r);if(has(S,'lamp')&&!S.he.hand.some(c=>c.seen)&&S.he.hand[0])S.he.hand[0].seen=1;S.lead=has(S,'sundial')?'me':S.lead==='he'?'me':'he';S.turn=S.lead;if(S.turn==='me'&&!S.me.hand.length)S.turn=S.lead='he';return R}
+  R.got=take(S.me,Math.max(T.md,3-S.me.hand.length),r);R.hgot=take(S.he,Math.max(T.draw,3-S.he.hand.length),r);if(has(S,'lamp')&&!S.he.hand.some(c=>c.seen)&&S.he.hand[0])S.he.hand[0].seen=1;S.lead=has(S,'sundial')?'me':S.lead==='he'?'me':'he';S.turn=S.lead;if(!S.me.hand.length)S.over=2;return R}
 /* how each villain thinks. He only knows his own hand and what is on the table */
 function heMove(S,r){const X=S.he,Y=S.me,H=X.hand.slice().sort((a,b)=>a.p-b.p),k=FOES[S.f].ai,pf=FOES[S.f].pw[2],need=Y.tot-X.tot,h=heat(S.n),mine=X.pile.length;
   if(S.frozen)return{t:'frozen'};if(!H.length)return{t:'stop'};
@@ -97,7 +97,7 @@ function heDo(S,r){const m=heMove(S,r),X=S.he,Y=S.me,R={...m};
     X.nvn=S.n;X.nv=0;if(X.tot>Y.tot)S.turn='me';return R}
   return R}
 /* somebody plays the night without a screen. how: 'tap' (anything that lights up), 'plain' (no combos), 'play' (what most people do), 'think' */
-function auto(S,how,r){r=r||Math.random;let g=0;while(!S.over&&g++<400){if(S.turn==='he'){const m=heDo(S,r);if(m.t==='stop'||m.t==='frozen')settle(S,'he',r);continue}
+function auto(S,how,r){r=r||Math.random;let g=0;while(!S.over&&g++<400){if(how!=='tap'&&!S.n&&S.t&&S.me.hp<=12){S.over=2;S.left=1;break}if(S.turn==='he'){const m=heDo(S,r);if(m.t==='stop'||m.t==='frozen')settle(S,'he',r);continue}
    const H=S.me.hand;if(!H.length){if(!S.n){S.over=2;break}settle(S,'me',r);continue}const need=S.he.tot-S.me.tot,h=heat(S.n),W=H.slice().sort((a,b)=>worth(S,a)-worth(S,b)),one=W.find(c=>worth(S,c)>need),P=[];for(let i=0;i<H.length;i++)for(let j=i+1;j<H.length;j++){const w=combo(S,H[i],H[j]);if(w)P.push([H[i],H[j],w])}const open=!S.n,pv=p=>worth(S,p[0])+worth(S,p[1]),tp=topOf(S.he)||{v:0};
    if(how==='tap'){if(!open&&r()<.2){settle(S,'me',r);continue}if(P.length&&r()<.3)power(S,...P[r()*P.length|0].slice(0,2),r);else play(S,H[r()*H.length|0],r);continue}
    if(open){play(S,W[0],r);continue}
