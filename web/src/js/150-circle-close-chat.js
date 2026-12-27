@@ -167,16 +167,5 @@ function renderQClose(){
 }
 function qcFinish(){ const R=(S.quarters[qcQ].review ||= {}); R.closed=TODAY; R.ceremony=1; const nq=qShift(qcQ,1); if (R.nextTitle && S.quarters[nq]) setChapter(nq,'title',R.nextTitle); closeQClose(); commit(); confetti(); setTimeout(confetti,600); toast('🏁 Chapter closed · +200 XP'); }
 
-/* ===================== OKR chat: bounce ideas with Claude before approving ===================== */
-let okrChat=[], okrChatBusy=false;
-async function okrSend(ev){ ev.preventDefault(); const inp=document.getElementById('okrMsg'), msg=(inp?.value||'').trim(); if(!msg||okrChatBusy) return false; if(!sampleLib){ toast('Tega needs a connection for this'); return false; }
-  okrChat.push({r:'you',t:msg}); okrChatBusy=true; renderOkrSug();
-  const draft=JSON.stringify({theme:okrSug?.theme, objectives:(okrSug?.objectives||[]).map((o,i)=>({...o, picked:okrPick[i]||'not picked'})), current:okrOld(okrSugQ).map(o=>({track:o.track,title:o.title}))});
-  const prompt=`You are Tega's goals coach inside his app (say "season goals" and "yearly goals", never "OKRs"). Be warm, direct and brief (2–4 sentences), like a smart friend who knows his life.\n\nWhere he is:\n${okrContext(okrSugQ)}\n\nCurrent draft for ${okrSugQ}:\n${draft}\n\nConversation so far:\n${okrChat.map(m=>`${m.r==='you'?'Tega':'Coach'}: ${m.t}`).join('\n')}\n\nRespond to his latest message. If he asks for changes (or a change clearly helps), return the FULL revised draft. Keep auto-countable key result names when they fit (Days on set, Booked ($), Castings attended, Weeks under spending budget, Datum posts, Check-ins, Datum session days, Gym sessions, Journal days, Weekly reviews done, Paid orders, Revenue, Combined followers, Posts published, Weeks with 2 posts). Tracks: ${TRACKS.map(t=>t.key).join('|')}.\n\nReturn JSON: {"reply": string, "theme": string, "objectives": [{"track","title","why","done","krs":[{"text","target","unit","due","how"}]}] } — omit "objectives" if nothing changes.`;
-  const prevPicked=(okrSug?.objectives||[]).map((o,i)=>({title:o.title,v:okrPick[i]})).filter(x=>x.v);
-  try { const r=await sampleLib.json(prompt); const o=r&&(r.reply?r:r.value||r.data||r.result)||{};
-    okrChat.push({r:'ai', t:String(o.reply||'Updated.').slice(0,700)});
-    if (Array.isArray(o.objectives) && o.objectives.length){ okrSug={theme:String(o.theme||okrSug?.theme||''), src:'claude', objectives:o.objectives.slice(0,8).map(x=>({track:TRACKS.some(t=>t.key===x.track)?x.track:'personal', title:String(x.title||'').slice(0,90), why:String(x.why||'').slice(0,160), done:String(x.done||'').slice(0,160), krs:(x.krs||[]).slice(0,7).map(k=>({text:String(k.text||'').slice(0,90), target:Math.max(1,+k.target||1), unit:k.unit==='$'?'$':'', due:/^\d{4}-\d{2}-\d{2}$/.test(k.due||'')?k.due:'', how:String(k.how||'').slice(0,80)})).filter(k=>k.text)}))}; { okrDefaultPick(); okrSug.objectives.forEach((x,i)=>{ const p=prevPicked.find(y=>y.title===x.title); if (p) okrPick[i]=p.v; }); } }
-  } catch(e){ okrChat.push({r:'ai', t:'Lost my train of thought — try again in a sec.'}); }
-  okrChatBusy=false; renderOkrSug(); setTimeout(()=>{ const c=document.querySelector('.okc-log'); if(c) c.scrollTop=c.scrollHeight; },50); return false; }
+
 

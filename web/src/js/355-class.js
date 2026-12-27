@@ -51,7 +51,7 @@ function rlSrc(ic){ return /^gr:/.test(ic)?(PXW[ic.slice(3)]||{}).src:(window.PX
 
 /* ---------- the class screen ---------- */
 /* b462: a class is its clothes. The class screen shows you wearing each one, and picking one puts it on everywhere at once */
-const clWear={}; async function clDress(el){ try { if (!window.K6L&&typeof K6L==='undefined') return; pxNeed(); const m={...K6L.me()}; for (const e of el.querySelectorAll('[data-k]')){ const k=e.dataset.k, id=JSON.stringify({...m,k}); clWear[id] ||= await K6L.strip6({...m,k},80); if (!el.isConnected) return; e.style.backgroundImage=`url(${clWear[id]})`; } } catch(e){ console.warn('class clothes',e); } }
+const clWear={}; async function clDress(el){ try { if (!window.K6L&&typeof K6L==='undefined') return; pxNeed(); const m={...K6L.me()}; for (const e of el.querySelectorAll('[data-k]')){ const k=e.dataset.k, id=JSON.stringify({...m,k}); clWear[id] ||= await K6L.strip6({...m,k}); if (!el.isConnected) return; e.style.backgroundImage=`url(${clWear[id]})`; } } catch(e){ console.warn('class clothes',e); } }
 let clSel=null;
 function classOpen(k){ const cur=clNow(), sug=clSuggest(); clSel=CLS[k]?k:clSel&&CLS[clSel]&&k!==undefined?clSel:cur||sug; const C=CLS[clSel], r=clRank(clSel), w=clWins(clSel), R=RLX.find(x=>x.id===C.relic), can=clCan(), old=document.getElementById('cls5'), y=old?old.scrollTop:0; old?.remove();
   const el=document.createElement('div'); el.id='cls5'; el.className='modal q5 cls5'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Your class'); el.style.setProperty('--cc',C.c);

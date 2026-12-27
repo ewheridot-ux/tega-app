@@ -26,7 +26,7 @@ const rmName=a=>{ const s=areaShort(a); return s[0]+s.slice(1).toLowerCase(); };
 const rmOf=a=>Object.keys(RM).find(v=>RM[v].a===a);
 function rmTab(v){ const T=RMV[v]&&RMV[v][0](); return T||''; }
 function rmCur(v){ const t=rmTab(v); if (!t) return null; if (v==='learn'&&!['news','foryou'].includes(t)) return RM.learn.L[0]; return RM[v].L.find(x=>x.k===t)||RM[v].L[0]; }
-function rmGo(v,k){ const x=RM[v].L.find(x=>x.k===k); try { hapHit('light'); } catch(e){} if (x&&x.on) return x.on(); RMV[v][1](k==='s'?((lrSubs().filter(x=>!x.archived)[0]||{}).id||'news'):k); render(); scrollTo(0,0); }
+function rmGo(v,k){ const x=RM[v].L.find(x=>x.k===k); try { hapHit('light'); } catch(e){} if (x&&x.on) return x.on(); RMV[v][1](k==='s'?((lrSubs().filter(x=>!x.archived)[0]||{}).id||'goals'):k); render(); scrollTo(0,0); }
 function rmBack(v){ RMV[v][1](''); render(); scrollTo(0,0); }
 const rmNm=s=>String(s||'').replace(/[#*\d]+$/,'').replace(/\.com\/bill/i,'').trim();
 function rmJob(){ return mAll().filter(e=>e.t==='job'&&!DEAD_S.includes(e.s)&&(e.end||e.start)>=TODAY).sort((a,b)=>a.start<b.start?-1:1)[0]||null; }

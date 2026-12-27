@@ -215,34 +215,6 @@ function wk7Migrate(){ if (S.wk7V) return; S.wk7V=1;
   S.weeklyTemplate=(S.fresh?WK7.filter(([t])=>['financial','fitness','personal'].includes(t)):WK7).map(([track,text,src,target])=>{ const i={id:uid(),track,text,srcTried:1}; if (src){ i.src=src; i.target=target; } return i; });
   const wk=ensureWeek(THIS_WEEK); const gen=(wk.extra||[]).filter(x=>x.gen); if (gen.length){ wk.extraOld=(wk.extraOld||[]).concat(gen); wk.extra=wk.extra.filter(x=>!x.gen); } wk.movesAt=wk.movesAt||TODAY; }
 
-/* ===================== Plan the week with Tega (b183) ===================== */
-let tpBusy=false;
-function TP_(){ const P=(S.tplan ||= {}); if (P.w!==THIS_WEEK){ P.w=THIS_WEEK; P.msgs=[]; P.sug=[]; } return P; }
-function tegaPlanOpen(){ gSheet(tegaPlanHTML()); document.querySelector('#g-sheet .g-sheet')?.classList.add('co-sheet','tp-sheet'); setTimeout(()=>{ const l=document.getElementById('tp-list'); if(l) l.scrollTop=l.scrollHeight; },30); }
-function tegaPlanHTML(){ const P=TP_(), wk=week(THIS_WEEK), L=weekInits(THIS_WEEK);
-  const chips=['What should this week be about?','I’m traveling for work','Make it lighter','Push Datum harder','What am I behind on?'];
-  const goals=`<div class="tp-cur">${L.map(i=>`<span class="${wk.inits[i.id]?'on':''}">${tIcon(i.track)} ${esc(i.text)}</span>`).join('')}</div>`;
-  const sug=(P.sug||[]).map((g,j)=>`<div class="tp-s"><span>${tIcon(g.track)}</span><b>${esc(g.text)}</b><button class="btn sm" onclick="tpAdd(${j},0)">Add</button><button class="btn ghost sm" onclick="tpAdd(${j},1)">Every week</button></div>`).join('');
-  return `<div class="tp-hd">${pfpMini(stageOf(levelFor(computeXP())))}<div><h2 class="g-sh-t" style="margin:0">Plan with Tega</h2><small class="sub">Week ${THIS_WEEK.slice(-2)}</small></div></div>
-  ${goals}
-  <div class="co-list" id="tp-list">${(P.msgs||[]).map(m=>`<div class="co-m ${m.r}">${esc(m.t).replace(/\n/g,'<br>')}</div>`).join('')}${tpBusy?'<div class="co-m a co-typing"><i></i><i></i><i></i></div>':''}${!(P.msgs||[]).length&&!tpBusy?`<div class="co-sugg">${chips.map(c=>`<button onclick="tpSend(${JSON.stringify(c).replace(/"/g,'&quot;')})">${c}</button>`).join('')}</div>`:''}${sug?`<div class="tp-sug">${sug}</div>`:''}</div>
-  <form class="co-f" onsubmit="event.preventDefault();tpSend(document.getElementById('tp-in').value)"><input id="tp-in" class="inp" placeholder="Talk it through…" autocomplete="off" enterkeyhint="send"><button class="btn" aria-label="Send">↑</button></form>`; }
-function tpAdd(j, every){ const P=TP_(), g=(P.sug||[])[j]; if(!g) return; const it={id:uid(), track:g.track, text:g.text, srcTried:1}; if (g.src && ksrc(g.src)){ it.src=g.src; it.target=Math.max(1,+g.target||1); }
-  if (every){ const T=S.weeklyTemplate||(S.weeklyTemplate=[]), k=T.findIndex(x=>x.track===g.track); if (k>=0) T[k]=it; else T.push(it); toast('Added to every week'); }
-  else { ensureWeek(THIS_WEEK).extra.push(it); toast('Added to this week'); }
-  P.sug.splice(j,1); commit({skipXp:true}); tegaPlanOpen(); }
-async function tpSend(t){ t=String(t||'').trim(); if(!t||tpBusy) return; const P=TP_(); P.msgs.push({r:'u',t}); tpBusy=true; tegaPlanOpen();
-  if (!sampleLib){ P.msgs.push({r:'a',t:'I can’t think right now — no connection. Try again in a bit.'}); tpBusy=false; commit({skipXp:true}); tegaPlanOpen(); return; }
-  const wk=week(THIS_WEEK), cur=weekInits(THIS_WEEK).map(i=>`- [${wk.inits[i.id]?'x':' '}] (${i.track}) ${i.text}${i.src?` [counts ${i.src}, target ${i.target}]`:''}`).join('\n');
-  const srcs=ksrcAll().map(x=>`${x[1]}=${x[2]}`).join('; ');
-  const hist=P.msgs.slice(-10).map(m=>(m.r==='u'?'Him: ':'Me: ')+m.t).join('\n');
-  const prompt=`You are Tega's mini-me: the little pixel version of him who lives inside his app, Tega.exe. You talk like him to him — casual, quick, hype but honest, a little funny. Short: 2–5 sentences. Never mention AI, models or companies; you're just mini Tega.\n\nYour job right now: brainstorm THIS WEEK's goals with him. He keeps 7 weekly goals, one per area (tracks: modeling, grillz=Datum, content, cad, financial, fitness, personal, relationships, learning). Goals must be concrete, countable and doable in a week.\n\nHis life right now:\n${coachData()}\n\nThis week's goals (${THIS_WEEK}):\n${cur}\n\nThings the app can count automatically (use the key as "src" when a goal fits one): ${srcs}\n\nChat so far:\n${hist}\n\nReply as JSON: {"reply": "what you say", "goals": [{"track": "...", "text": "short goal, max 40 chars", "src": "optional key from the list", "target": number}]}. Include 0–4 goals only when you're suggesting new or changed ones.`;
-  try { const r=await sampleLib.json(prompt); const o=r&&(r.reply?r:r.value||r.data||r.result)||{};
-    P.msgs.push({r:'a',t:String(o.reply||'Here’s what I’d do.').slice(0,700)});
-    if (Array.isArray(o.goals)) P.sug=o.goals.slice(0,4).filter(g=>g&&g.text).map(g=>({track:TRACKS.some(x=>x.key===g.track)?g.track:'personal', text:String(g.text).slice(0,60), src:g.src&&ksrc(g.src)?g.src:null, target:+g.target||1})); }
-  catch(e){ P.msgs.push({r:'a',t:'Lost my train of thought. Say that again?'}); }
-  P.msgs=P.msgs.slice(-30); tpBusy=false; commit({skipXp:true}); if (document.getElementById('tp-list')) tegaPlanOpen(); }
-
 /* ===================== HQ (b183): replaces the room — a pixel block with a building per area ===================== */
 const HQB=[
   {k:'modeling',n:'Studio',a:'MODEL',c:'#ff3df2',go:"go('model')",feed:'Days on set',life:()=>srcVal('setdays','2000-01-01',TODAY)||0,steps:[1,10,25,50,100]},

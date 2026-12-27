@@ -1,5 +1,5 @@
 /* ===================== b461: the seven places and the workout, on real ground ===================== */
-.ap{--s1:#1a1220;background:var(--gr) 50% 0/400px auto,#1a1220!important;image-rendering:pixelated}.ap-h{height:300px;box-shadow:0 4px 0 var(--c-ink)}.ap-h::after{background:linear-gradient(#0b0710a0,#0b071000 30%,#0b071000 66%,#0b0710b0)}
+.ap{--s1:#1a1220;background:none!important;image-rendering:pixelated}.ap-h{height:300px;box-shadow:0 4px 0 var(--c-ink)}.ap-h::after{background:linear-gradient(#0b0710a0,#0b071000 30%,#0b071000 66%,#0b0710b0)}
 .ap .ap-n.tkb{left:50%;top:18px;bottom:auto;translate:-50% 0;z-index:3}.ap-n.tkb::before,.ap-n.tkb::after{top:-30px;height:40px;width:6px;background:repeating-linear-gradient(#c8c8d4 0 4px,#6a6a78 4px 8px)}.ap-n.tkb::before{left:22px}.ap-n.tkb::after{right:22px}.ap-n .tkb-b{height:50px;margin:0;gap:4px;padding:0 15px 4px 6px}.ap-n.tkb .tkb-b b{display:block;color:#fff;font:43px/1 var(--f-title);text-shadow:3px 0 var(--c-ink),-3px 0 var(--c-ink),0 3px var(--c-ink),0 -3px var(--c-ink),0 6px var(--c-ink)}.ap-n .tk-f{width:52px;height:60px;margin:-10px -4px 0 -8px;background-size:208px 60px;animation-name:tkfb}
 .ap-lv{position:absolute;z-index:4;left:12px;bottom:14px;padding:3px 11px 6px;font:19px/1 var(--f-num);color:#ffe08a;background:#0b0710d0;box-shadow:0 0 0 2px var(--c-ink)}.ap-lv b{color:#fff;font-size:25px}
 .mine .rm-in>canvas:first-child{filter:brightness(1.12) saturate(1.1)}.ap:not(.mine) .rm-in>canvas:first-child{filter:brightness(.66) saturate(.7) hue-rotate(12deg)}.rm-in .z-shd{z-index:1}.rm-c{filter:none}
@@ -17,7 +17,7 @@
 .ap .yg6{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:8px;padding-right:14px;color:#fff;background:linear-gradient(#ffffff30 0 3px,#0000 3px calc(100% - 5px),#0005 0),#6a4a9a;box-shadow:0 0 0 2px var(--c-ink)}.yg6 i{height:78px;background:50%/128px;image-rendering:pixelated;box-shadow:2px 0 0 var(--c-ink)}.yg6 b{display:block;font:28px/1 var(--f-title)}.yg6 em{font:20px/1 var(--f-body);color:#ecdcff}.yg6 u{padding:7px 16px 11px;font:26px/1 var(--f-title);text-decoration:none;color:#2a1405;background:linear-gradient(#fff3b0 0 3px,#f0c050 3px calc(100% - 4px),#a8741c 0);box-shadow:0 0 0 2px var(--c-ink)}
 .ap-gym .ap-pl{padding:12px 10px;margin:0 -2px;background:#0b071088;box-shadow:0 0 0 2px var(--c-ink)}
 /* inside a tool you are still standing in the place */
-@layer override{html:has(.rmt[data-v]) body{background:var(--gr) 50% 0/400px auto,#1a1220!important}}
+@layer override{}
 /* ---------- the workout itself ---------- */
 @layer override{
 #g-live{background:repeating-linear-gradient(#26262e 0 46px,#1a1a20 46px 48px)!important;font-family:var(--f-body)!important;color:#fff!important}#g-live *{border-radius:0!important;letter-spacing:0!important;text-transform:none!important}

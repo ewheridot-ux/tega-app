@@ -234,7 +234,7 @@ const PLACES=[['Today','home day habits top 3 check in',"go('today')",1],['Week 
   ['Circle','friends people hangouts social',"go('social')",1],['Learning','learn lessons courses daily 10 review',"go('learn')",1],
   ['Character','avatar level stats',"charGo('overview')",1],['Look','avatar outfit evolve style',"charGo('look')"],['Arena','bosses villains fight',"go('arena')",1],['Map','world city areas kingdom',"go('map')",1],['Market','shop gold rewards',"go('market')",1],['Hall','trophies titles cards',"go('hall')",1],
   ['Shop','gold spend',"shopOpen()"],['Season','season pass tiers',"seasonOpen()"],
-  ['Settings','preferences app sync backup theme appearance text size',"stMode='settings';setTab='app';go('evolve')",1],['Coach','ask tega claude chat help',"coachOpen()"]];
+  ['Settings','preferences app sync backup theme appearance text size',"stMode='settings';setTab='app';go('evolve')",1]];
 function searchOpen(){ srQ=''; gSheet(`<div class="sr-top"><input class="inp" id="sr-in" placeholder="Search anything…" autocomplete="off" oninput="srQ=this.value;searchRender()"></div><div id="sr-out" class="sr-out"></div>`); const m=document.getElementById('g-sheet'); if (m) m.dataset.k='search'; setTimeout(()=>document.getElementById('sr-in')?.focus(),50); searchRender(); }
 function searchRender(){ const out=document.getElementById('sr-out'); if (!out) return; const q=srQ.trim().toLowerCase(); const pl=L=>L.map(([t,,act])=>`<button class="sr-r sr-pl" onclick="gSheetClose();${act.replace(/"/g,'&quot;')}"><b>${esc(t)}</b><small>›</small></button>`).join('');
   if (q.length<2){ out.innerHTML=`<div class="sr-g">Jump to</div><div class="sr-pls">${pl(PLACES.filter(x=>x[3]))}</div><div class="sub" style="padding:10px 2px">Or type anything.</div>`; return; }

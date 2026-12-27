@@ -3,161 +3,8 @@ const isNative = () => !!(window.claude && window.claude.native);
 const SLEEP = ['<5h','5–6h','6–7h','7–8h','8h+'];
 let ciSleep = null;
 
-/* ---------- 1. Talk to Tega (coach chat) ---------- */
-function coachData(){ const out=[], T=TODAY; const tryp=f=>{ try { const v=f(); if (v) out.push(v); } catch(e){} };
-  tryp(()=>`Today is ${niceLong(T)}. Level ${levelFor(computeXP())}, ${dailyStreak()}-day streak.`);
-  tryp(()=>{ const d=S.days[T]; return `Check-in: ${d&&d.checkin?`done, energy ${d.checkin.feel}/4${d.checkin.sleep!=null?`, slept ${SLEEP[d.checkin.sleep]}`:''}`:'not yet'}. Top 3: ${d?d.top3.filter(t=>t.text.trim()).map(t=>(t.done?'[done] ':'')+t.text).join('; ')||'not set':'not set'}.`; });
-  tryp(()=>`Money: ${ME.agency} owes him ${money0(mOwed(mPipe()))}. Tax buffer holds ${money0(bal('tax'))}. Expected checks: ${S.money.checks.filter(c=>!c.got).slice(0,3).map(c=>`${money0(c.amt)} on ${c.d}`).join(', ')||'none'}.`);
-  tryp(()=>{ const up=mAll().filter(e=>e.start>=T&&!['cancelled','released','declined','nobook'].includes(e.s)).sort((a,b)=>a.start.localeCompare(b.start)).slice(0,5); return `Bookings ahead: ${up.map(e=>`${e.t} for ${e.c} on ${e.start}${e.loc?' in '+e.loc:''}`).join('; ')||'none'}.`; });
-  tryp(()=>`Deadlines in the next 2 weeks: ${dlAll().filter(x=>!x.done&&x.d<=addDays(T,14)).slice(0,6).map(x=>`${x.text} (${x.d})`).join('; ')||'none'}.`);
-  tryp(()=>S.gym&&S.gym.setup&&S.gym.setup.done?`Gym: ${gWeekCount()}/${G_().setup.days} workouts this week, goal ${GGOAL[G_().setup.goal].n}. Last workout: ${(G_().sessions.slice(-1)[0]||{}).name||'none yet'}.`:'');
-  tryp(()=>{ const D=ensureDatum(); return `Datum (grillz): pieces ${D.prototypes.map(p=>`${p.id} ${p.name} (${p.status})`).join(', ')||'none'}; open orders ${D.orders.filter(o=>!['delivered','closed'].includes(o.status)).length}.`; });
-  tryp(()=>`Posts this week: ${weekRecap(THIS_WEEK).posts} of 2.`);
-  tryp(()=>`Key results: ${allKRs().filter(k=>k.target).slice(0,10).map(k=>`${k.text.replace(/\s*\([^)]*\)/,'')} ${k.current||0}/${k.target}`).join('; ')}.`);
-  tryp(()=>S.travel&&S.travel.on?`Travel mode is on${S.travel.city?' in '+S.travel.city:''}.`:'');
-  return out.join('\n'); }
-let coachBusy=false;
-function C_(){ return (S.coach ||= {msgs:[]}); }
-/* b330: the coach knows where you are — it opens with suggestions for the page you were on and tells the model which page/tab it is */
-const PAGE_NAME={today:'Today',week:'Week',quarter:'Quarterly goals',year:'Yearly goals',vision:'5-year vision',social:'Circle',learn:'Learning',model:'Modeling',content:'Content',datum:'Datum',gym:'Gym',money:'Money',evolve:'Character',city:'City',bosses:'Bosses'};
-const PAGE_SUGG={money:['How much can I spend this week?','How much should go to taxes from my next check?'],model:['When is my next shoot?','Who still owes me money?'],learn:['What should I learn today?','Quiz me on what I learned last'],
-  gym:['What should I train today?','How has my training been this month?'],content:['Give me 3 post ideas for this week','What did my best post have in common?'],datum:['What’s my next step at the bench?','How do I price my next order?'],
-  social:['Who haven’t I seen in a while?','Plan a hangout for this weekend'],quarter:['Am I on track this season?','Which goal is furthest behind?'],week:['Plan my week','What should my one thing be?'],evolve:['What should I spend skill points on?','Which area is weakest?']};
-let coachFrom=null;
-function coachWhere(){ const f=coachFrom; if (!f||!PAGE_NAME[f.v]) return ''; return `He opened you from the ${PAGE_NAME[f.v]} page${f.tab?` (${f.tab} tab)`:''} — start from that if his question is vague.`; }
-function coachOpen(){ if (!document.getElementById('g-sheet')||!document.querySelector('#g-sheet .co-list')) { let tab=''; try { const I=swInfo(); if (I) tab=I.B[I.i].textContent.trim().replace(/\s+\d+$/,'').slice(0,20); } catch(e){} coachFrom={v:view, tab:tab&&tab!==(PAGE_NAME[view]||'')?tab:''}; }
-  gSheet(coachHTML()); const s=document.querySelector('#g-sheet .g-sheet'); if (s) s.classList.add('co-sheet'); setTimeout(()=>{ const l=document.getElementById('co-list'); if(l) l.scrollTop=l.scrollHeight; },30); }
-function coachHTML(){ const M=C_().msgs.slice(-30), here=coachFrom&&PAGE_SUGG[coachFrom.v]||[], sugg=[...here,...['How much spending money do I have left?','When is my next shoot?','Add a quest: edit Datum photos','Add a learning goal for this season','Something in the app is broken'].filter(x=>!here.includes(x))].slice(0,5);
-  return `<div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${pfpMini(stageOf(levelFor(computeXP())))}<div style="min-width:0"><h2 class="g-sh-t" style="margin:0">Talk to Tega</h2><small class="sub">Sees your whole app${coachFrom&&PAGE_NAME[coachFrom.v]?` · you’re on ${esc(PAGE_NAME[coachFrom.v])}${coachFrom.tab?' · '+esc(coachFrom.tab):''}`:' · can change it for you'}</small></div></div>
-  <div class="co-list" id="co-list">${M.length?M.map((m,ix)=>{ const mi=C_().msgs.length-M.length+ix; return `<div class="co-m ${m.r}">${esc(m.t).replace(/\n/g,'<br>')}${m.acts&&m.acts.length?`<div class="co-acts ${m.undone?'undone':''}">${m.acts.map(x=>`<span>✓ ${esc(x)}</span>`).join('')}${m.undo&&!m.undone&&agUndo&&agUndo.i===mi?`<button onclick="agUndoRun()">↩︎ Undo</button>`:''}${m.undone?'<small>undone</small>':''}</div>`:''}${m.pend&&m.pend.length?`<div class="co-pend">${m.pend.map((p,pi)=>`<button class="${p.go?'':'danger'}" onclick="agConfirm(${mi},${pi})">${esc(p.label)}</button>`).join('')}</div>`:''}</div>`; }).join(''):`<div class="co-sugg">${sugg.map(s=>`<button onclick="coachSend(${JSON.stringify(s).replace(/"/g,'&quot;')})">${s}</button>`).join('')}</div>`}${coachBusy?'<div class="co-m a co-typing"><i></i><i></i><i></i></div>':''}</div>
-  <form class="co-f" onsubmit="event.preventDefault();coachSend(document.getElementById('co-in').value)"><input id="co-in" class="inp" placeholder="Ask anything…" autocomplete="off" enterkeyhint="send"><button class="btn" aria-label="Send">↑</button></form>
-  ${M.length?`<button class="co-clear" onclick="C_().msgs=[];commit({skipXp:true});coachOpen()">Clear chat</button>`:''}`; }
-/* ===================== Tega the agent (b254): reads your whole app and makes changes for you ===================== */
-const AG_LV={quarter:'q',year:'y'};
-function agPeriod(level,period){ return level==='year' ? (/^\d{4}$/.test(period||'')?period:THIS_Y) : (/^\d{4}-Q[1-4]$/.test(period||'')?period:THIS_Q); }
-function agStore(level,period,make){ const k=agPeriod(level,period); if (level==='year'){ if(!S.years[k]&&make) S.years[k]={objectives:[]}; return S.years[k]; } if(!S.quarters[k]&&make) S.quarters[k]={objectives:[],review:{}}; return S.quarters[k]; }
-function agGoals(){ const L=[], kr=k=>`      · [kr ${k.id}] ${k.text} ${k.target===1?(krHit(k)?'(done)':'(not done)'):`${k.current||0}/${k.target}${k.unit==='$'?' $':''}`}${k.due?' due '+k.due:''}`;
-  const per=(lab,st)=>{ if(!st||!st.objectives?.length){ L.push(`${lab}: none yet`); return; } L.push(`${lab}:`); for (const o of st.objectives){ L.push(`  - [obj ${o.id}] (${o.track}) ${o.title} — ${Math.round(objPct(o)*100)}%`); for (const k of o.krs||[]) L.push(kr(k)); } };
-  per(`Season ${THIS_Q}`, S.quarters[THIS_Q]); if (S.quarters[qShift(THIS_Q,1)]) per(`Season ${qShift(THIS_Q,1)}`, S.quarters[qShift(THIS_Q,1)]);
-  per(`Year ${THIS_Y}`, S.years[THIS_Y]); if (S.years[String(+THIS_Y+1)]) per(`Year ${+THIS_Y+1}`, S.years[String(+THIS_Y+1)]);
-  const W=week(THIS_WEEK); L.push(`This week's goals (${THIS_WEEK}): ${weekInits(THIS_WEEK).map(i=>`[wk ${i.id}] ${i.text}${W.inits?.[i.id]?' (done)':''}`).join('; ')||'none'}`);
-  L.push(`5-year milestones: ${(S.vision?.milestones||[]).map(m=>`[ms ${m.id}] ${m.year} ${m.text}${m.done?' (done)':''}`).join('; ')||'none'}`);
-  return L.join('\n'); }
-function agMoney(){ const L=[]; const T=t=>{ try { const v=t(); if (v) L.push(v); } catch(e){} };
-  T(()=>{ const F=flexNow(); return F?`Spending money this pay period: ${money0(Math.max(0,F.left))} left of ${money0(F.earned)} (spent ${money0(F.spent)}), ${F.daysLeft} days until ${F.end}. Groceries: ${money0(F.grocSpent)} of ${money0(F.grocBudget)}.`:''; });
-  T(()=>{ const Lf=leftover(); return Lf?`Safe to move to cards right now: ${money0(Lf.safe)}; bills still due before next check ${money0(Lf.due.amt)}.`:''; });
-  T(()=>{ const nx=S.money.checks.filter(c=>!c.got).sort((a,b)=>a.d.localeCompare(b.d))[0]; return nx?`Next paycheck expected ${nx.d}${nx.amt?` · about ${money0(nx.amt)} (estimate until it lands)`:''}.`:'No paycheck scheduled yet.'; });
-  T(()=>{ const last=S.money.checks.filter(c=>c.got).sort((a,b)=>(b.gotOn||b.d).localeCompare(a.gotOn||a.d))[0]; return last?`Last check: ${money0(last.amt)} on ${last.gotOn||last.d}.`:''; });
-  T(()=>{ const F=FI_(), A=fiActual(), M=fiThisMonth(); return `Financial independence plan (Mom's roadmap, $1.5M today's $ by 55): portfolio ${money0(A.v)} vs plan ${money0(fiPlanAt(TODAY.slice(0,7)))}; this month invested ${money0(M.got)} of ${money0(M.need)}; at this plan he reaches ${money0(fiAt55().today)} (today's $) at 55. Not financial advice — suggest a CPA for account choices.`; });
-  T(()=>{ const R=sbRows(); return R.length?`On schedule (real accounts vs plan): ${R.map(r=>`${r.n} ${money0(r.v)} vs plan ${money0(r.plan)} → ${r.st==='on'?'on track':r.st+' '+money0(Math.abs(r.diff))}`).join('; ')}.`:''; });
-  T(()=>{ const L=subsList(); return L.length?`Subscriptions & recurring bills (${money0(L.reduce((a,x)=>a+x.mo,0))}/mo): ${L.slice(0,15).map(x=>`${x.name} ${money0(x.amt)} ${x.cad}`).join('; ')}.`:''; });
-  T(()=>{ const O=oneComing(); return O?`${ME.agency} owes ${money0(O.owed)}; ${money0(O.booked)} more booked; hold ${money0(O.tax)} of that for tax.`:''; });
-  return L.join('\n'); }
-function agSchedule(){ try { return agendaFor(TODAY, addDays(TODAY,30)).map(x=>`${x.d} ${x.tag}: ${x.text}`).slice(0,45).join('\n')||'nothing scheduled'; } catch(e){ return ''; } }
-function agCtx(){ return `TODAY ${TODAY} (${niceLong(TODAY)}). Week ${THIS_WEEK}. Season ${THIS_Q}.\n\n${coachData()}\n\nMONEY\n${agMoney()}\n\nSCHEDULE (next 30 days)\n${agSchedule()}\n\nGOALS (ids in brackets)\n${agGoals()}\n\nOPEN QUESTS: ${(S.quests||[]).filter(q=>!q.done).map(q=>`[q ${q.id}] ${q.text} (${q.size}${q.track?' · '+q.track:''})`).slice(0,25).join('; ')||'none'}\nWISHLIST (Money): ${(()=>{ try { return wishL().map(w=>`[w ${w.id}] ${w.name} ${money0(+w.price||0)}${w.need?' need':' want'}${w.where?' · at '+w.where:''}${w.target?' · target':''}${w.claimed?' · claimed':` · saved ${money0(wishSaved(w))}`}`).slice(0,30).join('; ')||'empty'; } catch(e){ return 'empty'; } })()}
-TODAY'S TOP 3: ${ensureDay(TODAY).top3.map((t,i)=>`#${i} ${t.text||'(empty)'}${t.done?' (done)':''}`).join('; ')}\nTRACKS (categories): ${TRACKS.map(t=>`${t.key}=${t.name}`).join(', ')}\nPAGES: ${VIEWS.join(', ')}`; }
-const AG_DESTRUCT=new Set(['delete_objective','delete_kr','delete_weekly_goal','delete_quest','delete_wish']);
-let agUndo=null;
-function agSnap(){ return JSON.stringify({quarters:S.quarters, years:S.years, weeks:S.weeks, weeklyTemplate:S.weeklyTemplate, quests:S.quests, wish:S.money.wish||[], dl:S.dl||[], vision:S.vision, days:Object.fromEntries([TODAY,addDays(TODAY,1)].filter(k=>S.days[k]).map(k=>[k,S.days[k]]))}); }
-function agUndoRun(){ if (!agUndo) return; const o=JSON.parse(agUndo.snap); Object.assign(S,{quarters:o.quarters, years:o.years, weeks:o.weeks, weeklyTemplate:o.weeklyTemplate, quests:o.quests, dl:o.dl, vision:o.vision}); if (o.wish) S.money.wish=o.wish; for (const [k,v] of Object.entries(o.days)) S.days[k]=v; const m=C_().msgs[agUndo.i]; if (m){ m.undone=1; } agUndo=null; commit({skipXp:true}); toast('↩︎ Undone'); coachOpen(); }
-// one action from Tega → a real change in the app; returns a short line for the chat
-function agDo(a){ const A=a.args||a, t=a.tool||a.type;
-  const findObj=()=>{ const st=agStore(A.level||'quarter',A.period); const o=st?.objectives.find(o=>o.id===A.objective_id||o.id===A.id); return [st,o]; };
-  const findKr=()=>{ for (const st of [...Object.values(S.quarters),...Object.values(S.years)]) for (const o of st.objectives||[]) { const k=(o.krs||[]).find(k=>k.id===A.id||k.id===A.kr_id); if (k) return [o,k]; } return []; };
-  const mkKr=k=>({id:uid(), text:String(k.text||'').slice(0,90), target:Math.max(1,+k.target||1), current:Math.max(0,+k.current||0), unit:k.unit==='$'?'$':'', due:/^\d{4}-\d{2}-\d{2}$/.test(k.due||'')?k.due:''});
-  switch(t){
-    case 'add_objective': { const st=agStore(A.level||'quarter',A.period,true), tr=TRACKS.some(x=>x.key===A.track)?A.track:'personal'; const o={id:uid(), track:tr, title:String(A.title||'').slice(0,90), why:String(A.why||'').slice(0,200), done:String(A.done||'').slice(0,200), krs:(A.krs||[]).slice(0,7).map(mkKr).filter(k=>k.text)}; st.objectives.push(o); return `Added ${tIcon(tr)} “${o.title}” to ${agPeriod(A.level||'quarter',A.period)}${o.krs.length?` with ${o.krs.length} key result${o.krs.length>1?'s':''}`:''}`; }
-    case 'edit_objective': { const [st,o]=findObj(); if(!o) return null; for (const f of ['title','why','done','track']) if (A[f]!=null&&A[f]!=='') o[f]=String(A[f]).slice(0,200); return `Updated “${o.title}”`; }
-    case 'delete_objective': { const [st,o]=findObj(); if(!o) return null; (st.archive ||= []).push({at:TODAY, objectives:[o]}); st.objectives=st.objectives.filter(x=>x!==o); return `Removed “${o.title}” (kept in the archive)`; }
-    case 'add_kr': { const [st,o]=findObj(); if(!o) return null; const k=mkKr(A); o.krs.push(k); return `Added key result “${k.text}”`; }
-    case 'update_kr': { const [o,k]=findKr(); if(!k) return null; if (A.text) k.text=String(A.text).slice(0,90); if (A.target!=null) k.target=Math.max(1,+A.target||1); if (A.due!=null) k.due=A.due; if (A.current!=null){ k.current=Math.max(0,+A.current||0); if (k.src) k.base=k.current-(+k.srcN||0); } return `Updated “${k.text}”`; }
-    case 'delete_kr': { const [o,k]=findKr(); if(!k) return null; o.krs=o.krs.filter(x=>x!==k); return `Removed key result “${k.text}”`; }
-    case 'add_weekly_goal': { const w=A.week||THIS_WEEK, it={id:uid(), track:TRACKS.some(x=>x.key===A.track)?A.track:'personal', text:String(A.text||'').slice(0,90)}; ensureWeek(w).extra.push(it); return `Added weekly goal “${it.text}”`; }
-    case 'delete_weekly_goal': { const W=ensureWeek(A.week||THIS_WEEK), n=W.extra.length; W.extra=W.extra.filter(i=>i.id!==A.id); return W.extra.length<n?'Removed that weekly goal':null; }
-    case 'set_top3': { const d=ensureDay(/^\d{4}-\d{2}-\d{2}$/.test(A.date||'')?A.date:TODAY), items=(A.items||[]).map(x=>String(x).slice(0,80)).filter(Boolean); let put=0; for (const x of items){ const slot=A.replace?d.top3[put]:d.top3.find(t=>!t.text.trim()); if (!slot) break; slot.text=x; slot.done=false; put++; } return put?`Top 3: ${items.slice(0,put).join(' · ')}`:'Top 3 is already full — say “replace” to swap them'; }
-    case 'add_quest': { let sz=['S','M','B'].includes(A.size)?A.size:'S'; if (sz==='B' && (activeBoss()||!A.defn)) sz='M'; S.quests.push({id:uid(), text:String(A.text||'').slice(0,90), size:sz, track:TRACKS.some(x=>x.key===A.track)?A.track:'', defn:sz==='B'?String(A.defn).slice(0,160):'', created:TODAY, done:''}); return `${QSIZE[sz].icon} Quest added: ${A.text}`; }
-    /* b336: edit / delete quests (done quests keep their size and can't be deleted, so XP never drops) */
-    case 'edit_quest': { const q=(S.quests||[]).find(q=>q.id===A.id); if (!q) return null; if (A.text) q.text=String(A.text).slice(0,90); if (A.track!=null && (A.track===''||TRACKS.some(x=>x.key===A.track))) q.track=A.track; if (!q.done && ['S','M'].includes(A.size)) q.size=A.size; if (!q.done && A.size==='B' && !activeBoss() && (A.defn||q.defn)){ q.size='B'; q.defn=String(A.defn||q.defn).slice(0,160); } else if (A.defn!=null && q.size==='B') q.defn=String(A.defn).slice(0,160); return `✏️ Quest updated: ${q.text}`; }
-    case 'delete_quest': { const q=(S.quests||[]).find(q=>q.id===A.id&&!q.done); if (!q) return null; S.quests=S.quests.filter(x=>x!==q); return `🗑️ Quest removed: ${q.text}`; }
-    /* b336: the Money wishlist */
-    case 'add_wish': { const n=String(A.name||A.text||'').trim().slice(0,80), p=Math.round((parseFloat(String(A.price||'').replace(/[^0-9.]/g,''))||0)*100)/100; if (!n || !(p>0)) return null; const L=wishL(); L.push({id:uid(), name:n, price:p, need:!!A.need, d:TODAY, saved:[], where:String(A.where||'').slice(0,60), link:/^https:\/\//.test(A.link||'')?String(A.link).slice(0,300):''}); if (!L.some(w=>w.target&&!w.claimed)) L[L.length-1].target=true; const [rn,,ri]=wishRar(p); return `${ri} Wishlist: ${n} · ${money0(p)} (${rn})`; }
-    case 'edit_wish': { const w=wishL().find(w=>w.id===A.id); if (!w || w.claimed) return null; if (A.name) w.name=String(A.name).slice(0,80); const p=parseFloat(String(A.price??'').replace(/[^0-9.]/g,'')); if (p>0) w.price=Math.round(p*100)/100; if (A.need!=null) w.need=!!A.need; if (A.where!=null) w.where=String(A.where).slice(0,60); if (/^https:\/\//.test(A.link||'')) w.link=String(A.link).slice(0,300); if (A.target) for (const z of wishL()) z.target = z===w; return `✏️ Wishlist: ${w.name} · ${money0(w.price)}`; }
-    case 'delete_wish': { const w=wishL().find(w=>w.id===A.id&&!w.claimed); if (!w) return null; S.money.wish=wishL().filter(x=>x!==w); if (w.target){ const nx=wishL().find(z=>!z.claimed); if (nx) nx.target=true; } return `🗑️ Removed from wishlist: ${w.name}`; }
-    case 'complete_quest': { const q=(S.quests||[]).find(q=>q.id===A.id&&!q.done); if (!q) return null; questDone(q.id); return `${QSIZE[q.size]?.icon||'✓'} Quest done: ${q.text}`; }
-    case 'complete_top3': { const d=ensureDay(TODAY), i=Number.isInteger(+A.index)?+A.index:d.top3.findIndex(t=>t.text&&A.text&&t.text.toLowerCase().includes(String(A.text).toLowerCase())); const t=d.top3[i]; if (!t||!t.text||t.done) return null; t.done=true; return `✓ Top 3 done: ${t.text}`; }
-    case 'complete_weekly_goal': { const w=A.week||THIS_WEEK, W=ensureWeek(w), it=weekInits(w).find(i=>i.id===A.id); if (!it) return null; (W.inits ||= {})[it.id]=true; return `✓ Weekly goal done: ${it.text}`; }
-    case 'add_hangout': { if (!/^\d{4}-\d{2}-\d{2}$/.test(A.date||'')||!A.name) return null; const C=(S.circle ||= {ev:[],people:[]}); C.ev.push({id:'A'+uid(), d:A.date, name:String(A.name).slice(0,80), where:[A.where,A.who].filter(Boolean).join(' · ').slice(0,100), src:'via Tega'}); for (const p of String(A.who||'').split(',').map(x=>x.trim()).filter(Boolean)) socSeen(p, A.date); return `Hangout ${nice(A.date)}: ${A.name}`; }
-    case 'add_deadline': { if (!/^\d{4}-\d{2}-\d{2}$/.test(A.date||'')) return null; (S.dl ||= []).push({id:uid(), d:A.date, text:String(A.text||'').slice(0,90), type:A.kind||'other', done:''}); return `Deadline ${nice(A.date)}: ${A.text}`; }
-    case 'add_milestone': { (S.vision.milestones ||= []).push({id:uid(), year:String(A.year||+THIS_Y+1), track:A.track||'personal', text:String(A.text||'').slice(0,140), done:false}); return `5-year milestone added: ${A.year} ${A.text}`; }
-    case 'report_problem': { (S.fixes ||= []).push({id:uid(), at:new Date().toISOString(), text:String(A.text||'').slice(0,6000), build:BUILD, view}); return `Logged for Claude: “${String(A.text||'').slice(0,60)}”`; }
-  } return null; }
-/* b336: Tega can search the web on the phone app (the cloud function runs Claude with web search); the web copy can't */
-/* b336: what Ask Tega costs this month (tokens + web searches, estimated from the usage the cloud function returns); search turns itself off at your cap */
-/* b341: price by the model that answered (the cloud function says which); unknown models fall back to the dearest Sonnet rate so the meter never under-counts */
-const AI_RATES = [[/sonnet-5/,2,10],[/haiku-5/,.10,.50],[/haiku-4/,1,5],[/opus-5-5/,4,20],[/opus/,5,25],[/sonnet/,3,15]];
-const aiRate = m => { const r=AI_RATES.find(([re])=>re.test(String(m||''))) || [0,3,15]; return { in:r[1]/1e6, out:r[2]/1e6, search:0.01 }; };
-function aiUse(){ const m=TODAY.slice(0,7), u=(S.aiUse ||= {cap:5}); if (u.m!==m){ if (u.m) (u.hist ||= {})[u.m]={searches:u.searches||0, cost:u.cost||0}; Object.assign(u,{m, searches:0, cost:0, msgs:0}); } return u; }
-function aiTrack(us){ if (!us) return; const u=aiUse(); u.msgs=(u.msgs||0)+1; u.searches+=+us.searches||0; const R=aiRate(us.model); u.cost=Math.round((u.cost+(+us.searches||0)*R.search+(+us.in||0)*R.in+(+us.out||0)*R.out)*10000)/10000; }
-const agWebOn = () => !!(window.claude && window.claude.native);
-const agWeb = () => agWebOn() && aiUse().cost < (+aiUse().cap||0);
-function aiCapSet(v){ const n=Math.max(0, Math.round((parseFloat(String(v).replace(/[^0-9.]/g,''))||0)*100)/100); aiUse().cap=n; commit({skipXp:true}); toast(n?`Search stops at ${money0(n)} a month`:'Web search off'); }
+/* Dec 26: Ask Tega and Plan with Tega are gone (the user's call) */
 function sfxCard(){ const on=SFX.on(); return `<div class="card sec"><div class="hdr"><h2>🔊 Sounds</h2></div><button class="check ${on?'on':''}" onclick="SFX.set(!SFX.on());render()"><div class="box">${on?'✓':''}</div><div class="txt">Game sounds for XP, coins, boss hits and level-ups<span class="sub"> · the silent switch mutes them</span></div></button></div>`; }
-function aiCard(){ if (!agWebOn()) return ''; const u=aiUse(), cap=+u.cap||0, on=u.cost<cap;
-  return `<div class="card sec"><div class="hdr"><h2>🔎 Ask Tega · this month</h2><span class="sub" style="color:${on?'#2fbf71':'#ff6b6b'}">${on?'web search on':'search paused till next month'}</span></div>
-  <div class="row between"><span class="sub">${u.msgs||0} messages · ${u.searches||0} searches</span><b class="num">≈$${(+u.cost||0).toFixed(2)}</b></div>
-  <form class="row" style="gap:8px;margin-top:8px" onsubmit="event.preventDefault();aiCapSet(this.c.value)"><span class="sub" style="flex:1">Stop searching at</span><input class="inp" name="c" inputmode="decimal" style="width:90px" value="${cap}"><button class="btn sm">Save</button></form></div>`; }
-async function coachSend(t){ t=String(t||'').trim(); if(!t||coachBusy) return; const C=C_(); C.msgs.push({r:'u',t,at:Date.now()}); coachBusy=true; coachOpen();
-  if (!sampleLib){ C.msgs.push({r:'a',t:'I can’t think right now — no connection. Try again in a bit.'}); coachBusy=false; commit({skipXp:true}); coachOpen(); return; }
-  const hist=C.msgs.slice(-14).map(m=>(m.r==='u'?'Tega: ':'You: ')+m.t+(m.acts?.length?` [you did: ${m.acts.join('; ')}${m.undone?' — he undid it':''}]`:'')).join('\n');
-  const prompt=`You are Tega — the agent living inside Tega.exe, his life-OS app. He's a young fashion model (${ME.client} regular, ${ME.agency}, Chicago + NY), building a grillz business (Datum), posting content, lifting to stay lean, and getting his money in order (32.2% of income goes to the tax buffer). ${coachWhere()} You can SEE everything below and you can CHANGE the app with actions. Talk like a smart, funny friend: direct, casual, short (under 80 words unless he asks for a plan or long text). Use only the real numbers below — never invent amounts or dates; if something isn't in the data, say you don't see it.
-
-WHAT YOU CAN DO (actions):
-- add_objective {level:"quarter"|"year", period?:"2026-Q4"|"2027", track, title, why, done, krs:[{text,target,unit:""|"$",due:"YYYY-MM-DD"|""}]}
-- edit_objective {level, period?, id, title?, why?, done?, track?}
-- delete_objective {level, period?, id}   (destructive)
-- add_kr {level, period?, objective_id, text, target, unit, due}
-- update_kr {id, text?, target?, current?, due?}
-- delete_kr {id}   (destructive)
-- add_weekly_goal {text, track, week?}
-- delete_weekly_goal {id, week?}   (destructive)
-- set_top3 {date?, items:[...], replace?:true}   — ONLY when he explicitly asks you to fill/set his Top 3. If he asks what his priorities are, answer in your reply (2–3 short picks with why, from his deadlines, schedule and goals) and let him write them himself.
-- add_quest {text, size:"S"|"M"|"B", track, defn? (B = boss quest, needs a definition of done)}
-- complete_quest {id}
-- edit_quest {id, text?, size?, track?, defn?}
-- delete_quest {id}   (destructive; open quests only)
-- add_wish {name, price, need?:true|false, where?, link?}   — the Money wishlist ("add X to my wishlist"); if he gave no price, ask for it instead of guessing
-- edit_wish {id, name?, price?, need?, target?:true, where?, link?}
-- delete_wish {id}   (destructive; unclaimed items only)
-- complete_top3 {index (0-2) or text}
-- complete_weekly_goal {id, week?}
-- add_deadline {text, date, kind?}
-- add_hangout {name, date, where?, who?}   — a social plan or night out (Partiful, dinner, party, date); counts toward Social
-- add_milestone {year, track, text}   (5-year plan)
-- report_problem {text}   — when he says something in the app is broken/wrong; write it clearly for the developer (what he did, what happened, what he expected). Then tell him it's on his Fix list (Settings → Fix list for Claude → Copy for Claude) so he can paste it to Claude.
-- go {view}   — a button that opens a page (${VIEWS.join(', ')})
-Rules: When he asks for a change, DO it with actions in this same reply (don't just say "updated"). Call them season/yearly goals, never OKRs or quarterly. For new goals write specific, measurable key results; prefer auto-counted names when they fit (Days on set, Booked ($), Castings attended, Weeks under spending budget, Datum posts, Check-ins, Datum session days, Gym sessions, Journal days, Weekly reviews done, Paid orders, Revenue, Combined followers, Posts published, Weeks with 2 posts). Use the exact ids from the data. Destructive actions are shown to him as a Confirm button, so include them when he asks to replace or remove something. Your reply must describe what you actually did. If he asks for something none of these actions can do, say so in one line, do the closest thing you can, and log it with report_problem as a feature request (what he wanted, what's missing) so it gets built — never pretend it's done.
-
-${agWeb()?`THE INTERNET: you can search the web. Use it whenever an answer depends on the outside world — product picks (skin care, gear, clothes), what something costs right now, where to buy it, reviews, news, places, how-tos. Search, then answer with specifics (names, prices, store) and say prices move. If he wants it, put it in the app in the same reply (add_wish / edit_wish with the price and where, a quest, a deadline). Don't search for things already in his app below.`:(agWebOn()?`THE INTERNET: search is paused — this month's Ask Tega budget (${money0(+aiUse().cap||0)}, set in Settings) is used up. Answer from what you know, say prices may be out of date, and tell him he can raise the cap in Settings.`:`THE INTERNET: not reachable from this copy of the app — answer from what you know and say prices may be out of date; the phone app can search.`)}
-
-HIS APP RIGHT NOW:
-${agCtx()}
-
-CONVERSATION:
-${hist}
-
-Return JSON only: {"reply": string, "actions": [{"tool": string, "args": {...}}]}`;
-  let rep='…', acts=[], pend=[];
-  try { const r=await sampleLib.json(prompt, agWeb()?{web:true}:undefined); try { aiTrack(r&&r._usage); } catch(e){} const o=r&&(r.reply!==undefined?r:r.value||r.data||r.result)||{};
-    rep=String(o.reply||r?.text||'…');
-    const list=(Array.isArray(o.actions)?o.actions:[]).slice(0,25), snap=agSnap();
-    for (const a of list){ const tool=a.tool||a.type; if (tool==='go'){ const v=(a.args||a).view; if (VIEWS.includes(v)) pend.push({go:v, label:`Open ${v}`}); continue; }
-      if (AG_DESTRUCT.has(tool)){ const A=a.args||a, all=[...Object.values(S.quarters),...Object.values(S.years)].flatMap(st=>st.objectives||[]), nm=tool==='delete_objective'?(all.find(o=>o.id===A.id)||{}).title:tool==='delete_kr'?(all.flatMap(o=>o.krs||[]).find(k=>k.id===A.id)||{}).text:tool==='delete_quest'?((S.quests||[]).find(q=>q.id===A.id&&!q.done)||{}).text:tool==='delete_wish'?(wishL().find(w=>w.id===A.id&&!w.claimed)||{}).name:(weekInits(A.week||THIS_WEEK).find(i=>i.id===A.id)||{}).text; if (!nm) continue; pend.push({a, label:`Confirm: remove “${String(nm).slice(0,40)}”`}); continue; }
-      try { const line=agDo(a); if (line) acts.push(line); } catch(e){} }
-    if (acts.length){ agUndo={snap, i:C.msgs.length}; }
-  } catch(e){ rep='Couldn’t reach my brain just now — try again in a sec.'; }
-  C.msgs.push({r:'a', t:rep, at:Date.now(), acts, pend, undo:acts.length>0});
-  { const n0=C.msgs.length; C.msgs=C.msgs.slice(-60); if (agUndo) agUndo.i-=n0-C.msgs.length; } coachBusy=false; commit({skipXp:true}); if (acts.length) toast(`✓ Tega did ${acts.length} thing${acts.length>1?'s':''}`); if (document.getElementById('co-list')) coachOpen(); }
-function agConfirm(mi, pi){ const m=C_().msgs[mi], p=m&&m.pend&&m.pend[pi]; if (!p) return; if (p.go){ gSheetClose(); go(p.go); return; } const snap=agSnap(); const line=agDo(p.a); m.pend.splice(pi,1); if (line){ (m.acts ||= []).push(line); agUndo={snap, i:mi}; m.undo=true; m.undone=0; } commit({skipXp:true}); coachOpen(); }
 
 /* ---------- 2. Comp card (Modeling → Card) ---------- */
 const MEAS_KEYS=[['height','Height'],['chest','Chest'],['waist','Waist'],['hips','Hips'],['inseam','Inseam'],['suit','Suit'],['shoe','Shoe'],['hair','Hair'],['eyes','Eyes']];
@@ -234,7 +81,7 @@ function capWin(t){ t=String(t||'').trim(); if(!t) return; S.wins.push({id:uid()
 function capIdea(t){ t=String(t||'').trim(); if(!t) return; (S.ideas ||= []).push({id:uid(), text:t.slice(0,140), d:TODAY, done:''}); gSheetClose(); commit({skipXp:true}); toast('💡 Idea saved'); }
 window.tegaDeepLink = function(url){ try { const u=new URL(url), what=(u.host||u.pathname.replace(/^\/+/,'')).toLowerCase(), q=u.searchParams.get('text')||'';
   if (what==='win') return q?capWin(q):capOpen(); if (what==='idea') return q?capIdea(q):capOpen();
-  if (what==='add'||what==='text') return rdOpen(q, !!q); if (what==='coach') return coachOpen(); if (what==='receipt') return receiptOpen(); if (what==='gym'){ go('gym'); return; }
+  if (what==='add'||what==='text') return rdOpen(q, !!q); if (what==='receipt') return receiptOpen(); if (what==='gym'){ go('gym'); return; }
   if (what==='start'){ go('today'); setTimeout(()=>{ try { const d=S.days[TODAY]; if (!d||!d.checkin) openCheckin(); } catch(e){} },300); return; }
   if (what==='post'){ go('content'); setTimeout(()=>openLog('post'),300); return; }
   if (what==='workout'){ gTab='workout'; go('gym'); const resume=u.searchParams.get('resume'); setTimeout(()=>{ try { const live=!!G_().live; if (live||!resume) gStart(); else gLA('end'); } catch(e){} },400); return; }
@@ -242,7 +89,7 @@ window.tegaDeepLink = function(url){ try { const u=new URL(url), what=(u.host||u
   if (what==='open'){ const p=(u.searchParams.get('page')||'today'); if (p.includes('/')){ const [v,t]=p.split('/'); if (v==='money') moneyTab=t; if (v==='gym') gTab=t; if (v==='model') mTab=t; go(v); } else go(p); return; }
   if (what==='bench'){ const act=ensureDatum().prototypes.filter(p=>!['complete','failed'].includes(p.status)); if (act.length===1) benchStart(act[0].id); dView='bench'; go('datum'); return; }
   capOpen(); } catch(e){ capOpen(); } };
-window.addEventListener('hashchange', ()=>{ const h=location.hash.slice(1); if (['capture','coach','receipt'].includes(h)){ ({capture:capOpen,coach:coachOpen,receipt:receiptOpen})[h](); } });
+window.addEventListener('hashchange', ()=>{ const h=location.hash.slice(1); if (['capture','receipt'].includes(h)){ ({capture:capOpen,receipt:receiptOpen})[h](); } });
 
 /* ---------- 5. Travel mode ---------- */
 function T_(){ return (S.travel ||= {on:false, city:'', pause:['datum','guitar']}); }

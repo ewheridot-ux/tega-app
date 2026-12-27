@@ -310,7 +310,7 @@ function nextCheckFold(P){ const nx=P.rows[0]; if (!nx) return `<details class="
     <details class="pc-edit"><summary>Change expected date</summary><div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><input class="inp" type="date" value="${nx.d}" style="width:auto" onchange="setCheckDate('${nx.id}',this.value)" aria-label="Expected date"><button class="btn sm" id="landed-${nx.id}" onclick="verifyLanded('${nx.id}')">Check bank</button>${unverifiedId===nx.id?`<button class="btn ghost sm" onclick="markGot('${nx.id}',true)">Mark landed</button>`:''}</div></details></details>`; }
 function moneyLinks(){ const B=cardBosses(), live=B.filter(b=>!b.dead), hp=live.reduce((a,b)=>a+b.hp,0), s=S.money.s, end=addDays(TODAY,14);
   const due=[...BILLS,...CARDS].filter(b=>{ const paid=billPaidThisCycle(b), d=billDueThisMonth(b.day); return !paid && d<=end; }).reduce((a,b)=>a+(+s[b.key]||0),0);
-  return `<div class="ml-row sec"><button class="ml" onclick="go('bosses')"><span>⚔️</span><b>${live.length?money0(hp)+' HP':'cards slain'}</b><small>card bosses</small></button><button class="ml" onclick="setMoneyTab('accounts');setTimeout(()=>document.getElementById('billsAll')?.scrollIntoView({behavior:'smooth'}),60)"><span>🧾</span><b class="num">${money0(due)}</b><small>due in 14d</small></button><button class="ml" onclick="dFold.acc_goals=true;setMoneyTab('accounts');setTimeout(()=>document.getElementById('goalsAll')?.scrollIntoView({behavior:'smooth'}),60)"><span>🎯</span><b>Goals</b><small>EF · ${ME.broker}</small></button></div>`; }
+  return ''; }
 
 /* b235: cloud history — the database keeps a copy of your state every ~2h for 30 days (and every overwrite it refused). Restore any of them. */
 let _hist=null, _histBusy=false;

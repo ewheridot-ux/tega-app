@@ -66,6 +66,10 @@
    "anchor": "/* ===================== b461: the seven places and the workout, on real ground ===================== */"
   },
   {
+   "file": "css/94-home.css",
+   "anchor": "/* ===================== b465: top bar, signs, Arena, Market, relics, the plus, morning and night ===================== */"
+  },
+  {
    "file": "body.html",
    "anchor": "</style>\n"
   },
@@ -412,6 +416,10 @@
   {
    "file": "js/375-level.js",
    "anchor": "/* ===================== b461: there is one you. The old portrait (and its rings, backgrounds and evolutions) is go"
+  },
+  {
+   "file": "js/376-home.js",
+   "anchor": "/* ===================== b465: the last of the old lettering goes. One top bar, one kind of sign, and Arena, M"
   },
   {
    "file": "js/360-boot.js",
