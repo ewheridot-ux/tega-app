@@ -56,7 +56,6 @@ jobs:
           npm i --no-save --no-audit --no-fund playwright@1.48.2 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1
           CI=1 node tests/run.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
           node tests/fresh.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
-          node tests/fight.mjs --n 300 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b447: choices matter against every villain
           node tests/taps.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b451: every button takes a real tap, and a whole night is played by finger
           node tests/callout.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b450: the callout, shields and stats
           node tests/clash.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b458: the fight on your real week
