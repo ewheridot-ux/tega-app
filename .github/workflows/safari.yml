@@ -10,8 +10,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm install --no-audit --no-fund >/dev/null 2>&1; npm i --no-save --no-audit --no-fund playwright@1.48.2 && npx playwright install webkit
-      - run: PW_ENGINE=webkit node tests/firstopen.mjs --shots shots
+      - run: npm install --no-audit --no-fund >/dev/null 2>&1; npm i --no-save --no-audit --no-fund playwright@1.48.2 && npx playwright install webkit chromium
+      - name: The iPhone build's own checks, all of them, none hiding the next
+        run: |
+          bad=0; t(){ echo "== $*"; node tests/"$@" > /tmp/o.txt 2>&1 || { bad=1; echo "FAILED $*"; grep '✗\|Error' /tmp/o.txt; tail -4 /tmp/o.txt; }; }
+          export CI=1; for x in run fresh taps callout clash take mirror trap names overlap rules ai-cap firstopen; do t $x.mjs; done; t quests.mjs --n 120; t monkey.mjs --n 300; CPU_RATE=2 t perf.mjs
+          exit $bad
+      - if: always()
+        run: PW_ENGINE=webkit node tests/firstopen.mjs --shots shots
       - if: always()
         run: PW_ENGINE=webkit node tests/mirror.mjs
       - if: always()
