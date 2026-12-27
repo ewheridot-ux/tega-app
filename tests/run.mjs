@@ -1476,7 +1476,7 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   ok('b391: villain patterns — fight (under its name, b396) + line, Sunday pick, not on Week', Object.entries(vp).every(([k,v]) => k === 'k' || v), JSON.stringify(vp)); }
 // b468: LEVEL opens the level road (its own checks are in tests/road.mjs)
 { const lr = await page.evaluate(async () => { const r = {}; go('today'); await new Promise(z => setTimeout(z, 100)); document.querySelector('.pills.hud4 .lv').click(); await new Promise(z => setTimeout(z, 200));
-  const m = document.getElementById('rd6'); r.open = !!m && getComputedStyle(m).position === 'fixed'; r.me = !!m.querySelector('.rd6-r.me'); m.querySelector('.rd6-x').click(); r.closed = !document.getElementById('rd6'); return r; });
+  const m = document.getElementById('rd6'); r.open = !!m && getComputedStyle(m).position === 'fixed'; r.me = !!m.querySelector('.rr-m'); m.querySelector('.rr-x').click(); r.closed = !document.getElementById('rd6'); return r; });
   ok('b468: the level road opens, shows where you are, closes', Object.values(lr).every(Boolean), JSON.stringify(lr)); }
 // b389: Easier to use — five switches on this phone (bigger text, high contrast, colour-blind shapes, reduce motion, quiet)
 { const ax = await page.evaluate(async () => { const r = {}; view = 'evolve'; stMode = 'settings'; setTab = 'app'; render(); await new Promise(z => setTimeout(z, 100));
