@@ -1,7 +1,7 @@
 name: Safari engine check
 # Plays the app on the iPhone's browser engine with made-up data. Builds no app. Push to the safari-check branch to run it.
 on: { push: { branches: [safari-check] }, workflow_dispatch: {} }
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   safari:
     runs-on: macos-latest
@@ -15,11 +15,13 @@ jobs:
       - if: always()
         run: PW_ENGINE=webkit node tests/mirror.mjs
       - if: always()
-        run: PW_ENGINE=webkit node tests/clash.mjs
+        run: PW_ENGINE=webkit node tests/clash.mjs --shots shots/fight
       - if: always()
         run: PW_ENGINE=webkit node tests/overlap.mjs
       - if: always()
         run: PW_ENGINE=webkit node tests/perf.mjs
       - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: safari-shots, path: shots, retention-days: 7 }
+        name: Pictures (made-up data) to the safari-shots branch
+        run: |
+          mkdir -p /tmp/s && cp -r shots /tmp/s/ && cd /tmp/s && git init -q -b safari-shots && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm shots
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" safari-shots
