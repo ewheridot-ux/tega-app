@@ -59,10 +59,13 @@ jobs:
           node tests/fight.mjs --n 300 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b447: choices matter against every villain
           node tests/taps.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b451: every button takes a real tap, and a whole night is played by finger
           node tests/callout.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b450: the callout, shields and stats
-          node tests/tonight.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b455: Camp keeps its promises
+          node tests/clash.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b458: the fight on your real week
+          node tests/take.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b461: the theme and Today
+          node tests/mirror.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b465: the character creator, by finger
           node tests/trap.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b456: he reads you, and nothing you did is lost by closing the app
           node tests/quests.mjs --n 120 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b452: season powers, side quests, December
-          node tests/champ.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b449: you against last year's you
+          node tests/names.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b461: no borrowed class names
+          node tests/overlap.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b461: no words covering words
           node tests/rules.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b446: one rulebook
           node tests/monkey.mjs --n 300 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b445: random taps, no glitches
           # b443: the App Store flavor must stay buildable, clean of personal data and playable from empty

@@ -25,4 +25,5 @@ function panel(first){ const h=document.createElement('div'); h.id='chz'; const 
   draw(); $('.f').onclick=()=>{ draw(); show(true); }; box.onclick=e=>{ const b=e.target.closest('button'); if (!b) return; const s=b.dataset; if ('x' in s) return show(false);
     if (s.s){ clean(); show(false); try { scrollTo(0,0); (0,eval)(T5[+s.s][1]); } catch(e){} return; } };
 }
+  setTimeout(()=>{ try { lastProg=snapshotProgress(); lastGame=gameSnap(); } catch(e){} document.querySelectorAll('.hp-i').forEach(e=>e.remove()); },0);
 })();

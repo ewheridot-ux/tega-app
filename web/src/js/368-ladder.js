@@ -33,7 +33,7 @@ goalsTabs=function(){ return ldBar(view); };
 function flImg(t,s){ const F=(window.PXC||{}).flames; return F?`<i class="fl-i t${t}" style="--s:${s||64}px;background-image:url(${F})"></i>`:''; }
 function flameOpen(){ const F=flame(), run=vilRun(THIS_WEEK), sl=shieldsLeft(), at=FLAME[F.t][0], p=F.next?Math.max(4,(F.n-at)/(F.next[0]-at)*100):100, D=[...Array(28)].map((_,i)=>addDays(TODAY,i-27)); gSheet(`<div class="fls"><div class="fls-h">${flImg(F.t,128)}<div><b>${F.n}</b><span>day${F.n===1?'':'s'}</span><em>${F.nm}</em></div></div>
     <div class="fls-p"><i><u style="width:${p}%"></u></i><span>${F.next?`${F.next[1]} at ${F.next[0]} days`:'The hottest it gets'}</span></div>
-    <div class="fls-r"><div><b>+${F.t}</b><span>on every hit you land</span></div><div><b>+${2*Math.min(5,run)}</b><span>health, ${run} villain${run===1?'':'s'} beaten in a row</span></div><div><b>${sl}</b><span>shield${sl===1?'':'s'} left</span></div></div>
+    <div class="fls-r"><div><b>+${F.t}</b><span>on every hit you land</span></div>${run?`<div><b>+${2*Math.min(5,run)}</b><span>health, ${run} villain${run===1?'':'s'} beaten in a row</span></div>`:''}<div><b>${sl}</b><span>shield${sl===1?'':'s'} left</span></div></div>
     <div class="fls-d">${D.map(d=>`<i class="${dayActive(d)?'on':(S.shieldUsed||{})[d]?'sh':dayOn(d)?'on':''} ${d===TODAY?'td':''}"></i>`).join('')}</div>
     <p class="help keep note">Do anything real and it grows. Miss a day and it drops one step, never to nothing. A shield holds it.</p>
     ${sl<3?`<button class="btn ghost" style="width:100%;margin-top:10px" onclick="gSheetClose();shopTab='p';go('market')">GET A SHIELD</button>`:''}</div>`); }

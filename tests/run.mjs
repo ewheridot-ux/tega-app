@@ -94,7 +94,7 @@ const gm = await page.evaluate(async () => {
   const xb = computeXP(); commit(); const SB0 = seasonBoss();
   if (!SB0.cards) r.sboss = !!R_().sboss?.[THIS_Q] && computeXP() >= xb + 300;
   else { const auto = !!R_().sboss?.[THIS_Q], deck = seasonDeck(THIS_Q).length; if (SB0.fight) { seasonPlay(THIS_Q, '*'); gSheetClose(); document.getElementById('bt')?.remove(); } r.sboss = !auto && deck === 3 && (!SB0.fight || (!!R_().sboss?.[THIS_Q] && computeXP() >= xb + 300)); }
-  seasonOpen(); r.seasonSheet = document.querySelectorAll('#g-sheet .st-t').length === 13; gSheetClose();
+  seasonOpen(); r.seasonSheet = document.querySelectorAll('#g-sheet .se6 > div').length === 13; gSheetClose();
   r.pills = [...document.querySelectorAll('.pills .pill, .pills.hud4 .p')].map(p => p.textContent).join(' | ');
   r.xpUp = computeXP() >= x0;
   return r;
@@ -741,7 +741,7 @@ const dkr = await page.evaluate(async () => { const r = {}, R = R_(), keep = JSO
   const c = (t, n) => ({ t3: t, dmg: n, d: TODAY }); r.belt = p3Score([c('action', 10), c('rest', 10)], TODAY, null, ['belt']).mult === 3 && p3Score([c('action', 10), c('rest', 10)], TODAY, null, []).mult === 2;
   r.seal = p3Score([c('money', 10)], TODAY, { k: 'block', v: 0, stop: 'social' }, ['seal']).stop && !p3Score([c('money', 10)], TODAY, { k: 'block', v: 0, stop: 'social' }, []).stop;
   R.rl3.eq = []; _mVer++; r.fixed = relicsFor(THIS_WEEK).includes('belt');   // a swap never changes a week already seen
-  document.querySelectorAll('#lvs, .modal').forEach(e => e.remove()); await sunOpen(); await new Promise(z => setTimeout(z, 400)); r.screen = !!document.querySelector('#sun .cz canvas'); document.getElementById('sun')?.remove(); await relicsOpen(); await new Promise(z => setTimeout(z, 400)); r.relics = document.querySelectorAll('#g-sheet .rl6-g button').length === RLX.length; gSheetClose();
+  document.querySelectorAll('#lvs, .modal').forEach(e => e.remove()); await sunOpen(); await new Promise(z => setTimeout(z, 400)); r.screen = !!document.querySelector('#g-sheet .dk6 [data-i] > *'); gSheetClose(); await relicsOpen(); await new Promise(z => setTimeout(z, 400)); r.relics = document.querySelectorAll('#g-sheet .rl6-g button').length === RLX.length; gSheetClose();
   r.xp = computeXP0() >= x0; window.sunWeek = sw0; const K = JSON.parse(keep); for (const [k, v] of [['dk3', K.dk3], ['rl3', K.rl3], ['pairsFrom', K.pf], ['n3', K.n3], ['sboss', K.sb]]) { if (v) R[k] = v; else delete R[k]; } S.habits.length = K.hb; _mVer++; commit({ skipXp: true }); return r; });
 ok('Sunday deck & relics: one change a week (from next week), auto money is not a card; relics owned from bosses/levels, fixed per week; Iron Belt doubles Action+Rest, Ledger Seal stops with Money; both screens draw', Object.values(dkr).every(v => v === true), JSON.stringify(dkr));
 // b423: the Map as a kingdom (a flag per area in its universal district, the villain and you on it, the season under it) and each area's scene
@@ -1373,12 +1373,12 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.backs = Object.keys(CB_DEF).every(k => cbImg(k).length > 2000) && cfImg('L', 'STR') !== cfImg('C', 'STR');
   const qn = lookQn(), sea = LOOKS.find(L => L.sq === qn), off = LOOKS.find(L => L.sq && L.sq !== qn);
   r.stock = LOOKS.filter(L => lookOnSale(L)).length === 2 && LOOKS.filter(L => L.p > 0).every(L => L.p <= 500);
-  window.lookOpen = () => false; shopOpen('l'); render(); r.locked = !!document.querySelector('#view .sh3-lock') && !!document.querySelector('#view .mk6-t button.on');
+  window.lookOpen = () => false; shopOpen('l'); for (let i = 0; i < 40 && !document.querySelector('#view .mk6-t'); i++) await new Promise(z => setTimeout(z, 100)); r.locked = !!document.querySelector('#view .sh3-lock') && !!document.querySelector('#view .mk6-t button.on');
   window.lookOpen = () => true; for (let i = 0; i < 8; i++) R.loot.push({n: 't' + i, r: 3, d: TODAY, ic: '💰'}); commit({skipXp: true}); const g0 = goldNow();
   lookBuy(off.k); r.offSeason = !lookOwn(off.k) && goldNow() === g0;
   lookBuy(sea.k); r.bought = lookOwn(sea.k) && goldNow() === g0 - sea.p && lookBack() === sea.k && (R.spent || []).some(x => x.item === 'lk_' + sea.k);
   lookWear('classic'); r.wear = lookBack() === 'classic'; r.gold = !lookOwn('gold') || !!lookGoldQ();
-  shopOpen('r'); await new Promise(z => setTimeout(z, 200)); document.getElementById('rcN').value = 'Test thing'; document.getElementById('rcD').value = '20'; rcAdd(); const x = RC_().find(y => y.n === 'Test thing'), g1 = goldNow();
+  shopOpen('r'); for (let i = 0; i < 40 && !document.getElementById('rcN'); i++) await new Promise(z => setTimeout(z, 100)); document.getElementById('rcN').value = 'Test thing'; document.getElementById('rcD').value = '20'; rcAdd(); const x = RC_().find(y => y.n === 'Test thing'), g1 = goldNow();
   r.custom = !!x && rcCost(x) === 300; rcBuy(x.id); r.claim = goldNow() === g1 - 300 && !!document.querySelector('#view .mk6-c');
   gSheetClose(); chestGive('t408', 'Test chest', 1); chestOpen('t408'); r.flip = !!document.querySelector('#co .co-cd .co-b .cbk-i') && !!document.querySelector('#co .co-cd .co-f .pc'); coEnd(true);
   const k = JSON.parse(keep); R.loot = k.loot.filter(l => l.k !== 't408'); R.spent = k.spent; if (k.looks) R.looks = k.looks; else delete R.looks; if (k.rc) R.rcust = k.rc; else delete R.rcust; delete R.chests['t408']; window.lookOpen = lo; shopTab = 'r'; go('today'); commit({skipXp: true}); return r; });

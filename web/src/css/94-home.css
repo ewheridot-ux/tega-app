@@ -33,3 +33,24 @@
 /* behind a place: its painting */
 #bk6{position:fixed;inset:0;z-index:-1;background:linear-gradient(#140c1cd8,#140c1ce8),var(--bk) 50% 40%/auto max(100%,800px);image-rendering:pixelated;background-color:#140c1c}html.bk6,html.bk6 body{background:#140c1c!important}
 @layer override{html.bk6.bk6.bk6.bk6 body{background:none!important}html body:has(#bk6) #app{background:none!important}}
+
+/* ---------- your deck, the season ---------- */
+.dk6>p{margin:2px 0 14px;font:19px/1.15 var(--f-body);color:#cdbbe6}
+.dk6-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}
+.dk6-o{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dk6-o>div{padding:8px 6px 10px;background:#2a1a40;box-shadow:0 0 0 3px #0b0710;text-align:center}.dk6-o>.up{background:#5a3f16}.dk6-o>.nw{background:#1f5a38}.dk6-o>.no{opacity:.6}.dk6-o>div>b{display:block;margin-bottom:6px;font:22px/1 var(--f-title);font-weight:400;color:#fff}.dk6-o [data-i]>em{display:block;padding:40px 4px;font:17px/1.1 var(--f-body);color:#cdbbe6}
+@layer override{.dk6 [data-i]{all:unset!important;display:block!important;width:100%!important;position:relative!important;cursor:pointer}.dk6 [data-i] canvas{display:block!important;width:100%!important;height:auto!important;position:static!important;transform:none!important}.dk6 [data-i].on{outline:4px solid #ffd44a!important;outline-offset:1px}.dk6 .ch{all:unset!important;display:block!important;width:100%!important;margin-top:8px!important;padding:9px 0 11px!important;text-align:center!important;font:17px/1 var(--f-body)!important;color:#fff!important;background:#0b071066!important}.dk6-go{width:100%!important;min-height:56px!important;margin-top:14px!important;font-size:22px!important}}
+.dk6 .lod{width:auto;margin-top:18px}
+.se6{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:4px 0 16px}.se6>div{position:relative;min-height:84px;padding:12px 4px 8px;background:#1a1128;box-shadow:0 0 0 2px #0b0710;text-align:center;opacity:.65}.se6>.on{background:#1f6a40;opacity:1}.se6>.nx{background:#8a5a14;opacity:1;box-shadow:0 0 0 3px #ffd44a}.se6 i{position:absolute;left:5px;top:3px;font:17px/1 var(--f-num);font-style:normal;color:#ffe08a}.se6 span{display:block;height:36px;font-size:28px;line-height:36px}.se6 span img{width:32px;height:32px}.se6>div:last-child{grid-column:span 3;min-height:70px}
+@layer override{#g-sheet .se6 small{display:block!important;font:17px/1.05 var(--f-body)!important;color:#fff!important}}
+
+/* ---------- every pop-up reads at arm's length ---------- */
+@layer override{
+:is(#g-sheet,.modal):is(#g-sheet,.modal) :is(h2,.g-sh-t){font-size:26px!important;line-height:1.05!important}
+:is(#g-sheet,.modal):is(#g-sheet,.modal) .btn:not(.sm){font-size:20px!important;min-height:50px!important}
+:is(#g-sheet,.modal):is(#g-sheet,.modal) .btn.sm{font-size:17px!important}
+:is(#g-sheet,.modal):is(#g-sheet,.modal) :is(input:not([type=checkbox]):not([type=range]),select,textarea,.inp):not(.trk){font-size:18px!important}
+:is(#g-sheet,.modal):is(#g-sheet,.modal) .g-sh-x{font-size:20px!important}
+#app #view textarea.vs-st.gb6-v{width:calc(100% - 32px)!important;margin:12px 16px 0!important;padding:14px 16px 16px!important;font:26px/1.1 var(--f-title)!important;color:#2a1405!important;text-shadow:none!important;background:#f0e2c0!important;box-shadow:0 0 0 3px #0b0710,inset 0 -5px 0 #c0a46c!important;border:0!important;text-align:center!important}
+}
+.fls-r>div:empty{display:none}
+.fls .fls-r{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
