@@ -6045,7 +6045,7 @@ html[data-wall=a]{--pn:#3a2419;--pn2:#4a2f20;--pn3:#6d472c;--pnk:#1a0f0a}html[da
 /*SEED:BEGIN*/const ME={client:'your top client', clientS:'Top client', clientRe:/(?!)/, agency:'your agency', ag:'Agency', agRe:/(?!)/, payer:'Agency', payRe:/(?!)/, employer:'your old employer', broker:'your brokerage', modelCtx:'', planCtx:'', debtCtx:''};const SEED_ACCTS={bills:{}, dl:[], roth:0, a1:[], a2:[]}, DEADLINES_SEED=[], OKR_SUGGEST={}, YEAR_SUGGEST={}, MALIAS=[];const SEED_INIT=(kr,obj)=>({v:2, fresh:TODAY, updatedAt:0, vision:{statement:'', milestones:[]}, years:{[THIS_Y]:{objectives:[]}}, quarters:{[THIS_Q]:{objectives:[], review:{}}}, weeklyTemplate:[], habits:[{id:'gym',name:'Gym',icon:'💪'},{id:'read',name:'Read',icon:'📖'},{id:'journal',name:'Journal',icon:'✍️'},{id:'expense',name:'Log spend',icon:'💰'}], habitsV:1, weeks:{}, days:{}, wins:[], badges:{}, evo:{}, rewards:{review4:'',gym4:'',post4:'',fullstack:'',closer:''}, money:{s:{taxRate:0.3,rent:0,car:0,grocW:0,elec:0,gas:0,ins:0,net:0,efMonthly:0,retMonthly:0,cushionMonthly:0,flexPerCheck:0,efMonths:6,rothLimit:7500,efNow:0,taxBufNow:0,rothYtd:0}, checks:[], taxPaid:[]}});const SEED_STUB=1, MODEL_SEED=[], MODEL_PAY=[], MODEL_AGENTS=[], MODEL_FIX={}, MODEL_STMT_ADD=[], TRAVEL_ADD=[], HIST_SEED={BofA:[],Discover:[]}, FID_SEED=[], SOCIAL_SEED=[], BILLS=[], GM=id=>'', SEED_BOFA=[], SEED_DISC=[], ONE_STMT={from:'2026-01-01',asOf:'2026-01-01',balance:0,opening:0,invoiced:0,paid:0,charges:0,check:0,inv:[],pays:[],chg:[],file:''};/*SEED:END*/
 var BLOBURL = window.BLOBURL || '/_blob/';
 
-const BUILD='b457';
+const BUILD='b467';
 /* b316: bottom sheets sit above the iPhone keyboard — the sheet follows the visible part of the screen (visualViewport),
    and the field you tap scrolls into view inside it. Before, the keyboard slid over “New quest” and every other sheet. */
 (function(){ const v=window.visualViewport, R=document.documentElement; if (!v) return;
@@ -7548,7 +7548,7 @@ function renderEvo(l){
 }
 function closeEvo(){ const m=document.getElementById('evo'); if(m) m.remove(); }
 function pickEvo(l,k){ setTimeout(()=>{ if (prefsRef) prefsRef.set({dbLook:S.dbLook||null, evo:S.evo||{}, updatedAt:Date.now()}).catch(()=>{}); }, 0); S.evo ||= {}; S.evo[l]=k; commit({skipXp:true}); closeEvo(); toast(`${PATHS[k].icon} ${EVO[l][k].name} — equipped`); confetti(); const n=pendingEvo(); if(n) setTimeout(()=>renderEvo(n),600); else if (formNeedsClips()) setTimeout(()=>formSheet(),900); }
-function checkEvo(){ if(evoSnooze) return; const l=pendingEvo(); if(l && !document.getElementById('evo') && !document.getElementById('ci')) renderEvo(l); }
+function checkEvo(){}   /* portrait evolutions were tossed (Dec 26); the first draw used to run before 368 switched this off */
 
 /* ---------- TODAY ---------- */
 /* ---------- home: one-job top card, next-up strip, collapsed extras ---------- */

@@ -262,5 +262,5 @@ function renderEvo(l){
 }
 function closeEvo(){ const m=document.getElementById('evo'); if(m) m.remove(); }
 function pickEvo(l,k){ setTimeout(()=>{ if (prefsRef) prefsRef.set({dbLook:S.dbLook||null, evo:S.evo||{}, updatedAt:Date.now()}).catch(()=>{}); }, 0); S.evo ||= {}; S.evo[l]=k; commit({skipXp:true}); closeEvo(); toast(`${PATHS[k].icon} ${EVO[l][k].name} — equipped`); confetti(); const n=pendingEvo(); if(n) setTimeout(()=>renderEvo(n),600); else if (formNeedsClips()) setTimeout(()=>formSheet(),900); }
-function checkEvo(){ if(evoSnooze) return; const l=pendingEvo(); if(l && !document.getElementById('evo') && !document.getElementById('ci')) renderEvo(l); }
+function checkEvo(){}   /* portrait evolutions were tossed (Dec 26); the first draw used to run before 368 switched this off */
 
