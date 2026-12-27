@@ -38,3 +38,4 @@ cat > ios/App/App/App.entitlements <<'ENT'
 <plist version="1.0"><dict><key>com.apple.developer.healthkit</key><true/><key>com.apple.developer.healthkit.access</key><array/></dict></plist>
 ENT
 echo "Info.plist updated"
+
