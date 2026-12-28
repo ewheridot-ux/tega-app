@@ -1,85 +1,16 @@
 {
- "max": 1.5,
+ "max": 0.2,
  "check": {
   "user_words": "'yes' to: do these three have the look you want? If yes, I'll draw the other eight the same way",
-  "changes_only": "the other eight card backs, same style as cc_classic, cc_frost, cc_harvest. Both of you still gets the player's own figure added in the app",
+  "changes_only": "only the smoke behind Both of you: the first one drew a figure that looks like someone else's character. The player's own figure goes on top in the app",
   "matches": "compared side by side with the b473 backs and card fronts before it is shown",
-  "not_turned_down": "no code cutouts, no vidIQ, no centered badge, no scenery or heavy border",
+  "not_turned_down": "no copied characters (never plagiarize), no vidIQ, no code cutouts",
   "left_alone": "card fronts, back names, prices and unlock levels stay as they are"
  },
  "jobs": [
   {
-   "name": "cc_bloom",
-   "prompt": "one enormous hot pink rose half cut off by the left edge, the thorn villain's single glowing eye staring from between its petals, one thick black thorn vine whipping diagonally to the bottom right corner, flat black green, collectible card back, one single huge subject cut off by the card edge, bold asymmetrical composition, not centered, not symmetrical, large calm area of one flat dark color filling the rest, strong clear silhouette, chunky readable shapes, few colors, thin plain single line edge, no ornate border, no scenery, no pattern, crisp pixel art, no text, no letters, no numbers",
-   "refs": [
-    "ref_thorn"
-   ],
-   "prompt_style": "rd_pro__default",
-   "width": 96,
-   "height": 144,
-   "num_images": 1,
-   "seed": 21
-  },
-  {
-   "name": "cc_ember",
-   "prompt": "the furious sun villain from the reference rising out of the bottom right corner, only one burning eye and half of his spiked crown visible, long flame rays slashing to the top left, flat charred dark red, collectible card back, one single huge subject cut off by the card edge, bold asymmetrical composition, not centered, not symmetrical, large calm area of one flat dark color filling the rest, strong clear silhouette, chunky readable shapes, few colors, thin plain single line edge, no ornate border, no scenery, no pattern, crisp pixel art, no text, no letters, no numbers",
-   "refs": [
-    "ref_sun"
-   ],
-   "prompt_style": "rd_pro__default",
-   "width": 96,
-   "height": 144,
-   "num_images": 1,
-   "seed": 21
-  },
-  {
-   "name": "cc_night",
-   "prompt": "a huge silver owl face pushed into the top left corner, one round glowing yellow moon eye staring, one folded wing falling down the left side, three tiny lit town windows at the bottom right, flat midnight blue, collectible card back, one single huge subject cut off by the card edge, bold asymmetrical composition, not centered, not symmetrical, large calm area of one flat dark color filling the rest, strong clear silhouette, chunky readable shapes, few colors, thin plain single line edge, no ornate border, no scenery, no pattern, crisp pixel art, no text, no letters, no numbers",
-   "prompt_style": "rd_pro__default",
-   "width": 96,
-   "height": 144,
-   "num_images": 1,
-   "seed": 21
-  },
-  {
-   "name": "cc_neon",
-   "prompt": "a prowling tiger drawn only with glowing hot pink and cyan neon tubes, head low at the bottom left, body stretching off the top right corner, flat black, collectible card back, one single huge subject cut off by the card edge, bold asymmetrical composition, not centered, not symmetrical, large calm area of one flat dark color filling the rest, strong clear silhouette, chunky readable shapes, few colors, thin plain single line edge, no ornate border, no scenery, no pattern, crisp pixel art, no text, no letters, no numbers",
-   "prompt_style": "rd_pro__default",
-   "width": 96,
-   "height": 144,
-   "num_images": 1,
-   "seed": 21
-  },
-  {
-   "name": "cc_gold",
-   "prompt": "thick molten liquid gold pouring down from the top right corner in heavy shiny folds, one red ruby caught in the flow at the lower left, flat dark bronze brown, collectible card back, one single huge subject cut off by the card edge, bold asymmetrical composition, not centered, not symmetrical, large calm area of one flat dark color filling the rest, strong clear silhouette, chunky readable shapes, few colors, thin plain single line edge, no ornate border, no scenery, no pattern, crisp pixel art, no text, no letters, no numbers",
-   "prompt_style": "rd_pro__default",
-   "width": 96,
-   "height": 144,
-   "num_images": 1,
-   "seed": 21
-  },
-  {
-   "name": "cc_town",
-   "prompt": "a crooked clock tower leaning in from the top right corner on old parchment, one bold ink path winding from it down to a big red X at the lower left, large empty parchment, flat tan, few ink lines, collectible card back, one single huge subject cut off by the card edge, bold asymmetrical composition, not centered, not symmetrical, large calm area of one flat dark color filling the rest, strong clear silhouette, chunky readable shapes, few colors, thin plain single line edge, no ornate border, no scenery, no pattern, crisp pixel art, no text, no letters, no numbers",
-   "prompt_style": "rd_pro__default",
-   "width": 96,
-   "height": 144,
-   "num_images": 1,
-   "seed": 21
-  },
-  {
-   "name": "cc_vault",
-   "prompt": "a massive round steel vault door swung open, half cut off by the left edge, a blade of green light and a few gold coins spilling to the bottom right, flat dark green black, collectible card back, one single huge subject cut off by the card edge, bold asymmetrical composition, not centered, not symmetrical, large calm area of one flat dark color filling the rest, strong clear silhouette, chunky readable shapes, few colors, thin plain single line edge, no ornate border, no scenery, no pattern, crisp pixel art, no text, no letters, no numbers",
-   "prompt_style": "rd_pro__default",
-   "width": 96,
-   "height": 144,
-   "num_images": 1,
-   "seed": 21
-  },
-  {
-   "name": "cc_twins",
-   "prompt": "a giant pitch black shadow of a caped figure looming down from the top right corner, two blank glowing white eyes, thin white outline, smoke for edges, the bottom left corner completely empty flat color, flat dark crimson red, collectible card back, one single huge subject cut off by the card edge, bold asymmetrical composition, not centered, not symmetrical, large calm area of one flat dark color filling the rest, strong clear silhouette, chunky readable shapes, few colors, thin plain single line edge, no ornate border, no scenery, no pattern, crisp pixel art, no text, no letters, no numbers",
+   "name": "cc_twinsbg",
+   "prompt": "thick curling pitch black smoke pouring in from the top right corner and thinning out toward the middle, a few torn wisps, nothing inside the smoke, no person, no creature, no face, no eyes, flat dark crimson red ground, collectible card back, bold asymmetrical composition, not centered, not symmetrical, large calm area of one flat dark color filling the rest, strong clear silhouette, chunky readable shapes, few colors, thin plain single line edge, no ornate border, no scenery, no pattern, crisp pixel art, no text, no letters, no numbers",
    "prompt_style": "rd_pro__default",
    "width": 96,
    "height": 144,
