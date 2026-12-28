@@ -1,5 +1,5 @@
 # HANDOFF — read this first, then CLAUDE.md
-Updated Mon Dec 28, 2026, after b472 work. Replace this file each time; never let it grow past one page. The repo is public: no names, amounts or keys here.
+Updated Mon Dec 28, 2026, 10:40am. Replace this file each time; never let it grow past one page. The repo is public: no names, amounts or keys here.
 
 ## Goal
 Tega.exe: real life is the deck, goals are the quests, bosses are the fights. Theme "Take It Back": last year's you runs the town. The user wants finished work to look at, in short plain replies, and wants us to think ahead.
@@ -17,8 +17,13 @@ Tega.exe: real life is the deck, goals are the quests, bosses are the fights. Th
 - **The level road rebuilt** (`js/377-road.js`): ten painted lands, each with its own steps, stands and gate; dye jars, badges, chests, painted hits. Art = `art/pxr.js`, built by `scripts/pxr.py DIR` from `sprites/rd/` on `art-places`.
 - **Last year's you is your shadow** (`js/381-him.js`): your own look, no light, blank white eyes, white edge, smoke. The user's words: the feeling of an evil double. Always drawn from the player's look; takes no scene light (`himSrc`).
 
+## Waiting for a pick (Dec 28, 10:10am, the user: "you made the card backing too complex now, there's a sweet spot"; "the punch and kick need to be more aggressive too")
+- **Card backs:** the painted ones (b473) are too busy. Three simpler levels on the page "Card backs and hits": A one thing on a flat color, B a badge on a quiet pattern, C the whole character with no scenery or heavy border. Made from the same paintings in code, no spending: `scripts/backs_rough.py`. After the pick: redo all 11 that way, then `scripts/pxr.py`.
+- **Punch and kick:** redrawn (`mv_punch2`, `mv_kick2` on `art-places`, 144x112 frames, 2 across). What worked in the prompt: a wider canvas, "furious all-out attack", a wind-up, full stretch, "does not return to standing". Code does the return, the wind-up hold and the freeze on the hit. Skip punch frames 7-9 and kick frames 6-7 (skirt breaks). Use this recipe for all six moves.
+- **Real cost: these two took the month from 40% to 34%** (3% each, double the old estimate). Twelve moves would be about 36%: more than is left, so the redraw needs a new plan with the user (six moves now, or wait for PixelLab).
+
 ## Next: the character redraw (spending is approved)
-B is picked. Both test moves worked (`mv_punch`, `mv_kick` on `art-places`): a leaping punch and a high kick, about $0.25 each at list price, small white specks to clean (drop loose bits under 120 dots). Do: bald bases for 6 classes x 2 bodies, idle, signature move (leaping punch, great wrench, spell circle, high kick with a mic, palm strike, coin flip). Hair, hats and marks stay layers, 85 hairstyles refitted. **Retro Diffusion: 40% of the month left on Dec 28** (renews Jan 28); $1 of list price is about 6%. Twelve bases and twelve moves are about $4.20, so about 26%. PixelLab refills Jan 1-2.
+B is picked. Both test moves worked (`mv_punch`, `mv_kick` on `art-places`): a leaping punch and a high kick, about $0.25 each at list price, small white specks to clean (drop loose bits under 120 dots). Do: bald bases for 6 classes x 2 bodies, idle, signature move (leaping punch, great wrench, spell circle, high kick with a mic, palm strike, coin flip). Hair, hats and marks stay layers, 85 hairstyles refitted. **Retro Diffusion: 34% of the month left on Dec 28** (renews Jan 28); see the real cost above. PixelLab refills Jan 1-2.
 
 ## How the user wants work done (Dec 28)
 - **Looks:** rough options side by side first, they pick, then build only that.
