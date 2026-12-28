@@ -1,19 +1,84 @@
 balance 200 {"credits":50,"balance":0.0,"usage":{"free":{"enabled":true,"units_left_pct":100,"grants":[{"expires_at":"2026-12-31T08:13:09.017001+00:00","left_pct":100}],"can_claim":false,"claim_reason":"free_clai
-price a_f 0.1
-price a_m 0.1
-price b_f 0.1
-price b_m 0.1
-price c_f 0.18
-price c_m 0.18
-price d_f 0.18
-price d_m 0.18
-total 1.12 limit 2.0
-made sprites/rd/a_f.png (96, 96) cost 0.0
-made sprites/rd/a_m.png (96, 96) cost 0.0
-made sprites/rd/b_f.png (96, 96) cost 0.0
-made sprites/rd/b_m.png (96, 96) cost 0.0
-made sprites/rd/c_f.png (96, 96) cost 0.0
-made sprites/rd/c_m.png (96, 96) cost 0.0
-made sprites/rd/d_f.png (96, 96) cost 0.0
-made sprites/rd/d_m.png (96, 96) cost 0.0
-left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_claim_plan_active', 'next_claim_at': None, 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': {'key': 'starter', 'name': 'Starter', 'status': 'active', 'interval': 'month', 'usage_left_pct': 94, 'period_end': '2027-01-28T08:23:45+00:00', 'cancel_at_period_end': False, 'pending_plan_key': None, 'plan_covers_any_job': True, 'paused_until': None, 'price_usd': 10.0, 'underuse': None}, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
+price cb_harvest 0.36
+price cb_frost 0.18
+price cb_bloom 0.18
+price cb_ember 0.18
+price cb_classic 0.18
+price cb_neon 0.18
+price cb_night 0.18
+price cb_gold 0.18
+price cb_twins 0.18
+price cb_vault 0.18
+price cb_town 0.18
+price rl_1 0.1
+price rl_2 0.1
+price rl_3 0.1
+price rl_4 0.1
+price rl_5 0.1
+price rl_6 0.1
+price rl_7 0.1
+price rl_8 0.1
+price rl_9 0.1
+price rl_10 0.1
+price him_a 0.2
+price him_b 0.2
+price him_f 0.1
+price him_big 0.18
+price dy_ember 0.1
+price dy_mint 0.1
+price dy_midnight 0.1
+price dy_sunset 0.1
+price dy_aurora 0.1
+price dy_prism 0.1
+price fx_sparks 0.07
+price fx_petals 0.07
+price fx_bolt 0.07
+price fx_frost 0.07
+price fx_stars 0.07
+price fx_meteor 0.07
+price mv_punch 0.25
+price mv_kick 0.25
+total 5.36 limit 9.0
+made sprites/rd/cb_harvest.png (96, 144) cost 0.0
+made sprites/rd/cb_harvest_2.png (96, 144) cost 0.0
+made sprites/rd/cb_frost.png (96, 144) cost 0.0
+made sprites/rd/cb_bloom.png (96, 144) cost 0.0
+made sprites/rd/cb_ember.png (96, 144) cost 0.0
+made sprites/rd/cb_classic.png (96, 144) cost 0.0
+made sprites/rd/cb_neon.png (96, 144) cost 0.0
+made sprites/rd/cb_night.png (96, 144) cost 0.0
+made sprites/rd/cb_gold.png (96, 144) cost 0.0
+made sprites/rd/cb_twins.png (96, 144) cost 0.0
+made sprites/rd/cb_vault.png (96, 144) cost 0.0
+made sprites/rd/cb_town.png (96, 144) cost 0.0
+made sprites/rd/rl_1.png (216, 480) cost 0.0
+made sprites/rd/rl_2.png (216, 480) cost 0.0
+made sprites/rd/rl_3.png (216, 480) cost 0.0
+made sprites/rd/rl_4.png (216, 480) cost 0.0
+made sprites/rd/rl_5.png (216, 480) cost 0.0
+made sprites/rd/rl_6.png (216, 480) cost 0.0
+made sprites/rd/rl_7.png (216, 480) cost 0.0
+made sprites/rd/rl_8.png (216, 480) cost 0.0
+made sprites/rd/rl_9.png (216, 480) cost 0.0
+made sprites/rd/rl_10.png (216, 480) cost 0.0
+made sprites/rd/him_a.png (96, 96) cost 0.0
+made sprites/rd/him_a_2.png (96, 96) cost 0.0
+made sprites/rd/him_b.png (96, 96) cost 0.0
+made sprites/rd/him_b_2.png (96, 96) cost 0.0
+made sprites/rd/him_f.png (96, 96) cost 0.0
+made sprites/rd/him_big.png (160, 192) cost 0.0
+made sprites/rd/dy_ember.png (64, 64) cost 0.0
+made sprites/rd/dy_mint.png (64, 64) cost 0.0
+made sprites/rd/dy_midnight.png (64, 64) cost 0.0
+made sprites/rd/dy_sunset.png (64, 64) cost 0.0
+made sprites/rd/dy_aurora.png (64, 64) cost 0.0
+made sprites/rd/dy_prism.png (64, 64) cost 0.0
+made sprites/rd/fx_sparks.png (384, 384) cost 0.0
+made sprites/rd/fx_petals.png (384, 384) cost 0.0
+made sprites/rd/fx_bolt.png (384, 384) cost 0.0
+made sprites/rd/fx_frost.png (384, 384) cost 0.0
+made sprites/rd/fx_stars.png (384, 384) cost 0.0
+made sprites/rd/fx_meteor.png (384, 384) cost 0.0
+made sprites/rd/mv_punch.png (480, 192) cost 0.0
+made sprites/rd/mv_kick.png (480, 192) cost 0.0
+left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_claim_plan_active', 'next_claim_at': None, 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': {'key': 'starter', 'name': 'Starter', 'status': 'active', 'interval': 'month', 'usage_left_pct': 60, 'period_end': '2027-01-28T08:23:45+00:00', 'cancel_at_period_end': False, 'pending_plan_key': None, 'plan_covers_any_job': True, 'paused_until': None, 'price_usd': 10.0, 'underuse': None}, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
