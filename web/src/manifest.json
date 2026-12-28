@@ -466,6 +466,10 @@
    "anchor": "/* ===================== b474: DONE FEELS LIKE SOMETHING (the user's l"
   },
   {
+   "file": "js/383-tidy.js",
+   "anchor": "/* ===================== b474: the user's list, Dec 28: web-looking si"
+  },
+  {
    "file": "js/360-boot.js",
    "anchor": "(function(){ let RX=null; const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','TITLE','CANVAS','svg','text','NOSCRIPT','CODE','PRE']);"
   },
