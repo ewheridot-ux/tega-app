@@ -5,6 +5,9 @@ from PIL import Image
 K=os.environ.get('RDKEY','').strip(); B='https://api.retrodiffusion.ai/v2/inferences'; H={'X-RD-Token':K}
 if not K: print('KEY MISSING'); sys.exit(1)
 P=json.load(open('ci/retro/plan.json')); os.makedirs('sprites/rd',exist_ok=True)
+# Dec 28: no picture is paid for until the user's rules are answered in the plan
+C=P.get('check') or {}; miss=[k for k in('user_words','changes_only','matches','not_turned_down','left_alone') if len(str(C.get(k,'')).strip())<15]
+if miss: print('NOT RUN: plan.json "check" is missing',miss); sys.exit(1)
 r=requests.get(B+'/credits',headers=H,timeout=60); print('balance',r.status_code,r.text[:200] if r.ok else r.json().get('detail','refused') if 'json' in r.headers.get('content-type','') else 'refused')
 if not r.ok: sys.exit(1)
 b64=lambda f: base64.b64encode(open(f,'rb').read()).decode()

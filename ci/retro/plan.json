@@ -1,27 +1,45 @@
 {
- "max": 1.0,
+ "max": 0.6,
+ "check": {
+  "user_words": "card backing too complex now there's a sweet spot; you don't have to put it right in the center; make other card backs; not in vidIQ",
+  "changes_only": "the card backs: simpler, off center. Same tool, size and seasons as the b473 backs. First three, then the user decides",
+  "matches": "compared side by side with the b473 backs and card fronts before it is shown",
+  "not_turned_down": "no code cutouts, no vidIQ, no centered badge, no scenery or heavy border",
+  "left_alone": "card fronts, back names, prices and unlock levels stay as they are"
+ },
  "jobs": [
   {
-   "name": "mv_punch2",
-   "prompt": "furious all-out attack: teeth bared, drops low and twists far back with the fist cocked behind the hip, then explodes forward to the right in a flying lunge, whole body stretched flat behind a fully straight right arm, fist driven far out in front at head height, back leg kicked out behind, cape snapping straight back, holds the hit with weight thrown forward. fast, violent, big silhouette, does not return to standing",
-   "start": "st_punch",
-   "prompt_style": "rd_advanced_animation__custom_action",
-   "width": 144,
-   "height": 112,
-   "remove_bg": true,
-   "return_spritesheet": true,
-   "frames_duration": 10
+   "name": "cc_classic",
+   "prompt": "a roaring campfire filling the bottom left corner, cut off by the left and bottom edges, one long ribbon of glowing sparks curling up to the top right, flat deep violet night, collectible card back, one single huge subject cut off by the card edge, bold asymmetrical composition, not centered, not symmetrical, large calm area of one flat dark color filling the rest, strong clear silhouette, chunky readable shapes, few colors, thin plain single line edge, no ornate border, no scenery, no pattern, crisp pixel art, no text, no letters, no numbers",
+   "prompt_style": "rd_pro__default",
+   "width": 96,
+   "height": 144,
+   "num_images": 1,
+   "seed": 21
   },
   {
-   "name": "mv_kick2",
-   "prompt": "furious all-out attack: teeth bared, coils low and turns her back, then whips around on one planted foot into a brutal head-high roundhouse kick to the right, kicking leg completely straight and horizontal above her waist, boot far out in front at face height, torso leaning hard back the other way, arms swinging, cape whipping in a circle, holds the hit at full stretch. fast, violent, big silhouette, does not return to standing",
-   "start": "st_kick",
-   "prompt_style": "rd_advanced_animation__custom_action",
-   "width": 144,
-   "height": 112,
-   "remove_bg": true,
-   "return_spritesheet": true,
-   "frames_duration": 10
+   "name": "cc_frost",
+   "prompt": "the giant armored hand of the ice villain from the reference reaching down from the top right corner, icicle fingers closing around one tiny warm orange lantern at the lower left, flat deep navy, collectible card back, one single huge subject cut off by the card edge, bold asymmetrical composition, not centered, not symmetrical, large calm area of one flat dark color filling the rest, strong clear silhouette, chunky readable shapes, few colors, thin plain single line edge, no ornate border, no scenery, no pattern, crisp pixel art, no text, no letters, no numbers",
+   "refs": [
+    "ref_frost"
+   ],
+   "prompt_style": "rd_pro__default",
+   "width": 96,
+   "height": 144,
+   "num_images": 1,
+   "seed": 21
+  },
+  {
+   "name": "cc_harvest",
+   "prompt": "the pumpkin headed reaper from the reference leaning in from the right edge, only half of his huge glowing jack o lantern face visible, one giant curved scythe blade sweeping down the left side, flat dark plum, collectible card back, one single huge subject cut off by the card edge, bold asymmetrical composition, not centered, not symmetrical, large calm area of one flat dark color filling the rest, strong clear silhouette, chunky readable shapes, few colors, thin plain single line edge, no ornate border, no scenery, no pattern, crisp pixel art, no text, no letters, no numbers",
+   "refs": [
+    "ref_reaper"
+   ],
+   "prompt_style": "rd_pro__default",
+   "width": 96,
+   "height": 144,
+   "num_images": 1,
+   "seed": 21
   }
  ]
 }
