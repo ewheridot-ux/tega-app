@@ -39,3 +39,5 @@
 .vsx-him{position:absolute;right:4%;bottom:25%;height:42%;max-width:78%;object-fit:contain;object-position:bottom;image-rendering:pixelated;filter:drop-shadow(0 10px 0 #0b071070);animation:vsh .45s .1s steps(7) both}@keyframes vsh{from{translate:60% 0}}.vsx-me{position:absolute;left:5%;bottom:9%;image-rendering:pixelated;filter:drop-shadow(0 6px 0 #0b071080);animation:vsm .45s .1s steps(7) both}@keyframes vsm{from{translate:-130% 0}}
 /* the chest opens in the vault, not in the dark, with words you can read */
 #co .co-bg{background:radial-gradient(70% 42% at 50% 52%,#0b071000,#0b0710c8 100%),var(--cobg,none) center/cover #1c1230;image-rendering:pixelated}#co .co-skip,#co .co-src small{font-size:20px;color:#e4d8f4}#co .co-hint,#co .co-src b,#co .co-btns button{font-size:25px;letter-spacing:0}#co .co-hint{text-shadow:2px 2px 0 #0b0710}
+/* two pop-ups at once stack, never cover each other */
+body:has(#toast.show) #hitpop{bottom:calc(env(safe-area-inset-bottom,0px) + 236px)}
