@@ -164,3 +164,7 @@ actions of its kind that week**.
 ## Out of the game
 Ask Tega, Plan with Tega and the goals chat (b465, the user's call); the trial fight against last year's you (he is the December boss only); card bosses in Money. The Keeper, lanterns, the Pale and every other piece of the old story; the yearly road; talent trees, stat points to spend, gear XP, Forge, HP, buffs and debuffs, the Shadow, the old city, hand slots, daily charge, Double XP,
 timed hits, damage from worn titles. Fights from before the nightly turn keep the rules they were played under, so no past win changes.
+
+## Card designs and backs (b473)
+- A card design or back changes how your cards look, never what they do. Five designs and three backs come free on the level road (levels 6, 9, 11, 13, 17, 19, 21, 27). Three designs are won: Webbed from the Someday Spider, Sprung a leak from the Leak, Two years from you, last year. The season backs, Noir, Gilded and Gold Foil stay in the Market at the same prices.
+- A gold card always wears its own design. You, last year, is your shadow: your own look with the light taken out.

@@ -9,17 +9,16 @@ Tega.exe: real life is the deck, goals are the quests, bosses are the fights. Th
 - **Preview for the user:** artifact "Tega.exe preview", slug `98576c67-3706-4be8-9adf-5c118fcb540a`. Build: `python3 proto/preview/build.py DIR`. Its JUMP tab opens any moment. Always give the link when there is something to look at.
 - **Art:** branch `art-places`. PixelLab refills about Jan 1-2. Retro Diffusion is new (Dec 28): `scripts/retro.py` + `.github/workflows/retro.yml` run `ci/retro/plan.json` when `ci/run-retro` is pushed there; it prices everything first and stops at the plan's `max`. Key = GitHub secret RETRO_DIFFUSION_KEY (works). The eight pictures cost $0 of balance: the Starter plan covered them (94% of the month left on Dec 28).
 
-## Done Dec 28, on `game-first`, NOT on the phone (b472)
-`js/379-feel.js` + `css/97-feel.css`. The blackout: every redraw threw the scene away and repainted it; the old picture now stays until the new one is ready (`node tests/blink.mjs` guards it). The last villain is always "You, last year" and always looks like you (`oldyear` is only his key). Bottom of Today: two lines to write in; a rest day is taken at the fire, Edit habits sits under the shelf. Cut-off words and hints, bars half full at zero, "Sunday" on a Monday.
+## Done Dec 28, on `game-first`, NOT on the phone
+**b472** (`js/379-feel.js`): no blackout on redraw (`tests/blink.mjs`), one name for the last villain ("You, last year"), Today's bottom, cut-off words.
+**b473, picked by the user:**
+- **Card designs, all twelve** (`js/380-skins.js`, one painter for the app and the Clash). Free on the level road: Barbell 6, Town lights 9, Six strings 13, Wax 17, Contact sheet 21. Won: Webbed (Spider), Sprung a leak (Leak), Two years (last year's you). Redone: Gold card, Gilded, Noir.
+- **Card backs, all redone** in Retro Diffusion; each season's back is its boss. New on the road: The map 11, The vault 19, Both of you 27 (drawn from the player's own look).
+- **The level road rebuilt** (`js/377-road.js`): ten painted lands, each with its own steps, stands and gate; dye jars, badges, chests, painted hits. Art = `art/pxr.js`, built by `scripts/pxr.py DIR` from `sprites/rd/` on `art-places`.
+- **Last year's you is your shadow** (`js/381-him.js`): your own look, no light, blank white eyes, white edge, smoke. The user's words: the feeling of an evil double. Always drawn from the player's look; takes no scene light (`himSrc`).
 
-## Waiting for the user's picks (images sent Dec 28; all rough, made in code from PixelLab and Retro Diffusion pictures)
-1. **Card designs, 12:** Barbell, Six strings, Wax, Contact sheet, Webbed, Sprung a leak, Town lights, Two years; redone: Gold, Gilded, Noir, Harvest back. Picked ones go on the level road: size with `tests/econ.mjs`, promise-check in `tests/road.mjs`.
-2. **Versus You look:** 1 the card cape (recommended), 2 he got comfortable, 3 sun-faded. Storyboard in 8 pictures.
-3. **More fun:** recommended "This day last year": he leaves the card of what he did on this date; do the same kind of thing and it leaves his cape and joins your deck; skip it and nothing happens. Build a plain playable version first.
-4. **One test move on B in Retro Diffusion, up to $0.25: asked, no yes yet. Do not spend.**
-
-## Then: the character redraw
-B is picked (`sprites/rd/b_f.png`, `b_m.png` on `art-places`): four heads tall, beside the Marshal. If the test move looks right: bald bases for 6 classes x 2 bodies, idle, signature move. Hair, hats and marks stay layers (85 hairstyles refitted). Keep the six moves: leaping punch, great wrench, spell circle, high kick with a mic, palm strike, coin flip. Redo the stand-ins on the level road (6 hits `RDZ`, 6 flag cloths, 4 badges, gold card picture). Leave the PixelLab backdrops.
+## Next: the character redraw (spending is approved)
+B is picked. Both test moves worked (`mv_punch`, `mv_kick` on `art-places`): a leaping punch and a high kick, about $0.25 each at list price, small white specks to clean (drop loose bits under 120 dots). Do: bald bases for 6 classes x 2 bodies, idle, signature move (leaping punch, great wrench, spell circle, high kick with a mic, palm strike, coin flip). Hair, hats and marks stay layers, 85 hairstyles refitted. **Retro Diffusion: 40% of the month left on Dec 28** (renews Jan 28); $1 of list price is about 6%. Twelve bases and twelve moves are about $4.20, so about 26%. PixelLab refills Jan 1-2.
 
 ## How the user wants work done (Dec 28)
 - **Looks:** rough options side by side first, they pick, then build only that.
@@ -31,7 +30,7 @@ B is picked (`sprites/rd/b_f.png`, `b_m.png` on `art-places`): four heads tall, 
 antialgorithm is saved in the user's Claude: load it before any new look. Claude cannot write skills into this repo (blocked).
 
 ## Tried and turned down: never bring back
-Flipping or poker feel; excuses, shaming, letter grades; losing a card at random; several lanes; score puzzles; creatures instead of cards; combos as the whole game; code-drawn faces and moves; buff bodies; default glasses; invented second names for places; the big streak count on Today; numbered steps; two copies of anything on Today; Ask Tega.
+Flipping or poker feel; excuses, shaming, letter grades; losing a card at random; several lanes; score puzzles; creatures instead of cards; combos as the whole game; code-drawn faces and moves; buff bodies; default glasses; invented second names for places; the big streak count on Today; numbered steps; two copies of anything on Today; Ask Tega; "This day last year" (cards he leaves from the same date).
 
 ## Special days coming
 Dec 29: the year sign and season sign open on Today. Jan 1: Frost season, last year's you becomes the year boss. Watch for reports from the phone on those days.

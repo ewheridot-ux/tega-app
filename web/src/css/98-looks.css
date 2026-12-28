@@ -1,0 +1,6 @@
+/* b473: card designs (380-skins.js), the level road's new look (382-climb.js) */
+.pc.skn>.pc-fr{inset:calc(var(--u)*-10);background:var(--sf) 0 0/100% 100%!important;image-rendering:pixelated}.pc.skn .pc-x em{color:var(--si)}.pc.skn .pc-x.soft em{color:color-mix(in srgb,var(--si) 78%,#8a7a68)}.pc.sn-strings .pc-x{top:calc(var(--u)*67);bottom:calc(var(--u)*11);left:calc(var(--u)*10);right:calc(var(--u)*10)}
+.pc.sn-strings:active>.pc-fr,.fly .pc.sn-strings>.pc-fr{animation:skst .12s steps(1) 5}@keyframes skst{50%{background-image:var(--s2)}}
+.pc.sn-years .pc-x{right:calc(var(--u)*7)}.pc.sn-years .pc-a::before{content:'';position:absolute;z-index:1;top:0;bottom:0;right:0;width:36%;background:#6a3ab0;mix-blend-mode:color}
+.sh3-art.skin .sh3-cd{display:block;width:80%!important;margin:0 auto}
+@layer override{.sh3-g:not(.two){grid-template-columns:repeat(3,minmax(0,1fr))!important}.sh3-g .sh3-it{min-width:0!important}.sh3-g small{white-space:nowrap!important}.cbk-i{image-rendering:pixelated!important}}

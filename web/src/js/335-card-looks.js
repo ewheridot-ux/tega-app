@@ -30,7 +30,7 @@ function cfSvg(r,st){ const K=CF_CLS[st]||CF_CLS.X, Kl=mx(K,'#ffffff',.5), Kd=mx
    <path d="${cfRR(I,I,W-2*I,H-2*I,[2,1])}" fill="#0b0710"/><path d="${cfRR(I+.6,I+.6,W-2*I-1.2,H-2*I-1.2,[2,1])}" fill="url(#f)"/>
    ${bar(11,9)}<rect x="10.6" y="21.4" width="78.8" height="48.6" fill="#0b0710"/>${bar(71.2,8.4)}
    <rect x="10.6" y="81" width="78.8" height="40.4" fill="#0b0710"/><rect x="11.4" y="81.8" width="77.2" height="38.8" fill="url(#p)"/><rect x="11.4" y="81.8" width="77.2" height=".8" fill="#fff" opacity=".6"/></svg>`; }
-/* card backs — detailed scenes: patterned border band, layered scene, winged crest on a ribbon, themed corner pieces */
+/* card backs: b473, painted in Retro Diffusion (art/pxr.js). Each season's back is that season's boss */
 window.CB_DEF={
  classic:{n:'Tega Classic',p:0, m:['#ffe7a0','#c9973a','#7a5416','#2a1a06'], bg:['#2e1c4c','#130a22'], ac:'#ffcf4a', c2:'#7a5ab8'},
  ember:{n:'Ember',p:250, m:['#ffd8b0','#e8702e','#8a2a10','#2a0a04'], bg:['#4a1206','#0e0302'], ac:'#ffa040', c2:'#ff5a1a'},
@@ -39,64 +39,12 @@ window.CB_DEF={
  harvest:{n:'Harvest',p:250, m:['#ffeab0','#e8ac3e','#8a5214','#2a1806'], bg:['#5a2c0a','#1a0c03'], ac:'#ffc050', c2:'#e0642a'},
  neon:{n:'Neon Grid',p:400, m:['#d8ffff','#2af0ff','#0a6a7a','#041a20'], bg:['#22083e','#05020f'], ac:'#ff4ad8', c2:'#2af0ff'},
  night:{n:'Midnight',p:400, m:['#f4f4ff','#a8aedc','#444a80','#12142a'], bg:['#101840','#02030a'], ac:'#e8eeff', c2:'#7a8aff'},
- gold:{n:'Gold Foil',p:-1, m:['#fff8d0','#f4c84a','#9a6414','#3e2606'], bg:['#6a4410','#221402'], ac:'#fff4c0', c2:'#ff5a6a'}};
-window.cbSvg=function(k,u){ const T=CB_DEF[k]||CB_DEF.classic, M=T.m, A=T.ac, A2=T.c2; let sc='', i;
-  const R=(x,y,w,h,c,o)=>`<rect x="${x.toFixed?x.toFixed(2):x}" y="${y.toFixed?y.toFixed(2):y}" width="${w}" height="${h}" fill="${c}"${o!=null?` opacity="${(+o).toFixed(2)}"`:''}/>`;
-  const rnd=(s=>()=>((s=(s*9301+49297)%233280)/233280))(k.length*977+31);
-  const N=(x0,y0,x1,y1,c)=>`M${x0+c} ${y0}H${x1-c}V${y0+c}H${x1}V${y1-c}H${x1-c}V${y1}H${x0+c}V${y1-c}H${x0}V${y0+c}H${x0+c}Z`;
-  const rays=(cx,cy,n,c,o,len=90)=>[...Array(n)].map((_,j)=>{ const a=j/n*Math.PI*2, b=a+Math.PI/n*.55; return `<path d="M${cx} ${cy}L${cx+Math.cos(a)*len} ${cy+Math.sin(a)*len}L${cx+Math.cos(b)*len} ${cy+Math.sin(b)*len}Z" fill="${c}" opacity="${o}"/>`; }).join('');
-  const mtn=(base,pk,col,seed,cap)=>{ let d=`M0 150V${base}`, x=0, ys=[]; const r2=(s=>()=>((s=(s*9301+49297)%233280)/233280))(seed); while (x<100){ const w=10+r2()*16, h=pk*(0.5+r2()*.5); d+=`L${x+w/2} ${base-h}L${x+w} ${base-r2()*4}`; ys.push([x+w/2,base-h]); x+=w; } d+='L100 150Z'; return `<path d="${d}" fill="${col}"/>`+(cap?ys.map(([px,py])=>`<path d="M${px} ${py}L${px+3} ${py+3.4}L${px+1} ${py+2.6}L${px} ${py+4}L${px-1.2} ${py+2.6}L${px-3} ${py+3.4}Z" fill="${cap}"/>`).join(''):''); };
-  // scenes
-  if (k==='classic'){ sc+=rays(50,72,24,A,.06); for (let y=-7;y<160;y+=12) for (let x=-6;x<110;x+=12){ const on=((x+6)/12+(y+7)/12)%2; sc+=`<path d="M${x+6} ${y}L${x+12} ${y+6}L${x+6} ${y+12}L${x} ${y+6}Z" fill="${on?'#3e2868':'#24163e'}"/>`; sc+=`<path d="M${x+6} ${y}L${x+12} ${y+6}L${x+6} ${y+12}L${x} ${y+6}Z" fill="none" stroke="${A}" stroke-width=".25" opacity=".25"/>`; if (on) sc+=R(x+5.4,y+5.4,1.2,1.2,A,.55); } }
-  if (k==='ember'){ sc+=`<circle cx="50" cy="58" r="40" fill="${A2}" opacity=".12"/>`+mtn(118,52,'#1e0604',3)+`<path d="M38 70L50 50L62 70Z" fill="#2a0804"/><path d="M47 54L50 50L53 54L51 60L49 57Z" fill="${A}"/>`; sc+=`<path d="M0 124H100V132H0Z" fill="#ff6a1a" opacity=".35"/><path d="M0 128H100" stroke="#ffc050" stroke-width=".8" opacity=".7"/>`; for (i=0;i<16;i++){ const x=i*6.6, h=18+rnd()*26; sc+=`<path d="M${x} 150V${150-h*.45}L${x+2} ${150-h*.7}L${x+3.3} ${150-h}L${x+4.6} ${150-h*.6}L${x+6.6} ${150-h*.35}V150Z" fill="${['#8a1a06','#d8400e','#ff8a2a','#ffc050'][i%4]}" opacity=".9"/>`; } for (i=0;i<60;i++) sc+=R(rnd()*100,rnd()*130,i%5?.9:1.6,i%5?.9:1.6,i%3?'#ffb040':'#fff0b0',.3+rnd()*.6); }
-  if (k==='frost'){ for (i=0;i<4;i++) sc+=`<path d="M-5 ${30+i*7}Q30 ${18+i*9} 55 ${32+i*6}T105 ${24+i*8}" stroke="${['#5affc8','#5ad0ff','#a87aff','#5affc8'][i]}" stroke-width="${4-i*.6}" fill="none" opacity=".22"/>`; sc+=mtn(112,40,'#24486a',7,'#eaf8ff')+mtn(128,26,'#162c44',11,'#cfeaff')+R(0,136,100,14,'#0c1a2c');
-    const flake=(cx,cy,s,o)=>{ let g=''; for (let a=0;a<6;a++) g+=`<g transform="rotate(${a*60} ${cx} ${cy})"><rect x="${cx-.35*s}" y="${cy-5*s}" width="${.7*s}" height="${5*s}" fill="${A}" opacity="${o}"/><rect x="${cx-1.5*s}" y="${cy-3.8*s}" width="${3*s}" height="${.6*s}" fill="${A}" opacity="${o}"/><rect x="${cx-1}" y="${cy-5.8*s}" width="2" height="2" fill="${A}" opacity="${o}" transform="rotate(45 ${cx} ${cy-4.8*s})"/></g>`; return g; };
-    for (i=0;i<12;i++) sc+=flake(rnd()*100,rnd()*120,.5+rnd()*.8,.25+rnd()*.35); for (i=0;i<50;i++) sc+=R(rnd()*100,rnd()*150,.8,.8,'#fff',.3+rnd()*.5); }
-  if (k==='bloom'){ sc+=`<circle cx="72" cy="30" r="16" fill="#ffe0f0" opacity=".25"/><circle cx="72" cy="30" r="11" fill="#ffe8f4" opacity=".35"/>`;
-    const br=(x0,y0,dx,dy,w)=>`<path d="M${x0} ${y0}Q${x0+dx*.5} ${y0+dy*.2} ${x0+dx} ${y0+dy}" stroke="#2a0e1e" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
-    sc+=br(-2,20,46,16,3)+br(20,26,14,14,1.6)+br(102,120,-44,-14,3)+br(78,112,-12,-14,1.6)+br(-2,112,30,-6,2.2);
-    const fl=(cx,cy,s,o)=>[0,72,144,216,288].map(a=>`<ellipse cx="${cx}" cy="${cy-2.4*s}" rx="${1.5*s}" ry="${2.4*s}" fill="${a%144?A:'#ffd0ea'}" opacity="${o}" transform="rotate(${a} ${cx} ${cy})"/>`).join('')+`<circle cx="${cx}" cy="${cy}" r="${1*s}" fill="#ffe7a0" opacity="${o}"/>`;
-    for (const [x,y,s] of [[12,22,1.3],[24,25,1],[34,30,1.5],[42,34,1],[28,36,.9],[88,116,1.4],[76,110,1.1],[66,108,1.5],[80,100,.9],[8,110,1.1],[20,108,1.2]]) sc+=fl(x,y,s,.9);
-    for (i=0;i<18;i++){ const x=rnd()*100,y=rnd()*150; sc+=`<ellipse cx="${x}" cy="${y}" rx="1.4" ry=".8" fill="${A}" opacity="${.3+rnd()*.5}" transform="rotate(${rnd()*180} ${x} ${y})"/>`; } }
-  if (k==='harvest'){ sc+=`<circle cx="50" cy="96" r="30" fill="#ffb040" opacity=".28"/><circle cx="50" cy="96" r="20" fill="#ffd070" opacity=".35"/>`+`<path d="M0 112Q25 98 50 110T100 104V150H0Z" fill="#6a3a0e"/><path d="M0 124Q30 112 60 124T100 118V150H0Z" fill="#4a2608"/>`;
-    for (i=0;i<22;i++){ const x=i*4.8+rnd()*2, h=14+rnd()*10; sc+=`<path d="M${x} 150V${150-h}" stroke="#c88a2a" stroke-width=".6"/><path d="M${x} ${150-h}l-1.2 -1.6l1.2 -1.6l1.2 1.6Z M${x} ${150-h+2.4}l-1.2 -1.6l1.2 -1.6l1.2 1.6Z M${x} ${150-h+4.8}l-1.2 -1.6l1.2 -1.6l1.2 1.6Z" fill="#ffc050"/>`; }
-    for (i=0;i<26;i++){ const x=rnd()*100, y=rnd()*100, r=rnd()*360, s=1+rnd()*1.2; sc+=`<path d="M${x} ${y-3*s}Q${x+2.4*s} ${y} ${x} ${y+3*s}Q${x-2.4*s} ${y} ${x} ${y-3*s}Z" fill="${['#e0642a','#ffb84a','#b83a12','#e8ac3e'][i%4]}" opacity="${.5+rnd()*.4}" transform="rotate(${r} ${x} ${y})"/><path d="M${x} ${y-3*s}V${y+3*s}" stroke="#2a1806" stroke-width=".3" opacity=".6" transform="rotate(${r} ${x} ${y})"/>`; } }
-  if (k==='neon'){ for (i=0;i<40;i++) sc+=R(rnd()*100,rnd()*60,.8,.8,'#fff',.3+rnd()*.5); sc+=`<circle cx="50" cy="64" r="28" fill="url(#sun${u})"/>`; for (i=0;i<7;i++) sc+=R(18,52+i*4.4,64,1.2+i*.35,T.bg[1]);
-    let x=0, city=''; const r3=(s=>()=>((s=(s*9301+49297)%233280)/233280))(77); while (x<100){ const w=5+r3()*8, h=8+r3()*22; city+=R(x,92-h,w,h,'#12062a'); for (let wy=92-h+2; wy<90; wy+=3) for (let wx=x+1; wx<x+w-1; wx+=2.4) if (r3()<.35) city+=R(wx,wy,1,1,r3()<.5?A:A2,.8); x+=w+.6; } sc+=city;
-    sc+=R(0,92,100,58,'#0a0420'); for (i=0;i<11;i++) sc+=`<path d="M50 92L${-60+i*22} 150" stroke="${A2}" stroke-width=".55" opacity=".75"/>`; for (i=0;i<8;i++){ const y=92+Math.pow(i/7,1.9)*58; sc+=`<path d="M0 ${y}H100" stroke="${A2}" stroke-width=".55" opacity="${.4+i*.07}"/>`; } }
-  if (k==='night'){ for (i=0;i<110;i++) sc+=R(rnd()*100,rnd()*120,i%11?.7:1.5,i%11?.7:1.5,'#fff',.2+rnd()*.7); sc+=`<path d="M12 40L22 34L30 38L40 30" stroke="${A2}" stroke-width=".4" opacity=".6" fill="none"/>`+[[12,40],[22,34],[30,38],[40,30]].map(([x,y])=>R(x-.8,y-.8,1.6,1.6,'#fff')).join('');
-    sc+=`<path d="M60 18L84 8" stroke="#fff" stroke-width=".7" opacity=".7"/><circle cx="76" cy="30" r="15" fill="#f4f4ff" opacity=".12"/><circle cx="76" cy="30" r="10" fill="#f4f4ff"/><circle cx="71" cy="26" r="10" fill="${T.bg[0]}"/>`+mtn(124,30,'#0a0e28',21)+mtn(134,18,'#05071a',5); for (i=0;i<8;i++) sc+=R(8+i*11+rnd()*4,138+rnd()*4,1,1,'#ffd36b',.8); }
-  if (k==='gold'){ sc+=rays(50,72,32,'#fff4c0',.12); for (let y=0;y<150;y+=10) for (let x=0;x<100;x+=10){ sc+=`<path d="M${x+5} ${y+1}L${x+9} ${y+5}L${x+5} ${y+9}L${x+1} ${y+5}Z" fill="none" stroke="#fff4c0" stroke-width=".45" opacity=".4"/>`; sc+=`<circle cx="${x+5}" cy="${y+5}" r=".7" fill="${(x+y)%20?'#fff4c0':A2}" opacity=".7"/>`; } }
-  // border band pattern + corner pieces
-  const motif={classic:'◆',ember:'▲',frost:'✕',bloom:'●',harvest:'◆',neon:'▬',night:'✦',gold:'◆'}[k];
-  let band=''; for (let t=0;t<1;t+=1/22){ const x=7.4+t*85.2; band+=`<rect x="${x}" y="6.6" width="1.4" height="1.4" fill="${M[1]}" transform="rotate(45 ${x+.7} 7.3)"/><rect x="${x}" y="142" width="1.4" height="1.4" fill="${M[1]}" transform="rotate(45 ${x+.7} 142.7)"/>`; } for (let t=0;t<1;t+=1/32){ const y=9+t*132; band+=`<rect x="6.6" y="${y}" width="1.4" height="1.4" fill="${M[1]}" transform="rotate(45 7.3 ${y+.7})"/><rect x="92" y="${y}" width="1.4" height="1.4" fill="${M[1]}" transform="rotate(45 92.7 ${y+.7})"/>`; }
-  const corner=(x,y,a,b)=>`<g transform="translate(${x} ${y}) scale(${a} ${b})"><path d="M0 0H14V2H2V14H0Z" fill="${M[0]}"/><path d="M3.5 3.5H9V5H5V9H3.5Z" fill="${M[1]}"/><path d="M7 7L10 7L10 10L7 10Z" fill="${A}" transform="rotate(45 8.5 8.5)"/><circle cx="8.5" cy="8.5" r=".8" fill="#fff"/></g>`;
-  const crest=`<g transform="translate(50 66) scale(.84)">
-    ${rays(0,0,16,A,.18,34)}
-    <g fill="${M[1]}" stroke="#0b0710" stroke-width=".8">${[0,1,2,3].map(j=>`<path d="M-15 ${-10+j*5}L${-34+j*3} ${-14+j*7}L${-31+j*3} ${-9+j*7}L-15 ${-5+j*5}Z"/><path d="M15 ${-10+j*5}L${34-j*3} ${-14+j*7}L${31-j*3} ${-9+j*7}L15 ${-5+j*5}Z"/>`).join('')}</g>
-    <g fill="${A2}" opacity=".9">${[0,1,2,3].map(j=>`<path d="M-16 ${-9+j*5}L${-29+j*3} ${-12+j*7}L${-27+j*3} ${-10+j*7}L-16 ${-7+j*5}Z"/><path d="M16 ${-9+j*5}L${29-j*3} ${-12+j*7}L${27-j*3} ${-10+j*7}L16 ${-7+j*5}Z"/>`).join('')}</g>
-    <path d="M0 -24L20.8 -12V12L0 24L-20.8 12V-12Z" fill="#0b0710"/><path d="M0 -21.6L18.7 -10.8V10.8L0 21.6L-18.7 10.8V-10.8Z" fill="url(#cm${u})"/><path d="M0 -21.6L18.7 -10.8L0 0Z" fill="#fff" opacity=".2"/><path d="M0 -17.6L15.2 -8.8V8.8L0 17.6L-15.2 8.8V-8.8Z" fill="#0b0710"/><path d="M0 -16.2L14 -8.1V8.1L0 16.2L-14 8.1V-8.1Z" fill="${T.bg[0]}"/><path d="M0 -16.2L14 -8.1V8.1L0 16.2L-14 8.1V-8.1Z" fill="url(#cg${u})"/>
-    <path d="M-7.6 -9H7.6V-5.2H2V10H-2V-5.2H-7.6Z" fill="#0b0710" transform="translate(.9 .9)"/><path d="M-7.6 -9H7.6V-5.2H2V10H-2V-5.2H-7.6Z" fill="${A}"/><path d="M-7.6 -9H7.6V-7.6H-7.6Z" fill="#fff" opacity=".6"/>
-    <path d="M0 -26.5L2.6 -23.9L0 -21.3L-2.6 -23.9Z" fill="${A2}" stroke="#0b0710" stroke-width=".6"/><path d="M0 21.3L2.6 23.9L0 26.5L-2.6 23.9Z" fill="${A2}" stroke="#0b0710" stroke-width=".6"/></g>`;
-  const ribbon=`<g transform="translate(50 98)"><path d="M-30 -1L-24 -5.4V5.4ZM30 -1L24 -5.4V5.4Z" fill="${M[2]}"/><path d="M-36 -3H-24V5L-28 3.4L-32 5L-36 3.4Z" fill="${M[2]}" stroke="#0b0710" stroke-width=".6"/><path d="M36 -3H24V5L28 3.4L32 5L36 3.4Z" fill="${M[2]}" stroke="#0b0710" stroke-width=".6"/><path d="M-25 -5.4H25V5.4H-25Z" fill="#0b0710"/><path d="M-24 -4.4H24V4.4H-24Z" fill="${M[1]}"/><path d="M-24 -4.4H24V-2.6H-24Z" fill="${M[0]}"/>
-    <text x="0" y="3.1" text-anchor="middle" font-family="'Jersey 15',monospace" font-size="8" fill="#0b0710">TEGA</text></g>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="cb" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cm${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${M[0]}"/><stop offset=".3" stop-color="${M[1]}"/><stop offset=".7" stop-color="${M[2]}"/><stop offset="1" stop-color="${M[1]}"/></linearGradient>
-    <radialGradient id="cg${u}" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="${A2}" stop-opacity=".45"/><stop offset="1" stop-color="${A2}" stop-opacity="0"/></radialGradient>
-    <linearGradient id="bg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.bg[0]}"/><stop offset="1" stop-color="${T.bg[1]}"/></linearGradient><radialGradient id="sun${u}" cx=".5" cy=".25" r=".75"><stop offset="0" stop-color="#ffe94a"/><stop offset=".55" stop-color="#ff4ad8"/><stop offset="1" stop-color="#6a1a9a"/></radialGradient>
-    <radialGradient id="vg${u}" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient>
-    <clipPath id="cl${u}"><rect x="9.6" y="9.6" width="80.8" height="130.8"/></clipPath></defs>
-    <rect width="100" height="150" fill="#0b0710"/>
-    <path d="M1 1H99L94.8 5.2H5.2Z" fill="${M[0]}"/><path d="M1 1L5.2 5.2V144.8L1 149Z" fill="${M[1]}"/><path d="M99 1V149L94.8 144.8V5.2Z" fill="${M[2]}"/><path d="M1 149L5.2 144.8H94.8L99 149Z" fill="${M[3]}"/>
-    <rect x="5.2" y="5.2" width="89.6" height="139.6" fill="#0b0710"/><rect x="6" y="6" width="88" height="138" fill="${M[3]}"/>${band}<rect x="9" y="9" width="82" height="132" fill="#0b0710"/>
-    <g clip-path="url(#cl${u})"><rect width="100" height="150" fill="url(#bg${u})"/>${sc}<rect width="100" height="150" fill="url(#vg${u})"/></g>
-    <rect x="9.6" y="9.6" width="80.8" height="130.8" fill="none" stroke="${M[1]}" stroke-width=".5" opacity=".6"/>
-    ${corner(9.6,9.6,1,1)}${corner(90.4,9.6,-1,1)}${corner(9.6,140.4,1,-1)}${corner(90.4,140.4,-1,-1)}
-    ${crest}${ribbon}</svg>`; };
+ gold:{n:'Gold Foil',p:-1, m:['#fff8d0','#f4c84a','#9a6414','#3e2606'], bg:['#6a4410','#221402'], ac:'#fff4c0', c2:'#ff5a6a'}, map:{n:'The map'}, vault:{n:'The vault'}, twins:{n:'Both of you'}};
 const mx=(a,b,t)=>{ const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), A=p(a), B=p(b); return '#'+A.map((v,i)=>Math.round(v*t+B[i]*(1-t)).toString(16).padStart(2,'0')).join(''); };
 /* each frame / back is drawn once into an image (its own document, so ids never clash and nothing redraws per card) */
-const _cfI={}, _cbI={};
+const _cfI={};
 function cfImg(r,st){ const k=(r||'C')+(st||'X'); return _cfI[k] ||= 'data:image/svg+xml,'+encodeURIComponent(cfSvg(r||'C',st||'X','f')); }
-function cbImg(k){ k=CB_DEF[k]?k:'classic'; return _cbI[k] ||= 'data:image/svg+xml,'+encodeURIComponent(cbSvg(k,'b')); }
+function cbImg(k){ const P=window.PXR||{}; if (k==='twins'&&window.cbTwins) return cbTwins; return (P['cb_'+k]||P.cb_classic||{}).src||''; }
 /* a card that lands face down in your back, then flips (chests, Sunday picks) */
 function cbFlip(front, d){ return `<span class="cbf" style="--d:${(d||0)+.35}s"><span class="cbf-b">${cardBackImg()}</span><span class="cbf-f">${front}</span></span>`; }
 function cardBackImg(cls, k){ k=k||lookBack(); return `<img class="cbk-i ${cls||''} cbk-${k}" src="${cbImg(k)}" alt="">`; }
@@ -116,15 +64,18 @@ const LOOK_LV=8;
 const LOOKS=[{k:'classic',t:'back',p:0},
   {k:'frost',t:'back',p:250,sq:1},{k:'bloom',t:'back',p:250,sq:2},{k:'ember',t:'back',p:250,sq:3},{k:'harvest',t:'back',p:250,sq:4},
   {k:'night',t:'back',p:400,vq:1},{k:'noir',t:'skin',p:300,vq:2,n:'Noir',d:'Black-and-white art, red ink'},{k:'neon',t:'back',p:400,vq:3},{k:'gilded',t:'skin',p:450,vq:4,n:'Gilded',d:'Every card’s art in gold leaf'},
-  {k:'gold',t:'back',p:-1,earn:11}];
+  {k:'gold',t:'back',p:-1,earn:11},
+  /* b473: on the level road, and won from villains (380-skins.js) */
+  {k:'barbell',t:'skin',p:-1,lv:6},{k:'town',t:'skin',p:-1,lv:9},{k:'strings',t:'skin',p:-1,lv:13},{k:'wax',t:'skin',p:-1,lv:17},{k:'contact',t:'skin',p:-1,lv:21},{k:'web',t:'skin',p:-1,win:'Spider'},{k:'drip',t:'skin',p:-1,win:'Leak'},{k:'years',t:'skin',p:-1,win:'last year'},
+  {k:'map',t:'back',p:-1,lv:11},{k:'vault',t:'back',p:-1,lv:19},{k:'twins',t:'back',p:-1,lv:27}];
 const LK_=()=>(R_().looks ||= {own:[], back:'classic', skin:''});
-const lookN=L=>L.n||CB_DEF[L.k]?.n||L.k;
+const lookN=L=>L.n||(L.t==='skin'?SKN[L.k]?.n:CB_DEF[L.k]?.n)||L.k;
 const lookQn=()=>+THIS_Q.split('-Q')[1];
 const lookOnSale=L=>L.p>0&&(L.sq===lookQn()||L.vq===lookQn());
 function lookWhen(L){ const q=L.sq||L.vq; return q?SEASON_T[q].name:''; }
 /* Gold Foil: tier 11 in a season played fully under the b407 rules (tier 11 = 11 villains beaten + their reviews) */
 function lookGoldQ(){ const ef=R_().econFrom; if (!ef) return null; const q0=quarterOf(weekMonday(ef)); try { return seasonsSeen().find(q=>q>q0&&seasonTrack(q).tier>=11)||null; } catch(e){ return null; } }
-function lookOwn(k){ const L=LOOKS.find(x=>x.k===k); if (!L) return false; if (L.p===0) return true; if (L.earn) return !!lookGoldQ(); return (LK_().own||[]).includes(k); }
+function lookOwn(k){ const L=LOOKS.find(x=>x.k===k); if (!L) return false; if (L.p===0) return true; if (L.lv) return levelFor(computeXP())>=L.lv; if (L.win) return SK_WIN[k][1](); if (L.earn) return !!lookGoldQ(); return (LK_().own||[]).includes(k); }
 function lookBack(){ const k=R_().looks?.back; return k&&lookOwn(k)?k:'classic'; }
 function lookSkin(){ const k=R_().looks?.skin; return k&&lookOwn(k)?k:''; }
 function lookOpen(){ return levelFor(computeXP())>=LOOK_LV; }
@@ -151,19 +102,21 @@ function shopTabs(){ return `<div class="sh3-tabs" role="tablist">${[['p','SHIEL
 function shopLooks(){ const g=goldNow(), lv=levelFor(computeXP()), K=LK_(), on=lookOpen(), qn=lookQn(), sea=SEASON_T[qn];
   if (!on) return `<div class="sh3-lock">${cardBackImg('sh3-lb','classic')}<div><b>LOOKS OPEN AT LV ${LOOK_LV}</b><small>${(xpForLevel(LOOK_LV)-computeXP()).toLocaleString()} XP to go · card backs and card art, a new pair every season</small></div></div>`;
   const tile=L=>{ const own=lookOwn(L.k), wear=L.t==='back'?lookBack()===L.k:lookSkin()===L.k, sale=lookOnSale(L);
-    const btn=wear?`<span class="sh3-p on">ON</span>`:own?`<button class="sh3-p own" onclick="lookWear('${L.k}')">USE</button>`:L.earn?`<span class="sh3-p lock">TIER ${L.earn}</span>`:sale?`<button class="sh3-p ${g>=L.p?'buy':''}" onclick="lookBuy('${L.k}')">${L.p} 💰</button>`:`<span class="sh3-p lock">IN ${['','JAN','APR','JUL','OCT'][L.sq||L.vq]}</span>`;
+    const btn=wear?`<span class="sh3-p on">ON</span>`:own?`<button class="sh3-p own" onclick="lookWear('${L.k}')">USE</button>`:L.lv?`<span class="sh3-p lock">LEVEL ${L.lv}</span>`:L.win?`<span class="sh3-p lock">BEAT ${L.win==='last year'?'HIM':'IT'}</span>`:L.earn?`<span class="sh3-p lock">TIER ${L.earn}</span>`:sale?`<button class="sh3-p ${g>=L.p?'buy':''}" onclick="lookBuy('${L.k}')">${L.p} 💰</button>`:`<span class="sh3-p lock">IN ${['','JAN','APR','JUL','OCT'][L.sq||L.vq]}</span>`;
     const art=L.t==='back'?cardBackImg('sh3-ci',L.k):`<span class="sh3-sk sk-${L.k}">${cardBackImg('sh3-ci','classic')}</span>`;
-    return `<div class="sh3-it ${own?'own':sale||L.earn?'':'later'} ${wear?'wear':''}"><div class="sh3-art">${L.t==='skin'?skinPreview(L.k):art}</div><b>${esc(lookN(L))}</b><small>${L.t==='skin'?'CARD ART':'CARD BACK'}</small>${btn}</div>`; };
-  const now=LOOKS.filter(L=>lookOnSale(L)&&!lookOwn(L.k)), mine=LOOKS.filter(L=>lookOwn(L.k)), earn=LOOKS.filter(L=>L.earn&&!lookOwn(L.k)), later=LOOKS.filter(L=>!L.earn&&!lookOwn(L.k)&&!lookOnSale(L));
+    return `<div class="sh3-it ${own?'own':sale||L.earn?'':'later'} ${wear?'wear':''}"><div class="sh3-art ${L.t}">${L.t==='skin'?skinPreview(L.k):art}</div><b>${esc(lookN(L))}</b><small>${L.t==='skin'?'CARD':'CARD BACK'}</small>${btn}</div>`; };
+  const road=LOOKS.filter(L=>L.lv&&!lookOwn(L.k)), wins=LOOKS.filter(L=>L.win&&!lookOwn(L.k)); const now=LOOKS.filter(L=>lookOnSale(L)&&!lookOwn(L.k)), mine=LOOKS.filter(L=>lookOwn(L.k)), earn=LOOKS.filter(L=>L.earn&&!lookOwn(L.k)), later=LOOKS.filter(L=>!L.earn&&!L.lv&&!L.win&&!lookOwn(L.k)&&!lookOnSale(L));
   const nx=SEASON_T[qn%4+1], nxL=LOOKS.filter(L=>(L.sq===qn%4+1||L.vq===qn%4+1)&&!lookOwn(L.k));
   return `${now.length?`<div class="sh3-h"><b>NEW THIS SEASON</b><small>${sea.ic} ${esc(sea.name)} · leaves ${nice(qBounds(THIS_Q)[1])}</small></div><div class="sh3-g two">${now.map(tile).join('')}</div>`:''}
     <div class="sh3-h"><b>YOURS</b><small>${mine.length} of ${LOOKS.length} · tap to use</small></div><div class="sh3-g">${mine.map(tile).join('')}</div>
+    ${wins.length?`<div class="sh3-h"><b>BEAT ONE</b><small>the Spider, the Leak, you last year</small></div><div class="sh3-g">${wins.map(tile).join('')}</div>`:''}
+    ${road.length?`<div class="sh3-h"><b>ON THE LEVEL ROAD</b><small>free at their level</small></div><div class="sh3-g">${road.map(tile).join('')}</div>`:''}
     ${earn.length?`<div class="sh3-h"><b>EARN IT</b><small>reach tier 11 in one season</small></div><div class="sh3-g">${earn.map(tile).join('')}</div>`:''}
     ${later.length?`<div class="sh3-h"><b>COMING BACK</b><small>${nxL.length?`next: ${esc(nx.name)}, ${nice(addDays(qBounds(THIS_Q)[1],1))}`:'each in its season'}</small></div><div class="sh3-g">${later.map(tile).join('')}</div>`:''}
-    <div class="shop-sh">Card backs show when a card flips: chests, Sunday picks, your season finale and locked cards in your collection. Card art changes the picture on every card you play.</div>`; }
+    <div class="shop-sh">Backs show when a card flips: chests, Sunday picks, your season finale. Card designs show on every card, in the fight too.</div>`; }
 /* the same card three ways: a plain one with real art (your most-played kind), in this skin */
 function skinPreview(k){ let c=null; try { const B=wkBoss(); const A=[...(wkHand(B)||[]),...(B.cards||[])]; const ok=x=>x.st&&!x.armor&&cartOf(x); c=A.find(x=>ok(x)&&(x.ty||'attack')==='attack')||A.find(x=>ok(x)&&x.ty!=='rest')||A.find(ok); } catch(e){} const st=c?.st||'STR', src=c?(PXW['cart_'+cartOf(c)]||{}).src||'':'';
-  return `<span class="sh3-cd">${pcHtml(c?pcOf(c,{sk:k}):{l:'Gym session',p:12,t:'action',art:'gym',sk:k})}</span>`; }
+  return `<span class="sh3-cd">${pcHtml(c&&!SK_EX[k]?pcOf(c,{sk:k}):SK_EX[k]?{...SK_EX[k],sk:k}:{l:'Gym session',p:12,t:'action',art:'gym',sk:k})}</span>`; }
 const RW_USD={rw_food:'$20',rw_movie:'$30',rw_off:'no cost',rw_treat:'',rw_event:'$100',rw_big:''};
 function shopRewards(){ const g=goldNow(), pace=goldPace(), L=[...SHOP.filter(it=>it.g==='r').map(it=>({ic:it.ic, n:it.n, d:RW_USD[it.id]||'', c:it.cost, on:`shopBuy('${it.id}')`})), ...RC_().map(x=>({ic:'🎁', n:x.n, d:`$${x.usd}`, c:rcCost(x), on:`rcBuy('${x.id}')`, del:x.id}))].sort((a,b)=>a.c-b.c);
   const away=c=>{ if (g>=c) return 'yours now'; const w=Math.ceil((c-g)/pace); return `about ${w} week${w===1?'':'s'} away`; };

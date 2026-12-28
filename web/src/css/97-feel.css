@@ -20,3 +20,5 @@
 @layer override{#app .ap-w b,#app .wk6-x em{-webkit-line-clamp:none!important;line-clamp:none!important;max-height:none!important;overflow:visible!important}.gl-tt small{white-space:normal!important}
 #app #view .cc-meas{grid-template-columns:1fr!important;display:block!important}}
 @layer override{#app #view .ct-steps i{flex:0 0 auto!important}}
+/* the user: "tega is cut off in today" (the tail of the g was clipped by its own line) */
+.tb6 .tb6-n{gap:1px}.tb6-n b{line-height:1.22;margin-top:-3px}
