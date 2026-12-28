@@ -1,3 +1,75 @@
 balance 200 {"credits":50,"balance":0.0,"usage":{"free":{"enabled":true,"units_left_pct":100,"grants":[{"expires_at":"2026-12-31T08:13:09.017001+00:00","left_pct":100}],"can_claim":false,"claim_reason":"free_clai
-total 0 limit 9.0
-left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_claim_plan_active', 'next_claim_at': None, 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': {'key': 'starter', 'name': 'Starter', 'status': 'active', 'interval': 'month', 'usage_left_pct': 60, 'period_end': '2027-01-28T08:23:45+00:00', 'cancel_at_period_end': False, 'pending_plan_key': None, 'plan_covers_any_job': True, 'paused_until': None, 'price_usd': 10.0, 'underuse': None}, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
+price rs_1 0.1
+price rp_1 0.1
+price rs_2 0.1
+price rp_2 0.1
+price rg_2 0.1
+price rs_3 0.1
+price rp_3 0.1
+price rg_3 0.1
+price rs_4 0.1
+price rp_4 0.1
+price rg_4 0.1
+price rs_5 0.1
+price rp_5 0.1
+price rg_5 0.1
+price rs_6 0.1
+price rp_6 0.1
+price rg_6 0.1
+price rs_7 0.1
+price rp_7 0.1
+price rg_7 0.1
+price rs_8 0.1
+price rp_8 0.1
+price rg_8 0.1
+price rs_9 0.1
+price rp_9 0.1
+price rg_9 0.1
+price rs_10 0.1
+price rp_10 0.1
+price rg_10 0.1
+price ch_1 0.1
+price ch_2 0.1
+price ch_3 0.1
+price bd_R 0.1
+price bd_E 0.1
+price bd_L 0.1
+price bd_P 0.1
+total 3.6 limit 4.5
+made sprites/rd/rs_1.png (48, 32) cost 0.0
+made sprites/rd/rp_1.png (96, 56) cost 0.0
+made sprites/rd/rs_2.png (48, 32) cost 0.0
+made sprites/rd/rp_2.png (96, 56) cost 0.0
+made sprites/rd/rg_2.png (208, 120) cost 0.0
+made sprites/rd/rs_3.png (48, 32) cost 0.0
+made sprites/rd/rp_3.png (96, 56) cost 0.0
+made sprites/rd/rg_3.png (208, 120) cost 0.0
+made sprites/rd/rs_4.png (48, 32) cost 0.0
+made sprites/rd/rp_4.png (96, 56) cost 0.0
+made sprites/rd/rg_4.png (208, 120) cost 0.0
+made sprites/rd/rs_5.png (48, 32) cost 0.0
+made sprites/rd/rp_5.png (96, 56) cost 0.0
+made sprites/rd/rg_5.png (208, 120) cost 0.0
+made sprites/rd/rs_6.png (48, 32) cost 0.0
+made sprites/rd/rp_6.png (96, 56) cost 0.0
+made sprites/rd/rg_6.png (208, 120) cost 0.0
+made sprites/rd/rs_7.png (48, 32) cost 0.0
+made sprites/rd/rp_7.png (96, 56) cost 0.0
+made sprites/rd/rg_7.png (208, 120) cost 0.0
+made sprites/rd/rs_8.png (48, 32) cost 0.0
+made sprites/rd/rp_8.png (96, 56) cost 0.0
+made sprites/rd/rg_8.png (208, 120) cost 0.0
+made sprites/rd/rs_9.png (48, 32) cost 0.0
+made sprites/rd/rp_9.png (96, 56) cost 0.0
+made sprites/rd/rg_9.png (208, 120) cost 0.0
+made sprites/rd/rs_10.png (48, 32) cost 0.0
+made sprites/rd/rp_10.png (96, 56) cost 0.0
+made sprites/rd/rg_10.png (208, 120) cost 0.0
+made sprites/rd/ch_1.png (64, 64) cost 0.0
+made sprites/rd/ch_2.png (64, 64) cost 0.0
+made sprites/rd/ch_3.png (64, 64) cost 0.0
+made sprites/rd/bd_R.png (96, 96) cost 0.0
+made sprites/rd/bd_E.png (96, 96) cost 0.0
+made sprites/rd/bd_L.png (96, 96) cost 0.0
+made sprites/rd/bd_P.png (96, 96) cost 0.0
+left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_claim_plan_active', 'next_claim_at': None, 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': {'key': 'starter', 'name': 'Starter', 'status': 'active', 'interval': 'month', 'usage_left_pct': 40, 'period_end': '2027-01-28T08:23:45+00:00', 'cancel_at_period_end': False, 'pending_plan_key': None, 'plan_covers_any_job': True, 'paused_until': None, 'price_usd': 10.0, 'underuse': None}, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
