@@ -1,0 +1,18 @@
+name: Retro Diffusion
+on:
+  push: { branches: [art-places], paths: ['ci/run-retro'] }
+permissions: { contents: write }
+jobs:
+  rd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests pillow
+      - env: { RDKEY: "${{ secrets.RETRO_DIFFUSION_KEY }}" }
+        run: python scripts/retro.py 2>&1 | tee ci/retro/run.log
+      - if: always()
+        run: |
+          git config user.name "tega-ci"; git config user.email "ci@users.noreply.github.com"
+          git add ci/retro sprites/rd; git commit -qm "ci: retro diffusion [skip ci]" || true
+          for i in 1 2 3; do git pull --rebase -X theirs -q origin art-places && git push -q origin HEAD:art-places && break; sleep 5; done
