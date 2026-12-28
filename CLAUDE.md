@@ -1,5 +1,9 @@
 # Tega.exe — notes for Claude sessions
 
+## Handoff (Dec 28, the user's call)
+- **Start of every session: read `HANDOFF.md` first.** It is the newest state and wins over older notes below.
+- **Rewrite it (one page: goal, state, rules, turned down, next) whenever a chat has grown long, before a big change of topic, and before ending a stage.** Commit it to `game-first`, then tell the user in one line that a new chat can start with "read the handoff".
+
 ## Ask before shipping
 - Every push to main builds a new iPhone app the user has to reinstall. Commit locally, show the change, and **ask before pushing or publishing the web copy**. Batch changes into one update.
 - **Dec 24, the user's call: stop offering to ship each fix.** Work on `game-first` through as much of the app as possible; only bring up a build when the whole overhaul is worth showing, or when something on the phone is broken.
