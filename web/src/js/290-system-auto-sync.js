@@ -135,7 +135,7 @@ function dlAddOpen(){ dFold.dladd=true; dlSheetOpen(); setTimeout(()=>document.q
 function lootGroup(L){ const m=new Map(); for (const it of L){ const k=it.n+'|'+it.r; if (m.has(k)) m.get(k)[1]++; else m.set(k,[it,1]); } return [...m.values()]; }
 function dreamCard(){ try { const R=R_(); return `<div class="card sec"><div class="hdr"><h2>Dream clients</h2><span class="sub">${R.dream.filter(d=>dreamCaught(d)).length}/${R.dream.length} booked</span></div>
   <div class="bgrid">${R.dream.map((d,i)=>{ const c=dreamCaught(d); return `<div data-hold="dream:${i}" class="bcard dream ${c?'got':''}" style="--rc:${c?'#f5c542':'#444'}"><div class="bc-r">${c?'BOOKED':'NOT YET'}</div><b class="bc-n">${esc(d)}</b><button class="x" onclick="dreamDel(${i})" aria-label="Remove">✕</button></div>`; }).join('')}</div>
-  <form class="ct-add" style="margin-top:8px" onsubmit="return dreamAdd(event)"><input class="inp" placeholder="a client you want (e.g. Prada)"><button class="btn sm">Add</button></form></div>`; } catch(e){ return ''; } }
+  <form class="ct-add" style="margin-top:8px" onsubmit="return dreamAdd(event)"><input class="inp" placeholder="A client you want"><button class="btn sm">Add</button></form></div>`; } catch(e){ return ''; } }
 
 /* ===================== Content · Viewfinder (b188) ===================== */
 // the next post: the idea furthest along, on the next open post day

@@ -78,6 +78,10 @@
    "anchor": "/* b471: the turn of a week, a season, a year */"
   },
   {
+   "file": "css/97-feel.css",
+   "anchor": "/* b471: the turn of a week, a season, a year */"
+  },
+  {
    "file": "body.html",
    "anchor": "</style>\n"
   },
@@ -435,6 +439,10 @@
   },
   {
    "file": "js/378-turn.js",
+   "anchor": "/* ===================== b471: THE TURN. Closing a week, a season, a year, and choosing what comes next."
+  },
+  {
+   "file": "js/379-feel.js",
    "anchor": "/* ===================== b471: THE TURN. Closing a week, a season, a year, and choosing what comes next."
   },
   {

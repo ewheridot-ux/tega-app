@@ -3,7 +3,7 @@
    the card is the action's second life: you play it against this week's villain. Money goals are money quests, not bosses. */
 const RULES={ bombP:25, dailyP:3, checkinP:2, closeP:2, winP:4, mainP:15, weeklyP:10, sideP:{S:5,M:15,B:40}, gymP:12, prP:5, deadlineP:10, castP:8, optP:10, jobP:35,
   hand:8, handPer5:1, fadeDays:3, weak:2, cap:4, titleX:.1, wkHpPct:.6, wkHpMin:40, p3Hp:.36, v4Hp:.6, tnHp:.33, tnStat:.35, tnGr:.4, tnUp:1.13, tnDown:.78, tnMax:6, tnCl:1.04, shields:3, shieldPct:.16, shieldHp:.05, statStep:5, statMax:5, statHp:.8, sqHp:1.7, sqHide:.25, sqWind:.25, sqHeal:.12, sideHp:1.5, sideNights:3, sideDays:14, sideRest:28, sideCard:20, finP:10, finAlly:6, healPct:.05, armorMax:8, brokenX:2, mainHp:1.1, escape:1.2, wkXP:100, yrXP:1000, seasonPct:.7, yearPct:.7, yearWin:['12-15','01-14'] };
-const YEAR_BOSS={n:'The Old Year', ic:'⌛', c:'#ffd36b', t:'Everything you said you would do'};
+const YEAR_BOSS={n:'You, last year', ic:'⌛', c:'#ffd36b', t:'Everything you said you would do'};
 function areaOfTrack(t){ const a=AREAS.find(x=>(x.tracks||[x.track]).includes(t)); return a?a.k:'MIND'; }
 function areaOf(k){ return AREAS.find(a=>a.k===k)||AREAS[AREAS.length-1]; }
 function habitArea(h){ if (h.area) return h.area; if (/read|study|learn/i.test(h.name||'')) return 'MIND'; const n=((h.name||'')+' '+(h.id||'')).toLowerCase();
@@ -253,11 +253,11 @@ function yearBoss(y){ y=y||yearOf(); return rpgC('yb:'+y,()=>{ const Y=(S.years|
 function yearBossXP(){ return Object.keys(R_().yboss||{}).length*RULES.yrXP; }
 function yearFight(last){ const Y=yearBoss(), P=((R_().yplay||{})[Y.y])||{}, H=Y.deck.filter(c=>!P[c.id]), need=Math.max(1,Y.need), qs=[1,2,3,4].map(i=>Y.y+'-Q'+i), seals=qs.filter(q=>{ try { return seasonBoss(q).dead; } catch(e){ return false; } });
   const al=seals.map(q=>({k:SEASON_SK[+q.slice(-1)], n:String(SEASON_BOSS[+q.slice(-1)].n).replace(/^The /,'')})), close=(+Y.y+1)+'-'+RULES.yearWin[1];
-  const msg=last?`${esc(heroName().toUpperCase())} played <y>${last>1?last+' cards':'a card'}</y>! −${last}`:Y.dead?`The Old Year is beaten. ${Y.y} Conqueror.`
-    :Y.open?`The Old Year counts the sands. <y>${Y.hp}</y> card${Y.hp===1?'':'s'} to win.`:`Showdown opens <y>${esc(nice(Y.opens))}</y>. Build the deck all year.`;
+  const msg=last?`${esc(heroName().toUpperCase())} played <y>${last>1?last+' cards':'a card'}</y>! −${last}`:Y.dead?`Last year’s you is beaten. ${Y.y} Conqueror.`
+    :Y.open?`Last year’s you is on the throne. <y>${Y.hp}</y> card${Y.hp===1?'':'s'} to win.`:`Showdown opens <y>${esc(nice(Y.opens))}</y>. Build the deck all year.`;
   const cards=H.map(c=>{ const sq=/^sq-/.test(c.id), ms=/^ms-/.test(c.id), k=sq?SEASON_SK[+c.id.split('-Q')[1]?.[0]]:''; return {r:sq?3:ms?2:3, art:(sq&&bigStill(k))||(PXW.cart_main||{}).src, p:1, name:c.text.replace(/ · Q\d$/,''), txt:sq?'season kill':ms?'milestone':'yearly goal', plate:sq?'ALLY':ms?'MILESTONE':'GOAL', act:`yearPlay('${esc(c.id)}')`}; });
   bigArena({c:Y.c, ar:'arena_night', last, empty:'Season kills, yearly goals and milestones become cards.', open:Y.open&&!Y.dead,
-    foe:{k:'oldyear', n:'Old Year', ic:Y.ic, tag:Y.y, segs:4, left:Y.hp/need, sub:Y.dead?'BEATEN':`SEAL ${Math.min(4,seals.length+1)}/4`, count:`${Y.used}/${need} DECK`, dead:Y.dead, pct:Y.hp/need},
+    foe:{k:'oldyear', n:'You, last year', ic:Y.ic, tag:Y.y, segs:4, left:Y.hp/need, sub:Y.dead?'BEATEN':`SEAL ${Math.min(4,seals.length+1)}/4`, count:`${Y.used}/${need} DECK`, dead:Y.dead, pct:Y.hp/need},
     intent:Y.dead?null:Y.open?{ic:'⌛',t:`SANDS · ENDS ${nice(close).toUpperCase()}`, s:`${Y.hp} more card${Y.hp===1?'':'s'} beats it`}:{ic:'⌛',t:`OPENS ${nice(Y.opens).toUpperCase()}`, s:`${Y.deck.length}/${need} cards so far`},
     allies:al, msg, cards, p3:finP3('yb',Y.y)?['yb',Y.y]:null,
     btns:Y.open&&!Y.dead&&H.length?[[`PLAY ALL${H.length>1?` <small class="num">−${H.length}</small>`:''}`,`yearPlay('*')`,1],['LOG',`fightEnd();go('year')`],['RUN','fightEnd()']]:[['LOG',`fightEnd();go('year')`,1],['RUN','fightEnd()']]}); }

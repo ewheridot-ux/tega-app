@@ -1,0 +1,22 @@
+/* ===================== b472: nothing cut off, and Today ends like a camp, not like a form ===================== */
+#app{position:relative}
+.td-nb{margin:22px 0 26px;padding:0;color:#fff;background:none;box-shadow:none;rotate:none;display:grid;gap:10px}
+.td-nb form{margin:0;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;min-height:54px;background:#0b0710b0;box-shadow:0 0 0 2px var(--c-ink),inset 0 -3px 0 #0006}
+.fe7-i{display:block;width:32px;height:32px;margin-left:10px;background:center/contain no-repeat;image-rendering:pixelated}
+.td-nb .td-l{gap:0;margin:-10px 0 0}.td-nb .td-l:empty{display:none}.td-nb .td-l>div{min-height:46px;background:#0b071070;box-shadow:0 0 0 2px var(--c-ink);grid-template-columns:48px minmax(0,1fr) 44px}
+.td-nb .td-l span{color:#fff}.td-nb .td-l .on span{color:#a898c0}.td-nb .td-l>div>button i{width:22px;height:22px;margin:0;background:#1a1028;box-shadow:0 0 0 2px #ffcf7a}.td-nb .td-l>div>.x{color:#9a88b8}.td-nb .td-st{margin-left:15px;background:#ffc44a}
+@layer override{#app #view .td-nb .inp{color:#fff!important;box-shadow:none!important;font:23px/1.1 var(--f-body)!important;min-height:50px}#app #view .td-nb .inp::placeholder{color:#b8a6d4!important}#app #view .td-nb form .btn{min-width:44px;min-height:48px;padding:0!important;font:30px/1 var(--f-title)!important;color:#ffcf5a!important}
+#app #view .hb7-e{padding:2px 18px 6px!important}
+/* a bar at nothing shows nothing */
+#app #view .g-bar>b,.modal .g-bar>b,#g-sheet .g-bar>b{min-width:0!important}
+/* words wrap instead of ending in dots */
+#app #view button:has(.tkl-p) em,#app #view .gb6-k,#app #view .dd-r b,#app #view .bil-t small,#app #view .txd small,#app #view .txd b,.yg-poses :is(em,small),#g-sheet .txd b{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;-webkit-line-clamp:none!important;line-clamp:none!important}
+#app #view .phsteps{grid-template-columns:repeat(3,minmax(0,1fr))!important}#app #view .phsteps small{overflow:visible!important}
+#app #view .dc-tiles small{font-size:17px!important}
+#app #view .cc-meas,#app #view .cc-meas .sub{width:auto!important;max-width:none!important}
+#app #view .ct-steps{flex-wrap:wrap!important}#app #view .ct-it{padding-right:6px!important;min-width:0!important}}
+.cl-top h2{position:relative;z-index:1;text-shadow:3px 0 var(--c-ink),-3px 0 var(--c-ink),0 3px var(--c-ink),0 -3px var(--c-ink)}
+.fe7-r{margin:16px 0 4px;text-align:center}.fe7-r .btn{width:100%}.fe7-r p{margin:9px 0 0;font:19px/1.1 var(--f-body);color:#cdbbe6}
+@layer override{#app .ap-w b,#app .wk6-x em{-webkit-line-clamp:none!important;line-clamp:none!important;max-height:none!important;overflow:visible!important}.gl-tt small{white-space:normal!important}
+#app #view .cc-meas{grid-template-columns:1fr!important;display:block!important}}
+@layer override{#app #view .ct-steps i{flex:0 0 auto!important}}

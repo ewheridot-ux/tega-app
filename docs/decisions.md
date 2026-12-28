@@ -159,3 +159,5 @@ Moved to `docs/rulebook.md` (b446). That page is the only one that counts; secti
 - Side quests replace the monthly area bosses that stopped working when the weekly villain arrived. They pay a stat point and a card, never XP or gold, so the economy doesn't move.
 - Last year's you becomes the year boss from 2027. The Old Year 2026 is already open and keeps its rules.
 - Simulated: season boss with half the goals hit, careful play wins about 70%; with three quarters, about all. Side bosses about 65-90%.
+
+**Dec 28 (b472), the user:** the last villain has one name and one face: "You, last year", who looks like you. The name Old Year is gone from the screens.

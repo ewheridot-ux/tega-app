@@ -12,7 +12,7 @@ Where the Game System Design doc, `decisions.md` or an old comment says somethin
 - First opened in November or December, it is already next year's town. Nothing in it may ever mention a missed day.
 
 ## Today (b463)
-- It is your camp, one place from the sky down, everything once: the week as lanterns and your streak, your Top 3 in the firelight, habits, the goals above today, tonight's villain, the notebook. The Top 3 is always the biggest thing.
+- It is your camp, one place from the sky down, everything once: the week as lanterns, your Top 3 in the firelight, habits (Edit habits sits under the shelf), the goals above today, tonight's villain, then two lines to write a to do or a good thing. The page ends there (b472): a rest day is taken at the fire, with the streak it protects. The Top 3 is always the biggest thing.
 - **Your look is yours.** Hair, skin, build, face, jewellery and head coverings never cost anything or change a fight; seven pieces are won from villains. The flag you draw flies on every place you hold.
 - **Your class is your clothes.** Picking a class changes what you wear everywhere; changing clothes at the mirror changes your class (same rule for when you can switch). Hair, face, hat and dye are free.
 
@@ -95,7 +95,7 @@ actions of its kind that week**.
 
 ## Your corner and December
 - A villain you've beaten stands in your corner against last year's you; the rest stand in his.
-- From 2027 the year's last boss **is you, last year** (December 15 to January 14), one try a day. Each year goal you hit takes 8% off his health, up to 40%. Without a full last year in the app, the Old Year fights as before.
+- From 2027 the year's last boss **is you, last year** (December 15 to January 14), one try a day. Each year goal you hit takes 8% off his health, up to 40%. Without a full last year in the app he plays five set cards instead. **He is always called “You, last year” and always looks like you** (b472): the name Old Year is gone from every screen; `oldyear` is only his key in the code.
 
 ## The Clash (from b458; replaces "The night", the signature moves, traps, shields and class charges below for every night from the day it arrives)
 - **You fight until you're out of cards** (b469), knocked down, or you leave: what you didn't play stays for tomorrow, and one more real thing today opens the fight again. Cards pile up on both sides. Get past his total and he has to answer. Whoever stops or runs out takes the hit: 1 + a quarter of the cards on the table squared.
@@ -133,13 +133,13 @@ actions of its kind that week**.
 | Someday Spider | study | WEB: only two cards count | a Make card |
 | Iron Warden | training | GATE: halves a full three-card night | an Action card, or stop at two |
 | Frost / Bloom / Heat / Harvest boss | | FREEZE (web) / THORNS (armour) / SCORCH (gate) / REAP (hide) | Rest / two small / Rest / Money |
-| The Old Year | | ALMOST (lock) | a Mind card |
+| You, last year | | ALMOST (lock) | a Mind card |
 
 - On a plain night the same type stops it (Golem: Make).
 - One villain a week, Monday to Sunday night: the pattern most in your way over the last two weeks.
 - HP is sized to you. **From the first Monday after b455:** a third of what your last four weeks could really have hit for, pairs and all (never under 24). 13% tougher after a win, 22% easier after an escape,
   between 60% and 600%, so a stronger you keeps meeting a stronger him. 4% more in a week with a class. Weeks begun before that keep 60% of the best three cards a night (55-165%; 185% with a class). `node tests/fight.mjs` keeps it honest: thinking must beat throwing your three biggest cards against every villain.
-- Season boss: last week of the season; key results you hit hurt it. The Old Year: December 15 to January 14.
+- Season boss: last week of the season; key results you hit hurt it. You, last year: December 15 to January 14.
 
 ## Closing a week, a season, a year
 - The week closes from Sunday to Wednesday, the season in its last 3 days or the 3 weeks after, the year from Dec 29 to Jan 31. The sign stands on Today until it is done, then never nags. Missing one costs nothing.

@@ -151,7 +151,7 @@ function vetAdd(ev){ ev.preventDefault(); const f=ev.target, g=k=>f.querySelecto
 function dCasters(){ const C=cstCRM(), HC=C.hidden||{}, all=vetAll().filter(c=>!HC[c.id]), drop=all.filter(c=>c.k==='drop'), mail=all.filter(c=>c.k==='mail');
   return `<div class="card sec"><h2 style="font-size:22px;margin:0 0 4px">Casters</h2>
     <div class="sub" style="font-size:17px">Drop-off 1–2 days · mail-in 1–2 weeks</div>
-    <form class="ct-add" style="margin-top:10px" onsubmit="return cstWhere(event)"><input class="inp" placeholder="your address or ZIP (for directions)" value="${esc(C.where||'')}" autocomplete="postal-code"><button class="btn sm">Set</button></form>${isNative()?'<button class="btn ghost sm" style="margin-top:8px" onclick="cstLocate()">📍 Use my location</button>':''}</div>
+    <form class="ct-add" style="margin-top:10px" onsubmit="return cstWhere(event)"><input class="inp" placeholder="Address or ZIP" value="${esc(C.where||'')}" autocomplete="postal-code"><button class="btn sm">Set</button></form>${isNative()?'<button class="btn ghost sm" style="margin-top:8px" onclick="cstLocate()">📍 Use my location</button>':''}</div>
   ${(C.jobs||[]).some(j=>!j.back)?`<div class="help sec keep" style="padding:0 6px">🔥 Out now: ${(C.jobs||[]).filter(j=>!j.back).map(j=>`${esc(j.pid)} at ${esc(j.caster)} · day ${daysBetween(j.sent,TODAY)}`).join(' · ')}</div>`:''}
   <div class="card sec"><div class="hdr"><h2>🚶 Drop off · Chicago</h2><span class="sub">Jewelers Row</span></div><div class="stack" style="gap:8px">${drop.map(vetCard).join('')}</div></div>
   <div class="card sec"><div class="hdr"><h2>📦 Mail in</h2></div><div class="stack" style="gap:8px">${mail.map(vetCard).join('')}</div></div>

@@ -53,7 +53,7 @@ function vContent(){
   if (ctTab==='create') return head + vCreate();
   if (ctTab==='ideas'){
     const groups=CSTAGES.map(([k,l])=>[k,l,I.filter(x=>x.st===k)]);
-    return head+`<div class="card sec"><form class="ct-add" onsubmit="return ideaAdd(event)"><input class="inp" id="ideaNew" placeholder="idea — bench timelapse, sketch to wax, fit check" required><button class="btn sm">Add</button></form></div>
+    return head+`<div class="card sec"><form class="ct-add" onsubmit="return ideaAdd(event)"><input class="inp" id="ideaNew" placeholder="An idea for a post" required><button class="btn sm">Add</button></form></div>
       ${groups.filter(([k,,L])=>L.length&&k!=='posted').map(([k,l,L])=>`<div class="card sec"><div class="hdr"><h2>${l}</h2><span class="sub">${L.length}</span></div>${L.map(x=>ideaRow(x)+`<div class="ct-pp">${PILLARS.map(([p,pl,ic])=>`<button class="${x.p===p?'on':''}" onclick="ideaPillar('${x.id}','${p}')">${ic} ${pl}</button>`).join('')}<button class="x" onclick="ideaDel('${x.id}')" aria-label="Delete">✕</button></div>`).join('')}</div>`).join('')}
       ${(()=>{ const P=groups[4][2]; return P.length?`<div class="card sec"><details><summary><b>Posted</b> <span class="sub">${P.length}</span></summary>${P.slice().reverse().map(ideaRow).join('')}</details></div>`:''; })()}`;
   }
