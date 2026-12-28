@@ -24,7 +24,7 @@ function campTodos(){ const d=S.days[TODAY]||{}, L=[];
   return L; }
 /* the camp's own ground, running on under the whole page */
 let _campG=null; async function plTile0(src){ if (_campG||!src) return; _campG=1; const im=await CAMP.kit.load(src), c=document.createElement('canvas'); c.width=200; c.height=96; const g=c.getContext('2d'); for (const [x,y] of [[1,1],[-1,1],[1,-1],[-1,-1]]){ g.save(); g.translate(x<0?200:0,y<0?96:0); g.scale(x,y); g.drawImage(im,40,340,100,48,0,0,100,48); g.restore(); } g.fillStyle='rgba(12,7,18,.78)'; g.fillRect(0,0,200,96); document.documentElement.style.setProperty('--campg',`url(${c.toDataURL()})`); }
-const CAMPH=186, CAMPUP=19;   /* b463: the scene is the page: the painting's own night sky on top (your week hangs in it as lanterns), its ground runs on under your three cards. Units of 2 css px */
+const CAMPH=171, CAMPUP=34;   /* b463: the scene is the page: the painting's own night sky on top (your week hangs in it as lanterns), its ground runs on under your three cards. Units of 2 css px */
 function campHtml(){ return `<div class="camp" id="camp" style="height:${(CAMPH-10)*CAMP.kit.S*Math.min(1.4,innerWidth/390)}px" aria-label="Camp"></div>`; }
 const CAMP=(()=>{
   const S = 2, OUT = '#0b0710';
@@ -91,10 +91,10 @@ const CAMP=(()=>{
         px(q,12,0,1,5,'#7a6244'); px(q,9,5,7,1,OUT); px(q,8,6,9,3,OUT); px(q,9,6,7,2,'#8a6a3a'); px(q,9,6,7,1,'#c89a4c'); px(q,7,9,11,12,OUT); px(q,8,9,9,11,G?G[1]:'#241a34'); if (G){ px(q,10,12,5,7,G[0]); px(q,8,18,9,2,G[2]); px(q,12,10,1,3,'#fff'); } else { px(q,8,9,1,11,'#3a2c50'); } px(q,10,9,1,11,G?'#0b071030':'#1a1228'); px(q,14,9,1,11,G?'#0b071030':'#1a1228'); px(q,8,20,9,2,'#8a6a3a'); px(q,8,22,9,1,OUT);
         const l=parseD(d).toLocaleDateString('en-US',{weekday:'narrow'}); if (cur){ px(q,7,24,11,9,OUT); px(q,8,25,9,8,PAL.gold); t3(q,l,11,27,'#2a1405'); } else t3(q,l,11,26,on?'#ffe8b8':'#8a80a0',OUT);
         const e=place(c,LX(i),LY(i)-1,'z-ln'); if (d<=TODAY){ e.setAttribute('role','button'); e.setAttribute('aria-label',`${nice(d)}${on?', lit':''}`); } if (d<=TODAY) e.onclick=()=>{ curDay=d; tdSel=null; render(); }; else e.style.pointerEvents='none'; });
-      if (F.n>0){ const b=document.createElement('button'); b.className='z-stk'; b.innerHTML=`<b>${F.n}</b><span>day${F.n===1?'':'s'} in a row</span>`; b.setAttribute('aria-label',`Your streak: ${F.n} days`); b.onclick=flameOpen; me.appendChild(b); }
+      /* Dec 27, the user: no big streak count here, it took up too much. The lanterns are the week; tap the fire for the number. */
       /* a chest waits on the ground */
       const thing=async(ic,x,y,cls,al,fn)=>{ if (!A[ic]) return; const c=cv(32,32); c.getContext('2d').drawImage(await load(A[ic]),0,0); const e=place(c,x,y,cls); e.setAttribute('role','button'); e.setAttribute('aria-label',al); e.onclick=fn; return e; };
-      if (ch) await thing('ic_chest',-5,144,'z-sb z-cst',`${ch} chest${ch===1?'':'s'} waiting`,()=>chestNext()); }
+      if (ch) await thing('ic_chest',-5,163-CAMPUP,'z-sb z-cst',`${ch} chest${ch===1?'':'s'} waiting`,()=>chestNext()); }
     me.dataset.up='1'; me.style.visibility=''; if (old) old.remove(); }
   async function log(id, c){ if (c){ c.classList.add('lit'); try { hapHit('light'); } catch(e){} } await new Promise(r=>setTimeout(r,c?320:0));
     if (id.startsWith('h:')) toggleHabit(id.slice(2)); else if (id.startsWith('t:')) toggleTop3(+id.slice(2)); }
