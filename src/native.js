@@ -360,7 +360,9 @@ async function syncReminders() {
     let brief = ''; try { brief = typeof window.tegaBrief === 'function' ? window.tegaBrief(startKey) : ''; } catch (e) {}
     list.push({ id: 2001, title: 'Start the day', body: brief ? brief + '\nCheck in · set your top 3' : 'Check in and set your top 3 · ' + BRAND, schedule: { at: at(startKey, 9, 0) } });
     const dow = now.getDay(), sun = keyOf(new Date(now.getTime() + ((7 - dow) % 7) * 864e5));
-    if (at(sun, 18) > now) list.push({ id: 2002, title: 'Sunday Review', body: 'Recap, grade, plan next week · +50 XP', schedule: { at: at(sun, 18, 0) } });
+    if (at(sun, 18) > now) list.push({ id: 2002, title: 'It’s Sunday', body: 'Close the week and pick next week’s goals.', schedule: { at: at(sun, 18, 0) } });
+    /* b471: the last evening of a season, and of the year */
+    { const qe = new Date(now.getFullYear(), (Math.floor(now.getMonth() / 3) + 1) * 3, 0), k = keyOf(qe), y = qe.getMonth() === 11; if (at(k, 17) > now && qe - now < 21 * 864e5) list.push({ id: 2003, title: y ? qe.getFullYear() + ' ends tonight' : 'The season ends tonight', body: y ? 'Look back at your year and build the next one.' : 'See what you did and set your next goals.', schedule: { at: at(k, 17, 0) } }); }
     try {
       const dls = (typeof dlAll === 'function' ? dlAll() : []).filter(x => !x.done && x.src !== 'check');
       let i = 0;

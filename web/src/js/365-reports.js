@@ -39,7 +39,7 @@ function dataCard(){ const on=navigator.onLine, cloud=typeof dbHandle!=='undefin
     <div class="dc-btns"><button class="dc-undo" ${u?`onclick="cloudRestore('${u.id}',${u.days})"`:'disabled'}>⟲ UNDO TODAY<small>${u?`back to ${new Date(u.archived_at).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})}`:cloud?'no copy from before today yet':'needs the cloud'}</small></button>
       <button onclick="dataPickOpen()">PICK A DAY<small>${cloud?'30 days of copies':'needs the cloud'}</small></button>
       <button onclick="backupSave()">EXPORT ALL<small>one file you own</small></button></div></div>`; }
-function dataPickOpen(){ gSheetLive(()=>`<h2 class="g-sh-t">Pick a day</h2><div class="help keep">Every copy below is your whole app at that moment. Restoring keeps today's version in the list too, so you can come back.</div>${cloudHist().replace('<details class="pc-edit"','<details class="pc-edit" open')}`); }
+function dataPickOpen(){ gSheetLive(()=>`<h2 class="g-sh-t">Pick a day</h2><div class="help keep note">${cloudHist()?`Go back to how the app was on a day. Today is kept too.`:`No copies yet. Sign in and one is kept every day.`}</div>${cloudHist().replace('<details class="pc-edit"','<details class="pc-edit" open')}`); }
 
 /* b438: Account (App Store 5.1.1(v)) — who you're signed in as, sign out, and Delete account. Only on the phone build, where accounts exist. */
 function accountCard(){ const A=window.native&&window.native.account; if (!A) return '';

@@ -90,9 +90,9 @@ function coLid(S,a){ let best=0; for (const k in S.lid){ const v=+k; if (Math.ab
 
 let CO=null;
 function coPlay(o){ coEnd(true); const W=innerWidth, H=innerHeight, PX=3, lw=Math.ceil(W/PX), lh=Math.ceil(H/PX), cx=W/2, foot=Math.round(H*.64), r=o.r, S=coSprites(r); coWork(S,4);
-  const el=document.createElement('div'); el.id='co'; el.className='td1';
+  const el=document.createElement('div'); el.id='co'; el.className='td1'; el.style.setProperty('--cobg',`url(${(PXW.arena_vault||{}).src||''})`);
   el.innerHTML=`<div class="co-bg"></div><canvas class="co-cb" width="${lw}" height="${lh}"></canvas><div class="co-lay"><div class="co-dim"></div></div><canvas class="co-cf" width="${lw}" height="${lh}"></canvas>
-    <div class="co-t"></div><div class="co-gold num">💰 ${o.gold0.toLocaleString()}</div><div class="co-hint">TAP THE CHEST</div><div class="co-pips"><i></i><i></i><i></i></div><button class="co-skip" aria-label="Skip">SKIP ▸▸</button><div class="co-end"></div>`;
+    <div class="co-t"></div><div class="co-gold num" style="padding-left:40px;background-image:url(${(window.PXC||{}).ic_coin||''});background-repeat:no-repeat;background-position:8px 50%;background-size:24px;image-rendering:pixelated">${o.gold0.toLocaleString()}</div><div class="co-hint">TAP THE CHEST</div><div class="co-pips"><i></i><i></i><i></i></div><button class="co-skip" aria-label="Skip">SKIP</button><div class="co-end"></div>`;
   document.body.appendChild(el); const $=s=>el.querySelector(s), lay=$('.co-lay');
   const Sp=(x,k=180,c=16)=>({x,v:0,to:x,k,c}), stepS=(s,dt)=>{ const a=-s.k*(s.x-s.to)-s.c*s.v; s.v+=a*dt; s.x+=s.v*dt; };
   let seed=7; const rnd=()=>((seed=(seed*16807)%2147483647)-1)/2147483646;
@@ -188,8 +188,7 @@ function coFrame(dt){ const G=CO; if (!G) return; const {fx}=G, CH=G.CH, S=G.S, 
   coBack(dt); coParts(dt); coTitleStep(dt); coGold(dt); fx.stepS(G.dim,dt); G.el.querySelector('.co-dim').style.opacity=G.dim.x;
   G.shake*=Math.pow(.0009,dt); const s=G.shake, ox=(fx.rnd()-.5)*s, oy=(fx.rnd()-.5)*s; for (const q of ['.co-lay','.co-cb','.co-cf']) G.el.querySelector(q).style.transform=`translate(${ox}px,${oy}px)`; }
 function coBack(dt){ const G=CO, c=G.cb, lw=G.lw, lh=G.lh, PX=G.PX; c.clearRect(0,0,lw,lh); G.rays+=(G.raysTo-G.rays)*Math.min(1,dt*3);
-  const fy=(G.foot-6)/PX|0; c.globalAlpha=G.CH.fade; c.fillStyle='#120a1c'; c.fillRect(0,fy,lw,lh-fy); c.fillStyle='#2a1d40'; c.fillRect(0,fy,lw,1); c.globalAlpha=.35*G.CH.fade; c.fillStyle='#24183a';
-  for (let k=1,y=fy+2;y<lh;k++,y+=k*1.6|0) c.fillRect(0,y|0,lw,1); for (let i=-8;i<=8;i++){ const x0=lw/2+i*14; for (let y=fy;y<lh;y+=1){ const x=lw/2+(x0-lw/2)*(1+(y-fy)/28); if (x>=0&&x<lw) c.fillRect(x|0,y,1,1); } } c.globalAlpha=1;
+  const fy=(G.foot-6)/PX|0; c.globalAlpha=G.CH.fade; c.fillStyle='#07040c'; for (let k=0;k<4;k++){ c.globalAlpha=.28*G.CH.fade; c.beginPath(); c.ellipse(lw/2-2,fy+2,46-k*7,7-k,0,0,7); c.fill(); } c.globalAlpha=1;
   if (G.col>0){ const cx=lw/2-4, by=(G.foot-100)/PX; for (let k=0;k<5;k++){ c.globalAlpha=G.col*(.10+k*.03); c.fillStyle=k>2?'#fff6c0':'#ffd36b'; const w0=30-k*5, w1=46-k*7; c.beginPath(); c.moveTo(cx-w0,by); c.lineTo(cx+w0,by); c.lineTo(cx+w1,0); c.lineTo(cx-w1,0); c.fill(); } c.globalAlpha=1; }
   if (G.seam>0){ const y=(G.foot-94)/PX, cx=lw/2-4; c.fillStyle='#fff2a8'; for (const d of [-1,1]) for (let k=0;k<4;k++){ c.globalAlpha=G.seam*(.5-k*.1); c.beginPath(); c.moveTo(cx+d*30,y); c.lineTo(cx+d*(52+k*14),y-2-k*3); c.lineTo(cx+d*(52+k*14),y+2+k*3); c.fill(); } c.globalAlpha=1; }
   if (G.rays>.01){ const cx=lw/2, cy=G.rayY/PX, n=14, rot=G.t*.35; c.fillStyle=G.rayCol; for (let i=0;i<n;i++){ const a=rot+i/n*Math.PI*2, b=a+.11+.05*Math.sin(G.t*2+i); c.globalAlpha=G.rays*(.16+.08*Math.sin(G.t*3+i*1.7)); c.beginPath(); c.moveTo(cx,cy); c.lineTo(cx+Math.cos(a)*400,cy+Math.sin(a)*400); c.lineTo(cx+Math.cos(b)*400,cy+Math.sin(b)*400); c.fill(); } c.globalAlpha=1; }
@@ -206,7 +205,7 @@ function coGold(dt){ const G=CO, gE=G.el.querySelector('.co-gold'), r=gE.getBoun
   for (const k of G.coins){ k.t+=dt; if (k.t<0||k.done) continue; if (k.t<.45){ k.vy+=520*dt; k.x+=k.vx*dt; k.y+=k.vy*dt; } else { const p=Math.min(1,(k.t-.45)/.35), e=p*p; k.x+=(gx-k.x)*e; k.y+=(gy-k.y)*e; if (p>=1){ k.done=1; G.gold+=k.v; G.goldPop.v+=6; G.fx.snd('coin'); } }
     c.fillStyle='#ffd36b'; c.fillRect((k.x/PX|0)-1,(k.y/PX|0)-1,3,3); c.fillStyle='#fff6c0'; c.fillRect((k.x/PX|0)-1,(k.y/PX|0)-1,1,1); }
   if (G.coins.length&&G.coins.every(k=>k.done)) G.gold=G.o.gold1;
-  G.goldShown+=(G.gold-G.goldShown)*Math.min(1,dt*10||1); G.fx.stepS(G.goldPop,dt); gE.textContent='💰 '+Math.round(G.goldShown).toLocaleString(); gE.style.transform=`scale(${G.goldPop.x})`; }
+  G.goldShown+=(G.gold-G.goldShown)*Math.min(1,dt*10||1); G.fx.stepS(G.goldPop,dt); gE.textContent=Math.round(G.goldShown).toLocaleString(); gE.style.transform=`scale(${G.goldPop.x})`; }
 function coEnd(quiet){ const G=CO; if (!G) return; cancelAnimationFrame(G.raf); G.el.remove(); CO=null; if (!quiet) render(); }
 
 /* the chest you tap: same rewards as before (1 loot card, 2 with Lucky, + a gear card when one drops) — only how it opens changed */

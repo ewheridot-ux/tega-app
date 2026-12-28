@@ -74,6 +74,10 @@
    "anchor": "/* b468: the level road */"
   },
   {
+   "file": "css/96-turn.css",
+   "anchor": "/* b471: the turn of a week, a season, a year */"
+  },
+  {
    "file": "body.html",
    "anchor": "</style>\n"
   },
@@ -428,6 +432,10 @@
   {
    "file": "js/377-road.js",
    "anchor": "/* ===================== b468: THE LEVEL ROAD, filled in (the user: \"we need more stuff in the lvl road\"). Something at every level to 30, then the big ones to 50."
+  },
+  {
+   "file": "js/378-turn.js",
+   "anchor": "/* ===================== b471: THE TURN. Closing a week, a season, a year, and choosing what comes next."
   },
   {
    "file": "js/360-boot.js",

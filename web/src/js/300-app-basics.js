@@ -313,7 +313,7 @@ function rdOpen(text, auto){ rdSrc=String(text||''); rdItems=null; rdSheet(); if
 function rdSheet(){ const busy=rdBusy, it=rdItems;
   gSheet(`<span class="tag">Read a text</span><h2 class="g-sh-t">${it?(it.length?`Found ${it.length===1?'one thing':it.length+' things'}`:'Nothing to add'):'Paste a message'}</h2>
     ${it?rdReview(it):`<p class="help keep" style="margin:2px 0 10px">Bookings, plans, appointments, bills — Tega files them.</p>
-    <textarea id="rdIn" class="inp grow" rows="6" style="width:100%;font-size:15px" placeholder="Paste the text here">${esc(rdSrc)}</textarea>
+    <textarea id="rdIn" class="inp grow" rows="6" style="width:100%;font-size:17px" placeholder="Paste the text here">${esc(rdSrc)}</textarea>
     <div class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap"><button class="btn ghost" style="flex:none" onclick="rdPaste()">📋 Paste</button>${typeof sampleLib!=='undefined'&&sampleLib&&sampleLib.vision?`<label class="btn ghost" style="flex:none" aria-label="Read a screenshot">🖼️<input type="file" accept="image/*" hidden onchange="rdShot(this)"></label>`:''}<button class="btn" style="flex:1;justify-content:center" ${busy?'disabled':''} onclick="rdRead()">${busy?'Reading…':'Read it'}</button></div>`}`); }
 // a screenshot of a text or email: the same reader, from the picture
 async function rdShot(input){ const f=input.files&&input.files[0]; input.value=''; if (!f||rdBusy) return; rdBusy=true; rdSheet(); let L=null;

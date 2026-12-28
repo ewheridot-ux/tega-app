@@ -62,6 +62,7 @@ jobs:
           node tests/take.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b461: the theme and Today
           node tests/mirror.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b465: the character creator, by finger
           node tests/road.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b468: the level road
+          node tests/turn.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b471: Sunday, season and year ends
           node tests/trap.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b456: he reads you, and nothing you did is lost by closing the app
           node tests/quests.mjs --n 120 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b452: season powers, side quests, December
           node tests/names.mjs 2>&1 | tee -a "$RUNNER_TEMP/log.txt"   # b461: no borrowed class names

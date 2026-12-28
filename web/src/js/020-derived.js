@@ -7,7 +7,7 @@ const dayActive = k => { const d = S.days[k]; if (!d) return false; return !!d.g
 const habitDays = (w,h) => weekDays(w).filter(k => S.days[k]?.habits?.[h]).length;
 const krPct = kr => kr.target ? clamp(kr.current/kr.target,0,1) : 0;
 const objPct = o => o.krs.length ? o.krs.reduce((s,k)=>s+krPct(k),0)/o.krs.length : 0;
-const weekInits = w => [...((S.tplCut && w>=S.tplCut) ? (S.weeklyTemplate||[]) : (S.tplOld||S.weeklyTemplate||[])), ...(S.weeks[w]?.extra||[])];
+const weekInits = w => [...((S.tplCut && w>=S.tplCut) ? (S.weeklyTemplate||[]) : (S.tplOld||S.weeklyTemplate||[])).filter(i=>(!i.from||w>=i.from)&&(!i.to||w<i.to)), ...(S.weeks[w]?.extra||[])];
 
 function dailyPct(w){ let done=0,total=0; for (const k of weekDays(w)) { const d=S.days[k]; if(!d) continue; for(const t of d.top3){ if(t.text.trim()){ total++; if(t.done) done++; } } const h=Object.values(d.habits); total+=S.habits.length; done+=h.filter(Boolean).length; } return total? done/total : 0; }
 

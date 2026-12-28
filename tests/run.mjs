@@ -154,14 +154,9 @@ const sh = await page.evaluate(() => { const M=mState(); M.auto ||= {}; const y=
   delete M.auto.T_Y; delete M.auto.T_T; delete M.auto.T_N; _mVer++; return r; });
 ok('a finished shoot day is added to what ONE owes', sh.yesterday === 'shot' && sh.today === 'shot' && sh.future === 'confirmed' && sh.add === 2400, JSON.stringify(sh));
 ok('…and isn’t counted twice in money coming from ONE', sh.total === 2400 + 2400, JSON.stringify(sh));
-// Tega's OKR suggestions: only what you pick changes; a category you didn't pick keeps your goal
-const ok2 = await page.evaluate(() => { const Q=S.quarters[curQ]; openOkrSug(curQ); const st=okrSug.objectives[0].track; closeOkrSug(); if (!Q.objectives.some(o=>o.track===st)) Q.objectives.push({id:'tmpO',track:st,title:'Old goal',krs:[]}); if (!Q.objectives.some(o=>o.track!==st)) Q.objectives.push({id:'tmpP',track:st==='personal'?'fitness':'personal',title:'Other goal',krs:[]}); const before=JSON.parse(JSON.stringify(Q.objectives)); const tracks=[...new Set(before.map(o=>o.track))];
-  openOkrSug(curQ); const none=Object.values(okrPick).every(v=>!v); okrApply(); const same=JSON.stringify(S.quarters[curQ].objectives)===JSON.stringify(before);
-  openOkrSug(curQ); const i=okrSug.objectives.findIndex(o=>tracks.includes(o.track)); okrPick[i]='rep'; const t=okrSug.objectives[i].track, title=okrSug.objectives[i].title; okrApply();
-  const after=S.quarters[curQ].objectives, kept=before.filter(o=>o.track!==t).every(o=>after.some(a=>a.id===o.id)), replaced=after.filter(o=>o.track===t).some(o=>o.title===title) && !before.filter(o=>o.track===t&&o.title!==title).some(o=>after.some(a=>a.id===o.id)), archived=(S.quarters[curQ].archive||[]).slice(-1)[0]?.objectives.every(o=>o.track===t);
-  S.quarters[curQ].objectives=before.filter(o=>!/^tmp/.test(o.id)); S.quarters[curQ].archive.pop(); commit({skipXp:true}); return {none, same, kept, replaced, archived}; });
-ok('OKR suggestions change nothing until you pick', ok2.none && ok2.same, JSON.stringify(ok2));
-ok('replacing one category keeps every other goal', ok2.kept && ok2.replaced && ok2.archived, JSON.stringify(ok2));
+// b471: ideas in the goal editor: nothing changes until you tap one, a tap adds that one and keeps the rest
+const ok2 = await page.evaluate(() => { const Q=S.quarters[curQ], before=JSON.stringify(Q.objectives), ids=ldKRs(Q).map(x=>x.k.id); openOkrSug(curQ); const same=JSON.stringify(Q.objectives)===before, n=gpI.length; if (n) gpIdea(0); const L=ldKRs(Q), r={same,n,one:L.length===ids.length+(n?1:0),kept:ids.every(i=>L.some(x=>x.k.id===i))}; Q.objectives=JSON.parse(before); gSheetClose(); commit({skipXp:true}); return r; });
+ok('goal ideas change nothing until you tap one, then add only that one', ok2.same && ok2.one && ok2.kept, JSON.stringify(ok2));
 // self-tapes and casting videos land on the modeling calendar (as self-tapes, due that day)
 const st = await page.evaluate(() => { const d=addDays(TODAY,1), dt=parseD(d), dl=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+'th '+d.slice(0,4);
   const body=`Hey, the client is requesting casting materials for you. Let me know if you can get these over to me by EOD | ${dl} | | Casting / 9:00am to 5:00pm | | Client | Acme Test Co |`;
@@ -1171,7 +1166,7 @@ const b351 = await page.evaluate(async () => { const r = {}, ws = WEEKLY_START, 
   const day = ensureDay(TODAY); const hadG = day.habits.gym, hadCi = day.checkin, keepT3b = JSON.stringify(day.top3); day.habits.gym = true; day.checkin = day.checkin || { at: 'x' }; day.top3[0].text = day.top3[0].text || 'Test main'; day.top3[0].done = true; _mVer++; curDay = TODAY; localStorage.removeItem('tg.vs'); localStorage.removeItem('tg.bt'); go('today'); await new Promise(z => setTimeout(z, 150)); render();
   const v = () => document.getElementById('view'), B = wkBoss();
   r.stats = !v().querySelector('.tdc-st');
-  r.intro = (() => { vsFight(); const m = document.getElementById('vs-full'), ok = !!m && !!m.querySelector('.vs-np.foe b'); m?.remove(); return ok; })();
+  r.intro = (() => { vsFight(); const m = document.getElementById('vsx'), ok = !!m && !!m.querySelector('.vsx-n b') && !!m.querySelector('.vsx-me'); m?.remove(); return ok; })();
   window.__noIntro = true; vsFight(); const bt = document.getElementById('bt'); r.battle = !!bt && !!bt.querySelector('.bt-foe') && !!bt.querySelector('.bt-box.foe') && !!bt.querySelector('.bt-dlg') && bt.querySelectorAll('.bt-btns .bt-b').length === 3;
   r.cards = bt.querySelectorAll('.bt-c').length === wkHand(B).length && [...bt.querySelectorAll('.pc')].every(c => c.querySelector('.pc-a img') && c.querySelector('.pc-p').textContent.trim());
   const h0 = wkBoss().hp, nci = Math.max(0, wkHand(wkBoss()).findIndex(c => !c.armor)); bt.querySelectorAll('.bt-c')[nci].click(); r.aim = !!bt.querySelector('.bt-ring') && bt.querySelectorAll('.bt-c')[nci].classList.contains('sel') && wkBoss().hp === h0; bt.querySelector('.bt-ring').click(); const B1 = wkBoss(), bt1 = document.getElementById('bt'); r.hit = B1.hp < h0 && bt1.querySelector('.bt').classList.contains('hit') && !!bt1.querySelector('.bt-pop') && /played/.test(bt1.querySelector('.bt-dlg').textContent);
@@ -1192,13 +1187,13 @@ ok('fights: the boss is below the status bar and on screen, big decks show 6 + "
 const b364 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)); document.querySelectorAll('#lvs, .modal, #g-sheet').forEach(e => e.remove());
   go('today'); await w(200); const v = () => document.getElementById('view');
   r.todayLean = !v().querySelector('.mm-cal, .nextup, .lt-home, .qh-side, .zh-q, .tdc-st');
-  go('week'); await w(200); r.calOnWeek = !!v().querySelector('.mm-cal') && v().querySelectorAll('.pb-pls button').length === 1 && !v().querySelector('.wk-grid, .day-grid') && v().querySelectorAll('.gl-s, .nt').length === weekInits(THIS_WEEK).length && !!document.querySelector('#onez');   /* b375: quest board — villain bar, calendar, a card per weekly quest */
-  v().querySelector('.pb-pls button').click(); await w(300); r.wqSheet = !!document.querySelector('#g-sheet .pb-body .pb-sh'); gSheetClose(); await w(100);
+  go('week'); await w(200); r.calOnWeek = !!v().querySelector('.mm-cal') && !v().querySelector('.pb-pls') && !v().querySelector('.wk-grid, .day-grid') && v().querySelectorAll('.gl-s, .nt').length === weekInits(THIS_WEEK).length && !!document.querySelector('#onez');   /* b375: quest board — villain bar, calendar, a card per weekly quest */
+  turnOpen('week', THIS_WEEK); await w(300); r.wqSheet = !!document.querySelector('#trn .tu-go'); turnClose(); go('week');   /* b471: the week closes in one event */ await w(100);
   go('quarter'); await w(200); r.qMap = !!v().querySelector('.gl-boss, .wtd');   /* b376: season pass */
-  plOpen('q'); await w(250); const gs = document.querySelector('#g-sheet .pb-body'); r.qSheet = !!gs && (gs.querySelectorAll('.card').length >= 3 || /No goals yet/.test(gs.innerText));
+  plOpen('q'); await w(250); r.qSheet = !!document.querySelector('#g-sheet .gp .gp-f');
   r.sheetFits = document.querySelector('#g-sheet .card').scrollWidth <= innerWidth + 1; gSheetClose(); await w(100);
   go('year'); await w(200); plOpen('y'); await w(250); r.yNoRepeat = !document.querySelector('#g-sheet .pb-body .yr-flow, #g-sheet .pb-body .stat'); gSheetClose(); await w(100);
-  plOpen('v', String(+THIS_Q.slice(0, 4) + 1)); await w(250); r.vSheet = /WORLD [1-6]/.test(document.querySelector('#g-sheet')?.innerText || ''); gSheetClose(); await w(100);
+  plOpen('v', String(+THIS_Q.slice(0, 4) + 1)); await w(250); r.vSheet = /20\d\d/.test(document.querySelector('#g-sheet h2')?.textContent || ''); gSheetClose(); await w(100);
   const qk = JSON.stringify(S.quests || []); S.quests = [...(S.quests || []), { id: 'bty-t', text: 'Test bounty', xp: 5 }]; go('today'); await w(200); r.chip = /Test bounty/.test(v().querySelector('.td-l').textContent);   /* b459: one-off jobs are a list on Today */
   r.board = true; S.quests = JSON.parse(qk); await w(100);
   statSheetOpen(); await w(300); const cs = document.querySelector('#g-sheet .cs'); r.charSheet = !!cs && cs.querySelectorAll('.cs-s5').length === 6 && !cs.querySelector('.cs-hex') && !!cs.querySelector('.cs-hero .cs-pic, .cs-top img'); gSheetClose(); await w(100);
@@ -1291,7 +1286,7 @@ ok('fun, not words: review loot, short money quests, quiet zone HUDs', Object.va
 // light themes keep tabs readable, gym history shows 8 then "All N"
 const b345 = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms));
   mTab = 'now'; go('model'); await w(120); const f = document.getElementById('mmadd'); r.formHidden = !!f && getComputedStyle(f).display === 'none'; mAddOpen(); r.formOpens = getComputedStyle(f).display !== 'none'; mAddOpen();
-  quarterView = 'year'; go('year'); await w(120); plOpen('y'); await w(200); const yv = document.getElementById('g-sheet'); r.yearFold = !!yv && !!yv.querySelector('details.addf') && !yv.querySelector('details.addf[open]'); gSheetClose(); await w(100);   /* b364: year goals live in the YEAR GOALS sheet */
+  quarterView = 'year'; go('year'); await w(120); plOpen('y'); await w(200); const yv = document.getElementById('g-sheet'); r.yearFold = !!yv && !!yv.querySelector('.gp-f') && !yv.querySelector('.gp-e'); gSheetClose(); await w(100);   /* b364: year goals live in the YEAR GOALS sheet */
   const keepT = JSON.stringify(S.money.budget.txns), keepD = JSON.stringify(ensureDatum()), keepDed = JSON.stringify(S.money.budget.deductibles);
   S.money.budget.txns.push({ id: 'sg1', d: addDays(TODAY, -3), amt: -40, desc: 'RIO GRANDE JEWELRY SUPPLY', acct: 'BofA' }, { id: 'sg2', d: addDays(TODAY, -4), amt: -25, desc: 'OTTO FROSCH WAX', acct: 'BofA' });
   const L = dDedSugg().map(x => x.t.id); r.sugg = L.includes('sg1') && L.includes('sg2');
@@ -1509,21 +1504,7 @@ ok('no errors anywhere', errors.length === 0, errors[0]);
   r.same = sig.every(x => x === 'STREAK,LEVEL,GOLD,SEASON'); r.shields = /shields/.test(document.querySelector('.pills.hud4 .st').getAttribute('aria-label'));
   r.square = getComputedStyle(document.querySelector('.topbar .iconbtn')).borderRadius === '0px'; go('today'); await w(100); return r; });
   ok('b382: same 4-tile top bar on every page, square buttons, shields on the streak tile', Object.values(tb).every(Boolean), JSON.stringify(tb)); }
-// b381: the Sunday review is a full-screen ceremony — 9 screens in 4 acts render; card of the week mints into the collection; know-your-enemy IF/THEN rides as next week's weakness;
-// you choose next week's villain (it becomes that week's villain, tiered HP); locking marks the week done, gives a chest sized by grade, and shows the season shelf
-{ const ce = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), R = THIS_WEEK, P = weekShift(R, 1), keepR = JSON.stringify(S.weeks[R] || null), keepP = JSON.stringify(S.weeks[P] || null), keepRC = JSON.stringify(R_().chests || {});
-  openReview(R); await w(80); const m = () => document.getElementById('cer'); r.full = !!m() && getComputedStyle(m()).position === 'fixed' && !document.getElementById('srv');
-  const titles = []; for (let i = 0; i < 8; i++) { cerI = i; cerRender(); titles.push((m().querySelector('h1, .cer-bub')?.textContent || '').trim().slice(0, 20)); } r.nine = titles.every(Boolean) && m().querySelectorAll('.cer-acts i').length === 4;
-  cerI = 3; cerRender(); srSet('best', 'Finished the prototype'); srSet('mvpTrack', 'grillz'); cerRender(); m().querySelector('.cer-go').click(); await w(30); r.mvp = week(R).review.mvp?.t === 'Finished the prototype' && cerI === 4;
-  srSet('blocker', 'travel'); srSet('ifthen', 'IF I travel THEN road session'); cerI = 6; cerRender(); const opts = cerVilOpts(R); const alt = opts[1].k; m().querySelectorAll('.cer-vc')[1].click(); await w(20); m().querySelector('.cer-go').click(); await w(30);
-  r.pick = week(P).vil === alt && wkVillainArea(P) === alt && cerI === 7;
-  cerLock(); await w(60); r.locked = !!week(R).review.done && cerI === 8 && /SEE YOU/.test(m().querySelector('h1').textContent) && !!R_().chests['rv:' + R] && R_().chests['rv:' + R].min === cerTier(week(R).review.grade);
-  r.weak = week(P).weak === 'IF I travel THEN road session';
-  r.trophy = trophyCards().got ? trophyCards().got.some(c => /Finished the prototype/.test(c.t)) : true;
-  r.shelf = !!m().querySelector('.cer-shelf i.now');
-  cerClose(); r.closed = !document.getElementById('cer');
-  if (keepR === 'null') delete S.weeks[R]; else S.weeks[R] = JSON.parse(keepR); if (keepP === 'null') delete S.weeks[P]; else S.weeks[P] = JSON.parse(keepP); R_().chests = JSON.parse(keepRC); commit({ skipXp: true }); render(); return r; });
-  ok('b381: Sunday review ceremony — 9 screens/4 acts, card of the week, weakness, you pick next villain, lock gives a graded chest + shelf', Object.values(ce).every(Boolean), JSON.stringify(ce)); }
+// b381's ceremony became b471's: tests/turn.mjs plays it with a finger on a real Sunday
 // b380: the Sunday review builds next week — verdict banner, quest list with WHEN cues, season suggestions add to next week; the cue shows on next week's board card
 { const sr = await page.evaluate(async () => { const r = {}, w = ms => new Promise(z => setTimeout(z, ms)), P = weekShift(THIS_WEEK, 1), keep = JSON.stringify(S.weeks[P] || null);
   openReview(THIS_WEEK); await w(100); srStep = 1; renderReview(); r.verdict = !!document.querySelector('#srv .sr-vd');

@@ -206,7 +206,7 @@ function vBills(){
     <div class="row between" style="align-items:baseline;margin-top:4px"><h2 class="num" style="font-size:36px;font-weight:800;letter-spacing:-.04em">${money0(fixedBills)}</h2><span class="sub num">+ ${money0(groc)} groceries = ${money0(fixedMo())}</span></div>
     <div class="sub" style="margin-top:4px"><b class="num">${money0(fixedMo()/perMo())}</b> held per check · ${dueSoon.length?`<b>${dueSoon.length}</b> due in 10 days`:'nothing due in 10 days'}</div>
   </div>
-  <div class="card sec" style="padding:6px 8px"><div class="row between" style="padding:8px 10px 4px"><span class="tag">Bills · ${money0(fixedMo())}/mo</span><span class="sub" style="font-size:13px">${dueSoon.length?dueSoon.length+' due in 10 days':''}</span></div>
+  <div class="card sec" style="padding:6px 8px"><div class="row between" style="padding:8px 10px 4px"><span class="tag">Bills · ${money0(fixedMo())}/mo</span><span class="sub" style="font-size:17px">${dueSoon.length?dueSoon.length+' due in 10 days':''}</span></div>
     ${rows.map(b=>{ const dd=daysBetween(TODAY,b.next), open=billOpen===b.id;
       const right = b.paid ? `<em class="bil-ok">✓ paid ${nice(b.paid.d)}</em>` : b.late ? `<em class="bil-hot">${b.auto?'not seen yet':'was due '+nice(b.due)}</em>` : `<em class="${dd<=3?'bil-hot':''}">${dd===0?'today':dd===1?'tomorrow':'in '+dd+'d'}</em>`;
       if (b.rb){ const recentR=(S.money.budget?.txns||[]).filter(t=>t.amt<0&&merchKey(t.desc)===b.k).sort((a,c)=>c.d.localeCompare(a.d)).slice(0,3);

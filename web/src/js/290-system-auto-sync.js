@@ -185,7 +185,7 @@ function xpMult(k){ const parts=[]; const r=rareDay(k); if (r&&r.type==='double'
   const raw=1+parts.reduce((a,p)=>a+p.m,0); return {parts, total:Math.max(.5,Math.min(5,raw))}; }
 function xpSheet(){ const X=xpMult(TODAY), pc=m=>`${m>0?'+':'−'}${Math.round(Math.abs(m)*100)}%`;
   gSheet(`<h2 class="g-sh-t">XP ×${X.total.toFixed(2).replace(/\.?0+$/,'')} today</h2>
-    <div class="sub" style="font-size:13px">Applies to today's Top 3, habits and check-in.</div>
+    <div class="sub" style="font-size:17px">Applies to today's Top 3, habits and check-in.</div>
     <div class="xp-rows">${X.parts.length?X.parts.map(p=>`<div class="xp-row"><span>${p.ic}</span><div><b>${esc(p.n)}</b><small>${esc(p.t||'')}</small></div><em class="num ${p.m>0?'up':'down'}">${pc(p.m)}</em></div>`).join(''):'<div class="empty">😐 No buffs today</div>'}
     <div class="xp-row tot"><span>＝</span><div><b>Total</b></div><em class="num">×${X.total.toFixed(2).replace(/\.?0+$/,'')}</em></div></div>`); }
 // bosses hover over their buildings in the town, HP live

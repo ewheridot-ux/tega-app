@@ -13,7 +13,7 @@ function mCardStats(){ const E=mAll(), jobs=E.filter(e=>e.t==='job'&&!['cancelle
 function mCardView(){ const K=mCard(), M=mState(), st=mCardStats();
   return `<div class="cc sec"><div class="cc-imgs">${[0,1,2,3].map(i=>K.imgs[i]?`<div class="cc-i" style="background-image:url('${BLOBURL}${K.imgs[i]}')"><button class="x" onclick="mCardDel(${i})" aria-label="Remove photo">✕</button></div>`:`<label class="cc-i cc-add">＋<span>Photo</span><input type="file" accept="image/*" hidden onchange="mCardUp(${i},this)"></label>`).join('')}</div>
     <div class="cc-name">${esc(K.name||'TEGA')}</div><div class="cc-agency">${esc(K.agency||(ME.agency))}</div>
-    <div class="cc-meas">${MEAS_KEYS.filter(([k])=>M.meas[k]).map(([k,l])=>`<div><small>${l}</small><b>${esc(M.meas[k])}</b></div>`).join('')||'<div class="sub" style="font-size:13px">Add measurements below</div>'}</div>
+    <div class="cc-meas">${MEAS_KEYS.filter(([k])=>M.meas[k]).map(([k,l])=>`<div><small>${l}</small><b>${esc(M.meas[k])}</b></div>`).join('')||'<div class="sub" style="font-size:17px">Add measurements below</div>'}</div>
     <div class="cc-stats"><div><b class="num">${st.days}</b><small>days on set</small></div><div><b class="num">${st.clients.length}</b><small>clients</small></div></div>
     ${st.clients.length?`<div class="cc-cl">${st.clients.slice(0,8).map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}</div>
   <div class="row sec" style="gap:8px"><button class="btn" onclick="mCardSave()">Save card</button><button class="btn ghost" onclick="mCardCopy()">Copy text</button></div>
@@ -117,7 +117,7 @@ function prepUpcoming(days=7){ try { return mAll().filter(e=>['job','casting','f
 function prepDone(e){ const P=(S.prep ||= {})[e.id]||{}; return prepList(e).filter((_,i)=>P[i]).length; }
 function prepOpen(id){ const e=mAll().find(x=>x.id===id); if(!e) return; const L=prepList(e), P=((S.prep ||= {})[id] ||= {});
   gSheet(`<span class="tag">${esc((MT[e.t]||[e.t])[0]||e.t)} · ${e.start===TODAY?'today':e.start===addDays(TODAY,1)?'tomorrow':nice(e.start)}</span><h2 class="g-sh-t">${esc(e.c)}</h2>
-    <div class="sub" style="font-size:13px">${e.loc?'📍 '+esc(e.loc)+' · ':''}${e.d.length>1?`${e.d.length} days`:''}${e.p?' · '+esc(e.p):''}</div>
+    <div class="sub" style="font-size:17px">${e.loc?'📍 '+esc(e.loc)+' · ':''}${e.d.length>1?`${e.d.length} days`:''}${e.p?' · '+esc(e.p):''}</div>
     <div class="stack" style="gap:6px;margin-top:6px">${L.map((t,i)=>`<button class="check ${P[i]?'on':''}" onclick="prepTick('${id}',${i})"><div class="box">${P[i]?'✓':''}</div><div class="txt">${esc(t)}</div></button>`).join('')}</div>
     <div class="row" style="gap:8px;margin-top:10px"><button class="btn" onclick="icsSave('${id}')">📅 Add to Calendar</button>${e.loc?`<a class="btn ghost" href="https://maps.apple.com/?q=${encodeURIComponent(e.loc)}" target="_blank" rel="noopener">Directions</a>`:''}</div>`); }
 function prepTick(id,i){ const P=((S.prep ||= {})[id] ||= {}); P[i]=!P[i]; commit({skipXp:true}); prepOpen(id); }
@@ -215,7 +215,7 @@ const PICON={TikTok:'🎵',Instagram:'📷','Instagram collab':'🤝',YouTube:'�
 function postedCard(){ const L=(S.logs||[]).filter(l=>l.kind==='post').sort((a,b)=>b.d.localeCompare(a.d)), mo=L.filter(l=>l.d.slice(0,7)===TODAY.slice(0,7)).length, show=L.slice(0,12);
   const k=n=>n>=1000?(Math.round(n/100)/10)+'k':String(n);
   return `<details class="card sec fold pd" ${pdOpen?'open':''} ontoggle="pdOpen=this.open"><summary><span>Posted</span><span class="sub">${mo} this month ›</span></summary>
-    ${show.length?`<div class="pd-list">${show.map(l=>`<button class="pd-row" onclick="postEdit('${l.id}')"><span>${PICON[l.a]||'📱'}</span><b>${nice(l.d)}</b><small>${esc(l.a)}${l.auto?' · auto':''}</small><em>${l.views?`👁 ${k(l.views)} `:''}${l.likes?`♥ ${k(l.likes)}`:''}</em></button>`).join('')}</div>${L.length>12?`<div class="sub" style="font-size:13px;margin-top:6px">Showing the latest 12 of ${L.length}</div>`:''}`:`<div class="help keep note">Nothing logged yet.</div>`}</details>`; }
+    ${show.length?`<div class="pd-list">${show.map(l=>`<button class="pd-row" onclick="postEdit('${l.id}')"><span>${PICON[l.a]||'📱'}</span><b>${nice(l.d)}</b><small>${esc(l.a)}${l.auto?' · auto':''}</small><em>${l.views?`👁 ${k(l.views)} `:''}${l.likes?`♥ ${k(l.likes)}`:''}</em></button>`).join('')}</div>${L.length>12?`<div class="sub" style="font-size:17px;margin-top:6px">Showing the latest 12 of ${L.length}</div>`:''}`:`<div class="help keep note">Nothing logged yet.</div>`}</details>`; }
 function postEdit(id){ const l=(S.logs||[]).find(x=>x.id===id); if(!l) return; const opts=LOGK.post.opts.includes(l.a)?LOGK.post.opts:[l.a,...LOGK.post.opts];
   gSheet(`<h2 class="g-sh-t">${PICON[l.a]||'📱'} Post</h2><div class="stack" style="gap:8px">
     <div class="row" style="gap:8px;flex-wrap:nowrap"><select id="pe-a" class="inp" style="flex:1;min-width:0">${opts.map(o=>`<option ${o===l.a?'selected':''}>${esc(o)}</option>`).join('')}</select><input id="pe-d" class="inp" type="date" style="flex:1;min-width:0" value="${l.d}" max="${TODAY}"></div>

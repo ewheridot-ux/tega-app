@@ -141,6 +141,12 @@ actions of its kind that week**.
   between 60% and 600%, so a stronger you keeps meeting a stronger him. 4% more in a week with a class. Weeks begun before that keep 60% of the best three cards a night (55-165%; 185% with a class). `node tests/fight.mjs` keeps it honest: thinking must beat throwing your three biggest cards against every villain.
 - Season boss: last week of the season; key results you hit hurt it. The Old Year: December 15 to January 14.
 
+## Closing a week, a season, a year
+- The week closes from Sunday to Wednesday, the season in its last 3 days or the 3 weeks after, the year from Dec 29 to Jan 31. The sign stands on Today until it is done, then never nags. Missing one costs nothing.
+- It shows only what you did. No grade, no question about what went wrong. A goal you didn't reach is taken on (what is left of it) or let go.
+- Closing a week pays 50 XP (and its bonus) and a chest; a season 200 XP and a blue chest; a year a blue chest.
+- After 8 pm the day can be closed, and tomorrow's three set.
+
 ## Sunday and relics
 - Your deck grows by choice: on Sunday add a card, upgrade one (+15%, at least 1 power, up to three times), or retire one.
 - Three relic slots, swapped on Sundays. Relics come from the season bosses, your class at rank II (or a yearly road picked before b453), and levels 5, 10, 15, 20, 25 and 32. A fourth slot opens at level 36. None are sold.

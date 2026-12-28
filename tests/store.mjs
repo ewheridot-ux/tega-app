@@ -13,7 +13,7 @@ await ctx.addInitScript(() => { const K = 'fake-cloud', all = () => JSON.parse(l
 await ctx.route('**/*', async r => { const u = r.request().url(); if (/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u)) return r.continue(); if (!u.startsWith('https://tega.test/')) return r.abort();
   const p = u.split('tega.test/')[1].split('?')[0], f = path.join(WEB, p); if (fs.existsSync(f)) await r.fulfill({ body: fs.readFileSync(f), contentType: p.endsWith('.html') ? 'text/html; charset=utf-8' : p.endsWith('.js') ? 'application/javascript' : undefined }); else await r.fulfill({ status: 404, body: '' }); });
 const page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(String(e).slice(0, 200))); page.on('dialog', d => d.dismiss().catch(() => {}));
-const tidy = () => page.evaluate(() => { try { gSheetClose(); } catch (e) {} try { evoSnooze = true; } catch (e) {} document.querySelectorAll('.modal,#evo,#lvs,.rw,#bt,#vs-full,#swr,#toast.show').forEach(e => e.id === 'toast' ? e.classList.remove('show') : e.remove()); });
+const tidy = () => page.evaluate(() => { try { gSheetClose(); } catch (e) {} try { evoSnooze = true; } catch (e) {} document.querySelectorAll('.modal,#evo,#lvs,.rw,#bt,#vsx,#trn,#vs-full,#swr,#toast.show').forEach(e => e.id === 'toast' ? e.classList.remove('show') : e.remove()); });
 const boot = async d => { await page.goto('https://tega.test/app.html'); await page.waitForFunction(() => typeof S !== 'undefined' && dbReady && document.getElementById('view'), null, { timeout: 30000 }); await page.waitForTimeout(500); await tidy(); };
 const day = i => { const d = new Date(END); d.setDate(d.getDate() - (DAYS - 1 - i)); return d; };
 await page.clock.install({ time: day(0) });

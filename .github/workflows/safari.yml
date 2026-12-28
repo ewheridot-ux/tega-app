@@ -19,7 +19,7 @@ jobs:
       - if: always()
         run: PW_ENGINE=webkit node tests/firstopen.mjs --shots shots
       - if: always()
-        run: PW_ENGINE=webkit node tests/road.mjs && PW_ENGINE=webkit node tests/mirror.mjs
+        run: PW_ENGINE=webkit node tests/road.mjs && PW_ENGINE=webkit node tests/turn.mjs && PW_ENGINE=webkit node tests/mirror.mjs
       - if: always()
         run: PW_ENGINE=webkit node tests/clash.mjs --shots shots/fight
       - if: always()
