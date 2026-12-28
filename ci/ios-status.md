@@ -1,126 +1,126 @@
-# iPhone build #248 — success
+# iPhone build #249 — failure
 
-Sun Dec 27 21:01:28 UTC 2026
+Mon Dec 28 04:32:00 UTC 2026
 
 ```
-✓ render evolve < 100 ms — 9 ms
-✓ a tap that saves data (commit) on Today < 200 ms — 79 ms
-✓ one look via #life — crt/undefined
-✓ one look via #social — crt/undefined
-✓ one look via #learn — crt/undefined
-· social: no tab bar
-· week: no tab bar
-· today: no tab bar
-· money: no tab bar
-· gym: no tab bar
-✓ swipe: past the last tab (or on a page with no tabs) it goes to the next page; short drags spring back; the ends stay put — {"lastTab":true,"spring":true,"next":true,"end":true,"prev":true}
-✓ tab highlight slides to the new tab
-✓ tab highlight cleans up after the slide
-✓ changing section: the old page dissolves over the new one
-✓ changing section: nothing left behind
-✓ start: the avatar-style library is not loaded (your pixel avatar doesn't need it)
-✓ finger pass: every page/tab and 27 sheets scroll both ways under a finger, no sheet drags closed
-✓ no page errors
-all perf checks passed
-testing app.html · engine webkit
-fixture {"days":60,"txns":1400,"gym":24}
-✓ avatar gets baked and saved on the phone
-✓ avatar is a real picture on the first render (not a placeholder), cloud still loading
-✓ avatar painted within 300 ms of the app's first frame — -55 ms
-page-change render ms today:12 week:6 quests:7 model:10 content:12 datum:8 gym:12 money:8 social:7 learn:9 city:24 evolve:7
-after-data-change render ms today:31 week:17 quests:15 model:26 content:20 datum:21 gym:20 money:21 social:16 learn:23 city:42 evolve:24
-✓ render today < 100 ms — 12 ms
-✓ render week < 100 ms — 6 ms
-✓ render quests < 100 ms — 7 ms
-✓ render model < 100 ms — 10 ms
-✓ render content < 100 ms — 12 ms
-✓ render datum < 100 ms — 8 ms
-✓ render gym < 100 ms — 12 ms
-✓ render money < 100 ms — 8 ms
-✓ render social < 100 ms — 7 ms
-✓ render learn < 100 ms — 9 ms
-✓ render city < 100 ms — 24 ms
-✓ render evolve < 100 ms — 7 ms
-✓ a tap that saves data (commit) on Today < 200 ms — 34 ms
-✓ one look via #life — crt/undefined
-✓ one look via #social — crt/undefined
-✓ one look via #learn — crt/undefined
-· social: no tab bar
-· week: no tab bar
-· today: no tab bar
-· money: no tab bar
-· gym: no tab bar
-✓ tab highlight slides to the new tab
-✓ tab highlight cleans up after the slide
-✓ changing section: the old page dissolves over the new one
-✓ changing section: nothing left behind
-✓ start: the avatar-style library is not loaded (your pixel avatar doesn't need it)
-✓ no page errors
-all perf checks passed
-
-> tega-app@1.0.0 build
-> node scripts/build-www.mjs
-
-www built with Supabase config
-✔ Adding native Xcode project in ios in 22.42ms
-✔ add in 22.71ms
-✔ Copying web assets from www to ios/App/App/public in 60.16ms
-✔ Creating capacitor.config.json in ios/App/App in 432.46μs
-✔ copy ios in 224.00ms
-✔ Updating iOS plugins in 838.00μs
-✔ Updating iOS native dependencies with pod install in 17.55s
-[info] Found 10 Capacitor plugins for ios:
-       @capacitor/app@7.1.2
-       @capacitor/filesystem@7.1.9
-       @capacitor/geolocation@7.1.8
-       @capacitor/haptics@7.0.5
-       @capacitor/local-notifications@7.0.7
-       @capacitor/share@7.0.4
-       @capacitor/splash-screen@7.0.5
-       @capacitor/status-bar@7.0.6
-       @capgo/capacitor-health@7.2.15
-       @ebarooni/capacitor-calendar@7.5.0
-✔ update ios in 17.64s
-[success] ios platform added!
-Follow the Developer Workflow guide to get building:
-https://capacitorjs.com/docs/basics/workflow
-✔ Copying web assets from www to ios/App/App/public in 177.13ms
-✔ Creating capacitor.config.json in ios/App/App in 752.50μs
-✔ copy ios in 205.61ms
-✔ Updating iOS plugins in 1.01ms
-✔ Updating iOS native dependencies with pod install in 8.01s
-[info] Found 10 Capacitor plugins for ios:
-       @capacitor/app@7.1.2
-       @capacitor/filesystem@7.1.9
-       @capacitor/geolocation@7.1.8
-       @capacitor/haptics@7.0.5
-       @capacitor/local-notifications@7.0.7
-       @capacitor/share@7.0.4
-       @capacitor/splash-screen@7.0.5
-       @capacitor/status-bar@7.0.6
-       @capgo/capacitor-health@7.2.15
-       @ebarooni/capacitor-calendar@7.5.0
-✔ update ios in 8.09s
-[info] Sync finished in 8.335s
-app capabilities: ['IN_APP_PURCHASE', 'HEALTHKIT', 'IN_APP_PURCHASE', 'IN_APP_PURCHASE']
-com.ewheridot.tegaexe.widgets ok
-com.ewheridot.tegaexe.share ok
-== try: full (health=yes widgets+share=yes)
-native code added (healthkit=true, extensions=true)
-** ARCHIVE SUCCEEDED **
-entitlements: healthkit keychain-access-groups 
-TIER=full
-Running altool at path '/Applications/Xcode_26.3.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
-
-2026-12-27 21:01:26.517  INFO: [ContentDelivery.Uploader.6000032704C0] 
-==========================================
-UPLOAD SUCCEEDED with no errors, 1 warning
-Delivery UUID: f77a22c2-aa3e-4945-baa8-739b411d021d
-Transferred 14530081 bytes in 0.313 seconds (46.3MB/s, 370.800Mbps)
-==========================================
-2026-12-27 21:01:26.518  WARN: [altool.6000032704C0] SDK version issue. This app was built with the iOS 26.2 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution. (90725)
-   server_warning : 
-      code : 90725
-      description : SDK version issue. This app was built with the iOS 26.2 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.
-No errors, 1 warnings, uploading archive at '/Users/runner/work/_temp/out/App.ipa'.
+✓ all three DONE buttons are on the first screen
+✓ nothing is there twice
+✓ streak and week hang at the top, once
+✓ no numbered steps
+✓ the Top 3 is by far the biggest thing
+✓ a look made at the mirror is your class
+✓ picking a class changes your clothes at once
+✓ they can never disagree
+✓ no page errors — 
+take it back: all good
+✓ an old look keeps its hair, skin and beard
+✓ old freckles are a mark now
+✓ b: 8 choices
+✓ h: 86 choices
+✓ e: 33 choices
+✓ f: 55 choices
+✓ t: 43 choices
+✓ k: 6 choices
+✓ a second hair color appears when you mix
+✓ 6 pieces still to win from villains
+✓ the flag is big enough to draw on
+✓ hair and its two colors saved
+✓ marks, jewellery and beard stack
+✓ two different eyes
+✓ a locked hat is not worn
+✓ the flag you drew is saved
+✓ your flag flies in the town
+✓ every piece draws on every body, class and move
+✓ no errors 
+✓ every class has its own signature move, and a man and a woman are drawn apart 
+✓ b466: habits sit even on one shelf or two, and can be added, renamed, pictured and taken off {"3":true,"5":true,"6":true,"7":true,"8":true,"9":true,"10":true,"add":true,"rename":true,"art":true,"off":true}
+the mirror holds
+✓ something at every level to 30, and every promise opens at the level the road says — {"every":true,"order":true,"named":true,"relics":true,"dyes":true,"cloths":true,"rooms":true,"strikes":true,"cls":true}
+✓ nothing goes on a level early; at its level it goes on, and off again — {"early":0,"use":26,"off":0,"n":26}
+✓ gold cards come once each, and the fourth relic at its level — {"none":true,"two":true,"hand":true,"three":true,"four":true,"xp":true}
+✓ you stand on the road at your own step, every prize is there and no two names touch — {"seen":true,"all":true,"fits":true,"apart":true,"wait":true,"ahead":true,"arches":true}
+✓ picking a prize up and using it works, one ahead only shows itself — {"st":true,"rm":true,"dye":true,"got":true,"shut":true,"wide":true}
+✓ and it closes
+✓ your backdrop is on your page, your flag flies at camp, the badge has its color — {"room":true,"flag":true,"badge":true}
+  hit a night (× none) and knock-outs (vs none): {"play":{"none":[55.39,0.08],"wind":[1,-0.08],"wraps":[1.07,0],"watch":[1.18,0],"twin":[1.02,0.02],"banner":[1,-0.01],"seed":[1.07,0]},"think":{"none":[59.27,0.07],"wind":[1.01,-0.07],"wraps":[1.07,0],"watch":[1.17,0],"twin":[1.07,-0.02],"banner":[1.03,-0.01],"seed":[1.06,0]}}
+✓ the new relics help like the old ones do: none adds more than 40% to a night
+✓ no errors
+the road holds
+✓ Sunday: the sign is on Today, above the three cards
+✓ it opens the week
+✓ done goals say done, the open one can come along
+✓ the best moment is one tap
+✓ the goal that came along is already on next week
+✓ write one, tap an idea
+✓ pick where you fight
+✓ closing pays the XP and a chest
+✓ nothing is added twice
+✓ back at camp, the sign is gone
+✓ the week stands in the Hall
+✓ no errors on Sunday
+✓ 12-14: last week can still be closed
+✓ 12-16: last week can still be closed
+✓ 12-17: last week is let go
+✓ Dec 31: the year asks first
+✓ a goal you take on carries what is left
+✓ the number can be changed
+✓ the year is closed
+✓ and leads to the season
+✓ the season opens
+✓ closing a season still pays its 200 XP
+✓ the season is closed and Frost has goals
+✓ no errors on Dec 31
+✓ Jan 5: still waiting if you missed it, nothing jumps out at you
+✓ an every-week goal can end
+✓ and past weeks keep it
+✓ one goal can become every week, from now on
+✓ no errors in the editor
+✓ after eight, the day asks to be closed
+✓ tomorrow is set tonight
+✓ no errors closing a day
+✓ after days away: welcome back
+✓ every turn works
+✓ the first card always lands
+✓ he only ever traps a type he shows, and only one
+✓ his guess never changes by looking again
+✓ a Mind card shows the true trap
+✓ every villain keeps to his habit about 60% of the time
+  (Monday: no earlier night to test with)
+✓ XP is never touched
+✓ a card on the table stays on the table
+✓ close the app mid-fight and the card is still down when you come back
+✓ caught, then closed at once: it is already written down
+✓ opening again asks the same question
+✓ you chose the hit: he holds the card
+✓ you chose the card: the hit is halved and it is held for tomorrow
+✓ a fight left open overnight still lands
+✓ no errors
+  Q1   none 0/0 · third 8/2 · half 61/21 · most 98/80 · all 100/100 · half0 22/3 · half4 92/60
+  Q2   none 0/0 · third 9/2 · half 63/17 · most 97/79 · all 100/100 · half0 25/4 · half4 92/67
+  Q3   none 0/0 · third 12/3 · half 54/25 · most 96/82 · all 100/100 · half0 25/4 · half4 91/60
+  Q4   none 0/0 · third 10/0 · half 60/26 · most 97/85 · all 100/100 · half0 16/4 · half4 91/53
+  side warden 87/66 · leak 79/58 · content 76/60 · datum 88/61 · social 80/64 · mind 78/57 · hustle 74/59
+✓ no season goals hit: the boss is close to unbeatable (≤ 15%)
+✓ half the goals: a real fight (35–85%)
+✓ most goals: a careful player usually wins (≥ 80%)
+✓ taking his powers matters on its own (none to four with the same cards ≥ 25 points)
+✓ side bosses are winnable but not free (55–92%), and thinking beats biggest cards
+✓ Frost has powers, each on one goal, spread over your areas
+✓ hitting a goal takes its power; un-ticking it the same day gives it back
+✓ losing a power gets its own screen
+✓ the season page lists the four powers
+✓ three side quests to pick from
+✓ picking one shows its three steps
+✓ three real steps bring the boss out, with his health fixed
+✓ the side fight opens with cards in hand
+✓ winning ends the quest, adds a stat point and a card, and rests that area
+✓ your corner shows all six villains
+✓ the season fight uses the powers, and a played night never changes
+✓ the powers show under his health
+✓ in December 2027 the year boss is you, 2026, weaker for each year goal hit
+✓ beating him beats the year, once
+✓ no errors
+✓ 394 names on the new screens, none borrowed
+375 gym/workout      CUT  "▶" .g-play
+✗ 1 to look at
 ```
