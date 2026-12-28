@@ -1,0 +1,19 @@
+balance 200 {"credits":50,"balance":0.0,"usage":{"free":{"enabled":true,"units_left_pct":100,"grants":[{"expires_at":"2026-12-31T08:13:09.017001+00:00","left_pct":100}],"can_claim":false,"claim_reason":"free_bank
+price a_f 0.1
+price a_m 0.1
+price b_f 0.1
+price b_m 0.1
+price c_f 0.18
+price c_m 0.18
+price d_f 0.18
+price d_m 0.18
+total 1.12 limit 2.0
+failed a_f {'status_code': 400, 'code': 'insufficient_balance', 'message': 'Not enough balance.', 'request_id': '9bfccea6-9b73-49af-948b-4f5ea1a58728'}
+failed a_m {'status_code': 400, 'code': 'insufficient_balance', 'message': 'Not enough balance.', 'request_id': '80a112f9-5bcc-469d-9501-43a7fde08df2'}
+failed b_f {'status_code': 400, 'code': 'insufficient_balance', 'message': 'Not enough balance.', 'request_id': 'd0021d9a-c824-45f0-97a5-de83475dafb6'}
+failed b_m {'status_code': 400, 'code': 'insufficient_balance', 'message': 'Not enough balance.', 'request_id': '669d34d8-132d-4525-ab77-ec822f62dd57'}
+failed c_f {'status_code': 400, 'code': 'insufficient_balance', 'message': 'Not enough balance.', 'request_id': '4c83585e-a02f-43b0-821a-fb6b703dfdfe'}
+failed c_m {'status_code': 400, 'code': 'insufficient_balance', 'message': 'Not enough balance.', 'request_id': '693aec96-54df-4309-9942-db586cd3bdcc'}
+failed d_f {'status_code': 400, 'code': 'insufficient_balance', 'message': 'Not enough balance.', 'request_id': 'b8b764d8-96aa-4b54-a0f0-d2798ff0d0ba'}
+failed d_m {'status_code': 400, 'code': 'insufficient_balance', 'message': 'Not enough balance.', 'request_id': 'cc59fcc8-61f5-46f6-95f7-90be1d820002'}
+left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_bank_full', 'next_claim_at': '2026-12-31T08:13:09.017001+00:00', 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': None, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
