@@ -1,0 +1,11 @@
+balance 200 {"credits":50,"balance":0.0,"usage":{"free":{"enabled":true,"units_left_pct":100,"grants":[{"expires_at":"2026-12-31T08:13:09.017001+00:00","left_pct":100}],"can_claim":false,"claim_reason":"free_bank
+price lite_a_f 0.05
+price lite_a_m 0.05
+price lite_b_f 0.05
+price lite_d_m 0.05
+total 0.2 limit 0.25
+failed lite_a_f {'status_code': 400, 'code': 'insufficient_balance', 'message': 'Not enough balance.', 'request_id': 'bb76844b-6abf-4936-9134-111e856010f6'}
+failed lite_a_m {'status_code': 400, 'code': 'insufficient_balance', 'message': 'Not enough balance.', 'request_id': '895631bc-19f0-4f69-b766-274d00d79381'}
+failed lite_b_f {'status_code': 400, 'code': 'insufficient_balance', 'message': 'Not enough balance.', 'request_id': 'a151a63e-4e84-4cb6-a9fe-0c19ff04f952'}
+failed lite_d_m {'status_code': 400, 'code': 'insufficient_balance', 'message': 'Not enough balance.', 'request_id': '2fb5f7ee-9356-4286-b9a8-a3ca0c38a96f'}
+left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_bank_full', 'next_claim_at': '2026-12-31T08:13:09.017001+00:00', 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': None, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
