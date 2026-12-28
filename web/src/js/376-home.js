@@ -101,7 +101,7 @@ function pxIcon6(x){ return `<span>${x.ic}</span>`; }
 /* ---------- your habits: one shelf up to six, then two even ones; yours to change ---------- */
 const HAB_MAX=10;
 function habRows(H,tok){ const n=H.length, two=n>6, R=two?[H.slice(0,Math.ceil(n/2)),H.slice(Math.ceil(n/2))]:[H], w=Math.max(...R.map(r=>r.length),1);
-  return `<div class="hb7 w${w}">${n?R.map(r=>`<div class="hb7-r">${r.map(tok).join('')}</div>`).join(''):''}<button class="hb7-e" onclick="habOpen()" aria-label="Edit your habits">${n?'Edit habits':'Add a habit'}</button></div>`; }
+  return `<div class="hb7 w${w}">${n?R.map(r=>`<div class="hb7-r">${r.map(tok).join('')}</div>`).join(''):''}${n?'':'<button class="hb7-e" onclick="habOpen()">Add a habit</button>'}</div>`; }
 { const f=cartOf; cartOf=function(c){ const l=String(c&&c.l||'').toLowerCase(), h=l&&(S.habits||[]).find(h=>h.art&&String(h.name).toLowerCase()===l); return h&&PXW['cart_'+h.art]?h.art:f(c); }; }
 const HAB_ART=['gym','run','walk','bike','swim','yoga','stretch','sport','water','meal','cook','sleep','rest','meditate','heal','read','lesson','write','journal','music','paint','code','cad','bench','post','edit','shoot','outreach','call','family','hangout','date','invest','budget','clean','plan'];
 let habSel=null;
