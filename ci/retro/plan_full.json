@@ -1,0 +1,103 @@
+{
+ "max": 2.0,
+ "jobs": [
+  {
+   "name": "a_f",
+   "prompt": "a young Black woman with a big round natural afro, brown skin, fantasy hero, realistic adult proportions about five heads tall, small head, long legs, white tunic with gold trim, gold sun clasp, red cape, brown leather bracers, red boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
+   "prompt_style": "rd_core__default",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "seed": 7,
+   "refs": [
+    "ref_marshal"
+   ]
+  },
+  {
+   "name": "a_m",
+   "prompt": "a young Black man with short curly black hair, brown skin, fantasy hero, realistic adult proportions about five heads tall, small head, long legs, white tunic with gold trim, gold sun clasp, red cape, brown leather bracers, red boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
+   "prompt_style": "rd_core__default",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "seed": 7,
+   "refs": [
+    "ref_marshal"
+   ]
+  },
+  {
+   "name": "b_f",
+   "prompt": "a young Black woman with a big round natural afro, brown skin, fantasy hero, adult proportions about four heads tall, clear readable face with visible eyes, white tunic with gold trim, gold sun clasp, red cape, brown leather bracers, red boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
+   "prompt_style": "rd_core__fantasy",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "seed": 7,
+   "refs": [
+    "ref_marshal"
+   ]
+  },
+  {
+   "name": "b_m",
+   "prompt": "a young Black man with short curly black hair, brown skin, fantasy hero, adult proportions about four heads tall, clear readable face with visible eyes, white tunic with gold trim, gold sun clasp, red cape, brown leather bracers, red boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
+   "prompt_style": "rd_core__fantasy",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "seed": 7,
+   "refs": [
+    "ref_marshal"
+   ]
+  },
+  {
+   "name": "c_f",
+   "prompt": "a young Black woman with a big round natural afro, brown skin, fantasy hero, same outfit as the reference hero but adult proportions about four heads tall with a small head like the reference knight, white tunic with gold trim, gold sun clasp, red cape, brown leather bracers, red boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
+   "prompt_style": "rd_pro__default",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "seed": 7,
+   "refs": [
+    "ref_marshal",
+    "ref_now_f"
+   ]
+  },
+  {
+   "name": "c_m",
+   "prompt": "a young Black man with short curly black hair, brown skin, fantasy hero, same outfit as the reference hero but adult proportions about four heads tall with a small head like the reference knight, white tunic with gold trim, gold sun clasp, red cape, brown leather bracers, red boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
+   "prompt_style": "rd_pro__default",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "seed": 7,
+   "refs": [
+    "ref_marshal",
+    "ref_now_m"
+   ]
+  },
+  {
+   "name": "d_f",
+   "prompt": "a young Black woman with a big round natural afro, brown skin, fantasy hero, adventurer proportions about four heads tall, layered travel clothes: padded cream jacket with gold trim, red scarf-cape over one shoulder, belt with pouches, worn boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
+   "prompt_style": "rd_pro__fantasy",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "seed": 7,
+   "refs": [
+    "ref_marshal"
+   ]
+  },
+  {
+   "name": "d_m",
+   "prompt": "a young Black man with short curly black hair, brown skin, fantasy hero, adventurer proportions about four heads tall, layered travel clothes: padded cream jacket with gold trim, red scarf-cape over one shoulder, belt with pouches, worn boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
+   "prompt_style": "rd_pro__fantasy",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "seed": 7,
+   "refs": [
+    "ref_marshal"
+   ]
+  }
+ ]
+}
