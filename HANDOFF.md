@@ -23,7 +23,7 @@ Tega.exe: real life is the deck, goals are the quests, bosses are the fights. Th
 - **Tidy** (`js/383-tidy.js`): drawn crosses and plus signs, empty zeros hidden, long lists 40 at a time, one "!" on the Map, only waiting places under it, season and year villain as one strip (Week keeps the poster), gym photos in the app's colors, goal pictures follow the goal's words.
 
 ## Waiting for a pick
-- **Tool pages (items 1, 4, 5: "two apps", colored boxes, boxes in boxes):** three looks shown on Spending and Records: A paper, B no boxes, C wood. Build only the one they pick, for every tool page (`.rmt` in `91-world.css`).
+- **Tool pages (items 1, 4, 5: "two apps", colored boxes, boxes in boxes):** the first three looks (paper, no boxes, wood) were turned down: one page recolored, mundane, no hierarchy. New three, built differently: A the scene (the numbers are things in a painted place), B the number (one giant number, bars sized by worth), C the cards (each item is a card you decide on). Rough, from `scripts/tool_options.py`. Build only the one they pick.
 - Item 3 (big head) waits for the character redraw. Item 9 (pages that just stop) goes with the tool pages.
 - **Punch and kick:** redrawn (`mv_punch2`, `mv_kick2` on `art-places`, 144x112 frames, 2 across). What worked in the prompt: a wider canvas, "furious all-out attack", a wind-up, full stretch, "does not return to standing". Code does the return, the wind-up hold and the freeze on the hit. Skip punch frames 7-9 and kick frames 6-7 (skirt breaks). Use this recipe for all six moves.
 - **Real cost: about 3% a move.** Twelve moves would be about 36%: more than the 21% left, so the redraw needs a new plan with the user (six moves now, or wait for PixelLab).
