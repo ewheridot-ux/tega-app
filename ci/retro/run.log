@@ -1,9 +1,19 @@
 balance 200 {"credits":50,"balance":0.0,"usage":{"free":{"enabled":true,"units_left_pct":100,"grants":[{"expires_at":"2026-12-31T08:13:09.017001+00:00","left_pct":100}],"can_claim":false,"claim_reason":"free_clai
-price cc_classic 0.18
-price cc_frost 0.18
-price cc_harvest 0.18
-total 0.54 limit 0.6
-made sprites/rd/cc_classic.png (96, 144) cost 0.0
-made sprites/rd/cc_frost.png (96, 144) cost 0.0
-made sprites/rd/cc_harvest.png (96, 144) cost 0.0
-left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_claim_plan_active', 'next_claim_at': None, 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': {'key': 'starter', 'name': 'Starter', 'status': 'active', 'interval': 'month', 'usage_left_pct': 30, 'period_end': '2027-01-28T08:23:45+00:00', 'cancel_at_period_end': False, 'pending_plan_key': None, 'plan_covers_any_job': True, 'paused_until': None, 'price_usd': 10.0, 'underuse': None}, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
+price cc_bloom 0.18
+price cc_ember 0.18
+price cc_night 0.18
+price cc_neon 0.18
+price cc_gold 0.18
+price cc_town 0.18
+price cc_vault 0.18
+price cc_twins 0.18
+total 1.44 limit 1.5
+made sprites/rd/cc_bloom.png (96, 144) cost 0.0
+made sprites/rd/cc_ember.png (96, 144) cost 0.0
+made sprites/rd/cc_night.png (96, 144) cost 0.0
+made sprites/rd/cc_neon.png (96, 144) cost 0.0
+made sprites/rd/cc_gold.png (96, 144) cost 0.0
+made sprites/rd/cc_town.png (96, 144) cost 0.0
+made sprites/rd/cc_vault.png (96, 144) cost 0.0
+made sprites/rd/cc_twins.png (96, 144) cost 0.0
+left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_claim_plan_active', 'next_claim_at': None, 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': {'key': 'starter', 'name': 'Starter', 'status': 'active', 'interval': 'month', 'usage_left_pct': 22, 'period_end': '2027-01-28T08:23:45+00:00', 'cancel_at_period_end': False, 'pending_plan_key': None, 'plan_covers_any_job': True, 'paused_until': None, 'price_usd': 10.0, 'underuse': None}, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
