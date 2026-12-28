@@ -1,103 +1,381 @@
 {
- "max": 2.0,
+ "max": 9.0,
  "jobs": [
   {
-   "name": "a_f",
-   "prompt": "a young Black woman with a big round natural afro, brown skin, fantasy hero, realistic adult proportions about five heads tall, small head, long legs, white tunic with gold trim, gold sun clasp, red cape, brown leather bracers, red boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
-   "prompt_style": "rd_core__default",
+   "name": "cb_harvest",
+   "prompt": "the pumpkin headed reaper from the reference looming huge over a small wheat field at dusk, glowing jack o lantern grin lighting the wheat, his giant curved scythe blade sweeping around the top of the card as part of the border, burnt orange sky, deep brown and black, border of braided wheat, playing card back design, full bleed to every edge, ornate thick border drawn around the whole edge, perfectly centered portrait composition, bold readable shapes, rich limited palette, crisp pixel art, no text, no letters, no numbers",
+   "prompt_style": "rd_pro__default",
    "width": 96,
-   "height": 96,
-   "remove_bg": true,
-   "seed": 7,
+   "height": 144,
+   "seed": 11,
+   "num_images": 2,
    "refs": [
-    "ref_marshal"
+    "ref_reaper"
    ]
   },
   {
-   "name": "a_m",
-   "prompt": "a young Black man with short curly black hair, brown skin, fantasy hero, realistic adult proportions about five heads tall, small head, long legs, white tunic with gold trim, gold sun clasp, red cape, brown leather bracers, red boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
-   "prompt_style": "rd_core__default",
+   "name": "cb_frost",
+   "prompt": "the ice villain from the reference seen frozen inside a huge block of clear ice, white cracks spreading from the center out to a border of jagged icicles, one warm orange lantern frozen beside it, deep navy and pale cyan, playing card back design, full bleed to every edge, ornate thick border drawn around the whole edge, perfectly centered portrait composition, bold readable shapes, rich limited palette, crisp pixel art, no text, no letters, no numbers",
+   "prompt_style": "rd_pro__default",
    "width": 96,
-   "height": 96,
-   "remove_bg": true,
-   "seed": 7,
+   "height": 144,
+   "seed": 11,
+   "num_images": 1,
    "refs": [
-    "ref_marshal"
+    "ref_frost"
    ]
   },
   {
-   "name": "b_f",
-   "prompt": "a young Black woman with a big round natural afro, brown skin, fantasy hero, adult proportions about four heads tall, clear readable face with visible eyes, white tunic with gold trim, gold sun clasp, red cape, brown leather bracers, red boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
+   "name": "cb_bloom",
+   "prompt": "the thorn villain from the reference half hidden inside one gigantic opened pink rose seen from the front, thorn vines twisting outward to become the border, dark green and hot pink, black background, playing card back design, full bleed to every edge, ornate thick border drawn around the whole edge, perfectly centered portrait composition, bold readable shapes, rich limited palette, crisp pixel art, no text, no letters, no numbers",
+   "prompt_style": "rd_pro__default",
+   "width": 96,
+   "height": 144,
+   "seed": 11,
+   "num_images": 1,
+   "refs": [
+    "ref_thorn"
+   ]
+  },
+  {
+   "name": "cb_ember",
+   "prompt": "the sun villain from the reference, a huge blazing sun face glaring straight out, long flame rays reaching the border, edges of the card charred black with glowing orange embers, playing card back design, full bleed to every edge, ornate thick border drawn around the whole edge, perfectly centered portrait composition, bold readable shapes, rich limited palette, crisp pixel art, no text, no letters, no numbers",
+   "prompt_style": "rd_pro__default",
+   "width": 96,
+   "height": 144,
+   "seed": 11,
+   "num_images": 1,
+   "refs": [
+    "ref_sun"
+   ]
+  },
+  {
+   "name": "cb_classic",
+   "prompt": "a campfire seen from the front in the exact center with a black iron pot over it, seven small glowing lanterns hanging on one rope in an arch above it, purple night sky with stars, gold metal border, playing card back design, full bleed to every edge, ornate thick border drawn around the whole edge, perfectly centered portrait composition, bold readable shapes, rich limited palette, crisp pixel art, no text, no letters, no numbers",
+   "prompt_style": "rd_pro__default",
+   "width": 96,
+   "height": 144,
+   "seed": 11,
+   "num_images": 1
+  },
+  {
+   "name": "cb_neon",
+   "prompt": "a wet black brick wall at night with one buzzing neon sign of a crouching tiger made of hot pink and cyan glass tubes, reflection in a puddle at the bottom, border of cyan neon tube, playing card back design, full bleed to every edge, ornate thick border drawn around the whole edge, perfectly centered portrait composition, bold readable shapes, rich limited palette, crisp pixel art, no text, no letters, no numbers",
+   "prompt_style": "rd_pro__default",
+   "width": 96,
+   "height": 144,
+   "seed": 11,
+   "num_images": 1
+  },
+  {
+   "name": "cb_night",
+   "prompt": "a great owl facing straight out with wings spread to the edges, its two eyes are two full moons, tiny sleeping town with lit windows below its claws, midnight blue and silver, silver border, playing card back design, full bleed to every edge, ornate thick border drawn around the whole edge, perfectly centered portrait composition, bold readable shapes, rich limited palette, crisp pixel art, no text, no letters, no numbers",
+   "prompt_style": "rd_pro__default",
+   "width": 96,
+   "height": 144,
+   "seed": 11,
+   "num_images": 1
+  },
+  {
+   "name": "cb_gold",
+   "prompt": "a heavy gold bank vault plate, embossed sunburst medallion in relief in the center with one big red ruby, engraved feather patterns, everything solid gold in shades of gold and dark bronze, polished highlights, playing card back design, full bleed to every edge, ornate thick border drawn around the whole edge, perfectly centered portrait composition, bold readable shapes, rich limited palette, crisp pixel art, no text, no letters, no numbers",
+   "prompt_style": "rd_pro__default",
+   "width": 96,
+   "height": 144,
+   "seed": 11,
+   "num_images": 1
+  },
+  {
+   "name": "cb_twins",
+   "prompt": "like a face card with two halves, rotational symmetry: top half a caped hero with short cape in white, gold and red, bottom half the same hero upside down as a pitch black shadow with glowing white eyes and white outline, split by one diagonal lightning line, border half gold half black, playing card back design, full bleed to every edge, ornate thick border drawn around the whole edge, perfectly centered portrait composition, bold readable shapes, rich limited palette, crisp pixel art, no text, no letters, no numbers",
+   "prompt_style": "rd_pro__default",
+   "width": 96,
+   "height": 144,
+   "seed": 11,
+   "num_images": 1
+  },
+  {
+   "name": "cb_vault",
+   "prompt": "a massive round steel safe door seen straight on, brass dial and spokes in the center, green light and gold coins leaking out from the crack around it, dark green steel plates with rivets as border, playing card back design, full bleed to every edge, ornate thick border drawn around the whole edge, perfectly centered portrait composition, bold readable shapes, rich limited palette, crisp pixel art, no text, no letters, no numbers",
+   "prompt_style": "rd_pro__default",
+   "width": 96,
+   "height": 144,
+   "seed": 11,
+   "num_images": 1
+  },
+  {
+   "name": "cb_town",
+   "prompt": "a hand painted treasure map of a small fantasy town seen from above, winding path linking seven little buildings, clock tower at the top center, red X in the middle, parchment and ink colors, rope border, playing card back design, full bleed to every edge, ornate thick border drawn around the whole edge, perfectly centered portrait composition, bold readable shapes, rich limited palette, crisp pixel art, no text, no letters, no numbers",
+   "prompt_style": "rd_pro__default",
+   "width": 96,
+   "height": 144,
+   "seed": 11,
+   "num_images": 1
+  },
+  {
+   "name": "rl_1",
+   "prompt": "edge of a green forest at dawn, tall mossy trunks framing both sides, warm light, a tiny walled town with a clock tower on a hill far above in the mist, tall vertical mobile game background, looking upward into the distance, layered depth, detail concentrated at the left and right edges, calm open middle, painterly crisp pixel art, no characters, no text, no path, no stairs",
+   "prompt_style": "rd_core__default",
+   "width": 216,
+   "height": 480,
+   "seed": 5
+  },
+  {
+   "name": "rl_2",
+   "prompt": "overgrown rose garden terraces climbing a hillside, stone walls, giant pink roses and arches at the sides, soft pink morning sky, tall vertical mobile game background, looking upward into the distance, layered depth, detail concentrated at the left and right edges, calm open middle, painterly crisp pixel art, no characters, no text, no path, no stairs",
+   "prompt_style": "rd_core__default",
+   "width": 216,
+   "height": 480,
+   "seed": 5
+  },
+  {
+   "name": "rl_3",
+   "prompt": "sun baked red canyon, towering orange cliffs at both sides, desert plants, hot golden sky, heat haze, tall vertical mobile game background, looking upward into the distance, layered depth, detail concentrated at the left and right edges, calm open middle, painterly crisp pixel art, no characters, no text, no path, no stairs",
+   "prompt_style": "rd_core__default",
+   "width": 216,
+   "height": 480,
+   "seed": 5
+  },
+  {
+   "name": "rl_4",
+   "prompt": "golden wheat hills in autumn evening, windmills at the sides, scarecrow far away, orange and purple sky, tall vertical mobile game background, looking upward into the distance, layered depth, detail concentrated at the left and right edges, calm open middle, painterly crisp pixel art, no characters, no text, no path, no stairs",
+   "prompt_style": "rd_core__default",
+   "width": 216,
+   "height": 480,
+   "seed": 5
+  },
+  {
+   "name": "rl_5",
+   "prompt": "snowy mountain pass, frozen waterfall and icicle cliffs at the sides, pine trees, pale blue sky with green aurora, tall vertical mobile game background, looking upward into the distance, layered depth, detail concentrated at the left and right edges, calm open middle, painterly crisp pixel art, no characters, no text, no path, no stairs",
+   "prompt_style": "rd_core__default",
+   "width": 216,
+   "height": 480,
+   "seed": 5
+  },
+  {
+   "name": "rl_6",
+   "prompt": "huge treasure cave, piles of gold coins and chests at the sides, green crystals, shafts of light from above, dark teal rock, tall vertical mobile game background, looking upward into the distance, layered depth, detail concentrated at the left and right edges, calm open middle, painterly crisp pixel art, no characters, no text, no path, no stairs",
+   "prompt_style": "rd_core__default",
+   "width": 216,
+   "height": 480,
+   "seed": 5
+  },
+  {
+   "name": "rl_7",
+   "prompt": "fantasy town rooftops at night climbing up a hill, chimneys and lit windows at the sides, full moon, stars, deep blue, tall vertical mobile game background, looking upward into the distance, layered depth, detail concentrated at the left and right edges, calm open middle, painterly crisp pixel art, no characters, no text, no path, no stairs",
+   "prompt_style": "rd_core__default",
+   "width": 216,
+   "height": 480,
+   "seed": 5
+  },
+  {
+   "name": "rl_8",
+   "prompt": "endless library shaft, bookshelves rising forever at both sides, floating candles, warm amber light, dark wood, tall vertical mobile game background, looking upward into the distance, layered depth, detail concentrated at the left and right edges, calm open middle, painterly crisp pixel art, no characters, no text, no path, no stairs",
+   "prompt_style": "rd_core__default",
+   "width": 216,
+   "height": 480,
+   "seed": 5
+  },
+  {
+   "name": "rl_9",
+   "prompt": "grand royal hall climbing upward, tall marble pillars and red banners at both sides, stained glass light, gold and crimson, tall vertical mobile game background, looking upward into the distance, layered depth, detail concentrated at the left and right edges, calm open middle, painterly crisp pixel art, no characters, no text, no path, no stairs",
+   "prompt_style": "rd_core__default",
+   "width": 216,
+   "height": 480,
+   "seed": 5
+  },
+  {
+   "name": "rl_10",
+   "prompt": "inside the top of a giant clock tower above the clouds, huge purple gears at the sides, broken clock face glowing behind, violet storm sky, tall vertical mobile game background, looking upward into the distance, layered depth, detail concentrated at the left and right edges, calm open middle, painterly crisp pixel art, no characters, no text, no path, no stairs",
+   "prompt_style": "rd_core__default",
+   "width": 216,
+   "height": 480,
+   "seed": 5
+  },
+  {
+   "name": "him_a",
+   "prompt": "pitch black skin, hair and clothes in charcoal and dark grey only, blank glowing white eyes with no pupils, thin cold white rim light on every edge, tattered cape dissolving into black smoke, cocky slouch, evil shadow double of the hero in the reference, same body, same clothes, same pose, same short curly hair, full body, about four heads tall, three-quarter view facing left, crisp pixel art, plain white background",
    "prompt_style": "rd_core__fantasy",
    "width": 96,
    "height": 96,
    "remove_bg": true,
    "seed": 7,
    "refs": [
-    "ref_marshal"
-   ]
+    "b_m"
+   ],
+   "num_images": 2
   },
   {
-   "name": "b_m",
-   "prompt": "a young Black man with short curly black hair, brown skin, fantasy hero, adult proportions about four heads tall, clear readable face with visible eyes, white tunic with gold trim, gold sun clasp, red cape, brown leather bracers, red boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
+   "name": "him_b",
+   "prompt": "photo negative colors, black tunic with silver trim, pale grey skin, white hair, ragged black cape, blank glowing red eyes, sharp smirk with teeth, evil shadow double of the hero in the reference, same body, same clothes, same pose, same short curly hair, full body, about four heads tall, three-quarter view facing left, crisp pixel art, plain white background",
    "prompt_style": "rd_core__fantasy",
    "width": 96,
    "height": 96,
    "remove_bg": true,
    "seed": 7,
    "refs": [
-    "ref_marshal"
+    "b_m"
+   ],
+   "num_images": 2
+  },
+  {
+   "name": "him_f",
+   "prompt": "pitch black skin, hair and clothes in charcoal and dark grey only, blank glowing white eyes with no pupils, thin cold white rim light, tattered cape dissolving into black smoke, big round afro, evil shadow double of the hero in the reference, same body, same clothes, same pose, same short curly hair, full body, about four heads tall, three-quarter view facing left, crisp pixel art, plain white background",
+   "prompt_style": "rd_core__fantasy",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "seed": 7,
+   "refs": [
+    "b_f"
    ]
   },
   {
-   "name": "c_f",
-   "prompt": "a young Black woman with a big round natural afro, brown skin, fantasy hero, same outfit as the reference hero but adult proportions about four heads tall with a small head like the reference knight, white tunic with gold trim, gold sun clasp, red cape, brown leather bracers, red boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
+   "name": "him_big",
+   "prompt": "dramatic boss portrait, waist up, a pitch black shadow version of the hero in the reference, blank glowing white eyes, crooked grin, white rim light, black smoke cape made of torn playing cards, purple clockwork tower behind him",
    "prompt_style": "rd_pro__default",
-   "width": 96,
-   "height": 96,
-   "remove_bg": true,
+   "width": 160,
+   "height": 192,
    "seed": 7,
    "refs": [
-    "ref_marshal",
-    "ref_now_f"
+    "b_m"
    ]
   },
   {
-   "name": "c_m",
-   "prompt": "a young Black man with short curly black hair, brown skin, fantasy hero, same outfit as the reference hero but adult proportions about four heads tall with a small head like the reference knight, white tunic with gold trim, gold sun clasp, red cape, brown leather bracers, red boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
-   "prompt_style": "rd_pro__default",
-   "width": 96,
-   "height": 96,
+   "name": "dy_ember",
+   "prompt": "round glass dye jar filled with burning coals and fire, orange, single game item icon, centered, glowing, bold shape, dark outline, crisp pixel art, no text, plain white background",
+   "prompt_style": "rd_core__default",
+   "width": 64,
+   "height": 64,
    "remove_bg": true,
-   "seed": 7,
-   "refs": [
-    "ref_marshal",
-    "ref_now_m"
-   ]
+   "seed": 3
   },
   {
-   "name": "d_f",
-   "prompt": "a young Black woman with a big round natural afro, brown skin, fantasy hero, adventurer proportions about four heads tall, layered travel clothes: padded cream jacket with gold trim, red scarf-cape over one shoulder, belt with pouches, worn boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
-   "prompt_style": "rd_pro__fantasy",
-   "width": 96,
-   "height": 96,
+   "name": "dy_mint",
+   "prompt": "round glass dye jar filled with fresh mint leaves and green ice, mint green, single game item icon, centered, glowing, bold shape, dark outline, crisp pixel art, no text, plain white background",
+   "prompt_style": "rd_core__default",
+   "width": 64,
+   "height": 64,
    "remove_bg": true,
-   "seed": 7,
-   "refs": [
-    "ref_marshal"
-   ]
+   "seed": 3
   },
   {
-   "name": "d_m",
-   "prompt": "a young Black man with short curly black hair, brown skin, fantasy hero, adventurer proportions about four heads tall, layered travel clothes: padded cream jacket with gold trim, red scarf-cape over one shoulder, belt with pouches, worn boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
-   "prompt_style": "rd_pro__fantasy",
+   "name": "dy_midnight",
+   "prompt": "round glass dye jar filled with a dark blue night sky, stars and a crescent moon, single game item icon, centered, glowing, bold shape, dark outline, crisp pixel art, no text, plain white background",
+   "prompt_style": "rd_core__default",
+   "width": 64,
+   "height": 64,
+   "remove_bg": true,
+   "seed": 3
+  },
+  {
+   "name": "dy_sunset",
+   "prompt": "round glass dye jar filled with a pink and orange sunset over a tiny sea, single game item icon, centered, glowing, bold shape, dark outline, crisp pixel art, no text, plain white background",
+   "prompt_style": "rd_core__default",
+   "width": 64,
+   "height": 64,
+   "remove_bg": true,
+   "seed": 3
+  },
+  {
+   "name": "dy_aurora",
+   "prompt": "round glass dye jar filled with green and violet northern lights swirling out of the neck, single game item icon, centered, glowing, bold shape, dark outline, crisp pixel art, no text, plain white background",
+   "prompt_style": "rd_core__default",
+   "width": 64,
+   "height": 64,
+   "remove_bg": true,
+   "seed": 3
+  },
+  {
+   "name": "dy_prism",
+   "prompt": "round crystal dye jar splitting light into a full rainbow, sparkling, single game item icon, centered, glowing, bold shape, dark outline, crisp pixel art, no text, plain white background",
+   "prompt_style": "rd_core__default",
+   "width": 64,
+   "height": 64,
+   "remove_bg": true,
+   "seed": 3
+  },
+  {
+   "name": "fx_sparks",
+   "prompt": "burst of golden metal sparks and a white hot flash, impact hit",
+   "prompt_style": "rd_animation__vfx",
    "width": 96,
    "height": 96,
    "remove_bg": true,
-   "seed": 7,
-   "refs": [
-    "ref_marshal"
-   ]
+   "return_spritesheet": true,
+   "seed": 4
+  },
+  {
+   "name": "fx_petals",
+   "prompt": "explosion of pink rose petals and a slash of light, impact hit",
+   "prompt_style": "rd_animation__vfx",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "return_spritesheet": true,
+   "seed": 4
+  },
+  {
+   "name": "fx_bolt",
+   "prompt": "blue lightning bolt striking down and crackling outward, impact hit",
+   "prompt_style": "rd_animation__vfx",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "return_spritesheet": true,
+   "seed": 4
+  },
+  {
+   "name": "fx_frost",
+   "prompt": "ice crystals bursting outward into shards, cyan and white, impact hit",
+   "prompt_style": "rd_animation__vfx",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "return_spritesheet": true,
+   "seed": 4
+  },
+  {
+   "name": "fx_stars",
+   "prompt": "burst of spinning golden and blue stars, impact hit",
+   "prompt_style": "rd_animation__vfx",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "return_spritesheet": true,
+   "seed": 4
+  },
+  {
+   "name": "fx_meteor",
+   "prompt": "flaming meteor crashing down from the upper right into a huge fiery explosion",
+   "prompt_style": "rd_animation__vfx",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "return_spritesheet": true,
+   "seed": 4
+  },
+  {
+   "name": "mv_punch",
+   "prompt": "crouches, leaps forward to the right with cape flying and throws one huge punch, then lands back in the starting pose",
+   "prompt_style": "rd_advanced_animation__custom_action",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "return_spritesheet": true,
+   "frames_duration": 10,
+   "start": "b_m"
+  },
+  {
+   "name": "mv_kick",
+   "prompt": "spins and throws one high kick to the right with cape swirling, then returns to the starting pose",
+   "prompt_style": "rd_advanced_animation__custom_action",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "return_spritesheet": true,
+   "frames_duration": 10,
+   "start": "b_f"
   }
  ]
 }
