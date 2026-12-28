@@ -1,7 +1,7 @@
 """b473: packs the Retro Diffusion pictures (branch art-places, sprites/rd/) into web/src/art/pxr.js.  python3 scripts/pxr.py DIR_WITH_SPRITES
-Card backs cb_*, road lands rl_*, steps rs_*, stands rp_*, gates rg_* (y = middle of the name board), chests ch_*, badges bd_*, dye jars dy_*, hits fx_* (strips of 96)."""
+Card backs cc_* (Dec 28: one big thing from an edge, calm color; back() adds the thin line), kept as cb_* in the app, road lands rl_*, steps rs_*, stands rp_*, gates rg_* (y = middle of the name board), chests ch_*, badges bd_*, dye jars dy_*, hits fx_* (strips of 96)."""
 import sys,io,base64,json,os
-from PIL import Image
+from PIL import Image,ImageDraw
 D=sys.argv[1]; O={}
 def add(k,im,n=64,**x):
     q=im.convert('RGBA'); a=q.getchannel('A').point(lambda v:255 if v>110 else 0); q.putalpha(a)
@@ -10,7 +10,13 @@ def add(k,im,n=64,**x):
     b=io.BytesIO(); p.save(b,'PNG',optimize=True); O[k]={'src':'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode(),'w':im.width,'h':im.height,**x}
 op=lambda n: Image.open(f'{D}/{n}.png').convert('RGBA')
 crop=lambda i:i.crop(i.getbbox())
-for k in 'classic frost bloom ember harvest night neon gold town vault twins'.split(): add('cb_'+(k if k!='town' else 'map'),op('cb_'+k),96)
+LINE=dict(classic='#e8a83a',frost='#a6d8ee',bloom='#ec74b0',ember='#f08a2c',harvest='#e8902e',night='#c8d0ea',neon='#2af0ff',gold='#ffd95a',town='#7a5230',vault='#4fe07a',twinsbg='#ff6a5a')
+def back(k):
+    im=op('cc_'+k); g=ImageDraw.Draw(im); w,h=im.size
+    g.rectangle((0,0,w-1,h-1),outline='#0b0710'); g.rectangle((1,1,w-2,h-2),outline=LINE[k])
+    for x,y in((1,1),(w-2,1),(1,h-2),(w-2,h-2)): im.putpixel((x,y),(11,7,16,255))
+    return im
+for k in LINE: add('cb_'+{'town':'map','twinsbg':'twins'}.get(k,k),back(k),96)
 for i in range(1,11): add(f'rl_{i}',op(f'rl_{i}'),64); add(f'rs_{i}',crop(op(f'rs_{i}')),32); add(f'rp_{i}',crop(op(f'rp_{i}')),40)
 Y={2:27,3:25,4:21,5:26,6:24,7:49,8:26,9:24,10:24}
 for i,y in Y.items():
