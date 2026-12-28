@@ -1,5 +1,8 @@
 # Tega.exe — notes for Claude sessions
 
+## STOP: read `RULES.md` before every task (Dec 28, the user's call)
+One page. Answer its five questions before touching, making, spending or showing anything. Everything below is history and detail; RULES.md is what gets broken most.
+
 ## Handoff (Dec 28, the user's call)
 - **Start of every session: read `HANDOFF.md` first.** It is the newest state and wins over older notes below.
 - **Rewrite it (one page: goal, state, rules, turned down, next) whenever a chat has grown long, before a big change of topic, and before ending a stage.** Commit it to `game-first`, then tell the user in one line that a new chat can start with "read the handoff".

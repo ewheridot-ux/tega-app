@@ -1,4 +1,4 @@
-# HANDOFF — read this first, then CLAUDE.md
+# HANDOFF — read this first, then RULES.md, then CLAUDE.md
 Updated Mon Dec 28, 2026, 10:40am. Replace this file each time; never let it grow past one page. The repo is public: no names, amounts or keys here.
 
 ## Goal
@@ -18,7 +18,8 @@ Tega.exe: real life is the deck, goals are the quests, bosses are the fights. Th
 - **Last year's you is your shadow** (`js/381-him.js`): your own look, no light, blank white eyes, white edge, smoke. The user's words: the feeling of an evil double. Always drawn from the player's look; takes no scene light (`himSrc`).
 
 ## Waiting for a pick (Dec 28, 10:10am, the user: "you made the card backing too complex now, there's a sweet spot"; "the punch and kick need to be more aggressive too")
-- **Card backs:** the painted ones (b473) are too busy. Three simpler levels on the page "Card backs and hits": A one thing on a flat color, B a badge on a quiet pattern, C the whole character with no scenery or heavy border. Made from the same paintings in code, no spending: `scripts/backs_rough.py`. After the pick: redo all 11 that way, then `scripts/pxr.py`.
+- **Card backs:** the painted ones (b473) are too busy. The code cutouts (A, B, C) and a vidIQ picture were both turned down hard. Now: Retro Diffusion again, same size, one huge subject from a corner or edge, calm flat color, no scenery or heavy border. First three: `cc_classic`, `cc_frost`, `cc_harvest` on `art-places`. After a yes: the other eight, then `scripts/pxr.py`. All 11 must be redone.
+- **`scripts/retro.py` refuses to spend** until plan.json has a `check` block (their words, what changes, what it matches, not turned down, what is left alone).
 - **Punch and kick:** redrawn (`mv_punch2`, `mv_kick2` on `art-places`, 144x112 frames, 2 across). What worked in the prompt: a wider canvas, "furious all-out attack", a wind-up, full stretch, "does not return to standing". Code does the return, the wind-up hold and the freeze on the hit. Skip punch frames 7-9 and kick frames 6-7 (skirt breaks). Use this recipe for all six moves.
 - **Real cost: these two took the month from 40% to 34%** (3% each, double the old estimate). Twelve moves would be about 36%: more than is left, so the redraw needs a new plan with the user (six moves now, or wait for PixelLab).
 

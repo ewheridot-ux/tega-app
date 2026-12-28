@@ -1,0 +1,23 @@
+# RULES — the short list. Read it before EVERY task, not only at the start of a chat
+Made Dec 28 because rules were read once and then ignored. If a rule here and a newer message from the user disagree, the newer message wins, and this file is changed to match.
+
+## Before you touch anything, write these five answers (to yourself; show them only if one is "no")
+1. **Their words:** quote what they asked, every part of it. Two asks = two things delivered.
+2. **Only that:** what will change, and what stays exactly as it is? Never swap a tool, look, move or feature they didn't name.
+3. **Older rules:** search this file, HANDOFF.md and CLAUDE.md for the thing you're about to touch. What did they already pick or turn down?
+4. **The usual way:** is it made with the same tool and style as the rest? If not, stop and ask first.
+5. **Look at it:** put the result next to the real app at phone size. If you wouldn't defend it, don't show it.
+
+A complaint is about the WORK. Fix the work; don't go looking for a new tool. A question gets an answer, first, before any action.
+
+## By kind of work
+- **Art:** Retro Diffusion (backs, places, prizes) and PixelLab (characters, moves) only. No code-made or cut-up art, no vidIQ pictures. Real pixels, few colors, calm space. Not too busy, not empty. Subjects come in from an edge or corner, not parked in the middle. No scenery or heavy borders on card backs. Say how it was made and what it costs first.
+- **New look:** rough options side by side, they pick, build only that. Load the antialgorithm skill first.
+- **Fights and features:** THE GAME'S CHECKLIST in CLAUDE.md, all of it. Plain playable version before art.
+- **Replacing anything:** list everything the old one did and keep all of it.
+- **Screens:** nothing twice, few words, no text under 16 px, one name per place, take something away before adding to Today.
+- **Phone builds:** `main` only with a yes. Small fixes: just do them.
+- **Start of a chat:** HANDOFF.md, this file, then the glitch reports.
+
+## When they correct you
+Fix it, then add the rule here in one line the same turn. They should never have to say it twice.
