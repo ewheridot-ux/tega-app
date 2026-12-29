@@ -1,5 +1,5 @@
 {
- "max": 0.8,
+ "max": 0.26,
  "check": {
   "user_words": "'I also want you to build my character and all that shit and finish up what's left' (Dec 28, 10:52pm)",
   "changes_only": "the last three class moves on the new body: high kick with a mic, palm strike, coin",
@@ -12,28 +12,6 @@
    "name": "mm_star",
    "prompt": "furious all-out attack: teeth bared, gripping a silver microphone in one hand, coils low and turns away, then whips around on one planted foot into a brutal head-high roundhouse kick to the right, kicking leg completely straight and horizontal above the waist, gold boot far out in front at face height, torso leaning hard back, coat tails whipping in a circle, holds the hit at full stretch. fast, violent, big silhouette, does not return to standing, stays bald, same clothes, face always visible",
    "start": "st_m_star",
-   "prompt_style": "rd_advanced_animation__custom_action",
-   "width": 144,
-   "height": 112,
-   "remove_bg": true,
-   "return_spritesheet": true,
-   "frames_duration": 10
-  },
-  {
-   "name": "mm_monk",
-   "prompt": "furious all-out attack: eyes fierce, sinks into a deep wide stance and pulls one open palm back to the hip while the red scarf coils around him, then explodes forward to the right in a long lunge driving one open palm straight out at chest height, arm fully straight, back leg stretched far behind, scarf snapping straight back, holds the hit at full stretch. fast, violent, big silhouette, does not return to standing, stays bald, same clothes, face always visible",
-   "start": "st_m_monk",
-   "prompt_style": "rd_advanced_animation__custom_action",
-   "width": 144,
-   "height": 112,
-   "remove_bg": true,
-   "return_spritesheet": true,
-   "frames_duration": 10
-  },
-  {
-   "name": "mm_tycoon",
-   "prompt": "furious all-out attack: cold smirk, flips a big gold coin up off his thumb, snatches it back behind his shoulder, then whips his whole body around and hurls the coin like a pitcher to the right, throwing arm fully straight and far out in front, front knee deep, coat flying behind, a bright gold streak leaving his hand, holds the hit at full stretch. fast, violent, big silhouette, does not return to standing, stays bald, same clothes, face always visible",
-   "start": "st_m_tycoon",
    "prompt_style": "rd_advanced_animation__custom_action",
    "width": 144,
    "height": 112,
