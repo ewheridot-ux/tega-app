@@ -1,89 +1,34 @@
 {
- "max": 0.9,
+ "max": 0.55,
  "check": {
-  "user_words": "'I also want you to build my character and all that shit and finish up what's left' (Dec 28, 10:52pm); B was the picked build",
-  "changes_only": "the body's proportions, from the old big head to the picked B build; six standing figures for a man",
-  "matches": "b_m, the picked figure, is the reference, with each class's clothes as they are in the app now",
-  "not_turned_down": "not buff, no default glasses, slim everyday build, no old big head",
-  "left_alone": "class clothes, colors, signature moves, hairstyles, hats and marks all stay"
+  "user_words": "'The punch and kick need to be more aggressive too' and 'I also want you to build my character' (Dec 28)",
+  "changes_only": "the class signature moves on the new body: great wrench and spell circle, the same moves as before, harder",
+  "matches": "starts from the six new standing figures; same wide canvas and recipe as mv_punch2",
+  "not_turned_down": "not buff, no code-drawn moves, no old big head",
+  "left_alone": "what each class's move is stays the same; clothes stay the same"
  },
  "jobs": [
   {
-   "name": "nb_m_titan",
-   "prompt": "a young Black man, completely bald smooth head, no hair, clean shaven, brown skin, fantasy hero, adult proportions about four heads tall, clear readable face with visible eyes, exact same body, height, pose and face as the reference hero with the red cape, wearing: white tunic with gold trim, gold sun clasp, red cape, brown leather bracers, red boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
-   "prompt_style": "rd_core__fantasy",
-   "width": 96,
-   "height": 96,
+   "name": "mm_maker",
+   "prompt": "furious all-out attack: teeth bared, pulls a huge heavy steel wrench as long as his leg from his back, winds it up far behind his head with both hands, then smashes it down and across to the right in one enormous overhead swing, wrench far out in front, front knee deep, body thrown forward, holds the hit at full stretch. fast, violent, big silhouette, does not return to standing, stays bald, same clothes",
+   "start": "st_m_maker",
+   "prompt_style": "rd_advanced_animation__custom_action",
+   "width": 144,
+   "height": 112,
    "remove_bg": true,
-   "seed": 7,
-   "refs": [
-    "b_m"
-   ]
+   "return_spritesheet": true,
+   "frames_duration": 10
   },
   {
-   "name": "nb_m_maker",
-   "prompt": "a young Black man, completely bald smooth head, no hair, clean shaven, brown skin, fantasy hero, adult proportions about four heads tall, clear readable face with visible eyes, exact same body, height, pose and face as the reference hero with the red cape, wearing: brown leather work apron over a dark brown shirt, tool belt with wrenches, brass goggles hanging at the chest, small brass and copper backpack with orange glowing pipes, brown boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
-   "prompt_style": "rd_core__fantasy",
-   "width": 96,
-   "height": 96,
+   "name": "mm_sage",
+   "prompt": "furious all-out attack: eyes blazing, drops low and pulls both arms back while a glowing cyan magic circle opens in front of his hands, then thrusts both palms forward to the right and the circle fires a thick blast of cyan light, robe and sleeves whipping back, leaning hard into it, holds the hit at full stretch. fast, violent, big silhouette, does not return to standing, stays bald, same clothes",
+   "start": "st_m_sage",
+   "prompt_style": "rd_advanced_animation__custom_action",
+   "width": 144,
+   "height": 112,
    "remove_bg": true,
-   "seed": 7,
-   "refs": [
-    "b_m",
-    "ref_cls_maker"
-   ]
-  },
-  {
-   "name": "nb_m_sage",
-   "prompt": "a young Black man, completely bald smooth head, no hair, clean shaven, brown skin, fantasy hero, adult proportions about four heads tall, clear readable face with visible eyes, exact same body, height, pose and face as the reference hero with the red cape, wearing: deep blue robe with small gold stars and a high gold collar, bright cyan gem at the throat, brown belt with a book hanging from it, robe down to the ankles, blue shoes, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
-   "prompt_style": "rd_core__fantasy",
-   "width": 96,
-   "height": 96,
-   "remove_bg": true,
-   "seed": 7,
-   "refs": [
-    "b_m",
-    "ref_cls_sage"
-   ]
-  },
-  {
-   "name": "nb_m_star",
-   "prompt": "a young Black man, completely bald smooth head, no hair, clean shaven, brown skin, fantasy hero, adult proportions about four heads tall, clear readable face with visible eyes, exact same body, height, pose and face as the reference hero with the red cape, wearing: purple tailcoat with big gold shoulder pads, white ruffled shirt, black trousers with gold side stripe, gold boots, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
-   "prompt_style": "rd_core__fantasy",
-   "width": 96,
-   "height": 96,
-   "remove_bg": true,
-   "seed": 7,
-   "refs": [
-    "b_m",
-    "ref_cls_star"
-   ]
-  },
-  {
-   "name": "nb_m_monk",
-   "prompt": "a young Black man, completely bald smooth head, no hair, clean shaven, brown skin, fantasy hero, adult proportions about four heads tall, clear readable face with visible eyes, exact same body, height, pose and face as the reference hero with the red cape, wearing: cream wrapped long sleeve shirt, orange and red sash skirt, long red scarf blowing to the side, wooden prayer beads, wrapped shins, brown sandals, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
-   "prompt_style": "rd_core__fantasy",
-   "width": 96,
-   "height": 96,
-   "remove_bg": true,
-   "seed": 7,
-   "refs": [
-    "b_m",
-    "ref_cls_monk"
-   ]
-  },
-  {
-   "name": "nb_m_tycoon",
-   "prompt": "a young Black man, completely bald smooth head, no hair, clean shaven, brown skin, fantasy hero, adult proportions about four heads tall, clear readable face with visible eyes, exact same body, height, pose and face as the reference hero with the red cape, wearing: long navy coat with thick white fur collar and white fur cuffs, gold waistcoat, dark trousers, black polished shoes, full body, standing relaxed, arms at sides, three-quarter view facing right, slim everyday build, kind confident face, crisp dark outline, plain background",
-   "prompt_style": "rd_core__fantasy",
-   "width": 96,
-   "height": 96,
-   "remove_bg": true,
-   "seed": 7,
-   "refs": [
-    "b_m",
-    "ref_cls_tycoon"
-   ]
+   "return_spritesheet": true,
+   "frames_duration": 10
   }
  ]
 }
