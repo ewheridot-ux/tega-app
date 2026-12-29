@@ -90,6 +90,10 @@
    "anchor": "/* b474: what plays when you finish something (382-done.js) */"
   },
   {
+   "file": "css/100-tools.css",
+   "anchor": "/* b476: the tool pages (js/384-tools.js). A calm ground in the place'"
+  },
+  {
    "file": "body.html",
    "anchor": "</style>\n"
   },
@@ -468,6 +472,14 @@
   {
    "file": "js/383-tidy.js",
    "anchor": "/* ===================== b474: the user's list, Dec 28: web-looking si"
+  },
+  {
+   "file": "js/384-tools.js",
+   "anchor": "/* ===================== b476: every tool page answers one question fi"
+  },
+  {
+   "file": "js/385-looks.js",
+   "anchor": "/* ===================== b476: Card looks, rebuilt (the user, Dec 28, "
   },
   {
    "file": "js/360-boot.js",
