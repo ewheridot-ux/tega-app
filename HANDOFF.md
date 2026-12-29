@@ -1,15 +1,15 @@
 # HANDOFF — read this first, then RULES.md, then CLAUDE.md
-Updated Mon Dec 28, 2026, 11:50pm, after b477. Replace this file each time; never let it grow past one page. The repo is public: no names, amounts or keys here.
+Updated Tue Dec 29, 2026, 1:36am, after b477 shipped. Replace this file each time; never let it grow past one page. The repo is public: no names, amounts or keys here.
 
 ## Goal
 Tega.exe: real life is the deck, goals are the quests, bosses are the fights. Theme "Take It Back": last year's you runs the town. The user wants finished work to look at, in short plain replies, and wants us to think ahead.
 
 ## Where things are
-- **On the phone:** b471 (sent Dec 27, 11:20pm). Branch `game-first` holds the same app; work there. `main` = a new iPhone build, only with a yes.
+- **On the phone:** b477 (sent Dec 29, 1:34am). Branch `game-first` holds the same app; work there. `main` = a new iPhone build, only with a yes.
 - **Preview for the user:** artifact "Tega.exe preview", slug `98576c67-3706-4be8-9adf-5c118fcb540a`. Build: `python3 proto/preview/build.py DIR`. Its JUMP tab opens any moment. Always give the link when there is something to look at.
 - **Art:** branch `art-places`. PixelLab refills about Jan 1-2. Retro Diffusion is new (Dec 28): `scripts/retro.py` + `.github/workflows/retro.yml` run `ci/retro/plan.json` when `ci/run-retro` is pushed there; it prices everything first and stops at the plan's `max`. Key = GitHub secret RETRO_DIFFUSION_KEY (works). The eight pictures cost $0 of balance: the Starter plan covered them (94% of the month left on Dec 28).
 
-## Done Dec 28, on `game-first`, NOT on the phone
+## Done Dec 28, on the phone since b477
 **b472** (`js/379-feel.js`): no blackout on redraw (`tests/blink.mjs`), one name for the last villain ("You, last year"), Today's bottom, cut-off words.
 **b473, picked by the user:**
 - **Card designs, all twelve** (`js/380-skins.js`, one painter for the app and the Clash). Free on the level road: Barbell 6, Town lights 9, Six strings 13, Wax 17, Contact sheet 21. Won: Webbed (Spider), Sprung a leak (Leak), Two years (last year's you). Redone: Gold card, Gilded, Noir.
@@ -45,4 +45,4 @@ Flipping or poker feel; excuses, shaming, letter grades; losing a card at random
 Dec 29: the year sign and season sign open on Today. Jan 1: Frost season, last year's you becomes the year boss. Watch for reports from the phone on those days.
 
 ## Waiting on the user
-A yes for a phone build (b472 to b477 are not on the phone); the Anthropic key (news is off without it); App Store name, support email and accounts. 48 personal mentions still to clean from the App Store copy.
+The Anthropic key (news is off without it); App Store name, support email and accounts. 48 personal mentions still to clean from the App Store copy.
