@@ -13,7 +13,7 @@ A complaint is about the WORK. Fix the work; don't go looking for a new tool. A 
 ## By kind of work
 - **Art:** Retro Diffusion (backs, places, prizes) and PixelLab (characters, moves) only. No code-made or cut-up art, no vidIQ pictures. Real pixels, few colors, calm space. Not too busy, not empty. Subjects come in from an edge or corner, not parked in the middle. No scenery or heavy borders on card backs. Say how it was made and what it costs first.
 - **New look:** rough options side by side, they pick, build only that. Load the antialgorithm skill first. Options must be BUILT differently (layout, what leads, what it feels like). The same page in new colors is one option, not three (Dec 28, the user: "mundane", "everything looks the same").
-- **Every screen:** one thing owns it, at least three times bigger than anything else; the rest is clearly second and third. If you squint and can't tell what matters, it isn't done.
+- **Every screen:** start from its job. Write the one question they open it to answer; the answer goes first and biggest, then the few things that explain it, then everything else one tap away. Plain words, easy to read at a glance. A page is never a picture, a poster or a card trick (Dec 28, the user: "you're trying too hard", "none of these make sense with the function of the page").
 - **Fights and features:** THE GAME'S CHECKLIST in CLAUDE.md, all of it. Plain playable version before art.
 - **Replacing anything:** list everything the old one did and keep all of it.
 - **Screens:** nothing twice, few words, no text under 16 px, one name per place, take something away before adding to Today.
