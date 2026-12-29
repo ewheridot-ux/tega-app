@@ -1,7 +1,9 @@
 balance 200 {"credits":50,"balance":0.0,"usage":{"free":{"enabled":true,"units_left_pct":100,"grants":[{"expires_at":"2026-12-31T08:13:09.017001+00:00","left_pct":100}],"can_claim":false,"claim_reason":"free_clai
-price mm_maker 0.25
-price mm_sage 0.25
-total 0.5 limit 0.55
-made sprites/rd/mm_maker.png (288, 560) cost 0.0
-made sprites/rd/mm_sage.png (288, 560) cost 0.0
-left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_claim_plan_active', 'next_claim_at': None, 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': {'key': 'starter', 'name': 'Starter', 'status': 'active', 'interval': 'month', 'usage_left_pct': 11, 'period_end': '2027-01-28T08:23:45+00:00', 'cancel_at_period_end': False, 'pending_plan_key': None, 'plan_covers_any_job': True, 'paused_until': None, 'price_usd': 10.0, 'underuse': None}, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
+price mm_star 0.25
+price mm_monk 0.25
+price mm_tycoon 0.25
+total 0.75 limit 0.8
+failed mm_star {'status_code': 504, 'code': 'request_timeout', 'message': 'The generation could not be safely resumed.', 'request_id': '7a79aed6-1341-4ef5-9848-ce43d21c1c2f'}
+made sprites/rd/mm_monk.png (288, 560) cost 0.0
+made sprites/rd/mm_tycoon.png (288, 560) cost 0.0
+left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_claim_plan_active', 'next_claim_at': None, 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': {'key': 'starter', 'name': 'Starter', 'status': 'active', 'interval': 'month', 'usage_left_pct': 4, 'period_end': '2027-01-28T08:23:45+00:00', 'cancel_at_period_end': False, 'pending_plan_key': None, 'plan_covers_any_job': True, 'paused_until': None, 'price_usd': 10.0, 'underuse': None}, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
