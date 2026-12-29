@@ -1,17 +1,17 @@
 {
- "max": 0.55,
+ "max": 0.8,
  "check": {
-  "user_words": "'The punch and kick need to be more aggressive too' and 'I also want you to build my character' (Dec 28)",
-  "changes_only": "the class signature moves on the new body: great wrench and spell circle, the same moves as before, harder",
-  "matches": "starts from the six new standing figures; same wide canvas and recipe as mv_punch2",
+  "user_words": "'I also want you to build my character and all that shit and finish up what's left' (Dec 28, 10:52pm)",
+  "changes_only": "the last three class moves on the new body: high kick with a mic, palm strike, coin",
+  "matches": "same start figures, canvas and recipe as mm_maker and mm_sage, which came out well",
   "not_turned_down": "not buff, no code-drawn moves, no old big head",
   "left_alone": "what each class's move is stays the same; clothes stay the same"
  },
  "jobs": [
   {
-   "name": "mm_maker",
-   "prompt": "furious all-out attack: teeth bared, pulls a huge heavy steel wrench as long as his leg from his back, winds it up far behind his head with both hands, then smashes it down and across to the right in one enormous overhead swing, wrench far out in front, front knee deep, body thrown forward, holds the hit at full stretch. fast, violent, big silhouette, does not return to standing, stays bald, same clothes",
-   "start": "st_m_maker",
+   "name": "mm_star",
+   "prompt": "furious all-out attack: teeth bared, gripping a silver microphone in one hand, coils low and turns away, then whips around on one planted foot into a brutal head-high roundhouse kick to the right, kicking leg completely straight and horizontal above the waist, gold boot far out in front at face height, torso leaning hard back, coat tails whipping in a circle, holds the hit at full stretch. fast, violent, big silhouette, does not return to standing, stays bald, same clothes, face always visible",
+   "start": "st_m_star",
    "prompt_style": "rd_advanced_animation__custom_action",
    "width": 144,
    "height": 112,
@@ -20,9 +20,20 @@
    "frames_duration": 10
   },
   {
-   "name": "mm_sage",
-   "prompt": "furious all-out attack: eyes blazing, drops low and pulls both arms back while a glowing cyan magic circle opens in front of his hands, then thrusts both palms forward to the right and the circle fires a thick blast of cyan light, robe and sleeves whipping back, leaning hard into it, holds the hit at full stretch. fast, violent, big silhouette, does not return to standing, stays bald, same clothes",
-   "start": "st_m_sage",
+   "name": "mm_monk",
+   "prompt": "furious all-out attack: eyes fierce, sinks into a deep wide stance and pulls one open palm back to the hip while the red scarf coils around him, then explodes forward to the right in a long lunge driving one open palm straight out at chest height, arm fully straight, back leg stretched far behind, scarf snapping straight back, holds the hit at full stretch. fast, violent, big silhouette, does not return to standing, stays bald, same clothes, face always visible",
+   "start": "st_m_monk",
+   "prompt_style": "rd_advanced_animation__custom_action",
+   "width": 144,
+   "height": 112,
+   "remove_bg": true,
+   "return_spritesheet": true,
+   "frames_duration": 10
+  },
+  {
+   "name": "mm_tycoon",
+   "prompt": "furious all-out attack: cold smirk, flips a big gold coin up off his thumb, snatches it back behind his shoulder, then whips his whole body around and hurls the coin like a pitcher to the right, throwing arm fully straight and far out in front, front knee deep, coat flying behind, a bright gold streak leaving his hand, holds the hit at full stretch. fast, violent, big silhouette, does not return to standing, stays bald, same clothes, face always visible",
+   "start": "st_m_tycoon",
    "prompt_style": "rd_advanced_animation__custom_action",
    "width": 144,
    "height": 112,
