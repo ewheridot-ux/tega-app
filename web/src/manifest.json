@@ -558,6 +558,10 @@
    "out": "art/pxk6.js"
   },
   {
+   "file": "art/pxhero.js",
+   "out": "art/pxhero.js"
+  },
+  {
    "file": "art/pxr.js",
    "out": "art/pxr.js"
   }

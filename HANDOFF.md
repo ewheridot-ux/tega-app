@@ -1,5 +1,5 @@
 # HANDOFF — read this first, then RULES.md, then CLAUDE.md
-Updated Mon Dec 28, 2026, 12:15pm, after b474. Replace this file each time; never let it grow past one page. The repo is public: no names, amounts or keys here.
+Updated Mon Dec 28, 2026, 11:50pm, after b477. Replace this file each time; never let it grow past one page. The repo is public: no names, amounts or keys here.
 
 ## Goal
 Tega.exe: real life is the deck, goals are the quests, bosses are the fights. Theme "Take It Back": last year's you runs the town. The user wants finished work to look at, in short plain replies, and wants us to think ahead.
@@ -22,14 +22,12 @@ Tega.exe: real life is the deck, goals are the quests, bosses are the fights. Th
 - **DONE plays in the camp** (`js/382-done.js`): the card burns in the fire, you throw your class's move, he shows in the smoke and is hit. Habits: a spark and a hop.
 - **Tidy** (`js/383-tidy.js`): drawn crosses and plus signs, empty zeros hidden, long lists 40 at a time, one "!" on the Map, only waiting places under it, season and year villain as one strip (Week keeps the poster), gym photos in the app's colors, goal pictures follow the goal's words.
 
-## Waiting for a pick
-- **Tool pages (items 1, 4, 5):** the plain answer-first direction got a yes (Dec 28, 10:26pm), with "options, not too avant garde, still creative and eye catching, not too distracting". Page "Every page, two options": all 29 tool pages, each with its one question and two layouts (A, B); the user taps their picks and pastes them back. The layouts are in `scripts/tool_layouts.js`. Turned down before: recolored boxes; the scene / the number / the cards. Build only the picks. Keep every tool and tap the old pages had.
-- Item 3 (big head) waits for the character redraw. Item 9 (pages that just stop) goes with the tool pages.
-- **Punch and kick:** redrawn (`mv_punch2`, `mv_kick2` on `art-places`, 144x112 frames, 2 across). What worked in the prompt: a wider canvas, "furious all-out attack", a wind-up, full stretch, "does not return to standing". Code does the return, the wind-up hold and the freeze on the hit. Skip punch frames 7-9 and kick frames 6-7 (skirt breaks). Use this recipe for all six moves.
-- **Real cost: about 3% a move.** Twelve moves would be about 36%: more than the 21% left, so the redraw needs a new plan with the user (six moves now, or wait for PixelLab).
+**b476 (Dec 28, the user's 29 picks): every tool page is new** (`js/384-tools.js`, `css/100-tools.css`). `TPG['place.tool']` = the question, `top()` = the picked layout from real data, `old` = what the old parts are now called. Each old part is one row that opens (`tpFold`), so nothing was lost. Bookings: next job, then the calendar (their ask), then the list. Review, Learning goals and Lookbook are pages of their own now. **Card looks rebuilt** (`js/385-looks.js`): what you use now, new this season, Fronts / Backs apart, even rows.
+**b477: the player redrawn on the picked B build (the man).** Six figures (`nb_m_*`) and six moves (`mm_*`, `mv_punch2`) in Retro Diffusion on `art-places`; `scripts/newme.py DIR` finds skin and eyes, scales to the Marshal's height, tracks the head, fits all 85 hairstyles, hats and marks, writes `art/pxhero.js`. Drawn by `figN` in 363. Every old choice works. Last year's you and "Both of you" use it by themselves.
 
-## Next: the character redraw (spending is approved)
-B is picked. Both test moves worked (`mv_punch`, `mv_kick` on `art-places`): a leaping punch and a high kick, about $0.25 each at list price, small white specks to clean (drop loose bits under 120 dots). Do: bald bases for 6 classes x 2 bodies, idle, signature move (leaping punch, great wrench, spell circle, high kick with a mic, palm strike, coin flip). Hair, hats and marks stay layers, 85 hairstyles refitted. **Retro Diffusion: 21% of the month left on Dec 28** (all 11 backs took 13%; about 1% a picture, 3% a move) (renews Jan 28); see the real cost above. PixelLab refills Jan 1-2.
+## Waiting on art
+- **The woman still has the old big-head body.** Same recipe: six figures (about 3%) and six moves (about 3.5% each). Retro Diffusion has 1% left until Jan 28; PixelLab refills Jan 1-2. Tell the user before spending.
+- The tycoon's move is a coin flip with a big coin; the user has not said if it hits hard enough. The titan's punch was drawn with hair, so its bald crown comes from the standing figure.
 
 ## How the user wants work done (Dec 28)
 - **Looks:** rough options side by side first, they pick, then build only that.
@@ -47,4 +45,4 @@ Flipping or poker feel; excuses, shaming, letter grades; losing a card at random
 Dec 29: the year sign and season sign open on Today. Jan 1: Frost season, last year's you becomes the year boss. Watch for reports from the phone on those days.
 
 ## Waiting on the user
-The picks above; the Anthropic key (news is off without it); App Store name, support email and accounts. 48 personal mentions still to clean from the App Store copy.
+A yes for a phone build (b472 to b477 are not on the phone); the Anthropic key (news is off without it); App Store name, support email and accounts. 48 personal mentions still to clean from the App Store copy.

@@ -23,3 +23,4 @@ A complaint is about the WORK. Fix the work; don't go looking for a new tool. A 
 
 ## When they correct you
 Fix it, then add the rule here in one line the same turn. They should never have to say it twice.
+- **New files:** before writing any new file, check the name is free (`ls`). Dec 28: a new art file overwrote Datum's painting because the name was already used.

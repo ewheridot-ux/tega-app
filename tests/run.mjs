@@ -475,7 +475,7 @@ const so = await page.evaluate(async () => { const keep = JSON.stringify(S.wins)
 ok('selecting is minimal: no floating badges, rows keep their size and place', so.badges === 0 && so.same && so.three, JSON.stringify(so));
 // Tape vault (Modeling → Tapes): move from Photos → sort → iOS asked before removing originals; send = +10 XP; hold to delete; files purged 30 days later
 const vt = await page.evaluate(async () => { const r = {}, keep = JSON.stringify({ v: S.vault, h: S.holdTrash }), wasN = window.native, calls = {};
-  S.vault = []; view = 'model'; mTab = 'vault'; render(); r.webNote = /lives on your iPhone|Open the app on your iPhone/.test(document.getElementById('view').innerHTML) && /Tapes/.test(document.getElementById('view').innerHTML);
+  S.vault = []; view = 'model'; mTab = 'vault'; render(); r.webNote = /lives on your iPhone|Open the app on your iPhone/.test(document.getElementById('view').innerHTML) && /tapes/i.test(document.getElementById('view').innerHTML);
   window.native = Object.assign({}, wasN || {}, { vault: { ok: true, path: n => 'file:///vault/' + n, src: n => 'blob:' + n,
     pick: async () => [{ id: 'v1', kind: 'video', file: 'v1.mov', thumb: 'v1_t.jpg', dur: 63, size: 80 << 20, asset: 'A1' }, { id: 'v2', kind: 'photo', file: 'v2.jpg', thumb: 'v2_t.jpg', size: 3 << 20, asset: 'A2' }],
     deleteFromPhotos: async a => { calls.del = a; return { ok: true, deleted: a.length }; }, remove: async f => { calls.rm = f; }, share: async f => { calls.share = f; return true; } } });
