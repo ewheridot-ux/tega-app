@@ -198,4 +198,4 @@ const press=(e,fn)=>{ let l=0; const go=q=>{ const n=performance.now(); if (n-l<
 
 /* the figure for the rest of the app: standing, breathing, one picture strip */
 async function strip6(m,H6=64){ const b=breathe(await figure(m,'stand')), [c,g]=cv(256,H6), [x0]=[(b.w-64)/2|0], put=(f,i)=>g.drawImage(b.im,f*b.w+x0,b.h-H6-3,64,H6,i*64,0,64,H6); g.imageSmoothingEnabled=false; put(0,0); put(1,1); put(0,2); put(1,3); return c.toDataURL(); }
-return {DYE,CLOTH,STAR0:EMB.star.replace(/,/g,'').replace(/0/g,'.').replace(/1/g,'0'),WC,FLC,HAIR,HATN,A,$,app,wait,CALM,R,store,CLS,CLN,HATN,FACE,figure,breathe,strip,Body,footOf,thumb,mirrorRoom,strip6,cv,load,press,STAR,IC,made,pull,saveMe,me:()=>me,tone:(...a)=>tone(...a),mute:v=>{ if (v!==undefined){ mute=v; store('mute',v?1:0); } return mute; }}; })();
+return {SKIN,HAIRC,DYE,CLOTH,STAR0:EMB.star.replace(/,/g,'').replace(/0/g,'.').replace(/1/g,'0'),WC,FLC,HAIR,HATN,A,$,app,wait,CALM,R,store,CLS,CLN,HATN,FACE,figure,breathe,strip,Body,footOf,thumb,mirrorRoom,strip6,cv,load,press,STAR,IC,made,pull,saveMe,me:()=>me,tone:(...a)=>tone(...a),mute:v=>{ if (v!==undefined){ mute=v; store('mute',v?1:0); } return mute; }}; })();
