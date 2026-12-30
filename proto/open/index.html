@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>The Open Road</title>
+<style>
+@font-face{font-family:J;src:url(Jersey15.ttf)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:#07060c;overflow:hidden;overscroll-behavior:none;touch-action:none;font:22px/1.1 J,monospace;color:#fff3df}
+#c{position:fixed;left:0;top:0;image-rendering:pixelated;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;touch-action:manipulation}
+img{image-rendering:pixelated}
+#top{position:fixed;left:0;right:0;top:calc(10px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;padding:0 12px;pointer-events:none;z-index:3}
+#pack{display:flex;flex-wrap:wrap;gap:4px 12px;max-width:66%;text-shadow:0 2px 0 #000,0 0 6px #000}
+#pack span{display:flex;align-items:center;gap:5px;font-size:24px}#pack img{height:30px;max-width:44px;object-fit:contain;filter:drop-shadow(0 0 1px #fff3df) drop-shadow(0 2px 0 #000)}
+.sq{pointer-events:auto;width:58px;height:58px;background:#1a1420e0;box-shadow:0 0 0 3px #0b0710,inset 0 0 0 2px #6a4c2c,0 5px 0 #0008;display:grid;place-items:center}
+.sq:active,.big:active{transform:translateY(3px)}
+#act{position:fixed;right:16px;bottom:calc(26px + env(safe-area-inset-bottom));z-index:3;min-width:104px;height:104px;padding:0 12px;background:#e9b44c;color:#2a1408;box-shadow:0 0 0 4px #0b0710,inset 0 -8px 0 #b87a24,inset 0 4px 0 #ffe09a;font-size:26px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#act.on{display:flex;animation:pop .18s steps(3)}#act img{height:44px;max-width:64px;object-fit:contain;filter:drop-shadow(0 2px 0 #0006)}#act:active{transform:translateY(4px)}
+#off{position:fixed;left:16px;bottom:calc(26px + env(safe-area-inset-bottom));z-index:3;display:none}#off.on{display:block}
+.big{min-height:56px;padding:0 20px;background:#1a1420e8;box-shadow:0 0 0 3px #0b0710,inset 0 0 0 2px #6a4c2c;font-size:26px}
+.big.g{background:#e9b44c;color:#2a1408;box-shadow:0 0 0 4px #0b0710,inset 0 -6px 0 #b87a24}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}}
+#say{position:fixed;left:0;right:0;top:calc(84px + env(safe-area-inset-top));text-align:center;font-size:44px;text-shadow:0 3px 0 #000,3px 0 0 #000,-3px 0 0 #000,0 -3px 0 #000;pointer-events:none;z-index:4;opacity:0;transition:opacity .25s;padding:0 24px}
+#say.on{opacity:1}#say small{display:block;font-size:26px;color:#ffd98a;margin-top:6px}
+#got{position:fixed;left:0;right:0;top:15%;z-index:4;text-align:center;pointer-events:none;display:none;text-shadow:0 3px 0 #000,2px 0 0 #000,-2px 0 0 #000}
+#got.on{display:block;animation:pop .25s steps(4)}#got img{display:block;margin:0 auto 10px;height:110px;filter:drop-shadow(0 6px 0 #0008)}#got b{font-weight:400;font-size:38px;display:block}#got i{font-style:normal;font-size:26px;color:#ffd98a}
+#fade{position:fixed;inset:0;background:#07060c;z-index:5;opacity:1;pointer-events:none;transition:opacity .28s}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:7;background:#1d1524;box-shadow:0 -4px 0 #0b0710,inset 0 3px 0 #6a4c2c;padding:20px 16px calc(24px + env(safe-area-inset-bottom));display:none;max-height:92%;overflow:auto;touch-action:pan-y}
+#sheet.on{display:block;animation:up .2s steps(5)}@keyframes up{0%{transform:translateY(60%)}}
+#sheet h2{font-weight:400;font-size:34px;margin:0 0 14px}
+.goal{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 12px;margin:0 0 10px;background:#2b2034;box-shadow:0 0 0 3px #0b0710;text-align:left;font-size:26px}
+.goal .n{flex:1}.goal .p{display:flex;gap:4px}.goal .p u{width:16px;height:22px;background:#0b0710}.goal .p u.y{background:#e9b44c}.goal.d{background:#33422a}.goal.d .p u.y{background:#8fd05a}
+.tst{font-size:20px;color:#c8b69a;margin:2px 0 12px}
+.row{display:flex;gap:10px;margin:0 0 12px}.row>*{flex:1}.row .big.y{background:#6a4c2c}
+.shop{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:12px 4px;height:146px;background:#2b2034;box-shadow:0 0 0 3px #0b0710;font-size:22px;text-align:center}.shop img{height:44px}.shop span{display:flex;gap:4px;align-items:center;font-size:26px}.shop span img{height:22px}.shop:disabled{opacity:.45}
+#mapc{display:block;width:100%;image-rendering:pixelated;box-shadow:0 0 0 3px #0b0710;margin:0 0 14px}
+#end{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;justify-content:flex-end;padding:24px 18px calc(28px + env(safe-area-inset-bottom));background:linear-gradient(#07060c00 30%,#07060cf2 62%)}#end.on{display:flex}
+#end h1{font-weight:400;font-size:46px;margin:0 0 12px}#end .b{display:flex;align-items:center;gap:12px;font-size:26px;min-height:48px}#end .b img{width:48px;height:36px;object-fit:contain}
+#strings{position:fixed;left:0;right:0;bottom:0;height:42%;z-index:3;display:none;touch-action:none;background:linear-gradient(#07060c00,#07060cb0 30%)}#strings.on{display:block}#strings canvas{width:100%;height:100%;display:block}
+</style></head><body>
+<canvas id="c"></canvas><div id="top"><div id="pack"></div><button class="sq" id="mapb" aria-label="Map"><img src="art/i_map.png" height="30" alt=""></button></div>
+<div id="strings"><canvas></canvas></div><button id="off" class="big">Get up</button><button id="act"><img alt=""><span></span></button><div id="say"></div><div id="got"></div><div id="sheet"></div><div id="end"></div><div id="fade"></div>
+<script src="meta.js"></script><script src="snd.js"></script><script src="world.js"></script><script src="play.js"></script></body></html>
