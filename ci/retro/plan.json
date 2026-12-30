@@ -1,5 +1,5 @@
 {
- "max": 1.7,
+ "max": 0.6,
  "check": {
   "user_words": "'yes' (Dec 30, 5:03pm) to 'I'll start on the still pictures: the bigger land and a raid on foot, three versions, nothing animated'",
   "changes_only": "six still pictures to choose from; nothing in the app or the trial changes",
@@ -9,75 +9,27 @@
  },
  "jobs": [
   {
-   "name": "jr_t_a",
-   "prompt": "One huge continuous mountain land seen from very far up: winding dirt roads, pine forests, a river with a bridge, cliffs, a quarry, three small walled camps glowing with warm lamps, and dark unlit wilderness between them. A giant black iron fortress with a red glow sits at the very top. the hero from the first reference picture (young man, short curly black hair, brown apron and boots, backpack) is tiny, walking on the road near the bottom with a lantern. The camera looks down from high above at a steep three-quarter angle, like a classic adventure map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, deep blue shadows against warm orange lantern light, his side glows red. No text, no letters, no buttons, no frame, no border.",
+   "name": "jr_t_b2",
+   "prompt": "A very wide, far away view of a huge mountain valley. A tiny traveler (short curly black hair, brown apron, backpack) with a glowing lantern, no taller than a bush, one twelfth of the picture height, walks to the right along a long ridge road that crosses the whole picture. Around and behind him many layers: cliffs with ladders and caves, a waterfall, pine forests, a long hanging bridge, a lit wooden village on a cliff, a ruined tower, and far away on the highest peak a giant black iron fortress with a red glow under a big night sky. The camera looks straight from the side, like a storybook stage: ground runs left to right across the lower third, with many layers of depth behind it. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, deep blue shadows against warm orange lantern light, his side glows red. No text, no letters, no buttons, no frame, no border.",
    "prompt_style": "rd_pro__default",
    "width": 234,
    "height": 506,
-   "seed": 21,
+   "seed": 33,
    "refs": [
     "ref_me",
     "op_gate"
    ]
   },
   {
-   "name": "jr_t_b",
-   "prompt": "A wide mountain valley: the hero from the first reference picture (young man, short curly black hair, brown apron and boots, backpack) is small, walking to the right along a ridge road holding a lantern. Behind him layer after layer of hills, pine forest, a hanging bridge, a lit wooden camp up on a cliff, and far away on the highest peak a giant black iron fortress with a red glow under a big night sky. The camera looks straight from the side, like a storybook stage: ground runs left to right across the lower third, with many layers of depth behind it. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, deep blue shadows against warm orange lantern light, his side glows red. No text, no letters, no buttons, no frame, no border.",
+   "name": "jr_t_c2",
+   "prompt": "A vast dark mountain valley with deep perspective: winding roads, forests, a river, bridges, a village and several warm lit camps, leading far away to a giant black iron fortress glowing red on the horizon. At the bottom center, on a dirt road, a small traveler seen from behind (short curly black hair, brown clothes, backpack) with a glowing lantern, only one seventh of the picture height, walking into the valley. The camera is low, close to the ground behind the hero, looking over his shoulder toward the horizon with strong deep perspective. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, deep blue shadows against warm orange lantern light, his side glows red. No text, no letters, no buttons, no frame, no border.",
    "prompt_style": "rd_pro__default",
    "width": 234,
    "height": 506,
-   "seed": 21,
+   "seed": 33,
    "refs": [
     "ref_me",
     "op_gate"
-   ]
-  },
-  {
-   "name": "jr_t_c",
-   "prompt": "the hero from the first reference picture (young man, short curly black hair, brown apron and boots, backpack) stands on a hilltop seen from behind with his lantern raised, small in the lower part of the picture. Below him a vast dark mountain valley opens out with roads, forests, a river and a few warm lit camps, leading far away to a giant black iron fortress glowing red on the horizon. The camera is low, close to the ground behind the hero, looking over his shoulder toward the horizon with strong deep perspective. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, deep blue shadows against warm orange lantern light, his side glows red. No text, no letters, no buttons, no frame, no border.",
-   "prompt_style": "rd_pro__default",
-   "width": 234,
-   "height": 506,
-   "seed": 21,
-   "refs": [
-    "ref_me",
-    "op_gate"
-   ]
-  },
-  {
-   "name": "jr_r_a",
-   "prompt": "A night raid on a hill camp: a ring of thick stone walls with a wooden watchtower, a heavy gate, a healing campfire in the middle and two villagers standing guard. the hero from the first reference picture (young man, short curly black hair, brown apron and boots, backpack) runs inside the camp toward the gate with his lantern. Six black hooded watchmen with red lanterns like the second reference picture come up two dirt paths out of the dark forest. The camera looks down from high above at a steep three-quarter angle, like a classic adventure map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, deep blue shadows against warm orange lantern light, his side glows red. No text, no letters, no buttons, no frame, no border.",
-   "prompt_style": "rd_pro__default",
-   "width": 234,
-   "height": 506,
-   "seed": 21,
-   "refs": [
-    "ref_me",
-    "op_guard"
-   ]
-  },
-  {
-   "name": "jr_r_b",
-   "prompt": "A night raid on a cliff camp: on the left a stone wall with a wooden watchtower and a heavy gate, a campfire and a villager standing guard behind it. the hero from the first reference picture (young man, short curly black hair, brown apron and boots, backpack) stands on top of the wall holding out his lantern. From the right a column of black hooded watchmen with red lanterns like the second reference picture marches up the road, carrying a battering ram. The camera looks straight from the side, like a storybook stage: ground runs left to right across the lower third, with many layers of depth behind it. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, deep blue shadows against warm orange lantern light, his side glows red. No text, no letters, no buttons, no frame, no border.",
-   "prompt_style": "rd_pro__default",
-   "width": 234,
-   "height": 506,
-   "seed": 21,
-   "refs": [
-    "ref_me",
-    "op_guard"
-   ]
-  },
-  {
-   "name": "jr_r_c",
-   "prompt": "the hero from the first reference picture (young man, short curly black hair, brown apron and boots, backpack) stands on top of his stone camp wall seen from behind, raising his bright lantern. In front of and below him, many black hooded watchmen with red lanterns like the second reference picture come out of the dark pine forest toward the wall. A wooden watchtower stands on the left, a campfire glows at the lower right. The camera is low, close to the ground behind the hero, looking over his shoulder toward the horizon with strong deep perspective. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, deep blue shadows against warm orange lantern light, his side glows red. No text, no letters, no buttons, no frame, no border.",
-   "prompt_style": "rd_pro__default",
-   "width": 234,
-   "height": 506,
-   "seed": 21,
-   "refs": [
-    "ref_me",
-    "op_guard"
    ]
   }
  ]
