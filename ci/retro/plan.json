@@ -1,5 +1,5 @@
 {
- "max": 0.4,
+ "max": 0.3,
  "check": {
   "user_words": "'I was thinking open road and then we can make more immersive gameplay in that space... use the retrodiffusion credits for anything you need' (Dec 29, 7:22pm)",
   "changes_only": "the guitar again: a sitting picture of the same man first, then the strumming made from it",
@@ -9,14 +9,15 @@
  },
  "jobs": [
   {
-   "name": "st_guitar",
-   "prompt": "the same bald man in the same brown apron and boots, now sitting on a low wooden log playing an acoustic guitar held across his lap, one hand on the neck, one hand strumming, knees bent, facing right, same face, same size, plain empty background",
-   "start": "st_m_maker",
-   "prompt_style": "rd_pro__edit",
+   "name": "ac_strum",
+   "prompt": "keeps sitting and strums the guitar, strumming hand moves down and up over the strings, foot taps, head nods a little, stays seated in the same place, stays bald",
+   "start": "st_guitar",
+   "prompt_style": "rd_advanced_animation__custom_action",
    "width": 144,
    "height": 112,
-   "num_images": 2,
-   "remove_bg": true
+   "remove_bg": true,
+   "return_spritesheet": true,
+   "frames_duration": 8
   }
  ]
 }
