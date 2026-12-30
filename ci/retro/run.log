@@ -1,15 +1,7 @@
 balance 200 {"credits":50,"balance":0.0,"usage":{"free":{"enabled":true,"units_left_pct":100,"grants":[{"expires_at":"2026-12-31T08:13:09.017001+00:00","left_pct":100}],"can_claim":false,"claim_reason":"free_clai
-price jr_t_a 0.26
-price jr_t_b 0.26
-price jr_t_c 0.26
-price jr_r_a 0.26
-price jr_r_b 0.26
-price jr_r_c 0.26
-total 1.56 limit 1.7
-made sprites/rd/jr_t_a.png (234, 506) cost 0.0
-made sprites/rd/jr_t_b.png (234, 506) cost 0.0
-made sprites/rd/jr_t_c.png (234, 506) cost 0.0
-made sprites/rd/jr_r_a.png (234, 506) cost 0.0
-made sprites/rd/jr_r_b.png (234, 506) cost 0.0
-made sprites/rd/jr_r_c.png (234, 506) cost 0.0
-left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_claim_plan_active', 'next_claim_at': None, 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': {'key': 'starter', 'name': 'Starter', 'status': 'active', 'interval': 'year', 'usage_left_pct': 64, 'period_end': '2027-01-30T01:20:30+00:00', 'subscription_period_end': '2027-12-30T01:20:30+00:00', 'cancel_at_period_end': False, 'pending_plan_key': None, 'plan_covers_any_job': True, 'paused_until': None, 'price_usd': 100.0, 'underuse': None}, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
+price jr_t_b2 0.26
+price jr_t_c2 0.26
+total 0.52 limit 0.6
+made sprites/rd/jr_t_b2.png (234, 506) cost 0.0
+made sprites/rd/jr_t_c2.png (234, 506) cost 0.0
+left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_claim_plan_active', 'next_claim_at': None, 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': {'key': 'starter', 'name': 'Starter', 'status': 'active', 'interval': 'year', 'usage_left_pct': 61, 'period_end': '2027-01-30T01:20:30+00:00', 'subscription_period_end': '2027-12-30T01:20:30+00:00', 'cancel_at_period_end': False, 'pending_plan_key': None, 'plan_covers_any_job': True, 'paused_until': None, 'price_usd': 100.0, 'underuse': None}, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
