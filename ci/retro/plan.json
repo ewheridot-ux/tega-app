@@ -1,23 +1,21 @@
 {
- "max": 0.3,
+ "max": 0.15,
  "check": {
   "user_words": "'I was thinking open road and then we can make more immersive gameplay in that space... use the retrodiffusion credits for anything you need' (Dec 29, 7:22pm)",
-  "changes_only": "the guitar again: a sitting picture of the same man first, then the strumming made from it",
+  "changes_only": "one sheet of nine tools for the buttons of the same trial",
   "matches": "Retro Diffusion like the road lands and the player; the walk starts from the same figure as his moves",
   "not_turned_down": "no code-made art, B build, not buff, no creatures as cards, no guards on the Map roads (this is a new place, not the Map)",
   "left_alone": "the Map, Today, the fight and every picture already in the app"
  },
  "jobs": [
   {
-   "name": "ac_strum",
-   "prompt": "keeps sitting and strums the guitar, strumming hand moves down and up over the strings, foot taps, head nods a little, stays seated in the same place, stays bald",
-   "start": "st_guitar",
-   "prompt_style": "rd_advanced_animation__custom_action",
-   "width": 144,
-   "height": 112,
+   "name": "it_tools",
+   "prompt": "nine separate items in three rows of three on an empty background: big old iron key with a red ribbon, corked glass bottle with a rolled paper inside, small round tin of fishing bait, lit brass lantern, small shovel, acoustic guitar, heavy golden wrench, wooden fishing rod with a red float, folded paper map. pixel art adventure game items, crisp dark outline, few colors, no text, no slots, no frame",
+   "prompt_style": "rd_core__inventory_items",
+   "width": 192,
+   "height": 192,
    "remove_bg": true,
-   "return_spritesheet": true,
-   "frames_duration": 8
+   "seed": 4
   }
  ]
 }
