@@ -1,23 +1,11 @@
 {
- "max": 0.26,
+ "max": 0.01,
  "check": {
-  "user_words": "'I also want you to build my character and all that shit and finish up what's left' (Dec 28, 10:52pm)",
-  "changes_only": "the last three class moves on the new body: high kick with a mic, palm strike, coin",
-  "matches": "same start figures, canvas and recipe as mm_maker and mm_sage, which came out well",
-  "not_turned_down": "not buff, no code-drawn moves, no old big head",
-  "left_alone": "what each class's move is stays the same; clothes stay the same"
+  "user_words": "'go ahead and use the retrodiffusion credits for anything you need' (Dec 29, 7:22pm)",
+  "changes_only": "nothing made: this run only reads what the new yearly plan holds",
+  "matches": "no picture in this run at all",
+  "not_turned_down": "no picture in this run at all",
+  "left_alone": "every picture we have stays as it is"
  },
- "jobs": [
-  {
-   "name": "mm_star",
-   "prompt": "furious all-out attack: teeth bared, gripping a silver microphone in one hand, coils low and turns away, then whips around on one planted foot into a brutal head-high roundhouse kick to the right, kicking leg completely straight and horizontal above the waist, gold boot far out in front at face height, torso leaning hard back, coat tails whipping in a circle, holds the hit at full stretch. fast, violent, big silhouette, does not return to standing, stays bald, same clothes, face always visible",
-   "start": "st_m_star",
-   "prompt_style": "rd_advanced_animation__custom_action",
-   "width": 144,
-   "height": 112,
-   "remove_bg": true,
-   "return_spritesheet": true,
-   "frames_duration": 10
-  }
- ]
+ "jobs": []
 }
