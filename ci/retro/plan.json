@@ -2,132 +2,104 @@
  "max": 2.2,
  "check": {
   "user_words": "'I was thinking open road and then we can make more immersive gameplay in that space... use the retrodiffusion credits for anything you need' (Dec 29, 7:22pm)",
-  "changes_only": "new pictures for the open road trial: four lands, things that stand in them, a watchman, and the first walk for the player",
+  "changes_only": "second batch for the same trial: what the player does on the road (fish, guitar, dig), a watchman walking, a fire, a crow, a roadblock, a boat, two people to meet, items",
   "matches": "Retro Diffusion like the road lands and the player; the walk starts from the same figure as his moves",
   "not_turned_down": "no code-made art, B build, not buff, no creatures as cards, no guards on the Map roads (this is a new place, not the Map)",
   "left_alone": "the Map, Today, the fight and every picture already in the app"
  },
  "jobs": [
   {
-   "name": "ow_woods",
-   "prompt": "An autumn forest clearing crossed by an old dirt road: the road enters at the bottom edge, curves through the middle and forks, one branch leaving at the right edge, one at the top edge. Short amber grass, fallen orange leaves, flat stones, a few low bushes, a round bare patch of dirt for a camp. Dense dark tree tops only along the outer left border and corners. Seen from high above at a three-quarter angle like a classic adventure game, the whole picture is walkable ground with no sky and no horizon. No people, no animals, no text, no frame. Rich hand-placed pixel art, few colors, clear shapes, calm open space, strong dark outlines, warm and moody. ",
-   "prompt_style": "rd_core__topdown",
-   "width": 512,
-   "height": 512,
-   "num_images": 2,
-   "seed": 11
-  },
-  {
-   "name": "ow_river",
-   "prompt": "A wide slow blue river running from the top edge to the bottom edge through the right half, with a pebble shore, reeds, lily pads and a small wooden fishing dock reaching into the water from the left bank. The left half is open green and gold meadow with a dirt path coming in from the left edge and going along the bank to the top edge. Seen from high above at a three-quarter angle like a classic adventure game, the whole picture is walkable ground with no sky and no horizon. No people, no animals, no text, no frame. Rich hand-placed pixel art, few colors, clear shapes, calm open space, strong dark outlines, warm and moody. ",
-   "prompt_style": "rd_core__topdown",
-   "width": 512,
-   "height": 512,
-   "num_images": 2,
-   "seed": 11
-  },
-  {
-   "name": "ow_quarry",
-   "prompt": "An abandoned open quarry in red and ochre rock: a wide flat sandy floor in the middle with cart rails, broken planks, rubble and thin seams of gold in the stone, low rock ledges around the left and top borders, a dirt path coming in at the bottom edge and leaving at the right edge. Seen from high above at a three-quarter angle like a classic adventure game, the whole picture is walkable ground with no sky and no horizon. No people, no animals, no text, no frame. Rich hand-placed pixel art, few colors, clear shapes, calm open space, strong dark outlines, warm and moody. ",
-   "prompt_style": "rd_core__topdown",
-   "width": 512,
-   "height": 512,
-   "num_images": 2,
-   "seed": 11
-  },
-  {
-   "name": "ow_ruins",
-   "prompt": "A cold windswept moor at the foot of a fortress: blue-grey grass, broken stone walls and fallen pillars, a circle of standing stones on the left, a paved old road coming in from the left edge and from the bottom edge, joining and leading up to the middle of the top edge. Seen from high above at a three-quarter angle like a classic adventure game, the whole picture is walkable ground with no sky and no horizon. No people, no animals, no text, no frame. Rich hand-placed pixel art, few colors, clear shapes, calm open space, strong dark outlines, warm and moody. ",
-   "prompt_style": "rd_core__topdown",
-   "width": 512,
-   "height": 512,
-   "num_images": 2,
-   "seed": 11
-  },
-  {
-   "name": "op_oak",
-   "prompt": "a big old oak tree with thick trunk and full amber and rust red autumn leaves, single object for a pixel art adventure game, seen slightly from above, crisp dark outline, few colors, whole object visible with space around it, plain empty background, no ground, no text",
-   "prompt_style": "rd_core__default",
-   "width": 160,
-   "height": 192,
+   "name": "ac_fish",
+   "prompt": "swings a long wooden fishing rod back over his shoulder, casts it forward to the right, then stands holding the bent rod out in front with both hands, pulling, stays bald, same clothes, face always visible, same place",
+   "start": "st_m_maker",
+   "prompt_style": "rd_advanced_animation__custom_action",
+   "width": 144,
+   "height": 112,
    "remove_bg": true,
-   "seed": 5
+   "return_spritesheet": true,
+   "frames_duration": 10
   },
   {
-   "name": "op_pine",
-   "prompt": "a tall dark blue-green pine tree with a visible trunk, single object for a pixel art adventure game, seen slightly from above, crisp dark outline, few colors, whole object visible with space around it, plain empty background, no ground, no text",
-   "prompt_style": "rd_core__default",
-   "width": 112,
-   "height": 192,
+   "name": "ac_guitar",
+   "prompt": "sits down on a low log and plays an acoustic guitar held across his lap, strumming calmly, head nodding, stays bald, same clothes, face always visible, same place",
+   "start": "st_m_maker",
+   "prompt_style": "rd_advanced_animation__custom_action",
+   "width": 144,
+   "height": 112,
    "remove_bg": true,
-   "seed": 5
+   "return_spritesheet": true,
+   "frames_duration": 10
   },
   {
-   "name": "op_dead",
-   "prompt": "a twisted bare black dead tree with a few crooked branches, single object for a pixel art adventure game, seen slightly from above, crisp dark outline, few colors, whole object visible with space around it, plain empty background, no ground, no text",
-   "prompt_style": "rd_core__default",
-   "width": 128,
-   "height": 160,
+   "name": "ac_dig",
+   "prompt": "kneels down on one knee and digs in the ground in front of him with a small shovel, throws dirt aside, lifts something up, stays bald, same clothes, face always visible, same place",
+   "start": "st_m_maker",
+   "prompt_style": "rd_advanced_animation__custom_action",
+   "width": 144,
+   "height": 112,
    "remove_bg": true,
-   "seed": 5
+   "return_spritesheet": true,
+   "frames_duration": 10
   },
   {
-   "name": "op_lamp",
-   "prompt": "a tall wrought iron road lantern post with a glass lamp at the top, the lamp is dark and unlit, single object for a pixel art adventure game, seen slightly from above, crisp dark outline, few colors, whole object visible with space around it, plain empty background, no ground, no text",
-   "prompt_style": "rd_core__default",
+   "name": "wk_guard",
+   "prompt": "slow patrol walk to the right holding the red lantern up in front",
+   "start": "op_guard",
+   "prompt_style": "rd_advanced_animation__walking",
+   "width": 96,
+   "height": 96,
+   "remove_bg": true,
+   "return_spritesheet": true,
+   "frames_duration": 8
+  },
+  {
+   "name": "fx_fire",
+   "prompt": "small campfire burning on a ring of stones and logs, warm orange flames, looping",
+   "prompt_style": "rd_animation__vfx",
    "width": 64,
-   "height": 128,
-   "remove_bg": true,
-   "seed": 5
-  },
-  {
-   "name": "op_ore",
-   "prompt": "a chest-high grey boulder cracked open with bright gold ore veins, single object for a pixel art adventure game, seen slightly from above, crisp dark outline, few colors, whole object visible with space around it, plain empty background, no ground, no text",
-   "prompt_style": "rd_core__default",
-   "width": 80,
    "height": 64,
    "remove_bg": true,
-   "seed": 5
+   "return_spritesheet": true
   },
   {
-   "name": "op_tent",
-   "prompt": "a small patched canvas travel tent with the front flap open, bedroll inside, a log seat beside it, single object for a pixel art adventure game, seen slightly from above, crisp dark outline, few colors, whole object visible with space around it, plain empty background, no ground, no text",
+   "name": "an_crow",
+   "prompt": "a black crow standing on the ground, then flaps its wings and takes off to the right, side view",
+   "prompt_style": "rd_animation__any_animation",
+   "width": 64,
+   "height": 64,
+   "remove_bg": true,
+   "return_spritesheet": true
+  },
+  {
+   "name": "op_bar",
+   "prompt": "a heavy roadblock of sharpened black wooden stakes tied with iron chains, a red cloth banner and a big iron padlock in the middle, front view, single object for a pixel art adventure game, seen slightly from above, crisp dark outline, few colors, whole object visible with space around it, plain empty background, no ground, no text",
    "prompt_style": "rd_core__default",
-   "width": 128,
+   "width": 144,
    "height": 96,
    "remove_bg": true,
    "seed": 5
   },
   {
-   "name": "op_wagon",
-   "prompt": "a covered merchant wagon with colorful striped cloth, hanging pots, lanterns, jars and fruit crates for sale, single object for a pixel art adventure game, seen slightly from above, crisp dark outline, few colors, whole object visible with space around it, plain empty background, no ground, no text",
+   "name": "op_boat",
+   "prompt": "a small empty wooden rowboat with two oars, side view facing right, single object for a pixel art adventure game, seen slightly from above, crisp dark outline, few colors, whole object visible with space around it, plain empty background, no ground, no text",
    "prompt_style": "rd_core__default",
-   "width": 160,
-   "height": 128,
+   "width": 128,
+   "height": 64,
    "remove_bg": true,
    "seed": 5
   },
   {
-   "name": "op_gate",
-   "prompt": "a huge black iron and stone fortress gate, closed, with two towers, red banners and a red glowing keyhole, front view, single object for a pixel art adventure game, seen slightly from above, crisp dark outline, few colors, whole object visible with space around it, plain empty background, no ground, no text",
+   "name": "op_log",
+   "prompt": "a fallen log to sit on beside a campfire, single object for a pixel art adventure game, seen slightly from above, crisp dark outline, few colors, whole object visible with space around it, plain empty background, no ground, no text",
    "prompt_style": "rd_core__default",
-   "width": 224,
-   "height": 224,
+   "width": 72,
+   "height": 40,
    "remove_bg": true,
    "seed": 5
   },
   {
-   "name": "op_stone",
-   "prompt": "a tall mossy standing stone with a faint carved spiral, single object for a pixel art adventure game, seen slightly from above, crisp dark outline, few colors, whole object visible with space around it, plain empty background, no ground, no text",
-   "prompt_style": "rd_core__default",
-   "width": 64,
-   "height": 112,
-   "remove_bg": true,
-   "seed": 5
-  },
-  {
-   "name": "op_guard",
-   "prompt": "a night watchman of an enemy fortress, long black hooded coat, iron half mask, holding up a glowing red lantern on a short pole, slim, realistic proportions about five heads tall, full body, standing, three-quarter view facing right, crisp dark outline, plain background",
+   "name": "op_fisher",
+   "prompt": "an old fisherman with a white beard, straw hat, rolled up blue trousers and a wicker basket, standing calmly with his hands behind his back facing left, slim, realistic proportions about five heads tall, full body, three-quarter view, crisp dark outline, plain background",
    "prompt_style": "rd_core__default",
    "width": 96,
    "height": 96,
@@ -138,15 +110,25 @@
    ]
   },
   {
-   "name": "wk_m_maker",
-   "prompt": "steady relaxed walk to the right, arms swinging, stays bald, same clothes, face always visible",
-   "start": "st_m_maker",
-   "prompt_style": "rd_advanced_animation__walking",
-   "width": 144,
-   "height": 112,
+   "name": "op_keeper",
+   "prompt": "a friendly travelling merchant woman with a green headscarf, layered colorful coat and many rings, one hand open in welcome, facing left, slim, realistic proportions about five heads tall, full body, three-quarter view, crisp dark outline, plain background",
+   "prompt_style": "rd_core__default",
+   "width": 96,
+   "height": 96,
    "remove_bg": true,
-   "return_spritesheet": true,
-   "frames_duration": 8
+   "seed": 7,
+   "refs": [
+    "ref_marshal"
+   ]
+  },
+  {
+   "name": "it_all",
+   "prompt": "nine separate items in three rows of three on an empty background: silver trout, big whiskered catfish, glowing pale blue moon fish, golden perch, old wet boot, rolled torn map page with a red seal, raw gold nugget, flask of lamp oil, grilled fish on a stick. pixel art adventure game items, crisp dark outline, few colors, no text, no slots, no frame",
+   "prompt_style": "rd_core__inventory_items",
+   "width": 192,
+   "height": 192,
+   "remove_bg": true,
+   "seed": 3
   }
  ]
 }
