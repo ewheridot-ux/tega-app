@@ -16,11 +16,15 @@ A complaint is about the WORK. Fix the work; don't go looking for a new tool. A 
 - **New look:** rough options side by side, they pick, build only that. Load the antialgorithm skill first. Options must be BUILT differently (layout, what leads, what it feels like). The same page in new colors is one option, not three (Dec 28, the user: "mundane", "everything looks the same").
 - **Every screen:** start from its job. Write the one question they open it to answer; the answer goes first and biggest, then the few things that explain it, then everything else one tap away. Plain words, easy to read at a glance. A page is never a picture, a poster or a card trick (Dec 28, the user: "you're trying too hard", "none of these make sense with the function of the page").
 - **Fights and features:** THE GAME'S CHECKLIST in CLAUDE.md, all of it. Plain playable version before art.
+- **Still pictures first (said Dec 25, broken Dec 29).** Order: ideas in words, then two or three still pictures side by side, they pick, and only then any animation. "Use the credits for anything" is a yes to spending, never a yes to skipping this. Skipping a step needs its own yes.
+- **Always variations.** Every new thing is shown as two or three really different versions. One version is never enough, even after they pick the idea: how it looks and how it plays get their own choices.
+- **Made for everyone (Dec 29).** The app goes on the App Store. No activity, person or detail that only fits this user (the guitar). Test: would a stranger want to do it?
+- **Speak up (Dec 29).** If there is a more cohesive way to get the feel they're after, say it, every time, before building what was asked.
 - **Replacing anything:** list everything the old one did and keep all of it.
 - **Screens:** nothing twice, few words, no text under 16 px, one name per place, take something away before adding to Today.
 - **Phone builds:** `main` only with a yes. Small fixes: just do them.
 - **Start of a chat:** HANDOFF.md, this file, then the glitch reports.
 
 ## When they correct you
-Fix it, then add the rule here in one line the same turn. They should never have to say it twice.
+Fix it, then add the rule here in one line the same turn. They should never have to say it twice. If the rule was already here, first tell them plainly which rule, that it was read, and why it was skipped (Dec 29).
 - **New files:** before writing any new file, check the name is free (`ls`). Dec 28: a new art file overwrote Datum's painting because the name was already used.
