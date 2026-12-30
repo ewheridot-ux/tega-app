@@ -1,27 +1,6 @@
 balance 200 {"credits":50,"balance":0.0,"usage":{"free":{"enabled":true,"units_left_pct":100,"grants":[{"expires_at":"2026-12-31T08:13:09.017001+00:00","left_pct":100}],"can_claim":false,"claim_reason":"free_clai
-price ac_fish 0.25
-price ac_guitar 0.25
-price ac_dig 0.25
-price wk_guard 0.14
-price fx_fire 0.07
-price an_crow 0.25
-price op_bar 0.1
-price op_boat 0.1
-price op_log 0.1
-price op_fisher 0.1
-price op_keeper 0.1
-price it_all 0.1
-total 1.81 limit 2.2
-made sprites/rd/ac_fish.png (288, 560) cost 0.0
-made sprites/rd/ac_guitar.png (288, 560) cost 0.0
-made sprites/rd/ac_dig.png (288, 560) cost 0.0
-made sprites/rd/wk_guard.png (384, 192) cost 0.0
-made sprites/rd/fx_fire.png (256, 256) cost 0.0
-made sprites/rd/an_crow.png (256, 256) cost 0.0
-made sprites/rd/op_bar.png (144, 96) cost 0.0
-made sprites/rd/op_boat.png (128, 64) cost 0.0
-made sprites/rd/op_log.png (72, 40) cost 0.0
-made sprites/rd/op_fisher.png (96, 96) cost 0.0
-made sprites/rd/op_keeper.png (96, 96) cost 0.0
-made sprites/rd/it_all.png (192, 192) cost 0.0
-left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_claim_plan_active', 'next_claim_at': None, 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': {'key': 'starter', 'name': 'Starter', 'status': 'active', 'interval': 'year', 'usage_left_pct': 78, 'period_end': '2027-01-30T01:20:30+00:00', 'subscription_period_end': '2027-12-30T01:20:30+00:00', 'cancel_at_period_end': False, 'pending_plan_key': None, 'plan_covers_any_job': True, 'paused_until': None, 'price_usd': 100.0, 'underuse': None}, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
+price st_guitar 0.36
+total 0.36 limit 0.4
+made sprites/rd/st_guitar.png (144, 112) cost 0.0
+made sprites/rd/st_guitar_2.png (144, 112) cost 0.0
+left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_claim_plan_active', 'next_claim_at': None, 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': {'key': 'starter', 'name': 'Starter', 'status': 'active', 'interval': 'year', 'usage_left_pct': 76, 'period_end': '2027-01-30T01:20:30+00:00', 'subscription_period_end': '2027-12-30T01:20:30+00:00', 'cancel_at_period_end': False, 'pending_plan_key': None, 'plan_covers_any_job': True, 'paused_until': None, 'price_usd': 100.0, 'underuse': None}, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
