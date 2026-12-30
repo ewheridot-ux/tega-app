@@ -25,6 +25,12 @@ Tega.exe: real life is the deck, goals are the quests, bosses are the fights. Th
 **b476 (Dec 28, the user's 29 picks): every tool page is new** (`js/384-tools.js`, `css/100-tools.css`). `TPG['place.tool']` = the question, `top()` = the picked layout from real data, `old` = what the old parts are now called. Each old part is one row that opens (`tpFold`), so nothing was lost. Bookings: next job, then the calendar (their ask), then the list. Review, Learning goals and Lookbook are pages of their own now. **Card looks rebuilt** (`js/385-looks.js`): what you use now, new this season, Fronts / Backs apart, even rows.
 **b477: the player redrawn on the picked B build (the man).** Six figures (`nb_m_*`) and six moves (`mm_*`, `mv_punch2`) in Retro Diffusion on `art-places`; `scripts/newme.py DIR` finds skin and eyes, scales to the Marshal's height, tracks the head, fits all 85 hairstyles, hats and marks, writes `art/pxhero.js`. Drawn by `figN` in 363. Every old choice works. Last year's you and "Both of you" use it by themselves.
 
+## Being decided (Dec 29): the weekly journey to the boss
+- **The user's problem:** bosses fall too fast, and things that have nothing to do with the villain's goals help too much, so they skip the goals. True in the rules: he can be hit from Monday, and any real thing of the last seven days is a card.
+- **Agreed:** a journey, Pokemon-like, before the weekly boss. **He is LOCKED until you reach him** (their call). Only his goals move you forward; other real things help on the way.
+- **Also asked:** things to do on the way that are not card fights, and art that is not drawn by us in code. Five versions pitched in words; nothing built. Wait for the pick, then a rough playable week before any art.
+- **Art:** Retro Diffusion takes a paid balance on top of the plan (from $5, never expires); the balance was $0. Backups looked at: SpriteCook ($12 a month, close to our look), hand-drawn layered backgrounds on itch.io (Eder Muniz, ansimuz). The new player body has no walk yet.
+
 ## Waiting on art
 - **The woman still has the old big-head body.** Same recipe: six figures (about 3%) and six moves (about 3.5% each). Retro Diffusion has 1% left until Jan 28; PixelLab refills Jan 1-2. Tell the user before spending.
 - The tycoon's move is a coin flip with a big coin; the user has not said if it hits hard enough. The titan's punch was drawn with hair, so its bald crown comes from the standing figure.
