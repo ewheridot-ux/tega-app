@@ -36,6 +36,7 @@ A complaint is about the WORK. Fix the work; don't go looking for a new tool. A 
 3. His goals decide it: finishing them opens a captain, captains open his door. He's locked until you reach him. Things that have nothing to do with his goals can't beat him. Opening more map takes less than a goal.
 4. NO new ties to what you did today (cards and the home castle are the only ones). Never tied to one area for a stretch: a normal day counts at once.
 5. The lantern, and that one thing does many jobs. "Only what your light touches is real" is liked.
+   **WHAT "RHYTHM" MEANS (Dec 31, 3:18pm, said angrily, forgotten in the pitch right after this list was written):** the game's own way of being played: its tempo, the mindset it puts you in, and a best way to win that skill gets you to. Not music, not timing, and never the moves of a game they name. Every named game is an example of a FEELING; take nothing else from it. Every gameplay pitch must say three things or it isn't ready: the play style in one sentence, how a beginner plays it, how a great player plays it.
 6. Its own feel: a rhythm you get better at, a high skill ceiling, moves with depth. Not timing a button. Not a copy or a mix of named games. No hooks, no swinging, no jumping gaps, no sparks to collect.
 7. One castle at home that you fortify, raised by everything. Coherent, never objects placed at random, never defended for a living.
 8. One connected island seen from above, seven sections (Body Mind Money People Art Work Projects), dark until opened, stays lit. Wide view to travel, close to fight.
