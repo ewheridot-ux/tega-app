@@ -1,16 +1,16 @@
 {
- "max": 1.5,
+ "max": 0.4,
  "check": {
-  "user_words": "'I like art and work and projects... switch up the bosses because i'm getting confused on what boss corresponds to what section of my life it need to be more straight forward' (Dec 30, 9:55pm)",
-  "changes_only": "fourteen still pictures: two possible lineups of seven bosses, one per section of life; the bosses in the app stay until the user picks",
+  "user_words": "'2 body 1 mind 2 money 1 work 1 art 3 work 1 projects' (Dec 30, 10:13pm): read as Work = neither of the two shown",
+  "changes_only": "three new still pictures of a boss for Work; the six picked bosses stay exactly as shown",
   "matches": "Retro Diffusion, same tool as the watchman, the merchant and the gate from the trial",
   "not_turned_down": "no animation, no shaming, nothing only this user relates to, two versions not one",
   "left_alone": "every boss in the app, the island, the trial"
  },
  "jobs": [
   {
-   "name": "jb_a_body",
-   "prompt": "a hulking iron giant whose armor is made of gym weight plates, a heavy barbell across his shoulders, thick chains around his fists, iron helmet with glowing red eyes, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
+   "name": "jb_c_pile",
+   "prompt": "a towering monster made entirely of piled up paperwork: thousands of stacked papers, folders, envelopes and boxes forming a hunched giant with thick arms, two angry glowing eyes deep in the pile, rubber stamps for fists, a tiny coffee cup on top, loose sheets flying off, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
    "prompt_style": "rd_core__default",
    "width": 176,
    "height": 176,
@@ -18,8 +18,8 @@
    "seed": 9
   },
   {
-   "name": "jb_a_mind",
-   "prompt": "a towering ghost made of thick pale grey teal fog with two sleepy glowing eyes and long drifting arms, lost book pages and open books swirling inside his misty body, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
+   "name": "jb_c_grind",
+   "prompt": "a giant grinding machine beast with two huge stone millwheels for a mouth, iron gears for shoulders, smoking chimneys on his back, heavy piston arms, glowing orange furnace belly, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
    "prompt_style": "rd_core__default",
    "width": 176,
    "height": 176,
@@ -27,107 +27,8 @@
    "seed": 9
   },
   {
-   "name": "jb_a_money",
-   "prompt": "a huge round green slime beast with an enormous open mouth like a bottomless pit, gold coins pouring down into it, torn purses and coins stuck in his skin, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
-   "prompt_style": "rd_core__default",
-   "width": 176,
-   "height": 176,
-   "remove_bg": true,
-   "seed": 9
-  },
-  {
-   "name": "jb_a_people",
-   "prompt": "a tall lonely hermit king in a cloak of black roots with a crown of thorns, hunched, hugging a big closed wooden door as a shield, a small green flame in his other hand, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
-   "prompt_style": "rd_core__default",
-   "width": 176,
-   "height": 176,
-   "remove_bg": true,
-   "seed": 9
-  },
-  {
-   "name": "jb_a_art",
-   "prompt": "a tall faceless marble-white copycat figure in a long grey robe, holding a big mirror in one hand and many identical blank masks in the other, all color drained, grey paint dripping from his fingers, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
-   "prompt_style": "rd_core__default",
-   "width": 176,
-   "height": 176,
-   "remove_bg": true,
-   "seed": 9
-  },
-  {
-   "name": "jb_a_work",
-   "prompt": "a burned out giant of cracked black rock and glowing orange embers, wearing a scorched necktie and rolled up sleeves, dragging a heavy glowing hammer, smoke rising from his head, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
-   "prompt_style": "rd_core__default",
-   "width": 176,
-   "height": 176,
-   "remove_bg": true,
-   "seed": 9
-  },
-  {
-   "name": "jb_a_projects",
-   "prompt": "a giant pale purple spider whose back carries a half-built wooden house with scaffolding and a crane, hammers, planks and unfinished things wrapped in web hanging from her legs, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
-   "prompt_style": "rd_core__default",
-   "width": 176,
-   "height": 176,
-   "remove_bg": true,
-   "seed": 9
-  },
-  {
-   "name": "jb_b_body",
-   "prompt": "a living giant leather punching bag monster hanging from its own broken chain, wearing big red boxing gloves, stitched angry face, wide stance ready to box, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
-   "prompt_style": "rd_core__default",
-   "width": 176,
-   "height": 176,
-   "remove_bg": true,
-   "seed": 9
-  },
-  {
-   "name": "jb_b_mind",
-   "prompt": "an enormous bookworm monster coiled around a tower of old books, wearing cracked round reading glasses, chewing torn pages, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
-   "prompt_style": "rd_core__default",
-   "width": 176,
-   "height": 176,
-   "remove_bg": true,
-   "seed": 9
-  },
-  {
-   "name": "jb_b_money",
-   "prompt": "a giant cracked porcelain piggy bank monster with a coin slot on its back overflowing with gold coins, sharp tusks, a big padlock on its chest, glowing eyes in the cracks, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
-   "prompt_style": "rd_core__default",
-   "width": 176,
-   "height": 176,
-   "remove_bg": true,
-   "seed": 9
-  },
-  {
-   "name": "jb_b_people",
-   "prompt": "a living giant locked front door with thick stone arms and legs, a brass knocker as its nose, a peephole eye, many chains and bolts across its chest, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
-   "prompt_style": "rd_core__default",
-   "width": 176,
-   "height": 176,
-   "remove_bg": true,
-   "seed": 9
-  },
-  {
-   "name": "jb_b_art",
-   "prompt": "a monster made of a giant blank white canvas standing on easel legs, a huge toothy mouth torn in the canvas, long brush arms, sucking bright paint colors out of the air, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
-   "prompt_style": "rd_core__default",
-   "width": 176,
-   "height": 176,
-   "remove_bg": true,
-   "seed": 9
-  },
-  {
-   "name": "jb_b_work",
-   "prompt": "a towering clockwork boss in a dark pinstripe suit with a huge round clock for a head, brass gears showing in his chest, a stack of papers under one arm, pointing with a pen like a sword, blank clock face with two hands, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
-   "prompt_style": "rd_core__default",
-   "width": 176,
-   "height": 176,
-   "remove_bg": true,
-   "seed": 9
-  },
-  {
-   "name": "jb_b_projects",
-   "prompt": "a giant patchwork monster built from unfinished projects: half a boat, half a chair, a wheel, an unfinished knitted scarf, a kite, planks and tape holding it together, one button eye, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
+   "name": "jb_c_suit",
+   "prompt": "a gigantic empty business suit with nobody inside, two cold glowing eyes floating in the darkness above the collar, long tie like a whip, enormous white gloved hands, one holding a brass desk bell and the other holding a briefcase bound with chains, giant boss monster for a pixel art adventure game, one single character, full body, front three-quarter view, imposing and memorable silhouette, crisp dark outline, few colors, rich hand-placed pixel shading, plain empty background, no ground, no text, no letters",
    "prompt_style": "rd_core__default",
    "width": 176,
    "height": 176,
