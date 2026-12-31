@@ -8,11 +8,13 @@
 6. **Progress last.** First test with nothing to unlock: is the loop fun already? Challenge stays right at the player's skill.
 7. **Playtest.** Did people feel what you chose in step 1?
 
-## Stay Dark (`proto/burst/`)
-1. Thrill: a danger you chose. "Not yet... not yet... now."
-2. Sneak, call them with your light, burst.
-3. Sneak > gather > burst > dark. Every man you put out makes your lantern burn longer, so the next burst can be bigger. Get caught and half of that goes.
-4. Wait longer and you hit more of them harder, but they're closer to finding you.
-5. Three: your hand, linking cards, the light.
-6. No levels, prizes or unlocks in the test.
-7. Ask only: did you wait on purpose, and did you want one more?
+## What the research adds (Dec 31, 5pm)
+- **Shallow test (Raph Koster):** the main thing you do must meet many different situations, and your first plan must stop working after a while. Fun ends when it's predictable.
+- **Feel (Steve Swink):** a tap is only on or off. The reaction must be rich: where, how long and how close should change what happens.
+- **Touch (Marsh, Hamilton):** touch the world itself, not buttons on the glass. Don't make them hold a finger down forever.
+- **"30 seconds of fun" (Griesemer)** never meant repeating one thing: the same loop must never play out the same way twice.
+- **Special moves:** earned, game changing, never the thing you can't play without.
+
+## Verdict on Stay Dark (`proto/burst/`): turned down, "still just tapping buttons"
+Keeps: thrill, the wait, the loop. Fails: feel (one tap = one set result), depth (its own simulation has ONE best plan that wins 94%+ everywhere), and with no cards there was nothing to do.
+**Before any pitch: could you play it with the buttons taken off the screen? If not, it's tapping buttons.**
