@@ -32,6 +32,7 @@ A complaint is about the WORK. Fix the work; don't go looking for a new tool. A 
 ## THE JOURNEY'S RULES (all from the user, Dec 29-31). Check every line before pitching or building any gameplay, together with THE GAME'S CHECKLIST
 1. It is ONE game: a journey to the boss, resumed from Today, never a mini game beside the story. Exploring and fighting are the same activity.
 2. You travel, fight things on the way, reach his castle; the boss himself is the CARD battle. Cards are for fights, six kinds, one per class, no new card types, one job each.
+   Watchmen are casual fights: the lantern casts your cards. The boss is an event: his fight stays exactly the Clash, with your full deck (Dec 31).
 3. His goals decide it: finishing them opens a captain, captains open his door. He's locked until you reach him. Things that have nothing to do with his goals can't beat him. Opening more map takes less than a goal.
 4. NO new ties to what you did today (cards and the home castle are the only ones). Never tied to one area for a stretch: a normal day counts at once.
 5. The lantern, and that one thing does many jobs. "Only what your light touches is real" is liked.
