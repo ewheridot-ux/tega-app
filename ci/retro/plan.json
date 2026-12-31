@@ -1,76 +1,47 @@
 {
- "max": 1.3,
+ "max": 1,
  "check": {
-  "user_words": "'no it should all be one land with different section on it and your unlocking different parts of the map' (Dec 30, 8:16pm)",
-  "changes_only": "four still pictures: one connected land drawn three ways, and one border between two sections; nothing in the app changes",
-  "matches": "same tool, size and view from above as the picked picture, built from the seven lands already shown",
-  "not_turned_down": "no animation, no guitar, B build, no lanes, not only one version",
+  "user_words": "'it's still too specific to me no? I mean the content one specifically the place looks to content. island' (Dec 30, 9:05pm)",
+  "changes_only": "three still pictures of one section, the one with the tower of screens; the other six sections stay as shown",
+  "matches": "same tool, size and view from above as the other sections, as a coastal part of the island they picked",
+  "not_turned_down": "no animation, no screens, cameras, phones or stages, nothing only this user relates to, not only one version",
   "left_alone": "the trial, the Map, Today, the fight and all art already made"
  },
  "jobs": [
   {
-   "name": "jw_a",
-   "prompt": "One single continuous land filling the whole picture. In the center a cozy walled home town with warm windows and a big bonfire. All around it like slices of a wheel lie seven regions that flow into each other with no gaps: snowy grey mountains with an iron fortress, a pale misty marsh with a lighthouse, a red-roofed canal city with a green whirlpool, a dark forest with a thorn tree glowing green, a carnival town with magenta and cyan lights and a tower of screens, a black volcano with orange lava, a violet canyon with giant spider webs. Roads lead from the town into every region. A huge black throne castle stands on the far edge at the very top. Only two neighboring regions, the mountains and the canal city, are lit, colorful and dotted with warm lamps and small camps. The other regions are locked: covered in deep blue-black darkness and rolling shadow, with only the faint outline and one small colored glow of each lair showing through. Seen from very high above at a steep three-quarter angle, like a classic adventure world map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night. No text, no letters, no labels, no icons, no buttons, no frame, no border.",
-   "prompt_style": "rd_pro__default",
-   "width": 288,
-   "height": 512,
-   "seed": 21,
-   "refs": [
-    "jr_t_a",
-    "jl_fog",
-    "jl_leak",
-    "jl_hermit",
-    "jl_algo",
-    "jl_golem",
-    "jl_spider"
-   ]
-  },
-  {
-   "name": "jw_b",
-   "prompt": "One single continuous land that climbs from the bottom of the picture to the top like a giant winding mountain path. A cozy home town with a big bonfire at the very bottom, then stacked one above the other in wide terraces, joined by one long winding road, lie seven regions that flow into each other with no gaps: snowy grey mountains with an iron fortress, a pale misty marsh with a lighthouse, a red-roofed canal city with a green whirlpool, a dark forest with a thorn tree glowing green, a carnival town with magenta and cyan lights and a tower of screens, a black volcano with orange lava, a violet canyon with giant spider webs. A huge black throne castle crowns the summit at the very top. Only two neighboring regions, the mountains and the canal city, are lit, colorful and dotted with warm lamps and small camps. The other regions are locked: covered in deep blue-black darkness and rolling shadow, with only the faint outline and one small colored glow of each lair showing through. Seen from very high above at a steep three-quarter angle, like a classic adventure world map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night. No text, no letters, no labels, no icons, no buttons, no frame, no border.",
-   "prompt_style": "rd_pro__default",
-   "width": 288,
-   "height": 512,
-   "seed": 21,
-   "refs": [
-    "jr_t_a",
-    "jl_fog",
-    "jl_leak",
-    "jl_hermit",
-    "jl_algo",
-    "jl_golem",
-    "jl_spider"
-   ]
-  },
-  {
-   "name": "jw_c",
-   "prompt": "One single big island in a dark sea, filling the picture. A cozy home town with a harbor and a big bonfire on the south beach. The island curls inward like a spiral, holding seven regions that flow into each other with no gaps: snowy grey mountains with an iron fortress, a pale misty marsh with a lighthouse, a red-roofed canal city with a green whirlpool, a dark forest with a thorn tree glowing green, a carnival town with magenta and cyan lights and a tower of screens, a black volcano with orange lava, a violet canyon with giant spider webs, joined by roads, rivers and bridges. In the very center of the island stands a huge black throne castle that everything circles around. Only two neighboring regions, the mountains and the canal city, are lit, colorful and dotted with warm lamps and small camps. The other regions are locked: covered in deep blue-black darkness and rolling shadow, with only the faint outline and one small colored glow of each lair showing through. Seen from very high above at a steep three-quarter angle, like a classic adventure world map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night. No text, no letters, no labels, no icons, no buttons, no frame, no border.",
-   "prompt_style": "rd_pro__default",
-   "width": 288,
-   "height": 512,
-   "seed": 21,
-   "refs": [
-    "jr_t_a",
-    "jl_fog",
-    "jl_leak",
-    "jl_hermit",
-    "jl_algo",
-    "jl_golem",
-    "jl_spider"
-   ]
-  },
-  {
-   "name": "jw_edge",
-   "prompt": "The place where two regions of one continuous land meet, with no gap: on the left grassy grey mountain slopes with pine trees, a stone road and a small warm camp slowly turn into a red-roofed canal city with green water and stone bridges on the right. In the upper third the land goes on but is still locked: a wall of deep rolling blue-black shadow covers it, with the faint outline of a dark forest and one green glow inside. A tiny traveler with short curly black hair, brown clothes, a backpack and a glowing lantern stands on the road at the edge of the shadow, and his light pushes the shadow back in a round clean circle, showing the first trees and path in color. Seen from high above at a steep three-quarter angle, like a classic adventure map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night. No text, no letters, no labels, no icons, no buttons, no frame, no border.",
+   "name": "js_fair",
+   "prompt": "A night fair that never closes, sprawling over steep seaside terraces: a big wheel, striped tents, food stalls, strings of pink and teal paper lanterns, winding stairs, sleepy visitors who forgot to go home sitting everywhere. His lair in the upper part is an enormous glowing carousel as big as a palace, with tall spires, turning slowly. It is one coastal section of a bigger island, dark sea along the right edge. A tiny traveler with short curly black hair, brown clothes, a backpack and a glowing lantern (like the first reference picture) walks on a path near the bottom. The camera looks down from high above at a steep three-quarter angle, like a classic adventure map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, warm lantern light in the traveler's own two small camps. No screens, no monitors, no phones, no cameras, no text, no letters, no buttons, no frame, no border.",
    "prompt_style": "rd_pro__default",
    "width": 234,
    "height": 506,
    "seed": 21,
    "refs": [
     "ref_me",
-    "jr_t_a",
-    "jl_leak",
-    "jl_hermit"
+    "jl_leak"
+   ]
+  },
+  {
+   "name": "js_copy",
+   "prompt": "A strange silent town where everything is exactly the same: identical pale houses with identical teal roofs, identical round trees, identical statues of the same faceless person, laid out in repeating rows on seaside terraces, streets that look alike like a maze. The traveler's two camps are the only different things in it. His lair in the upper part is a huge symmetrical palace of repeated arches inside arches. It is one coastal section of a bigger island, dark sea along the right edge. A tiny traveler with short curly black hair, brown clothes, a backpack and a glowing lantern (like the first reference picture) walks on a path near the bottom. The camera looks down from high above at a steep three-quarter angle, like a classic adventure map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, warm lantern light in the traveler's own two small camps. No screens, no monitors, no phones, no cameras, no text, no letters, no buttons, no frame, no border.",
+   "prompt_style": "rd_pro__default",
+   "width": 234,
+   "height": 506,
+   "seed": 21,
+   "refs": [
+    "ref_me",
+    "jl_leak"
+   ]
+  },
+  {
+   "name": "js_bloom",
+   "prompt": "A beautiful dangerous garden of giant glowing flowers taller than houses, pink, teal and gold, with drifting sparkling pollen, soft hills, vines over old cottages and a stone path. Villagers sit asleep under the petals with small smiles. His lair in the upper part is one colossal open flower on a sea cliff, bright and hypnotic, with thick curling roots. It is one coastal section of a bigger island, dark sea along the right edge. A tiny traveler with short curly black hair, brown clothes, a backpack and a glowing lantern (like the first reference picture) walks on a path near the bottom. The camera looks down from high above at a steep three-quarter angle, like a classic adventure map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, warm lantern light in the traveler's own two small camps. No screens, no monitors, no phones, no cameras, no text, no letters, no buttons, no frame, no border.",
+   "prompt_style": "rd_pro__default",
+   "width": 234,
+   "height": 506,
+   "seed": 21,
+   "refs": [
+    "ref_me",
+    "jl_leak"
    ]
   }
  ]
