@@ -1,93 +1,57 @@
 {
- "max": 1.4,
+ "max": 0.8,
  "check": {
   "user_words": "'c but pls redo them all to make more sense and less ai looking... those guys should look evil, the loner has the closest vibe' (Dec 31, 1:05am)",
-  "changes_only": "the seven picked bosses drawn again: same seven ideas, evil and still, no object without a reason",
+  "changes_only": "only the Heavy Bag and the Empty Suit again, two ways each; the other five stay",
   "matches": "The Loner is the mood reference for all; Retro Diffusion like the rest",
-  "not_turned_down": "no lock on the pig, no cracks, no loose wood, no green flame, no angry cartoon faces, no animation",
+  "not_turned_down": "nothing that looks like a known character: no thin faceless man in a black suit with a tie; no goofy shapes, no loose objects",
   "left_alone": "every boss in the app, the island, the trial"
  },
  "jobs": [
   {
-   "name": "jv_body",
-   "prompt": "A very tall gaunt fighter whose whole body is an old cracked leather punching bag, sewn shut from neck to waist with thick black stitches. No face, only one dark split in the leather with a single pale eye looking out. Long arms, hands wrapped in dirty grey bandages hanging down to his knees. A heavy broken chain rises from the top of his head and falls down his back. Dark fantasy villain for a pixel art game, alone, whole body from head to feet inside the picture, standing still and silent, watching. Quietly evil and unsettling, not angry, not funny, no shouting mouth. Same dark mood and muted palette as the reference picture. Simple strong silhouette, big calm shapes, only a few colors, deep shadow, hand-drawn pixel art, plain empty background. Nothing extra: no loose objects, no floating bits, no particles, no text.",
+   "name": "jv_body1",
+   "prompt": "A massive wide brute seven feet tall whose head and shoulders are hidden inside one huge old dark leather punching bag pulled down over him to the waist like a hood, the leather worn black and dented by thousands of fists. One narrow torn slit with darkness and a single pale eye. Below it enormous arms wrapped to the elbow in dirty grey bandages, fists resting on the ground like an ape, torn dark trousers, bare feet. Dark fantasy villain for a pixel art game, alone, whole body from head to feet inside the picture, standing still and silent, watching. Quietly evil and unsettling, not angry, not funny, no shouting mouth. Same dark mood and muted palette as the reference picture. Simple strong silhouette, big calm shapes, only a few colors, deep shadow, hand-drawn pixel art, plain empty background. Nothing extra: no loose objects, no floating bits, no particles, no text.",
    "prompt_style": "rd_pro__default",
    "width": 192,
    "height": 256,
    "remove_bg": true,
-   "seed": 4,
+   "seed": 8,
    "refs": [
     "jb_a_people"
    ]
   },
   {
-   "name": "jv_mind",
-   "prompt": "A tall thin robed figure whose skull is open and hollow at the top like a broken bowl. Thick pale fog pours out of the empty head and flows down over his shoulders to the ground, becoming his cloak. Two dim pale eyes in a sunken grey face. Long thin fingers folded together. Dark fantasy villain for a pixel art game, alone, whole body from head to feet inside the picture, standing still and silent, watching. Quietly evil and unsettling, not angry, not funny, no shouting mouth. Same dark mood and muted palette as the reference picture. Simple strong silhouette, big calm shapes, only a few colors, deep shadow, hand-drawn pixel art, plain empty background. Nothing extra: no loose objects, no floating bits, no particles, no text.",
+   "name": "jv_body2",
+   "prompt": "A very long old dark leather punching bag hanging in the air from a thick black iron chain that disappears upward, not touching the ground. The leather bulges from inside with the shapes of a trapped face and two hands pressing outward. Two extremely long thin arms wrapped in dirty grey bandages come out of its sides and hang all the way down to the ground. Dark fantasy villain for a pixel art game, alone, whole body from head to feet inside the picture, standing still and silent, watching. Quietly evil and unsettling, not angry, not funny, no shouting mouth. Same dark mood and muted palette as the reference picture. Simple strong silhouette, big calm shapes, only a few colors, deep shadow, hand-drawn pixel art, plain empty background. Nothing extra: no loose objects, no floating bits, no particles, no text.",
    "prompt_style": "rd_pro__default",
    "width": 192,
    "height": 256,
    "remove_bg": true,
-   "seed": 4,
+   "seed": 8,
    "refs": [
     "jb_a_people"
    ]
   },
   {
-   "name": "jv_money",
-   "prompt": "An enormous boar statue of smooth black glazed porcelain, whole and unbroken, standing on four heavy hooves, side three-quarter view. One narrow coin slot on the top of its back with faint gold light inside. Hollow eyes with the same faint gold light. Two long gold tusks. Head lowered, staring. Dark fantasy villain for a pixel art game, alone, whole body from head to feet inside the picture, standing still and silent, watching. Quietly evil and unsettling, not angry, not funny, no shouting mouth. Same dark mood and muted palette as the reference picture. Simple strong silhouette, big calm shapes, only a few colors, deep shadow, hand-drawn pixel art, plain empty background. Nothing extra: no loose objects, no floating bits, no particles, no text.",
+   "name": "jv_work1",
+   "prompt": "A huge very wide old grey pinstripe business coat standing upright by itself, as broad as a wardrobe, hanging open at the front. No head, no hands, no legs: the inside is a deep black hole, and in that darkness dozens of small tired pale human eyes look out. The empty sleeves drag on the ground. No tie. Dark fantasy villain for a pixel art game, alone, whole body from head to feet inside the picture, standing still and silent, watching. Quietly evil and unsettling, not angry, not funny, no shouting mouth. Same dark mood and muted palette as the reference picture. Simple strong silhouette, big calm shapes, only a few colors, deep shadow, hand-drawn pixel art, plain empty background. Nothing extra: no loose objects, no floating bits, no particles, no text.",
    "prompt_style": "rd_pro__default",
    "width": 192,
    "height": 256,
    "remove_bg": true,
-   "seed": 4,
+   "seed": 8,
    "refs": [
     "jb_a_people"
    ]
   },
   {
-   "name": "jv_people",
-   "prompt": "A tall starved hermit king with a long grey beard, a crown of black thorns and a ragged black cloak of roots, hunched behind a heavy old wooden door that he holds shut in front of himself with both bony hands, one sunken eye looking around its edge. Dark fantasy villain for a pixel art game, alone, whole body from head to feet inside the picture, standing still and silent, watching. Quietly evil and unsettling, not angry, not funny, no shouting mouth. Same dark mood and muted palette as the reference picture. Simple strong silhouette, big calm shapes, only a few colors, deep shadow, hand-drawn pixel art, plain empty background. Nothing extra: no loose objects, no floating bits, no particles, no text.",
+   "name": "jv_work2",
+   "prompt": "A towering hunched figure in a faded brown old-fashioned office suit made for a giant, with rounded back. The collar is empty, no head and no neck, just a dark hole. From the dark hole hangs one long pale hand, reaching out and beckoning with a finger. The two sleeves are empty and hang flat. Worn shoes. Dark fantasy villain for a pixel art game, alone, whole body from head to feet inside the picture, standing still and silent, watching. Quietly evil and unsettling, not angry, not funny, no shouting mouth. Same dark mood and muted palette as the reference picture. Simple strong silhouette, big calm shapes, only a few colors, deep shadow, hand-drawn pixel art, plain empty background. Nothing extra: no loose objects, no floating bits, no particles, no text.",
    "prompt_style": "rd_pro__default",
    "width": 192,
    "height": 256,
    "remove_bg": true,
-   "seed": 4,
-   "refs": [
-    "jb_a_people"
-   ]
-  },
-  {
-   "name": "jv_art",
-   "prompt": "A tall thin painter in a long black smock whose head is an ornate old gold picture frame. Inside the frame is a painted portrait of a young man with short curly black hair and completely black empty eyes. In one hand he holds one very long paintbrush upright like a scythe, its tip wet with black paint. The other hand hangs empty. Dark fantasy villain for a pixel art game, alone, whole body from head to feet inside the picture, standing still and silent, watching. Quietly evil and unsettling, not angry, not funny, no shouting mouth. Same dark mood and muted palette as the reference picture. Simple strong silhouette, big calm shapes, only a few colors, deep shadow, hand-drawn pixel art, plain empty background. Nothing extra: no loose objects, no floating bits, no particles, no text.",
-   "prompt_style": "rd_pro__default",
-   "width": 192,
-   "height": 256,
-   "remove_bg": true,
-   "seed": 4,
-   "refs": [
-    "jb_a_people"
-   ]
-  },
-  {
-   "name": "jv_work",
-   "prompt": "An unnaturally tall empty black business suit standing upright with nobody inside it, polished black shoes, arms far too long, white gloves hanging open. Above the white collar there is no head, only darkness with two small cold white eyes. One long dark red tie reaches down to his knees. Dark fantasy villain for a pixel art game, alone, whole body from head to feet inside the picture, standing still and silent, watching. Quietly evil and unsettling, not angry, not funny, no shouting mouth. Same dark mood and muted palette as the reference picture. Simple strong silhouette, big calm shapes, only a few colors, deep shadow, hand-drawn pixel art, plain empty background. Nothing extra: no loose objects, no floating bits, no particles, no text.",
-   "prompt_style": "rd_pro__default",
-   "width": 192,
-   "height": 256,
-   "remove_bg": true,
-   "seed": 4,
-   "refs": [
-    "jb_a_people"
-   ]
-  },
-  {
-   "name": "jv_projects",
-   "prompt": "An old unfinished wooden house that walks on eight long thin black spider legs coming out from underneath it. The roof is only bare beams. Dark open doorway in the front with a cluster of small pale violet eyes shining inside. Grey cobwebs hang like curtains from the beams. Dark fantasy villain for a pixel art game, alone, whole body from head to feet inside the picture, standing still and silent, watching. Quietly evil and unsettling, not angry, not funny, no shouting mouth. Same dark mood and muted palette as the reference picture. Simple strong silhouette, big calm shapes, only a few colors, deep shadow, hand-drawn pixel art, plain empty background. Nothing extra: no loose objects, no floating bits, no particles, no text.",
-   "prompt_style": "rd_pro__default",
-   "width": 192,
-   "height": 256,
-   "remove_bg": true,
-   "seed": 4,
+   "seed": 8,
    "refs": [
     "jb_a_people"
    ]
