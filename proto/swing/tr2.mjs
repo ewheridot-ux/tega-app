@@ -1,0 +1,2 @@
+import {createRequire} from 'module'; const {makeStage,Run}=createRequire(import.meta.url)('./engine.js'); import {drive} from './sim.mjs';
+const s=makeStage(1),r=new Run(s,2),st={r:.5}; let n=0; console.log(s.solid.slice(0,9).map(q=>[q.x|0,q.y|0,q.w|0]).join(' | '),'hooks',s.hooks.slice(0,6).map(h=>[h.x|0,h.y|0]).join(' ')); while(r.t<40&&n<40){ const m=drive(r,2,st); r.step(1/120,m); for(const e of r.ev) if(e.k!=='spark'){ n++; console.log(r.t.toFixed(2),e.k,r.p.x|0,r.p.y|0,'v',r.p.vx|0,r.p.vy|0,e.x|0||''); } r.ev.length=0; }
