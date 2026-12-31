@@ -1,9 +1,31 @@
 balance 200 {"credits":50,"balance":0.0,"usage":{"free":{"enabled":true,"units_left_pct":100,"grants":[{"expires_at":"2026-12-31T08:13:09.017001+00:00","left_pct":100}],"can_claim":false,"claim_reason":"free_clai
-price js_fair 0.26
-price js_copy 0.26
-price js_bloom 0.26
-total 0.78 limit 1
-made sprites/rd/js_fair.png (234, 506) cost 0.0
-made sprites/rd/js_copy.png (234, 506) cost 0.0
-made sprites/rd/js_bloom.png (234, 506) cost 0.0
-left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_claim_plan_active', 'next_claim_at': None, 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': {'key': 'starter', 'name': 'Starter', 'status': 'active', 'interval': 'year', 'usage_left_pct': 41, 'period_end': '2027-01-30T01:20:30+00:00', 'subscription_period_end': '2027-12-30T01:20:30+00:00', 'cancel_at_period_end': False, 'pending_plan_key': None, 'plan_covers_any_job': True, 'paused_until': None, 'price_usd': 100.0, 'underuse': None}, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
+price jb_a_body 0.1
+price jb_a_mind 0.1
+price jb_a_money 0.1
+price jb_a_people 0.1
+price jb_a_art 0.1
+price jb_a_work 0.1
+price jb_a_projects 0.1
+price jb_b_body 0.1
+price jb_b_mind 0.1
+price jb_b_money 0.1
+price jb_b_people 0.1
+price jb_b_art 0.1
+price jb_b_work 0.1
+price jb_b_projects 0.1
+total 1.4 limit 1.5
+made sprites/rd/jb_a_body.png (176, 176) cost 0.0
+made sprites/rd/jb_a_mind.png (176, 176) cost 0.0
+made sprites/rd/jb_a_money.png (176, 176) cost 0.0
+made sprites/rd/jb_a_people.png (176, 176) cost 0.0
+made sprites/rd/jb_a_art.png (176, 176) cost 0.0
+made sprites/rd/jb_a_work.png (176, 176) cost 0.0
+made sprites/rd/jb_a_projects.png (176, 176) cost 0.0
+made sprites/rd/jb_b_body.png (176, 176) cost 0.0
+made sprites/rd/jb_b_mind.png (176, 176) cost 0.0
+made sprites/rd/jb_b_money.png (176, 176) cost 0.0
+made sprites/rd/jb_b_people.png (176, 176) cost 0.0
+made sprites/rd/jb_b_art.png (176, 176) cost 0.0
+made sprites/rd/jb_b_work.png (176, 176) cost 0.0
+made sprites/rd/jb_b_projects.png (176, 176) cost 0.0
+left {'credits': 50, 'balance': 0.0, 'usage': {'free': {'enabled': True, 'units_left_pct': 100, 'grants': [{'expires_at': '2026-12-31T08:13:09.017001+00:00', 'left_pct': 100}], 'can_claim': False, 'claim_reason': 'free_claim_plan_active', 'next_claim_at': None, 'free_claim_example': {'model': 'RD Lite', 'images': 5}, 'daily_claim_reminder': True, 'first_claim_popup_seen': True, 'whats_new_plans_seen': True}, 'plan': {'key': 'starter', 'name': 'Starter', 'status': 'active', 'interval': 'year', 'usage_left_pct': 34, 'period_end': '2027-01-30T01:20:30+00:00', 'subscription_period_end': '2027-12-30T01:20:30+00:00', 'cancel_at_period_end': False, 'pending_plan_key': None, 'plan_covers_any_job': True, 'paused_until': None, 'price_usd': 100.0, 'underuse': None}, 'balance': 0.0, 'slots': {'web': {'in_use': 0, 'limit': 5}, 'api': {'in_use': 0, 'limit': 2}}, 'plans_enabled': True, 'last_30_days_balance_spend': 0.0}}
