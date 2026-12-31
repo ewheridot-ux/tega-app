@@ -1,77 +1,76 @@
 {
- "max": 1.7,
+ "max": 1.3,
  "check": {
-  "user_words": "'A but remember every weekly boss has his own place so how is that going to look?' (Dec 30, 7:22pm)",
-  "changes_only": "six still pictures: the other six villains' lands in the picked view from above; nothing in the app changes",
-  "matches": "same tool, size and camera as the picked picture A, each land with its own shape, color and lair",
+  "user_words": "'no it should all be one land with different section on it and your unlocking different parts of the map' (Dec 30, 8:16pm)",
+  "changes_only": "four still pictures: one connected land drawn three ways, and one border between two sections; nothing in the app changes",
+  "matches": "same tool, size and view from above as the picked picture, built from the seven lands already shown",
   "not_turned_down": "no animation, no guitar, B build, no lanes, not only one version",
   "left_alone": "the trial, the Map, Today, the fight and all art already made"
  },
  "jobs": [
   {
-   "name": "jl_fog",
-   "prompt": "A drowned marsh swallowed by pale teal fog: many small round islands joined by crooked wooden boardwalks and rope ferries, reeds, sunken stone libraries, half the land hidden under thick rolling mist. Two small camps with warm lamps push the mist back in clean circles. His lair is a tall dead lighthouse on the largest island in the middle, sending out a cold grey beam. A tiny traveler with short curly black hair, brown clothes, a backpack and a glowing lantern (like the reference picture) walks on a path near the bottom. The camera looks down from high above at a steep three-quarter angle, like a classic adventure map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, warm lantern light in the traveler's own small camps. No text, no letters, no signs with words, no buttons, no frame, no border.",
+   "name": "jw_a",
+   "prompt": "One single continuous land filling the whole picture. In the center a cozy walled home town with warm windows and a big bonfire. All around it like slices of a wheel lie seven regions that flow into each other with no gaps: snowy grey mountains with an iron fortress, a pale misty marsh with a lighthouse, a red-roofed canal city with a green whirlpool, a dark forest with a thorn tree glowing green, a carnival town with magenta and cyan lights and a tower of screens, a black volcano with orange lava, a violet canyon with giant spider webs. Roads lead from the town into every region. A huge black throne castle stands on the far edge at the very top. Only two neighboring regions, the mountains and the canal city, are lit, colorful and dotted with warm lamps and small camps. The other regions are locked: covered in deep blue-black darkness and rolling shadow, with only the faint outline and one small colored glow of each lair showing through. Seen from very high above at a steep three-quarter angle, like a classic adventure world map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night. No text, no letters, no labels, no icons, no buttons, no frame, no border.",
    "prompt_style": "rd_pro__default",
-   "width": 234,
-   "height": 506,
+   "width": 288,
+   "height": 512,
    "seed": 21,
    "refs": [
-    "ref_me"
+    "jr_t_a",
+    "jl_fog",
+    "jl_leak",
+    "jl_hermit",
+    "jl_algo",
+    "jl_golem",
+    "jl_spider"
    ]
   },
   {
-   "name": "jl_leak",
-   "prompt": "A rich canal city slowly flooding: terracotta and cream houses, stone bridges, market squares and stairs sinking into dark green water, golden coins washing down the canals. Two rooftops hold small camps with warm lamps. All the canals spiral toward his lair in the center of the picture: a gigantic round open vault sunk in a whirlpool, glowing sickly green gold. A tiny traveler with short curly black hair, brown clothes, a backpack and a glowing lantern (like the reference picture) walks on a path near the bottom. The camera looks down from high above at a steep three-quarter angle, like a classic adventure map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, warm lantern light in the traveler's own small camps. No text, no letters, no signs with words, no buttons, no frame, no border.",
+   "name": "jw_b",
+   "prompt": "One single continuous land that climbs from the bottom of the picture to the top like a giant winding mountain path. A cozy home town with a big bonfire at the very bottom, then stacked one above the other in wide terraces, joined by one long winding road, lie seven regions that flow into each other with no gaps: snowy grey mountains with an iron fortress, a pale misty marsh with a lighthouse, a red-roofed canal city with a green whirlpool, a dark forest with a thorn tree glowing green, a carnival town with magenta and cyan lights and a tower of screens, a black volcano with orange lava, a violet canyon with giant spider webs. A huge black throne castle crowns the summit at the very top. Only two neighboring regions, the mountains and the canal city, are lit, colorful and dotted with warm lamps and small camps. The other regions are locked: covered in deep blue-black darkness and rolling shadow, with only the faint outline and one small colored glow of each lair showing through. Seen from very high above at a steep three-quarter angle, like a classic adventure world map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night. No text, no letters, no labels, no icons, no buttons, no frame, no border.",
    "prompt_style": "rd_pro__default",
-   "width": 234,
-   "height": 506,
+   "width": 288,
+   "height": 512,
    "seed": 21,
    "refs": [
-    "ref_me"
+    "jr_t_a",
+    "jl_fog",
+    "jl_leak",
+    "jl_hermit",
+    "jl_algo",
+    "jl_golem",
+    "jl_spider"
    ]
   },
   {
-   "name": "jl_hermit",
-   "prompt": "A sleeping forest village strangled by enormous black roots and thorns: rings of small cottages with closed shutters, dead gardens, old stone wells, broken fences, faint green flames. Two small camps with warm lamps and open doors. All roots grow out of his lair on the left side: a throne hall made of twisted trees and thorns shaped like a crown, glowing green. A tiny traveler with short curly black hair, brown clothes, a backpack and a glowing lantern (like the reference picture) walks on a path near the bottom. The camera looks down from high above at a steep three-quarter angle, like a classic adventure map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, warm lantern light in the traveler's own small camps. No text, no letters, no signs with words, no buttons, no frame, no border.",
+   "name": "jw_c",
+   "prompt": "One single big island in a dark sea, filling the picture. A cozy home town with a harbor and a big bonfire on the south beach. The island curls inward like a spiral, holding seven regions that flow into each other with no gaps: snowy grey mountains with an iron fortress, a pale misty marsh with a lighthouse, a red-roofed canal city with a green whirlpool, a dark forest with a thorn tree glowing green, a carnival town with magenta and cyan lights and a tower of screens, a black volcano with orange lava, a violet canyon with giant spider webs, joined by roads, rivers and bridges. In the very center of the island stands a huge black throne castle that everything circles around. Only two neighboring regions, the mountains and the canal city, are lit, colorful and dotted with warm lamps and small camps. The other regions are locked: covered in deep blue-black darkness and rolling shadow, with only the faint outline and one small colored glow of each lair showing through. Seen from very high above at a steep three-quarter angle, like a classic adventure world map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night. No text, no letters, no labels, no icons, no buttons, no frame, no border.",
    "prompt_style": "rd_pro__default",
-   "width": 234,
-   "height": 506,
+   "width": 288,
+   "height": 512,
    "seed": 21,
    "refs": [
-    "ref_me"
+    "jr_t_a",
+    "jl_fog",
+    "jl_leak",
+    "jl_hermit",
+    "jl_algo",
+    "jl_golem",
+    "jl_spider"
    ]
   },
   {
-   "name": "jl_algo",
-   "prompt": "A crowded night carnival town built on steep terraces: narrow streets with tents, stages, mirrors, strings of magenta and cyan lights, crowds of identical grey masked figures all facing one way. Two small quiet camps with warm lamps. His lair is in the upper right: a crooked tower stacked from hundreds of glowing blank screens and mirrors like staring eyes. A tiny traveler with short curly black hair, brown clothes, a backpack and a glowing lantern (like the reference picture) walks on a path near the bottom. The camera looks down from high above at a steep three-quarter angle, like a classic adventure map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, warm lantern light in the traveler's own small camps. No text, no letters, no signs with words, no buttons, no frame, no border.",
+   "name": "jw_edge",
+   "prompt": "The place where two regions of one continuous land meet, with no gap: on the left grassy grey mountain slopes with pine trees, a stone road and a small warm camp slowly turn into a red-roofed canal city with green water and stone bridges on the right. In the upper third the land goes on but is still locked: a wall of deep rolling blue-black shadow covers it, with the faint outline of a dark forest and one green glow inside. A tiny traveler with short curly black hair, brown clothes, a backpack and a glowing lantern stands on the road at the edge of the shadow, and his light pushes the shadow back in a round clean circle, showing the first trees and path in color. Seen from high above at a steep three-quarter angle, like a classic adventure map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night. No text, no letters, no labels, no icons, no buttons, no frame, no border.",
    "prompt_style": "rd_pro__default",
    "width": 234,
    "height": 506,
    "seed": 21,
    "refs": [
-    "ref_me"
-   ]
-  },
-  {
-   "name": "jl_golem",
-   "prompt": "A volcanic mountain of black rock cut by bright orange lava rivers: iron bridges, chain lifts, ruined forges with big chimneys, ash slopes, crystal seams. Two small stone camps with warm lamps on cool ledges. His lair is a huge crater in the middle of the picture, a molten furnace arena with a ring of black anvils. A tiny traveler with short curly black hair, brown clothes, a backpack and a glowing lantern (like the reference picture) walks on a path near the bottom. The camera looks down from high above at a steep three-quarter angle, like a classic adventure map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, warm lantern light in the traveler's own small camps. No text, no letters, no signs with words, no buttons, no frame, no border.",
-   "prompt_style": "rd_pro__default",
-   "width": 234,
-   "height": 506,
-   "seed": 21,
-   "refs": [
-    "ref_me"
-   ]
-  },
-  {
-   "name": "jl_spider",
-   "prompt": "A half-finished city hanging over a deep violet canyon: buildings that are only scaffolding, stairs that end in the air, unfinished bridges, idle cranes, stacks of lumber, all tied together by giant pale spider webs. Two small camps with warm lamps on finished platforms. His lair hangs in the middle of the picture: a vast cocoon palace in the largest web, glowing dim purple. A tiny traveler with short curly black hair, brown clothes, a backpack and a glowing lantern (like the reference picture) walks on a path near the bottom. The camera looks down from high above at a steep three-quarter angle, like a classic adventure map. Rich hand-placed pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night, warm lantern light in the traveler's own small camps. No text, no letters, no signs with words, no buttons, no frame, no border.",
-   "prompt_style": "rd_pro__default",
-   "width": 234,
-   "height": 506,
-   "seed": 21,
-   "refs": [
-    "ref_me"
+    "ref_me",
+    "jr_t_a",
+    "jl_leak",
+    "jl_hermit"
    ]
   }
  ]
