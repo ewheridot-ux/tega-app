@@ -18,6 +18,7 @@ A complaint is about the WORK. Fix the work; don't go looking for a new tool. A 
 - **Fights and features:** THE GAME'S CHECKLIST in CLAUDE.md, all of it. Plain playable version before art.
 - **Still pictures first (said Dec 25, broken Dec 29).** Order: ideas in words, then two or three still pictures side by side, they pick, and only then any animation. "Use the credits for anything" is a yes to spending, never a yes to skipping this. Skipping a step needs its own yes.
 - **Always variations.** Every new thing is shown as two or three really different versions. One version is never enough, even after they pick the idea: how it looks and how it plays get their own choices.
+- **Every object needs a reason (Dec 31).** One idea per character. Before showing a picture, name each thing in it and why it's there; if one has no reason, or can't be recognized, it isn't shown. Bosses look evil and still, like the Loner, never just angry or goofy.
 - **Made for everyone (Dec 29).** The app goes on the App Store. No activity, person or detail that only fits this user (the guitar). Test: would a stranger want to do it?
 - **Speak up (Dec 29).** If there is a more cohesive way to get the feel they're after, say it, every time, before building what was asked.
 - **Replacing anything:** list everything the old one did and keep all of it.
