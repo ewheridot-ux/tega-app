@@ -29,6 +29,19 @@ A complaint is about the WORK. Fix the work; don't go looking for a new tool. A 
 - **Phone builds:** `main` only with a yes. Small fixes: just do them.
 - **Start of a chat:** HANDOFF.md, this file, then the glitch reports.
 
+## THE JOURNEY'S RULES (all from the user, Dec 29-31). Check every line before pitching or building any gameplay, together with THE GAME'S CHECKLIST
+1. It is ONE game: a journey to the boss, resumed from Today, never a mini game beside the story. Exploring and fighting are the same activity.
+2. You travel, fight things on the way, reach his castle; the boss himself is the CARD battle. Cards are for fights, six kinds, one per class, no new card types, one job each.
+3. His goals decide it: finishing them opens a captain, captains open his door. He's locked until you reach him. Things that have nothing to do with his goals can't beat him. Opening more map takes less than a goal.
+4. NO new ties to what you did today (cards and the home castle are the only ones). Never tied to one area for a stretch: a normal day counts at once.
+5. The lantern, and that one thing does many jobs. "Only what your light touches is real" is liked.
+6. Its own feel: a rhythm you get better at, a high skill ceiling, moves with depth. Not timing a button. Not a copy or a mix of named games. No hooks, no swinging, no jumping gaps, no sparks to collect.
+7. One castle at home that you fortify, raised by everything. Coherent, never objects placed at random, never defended for a living.
+8. One connected island seen from above, seven sections (Body Mind Money People Art Work Projects), dark until opened, stays lit. Wide view to travel, close to fight.
+9. Watchmen to look out for. People you can help are a hidden extra, never the main way.
+10. Lasts years without getting old. For everyone, not only this user. Nothing you own is ever lost.
+11. Fun, with something at stake and a reason for the next move, before any reward is added.
+
 ## When they correct you
 Fix it, then add the rule here in one line the same turn. They should never have to say it twice. If the rule was already here, first tell them plainly which rule, that it was read, and why it was skipped (Dec 29).
 - **New files:** before writing any new file, check the name is free (`ls`). Dec 28: a new art file overwrote Datum's painting because the name was already used.
