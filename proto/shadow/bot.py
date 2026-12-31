@@ -18,6 +18,7 @@ async def main():
             await m.move(*a); await m.down(); await m.move((a[0]+c[0])/2,(a[1]+c[1])/2,steps=2); await m.move(c[0],c[1],steps=3); await g.wait_for_timeout(40); await m.up(); await g.wait_for_timeout(60)
         for i in range(6000):
             s=await g.evaluate(ST); best=max(best,s['best'])
+            if i%300==299: print(i,'land',s['ln'],'t',round(s['t']),'at',round(s['x']),round(s['y']),'hp',s['hp'],'men',s['men'],'near',[(round(q[0]),round(q[1]),round(q[2]),q[3]) for q in s['L'][:2]],'T',[round(q) for q in s['T']],'hand',s['hn'],'open',s['open'],flush=True)
             if s['say'] and (not said or said[-1]!=s['say']): said.append(s['say'])
             if s['pau']:
                 await up(); await g.wait_for_timeout(250); t=(await g.locator('#sheet').inner_text()).split('\n')[0]; ends.append((s['ln'],round(s['t']),t)); print(ends[-1],flush=True)
@@ -32,7 +33,7 @@ async def main():
                 await up(); flares+=1
                 if shots<4: await g.wait_for_timeout(80); await g.screenshot(path=D+f'hp{shots}.png'); shots+=1
                 continue
-            a=s['fl'] if near<30 or (s['cd']>0 and near<58) else math.atan2(s['T'][1]-s['y'],s['T'][0]-s['x'])
+            a=(math.atan2(s['L'][0][2]-s['y'],s['L'][0][1]-s['x']) if near>32 else s['fl']) if s['men']==1 and s['cd']<=0 else s['fl'] if near<30 or (s['cd']>0 and near<58) else math.atan2(s['T'][1]-s['y'],s['T'][0]-s['x'])
             if last and math.hypot(last[0]-s['x'],last[1]-s['y'])<.6 and down: lost+=1
             else: lost=max(0,lost-1)
             last=(s['x'],s['y'])
