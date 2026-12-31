@@ -1,53 +1,24 @@
 {
- "max": 0.63,
+ "max": 0.19,
  "check": {
   "user_words": "'1 body and 2 work why is loner low res. and let's gooooo ppls be conservative with the rest' (Dec 31, 1:43am)",
-  "changes_only": "the Loner and the Empty Suit at the same fine pixel size as the other five, same designs; and the island with the final seven sections. Three pictures, one each",
-  "matches": "each boss starts from his own picked picture; Brain Fog is the reference for how fine the pixels are",
+  "changes_only": "one picture: the Empty Suit at the fine pixel size, described in words so the big pixels aren't copied again",
+  "matches": "Brain Fog and the new Loner are the references for how fine the pixels are",
   "not_turned_down": "island shape as picked, no volcano for Work, no screens, no goo, no loose objects, no animation",
   "left_alone": "the other five bosses"
  },
  "jobs": [
   {
-   "name": "jv_people2",
-   "prompt": "Exactly the character in the first reference picture, same pose and same design: a tall starved hermit king with a long grey beard, a crown of black thorns and a ragged black cloak of roots, bare feet, hunched behind a heavy old wooden door with iron hinges that he holds shut in front of himself with both bony hands, one sunken eye looking around its edge. Drawn in very fine, small, detailed pixels like the second reference picture, never large or blocky pixels. Dark fantasy villain for a pixel art game, alone, whole body from head to feet inside the picture, standing still and silent, watching. Quietly evil and unsettling, not angry, not funny, no shouting mouth. Same dark mood and muted palette as the reference pictures. Simple strong silhouette, big calm shapes, only a few colors, deep shadow, hand-drawn pixel art, plain empty background. Nothing extra: no loose objects, no floating bits, no particles, no text.",
+   "name": "jv_work4",
+   "prompt": "A different character from the reference pictures, in the same fine pixel size and the same dark mood: a towering hunched giant in a faded brown old-fashioned wool office suit, seen from the front three-quarter, with a high rounded back, buttoned double-breasted jacket, matching wide trousers and worn brown leather shoes. There is no head and no neck: the collar is an empty black hole, and out of that hole hangs one long pale bony hand on a thin forearm, beckoning with one finger. Both sleeves are empty, hanging flat with nothing in them. No beard, no crown, no door, no fog, no skull. Drawn in very fine, small, detailed pixels like the reference pictures, never large or blocky pixels. Dark fantasy villain for a pixel art game, alone, whole body from head to feet inside the picture, standing still and silent, watching. Quietly evil and unsettling, not angry, not funny, no shouting mouth. Same dark mood and muted palette as the reference pictures. Simple strong silhouette, big calm shapes, only a few colors, deep shadow, hand-drawn pixel art, plain empty background. Nothing extra: no loose objects, no floating bits, no particles, no text.",
    "prompt_style": "rd_pro__default",
    "width": 192,
    "height": 256,
    "remove_bg": true,
-   "seed": 12,
+   "seed": 31,
    "refs": [
-    "jv_people",
-    "jv_mind"
-   ]
-  },
-  {
-   "name": "jv_work3",
-   "prompt": "Exactly the character in the first reference picture, same pose and same design: a towering hunched figure in a faded brown old-fashioned office suit with a rounded back, worn brown shoes. The collar is empty, no head and no neck, just a dark hole, and out of it hangs one long pale hand, beckoning with a finger. The two sleeves are empty and hang flat. Drawn in very fine, small, detailed pixels like the second reference picture, never large or blocky pixels. Dark fantasy villain for a pixel art game, alone, whole body from head to feet inside the picture, standing still and silent, watching. Quietly evil and unsettling, not angry, not funny, no shouting mouth. Same dark mood and muted palette as the reference pictures. Simple strong silhouette, big calm shapes, only a few colors, deep shadow, hand-drawn pixel art, plain empty background. Nothing extra: no loose objects, no floating bits, no particles, no text.",
-   "prompt_style": "rd_pro__default",
-   "width": 192,
-   "height": 256,
-   "remove_bg": true,
-   "seed": 12,
-   "refs": [
-    "jv_work2",
-    "jv_mind"
-   ]
-  },
-  {
-   "name": "jw_c2",
-   "prompt": "One single big connected island in a dark sea, filling the picture, all land joined together with no separate islets. On the south beach a cozy home town with a small harbor and a big bonfire. In the very center a huge black throne castle on a rock. Seven different regions curl around the castle like a spiral and flow into each other, joined by roads and bridges: snowy grey mountains with an iron fortress; a red-roofed canal city with a glowing green gold whirlpool; a pale misty marsh with a lighthouse; a dark forest village choked by black thorn roots with a green glow; a colorless grey stone town of identical houses in rows with a palace of arches; a crowded district of tall narrow brown office towers with hundreds of tiny lit windows; a violet canyon with half-built wooden houses, scaffolding and giant spider webs. Only the mountains, the canal city and the home town are lit, colorful, with warm lamps and small camps. The other five regions are locked: almost black, covered in deep blue-black darkness and rolling shadow, only their outline and one small glow each showing. Seen from very high above at a steep three-quarter angle, like a classic adventure world map. Rich hand-placed fine pixel art for a phone adventure game, tall picture, crisp dark outlines, few colors, clear shapes, night. No volcano, no lava, no screens, no text, no letters, no labels, no icons, no buttons, no frame, no border.",
-   "prompt_style": "rd_pro__default",
-   "width": 288,
-   "height": 512,
-   "seed": 5,
-   "refs": [
-    "jr_t_a",
-    "jl_leak",
-    "jl_fog",
-    "jl_hermit",
-    "js_copy",
-    "jl_spider"
+    "jv_mind",
+    "jv_people2"
    ]
   }
  ]
