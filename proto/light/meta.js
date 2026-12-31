@@ -1,0 +1,1 @@
+const META={"guard":{"w":464,"h":58,"n":8,"cw":58,"foot":57},"lamp":{"w":16,"h":75},"lantern":{"w":10,"h":17},"me_stand":{"w":96,"h":56,"n":1,"cw":96,"foot":55},"me_walk":{"w":768,"h":56,"n":8,"cw":96,"foot":55},"me_hit":{"w":864,"h":56,"n":9,"cw":96,"foot":55}};
