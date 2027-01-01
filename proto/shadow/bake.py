@@ -33,3 +33,28 @@ def body(i):   # only the biggest piece, so no loose specks
     return Image.fromarray(o)
 F=[light(body(frame(RD+'mv_punch.png',k,96,96,5))) for k in (3,4,5,7,8)]; w=max(f.width for f in F); h=max(f.height for f in F); s=Image.new('RGBA',(w*5,h)); [s.paste(f,(k*w+(w-f.width)//2,h-f.height)) for k,f in enumerate(F)]; save('rush',s,n=5,ax=w//2)
 open('meta.js','w').write('const META='+json.dumps(M,separators=(',',':'))+';\n'); print('rush',w,h)
+# you, smoother and your own size: all ten frames of the leap at half scale in light, your walk in light, and your walk as a shadow
+def tone(a,st): L=(a[...,0]*.3+a[...,1]*.59+a[...,2]*.11)/255; on=a[...,3]>110; L=np.clip(L/max(.01,np.percentile(L[on],97)),0,1); q=np.clip((L**.8*len(st)*.999).astype(int),0,len(st)-1); o=np.zeros(a.shape,np.uint8); o[...,:3]=np.array(st)[q]; o[...,3]=np.where(on,255,0); return o,on
+def rim(o,on,c):
+    e=np.zeros_like(on)
+    for dy,dx in ((1,0),(-1,0),(0,1),(0,-1)): e|=np.roll(np.roll(on,dy,0),dx,1)
+    o[e&~on]=c; return Image.fromarray(o)
+GOLD=[(150,74,24),(206,118,34),(250,178,62),(255,222,128),(255,247,212)]; DUSK=[(10,5,22),(22,10,46),(40,20,80),(70,40,130)]
+def half(i):
+    a=np.array(body(i)).astype(float); h,w=a.shape[:2]; a=a.reshape(h//2,2,w//2,2,4); al=a[...,3:]/255; n=al.sum((1,3)); c=(a[...,:3]*al).sum((1,3))/np.maximum(n,.01); return np.dstack([c,np.where(n[...,0]>=2,255,0)])
+def pad(a): return np.pad(a,((2,2),(2,2),(0,0)))
+F=[pad(half(frame(RD+'mv_punch.png',k,96,96,5))) for k in range(10)]; s=Image.new('RGBA',(52*10,52)); feet=[max(np.nonzero(f[...,3])[0]) for f in F]
+for k,f in enumerate(F): s.paste(rim(*tone(f,GOLD),(255,240,170,255)),(k*52,49-int(feet[k]) if k not in (4,5) else 49-int(max(feet))))
+save('hero',s,n=10,ax=26); del M['rush']
+def strip2(nm,src,st,c):
+    i=op(f'art/{src}.png'); n=M[src].get('n',8); w=i.width//n; o=Image.new('RGBA',(i.width,i.height))
+    for k in range(n): o.paste(rim(*tone(np.array(i.crop((k*w,0,(k+1)*w,i.height))).astype(float),st),c),(k*w,0))
+    save(nm,o,n=n,ax=M[src]['ax'])
+strip2('me_l','me',GOLD,(255,240,170,255)); strip2('me_s','me',DUSK,(150,90,240,255)); strip2('guard_s','guard',DUSK,(120,60,220,255)); strip2('cap_s','cap',DUSK,(120,60,220,255))
+for n in list(M):
+    if n.startswith('g_'): del M[n]
+open('meta.js','w').write('const META='+json.dumps(M,separators=(',',':'))+';\n')
+import os; [os.remove(f'art/{f}') for f in os.listdir('art') if f[:-4] not in M and not f.startswith('c')]
+Z=Image.new('RGB',(1100,330),(60,50,80)); y=0
+for n in ('hero','me_l','me_s','guard_s'): i=op(f'art/{n}.png'); Z.paste(i,(0,y),i); y+=70
+Z.resize((2200,660),0).save('/home/claude/open/look/p1.png')
