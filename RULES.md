@@ -38,6 +38,7 @@ A complaint is about the WORK. Fix the work; don't go looking for a new tool. A 
    ONE HAND, one thumb, for everything on the road. Cards are a tap, never a drag. A card's power is always YOUR character doing something, each one different, never a figure popping out. Everything moves on one beat (Dec 31, 8:25pm).
    NEVER more than one thing to do at a time. Count what the player has to handle at once before building; if it's more than three in all, cut. (Dec 31, 9:03pm)
    Simpler never means taking a choice away: keep single cards AND combos. The player aims and decides; the game never acts for them (Dec 31, 9:56pm).
+   When the IDEA is weak, say so and stop. Don't keep patching complaints onto it (Jan 1: five versions of His Own Shadow).
    Watchmen are casual fights: the lantern casts your cards. The boss is an event: his fight stays exactly the Clash, with your full deck (Dec 31).
 3. His goals decide it: finishing them opens a captain, captains open his door. He's locked until you reach him. Things that have nothing to do with his goals can't beat him. Opening more map takes less than a goal.
 4. NO new ties to what you did today (cards and the home castle are the only ones). Never tied to one area for a stretch: a normal day counts at once.
