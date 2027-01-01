@@ -36,6 +36,7 @@ A complaint is about the WORK. Fix the work; don't go looking for a new tool. A 
    On the road a card is a SPECIAL MOVE you earn, never the basic thing you do, and you can never be left with nothing to do (Dec 31, 4:27pm). No tapping buttons to fight.
    YOU are the one who hits them. Setting something up and watching it happen is too passive (Dec 31, 6:42pm).
    ONE HAND, one thumb, for everything on the road. Cards are a tap, never a drag. A card's power is always YOUR character doing something, each one different, never a figure popping out. Everything moves on one beat (Dec 31, 8:25pm).
+   NEVER more than one thing to do at a time. Count what the player has to handle at once before building; if it's more than three in all, cut. The game does the joining, aiming and dodging help (Dec 31, 9:03pm).
    Watchmen are casual fights: the lantern casts your cards. The boss is an event: his fight stays exactly the Clash, with your full deck (Dec 31).
 3. His goals decide it: finishing them opens a captain, captains open his door. He's locked until you reach him. Things that have nothing to do with his goals can't beat him. Opening more map takes less than a goal.
 4. NO new ties to what you did today (cards and the home castle are the only ones). Never tied to one area for a stretch: a normal day counts at once.
