@@ -14,7 +14,7 @@ red=lambda h,s,v:s>.45 and v>.25 and (h<.08 or h>.88)
 for d in ('','_d'):
     g=op(f'art/guard{d}.png'); m=M['guard'+d]
     save('lamp_m'+d,dye(g,lambda h,s,v:(.13,.75,min(1,v*1.35)) if red(h,s,v) else (.11,.3,min(1,v*1.5))),n=8,ax=m['ax'])
-    save('run'+d,dye(g,lambda h,s,v:(h,s,v) if red(h,s,v) else (.98,.62,min(1,v*1.5))),n=8,ax=m['ax'])
+    save('run'+d,dye(g,lambda h,s,v:(h,s,v) if red(h,s,v) else (.42,.55,min(1,v*1.55))),n=8,ax=m['ax'])
 open('meta.js','w').write('const META='+json.dumps(M,separators=(',',':'))+';\n'); print({k:(M[k]['w'],M[k]['h']) for k in ('oak','pine','dead','stone','lamp_m','run')})
 # you, rushing: the leaping punch we own, turned into lantern light
 def body(i):   # only the biggest piece, so no loose specks
@@ -51,6 +51,7 @@ def strip2(nm,src,st,c):
     for k in range(n): o.paste(rim(*tone(np.array(i.crop((k*w,0,(k+1)*w,i.height))).astype(float),st),c),(k*w,0))
     save(nm,o,n=n,ax=M[src]['ax'])
 strip2('me_l','me',GOLD,(255,240,170,255)); strip2('me_s','me',DUSK,(150,90,240,255)); strip2('guard_s','guard',DUSK,(120,60,220,255)); strip2('cap_s','cap',DUSK,(120,60,220,255))
+RED=[(70,8,22),(140,18,38),(214,40,56),(255,120,110)]; strip2('guard_r','guard',RED,(255,190,170,255)); strip2('cap_r','cap',RED,(255,190,170,255))
 for n in list(M):
     if n.startswith('g_'): del M[n]
 open('meta.js','w').write('const META='+json.dumps(M,separators=(',',':'))+';\n')

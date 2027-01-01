@@ -2,10 +2,11 @@
 import asyncio,sys,math,random; sys.path.insert(0,'/home/claude/open'); from runs import boot; from playwright.async_api import async_playwright
 W,H=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (390,844)
 ST="""()=>{const M=S.me,hy=Math.hypot;const L=S.men.map(m=>[hy(m.x-M.x,m.y-M.y),m.x,m.y,m]).sort((a,b)=>a[0]-b[0]);const ok=m=>SH.los(S,M.x,M.y,m.x,m.y)&&hy(m.x-M.x,m.y-M.y)<120;
- const op=L.map(q=>q[3]).filter(ok).sort((a,b)=>(SH.sees(S,a,M.x,M.y)-SH.sees(S,b,M.x,M.y))*200+hy(a.x-M.x,a.y-M.y)-hy(b.x-M.x,b.y-M.y))[0];
+ const red=m=>m.wind>0||m.lun>0,to=m=>Math.atan2(m.y-M.y,m.x-M.x),di=m=>hy(m.x-M.x,m.y-M.y),clear=a=>!S.men.some(m=>red(m)&&di(m)<112&&SH.da(to(m),a)<Math.atan2(20,Math.max(20,di(m))));
+ const op=L.map(q=>q[3]).filter(m=>ok(m)&&di(m)<100&&!red(m)&&clear(to(m))).sort((a,b)=>(SH.sees(S,a,M.x,M.y)-SH.sees(S,b,M.x,M.y))*200+di(a)-di(b))[0];const w=S.men.find(m=>red(m)&&di(m)<80);let dg=null;if(w&&!op){const a=Math.atan2(M.y-w.y,M.x-w.x);for(const k of [1.3,-1.3,.7,-.7,0])if(SH.can(S,M.x+Math.cos(a+k)*60,M.y+Math.sin(a+k)*55)&&clear(a+k)){dg=a+k;break}}
  const go=(tx,ty)=>{const s=Object.assign(Object.create(S),{me:{x:tx,y:ty},nk:null});const r=SH.round(s,{x:M.x,y:M.y});return r?Math.atan2(r[1],r[0]):Math.atan2(ty-M.y,tx-M.x)};
- const T=S.open?S.L.out:L[0]?[L[0][1],L[0][2]]:[M.x,M.y];const c=L.filter(q=>q[0]<110).length,H=S.hand,P=SH.pairs(S);let card=null,i=H.findIndex(q=>P.has(q));if(i<0&&(H.length>=3||M.hp===1))i=0;if(i>=0&&c>=2&&!(S.hid>0)&&!(S.stop>0)&&!S.leap){const r=els.get(H[i])?.getBoundingClientRect();if(r)card=[r.x+30,r.y+70]}
- return{x:M.x,y:M.y,hp:M.hp,near:L[0]?L[0][0]:999,men:L.length,go:go(T[0],T[1]),op:op?Math.atan2(op.y-M.y,op.x-M.x):null,pau:paused,ln,t:S.t,best:S.best,card,busy:!!(S.dash||S.leap),slow,say:document.querySelector('#say').classList.contains('on')?document.querySelector('#say').textContent:''}}"""
+ const T=S.open?S.L.out:L[0]?[L[0][1],L[0][2]]:[M.x,M.y];const c=L.filter(q=>q[0]<110).length,H=S.hand,P=SH.pairs(S);let card=null,i=H.findIndex(q=>P.has(q));if(i<0&&(H.length>=3||M.hp===1))i=0;if(i>=0&&c>=2&&!(S.hid>0)&&!(S.stop>0)&&!S.leap){const r=els.get(H[i])?.getBoundingClientRect();if(r)card=P.has(H[i])&&S.men.length%2?[r.x+80,r.y-(-24)]:[r.x+30,r.y+80]}
+ return{x:M.x,y:M.y,hp:M.hp,near:L[0]?L[0][0]:999,men:L.length,go:go(T[0],T[1]),op:op?to(op):dg,pau:paused,ln,t:S.t,best:S.best,card,busy:!!(S.dash||S.leap),slow,say:document.querySelector('#say').classList.contains('on')?document.querySelector('#say').textContent:''}}"""
 async def main():
     lag=float(sys.argv[3]) if len(sys.argv)>3 else .12
     async with async_playwright() as p:
@@ -28,9 +29,9 @@ async def main():
             f=s['op']
             if f is not None and s['men']:
                 await g.wait_for_timeout(int(lag*1000))
-                if not down: cx,cy=W/2,H*.55; await m.move(cx,cy); await m.down(); down=True
-                await m.move(cx+math.cos(f)*18,cy+math.sin(f)*18); cx+=math.cos(f)*42; cy+=math.sin(f)*42; await m.move(cx,cy); N['slides']+=1; at=None; await g.wait_for_timeout(110)
-                if not(50<cx<W-50 and H*.3<cy<H*.75): await lift()
+                await lift(); await m.move(W/2,H*.5); await m.down()
+                for k in (22,48,74): await m.move(W/2+math.cos(f)*k,H*.5+math.sin(f)*k)
+                await m.up(); N['slides']+=1; at=None; await g.wait_for_timeout(90)
                 if shots<6 and N['slides']%2==0: await g.screenshot(path=D+f'hp{shots}.png'); shots+=1
                 continue
             a=s['go']
